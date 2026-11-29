@@ -11,6 +11,8 @@ import { api } from '../lib/api';
 import { carregarAuth } from '../lib/firebase';
 import { useAuth } from '../lib/AuthContext';
 import { caminhoDuvida, duvidasDoIdioma } from '../lib/duvidas';
+import { APK } from '../plataforma';
+import { PraticaGramatica } from '../components/PraticaGramatica';
 
 type Topico = Omit<Extract<Bloco, { tipo: 'gramatica' }>, 'tipo' | 'min' | 'tag'> & { id: string; categoria: string; aula: number; aulaTitulo: string; sessao: string; dia: number; /** língua do texto quando o tópico ainda não foi traduzido */ explicacaoEm?: string };
 interface Pacote { idioma: string; categorias: string[]; topicos: Topico[]; completo: boolean; bloqueados: number; semTraducao?: number }
@@ -87,6 +89,7 @@ export default function Gramatica() {
       <p className="lead">{g.lead}</p>
       {curso.id === 'ru' && <p className="gram-curso"><Link to="/russo-online">{LOCALE.codigo === 'pt-BR' ? 'Aulas de russo ao vivo, com professor' : 'Live Russian lessons with a teacher'}</Link></p>}
       {curso.id !== LOCALE.cursoOculto && <p className="gram-curso"><Link to={`/curso/${curso.id}`}>{LOCALE.codigo === 'pt-BR' ? `Praticar no curso de ${curso.nome.toLowerCase()}, com áudio em cada frase` : `Practise in the ${curso.nome} course, with audio for every sentence`}</Link></p>}
+      {!APK && curso.id !== LOCALE.cursoOculto && <PraticaGramatica idioma={curso.id} />}
       <div className="chips" role="group" aria-label={g.idioma}>
         {IDIOMAS.map((k) => <Fragment key={k}>{linkGram(k, getCurso(k)?.nome, k === curso.id ? 'chip on' : 'chip', k === curso.id)}</Fragment>)}
       </div>
