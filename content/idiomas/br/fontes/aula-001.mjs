@@ -1,4 +1,4 @@
-import { aula, sessao, intro, revisao, producao, palavras, dialogo, texto, gramatica, alfabeto, exercicios, mc, lacuna, ordem, ouvir, ditado, livre } from '../../../../scripts/dsl-aula.mjs';
+import { aula, sessao, intro, revisao, producao, palavras, dialogo, gramatica, alfabeto, exercicios, mc, lacuna, ordem, ouvir, ditado, livre } from '../../../../scripts/dsl-aula.mjs';
 
 export default aula({
   idioma: 'br', numero: 1, titulo: 'Sounds, alphabet and greetings', nivel: 'a1',
@@ -6,14 +6,18 @@ export default aula({
   nota: 'You can greet, thank, say goodbye, spell your name and read new words with confidence. Next lesson: the verb «ser», the pronouns and the first adjectives.',
   sessoes: [
     sessao('S1', 'First words and greetings', [
-      intro(3, "You already know more Portuguese than you think: banana, chocolate, samba, favela, capoeira, açaí, carnaval, Brasil. This course teaches the Portuguese of Brazil: how people really speak in São Paulo, Rio, Salvador or Porto Alegre, with enough formal language to be polite everywhere. Today you learn to greet people, to thank them and to say goodbye. Listen first, then repeat out loud: your mouth has to learn the new sounds, not only your eyes."),
-      palavras(8, [
+      intro(2, "You already know more Portuguese than you think: banana, chocolate, samba, açaí, carnaval, Brasil. In just a few minutes you will hear a real café scene, learn why Brazilian greetings change by time of day, and answer your first practice exercises. Listen first, then repeat out loud so your mouth learns the sounds alongside your ears."),
+      dialogo(4, 'Good morning at the café', 'Marina walks into a café in the morning. João works at the counter.', [
+        ['Marina', 'Bom dia!', 'Good morning!'], ['João', 'Bom dia! Tudo bem?', 'Good morning! How are you?'], ['Marina', 'Tudo bem, e você?', "I'm fine, and you?"],
+        ['João', 'Tudo bem, obrigado. Um café?', "I'm fine, thanks. A coffee?"], ['Marina', 'Sim, por favor.', 'Yes, please.'], ['João', 'Aqui está.', "Here you go."], ['Marina', 'Obrigada! Tchau!', 'Thank you! Bye!'], ['João', 'De nada. Até logo!', "You're welcome. See you soon!"],
+      ]),
+      palavras(4, [
         ['oi', 'OY', 'hi (the everyday greeting)', ''], ['olá', 'oh-LAH', 'hello (a little more formal)', ''], ['bom dia', 'BOH~ DJEE-ah', 'good morning', ''], ['boa tarde', 'BOH-ah TAR-djee', 'good afternoon', ''],
         ['boa noite', 'BOH-ah NOY-tchee', 'good evening, good night', ''], ['tchau', 'TCHOW', 'bye', ''], ['até logo', 'ah-TEH LOH-goo', 'see you soon', ''], ['até amanhã', 'ah-TEH ah-mah-NYAH~', 'see you tomorrow', ''],
         ['tudo bem?', 'TOO-doo BEH~ee', 'how are you? (literally: all well?)', ''], ['tudo bem', 'TOO-doo BEH~ee', 'fine, good (the usual answer)', ''], ['e você?', 'ee voh-SEH', 'and you?', ''], ['obrigado, obrigada', 'oh-bree-GAH-doo, oh-bree-GAH-dah', 'thank you (a man says -o, a woman says -a)', ''],
         ['de nada', 'djee NAH-dah', "you're welcome", ''], ['por favor', 'poor fah-VOR', 'please', ''], ['desculpe', 'djees-KOOL-pee', 'sorry, excuse me', ''], ['com licença', 'koh~ lee-SEH~-sah', 'excuse me (to pass or to enter)', ''],
       ]),
-      gramatica(8, 'Greeting people: which word, when', "STEP 1: «Oi» is the everyday hello, for friends, strangers and shop assistants alike. «Olá» sounds a little more careful, like in a message or when you meet someone formally. STEP 2: use «bom dia» until about noon, «boa tarde» from noon until it gets dark and «boa noite» after that. Unlike in English, «boa noite» is both «good evening» when you arrive and «good night» when you leave. STEP 3: «tudo bem?» is the question everybody asks. The answer is «tudo bem» or «tudo bem, e você?». It is not a medical question: the answer is almost always «tudo bem». STEP 4: to say thank you, men say «obrigado» and women say «obrigada», because the word agrees with the person speaking. Nobody checks who you are thanking.", {
+      gramatica(5, 'Greeting people: which word, when', "STEP 1: «Oi» is the everyday hello, for friends, strangers and shop assistants alike. «Olá» sounds a little more careful, like in a message or when you meet someone formally. STEP 2: use «bom dia» until about noon, «boa tarde» from noon until it gets dark and «boa noite» after that. Unlike in English, «boa noite» is both «good evening» when you arrive and «good night» when you leave. STEP 3: «tudo bem?» is the question everybody asks. The answer is «tudo bem» or «tudo bem, e você?». It is not a medical question: the answer is almost always «tudo bem». STEP 4: to say thank you, men say «obrigado» and women say «obrigada», because the word agrees with the person speaking. Nobody checks who you are thanking.", {
         tag: 'Greetings',
         comparacao: "In English «How are you?» is a greeting, and so is «tudo bem?» in Portuguese. English has one «you» for everybody; Portuguese uses «você» for people you do not know well and for most situations. You do not need «sir» or «madam» in a shop: «bom dia» is enough.",
         tabelas: [
@@ -27,38 +31,46 @@ export default aula({
         ],
         erros: [['«Obrigado» said by a woman about herself', 'obrigada', 'A woman says «obrigada»; the ending follows the person who speaks.'], ['«Boa dia»', 'bom dia', '«Dia» is masculine: «bom dia». «Tarde» and «noite» are feminine: «boa tarde», «boa noite».'], ['answering «tudo bem?» with a long story', 'tudo bem, e você?', 'It is a greeting, not a question about your health. Keep it short.']],
       }),
-      dialogo(6, 'Good morning at the café', 'Marina walks into a café in the morning. João works at the counter.', [
-        ['Marina', 'Bom dia!', 'Good morning!'], ['João', 'Bom dia! Tudo bem?', 'Good morning! How are you?'], ['Marina', 'Tudo bem, e você?', "I'm fine, and you?"],
-        ['João', 'Tudo bem, obrigado. Um café?', "I'm fine, thanks. A coffee?"], ['Marina', 'Sim, por favor.', 'Yes, please.'], ['João', 'Aqui está.', "Here you go."], ['Marina', 'Obrigada! Tchau!', 'Thank you! Bye!'], ['João', 'De nada. Até logo!', "You're welcome. See you soon!"],
-      ]),
-      producao(5, 'Greet an imaginary neighbor in three different ways, out loud: with «oi», with «bom dia» and with «boa tarde». Then thank them and say goodbye.'),
-    ]),
-    sessao('S2', 'The Portuguese alphabet', [
-      revisao(4, 'Say aloud: oi, bom dia, boa tarde, boa noite, tudo bem, obrigado or obrigada, de nada, tchau.'),
-      alfabeto(10, [
-        ['Part 1 — A to G', [
-          ['A', 'a', 'name: «á» (like «ah»)', '/a/', 'amigo', 'friend', 'á'], ['B', 'b', 'name: «bê» (like «bay»)', '/be/', 'bom', 'good', 'bê'], ['C', 'c', 'name: «cê» (like «say»)', '/se/', 'casa', 'house', 'cê'],
-          ['D', 'd', 'name: «dê» (like «day»)', '/de/', 'dia', 'day', 'dê'], ['E', 'e', 'name: «é» (like «eh»)', '/ɛ/', 'escola', 'school', 'é'], ['F', 'f', 'name: «efe» (EH-fee, open e)', '/ˈɛfi/', 'família', 'family', 'éfe'],
-          ['G', 'g', 'name: «gê» (like «zhay»)', '/ʒe/', 'gato', 'cat', 'gê'],
-        ]],
-        ['Part 2 — H to N', [
+      alfabeto(4, [
+        ['Part 1 — The 11 letter names that surprise English speakers', [
+          ['A', 'a', 'name: «á» (like «ah»)', '/a/', 'amigo', 'friend', 'á'], ['E', 'e', 'name: «é» (like «eh»)', '/ɛ/', 'escola', 'school', 'é'], ['G', 'g', 'name: «gê» (like «zhay»)', '/ʒe/', 'gato', 'cat', 'gê'],
           ['H', 'h', 'name: «agá» (ah-GAH); the letter is silent', '/aˈga/', 'hotel', 'hotel', 'agá'], ['I', 'i', 'name: «i» (like «ee»)', '/i/', 'ilha', 'island', 'i'], ['J', 'j', 'name: «jota» (ZHOH-tah)', '/ˈʒɔta/', 'janeiro', 'January', 'jota'],
-          ['K', 'k', 'name: «cá» (kah); only in foreign words and abbreviations', '/ka/', 'kiwi', 'kiwi', 'cá'], ['L', 'l', 'name: «ele» (EH-lee, open e)', '/ˈɛli/', 'livro', 'book', 'éle'], ['M', 'm', 'name: «eme» (EH~-mee)', '/ˈẽmi/', 'mãe', 'mother', 'ême'],
-          ['N', 'n', 'name: «ene» (EH-nee)', '/ˈɛni/', 'nome', 'name', 'ene'],
-        ]],
-        ['Part 3 — O to V', [
-          ['O', 'o', 'name: «ó» (like «aw»)', '/ɔ/', 'obrigado', 'thank you (man)', 'ó'], ['P', 'p', 'name: «pê» (like «pay»)', '/pe/', 'pão', 'bread', 'pê'], ['Q', 'q', 'name: «quê» (like «kay»); always followed by u', '/ke/', 'queijo', 'cheese', 'quê'],
-          ['R', 'r', 'name: «erre» (EH-hee, open e)', '/ˈɛʁi/', 'rua', 'street', 'érre'], ['S', 's', 'name: «esse» (EH-see, open e)', '/ˈɛsi/', 'sol', 'sun', 'ésse'], ['T', 't', 'name: «tê» (like «tay»)', '/te/', 'tarde', 'afternoon', 'tê'],
-          ['U', 'u', 'name: «u» (like «oo»)', '/u/', 'uva', 'grape', 'u'], ['V', 'v', 'name: «vê» (like «vay»)', '/ve/', 'vinho', 'wine', 'vê'],
-        ]],
-        ['Part 4 — W, X, Y, Z', [
-          ['W', 'w', 'name: «dáblio» (DAH-blee-oo); foreign words', '/ˈdablju/', 'web', 'web', 'dáblio'], ['X', 'x', 'name: «xis» (like «sheess»)', '/ʃis/', 'xícara', 'cup', 'xis'],
+          ['R', 'r', 'name: «erre» (EH-hee, open e)', '/ˈɛʁi/', 'rua', 'street', 'érre'], ['W', 'w', 'name: «dáblio» (DAH-blee-oo); foreign words', '/ˈdablju/', 'web', 'web', 'dáblio'], ['X', 'x', 'name: «xis» (like «sheess»)', '/ʃis/', 'xícara', 'cup', 'xis'],
           ['Y', 'y', 'name: «ípsilon» (EEP-see-lon); foreign words', '/ˈipsilõ/', 'yoga', 'yoga', 'ípsilon'], ['Z', 'z', 'name: «zê» (like «zay»)', '/ze/', 'zero', 'zero', 'zê'],
         ]],
       ]),
-      gramatica(8, 'Spelling out loud and the accented letters', "STEP 1: in Brazil people spell names constantly: on the phone, at the bank, at a hotel, for a delivery. You say the letter names above, in order. STEP 2: a few letters have a different name from English: «e» is «é», «g» is «gê» (ZHAY), «h» is «agá», «j» is «jota», «r» is «erre», «x» is «xis» and «y» is «ípsilon». STEP 3: Portuguese also writes letters with marks, and each mark has a job: «á é í ó ú» show the stressed syllable; «â ê ô» show the stressed syllable and a closed sound; «ã õ» show a nasal vowel; «à» appears only in a contraction (you will see it later); «ç» (cê cedilha) sounds like «s» and only appears before a, o, u: «açaí», «coração», «açúcar». STEP 4: to give your e-mail you say «arroba» for @ and «ponto» for the dot: «ana ponto silva arroba exemplo ponto com».", {
+      exercicios(8, [
+        ouvir('Bom dia', ['Bom dia', 'Boa tarde', 'Boa noite'], 'Bom dia', 'Listen for «bom» and the «dj» sound in «dia».'),
+        ouvir('Tudo bem?', ['Tudo bem?', 'Até logo', 'Com licença'], 'Tudo bem?', '«Tudo bem?» is the everyday way to ask how someone is.'),
+        ouvir('Obrigada', ['Obrigada', 'Obrigado', 'De nada'], 'Obrigada', 'The final «-a» shows a woman is thanking someone.'),
+        ouvir('De nada', ['De nada', 'Por favor', 'Desculpe'], 'De nada', '«De nada» is the standard reply when someone thanks you.'),
+        mc('It is 8 p.m. and you arrive at a restaurant in São Paulo. What do you say?', ['Boa noite!', 'Boa tarde!', 'Bom dia!'], 'Boa noite!', 'In Portuguese, «boa noite» works both when arriving and when leaving after dark.'),
+        mc('Which phrase correctly pairs gender with «dia»?', ['Bom dia', 'Boa dia', 'Boms dia'], 'Bom dia', '«Dia» is masculine, so it takes «bom»: «bom dia». «Tarde» and «noite» take «boa».'),
+        mc('What is the name of the letter «G» in Brazilian Portuguese?', ['gê', 'jota', 'agá'], 'gê', 'Watch out: in Portuguese «G» is «gê» (like zhay), while «J» is «jota».'),
+        mc('Which phrase means «excuse me» when passing by or entering a room?', ['com licença', 'de nada', 'até amanhã'], 'com licença', '«Com licença» asks permission to pass or enter; «desculpe» apologizes.'),
+        lacuna('___ tarde! (afternoon greeting)', ['Boa', 'Bom', 'Bem'], 'Boa', '«Tarde» is feminine: «boa tarde».'),
+        lacuna('Um café, por ___. (please)', ['favor', 'nada', 'bem'], 'favor', '«Por favor» means «please».'),
+        ordem('Put in order: «Tudo bem, obrigado.»', ['Tudo', 'bem,', 'obrigado.'], 'Tudo bem, obrigado.', 'Usual greeting answer followed by thank you.'),
+        livre('Write in Portuguese: Good morning! How are you? Fine, thank you (said by a woman). Bye!', 'Bom dia! Tudo bem? Tudo bem, obrigada. Tchau!'),
+      ]),
+      producao(3, 'Greet an imaginary café attendant in three ways aloud: «Oi, tudo bem?», «Bom dia, um café, por favor.», and «Obrigado / Obrigada, tchau!»'),
+    ]),
+    sessao('S2', 'The Portuguese alphabet & everyday spelling', [
+      alfabeto(5, [
+        ['Part 2 — Consonants and vowels close to English (B–V)', [
+          ['B', 'b', 'name: «bê» (like «bay»)', '/be/', 'bom', 'good', 'bê'], ['C', 'c', 'name: «cê» (like «say»)', '/se/', 'casa', 'house', 'cê'],
+          ['D', 'd', 'name: «dê» (like «day»)', '/de/', 'dia', 'day', 'dê'], ['F', 'f', 'name: «efe» (EH-fee, open e)', '/ˈɛfi/', 'família', 'family', 'éfe'],
+          ['K', 'k', 'name: «cá» (kah); only in foreign words and abbreviations', '/ka/', 'kiwi', 'kiwi', 'cá'], ['L', 'l', 'name: «ele» (EH-lee, open e)', '/ˈɛli/', 'livro', 'book', 'éle'],
+          ['M', 'm', 'name: «eme» (EH~-mee)', '/ˈẽmi/', 'mãe', 'mother', 'ême'], ['N', 'n', 'name: «ene» (EH-nee)', '/ˈɛni/', 'nome', 'name', 'ene'],
+          ['O', 'o', 'name: «ó» (like «aw»)', '/ɔ/', 'obrigado', 'thank you (man)', 'ó'], ['P', 'p', 'name: «pê» (like «pay»)', '/pe/', 'pão', 'bread', 'pê'],
+          ['Q', 'q', 'name: «quê» (like «kay»); always followed by u', '/ke/', 'queijo', 'cheese', 'quê'], ['S', 's', 'name: «esse» (EH-see, open e)', '/ˈɛsi/', 'sol', 'sun', 'ésse'],
+          ['T', 't', 'name: «tê» (like «tay»)', '/te/', 'tarde', 'afternoon', 'tê'], ['U', 'u', 'name: «u» (like «oo»)', '/u/', 'uva', 'grape', 'u'],
+          ['V', 'v', 'name: «vê» (like «vay»)', '/ve/', 'vinho', 'wine', 'vê'],
+        ]],
+      ]),
+      gramatica(6, 'Spelling out loud and the accented letters', "STEP 1: in Brazil people spell names constantly: on the phone, at the bank, at a hotel, for a delivery. You say the letter names in order. STEP 2: watch the letters whose names differ most from English: «e» is «é», «g» is «gê» (ZHAY), «h» is «agá», «j» is «jota», «r» is «erre», «x» is «xis» and «y» is «ípsilon». STEP 3: Portuguese also writes letters with marks, and each mark has a clear job: «á é í ó ú» mark open stressed vowels; «â ê ô» mark closed stressed vowels; «ã õ» show nasal vowels; «ç» (cê cedilha) sounds like «s» before a, o, u: «açaí», «coração», «açúcar». STEP 4: to give your e-mail aloud in Brazil, say «arroba» for @ and «ponto» for the dot: «ana ponto silva arroba exemplo ponto com».", {
         tag: 'Pronunciation',
-        comparacao: "English spelling often hides the sound; Portuguese spelling is far more regular. Once you know the rules (next sessions), you can read almost any word aloud correctly. Mind the letter names, which you will hear all the time: «g» is not «gee», «e» is not «ee», «i» is not «eye».",
+        comparacao: "English spelling often hides the sound; Portuguese spelling is far more regular. Once you know the marks, you can read new words aloud accurately. Keep letter names straight: «g» is «gê», «e» is «é», «i» is «i» (ee).",
         tabela: [
           { letter: 'ç', name: 'cê cedilha', sound: 's', example: 'açaí, coração' },
           { letter: 'ã, õ', name: 'a til, o til', sound: 'nasal vowel', example: 'mãe, pão, limões' },
@@ -66,67 +78,111 @@ export default aula({
           { letter: 'â ê ô', name: 'acento circunflexo', sound: 'stress, closed vowel', example: 'você, avô, bebê' },
           { letter: '@ and .', name: 'arroba, ponto', sound: 'e-mail address', example: 'ana.silva@exemplo.com' },
         ],
-        erros: [['saying «jee» for the letter g', 'gê', 'The Portuguese «g» is named «zhay»: «gê».'], ['reading «h» as in «hotel» in English', '(silent)', '«Hotel» and «hoje» start with a silent h. Say «oh-TEH-oo» and «OH-zhee».'], ['saying «ee» for the letter e', 'é', 'The name of the letter e is «é» (eh).']],
+        erros: [
+          ['saying «jee» for the letter g', 'gê', 'The Portuguese «g» is named «zhay»: «gê».'],
+          ['reading «h» as in «hotel» in English', '(silent)', '«Hotel» and «hoje» start with a silent h. Say «oh-TEH-oo» and «OH-zhee».', 'hotel'],
+          ['saying «ee» for the letter e', 'é', 'The name of the letter e is «é» (eh). «Ee» is the letter «i».'],
+        ],
       }),
-      producao(8, 'Spell your first name and your last name aloud with the Portuguese letter names. Then spell the word «Brasil» (bê, erre, á, esse, i, ele). Finish with: «Meu nome é… (your name). Obrigado/Obrigada.»'),
+      exercicios(11, [
+        ouvir('gê', ['gê', 'jota', 'cê'], 'gê', '«Gê» is the name of the letter G in Portuguese.'),
+        ouvir('é', ['é', 'i', 'á'], 'é', 'The letter E is named «é» (eh), not «ee».'),
+        ouvir('hotel', ['hotel', 'pão', 'sol'], 'hotel', 'In Portuguese, the initial «h» is silent and the final «l» sounds like «oo».'),
+        ouvir('pão', ['pão', 'bom', 'queijo'], 'pão', 'Hear the nasal «ão» mark over the «a».'),
+        mc('How do you pronounce the «h» at the start of «hotel» and «hoje» in Portuguese?', ['It is completely silent', 'With an English «h» puff', 'Like a rolling r'], 'It is completely silent', 'Initial «h» in Portuguese is always silent.'),
+        mc('What sound does «ç» (cê cedilha) always make in words like «açaí» and «coração»?', ['s', 'k', 'tch'], 's', '«Ç» always sounds like «s» before a, o, or u.'),
+        mc('When reading an e-mail address aloud in Brazil, what word is used for «@»?', ['arroba', 'ponto', 'til'], 'arroba', '«Arroba» is «@» and «ponto» is the dot.'),
+        mc('Which mark indicates a nasal vowel in Portuguese spelling?', ['ã, õ', 'á, ó', 'ê, ô'], 'ã, õ', 'The tilde («til») indicates nasality.'),
+        lacuna('The name of the letter H in Portuguese is ___.', ['agá', 'jota', 'xis'], 'agá', '«H» is «agá». «J» is «jota» and «X» is «xis».'),
+        lacuna('In Portuguese, «ê» with a circumflex marks a stressed ___ vowel.', ['closed', 'silent', 'nasal'], 'closed', 'Circumflex marks a closed stressed vowel, as in «você».'),
+        ditado('hotel', 'Write: hotel. Remember the silent initial «h».'),
+        livre('Write how you would say the word «açaí» aloud if someone asks which special letter it uses.', 'cê cedilha (ç) e acento agudo no í (í).', 'Recognizing «ç» and accent marks lets you read unfamiliar Brazilian menus and street signs right away.'),
+      ]),
+      producao(5, 'Spell your first name and last name aloud with the Portuguese letter names. Then spell «Brasil» (bê, erre, á, esse, i, ele) and finish with: «Meu nome é… Obrigado/Obrigada.»'),
+      revisao(3, 'Say aloud from memory the Portuguese names of the tricky letters: E, G, H, I, J, R, X.'),
     ]),
     sessao('S3', 'Vowels, nasal sounds and stress', [
-      revisao(3, 'Spell your name again, then spell «obrigado», «tchau» and «bom dia» with the Portuguese letter names.'),
-      palavras(5, [
+      palavras(4, [
         ['mãe', 'MAH~ee', 'mother', ''], ['pão', 'POW~', 'bread', ''], ['bom', 'BOH~', 'good', ''], ['sim', 'SEE~', 'yes', ''],
         ['não', 'NOW~', 'no', ''], ['limão', 'lee-MOW~', 'lemon, lime', ''], ['coração', 'koh-rah-SOW~', 'heart', ''], ['café', 'kah-FEH', 'coffee', ''],
         ['rua', 'HOO-ah', 'street', ''], ['carro', 'KAH-hoo', 'car', ''], ['caro', 'KAH-roo', 'expensive; dear', ''], ['filho', 'FEE-lyoo', 'son', ''],
         ['nenhum', 'neh-NYOO~', 'none, not any', ''], ['dia', 'DJEE-ah', 'day', ''], ['noite', 'NOY-tchee', 'night', ''], ['Brasil', 'brah-ZEE-oo', 'Brazil', ''],
         ['hoje', 'OH-zhee', 'today', ''], ['xícara', 'SHEE-kah-rah', 'cup', ''],
       ]),
-      gramatica(9, 'The nasal vowels and where the stress falls', "STEP 1: Portuguese has five oral vowels (a, e, i, o, u), pronounced clearly and without the English «glide»: «a» as in «father», «i» as in «see». STEP 2: the vowels also come in a nasal version. The air goes through the nose and the vowel gets a «nasal» color, without a clear «n» or «m» sound afterwards. You write them with a tilde («ã», «õ») or with «m» or «n» after the vowel: «mãe, pão, bom, sim, bem, um, onde». STEP 3: stress. If a word has an accent mark, stress that syllable: «café, você, último». Without a mark, the stress is on the last syllable when the word ends in «r, l, z, i, u» or in «im, om, um, ã, ão»: «falar, Brasil, feliz, aqui, jardim, irmã». In all other words it is on the second to last syllable, including words in «-em» and «-ens»: «casa, amigo, obrigado, tarde, homem, viagem». STEP 4: unstressed vowels at the end of a word are weak: the final «e» sounds like a short «ee» («noite» = NOY-tchee) and the final «o» sounds like «oo» («obrigado» ends in «doo»).", {
+      gramatica(6, 'The nasal vowels and where the stress falls', "STEP 1: Portuguese has five oral vowels (a, e, i, o, u), spoken clearly without an English «glide». STEP 2: they also come in a nasal version. Air goes through the nose without adding a clear «n» or «m» consonant afterwards. Look for «ã», «õ» or «m/n» closing a syllable: «mãe, pão, bom, sim, bem, um, onde». STEP 3: if a word has an accent mark, stress that syllable: «café, você, último». Without a mark, stress the last syllable when ending in «r, l, z, i, u» or «im, om, um, ã, ão» («Brasil, aqui, irmã»); in all other words stress the second-to-last syllable («casa, obrigado, tarde, homem»). STEP 4: final unstressed «e» sounds like «ee» («noite» = NOY-tchee) and final «o» sounds like «oo» («obrigado» ends in «doo»).", {
         tag: 'Pronunciation',
-        comparacao: "English has nasal vowels only as a side effect of an «n» or «m» in words like «sing» or «can't». Portuguese uses them to tell words apart: «pão» (bread) is not «pau» (stick), «mão» (hand) is not «mau» (bad), «lã» (wool) is not «lá» (there). Do not add an «n» sound at the end of «bom», «sim» and «não»: just nasalize the vowel.",
+        comparacao: "English nasalizes vowels slightly before n/m, whereas Portuguese uses nasalization to distinguish words: «pão» (bread) is not «pau» (stick), «mão» (hand) is not «mau» (bad). Do not close «bom, sim, não» with your lips or tongue.",
         tabela: [
-          { spelling: 'ã, õ', how_to_say: 'nasal vowel (the tilde is the nasal mark)', examples: 'maçã, limões, mãe' },
-          { spelling: 'ão', how_to_say: 'a nasal «ow»', examples: 'pão, coração, não' },
-          { spelling: 'vowel + m or n (before a consonant) or final m', how_to_say: 'nasal vowel', examples: 'bom, sim, um, onde, tempo' },
-          { spelling: 'final e', how_to_say: 'weak «ee»', examples: 'noite, tarde, desculpe' },
-          { spelling: 'final o', how_to_say: 'weak «oo»', examples: 'tudo, obrigado, logo' },
+          { spelling: 'ã, õ', how_to_say: 'nasal vowel (tilde = nasal mark)', examples: 'maçã, limões, mãe' },
+          { spelling: 'ão', how_to_say: 'nasal «ow»', examples: 'pão, coração, não' },
+          { spelling: 'vowel + m or n (syllable end)', how_to_say: 'nasal vowel without closing consonant', examples: 'bom, sim, um, onde' },
+          { spelling: 'final unstressed e / o', how_to_say: 'weak «ee» / «oo»', examples: 'noite, tarde / tudo, obrigado' },
         ],
-        erros: [['saying «NOW-n» or «NOWN» for «não»', 'NOW~', 'Nasalize the vowel; no clear «n» at the end.'], ['saying «POW-oh» for «pão»', 'POW~', 'The word has one syllable.'], ['saying «BOHM» for «bom» with a clear «m»', 'BOH~', 'Close the vowel with the nose, not with the lips.']],
+        erros: [
+          ['saying «NOW-n» for «não»', 'NOW~', 'Nasalize the vowel; no clear «n» at the end.', 'não'],
+          ['saying «POW-oh» for «pão»', 'POW~', 'The word has one syllable.', 'pão'],
+          ['saying «BOHM» for «bom» with closed lips', 'BOH~', 'Close the vowel through the nose, not with the lips.', 'bom'],
+        ],
       }),
-      gramatica(9, 'Consonants: r, lh, nh, t and d before i, final l, j and x', "STEP 1: the letter «r» has two sounds. At the beginning of a word, after «n», «l» or «s», and when it is written «rr», it is an «h»-like sound, a little rough in some regions: «rua» (HOO-ah), «carro» (KAH-hoo). Between vowels, it is a quick tap, like the «tt» in American «butter»: «caro» (KAH-roo), «hora» (OH-rah). STEP 2: «lh» sounds like «ly» («filho»), «nh» like «ny» («nenhum», «amanhã»). STEP 3: in most of Brazil «t» before «i» and «d» before «i» become «tch» and «dj»: «tia» (TCHEE-ah), «dia» (DJEE-ah), «noite» (NOY-tchee), «grande» (GRAH~-djee). The same happens before a final unstressed «e» that sounds like «i». STEP 4: a final «l» sounds like «oo»: «Brasil» (brah-ZEE-oo), «hotel» (oh-TEH-oo). STEP 5: «j» and «g» before «e» or «i» are «zh» as in «measure»: «hoje», «gente». «x» and «ch» are «sh»: «xícara», «chá». «s» between vowels is «z»: «casa» (KAH-zah). «c» before e or i is «s»: «cedo».", {
+      gramatica(6, 'Consonants: r, lh, nh, t and d before i, final l, j and x', "STEP 1: initial «r», «rr», and «r» after n/l/s sound like an English «h» (a bit throaty): «rua» (HOO-ah), «carro» (KAH-hoo). Between two vowels, a single «r» is a quick tap like American «butter»: «caro» (KAH-roo). STEP 2: «lh» sounds like «ly» («filho»), «nh» like «ny» («nenhum», «amanhã»). STEP 3: in most of Brazil, «t» and «d» before «i» (or final «-te/-de» sounding like «i») become «tch» and «dj»: «tia» (TCHEE-ah), «dia» (DJEE-ah), «noite» (NOY-tchee). STEP 4: final «l» sounds like «oo»: «Brasil» (brah-ZEE-oo), «hotel» (oh-TEH-oo). STEP 5: «j» and «g» before e/i sound like «zh» in «measure» («hoje»); «ch» and «x» sound like «sh» («xícara»); single «s» between vowels sounds like «z» («casa»).", {
         tag: 'Pronunciation',
-        comparacao: "You already make most of these sounds in English: «zh» in «measure», «sh», the tap in «butter», the «tch» in «church». The surprises are the rough «h» for the «r», the «dj» and «tch» before «i», and the «oo» at the end of «Brasil». These are not regional accents: you will hear them in São Paulo, Rio, Belo Horizonte and Salvador.",
+        comparacao: "You already have «zh» (measure), «sh», the «butter» tap, and «tch» in English. The new habits are the «h»-like initial r/rr, «dj/tch» before «i», and the final «-l» turning into «oo» in «Brasil» and «hotel».",
         tabela: [
           { spelling: 'r at the start, rr', sound: 'h-like', example: 'rua, carro, Rio' },
           { spelling: 'r between vowels', sound: 'quick tap', example: 'caro, hora, obrigado' },
-          { spelling: 'lh', sound: 'ly', example: 'filho, trabalho, olho' },
-          { spelling: 'nh', sound: 'ny', example: 'amanhã, nenhum, vinho' },
-          { spelling: 'ti, di (and final -te, -de as «i»)', sound: 'tchi, dji', example: 'tia, dia, noite, grande' },
+          { spelling: 'lh / nh', sound: 'ly / ny', example: 'filho / amanhã, nenhum' },
+          { spelling: 'ti, di (or final -te, -de)', sound: 'tchi, dji', example: 'tia, dia, noite, grande' },
           { spelling: 'final l', sound: 'oo', example: 'Brasil, hotel, total' },
-          { spelling: 'j; g before e, i', sound: 'zh', example: 'hoje, gente, gelado' },
-          { spelling: 'x, ch', sound: 'sh', example: 'xícara, chá, chuva' },
-          { spelling: 's between vowels', sound: 'z', example: 'casa, mesa, rosa' },
+          { spelling: 'j; g before e, i / x, ch / s between vowels', sound: 'zh / sh / z', example: 'hoje / xícara / casa' },
         ],
-        erros: [['saying «ROO-ah» with an English «r» for «rua»', 'HOO-ah', 'The initial «r» is closer to an English «h».'], ['saying «FEE-lee-oh» for «filho»', 'FEE-lyoo', '«lh» is one sound, «ly».'], ['saying «brah-ZEEL» with a clear «l» for «Brasil»', 'brah-ZEE-oo', 'The final «l» sounds like «oo».']],
+        erros: [
+          ['saying «ROO-ah» with English «r» for «rua»', 'HOO-ah', 'Initial «r» sounds like English «h».', 'rua'],
+          ['saying «FEE-lee-oh» for «filho»', 'FEE-lyoo', '«lh» is one sound, «ly».', 'filho'],
+          ['saying «brah-ZEEL» with a clear «l» for «Brasil»', 'brah-ZEE-oo', 'Final «l» sounds like «oo».', 'Brasil'],
+        ],
       }),
-      producao(4, 'Read aloud, slowly: «A rua é grande. O filho de Marina trabalha hoje no hotel. A xícara é cara.» Check the «r», the «lh», the «dj» in «grande» and the final «l» in «hotel».'),
+      exercicios(9, [
+        ouvir('pão', ['pão', 'rua', 'filho'], 'pão', 'Notice the single-syllable nasal «ão».'),
+        ouvir('filho', ['filho', 'rua', 'Brasil'], 'filho', 'The digraph «lh» sounds like «ly» in one glide.'),
+        ouvir('Brasil', ['Brasil', 'café', 'hoje'], 'Brasil', 'Notice that final «-l» becomes «oo», never a hard English «l».'),
+        ouvir('rua', ['rua', 'caro', 'noite'], 'rua', 'Initial «r» sounds close to an English «h».'),
+        mc('Why are «carro» (car) and «caro» (expensive) different words in Portuguese?', ['«rr» is an h-like sound; single «r» between vowels is a quick tap', '«carro» is stressed on the last syllable', 'There is no difference in speech'], '«rr» is an h-like sound; single «r» between vowels is a quick tap', 'Single «r» vs «rr» changes the sound and the word completely.'),
+        mc('How does «dia» sound in most of Brazil?', ['DJEE-ah', 'DEE-ah', 'TCHEE-ah'], 'DJEE-ah', '«d» before «i» usually palatalizes to «dj».'),
+        mc('Which word ends with an «oo» sound even though it is written with «-l»?', ['Brasil', 'café', 'mãe'], 'Brasil', 'Final «-l» turns into «oo» across Brazil: «brah-ZEE-oo».'),
+        mc('Without an accent mark, which syllable is stressed in «obrigado»?', ['ga', 'o', 'do'], 'ga', 'Words ending in «-o» without an accent mark take stress on the second-to-last syllable.'),
+        lacuna('In «amanhã», the digraph «nh» sounds like ___.', ['ny', 'ly', 'sh'], 'ny', '«nh» = «ny» (like «canyon»); «lh» = «ly».'),
+        lacuna('In «noite», the final unstressed «-te» sounds like ___.', ['tchee', 'djee', 'teh'], 'tchee', 'Final weak «e» sounds like «i», turning «te» into «tchee».'),
+        ditado('não', 'Write: não. One syllable with the nasal tilde over «a».'),
+        livre('Write two Portuguese words you learned today that show two different sounds of «r» or «lh/nh».', 'rua e caro; filho e nenhum', 'Noticing «r» vs «rr» and «lh/nh» makes unfamiliar words predictable on first sight.'),
+      ]),
+      producao(3, 'Read aloud slowly: «A rua é grande. O filho de Marina trabalha hoje no hotel. A xícara é cara.» Focus on initial «r», «lh», «dj» in «grande» and the final «l» in «hotel».'),
+      revisao(2, 'Say aloud without looking: «não, pão, mãe, rua, carro, caro, filho, dia, Brasil».'),
     ]),
     sessao('S4', 'Review and practice of lesson 1', [
-      revisao(5, 'Say three greetings, thank someone, spell your name, and read aloud: «não, pão, mãe, rua, carro, filho, dia, Brasil».'),
       exercicios(20, [
-        ouvir('Bom dia', ['Bom dia', 'Boa tarde', 'Boa noite'], 'Bom dia', 'Listen to the nasal «bom» and the «dj» in «dia».'), ouvir('Boa noite', ['Boa noite', 'Bom dia', 'Boa tarde'], 'Boa noite', 'The final «te» sounds like «tchee».'), ouvir('Tudo bem?', ['Tudo bem?', 'Tudo bom?', 'Tudo mal?'], 'Tudo bem?', 'The nasal «bem» ends the question.'), ouvir('Obrigada', ['Obrigada', 'Obrigado', 'De nada'], 'Obrigada', 'A woman says «obrigada».'),
-        ouvir('pão', ['pão', 'pau', 'mão'], 'pão', 'Nasal «ão»: one syllable.'), ouvir('filho', ['filho', 'fio', 'filha'], 'filho', 'The «lh» sounds like «ly».'), ouvir('Brasil', ['Brasil', 'Brasa', 'Brasília'], 'Brasil', 'The final «l» sounds like «oo».'),
-        ditado('Boa tarde', 'Write: Boa tarde.'), ditado('Tudo bem', 'Write: Tudo bem.'), ditado('Até logo', 'Write: Até logo.'),
+        ouvir('Bom dia', ['Bom dia', 'Boa tarde', 'Boa noite'], 'Bom dia', 'Listen to the nasal «bom» and the «dj» in «dia».'),
+        ouvir('Boa noite', ['Boa noite', 'Bom dia', 'Boa tarde'], 'Boa noite', 'The final «te» sounds like «tchee».'),
+        ouvir('Tudo bem?', ['Tudo bem?', 'Tudo bom?', 'Tudo mal?'], 'Tudo bem?', 'The nasal «bem» ends the question.'),
+        ouvir('Obrigada', ['Obrigada', 'Obrigado', 'De nada'], 'Obrigada', 'A woman says «obrigada».'),
+        ouvir('pão', ['pão', 'pau', 'mão'], 'pão', 'Nasal «ão»: one syllable.'),
+        ouvir('filho', ['filho', 'fio', 'filha'], 'filho', 'The «lh» sounds like «ly».'),
+        ouvir('Brasil', ['Brasil', 'Brasa', 'Brasília'], 'Brasil', 'The final «l» sounds like «oo».'),
+        ditado('Boa tarde', 'Write: Boa tarde.'),
+        ditado('Tudo bem', 'Write: Tudo bem.'),
+        ditado('Até logo', 'Write: Até logo.'),
         mc('You arrive at a shop at 3 p.m. What do you say?', ['Boa tarde', 'Bom dia', 'Boa noite'], 'Boa tarde', '«Boa tarde» is used from noon until dusk.'),
         mc('A woman thanks someone. What does she say?', ['Obrigada', 'Obrigado', 'Obrigadas'], 'Obrigada', 'The ending follows the person who speaks.'),
         mc('Which word means «please»?', ['por favor', 'de nada', 'desculpe'], 'por favor', '«De nada» is «you\'re welcome» and «desculpe» is «sorry».'),
         mc('What is the name of the letter «g» in Portuguese?', ['gê', 'jota', 'agá'], 'gê', '«Gê» sounds like «zhay».'),
         mc('Which sound does the final «l» of «Brasil» make?', ['oo', 'l as in English', 'silent'], 'oo', 'The final «l» sounds like «oo».'),
-        mc('Which is the stressed syllable in «obrigado»?', ['ga', 'o', 'do'], 'ga', 'Without an accent mark, words ending in a vowel are stressed on the second to last syllable.'),
-        lacuna('___ dia! (good, with dia)', ['Bom', 'Boa', 'Bem'], 'Bom', '«Dia» is masculine: «bom dia».'), lacuna('___ noite! (good, with noite)', ['Boa', 'Bom', 'Bem'], 'Boa', '«Noite» is feminine: «boa noite».'),
-        lacuna('Tudo ___ , e você?', ['bem', 'bom', 'boa'], 'bem', 'The fixed answer is «tudo bem».'), lacuna('A woman says: ___ !', ['Obrigada', 'Obrigado', 'Obrigados'], 'Obrigada', 'A woman thanks with «obrigada».'),
-        ordem('Put in order: «Tudo bem, e você?»', ['Tudo', 'bem,', 'e', 'você?'], 'Tudo bem, e você?', 'The usual answer plus a question back.'), ordem('Put in order: «Até logo!»', ['Até', 'logo!'], 'Até logo!', 'A set phrase for «see you soon».'),
+        lacuna('___ dia! (good, with dia)', ['Bom', 'Boa', 'Bem'], 'Bom', '«Dia» is masculine: «bom dia».'),
+        lacuna('___ noite! (good, with noite)', ['Boa', 'Bom', 'Bem'], 'Boa', '«Noite» is feminine: «boa noite».'),
+        lacuna('Tudo ___, e você?', ['bem', 'bom', 'boa'], 'bem', 'The fixed answer is «tudo bem».'),
+        ordem('Put in order: «Tudo bem, e você?»', ['Tudo', 'bem,', 'e', 'você?'], 'Tudo bem, e você?', 'The usual answer plus a question back.'),
         livre('Write in Portuguese: Good morning! How are you? Thank you. Bye.', 'Bom dia! Tudo bem? Obrigado. Tchau.'),
       ]),
-      producao(5, 'Have a short conversation with an imaginary person: greet them, ask «tudo bem?», answer, thank them and say goodbye. Spell your name at the end.'),
+      producao(5, 'Have a short café conversation aloud: greet the attendant, ask «tudo bem?», order «um café, por favor», thank them, say goodbye, and spell your first name with Portuguese letter names.'),
+      revisao(5, 'Lesson 1 milestone: you can now greet by time of day, use «obrigado/obrigada», spell names in Portuguese, and read nasal vowels, «lh/nh», «r/rr», «ti/di», and final «-l». Next lesson: pronouns, «ser», and adjectives.'),
     ]),
   ],
 });

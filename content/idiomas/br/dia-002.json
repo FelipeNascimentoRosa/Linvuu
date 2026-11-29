@@ -4,7 +4,7 @@
   "fase": 1,
   "nivel": "a1",
   "status": "publicada",
-  "titulo": "Sounds, alphabet and greetings: The Portuguese alphabet",
+  "titulo": "Sounds, alphabet and greetings: The Portuguese alphabet & everyday spelling",
   "objetivo": "Aula 1, sessão 2 de 4 · 30 min",
   "aula": {
     "numero": 1,
@@ -16,25 +16,16 @@
   },
   "sessao": {
     "sessao": "S2",
-    "titulo": "The Portuguese alphabet",
+    "titulo": "The Portuguese alphabet & everyday spelling",
     "duracaoMin": 30,
     "blocos": [
       {
         "tipo": "alfabeto",
-        "min": 10,
+        "min": 5,
         "grupos": [
           {
-            "nome": "Part 1 — A to G",
+            "nome": "Part 2 — Consonants and vowels close to English (B–V)",
             "letras": [
-              {
-                "maiuscula": "A",
-                "minuscula": "a",
-                "som": "name: «á» (like «ah»)",
-                "ipa": "/a/",
-                "exemplo": "amigo",
-                "exemploPt": "friend",
-                "nome": "á"
-              },
               {
                 "maiuscula": "B",
                 "minuscula": "b",
@@ -63,15 +54,6 @@
                 "nome": "dê"
               },
               {
-                "maiuscula": "E",
-                "minuscula": "e",
-                "som": "name: «é» (like «eh»)",
-                "ipa": "/ɛ/",
-                "exemplo": "escola",
-                "exemploPt": "school",
-                "nome": "é"
-              },
-              {
                 "maiuscula": "F",
                 "minuscula": "f",
                 "som": "name: «efe» (EH-fee, open e)",
@@ -79,47 +61,6 @@
                 "exemplo": "família",
                 "exemploPt": "family",
                 "nome": "éfe"
-              },
-              {
-                "maiuscula": "G",
-                "minuscula": "g",
-                "som": "name: «gê» (like «zhay»)",
-                "ipa": "/ʒe/",
-                "exemplo": "gato",
-                "exemploPt": "cat",
-                "nome": "gê"
-              }
-            ]
-          },
-          {
-            "nome": "Part 2 — H to N",
-            "letras": [
-              {
-                "maiuscula": "H",
-                "minuscula": "h",
-                "som": "name: «agá» (ah-GAH); the letter is silent",
-                "ipa": "/aˈga/",
-                "exemplo": "hotel",
-                "exemploPt": "hotel",
-                "nome": "agá"
-              },
-              {
-                "maiuscula": "I",
-                "minuscula": "i",
-                "som": "name: «i» (like «ee»)",
-                "ipa": "/i/",
-                "exemplo": "ilha",
-                "exemploPt": "island",
-                "nome": "i"
-              },
-              {
-                "maiuscula": "J",
-                "minuscula": "j",
-                "som": "name: «jota» (ZHOH-tah)",
-                "ipa": "/ˈʒɔta/",
-                "exemplo": "janeiro",
-                "exemploPt": "January",
-                "nome": "jota"
               },
               {
                 "maiuscula": "K",
@@ -156,12 +97,7 @@
                 "exemplo": "nome",
                 "exemploPt": "name",
                 "nome": "ene"
-              }
-            ]
-          },
-          {
-            "nome": "Part 3 — O to V",
-            "letras": [
+              },
               {
                 "maiuscula": "O",
                 "minuscula": "o",
@@ -188,15 +124,6 @@
                 "exemplo": "queijo",
                 "exemploPt": "cheese",
                 "nome": "quê"
-              },
-              {
-                "maiuscula": "R",
-                "minuscula": "r",
-                "som": "name: «erre» (EH-hee, open e)",
-                "ipa": "/ˈɛʁi/",
-                "exemplo": "rua",
-                "exemploPt": "street",
-                "nome": "érre"
               },
               {
                 "maiuscula": "S",
@@ -235,56 +162,15 @@
                 "nome": "vê"
               }
             ]
-          },
-          {
-            "nome": "Part 4 — W, X, Y, Z",
-            "letras": [
-              {
-                "maiuscula": "W",
-                "minuscula": "w",
-                "som": "name: «dáblio» (DAH-blee-oo); foreign words",
-                "ipa": "/ˈdablju/",
-                "exemplo": "web",
-                "exemploPt": "web",
-                "nome": "dáblio"
-              },
-              {
-                "maiuscula": "X",
-                "minuscula": "x",
-                "som": "name: «xis» (like «sheess»)",
-                "ipa": "/ʃis/",
-                "exemplo": "xícara",
-                "exemploPt": "cup",
-                "nome": "xis"
-              },
-              {
-                "maiuscula": "Y",
-                "minuscula": "y",
-                "som": "name: «ípsilon» (EEP-see-lon); foreign words",
-                "ipa": "/ˈipsilõ/",
-                "exemplo": "yoga",
-                "exemploPt": "yoga",
-                "nome": "ípsilon"
-              },
-              {
-                "maiuscula": "Z",
-                "minuscula": "z",
-                "som": "name: «zê» (like «zay»)",
-                "ipa": "/ze/",
-                "exemplo": "zero",
-                "exemploPt": "zero",
-                "nome": "zê"
-              }
-            ]
           }
         ]
       },
       {
         "tipo": "gramatica",
-        "min": 8,
+        "min": 6,
         "titulo": "Spelling out loud and the accented letters",
-        "explicacao": "STEP 1: in Brazil people spell names constantly: on the phone, at the bank, at a hotel, for a delivery. You say the letter names above, in order. STEP 2: a few letters have a different name from English: «e» is «é», «g» is «gê» (ZHAY), «h» is «agá», «j» is «jota», «r» is «erre», «x» is «xis» and «y» is «ípsilon». STEP 3: Portuguese also writes letters with marks, and each mark has a job: «á é í ó ú» show the stressed syllable; «â ê ô» show the stressed syllable and a closed sound; «ã õ» show a nasal vowel; «à» appears only in a contraction (you will see it later); «ç» (cê cedilha) sounds like «s» and only appears before a, o, u: «açaí», «coração», «açúcar». STEP 4: to give your e-mail you say «arroba» for @ and «ponto» for the dot: «ana ponto silva arroba exemplo ponto com».",
-        "comparacao": "English spelling often hides the sound; Portuguese spelling is far more regular. Once you know the rules (next sessions), you can read almost any word aloud correctly. Mind the letter names, which you will hear all the time: «g» is not «gee», «e» is not «ee», «i» is not «eye».",
+        "explicacao": "STEP 1: in Brazil people spell names constantly: on the phone, at the bank, at a hotel, for a delivery. You say the letter names in order. STEP 2: watch the letters whose names differ most from English: «e» is «é», «g» is «gê» (ZHAY), «h» is «agá», «j» is «jota», «r» is «erre», «x» is «xis» and «y» is «ípsilon». STEP 3: Portuguese also writes letters with marks, and each mark has a clear job: «á é í ó ú» mark open stressed vowels; «â ê ô» mark closed stressed vowels; «ã õ» show nasal vowels; «ç» (cê cedilha) sounds like «s» before a, o, u: «açaí», «coração», «açúcar». STEP 4: to give your e-mail aloud in Brazil, say «arroba» for @ and «ponto» for the dot: «ana ponto silva arroba exemplo ponto com».",
+        "comparacao": "English spelling often hides the sound; Portuguese spelling is far more regular. Once you know the marks, you can read new words aloud accurately. Keep letter names straight: «g» is «gê», «e» is «é», «i» is «i» (ee).",
         "tabela": [
           {
             "letter": "ç",
@@ -326,25 +212,170 @@
           {
             "errado": "reading «h» as in «hotel» in English",
             "certo": "(silent)",
-            "motivo": "«Hotel» and «hoje» start with a silent h. Say «oh-TEH-oo» and «OH-zhee»."
+            "motivo": "«Hotel» and «hoje» start with a silent h. Say «oh-TEH-oo» and «OH-zhee».",
+            "audio": "hotel"
           },
           {
             "errado": "saying «ee» for the letter e",
             "certo": "é",
-            "motivo": "The name of the letter e is «é» (eh)."
+            "motivo": "The name of the letter e is «é» (eh). «Ee» is the letter «i»."
           }
         ],
         "tag": "Pronunciation"
       },
       {
+        "tipo": "exercicios",
+        "min": 11,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "gê",
+            "opcoes": [
+              "gê",
+              "jota",
+              "cê"
+            ],
+            "gabarito": "gê",
+            "explicacao": "«Gê» is the name of the letter G in Portuguese.",
+            "id": "br-001-e13"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "é",
+            "opcoes": [
+              "é",
+              "i",
+              "á"
+            ],
+            "gabarito": "é",
+            "explicacao": "The letter E is named «é» (eh), not «ee».",
+            "id": "br-001-e14"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "hotel",
+            "opcoes": [
+              "hotel",
+              "pão",
+              "sol"
+            ],
+            "gabarito": "hotel",
+            "explicacao": "In Portuguese, the initial «h» is silent and the final «l» sounds like «oo».",
+            "id": "br-001-e15"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "pão",
+            "opcoes": [
+              "pão",
+              "bom",
+              "queijo"
+            ],
+            "gabarito": "pão",
+            "explicacao": "Hear the nasal «ão» mark over the «a».",
+            "id": "br-001-e16"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How do you pronounce the «h» at the start of «hotel» and «hoje» in Portuguese?",
+            "opcoes": [
+              "It is completely silent",
+              "With an English «h» puff",
+              "Like a rolling r"
+            ],
+            "gabarito": "It is completely silent",
+            "explicacao": "Initial «h» in Portuguese is always silent.",
+            "id": "br-001-e17"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "What sound does «ç» (cê cedilha) always make in words like «açaí» and «coração»?",
+            "opcoes": [
+              "s",
+              "k",
+              "tch"
+            ],
+            "gabarito": "s",
+            "explicacao": "«Ç» always sounds like «s» before a, o, or u.",
+            "id": "br-001-e18"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "When reading an e-mail address aloud in Brazil, what word is used for «@»?",
+            "opcoes": [
+              "arroba",
+              "ponto",
+              "til"
+            ],
+            "gabarito": "arroba",
+            "explicacao": "«Arroba» is «@» and «ponto» is the dot.",
+            "id": "br-001-e19"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which mark indicates a nasal vowel in Portuguese spelling?",
+            "opcoes": [
+              "ã, õ",
+              "á, ó",
+              "ê, ô"
+            ],
+            "gabarito": "ã, õ",
+            "explicacao": "The tilde («til») indicates nasality.",
+            "id": "br-001-e20"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "The name of the letter H in Portuguese is ___.",
+            "opcoes": [
+              "agá",
+              "jota",
+              "xis"
+            ],
+            "gabarito": "agá",
+            "explicacao": "«H» is «agá». «J» is «jota» and «X» is «xis».",
+            "id": "br-001-e21"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "In Portuguese, «ê» with a circumflex marks a stressed ___ vowel.",
+            "opcoes": [
+              "closed",
+              "silent",
+              "nasal"
+            ],
+            "gabarito": "closed",
+            "explicacao": "Circumflex marks a closed stressed vowel, as in «você».",
+            "id": "br-001-e22"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "hotel",
+            "respostaEsperada": "hotel",
+            "explicacao": "Write: hotel. Remember the silent initial «h».",
+            "id": "br-001-e23"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Write how you would say the word «açaí» aloud if someone asks which special letter it uses.",
+            "respostaEsperada": "cê cedilha (ç) e acento agudo no í (í).",
+            "id": "br-001-e24"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 8,
-        "enunciado": "Spell your first name and your last name aloud with the Portuguese letter names. Then spell the word «Brasil» (bê, erre, á, esse, i, ele). Finish with: «Meu nome é… (your name). Obrigado/Obrigada.»"
+        "min": 5,
+        "enunciado": "Spell your first name and last name aloud with the Portuguese letter names. Then spell «Brasil» (bê, erre, á, esse, i, ele) and finish with: «Meu nome é… Obrigado/Obrigada.»"
       },
       {
         "tipo": "revisao",
-        "min": 4,
-        "enunciado": "Say aloud: oi, bom dia, boa tarde, boa noite, tudo bem, obrigado or obrigada, de nada, tchau."
+        "min": 3,
+        "enunciado": "Say aloud from memory the Portuguese names of the tricky letters: E, G, H, I, J, R, X."
       }
     ]
   },
