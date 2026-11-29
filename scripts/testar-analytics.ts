@@ -45,4 +45,20 @@ assert.equal(data.get(ANALYTICS_CHOICE),'no');
   assert.equal(ev[3].properties.blocks,undefined,'contagem absurda não passa');
   assert.doesNotMatch(JSON.stringify(ev),/secret|private|ru_3_S1_B2|excelente/);
 }
+{
+  // Novos eventos de funil e decisão: paywall_seen, lead_captured, audio_played, checkout_error.
+  const fn=criarAnalytics(cfg,store,send);fn.choose('yes');const antes=calls.length;
+  await fn.capture('paywall_seen',{page:'lesson',study_language:'en'});
+  await fn.capture('lead_captured',{page:'lesson',origin:'fim-aula-1',email:'leak@example.com'});
+  await fn.capture('lead_captured',{page:'lesson',origin:'texto livre invalido!'});
+  await fn.capture('audio_played',{study_language:'ru'});
+  await fn.capture('checkout_error',{page:'plans',billing_plan:'trimestral-pix',error:'raw stack'});
+  const ev=calls.slice(antes).map(c=>JSON.parse(String(c.init.body)));
+  assert.deepEqual(ev.map(e=>e.event),['paywall_seen','lead_captured','lead_captured','audio_played','checkout_error']);
+  assert.equal(ev[1].properties.origin,'fim-aula-1');
+  assert.equal(ev[2].properties.origin,undefined);
+  assert.equal(ev[3].properties.study_language,'ru');
+  assert.equal(ev[4].properties.billing_plan,'trimestral-pix');
+  assert.doesNotMatch(JSON.stringify(ev),/leak@example|raw stack|texto livre/);
+}
 console.log('ok: opt-in próprio, recusa/revogação, ID rotativo, payload mínimo, sem storage/rede bloqueiam sem quebrar o app');

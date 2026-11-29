@@ -4,6 +4,9 @@ import { authConfigurado } from '../lib/firebase';
 import { api } from '../lib/api';
 import { emailOficial } from '../config/site';
 import { LOCALE, useT } from '../i18n';
+import { analytics } from '../lib/analytics';
+import { metaPixel } from '../lib/metaPixel';
+import { tiktokPixel } from '../lib/tiktokPixel';
 
 const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -22,13 +25,17 @@ export function Newsletter({ origem }: { origem: string }) {
     if (!aceite) { setAviso(t.newsletter.semAceite); return; }
     setAviso(''); setEstado('enviando');
     try {
+      const origemLimpa = origem.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) || 'site';
       // O servidor valida, limita por IP, registra o consentimento e grava (o navegador não escreve no Firestore).
       const r = await fetch(api('/api/newsletter'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim().toLowerCase(), origem: origem.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) || 'site', idioma: LOCALE.explicacao, aceite: true, ref_extra_nl: isca }),
+        body: JSON.stringify({ email: email.trim().toLowerCase(), origem: origemLimpa, idioma: LOCALE.explicacao, aceite: true, ref_extra_nl: isca }),
       });
       if (!r.ok) throw new Error(String(r.status));
+      void analytics.capture('lead_captured', { origin: origemLimpa });
+      metaPixel.lead();
+      tiktokPixel.lead();
       setEstado('ok');
     } catch { setEstado('erro'); }
   };

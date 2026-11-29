@@ -22,6 +22,7 @@ export const CTAS = [
   'assinatura_anual',
   'assinatura_continuar',
   'assinatura_gerenciar',
+  'sessao_ver_planos',
   'revisao_web',
 ] as const;
 export type Cta = (typeof CTAS)[number];

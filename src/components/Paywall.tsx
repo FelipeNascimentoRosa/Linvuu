@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Botao, BotaoLink } from './Button';
 import { useAuth } from '../lib/AuthContext';
 import { abrir } from '../lib/assinatura';
+import { analytics } from '../lib/analytics';
 import { textos } from '../lib/textos';
 import { AULAS_GRATIS, precosDo } from '../config/planos';
 import { LOCALE } from '../i18n';
@@ -15,11 +16,18 @@ export function Paywall({ curso, indisponivel, idioma }: { curso: string; indisp
   const { usuario } = useAuth();
   const { pathname } = useLocation(); // caminho sem o prefixo de idioma (/en)
   const idCurso = pathname.match(/^\/curso\/([a-z]{2})\//)?.[1];
+  const langEstudo = idCurso ?? idioma;
+  useEffect(() => {
+    void analytics.capture('paywall_seen', { page: idCurso ? 'lesson' : 'grammar', ...(langEstudo ? { study_language: langEstudo } : {}) });
+  }, [idCurso, langEstudo]);
   const [ocupado, setOcupado] = useState(false);
   const [erro, setErro] = useState('');
   const assinar = async (plano: Plano) => {
     setOcupado(true); setErro('');
-    try { await abrir('checkout', plano); } catch (e) { setErro((e as Error).message); setOcupado(false); }
+    try { await abrir('checkout', plano); } catch (e) {
+      void analytics.capture('checkout_error', { page: idCurso ? 'lesson' : 'grammar', billing_plan: plano });
+      setErro((e as Error).message); setOcupado(false);
+    }
   };
   return (
     <section className="bloqueio-aula" aria-labelledby="pw-t">
@@ -38,10 +46,26 @@ export function Paywall({ curso, indisponivel, idioma }: { curso: string; indisp
           </div>
         </>
       ) : (
-        <div className="lv-hero-botoes">
-          <BotaoLink to={`/cadastro?proximo=${encodeURIComponent(pathname)}`} variante="primary" data-cta="paywall_criar">{T.criar}</BotaoLink>
-          <BotaoLink to={`/entrar?proximo=${encodeURIComponent(pathname)}`} variante="ghost" data-cta="paywall_entrar">{T.jaTenho}</BotaoLink>
-        </div>
+        <>
+          <ul className="pw-planos" aria-label={brl ? 'Planos disponíveis' : 'Available plans'}>
+            {brl ? (
+              <>
+                <li><strong>Mensal</strong> · {P.mensal}/mês (cancele quando quiser)</li>
+                <li><strong>3 meses no Pix</strong> · {P.trimestralPix} (30% OFF · ≈ {P.trimestralPixMes}/mês)</li>
+                <li><strong>Anual</strong> · {P.anual} (≈ {P.anualMes}/mês · pagamento único)</li>
+              </>
+            ) : (
+              <>
+                <li><strong>Monthly</strong> · {P.mensal}/month (cancel any time)</li>
+                <li><strong>Annual</strong> · {P.anual}/year (≈ {P.anualMes}/month · one-time payment)</li>
+              </>
+            )}
+          </ul>
+          <div className="lv-hero-botoes">
+            <BotaoLink to={`/cadastro?proximo=${encodeURIComponent(pathname)}`} variante="primary" data-cta="paywall_criar">{T.criar}</BotaoLink>
+            <BotaoLink to={`/entrar?proximo=${encodeURIComponent(pathname)}`} variante="ghost" data-cta="paywall_entrar">{T.jaTenho}</BotaoLink>
+          </div>
+        </>
       )}
       {erro && <p className="erro" role="alert">{erro}</p>}
       {/* Saídas que não são «pagar agora»: comparar os planos ou voltar às aulas grátis do mesmo curso. */}

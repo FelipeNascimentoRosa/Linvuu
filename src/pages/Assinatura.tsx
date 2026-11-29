@@ -44,7 +44,10 @@ export default function Assinatura() {
     // Visitante: vê os preços, mas o pagamento exige conta. O plano escolhido volta na URL e o checkout só abre com um novo clique.
     if (!usuario) { nav(`/cadastro?proximo=${encodeURIComponent(`/assinatura?plano=${plano ?? 'mensal'}`)}`); return; }
     setOcupado(true); setErro('');
-    try { await abrir(t, plano); } catch (e) { setErro((e as Error).message); setOcupado(false); }
+    try { await abrir(t, plano); } catch (e) {
+      if (t === 'checkout' && plano) void analytics.capture('checkout_error', { page: 'plans', billing_plan: plano });
+      setErro((e as Error).message); setOcupado(false);
+    }
   };
   return (
     <div className={LOCALE.codigo === 'pt-BR' ? 'pagina site-publico site-assinatura' : 'pagina'}>

@@ -7,7 +7,7 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { firebaseAdmin, projetoFirebase } from './firebase-admin';
 
 export const COLECAO_FUNIL = 'funil';
-export const TIPOS_FUNIL = ['sessao_1', 'sessao_8', 'checkout_aberto', 'checkout_pago'] as const;
+export const TIPOS_FUNIL = ['sessao_1', 'sessao_4', 'sessao_8', 'checkout_aberto', 'checkout_pago'] as const;
 export type TipoFunil = (typeof TIPOS_FUNIL)[number];
 
 const dia = (ms: number) => new Date(ms).toISOString().slice(0, 10);
@@ -24,19 +24,20 @@ export async function registrarFunil(tipo: TipoFunil, chave: string, ts = Date.n
   }
 }
 
-export interface DiaFunil { dia: string; contas: number; sessao1: number; sessao8: number; checkoutsAbertos: number; checkoutsPagos: number }
+export interface DiaFunil { dia: string; contas: number; sessao1: number; sessao4: number; sessao8: number; checkoutsAbertos: number; checkoutsPagos: number }
 
-/** Função pura: devolve um objeto por dia, do mais antigo ao de hoje, com os 5 números do funil. */
+/** Função pura: devolve um objeto por dia, do mais antigo ao de hoje, com os 6 números do funil. */
 export function funilPorDia(eventos: { e: string; d: string }[], criacaoDeContas: number[], dias: number, agora: number): DiaFunil[] {
   const mapa = new Map<string, DiaFunil>();
   for (let i = dias - 1; i >= 0; i--) {
     const d = dia(agora - i * 86_400_000);
-    mapa.set(d, { dia: d, contas: 0, sessao1: 0, sessao8: 0, checkoutsAbertos: 0, checkoutsPagos: 0 });
+    mapa.set(d, { dia: d, contas: 0, sessao1: 0, sessao4: 0, sessao8: 0, checkoutsAbertos: 0, checkoutsPagos: 0 });
   }
   for (const ms of criacaoDeContas) { const l = mapa.get(dia(ms)); if (l) l.contas++; }
   for (const ev of eventos) {
     const l = mapa.get(ev.d); if (!l) continue;
     if (ev.e === 'sessao_1') l.sessao1++;
+    else if (ev.e === 'sessao_4') l.sessao4++;
     else if (ev.e === 'sessao_8') l.sessao8++;
     else if (ev.e === 'checkout_aberto') l.checkoutsAbertos++;
     else if (ev.e === 'checkout_pago') l.checkoutsPagos++;
@@ -72,6 +73,7 @@ export async function lerFunil(dias: number, agora = Date.now()) {
     total: {
       contas: contas.length,
       sessao1: eventos.filter((x) => x.e === 'sessao_1').length,
+      sessao4: eventos.filter((x) => x.e === 'sessao_4').length,
       sessao8: eventos.filter((x) => x.e === 'sessao_8').length,
       checkoutsAbertos: eventos.filter((x) => x.e === 'checkout_aberto').length,
       checkoutsPagos: eventos.filter((x) => x.e === 'checkout_pago').length,
