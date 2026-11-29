@@ -1,0 +1,16 @@
+.caixa{margin:var(--s-5) 0;padding:var(--s-5);border-radius:var(--site-r-card);background:var(--papel-claro);border:1px solid var(--site-borda-cartao);display:grid;gap:var(--s-3)}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px}
+.cab h2{margin:0;font-family:var(--font-display);font-size:clamp(22px,2.4vw,28px);color:var(--verde-floresta)}
+.progresso{font-size:14px;font-weight:700;color:var(--fg-3)}
+.pergunta{margin:0;font-size:17px;line-height:1.5;color:var(--fg-1)}
+.fraseLinha{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--site-r-control);background:var(--home-marfim-forte)}
+.fraseAlvo{margin:0;font-family:var(--font-display);font-size:21px;line-height:1.35;color:var(--verde-floresta)}
+.ouvir{min-height:44px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--site-borda-controle);background:var(--home-azul-claro);color:var(--home-azul-texto);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ouvir:hover:not(:disabled){background:var(--home-azul-hover)}
+.opcoes{display:flex;flex-wrap:wrap;gap:10px}
+.opcao{min-height:44px;padding:10px 18px;border-radius:var(--r-pill);border:1.5px solid var(--linha-forte);background:var(--site-cartao);color:var(--fg-1);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.opcao:hover:not(:disabled){border-color:var(--verde-floresta)}
+.certa{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.errada{border-color:var(--tijolo);background:var(--tijolo-claro);color:var(--tijolo)}
+.retorno{margin:0;padding:12px 16px;border-radius:var(--site-r-control);font-size:15px;line-height:1.55;background:var(--bg);color:var(--fg-1)}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
