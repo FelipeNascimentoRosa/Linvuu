@@ -25,7 +25,7 @@ export const gramatica = (min, titulo, explicacao, { exemplos, tabela, tabelas, 
   ...(exemplos ? { exemplos: exemplos.map(([ru, pt]) => ({ ru, pt })) } : {}),
   ...(tabela ? { tabela } : {}),
   ...(tabelas ? { tabelas } : {}),
-  ...(erros ? { erros: erros.map(([errado, certo, motivo]) => ({ errado, certo, motivo })) } : {}),
+  ...(erros ? { erros: erros.map(([errado, certo, motivo, audio]) => ({ errado, certo, motivo, ...(audio ? { audio } : {}) })) } : {}),
   ...(tag ? { tag } : {}),
 });
 

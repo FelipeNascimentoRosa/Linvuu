@@ -1,4 +1,4 @@
-import { aula, sessao, intro, revisao, producao, palavras, dialogo, texto, gramatica, exercicios, mc, lacuna, ordem, ouvir, ditado, livre } from '../../../../scripts/dsl-aula.mjs';
+import { aula, sessao, revisao, producao, palavras, dialogo, texto, gramatica, exercicios, mc, lacuna, ordem, ouvir, ditado, repita, livre } from '../../../../scripts/dsl-aula.mjs';
 
 const livreE = (e, r, x) => ({ ...livre(e, r), explicacao: x });
 
@@ -8,7 +8,7 @@ export default aula({
   nota: 'Você fala de si com o verbo mais importante do inglês. Próxima aula: apresentações, países, números e idade.',
   sessoes: [
     sessao('S1', 'I am, you are, he is: ser e estar', [
-      dialogo(5, 'First day at school / Primeiro dia na escola', 'Carlos e Maria chegam à primeira aula de inglês e conhecem a professora. Ouça a cena sem olhar a tradução. Depois ouça de novo e repare nas palavras «I\'m», «we are» e «is».', [
+      dialogo(4, 'First day at school / Primeiro dia na escola', 'Carlos e Maria chegam à primeira aula de inglês e conhecem a professora. Ouça a cena sem olhar a tradução. Depois ouça de novo e repare nas palavras «I\'m», «we are» e «is».', [
         ['Ms. Green', 'Good morning! I\'m Ms. Green. I\'m a teacher.', 'Bom dia! Eu sou a Ms. Green. Sou professora.'],
         ['Carlos', 'Good morning, Ms. Green! I\'m Carlos. I\'m a student.', 'Bom dia, Ms. Green! Eu sou o Carlos. Sou estudante.'],
         ['Maria', 'Hi! I\'m Maria. I\'m a student, too.', 'Oi! Eu sou a Maria. Também sou estudante.'],
@@ -18,12 +18,12 @@ export default aula({
         ['Ms. Green', 'Great! I\'m happy, too.', 'Ótimo! Eu também estou feliz.'],
         ['Carlos', 'Thank you, Ms. Green.', 'Obrigado, Ms. Green.'],
       ]),
-      palavras(4, [
+      palavras(3, [
         ['I', 'ai', 'eu', ''], ['you', 'iú', 'você, vocês (tu, vós)', ''], ['he', 'hii', 'ele', ''], ['she', 'shii', 'ela', ''], ['it', 'it', 'ele, ela (coisa ou animal)', ''], ['we', 'uii', 'nós', ''], ['they', 'dhêi', 'eles, elas', ''],
         ['student', 'stiúdent', 'estudante', ''], ['teacher', 'tíitcher', 'professor, professora', ''], ['doctor', 'dóktor', 'médico, médica', ''], ['engineer', 'enjiníir', 'engenheiro, engenheira', ''],
         ['Brazilian', 'brazílian', 'brasileiro, brasileira', ''], ['happy', 'rrépi', 'feliz', ''], ['ready', 'rédi', 'pronto, pronta', ''], ['too', 'tuu', 'também', ''], ['and', 'énd', 'e', ''],
       ]),
-      gramatica(7, 'To be: ser e estar', 'PASSO 1: em inglês, um só verbo faz o papel de «ser» e de «estar». É o «to be». Quando você ouviu «I\'m a teacher», era ser. Quando ouviu «we are happy», era estar. PASSO 2: o verbo muda com quem fala. Com «I», diga «am». Com «he», «she» e «it», diga «is». Com «we», «you» e «they», diga «are». PASSO 3: o sujeito é obrigatório. Em português você diz «sou brasileiro», sem o «eu». Em inglês, diga «I am Brazilian». Nunca diga «am Brazilian». PASSO 4: «you» serve para uma pessoa e para várias. Serve também para tratar alguém de modo formal ou informal. Não existe «tu», «você» e «o senhor» separados. PASSO 5: «it» é para coisas e animais, como em «it is a cat». Cultura: para um professor, use o título e o sobrenome, como «Ms. Green». O «you» continua o mesmo.', {
+      gramatica(5, 'To be: ser e estar', 'PASSO 1: em inglês, um só verbo faz o papel de «ser» e de «estar». É o «to be». Quando você ouviu «I\'m a teacher», era ser. Quando ouviu «we are happy», era estar. PASSO 2: o verbo muda com quem fala. Com «I», diga «am». Com «he», «she» e «it», diga «is». Com «we», «you» e «they», diga «are». PASSO 3: o sujeito é obrigatório. Em português você diz «sou brasileiro», sem o «eu». Em inglês, diga «I am Brazilian». Nunca diga «am Brazilian». PASSO 4: «you» serve para uma pessoa e para várias. Serve também para tratar alguém de modo formal ou informal. Não existe «tu», «você» e «o senhor» separados. PASSO 5: «it» é para coisas e animais, como em «it is a cat». Cultura: para um professor, use o título e o sobrenome, como «Ms. Green». O «you» continua o mesmo.', {
         tag: 'Verbos',
         comparacao: 'em português o verbo já mostra quem é o sujeito, então o pronome some, como em «sou» e «somos». Em inglês o verbo muda pouco, e por isso o sujeito precisa aparecer.',
         exemplos: [['I am a teacher.', 'Eu sou professor.'], ['You are Brazilian.', 'Você é brasileiro.'], ['He is a doctor.', 'Ele é médico.'], ['She is happy.', 'Ela está feliz.'], ['It is a cat.', 'É um gato.'], ['We are ready.', 'Nós estamos prontos.'], ['They are students.', 'Eles são estudantes.']],
@@ -35,7 +35,7 @@ export default aula({
         ],
         erros: [['Am a student.', 'I am a student.', 'O sujeito é obrigatório em inglês.'], ['I are Brazilian.', 'I am Brazilian.', '«am» só combina com «I».'], ['He are happy.', 'He is happy.', 'he, she e it usam «is».'], ['We is ready.', 'We are ready.', 'we, you e they usam «are».']],
       }),
-      gramatica(6, 'A, an e as contrações', 'PASSO 1: antes de uma profissão no singular, use «a» ou «an». Em português não usamos: dizemos «sou professor». Em inglês: «I am a teacher». PASSO 2: o som da palavra seguinte decide. Se ela começa com som de consoante, use «a»: «a teacher», «a student», «a doctor». PASSO 3: se começa com som de vogal, use «an»: «an engineer», «an apple», «an egg». PASSO 4: no plural, não use nenhum dos dois: «we are students». PASSO 5: na fala, os nativos contraem. «I am» vira «I\'m», que soa «aim». «You are» vira «you\'re». «He is» vira «he\'s». Ouça o áudio e repita. PASSO 6: a contração troca uma letra por um apóstrofo. Na escrita formal você pode usar a forma inteira, mas na fala use a curta.', {
+      gramatica(5, 'A, an e as contrações', 'PASSO 1: antes de uma profissão no singular, use «a» ou «an». Em português não usamos: dizemos «sou professor». Em inglês: «I am a teacher». PASSO 2: o som da palavra seguinte decide. Se ela começa com som de consoante, use «a»: «a teacher», «a student», «a doctor». PASSO 3: se começa com som de vogal, use «an»: «an engineer», «an apple», «an egg». PASSO 4: no plural, não use nenhum dos dois: «we are students». PASSO 5: na fala do dia a dia, as formas contraem. «I am» vira «I\'m», que soa «aim». «You are» vira «you\'re». «He is» vira «he\'s». Ouça o áudio e repita. PASSO 6: a contração troca uma letra por um apóstrofo. Na escrita formal você pode usar a forma inteira, mas na fala use a curta.', {
         tag: 'Verbos',
         comparacao: 'em português dizemos «sou professor», sem artigo. Em inglês, uma profissão no singular sempre leva «a» ou «an».',
         exemplos: [['I\'m a teacher.', 'Sou professor.'], ['She\'s an engineer.', 'Ela é engenheira.'], ['He\'s a doctor.', 'Ele é médico.'], ['We\'re students.', 'Somos estudantes.'], ['It\'s an egg.', 'É um ovo.'], ['They\'re happy.', 'Eles estão felizes.']],
@@ -45,8 +45,22 @@ export default aula({
         ],
         erros: [['I am doctor.', 'I am a doctor.', 'Profissão no singular leva «a» ou «an».'], ['She is a engineer.', 'She is an engineer.', '«engineer» começa com som de vogal.'], ['We are a students.', 'We are students.', 'No plural, não se usa «a».']],
       }),
-      producao(4, 'Diga em voz alta, trocando o sujeito: «I am Brazilian. You are happy. He is a doctor. She is a teacher. We are students. They are ready.» Depois apresente-se como a Maria fez: «Hi! I\'m ... . I\'m a student. I\'m Brazilian.» Diga o seu nome no lugar das reticências.', 'Hi! I\'m Carlos. I\'m a student. I\'m Brazilian.'),
-      revisao(4, 'Soletre o seu nome em inglês e diga as saudações da aula 1: «good morning», «thank you», «please» e «goodbye». Qual é o som do «th» de «thank»?'),
+      exercicios(8, [
+        ouvir('I am a teacher.', ['I am a teacher.', 'He is a doctor.', 'They are students.'], 'I am a teacher.', 'Ouça «I am» (eu sou) e «a teacher» (um professor / uma professora).'),
+        ouvir('She is happy.', ['She is happy.', 'He is a doctor.', 'We are ready.'], 'She is happy.', '«She is» refere-se a ela; aqui «to be» significa «está».'),
+        ouvir('We are ready.', ['We are ready.', 'You are Brazilian.', 'They are students.'], 'We are ready.', '«We» (nós) combina sempre com «are».'),
+        mc('Como se diz «Sou estudante» em inglês, sem esquecer do sujeito obrigatório?', ['I am a student.', 'Am a student.', 'I is student.'], 'I am a student.', 'Em inglês o sujeito não some e profissão/ocupação no singular leva «a».'),
+        mc('Qual frase usa o artigo certo antes da profissão?', ['She is an engineer.', 'She is a engineer.', 'She is engineer.'], 'She is an engineer.', '«Engineer» começa com som de vogal, então pede «an».'),
+        mc('Qual é a contração certa de «he is»?', ['he\'s', 'his', 'hes\''], 'he\'s', 'O apóstrofo entra exatamente no lugar da letra «i» removida.'),
+        mc('Para coisas e animais no singular, qual pronome usamos?', ['it', 'he', 'they'], 'it', '«It» substitui coisas e animais no singular, como «It is a cat.»'),
+        lacuna('I ___ Brazilian. (sou)', ['am', 'is', 'are'], 'am', '«am» só combina com «I».'),
+        lacuna('They ___ students. (são)', ['are', 'is', 'am'], 'are', '«they» usa «are».'),
+        lacuna('He ___ a doctor. (é)', ['is', 'are', 'am'], 'is', '«he», «she» e «it» usam «is».'),
+        ordem('Ordene: «I am a student.»', ['I', 'am', 'a', 'student.'], 'I am a student.', 'Sujeito («I»), verbo («am»), artigo («a») e ocupação («student»).'),
+        livreE('Escreva 2 frases sobre você em inglês: seu nome com «I\'m» e sua profissão ou «student» usando «a» ou «an».', 'I\'m Felipe. I\'m a teacher.', 'Usar «a» antes de som de consoante e «an» antes de vogal já evita um dos erros mais comuns de brasileiros.'),
+      ]),
+      producao(3, 'Diga em voz alta, trocando o sujeito: «I am Brazilian. You are happy. He is a doctor. She is a teacher. We are students. They are ready.» Depois apresente-se como a Maria fez: «Hi! I\'m ... . I\'m a student. I\'m Brazilian.»', 'Hi! I\'m Carlos. I\'m a student. I\'m Brazilian.'),
+      revisao(2, 'Soletre o seu nome em inglês e diga as 3 formas de «to be» no presente («am», «is», «are») com um pronome para cada.'),
     ]),
     sessao('S2', 'A forma negativa e as contrações', [
       dialogo(4, 'Late again! / Atrasados de novo!', 'Ben chega atrasado ao trabalho e conversa com Kate. Ouça primeiro, depois repare em todas as vezes que aparece «not».', [
@@ -54,10 +68,10 @@ export default aula({
         ['Ben', 'I\'m not happy. I\'m tired and hungry.', 'Eu não estou feliz. Estou cansado e com fome.'], ['Kate', 'I\'m not tired. I\'m hungry, too!', 'Eu não estou cansada. Também estou com fome!'], ['Ben', 'We are hungry. We are not ready!', 'Estamos com fome. Não estamos prontos!'],
         ['Kate', 'Tom is here. He\'s not tired. He\'s ready.', 'O Tom está aqui. Ele não está cansado. Está pronto.'], ['Ben', 'Tom is happy. We are not happy!', 'O Tom está feliz. Nós não estamos felizes!'],
       ]),
-      palavras(4, [
+      palavras(3, [
         ['tired', 'táierd', 'cansado', ''], ['hungry', 'hângri', 'com fome', ''], ['busy', 'bízi', 'ocupado', ''], ['late', 'lêit', 'atrasado, tarde', ''], ['here', 'híir', 'aqui', ''], ['cold', 'côld', 'frio', ''], ['hot', 'hót', 'quente, calor', ''], ['okay', 'oukêi', 'tudo bem', ''], ['not', 'nót', 'não (com verbos)', ''],
       ]),
-      gramatica(7, 'Dizer «não»: am not, is not, are not', 'PASSO 1: para dizer «não», coloque «not» depois do «to be». Ouça: «I am not tired». «She is not here». «They are not ready». PASSO 2: em português, a negação vem antes do verbo: «não estou cansado». Em inglês, vem depois do verbo: «I am not tired». PASSO 3: o «not» fica sempre depois do verbo. Não diga «He not is happy». PASSO 4: não confunda «no» e «not». «No» é a resposta: não. «Not» nega o verbo. Diga assim: «No, I am not tired». PASSO 5: repare no diálogo. O Ben disse «we are not ready». Foi o «not» depois de «are».', {
+      gramatica(5, 'Dizer «não»: am not, is not, are not', 'PASSO 1: para dizer «não», coloque «not» depois do «to be». Ouça: «I am not tired». «She is not here». «They are not ready». PASSO 2: em português, a negação vem antes do verbo: «não estou cansado». Em inglês, vem depois do verbo: «I am not tired». PASSO 3: o «not» fica sempre depois do verbo. Não diga «He not is happy». PASSO 4: não confunda «no» e «not». «No» é a resposta: não. «Not» nega o verbo. Diga assim: «No, I am not tired». PASSO 5: repare no diálogo. O Ben disse «we are not ready». Foi o «not» depois de «are».', {
         tag: 'Verbos',
         comparacao: 'em português a negação vem ANTES do verbo, como em «não estou cansado». Em inglês, com «to be», ela vem DEPOIS, como em «I am not tired».',
         exemplos: [['I am not tired.', 'Eu não estou cansado.'], ['She is not here.', 'Ela não está aqui.'], ['They are not ready.', 'Eles não estão prontos.'], ['He is not happy.', 'Ele não está feliz.'], ['We are not late.', 'Nós não estamos atrasados.'], ['No, I am not tired.', 'Não, eu não estou cansado.']],
@@ -68,7 +82,7 @@ export default aula({
         ],
         erros: [['He not is happy.', 'He is not happy.', '«not» vem depois do «to be».'], ['She no is here.', 'She is not here.', 'Use «not», e não «no», para negar o verbo.'], ['I no am tired.', 'I am not tired.', 'A negação vem depois do verbo.']],
       }),
-      gramatica(7, 'Contrações da negativa, o «it» e estar com fome', 'PASSO 1: na fala, quase ninguém diz «is not». Diz «isn\'t», que soa «ízent». E «are not» vira «aren\'t», que soa «árent». PASSO 2: com «he», «she», «it», «you», «we» e «they» há duas formas certas. «He isn\'t» ou «He\'s not». «You aren\'t» ou «You\'re not». Escolha a que sair mais natural. PASSO 3: com «I» há uma forma só: «I\'m not». A forma «amn\'t» não existe no inglês padrão. PASSO 4: o «it» também serve para falar do tempo. Em português dizemos «está frio», sem sujeito. Em inglês diga «It\'s cold». Nunca «is cold». PASSO 5: para fome, frio, calor e cansaço, use o «to be». Em português dizemos «estou com fome». Em inglês, diga «I\'m hungry». Nunca use «have». Não existe «I have hungry».', {
+      gramatica(5, 'Contrações da negativa, o «it» e estar com fome', 'PASSO 1: na fala, quase ninguém diz «is not». Diz «isn\'t», que soa «ízent». E «are not» vira «aren\'t», que soa «árent». PASSO 2: com «he», «she», «it», «you», «we» e «they» há duas formas certas. «He isn\'t» ou «He\'s not». «You aren\'t» ou «You\'re not». Escolha a que sair mais natural. PASSO 3: com «I» há uma forma só: «I\'m not». A forma «amn\'t» não existe no inglês padrão. PASSO 4: o «it» também serve para falar do tempo. Em português dizemos «está frio», sem sujeito. Em inglês diga «It\'s cold». Nunca «is cold». PASSO 5: para fome, frio, calor e cansaço, use o «to be». Em português dizemos «estou com fome». Em inglês, diga «I\'m hungry». Nunca use «have». Não existe «I have hungry».', {
         tag: 'Verbos',
         comparacao: 'em português dizemos «estou com fome» e «está frio» sem sujeito. Em inglês, fome, frio, calor e cansaço usam o «to be», e o sujeito «it» aparece sempre na frase do tempo.',
         exemplos: [['He isn\'t late.', 'Ele não está atrasado.'], ['You aren\'t busy.', 'Você não está ocupado.'], ['She\'s not ready.', 'Ela não está pronta.'], ['I\'m not tired.', 'Eu não estou cansado.'], ['It\'s cold.', 'Está frio.'], ['It\'s hot.', 'Está calor.'], ['I\'m hungry.', 'Estou com fome.']],
@@ -79,11 +93,25 @@ export default aula({
         ],
         erros: [['I amn\'t tired.', 'I\'m not tired.', 'Com «I», use «I\'m not».'], ['Is cold today.', 'It\'s cold today.', 'O sujeito «it» é obrigatório na frase do tempo.'], ['I have hungry.', 'I\'m hungry.', 'Fome usa «to be», nunca «have».']],
       }),
-      producao(4, 'Responda em voz alta, com frases inteiras: Você está cansado? Você está com fome? Você está atrasado? Use «I\'m» ou «I\'m not». Depois diga se hoje está frio ou calor onde você está, começando com «It\'s».', 'I\'m not tired. I\'m hungry. I\'m not late. It\'s hot.'),
-      revisao(4, 'Escreva as 7 formas de «to be» (I, you, he, she, it, we, they) e a contração de cada uma. Depois diga em voz alta a diferença entre «a teacher» e «an engineer».'),
+      exercicios(8, [
+        ouvir('She is not tired', ['She is not tired', 'She is tired', 'He is not tired'], 'She is not tired', 'Ouça «she is» e o «not» logo depois do verbo.'),
+        ouvir('We are not late', ['We are not late', 'We are late', 'They are not late'], 'We are not late', 'Sujeito «we», verbo «are» e negação «not».'),
+        ouvir('It\'s cold.', ['It\'s cold.', 'It\'s hot.', 'I\'m hungry.'], 'It\'s cold.', 'Ouça «cold» (frio) com o sujeito obrigatório «it».'),
+        mc('Qual frase está certa em inglês?', ['He is not happy.', 'He not is happy.', 'He no is happy.'], 'He is not happy.', 'Em inglês, o «not» fica sempre DEPOIS do verbo «to be».'),
+        mc('Como se contrai «I am not» no inglês padrão?', ['I\'m not', 'I amn\'t', 'I no'], 'I\'m not', 'Não existe «amn\'t»: com «I», a única contração negativa é «I\'m not».'),
+        mc('Como dizer «Está frio hoje» em inglês?', ['It\'s cold today.', 'Is cold today.', 'Have cold today.'], 'It\'s cold today.', 'Frases sobre o tempo exigem o sujeito «it» antes do verbo.'),
+        mc('Como dizer «Estou com fome» em inglês?', ['I\'m hungry.', 'I have hungry.', 'Me hungry.'], 'I\'m hungry.', 'Fome, calor, frio e sono usam o verbo «to be», e nunca «have».'),
+        lacuna('We are ___ ready. (não estamos prontos)', ['not', 'no', 'isn\'t'], 'not', 'Para negar o verbo «are», usamos «not».'),
+        lacuna('He ___ not here. (não está aqui)', ['is', 'are', 'am'], 'is', '«He» usa «is».'),
+        lacuna('___ cold today! (está frio hoje)', ['It\'s', 'Is', 'He\'s'], 'It\'s', 'Sem sujeito a frase fica errada: use «It\'s».'),
+        ordem('Ordene: «She is not happy.»', ['She', 'is', 'not', 'happy.'], 'She is not happy.', 'Em inglês, a ordem negativa é sujeito + verbo + not.'),
+        livreE('Escreva 2 frases em inglês: algo que você NÃO está agora («I\'m not...») e como está o tempo («It\'s...»).', 'I\'m not tired. It\'s hot.', 'Treinar a negativa depois do verbo e o sujeito «it» elimina dois dos tropeços mais comuns de brasileiros.'),
+      ]),
+      producao(3, 'Responda em voz alta, com frases inteiras: Você está cansado? Você está com fome? Você está atrasado? Use «I\'m» ou «I\'m not». Depois diga se hoje está frio ou calor onde você está, começando com «It\'s».', 'I\'m not tired. I\'m hungry. I\'m not late. It\'s hot.'),
+      revisao(2, 'Escreva sem olhar a negativa de «I am», «he is» e «they are» nas duas formas (sem e com contração).'),
     ]),
     sessao('S3', 'Perguntas e respostas curtas', [
-      dialogo(5, 'Nice to meet you / Prazer em conhecer', 'Emma e Jake se encontram numa sala de aula. Ouça sem a tradução e conte quantas perguntas aparecem. Depois repare que o verbo vem antes de «you».', [
+      dialogo(4, 'Nice to meet you / Prazer em conhecer', 'Emma e Jake se encontram numa sala de aula. Ouça sem a tradução e conte quantas perguntas aparecem. Depois repare que o verbo vem antes de «you».', [
         ['Emma', 'Hi! I\'m Emma. What\'s your name?', 'Oi! Eu sou a Emma. Qual é o seu nome?'], ['Jake', 'Hi, Emma. I\'m Jake. Nice to meet you.', 'Oi, Emma. Eu sou o Jake. Prazer em conhecê-la.'], ['Emma', 'Nice to meet you, too. Are you a student?', 'Prazer em conhecê-lo também. Você é estudante?'],
         ['Jake', 'No, I\'m not. I\'m a teacher. Are you a student?', 'Não. Sou professor. Você é estudante?'], ['Emma', 'Yes, I am. Where are you from?', 'Sou. De onde você é?'], ['Jake', 'I\'m from Canada. And you?', 'Sou do Canadá. E você?'], ['Emma', 'I\'m from Brazil.', 'Sou do Brasil.'],
         ['Jake', 'Brazil! Great. How are you?', 'Brasil! Ótimo. Como você está?'], ['Emma', 'I\'m fine, thank you. And you?', 'Estou bem, obrigada. E você?'], ['Jake', 'I\'m fine, too. Thank you!', 'Também estou bem. Obrigado!'],
@@ -92,7 +120,7 @@ export default aula({
         ['what', 'uót', 'o que, qual', ''], ['where', 'uér', 'onde', ''], ['how', 'hau', 'como', ''], ['who', 'huu', 'quem', ''], ['my', 'mai', 'meu, minha', ''], ['your', 'iór', 'seu, sua (de você)', ''], ['name', 'nêim', 'nome', ''], ['friend', 'frénd', 'amigo, amiga', ''],
         ['from', 'frâm', 'de (origem)', ''], ['fine', 'fáin', 'bem', ''], ['Nice to meet you', 'náis tu miit iú', 'prazer em conhecer você', ''], ['Canada', 'kénada', 'Canadá', ''], ['Brazil', 'brazíl', 'Brasil', ''],
       ]),
-      gramatica(6, 'Perguntas de sim ou não e respostas curtas', 'PASSO 1: para perguntar «sim ou não», o verbo sobe para o começo. «You are tired» vira «Are you tired?». «He is a doctor» vira «Is he a doctor?». PASSO 2: em português basta mudar a entonação. Em inglês, a ordem das palavras muda. PASSO 3: responda com uma resposta curta. «Yes, I am.» ou «No, I\'m not.». «Yes, he is.» ou «No, he isn\'t.». PASSO 4: na resposta com «yes», não se contrai. Diga «Yes, I am». Nunca «Yes, I\'m». O verbo fica no fim da frase e é forte. PASSO 5: na resposta com «no», pode contrair: «No, I\'m not». «No, they aren\'t».', {
+      gramatica(5, 'Perguntas de sim ou não e respostas curtas', 'PASSO 1: para perguntar «sim ou não», o verbo sobe para o começo. «You are tired» vira «Are you tired?». «He is a doctor» vira «Is he a doctor?». PASSO 2: em português basta mudar a entonação. Em inglês, a ordem das palavras muda. PASSO 3: responda com uma resposta curta. «Yes, I am.» ou «No, I\'m not.». «Yes, he is.» ou «No, he isn\'t.». PASSO 4: na resposta com «yes», não se contrai. Diga «Yes, I am». Nunca «Yes, I\'m». O verbo fica no fim da frase e é forte. PASSO 5: na resposta com «no», pode contrair: «No, I\'m not». «No, they aren\'t».', {
         tag: 'Perguntas',
         comparacao: 'em português basta mudar a entonação, como em «você está cansado?». Em inglês, a ordem das palavras muda: o verbo sobe para o começo.',
         exemplos: [['Are you tired?', 'Você está cansado?'], ['Yes, I am.', 'Sim, estou.'], ['No, I\'m not.', 'Não, não estou.'], ['Is he a doctor?', 'Ele é médico?'], ['Yes, he is.', 'Sim, é.'], ['Are they students?', 'Eles são estudantes?'], ['No, they aren\'t.', 'Não, não são.']],
@@ -112,18 +140,22 @@ export default aula({
         ],
         erros: [['Where you are from?', 'Where are you from?', 'Depois da palavra interrogativa, vem o verbo.'], ['What your name is?', 'What is your name?', 'Verbo antes do sujeito: «is your name».'], ['How you are?', 'How are you?', 'O verbo «are» vem antes do «you».']],
       }),
-      exercicios(5, [
+      exercicios(8, [
+        ouvir('Are you a student', ['Are you a student', 'Is he a student', 'Are they students'], 'Are you a student', 'Ouça o verbo «are» na frente de «you»: isso já marca que é pergunta.'),
+        ouvir('Where are you from?', ['Where are you from?', 'What\'s your name?', 'How are you?'], 'Where are you from?', '«Where» (onde) + «from» (de origem): pergunta de onde a pessoa é.'),
         mc('Como transformar «You are tired» em pergunta?', ['Are you tired?', 'You tired are?', 'Do you are tired?'], 'Are you tired?', 'Na pergunta com «to be», o verbo sobe para antes do sujeito.'),
         mc('Qual é a resposta curta certa, com «sim», para «Is he a doctor?»', ['Yes, he is.', 'Yes, he\'s.', 'Yes, is he.'], 'Yes, he is.', 'A resposta curta com «yes» não se contrai e repete o sujeito.'),
         mc('O que quer dizer «Where are you from?»', ['De onde você é?', 'Como você está?', 'Quem é você?'], 'De onde você é?', '«Where» é onde, e «from» indica a origem.'),
+        mc('Qual pergunta está na ordem certa em inglês?', ['How are you?', 'How you are?', 'Are how you?'], 'How are you?', 'Palavra interrogativa + verbo («are») + sujeito («you»).'),
         lacuna('___ is your name? (qual é o seu nome?)', ['What', 'Where', 'Who'], 'What', '«What» pergunta o que ou qual. Para nome, use «what».'),
         lacuna('___ are you from? (de onde você é?)', ['Where', 'What', 'How'], 'Where', '«Where» pergunta o lugar, e «from» dá a origem.'),
         lacuna('— Are they students? — No, they ___.', ['aren\'t', 'isn\'t', 'amn\'t'], 'aren\'t', 'Com «they», o verbo é «are». A forma negativa é «aren\'t».'),
         ordem('Ordene: «Are you a student?»', ['Are', 'you', 'a', 'student'], 'Are you a student?', 'Pergunta de sim ou não: o verbo vem primeiro, depois o sujeito.'),
         ditado('Where are you from', 'Escreva: where are you from. A ordem é palavra interrogativa, verbo e sujeito.'),
+        livreE('Escreva em inglês a pergunta «Qual é o seu nome?» e a sua resposta completa.', 'What is your name? My name is Felipe.', 'Perguntar com «What is» e responder com «My name is» ou «I\'m» resolve qualquer primeira apresentação.'),
       ]),
       producao(3, 'Faça as perguntas em voz alta e responda por você: «What\'s your name? Where are you from? Are you a student? How are you?»', 'I\'m Felipe. I\'m from Brazil. Yes, I am. I\'m fine, thank you.'),
-      revisao(3, 'Transforme em negativa: «I am happy. She is here. They are students.» Depois transforme em pergunta: «You are tired. He is busy.»'),
+      revisao(2, 'Transforme em negativa: «I am happy. She is here. They are students.» Depois transforme em pergunta: «You are tired. He is busy.»'),
     ]),
     sessao('S4', 'Leitura, revisão e prática da aula 2', [
       texto(5, 'Who am I? / Quem sou eu?', 'Hello! I\'m Carlos. I\'m a student, and I\'m from Brazil. I\'m not a doctor. I\'m not a teacher. I\'m not tired. I\'m happy. Maria is my friend. She is a doctor. She is busy, and she is not here. We are happy. Thank you!', 'Olá! Eu sou o Carlos. Sou estudante e sou do Brasil. Não sou médico. Não sou professor. Não estou cansado. Estou feliz. A Maria é minha amiga. Ela é médica. Ela está ocupada e não está aqui. Nós estamos felizes. Obrigado!', [
@@ -131,44 +163,30 @@ export default aula({
       ]),
       exercicios(17, [
         ouvir('I am from Brazil', ['I am from Brazil', 'You are from Brazil', 'He is from Brazil'], 'I am from Brazil', 'Ouça o sujeito logo no começo: «I am».'),
-        ouvir('She is not tired', ['She is not tired', 'She is tired', 'He is not tired'], 'She is not tired', 'Ouça «not» depois do verbo e o sujeito «she».'),
-        ouvir('Are you a student', ['Are you a student', 'Is he a student', 'Are they students'], 'Are you a student', 'Ouça o verbo no começo e depois «you»: é pergunta.'),
         ouvir('He is a teacher', ['He is a teacher', 'She is a teacher', 'He is a doctor'], 'He is a teacher', 'Ouça o sujeito «he» e a profissão «teacher», com o som «ti» no começo.'),
-        ouvir('We are not late', ['We are not late', 'We are late', 'They are not late'], 'We are not late', 'Ouça se aparece «not» depois de «are» e o sujeito «we».'),
         ouvir('Is she busy', ['Is she busy', 'Is he busy', 'Are you busy'], 'Is she busy', 'Ouça o verbo «is» no começo e o sujeito «she», com o som «shii».'),
-        ouvir('I am hungry and tired', ['I am hungry and tired', 'I am happy and tired', 'I am hungry and busy'], 'I am hungry and tired', 'Ouça as duas palavras que descrevem como a pessoa está: «hungry» e «tired».'),
         ouvir('Yes, he is', ['Yes, he is', 'Yes, she is', 'No, he isn\'t'], 'Yes, he is', 'Ouça se a resposta começa com «yes» ou «no» e qual é o sujeito.'),
         ouvir('It is cold', ['It is cold', 'It is hot', 'It is late'], 'It is cold', 'Ouça a última palavra: «cold» é frio, «hot» é calor e «late» é tarde.'),
+        repita('Hi! I\'m from Brazil. Nice to meet you.', 'Oi! Eu sou do Brasil. Prazer em conhecer você.'),
+        repita('I\'m not tired. We are ready!', 'Eu não estou cansado. Nós estamos prontos!'),
+        repita('Are you a student? Yes, I am.', 'Você é estudante? Sim, sou.'),
         ditado('We are happy', 'Escreva: we are happy. Sujeito «we» com o verbo «are».'),
-        ditado('He is a doctor', 'Escreva: he is a doctor, com o «a» antes da profissão.'),
         ditado('I am not tired', 'Escreva: i am not tired. O «not» fica depois do «am».'),
         ditado('What is your name', 'Escreva: what is your name. Palavra interrogativa, verbo e sujeito.'),
-        ditado('Are they ready', 'Escreva: are they ready. O verbo «are» vem antes de «they».'),
         mc('Qual forma de «to be» combina com «she»?', ['is', 'are', 'am'], 'is', '«he», «she» e «it» usam «is».'),
         mc('Como responder «Are you tired?» com «sim»?', ['Yes, I am.', 'Yes, I\'m.', 'Yes, I are.'], 'Yes, I am.', 'A resposta curta com «yes» não se contrai, e «am» é a forma de «I».'),
-        mc('Qual frase está correta?', ['She is not a teacher.', 'She not is a teacher.', 'She no is a teacher.'], 'She is not a teacher.', 'O «not» fica depois do «to be», e não se usa «no» para negar o verbo.'),
-        mc('Qual é a contração de «he is»?', ['he\'s', 'his', 'hes\''], 'he\'s', 'A contração usa apóstrofo no lugar da vogal: he\'s.'),
         mc('Como se diz «Está frio» em inglês?', ['It\'s cold.', 'Is cold.', 'Have cold.'], 'It\'s cold.', 'Em inglês o sujeito não some: usa-se «it». E o frio usa «to be», não «have».'),
         mc('Qual frase usa o artigo certo?', ['I am a teacher.', 'I am teacher.', 'I am an teacher.'], 'I am a teacher.', 'Profissão no singular leva artigo. «Teacher» começa com som de consoante, então é «a».'),
-        mc('Qual é a contração certa de «they are»?', ['they\'re', 'theyre', 'they\'s'], 'they\'re', 'A contração troca a vogal de «are» por apóstrofo: they\'re.'),
-        lacuna('I ___ Brazilian. (sou)', ['am', 'is', 'are'], 'am', '«am» só combina com «I».'),
-        lacuna('They ___ students. (são)', ['are', 'is', 'am'], 'are', '«they» usa «are».'),
-        lacuna('He ___ not here. (não está)', ['is', 'are', 'am'], 'is', '«he» usa «is».'),
         lacuna('___ you from Brazil? (você é do Brasil?)', ['Are', 'Is', 'Am'], 'Are', 'Em pergunta, o verbo vem antes do sujeito, e «you» usa «are».'),
         lacuna('She is ___ engineer. (uma engenheira)', ['an', 'a'], 'an', '«Engineer» começa com som de vogal, então o artigo é «an».'),
-        lacuna('___ cold today! (está frio hoje)', ['It\'s', 'Is', 'He\'s'], 'It\'s', 'O sujeito «it» é obrigatório na frase do tempo.'),
         lacuna('— Is Tom busy? — No, he ___.', ['isn\'t', 'aren\'t', 'not'], 'isn\'t', 'Com «he», o verbo é «is», e a forma negativa é «isn\'t».'),
-        lacuna('We are ___ ready. (não estamos prontos)', ['not', 'no', 'isn\'t'], 'not', 'O «not» vem depois do «are» e nega o verbo. O «no» não serve aqui.'),
+        lacuna('I ___ hungry! (estou com fome)', ['am', 'have', 'is'], 'am', 'Fome usa o verbo «to be», nunca «have».'),
         ordem('Ordene: «Where are you from?»', ['Where', 'are', 'you', 'from'], 'Where are you from?', 'Palavra interrogativa, depois o verbo, depois o sujeito.'),
-        ordem('Ordene: «She is not happy.»', ['She', 'is', 'not', 'happy'], 'She is not happy.', 'O «not» vem depois do verbo.'),
         ordem('Ordene: «Is he a doctor?»', ['Is', 'he', 'a', 'doctor'], 'Is he a doctor?', 'Pergunta de sim ou não: o verbo «is» vem antes do sujeito «he».'),
-        livreE('Escreva 4 frases em inglês: quem você é, de onde é, como está agora e uma frase negativa.', 'I am Felipe. I am from Brazil. I am tired. I am not a doctor.', 'Escrever quatro frases seguidas mostra se você domina «am», «is» e «are», o «not» depois do verbo e o sujeito sempre presente.'),
-        livreE('Escreva uma pergunta de sim ou não sobre um amigo e as duas respostas curtas, uma com «yes» e outra com «no».', 'Is Maria a doctor? Yes, she is. No, she isn\'t.', 'Uma pergunta e as duas respostas curtas treinam o verbo no começo da pergunta e a resposta com «yes» sem contração.'),
-        livreE('Escreva em inglês: está frio e você está com fome.', 'It\'s cold. I\'m hungry.', 'O sujeito «it» é obrigatório na frase do tempo, e fome usa «to be», nunca «have».'),
-        livreE('Corrija, escrevendo certo: «Am tired. He no is here.»', 'I am tired. He is not here.', 'Sem sujeito a frase fica errada, e o «not» deve vir depois do verbo. Corrigir erros fixa a regra.'),
+        livreE('Escreva 4 frases em inglês: quem você é, de onde é, como está agora e uma negativa («I\'m not...»).', 'I am Felipe. I am from Brazil. I am happy. I am not tired.', 'Com esse bloco você fecha toda a apresentação básica em inglês: afirmar, negar e perguntar com segurança.'),
       ]),
-      producao(5, 'Fale: apresente-se em 5 frases, como o Carlos fez no texto: nome, origem, profissão ou estudo, como você está e uma frase negativa. Depois faça duas perguntas a um colega, como a Emma fez.', 'Hello! I\'m Felipe. I\'m from Brazil. I\'m a teacher. I\'m happy. I\'m not tired. Are you a student? Where are you from?'),
-      revisao(3, 'Já consigo? Soletrar o meu nome e cumprimentar como na aula 1. Dizer quem sou, de onde sou e como estou com «am», «is» e «are». Negar com «not». Perguntar com o verbo no começo e responder curto, sem contrair no «yes». Se algum item falhar, refaça a sessão correspondente.'),
+      producao(5, 'Fale: apresente-se em 5 frases, como o Carlos fez no texto: nome, origem, profissão ou estudo, como você está e uma frase negativa. Depois faça duas perguntas a um colega: «Are you a student? Where are you from?»', 'Hello! I\'m Felipe. I\'m from Brazil. I\'m a teacher. I\'m happy. I\'m not tired. Are you a student? Where are you from?'),
+      revisao(3, 'Conquista das Aulas 1 e 2: você já cumprimenta, soletra em inglês, reconhece os sons que o português não tem e domina «to be» para se apresentar, negar com «not», perguntar invertendo o verbo e responder curto. Próxima aula: países, números e idade.'),
     ]),
   ],
 });

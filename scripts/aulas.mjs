@@ -133,7 +133,7 @@ for (const a of aulas) for (const s of a.sessoes) for (const b of s.blocos) {
   if (b.tipo === 'palavras' || b.tipo === 'vocabulario') b.itens.forEach((i) => add(i.audio ?? i.ru, onde));
   if (b.tipo === 'dialogo') b.linhas.forEach((l) => add(l.audio, onde, vozDe(l.personagem)));
   if (b.tipo === 'texto') add(b.ru, onde);
-  if (b.tipo === 'gramatica') (b.exemplos ?? []).forEach((e) => add(e.ru.replace(/\s*\(.*?\)\s*$/, ''), onde));
+  if (b.tipo === 'gramatica') { (b.exemplos ?? []).forEach((e) => add(e.ru.replace(/\s*\(.*?\)\s*$/, ''), onde)); (b.erros ?? []).forEach((e) => add(e.audio ?? e.certo, onde)); }
   if (b.tipo === 'exercicios') b.itens.forEach((i) => add(i.audio, onde));
 }
 if (desconhecidos.size) console.warn(`aviso: personagens sem voz em ${path.relative(raiz, arquivoVozes)}: ${[...desconhecidos].join(', ')} (usando "${vozes.padrao}")`);

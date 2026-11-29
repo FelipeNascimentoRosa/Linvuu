@@ -1,4 +1,4 @@
-import { aula, sessao, intro, revisao, producao, palavras, dialogo, texto, gramatica, alfabeto, exercicios, mc, lacuna, ordem, ouvir, ditado, livre } from '../../../../scripts/dsl-aula.mjs';
+import { aula, sessao, intro, revisao, producao, palavras, dialogo, texto, gramatica, alfabeto, exercicios, mc, lacuna, ordem, ouvir, ditado, repita, livre } from '../../../../scripts/dsl-aula.mjs';
 
 const livreE = (e, r, x) => ({ ...livre(e, r), explicacao: x });
 
@@ -7,9 +7,9 @@ export default aula({
   objetivo: 'Ouvir e entender as primeiras conversas em inglês, soletrar, reconhecer os sons que o português não tem (th, r, h, vogais curtas e longas), entender por que a escrita engana e cumprimentar, agradecer e pedir licença.',
   nota: 'Você soletra, pronuncia os sons mais difíceis e cumprimenta em inglês. Próxima aula: o verbo «to be» (ser e estar).',
   sessoes: [
-    sessao('S1', 'Ouça primeiro: o alfabeto e as saudações', [
-      intro(2, 'Bem-vindo ao inglês! Você já conhece muitas palavras: shopping, e-mail, internet, ok, hot dog. Nesta aula você começa pelo som, não pela escrita. Primeiro você vai ouvir uma conversa de verdade, num café. Não precisa entender tudo. Depois, descobrimos o que cada palavra quer dizer. Ao lado das palavras há uma pronúncia aproximada em letras do português. A sílaba forte leva acento, como em «helôu» e «hotél». O «sh» soa como o «ch» de «chave», o «tch» como o «tch» de «tchau» e o «dj» como o «dj» de «djim». Vogal dobrada, como em «pliiz», marca um som mais longo. Esse apoio não substitui o áudio: ouça sempre.'),
-      dialogo(5, 'Good morning! / Bom dia!', 'Emma entra num café de manhã e faz um pedido. Ouça a cena inteira antes de olhar a tradução. Depois ouça de novo, linha por linha, e repita em voz alta.', [
+    sessao('S1', 'Ouça primeiro: seu primeiro pedido e as letras que enganam', [
+      intro(2, 'Bem-vindo ao inglês! Em poucos minutos você já vai ouvir uma cena real num café, entender cada palavra e responder aos seus primeiros exercícios. Você já conhece dezenas de termos: shopping, e-mail, internet, ok, hot dog. Aqui começamos pelo som, não pela escrita. Ao lado das palavras há uma pronúncia aproximada em português: a sílaba forte leva acento («helôu», «hotél»), «sh» soa como o «ch» de «chave», «tch» como em «tchau», «dj» como em «djim», e vogal dobrada («pliiz») marca som longo. Esse apoio nunca substitui o áudio: clique e ouça sempre.'),
+      dialogo(4, 'Good morning! / Bom dia!', 'Emma entra num café de manhã e faz um pedido. Ouça a cena inteira antes de olhar a tradução. Depois ouça de novo, linha por linha, e repita em voz alta.', [
         ['Tom', 'Good morning!', 'Bom dia!'],
         ['Emma', 'Good morning! Juice, please.', 'Bom dia! Um suco, por favor.'],
         ['Tom', 'Orange juice? Apple juice?', 'Suco de laranja? Suco de maçã?'],
@@ -21,26 +21,27 @@ export default aula({
         ['Tom', 'Water. Yes!', 'Água. Pois não!'],
         ['Emma', 'Thank you. Goodbye!', 'Obrigada. Tchau!'],
       ]),
-      alfabeto(8, [
-        ['Parte 1 — A a I', [
-          ['A', 'a', 'nome da letra: «êi»', '/eɪ/', 'apple', 'maçã', 'ay'], ['B', 'b', 'nome da letra: «bi»', '/biː/', 'book', 'livro', 'bee'], ['C', 'c', 'nome da letra: «si»', '/siː/', 'cat', 'gato', 'see'], ['D', 'd', 'nome da letra: «di»', '/diː/', 'dog', 'cachorro', 'dee'], ['E', 'e', 'nome da letra: «ii»', '/iː/', 'egg', 'ovo', 'ee'],
-          ['F', 'f', 'nome da letra: «éf»', '/ɛf/', 'fish', 'peixe', 'eff'], ['G', 'g', 'nome da letra: «dji»', '/dʒiː/', 'green', 'verde', 'gee'], ['H', 'h', 'nome da letra: «êitch»', '/eɪtʃ/', 'house', 'casa', 'aitch'], ['I', 'i', 'nome da letra: «ai»', '/aɪ/', 'ice', 'gelo', 'eye'],
-        ]],
-        ['Parte 2 — J a R', [
-          ['J', 'j', 'nome da letra: «djêi»', '/dʒeɪ/', 'juice', 'suco', 'jay'], ['K', 'k', 'nome da letra: «kêi»', '/keɪ/', 'key', 'chave', 'kay'], ['L', 'l', 'nome da letra: «él»', '/ɛl/', 'lamp', 'lâmpada', 'ell'], ['M', 'm', 'nome da letra: «ém»', '/ɛm/', 'milk', 'leite', 'em'], ['N', 'n', 'nome da letra: «én»', '/ɛn/', 'name', 'nome', 'en'],
-          ['O', 'o', 'nome da letra: «ôu»', '/oʊ/', 'orange', 'laranja', 'oh'], ['P', 'p', 'nome da letra: «pi»', '/piː/', 'pen', 'caneta', 'pee'], ['Q', 'q', 'nome da letra: «kiú»', '/kjuː/', 'question', 'pergunta', 'cue'], ['R', 'r', 'nome da letra: «ár»', '/ɑːr/', 'rain', 'chuva', 'are'],
-        ]],
-        ['Parte 3 — S a Z', [
-          ['S', 's', 'nome da letra: «és»', '/ɛs/', 'sun', 'sol', 'ess'], ['T', 't', 'nome da letra: «ti»', '/tiː/', 'table', 'mesa', 'tea'], ['U', 'u', 'nome da letra: «iú»', '/juː/', 'umbrella', 'guarda-chuva', 'you'], ['V', 'v', 'nome da letra: «vi»', '/viː/', 'video', 'vídeo', 'vee'],
-          ['W', 'w', 'nome da letra: «dâbliu»', '/ˈdʌbəl.juː/', 'water', 'água', 'double you'], ['X', 'x', 'nome da letra: «éks»', '/ɛks/', 'box', 'caixa', 'ex'], ['Y', 'y', 'nome da letra: «uai»', '/waɪ/', 'yes', 'sim', 'why'], ['Z', 'z', 'nome da letra: «zi»', '/ziː/', 'zoo', 'zoológico', 'zee'],
+      alfabeto(4, [
+        ['As 11 letras que mais confundem quem fala português', [
+          ['A', 'a', 'nome da letra: «êi»', '/eɪ/', 'apple', 'maçã', 'ay'],
+          ['E', 'e', 'nome da letra: «ii»', '/iː/', 'egg', 'ovo', 'ee'],
+          ['I', 'i', 'nome da letra: «ai»', '/aɪ/', 'ice', 'gelo', 'eye'],
+          ['G', 'g', 'nome da letra: «dji»', '/dʒiː/', 'green', 'verde', 'gee'],
+          ['J', 'j', 'nome da letra: «djêi»', '/dʒeɪ/', 'juice', 'suco', 'jay'],
+          ['H', 'h', 'nome da letra: «êitch»', '/eɪtʃ/', 'house', 'casa', 'aitch'],
+          ['K', 'k', 'nome da letra: «kêi»', '/keɪ/', 'key', 'chave', 'kay'],
+          ['Q', 'q', 'nome da letra: «kiú»', '/kjuː/', 'question', 'pergunta', 'cue'],
+          ['R', 'r', 'nome da letra: «ár»', '/ɑːr/', 'rain', 'chuva', 'are'],
+          ['W', 'w', 'nome da letra: «dâbliu»', '/ˈdʌbəl.juː/', 'water', 'água', 'double you'],
+          ['Y', 'y', 'nome da letra: «uai»', '/waɪ/', 'yes', 'sim', 'why'],
         ]],
       ]),
-      palavras(5, [
+      palavras(4, [
         ['hello', 'helôu', 'olá', ''], ['hi', 'hai', 'oi', ''], ['good morning', 'gud mórnin', 'bom dia', ''], ['good night', 'gud náit', 'boa noite (ao se despedir ou ir dormir)', ''], ['goodbye', 'gudbái', 'adeus, tchau', ''],
         ['please', 'pliiz', 'por favor', ''], ['thank you', 'thénk iú', 'obrigado, obrigada', ''], ['thank you very much', 'thénk iú véri mátch', 'muito obrigado, muito obrigada', ''], ['you\'re welcome', 'iór uélkam', 'de nada', ''], ['sorry', 'sóri', 'desculpe (por um erro)', ''], ['excuse me', 'ekskiúz mi', 'com licença, perdão (para chamar a atenção)', ''],
         ['yes', 'iés', 'sim', ''], ['no', 'nôu', 'não', ''],
       ]),
-      gramatica(6, 'Quando dizer cada saudação', 'PASSO 1: de manhã, diga «good morning». Fala-se «gud mórnin». Serve até mais ou menos o meio-dia. PASSO 2: «hello» e «hi» servem a qualquer hora. O «hi» é mais informal, como o nosso «oi». PASSO 3: «good night» serve só para se despedir à noite ou para ir dormir. Não use para chegar. PASSO 4: «please» quer dizer por favor. Ele vem no fim do pedido: «water, please». PASSO 5: quando alguém agradece, a resposta é «you\'re welcome». Quer dizer de nada. PASSO 6: «excuse me» serve para chamar a atenção de alguém ou para passar. «Sorry» serve quando você errou ou esbarrou em alguém. Cultura: nos países de língua inglesa, «please» e «thank you» são ditos o tempo todo, até com quem serve o seu café.', {
+      gramatica(5, 'Quando dizer cada saudação', 'PASSO 1: de manhã, diga «good morning». Fala-se «gud mórnin». Serve até mais ou menos o meio-dia. PASSO 2: «hello» e «hi» servem a qualquer hora. O «hi» é mais informal, como o nosso «oi». PASSO 3: «good night» serve só para se despedir à noite ou para ir dormir. Não use para chegar. PASSO 4: «please» quer dizer por favor. Ele vem no fim do pedido: «water, please». PASSO 5: quando alguém agradece, a resposta é «you\'re welcome». Quer dizer de nada. PASSO 6: «excuse me» serve para chamar a atenção de alguém ou para passar. «Sorry» serve quando você errou ou esbarrou em alguém. Cultura: nos países de língua inglesa, «please» e «thank you» são ditos o tempo todo, até com quem serve o seu café.', {
         tag: 'Saudações',
         comparacao: 'em português, «boa noite» serve para chegar e para sair. Em inglês, «good night» só serve para se despedir ou ir dormir. Para chegar à noite, use «hello» ou «hi».',
         exemplos: [['Good morning!', 'Bom dia!'], ['Water, please.', 'Água, por favor.'], ['Thank you very much.', 'Muito obrigado.'], ['You\'re welcome.', 'De nada.'], ['Excuse me!', 'Com licença!'], ['Sorry!', 'Desculpe!'], ['Good night!', 'Boa noite! (ao se despedir)']],
@@ -49,16 +50,35 @@ export default aula({
           { situacao: 'agradecer', diga: 'Thank you (very much)', significa: 'obrigado (muito obrigado)' }, { situacao: 'responder ao agradecimento', diga: 'You\'re welcome', significa: 'de nada' }, { situacao: 'chamar a atenção, passar', diga: 'Excuse me', significa: 'com licença' },
           { situacao: 'pedir desculpa, esbarrar', diga: 'Sorry', significa: 'desculpe' }, { situacao: 'despedir-se à noite', diga: 'Good night', significa: 'boa noite' },
         ],
-        erros: [['Good night! ao chegar a um lugar à noite', 'Hello! ou Hi!', '«Good night» só serve para se despedir.'], ['Sorry! para chamar um desconhecido', 'Excuse me!', '«Sorry» pede desculpa; «excuse me» chama a atenção.'], ['Thank you! como resposta a «thank you»', 'You\'re welcome.', 'Quem agradece ouve «you\'re welcome».'], ['Water! sozinho, sem mais nada', 'Water, please.', 'Sem «please» o pedido soa seco.']],
+        erros: [
+          ['Good night! ao chegar a um lugar à noite', 'Hello! ou Hi!', '«Good night» só serve para se despedir.', 'Hello!'],
+          ['Sorry! para chamar um desconhecido', 'Excuse me!', '«Sorry» pede desculpa; «excuse me» chama a atenção.'],
+          ['Thank you! como resposta a «thank you»', 'You\'re welcome.', 'Quem agradece ouve «you\'re welcome».'],
+          ['Water! sozinho, sem mais nada', 'Water, please.', 'Sem «please» o pedido soa seco.'],
+        ],
       }),
-      producao(4, 'Soletre em voz alta o seu nome e o seu sobrenome, uma letra por vez, com o nome inglês de cada letra (por exemplo: F, E, L, I, P, E). Depois faça o pedido do café como a Emma, em voz alta: «Good morning! Juice, please. Thank you very much. Goodbye!»', 'F, E, L, I, P, E. Good morning! Juice, please. Thank you very much. Goodbye!'),
+      exercicios(8, [
+        ouvir('Good morning!', ['Good morning!', 'Good night!', 'Goodbye!'], 'Good morning!', '«Morning» é de manhã. Você ouviu o cumprimento do início do café.'),
+        ouvir('Apple juice, please.', ['Apple juice, please.', 'Orange juice? Apple juice?', 'Water, please.'], 'Apple juice, please.', '«Apple» é maçã e «please» fecha o pedido com educação.'),
+        ouvir('Thank you very much.', ['Thank you very much.', 'You\'re welcome.', 'Excuse me!'], 'Thank you very much.', 'Ouça «thank you» para agradecer; «very much» reforça: muito obrigado.'),
+        ouvir('Excuse me!', ['Excuse me!', 'Sorry!', 'Good night!'], 'Excuse me!', '«Excuse me!» chama a atenção de alguém com educação.'),
+        ouvir('Good night!', ['Good night!', 'Good morning!', 'Hello!'], 'Good night!', '«Good night!» serve só para se despedir à noite ou ir dormir.'),
+        mc('Você chegou a um hotel às 21h. Como cumprimenta na recepção?', ['Hello! ou Hi!', 'Good night!', 'Goodbye!'], 'Hello! ou Hi!', 'Ao contrário do português, «good night» só se usa ao sair ou ir dormir.'),
+        mc('Você esbarrou sem querer numa pessoa na rua. O que diz na hora?', ['Sorry!', 'Excuse me!', 'You\'re welcome.'], 'Sorry!', '«Sorry» pede desculpa por um erro ou esbarrão; «excuse me» chama atenção ou pede passagem.'),
+        mc('Alguém diz «Thank you!» para você. Qual é a resposta certa?', ['You\'re welcome.', 'Thank you.', 'Please.'], 'You\'re welcome.', 'Quem recebe o agradecimento responde «You\'re welcome» (de nada).'),
+        mc('Qual letra tem o nome «êi» em inglês?', ['A', 'E', 'I'], 'A', 'Armadilha clássica: em inglês, A soa «êi», E soa «ii» e I soa «ai».'),
+        lacuna('Water, ___. (Água, por favor.)', ['please', 'sorry', 'welcome'], 'please', '«Please» fecha o pedido com educação.'),
+        ordem('Ordene o cumprimento educado: «Good morning, Tom.»', ['Good', 'morning,', 'Tom.'], 'Good morning, Tom.', 'Primeiro vem a saudação, depois o nome da pessoa.'),
+        livreE('Escreva em inglês como pedir água num café e agradecer em seguida.', 'Water, please. Thank you very much.', 'Combinar «please» no pedido e «thank you» ao receber garante atendimento educado em qualquer viagem.'),
+      ]),
+      producao(3, 'Soletre em voz alta o seu primeiro nome usando os nomes ingleses das letras que já viu (como A «êi», E «ii», I «ai», R «ár»). Depois faça o pedido da Emma em voz alta: «Good morning! Apple juice, please. Thank you very much. Goodbye!»', 'A, R, I. Good morning! Apple juice, please. Thank you very much. Goodbye!'),
     ]),
-    sessao('S2', 'Sons que o português não tem', [
-      palavras(5, [
+    sessao('S2', 'Sons que o português não tem: th, r, h e vogais', [
+      palavras(4, [
         ['think', 'thínk', 'pensar', ''], ['three', 'thrii', 'três', ''], ['this', 'dhis', 'este, isto', ''], ['mother', 'mádher', 'mãe', ''], ['red', 'réd', 'vermelho', ''], ['car', 'kár', 'carro', ''],
         ['teacher', 'tíitcher', 'professor, professora', ''], ['hotel', 'hôutél', 'hotel', ''], ['house', 'háus', 'casa', ''], ['stop', 'stóp', 'pare, parar', ''], ['ship', 'ship', 'navio (i curto)', ''], ['sheep', 'shiip', 'ovelha (i longo)', ''],
       ]),
-      gramatica(7, 'O «th» e o «r»: os dois sons mais difíceis', 'PASSO 1: o «th» tem dois sons. Nos dois, a ponta da língua fica levemente entre os dentes. PASSO 2: no primeiro, só sai ar, sem voz. É o som de «think», «thank» e «three». Sopre devagar, como um «s» bem molinho. PASSO 3: no segundo, a voz liga. É o som de «this», «that» e «mother». Encoste os dedos na garganta: ela deve vibrar. PASSO 4: não troque o «th» por «t», «f», «s» nem «d». «Three» não é «tree», e nem «free». PASSO 5: agora o «r» americano. A língua puxa para trás e não toca o céu da boca. Os lábios ficam um pouco arredondados, como para dizer «u». Não é o «rr» de «rato», e não é o «r» de «caro». PASSO 6: esse «r» também soa no fim da palavra: «car» e «teacher».', {
+      gramatica(5, 'O «th» e o «r»: os dois sons mais difíceis', 'PASSO 1: o «th» tem dois sons. Nos dois, a ponta da língua fica levemente entre os dentes. PASSO 2: no primeiro, só sai ar, sem voz. É o som de «think», «thank» e «three». Sopre devagar, como um «s» bem molinho. PASSO 3: no segundo, a voz liga. É o som de «this», «that» e «mother». Encoste os dedos na garganta: ela deve vibrar. PASSO 4: não troque o «th» por «t», «f», «s» nem «d». «Three» não é «tree», e nem «free». PASSO 5: agora o «r» americano. A língua puxa para trás e não toca o céu da boca. Os lábios ficam um pouco arredondados, como para dizer «u». Não é o «rr» de «rato», e não é o «r» de «caro». PASSO 6: esse «r» também soa no fim da palavra: «car» e «teacher».', {
         tag: 'Pronúncia',
         comparacao: 'o português não tem o «th» e não tem este «r». Por isso, o brasileiro troca o «th» por «t», «f» ou «d» e usa o «rr» de «rato». Esses dois pontos concentram boa parte do sotaque brasileiro em inglês.',
         exemplos: [['think', 'pensar (th sem voz)'], ['three', 'três (th sem voz)'], ['this', 'este, isto (th com voz)'], ['mother', 'mãe (th com voz)'], ['red', 'vermelho (r no começo)'], ['teacher', 'professor (r no fim)']],
@@ -69,7 +89,7 @@ export default aula({
         ],
         erros: [['«tink» ou «fink» para think', 'think', 'Ponta da língua entre os dentes, só ar.'], ['«dis» para this', 'this', 'No «th» com voz, a língua fica entre os dentes e a voz liga.'], ['«rr» de «rato» em red', 'red', 'A língua puxa para trás e não toca o céu da boca.']],
       }),
-      gramatica(7, 'O «h», o fim da palavra e as vogais curtas e longas', 'PASSO 1: o «h» no começo da palavra é só um sopro leve de ar, como quando você embaça um vidro. Ouça em «hello», «house» e «hotel». Ele existe: «hotel» não é «otel». E não é áspero como o «rr» de «rato». PASSO 2: consoante no fim da palavra fica sozinha, sem vogal extra. Diga «stop», e não «stópi». Diga «bed», e não «bédi». Diga «Facebook» sem um «i» no fim. PASSO 3: a vogal do inglês pode ser curta ou longa, e isso muda a palavra. «Ship» tem o i curto e quer dizer navio. «Sheep» tem o i longo e quer dizer ovelha. PASSO 4: para o i longo, estique o som e abra um pouco o sorriso. Para o curto, seja rápido e relaxado. PASSO 5: treine mais dois pares: «live» e «leave», «full» e «fool». Para nós, parecem iguais. Para quem fala inglês, são palavras diferentes.', {
+      gramatica(5, 'O «h», o fim da palavra e as vogais curtas e longas', 'PASSO 1: o «h» no começo da palavra é só um sopro leve de ar, como quando você embaça um vidro. Ouça em «hello», «house» e «hotel». Ele existe: «hotel» não é «otel». E não é áspero como o «rr» de «rato». PASSO 2: consoante no fim da palavra fica sozinha, sem vogal extra. Diga «stop», e não «stópi». Diga «bed», e não «bédi». Diga «Facebook» sem um «i» no fim. PASSO 3: a vogal do inglês pode ser curta ou longa, e isso muda a palavra. «Ship» tem o i curto e quer dizer navio. «Sheep» tem o i longo e quer dizer ovelha. PASSO 4: para o i longo, estique o som e abra um pouco o sorriso. Para o curto, seja rápido e relaxado. PASSO 5: treine mais dois pares: «live» e «leave», «full» e «fool». Para nós, parecem iguais. Para quem fala inglês, são palavras diferentes.', {
         tag: 'Pronúncia',
         comparacao: 'o português costuma colocar uma vogal depois das consoantes finais, e «internet» vira «internéti». Em inglês, a palavra termina na consoante. O «h» inicial também é diferente: em português ele é mudo, em inglês é um sopro.',
         exemplos: [['hello', 'olá (h com sopro)'], ['house', 'casa (h com sopro)'], ['stop', 'pare (sem vogal no fim)'], ['ship', 'navio (i curto)'], ['sheep', 'ovelha (i longo)'], ['live', 'morar (i curto)'], ['leave', 'sair (i longo)']],
@@ -78,24 +98,64 @@ export default aula({
           { som: 'consoante final', como: 'a palavra termina na consoante', exemplos: 'stop, bed, Facebook', erro: 'stópi, bédi' },
           { som: 'i curto × i longo', como: 'i curto é rápido; i longo é esticado', exemplos: 'ship × sheep, it × eat, live × leave', erro: 'dizer os dois iguais' },
         ],
-        erros: [['«otel» para hotel', 'hotel', 'O h inicial é um sopro leve, não some.'], ['«stópi» para stop', 'stop', 'Não acrescente vogal depois da última consoante.'], ['dizer ship e sheep igual', 'ship × sheep', 'O i curto e o i longo são palavras diferentes.']],
+        erros: [
+          ['«otel» para hotel', 'hotel', 'O h inicial é um sopro leve, não some.'],
+          ['«stópi» para stop', 'stop', 'Não acrescente vogal depois da última consoante.'],
+          ['dizer ship e sheep igual', 'ship × sheep', 'O i curto e o i longo são palavras diferentes.', 'sheep'],
+        ],
       }),
-      producao(6, 'Primeiro diga estes pares devagar, mostrando a diferença: «ship, sheep», «full, fool», «live, leave». Depois diga cinco vezes, devagar e mais rápido: «This is three thin things.», que quer dizer «Isto são três coisas finas». Por fim: «The red ship is here.», que quer dizer «O navio vermelho está aqui». Note que, nessas frases, os sons difíceis aparecem juntos. Se puder, grave a sua voz e compare com o áudio.', 'This is three thin things. The red ship is here.'),
-      revisao(5, 'Sem olhar, soletre em voz alta o nome da sua cidade e diga «hello», «good morning», «please», «thank you», «you\'re welcome», «sorry», «excuse me» e «goodbye».'),
+      alfabeto(4, [
+        ['As 15 letras mais parecidas com o português', [
+          ['B', 'b', 'nome da letra: «bi»', '/biː/', 'book', 'livro', 'bee'],
+          ['C', 'c', 'nome da letra: «si»', '/siː/', 'cat', 'gato', 'see'],
+          ['D', 'd', 'nome da letra: «di»', '/diː/', 'dog', 'cachorro', 'dee'],
+          ['F', 'f', 'nome da letra: «éf»', '/ɛf/', 'fish', 'peixe', 'eff'],
+          ['L', 'l', 'nome da letra: «él»', '/ɛl/', 'lamp', 'lâmpada', 'ell'],
+          ['M', 'm', 'nome da letra: «ém»', '/ɛm/', 'milk', 'leite', 'em'],
+          ['N', 'n', 'nome da letra: «én»', '/ɛn/', 'name', 'nome', 'en'],
+          ['O', 'o', 'nome da letra: «ôu»', '/oʊ/', 'orange', 'laranja', 'oh'],
+          ['P', 'p', 'nome da letra: «pi»', '/piː/', 'pen', 'caneta', 'pee'],
+          ['S', 's', 'nome da letra: «és»', '/ɛs/', 'sun', 'sol', 'ess'],
+          ['T', 't', 'nome da letra: «ti»', '/tiː/', 'table', 'mesa', 'tea'],
+          ['U', 'u', 'nome da letra: «iú»', '/juː/', 'umbrella', 'guarda-chuva', 'you'],
+          ['V', 'v', 'nome da letra: «vi»', '/viː/', 'video', 'vídeo', 'vee'],
+          ['X', 'x', 'nome da letra: «éks»', '/ɛks/', 'box', 'caixa', 'ex'],
+          ['Z', 'z', 'nome da letra: «zi»', '/ziː/', 'zoo', 'zoológico', 'zee'],
+        ]],
+      ]),
+      exercicios(7, [
+        ouvir('Three', ['Three', 'Tree', 'Free'], 'Three', 'Ouça o ar saindo entre a língua e os dentes: é «three» (três), não «tree» (árvore).'),
+        ouvir('sheep', ['ship', 'sheep', 'chip'], 'sheep', 'Em «sheep» o i é longo e esticado; em «ship» é curto e rápido.'),
+        ouvir('ship', ['ship', 'sheep', 'teacher'], 'ship', 'Repare como o i de «ship» é curto e seco.'),
+        ouvir('this', ['think', 'this', 'three'], 'this', 'Em «this», a garganta vibra junto com a língua entre os dentes.'),
+        ouvir('hotel', ['hotel', 'house', 'hello'], 'hotel', 'Ouça o sopro leve do «h» logo no começo de «hotel».'),
+        mc('Em qual palavra o «th» liga a voz (vibra na garganta)?', ['mother', 'think', 'three'], 'mother', '«Think» e «three» têm só ar. Em «mother» e «this», a garganta vibra.'),
+        mc('Como evitar sotaque brasileiro ao falar «stop» e «bed»?', ['terminar na consoante sem pôr «i»', 'pôr um «i» bem fraco no final', 'alongar a primeira letra'], 'terminar na consoante sem pôr «i»', 'O português puxa uma vogal extra («stópi»); em inglês a palavra fecha seco na consoante.'),
+        mc('Qual é o som certo do «h» no começo de «house» e «hotel»?', ['sopro leve de ar', 'mudo como em português', '«rr» forte de garganta'], 'sopro leve de ar', 'Em português o h inicial é mudo; em inglês é um sopro leve, como embaçar um vidro.'),
+        lacuna('«___» significa navio (vogal curta) e «sheep» significa ovelha (vogal longa).', ['ship', 'sheep', 'stop'], 'ship', 'A duração da vogal muda completamente o sentido da palavra.'),
+        lacuna('Para dizer «vermelho» (___), a língua puxa para trás sem tocar o céu da boca.', ['red', 'bed', 'head'], 'red', 'O «r» inicial do inglês se faz sem tocar o céu da boca.'),
+        ditado('Hello', 'Escreva: hello. Lembre do sopro leve do «h» no começo e dos dois «l».'),
+        livreE('Escreva dois pares de palavras em que a vogal curta × longa ou o «th» mudam o sentido.', 'ship e sheep; three e tree', 'Trocar vogal curta por longa ou «th» por «t» cria outra palavra em inglês.'),
+      ]),
+      producao(3, 'Diga estes pares devagar mostrando o contraste: «ship, sheep», «live, leave», «full, fool». Depois fale 3 vezes seguidas: «This is three thin things.» («Isto são três coisas finas») e «The red ship is here.»', 'This is three thin things. The red ship is here.'),
+      revisao(2, 'Sem olhar, diga um exemplo de palavra com «th» sem voz, um com «th» com voz, um com «r» no fim e soletre a palavra «cat» e «book» com os nomes ingleses das letras.'),
     ]),
     sessao('S3', 'Ler em inglês: quando a escrita engana', [
       palavras(4, [
         ['cap', 'kép', 'boné', ''], ['cape', 'kêip', 'capa', ''], ['hop', 'hóp', 'pular', ''], ['hope', 'hôup', 'esperança, esperar', ''], ['bit', 'bit', 'pedacinho', ''], ['bite', 'báit', 'morder, mordida', ''],
         ['name', 'nêim', 'nome', ''], ['make', 'mêik', 'fazer', ''], ['rain', 'rêin', 'chuva', ''], ['boat', 'bôut', 'barco', ''], ['nation', 'nêishan', 'nação', ''], ['knife', 'náif', 'faca', ''],
       ]),
-      gramatica(6, 'Por que a escrita do inglês engana', 'PASSO 1: em português, quase sempre você lê como está escrito. Em inglês, não. A mesma letra pode ter sons diferentes. E o mesmo som pode ter escritas diferentes. PASSO 2: por isso, o áudio vem antes da leitura. Ouça a palavra, depois leia. Em dúvida, use um dicionário com áudio. PASSO 3: existe um padrão muito útil: vogal, consoante e «e» no fim. O «e» final fica mudo, mas faz a vogal dizer o próprio nome. PASSO 4: ouça: «cap» vira «cape». «Hop» vira «hope». «Bit» vira «bite». PASSO 5: lembre os nomes das letras da primeira sessão. O «a» diz «êi», o «i» diz «ai» e o «o» diz «ôu». É esse o som que a vogal ganha.', {
+      gramatica(5, 'Por que a escrita do inglês engana', 'PASSO 1: em português, quase sempre você lê como está escrito. Em inglês, não. A mesma letra pode ter sons diferentes. E o mesmo som pode ter escritas diferentes. PASSO 2: por isso, o áudio vem antes da leitura. Ouça a palavra, depois leia. Em dúvida, use um dicionário com áudio. PASSO 3: existe um padrão muito útil: vogal, consoante e «e» no fim. O «e» final fica mudo, mas faz a vogal dizer o próprio nome. PASSO 4: ouça: «cap» vira «cape». «Hop» vira «hope». «Bit» vira «bite». PASSO 5: lembre os nomes das letras da primeira sessão. O «a» diz «êi», o «i» diz «ai» e o «o» diz «ôu». É esse o som que a vogal ganha.', {
         tag: 'Pronúncia',
         comparacao: 'em português você escreve o que fala. Em inglês, a ortografia guarda a história da palavra. Por isso o áudio vem antes da leitura.',
         exemplos: [['cap', 'boné'], ['cape', 'capa'], ['hop', 'pular'], ['hope', 'esperança'], ['bit', 'pedacinho'], ['bite', 'morder'], ['make', 'fazer']],
         tabela: [
           { padrao: 'vogal + consoante + e final', som: 'a vogal diz o próprio nome', exemplos: 'cap → cape, hop → hope, bit → bite' },
         ],
-        erros: [['ler «make» como «mêiki»', 'make /meɪk/', 'O e final não soa; ele só muda a vogal.'], ['ler «cape» como «kép»', 'cape /keɪp/', 'Com o «e» final, a vogal diz o próprio nome: «êi».']],
+        erros: [
+          ['ler «make» como «mêiki»', 'make /meɪk/', 'O e final não soa; ele só muda a vogal.', 'make'],
+          ['ler «cape» como «kép»', 'cape /keɪp/', 'Com o «e» final, a vogal diz o próprio nome: «êi».', 'cape'],
+        ],
       }),
       gramatica(5, 'Duas vogais juntas, o final «-tion» e as letras mudas', 'PASSO 1: duas vogais juntas costumam dar um som longo. «Ee» e «ea» soam como um i longo, em «meet» e «eat». «Ai» e «ay» soam «êi», em «rain» e «day». «Oa» soa «ôu», em «boat» e «coat». PASSO 2: o final «-tion» soa «shan». Ouça: «nation» e «information». PASSO 3: algumas letras são escritas, mas não soam. Em «knife», o k não soa. Em «write», o w não soa. Em «hour», o h não soa. Em «listen», o t não soa. PASSO 4: cada palavra tem uma sílaba forte, e ela não vem marcada na escrita. Aprenda a palavra ouvindo.', {
         tag: 'Pronúncia',
@@ -104,69 +164,63 @@ export default aula({
           { padrao: 'ee, ea', som: 'i longo', exemplos: 'meet, see, eat' }, { padrao: 'ai, ay', som: 'êi', exemplos: 'rain, day' }, { padrao: 'oa', som: 'ôu', exemplos: 'boat, coat' },
           { padrao: '-tion', som: '«shan»', exemplos: 'nation, information' }, { padrao: 'letra que não soa', som: 'silêncio', exemplos: 'knife, write, hour, listen' },
         ],
-        erros: [['ler «knife» com o k', 'knife /naɪf/', 'O k inicial antes de n não soa.'], ['ler «nation» como «nêition»', 'nation /ˈneɪʃən/', '-tion soa «shan».'], ['ler «hour» com o h', 'hour /ˈaʊər/', 'O h de «hour» não soa.']],
+        erros: [
+          ['ler «knife» com o k', 'knife /naɪf/', 'O k inicial antes de n não soa.', 'knife'],
+          ['ler «nation» como «nêition»', 'nation /ˈneɪʃən/', '-tion soa «shan».', 'nation'],
+          ['ler «hour» com o h', 'hour /ˈaʊər/', 'O h de «hour» não soa.', 'hour'],
+        ],
       }),
       dialogo(4, 'Name, please / Seu nome, por favor', 'Mia faz o check-in num hotel e soletra o nome. Repare: «Sorry?» com a voz subindo quer dizer «Como?».', [
         ['Receptionist', 'Hello! Good morning.', 'Olá! Bom dia.'], ['Mia', 'Good morning!', 'Bom dia!'], ['Receptionist', 'Name, please.', 'Seu nome, por favor.'], ['Mia', 'Mia. M-I-A.', 'Mia. M-I-A.'],
         ['Receptionist', 'Sorry? N-I-A?', 'Como? N-I-A?'], ['Mia', 'No, no. M-I-A.', 'Não, não. M-I-A.'], ['Receptionist', 'Ah, M-I-A! Thank you, Mia.', 'Ah, M-I-A! Obrigado, Mia.'], ['Mia', 'You\'re welcome.', 'De nada.'],
       ]),
-      exercicios(6, [
+      exercicios(7, [
         ouvir('cape', ['cap', 'cape', 'cab'], 'cape', 'Ouça a vogal: ela diz «êi», longa. É o «e» final mudo que faz isso em «cape».'),
         ouvir('sheep', ['ship', 'sheep', 'chip'], 'sheep', 'Em «sheep» o i é longo, esticado. Em «ship» é curto e rápido.'),
+        ouvir('boat', ['boat', 'bite', 'bit'], 'boat', 'As duas vogais «oa» em «boat» soam «ôu».'),
         ditado('bite', 'Escreva: bite. A vogal diz «ai» por causa do «e» final mudo.'),
         ditado('Name please', 'Escreva: name, please. «Name» tem o «e» final mudo e a vogal diz «êi».'),
         mc('Qual palavra tem o «th» COM voz, como em «mother»?', ['think', 'this', 'three'], 'this', 'Em «this» a voz liga. Em «think» e «three» só sai ar.'),
         mc('Em «rain», qual é o som das letras «ai»?', ['êi', 'é', 'ii'], 'êi', 'Duas vogais «ai» juntas soam «êi», como em «day».'),
+        mc('Como soa o final «-tion» em «nation» e «information»?', ['«shan»', '«ti-on»', '«sion» forte'], '«shan»', '«-tion» no inglês soa «shan» em centenas de palavras parecidas com o português.'),
         lacuna('hop vira ___ com o «e» final mudo.', ['hope', 'hoop', 'hap'], 'hope', 'O «e» final é mudo, mas faz a vogal dizer o próprio nome: «ôu».'),
         lacuna('O «k» não soa em ___.', ['knife', 'key', 'milk'], 'knife', 'Em «knife» o k vem antes do n e fica mudo. Em «key» e «milk» ele soa.'),
         ordem('Ordene: «Name, please.»', ['Name', 'please'], 'Name, please.', 'O pedido vem primeiro e o «please» fecha a frase.'),
         livreE('Escreva as letras do seu primeiro nome, separadas por hífen, e diga em voz alta o nome em inglês de cada letra.', 'F-E-L-I-P-E. Eu digo: éf, ii, él, ai, pi, ii.', 'Cada letra tem um nome em inglês, diferente do português. Dizer as letras em voz alta treina o ouvido e a boca ao mesmo tempo.'),
       ]),
       producao(3, 'Diga as palavras em pares e note a diferença: cap e cape, hop e hope, bit e bite. Depois leia o diálogo da Mia em voz alta, fazendo os dois papéis.'),
-      revisao(2, 'Diga em voz alta: think, this, red, hotel, ship, sheep. Qual é o som de cada «th»?'),
+      revisao(2, 'Diga em voz alta: think, this, red, hotel, ship, sheep, nation, knife. Qual letra é muda em «knife» e «hour»?'),
     ]),
     sessao('S4', 'Leitura, revisão e prática da aula 1', [
       texto(5, 'A day of polite words / Um dia de palavras gentis', 'Morning. Hello! Good morning. Juice, please. Apple juice. Thank you very much. You\'re welcome. Goodbye!\nHotel. Excuse me! Name, please. Sorry? Yes, Emma. E-M-M-A. Thank you. You\'re welcome.\nStreet. Oh, sorry! Excuse me. No, no. Thank you.\nNight. Hi, Tom! Good night, Tom. Goodbye!', 'De manhã. Olá! Bom dia. Um suco, por favor. Suco de maçã. Muito obrigada. De nada. Tchau!\nNo hotel. Com licença! Seu nome, por favor. Como? Sim, Emma. E-M-M-A. Obrigada. De nada.\nNa rua. Ah, desculpe! Com licença. Não, não. Obrigada.\nÀ noite. Oi, Tom! Boa noite, Tom. Tchau!', [
         ['O que a Emma pede de manhã?', 'Um suco de maçã («apple juice»).'], ['Que frase responde a «thank you very much»?', '«You\'re welcome», que quer dizer de nada.'], ['Como a Emma soletra o nome dela no hotel?', 'E-M-M-A. Em inglês: ii, ém, ém, êi.'],
       ]),
-      exercicios(16, [
+      exercicios(17, [
         ouvir('Good morning', ['Good morning', 'Good night', 'Goodbye'], 'Good morning', 'Ouça: «morning» é de manhã. «Night» é à noite e «goodbye» é despedida.'),
-        ouvir('Thank you', ['Thank you', 'Sorry', 'Excuse me'], 'Thank you', 'Ouça o «th» do começo, com a língua entre os dentes: é agradecimento.'),
-        ouvir('Excuse me', ['Excuse me', 'Please', 'You\'re welcome'], 'Excuse me', 'Ouça «excuse me»: chama a atenção de alguém. Não é pedido nem resposta a agradecimento.'),
         ouvir('Three', ['Three', 'Tree', 'Free'], 'Three', 'O «th» tem a língua entre os dentes, só ar. Em «tree» soa «t», e em «free» soa «f».'),
-        ouvir('Apple juice, please', ['Apple juice, please', 'Orange juice, please', 'Apple juice, thank you'], 'Apple juice, please', 'Ouça a primeira palavra («apple») e a última («please»): o pedido termina com «please».'),
-        ouvir('Good night', ['Good night', 'Good morning', 'Goodbye'], 'Good night', 'Ouça a segunda palavra: «night», com o ditongo «ai». É a despedida da noite.'),
-        ouvir('No, thank you', ['No, thank you', 'Yes, thank you', 'No, please'], 'No, thank you', 'Ouça a primeira palavra: «no» é não. A frase termina com «thank you».'),
-        ouvir('Hello, Anna', ['Hello, Anna', 'Hello, Emma', 'Hi, Anna'], 'Hello, Anna', 'Ouça a primeira palavra e o nome. «Hello» é mais comprido que «hi».'),
+        ouvir('Apple juice, please', ['Apple juice, please', 'Orange juice, please', 'Apple juice, thank you'], 'Apple juice, please', 'Ouça «apple» (maçã) e «please» fechando o pedido.'),
+        ouvir('Excuse me', ['Excuse me', 'Please', 'You\'re welcome'], 'Excuse me', '«Excuse me» chama a atenção de alguém com educação.'),
+        ouvir('Good night', ['Good night', 'Good morning', 'Goodbye'], 'Good night', '«Night» com som «ai»: despedida à noite.'),
+        ouvir('No, thank you', ['No, thank you', 'Yes, thank you', 'No, please'], 'No, thank you', 'Recusa educada: «No, thank you».'),
+        repita('Good morning! Apple juice, please.', 'Bom dia! Suco de maçã, por favor.'),
+        repita('Excuse me! Name, please.', 'Com licença! Seu nome, por favor.'),
+        repita('Thank you very much. You\'re welcome.', 'Muito obrigado. De nada.'),
         ditado('Hello', 'Escreva: hello. O «h» no começo existe, mesmo sendo um sopro leve.'),
         ditado('Goodbye', 'Escreva: goodbye, em uma palavra só.'),
         ditado('Thank you very much', 'Escreva: thank you very much. São quatro palavras.'),
-        ditado('Good night', 'Escreva: good night. Duas palavras, e a escrita «igh» soa «ai».'),
-        mc('Qual palavra começa com o som «th» de «think»?', ['three', 'tree', 'free'], 'three', '«Three» começa com «th»; «tree» começa com «tr» e «free» com «f».'),
         mc('O que acontece com a vogal em «cape», comparado a «cap»?', ['ela diz o próprio nome (êi)', 'ela fica muda', 'ela fica mais curta'], 'ela diz o próprio nome (êi)', 'O «e» final é mudo, mas faz a vogal ser longa.'),
         mc('Em «hotel», o que fazer com o «h» inicial?', ['pronunciar um sopro leve', 'não pronunciar', 'pronunciar como «rr» áspero'], 'pronunciar um sopro leve', 'O h inicial existe, mas é leve. Não é mudo e não é áspero.'),
         mc('Qual palavra tem uma letra escrita que NÃO soa?', ['knife', 'cat', 'red'], 'knife', 'Em «knife» o k não soa: «náif». Em «cat» e «red» todas as letras soam.'),
-        mc('Alguém agradece a você. O que você responde?', ['You\'re welcome.', 'Good night.', 'Excuse me.'], 'You\'re welcome.', '«You\'re welcome» é a resposta a um agradecimento. Quer dizer de nada.'),
-        mc('Você esbarrou em alguém sem querer. O que diz?', ['Sorry!', 'Please!', 'Hello!'], 'Sorry!', '«Sorry» pede desculpa por um erro ou esbarrão.'),
-        mc('Qual par tem vogais diferentes, uma curta e uma longa?', ['ship e sheep', 'ship e ship', 'sheep e sheep'], 'ship e sheep', '«Ship» tem o i curto e «sheep» tem o i longo. Por isso são palavras diferentes.'),
         mc('Como se diz o nome da letra H em inglês?', ['êitch', 'agá', 'rrá'], 'êitch', 'O nome inglês da letra H é «êitch». «Agá» é o nome em português.'),
-        lacuna('Thank ___. (obrigado)', ['you', 'me', 'we'], 'you', '«Thank you» é a forma completa. Quer dizer obrigado a você.'),
-        lacuna('Good ___. (boa noite, ao se despedir)', ['night', 'morning', 'please'], 'night', '«Good night» serve ao se despedir ou ir dormir. «Morning» é de manhã.'),
-        lacuna('___ me. (com licença)', ['Excuse', 'Sorry', 'Please'], 'Excuse', '«Excuse me» chama a atenção; «sorry» pede desculpa.'),
-        lacuna('Good ___! (bom dia)', ['morning', 'night', 'please'], 'morning', '«Good morning» é o cumprimento da manhã.'),
-        lacuna('Orange juice, ___. (por favor)', ['please', 'sorry', 'welcome'], 'please', '«Please» fecha o pedido e quer dizer por favor.'),
         lacuna('— Thank you! — You\'re ___.', ['welcome', 'sorry', 'please'], 'welcome', 'A resposta a um agradecimento é «you\'re welcome».'),
-        lacuna('Oh, ___! (desculpe, esbarrei em você)', ['sorry', 'welcome', 'night'], 'sorry', '«Sorry» é a palavra para pedir desculpa.'),
+        lacuna('Oh, ___! (desculpe, esbarrei em você)', ['sorry', 'welcome', 'night'], 'sorry', '«Sorry» pede desculpa por um erro ou esbarrão.'),
         lacuna('bit + e = ___ (a vogal diz o próprio nome)', ['bite', 'bit', 'bet'], 'bite', 'Com o «e» final mudo, o «i» diz «ai»: «bite».'),
         ordem('Ordene: «Thank you very much.»', ['Thank', 'you', 'very', 'much'], 'Thank you very much.', 'Forma enfática de agradecer: «very much» reforça o «thank you».'),
-        ordem('Ordene: «Good morning, Anna.»', ['Good', 'morning', 'Anna'], 'Good morning, Anna.', 'Primeiro o cumprimento e depois o nome da pessoa.'),
         ordem('Ordene: «Good night, Tom.»', ['Good', 'night', 'Tom'], 'Good night, Tom.', 'A despedida vem primeiro e o nome fecha a frase.'),
-        livreE('Escreva em inglês: uma saudação, um agradecimento e uma despedida.', 'Hello! Thank you. Goodbye.', 'Uma saudação, um agradecimento e uma despedida são as três frases que você mais vai usar no dia a dia.'),
-        livreE('Você está num café. Escreva, em inglês, como pedir uma água e agradecer.', 'Water, please. Thank you very much.', 'Pedir com «please» e agradecer com «thank you» é o que torna o pedido educado em inglês.'),
-        livreE('Escreva o que você diz para chamar a atenção de um desconhecido e o que diz para pedir desculpa ao esbarrar em alguém.', 'Excuse me! Sorry!', 'São duas frases diferentes: «excuse me» chama a atenção e «sorry» pede desculpa. Não troque uma pela outra.'),
+        livreE('Você está num café ou hotel. Escreva um diálogo curto pedindo água, soletrando o seu nome e agradecendo.', 'Water, please. My name is Felipe: F-E-L-I-P-E. Thank you very much!', 'Com esse repertório da Aula 1 você já pede, soletra seus dados e agradece com naturalidade.'),
       ]),
-      producao(5, 'Diga em voz alta: soletre o seu nome; cumprimente; agradeça; peça licença; despeça-se. Depois leia «this is three thin things» sem pressa. Por fim, leia o texto da Emma em voz alta, devagar e depois mais rápido, sem olhar a tradução.', 'F, E, L, I, P, E. Hello! Thank you. Excuse me. Goodbye. This is three thin things.'),
-      revisao(4, 'Releia as dicas de pronúncia da sessão 2 e escolha as duas em que você mais erra. Treine só essas duas por um minuto, em voz alta, com uma palavra de exemplo cada.'),
+      producao(5, 'Diga em voz alta: soletre o seu nome completo; faça um pedido no café; agradeça; peça licença e despeça-se. Depois leia «The red ship is here» e o texto da Emma em voz alta sem olhar a tradução.', 'F, E, L, I, P, E. Good morning! Water, please. Thank you. Excuse me. Goodbye. The red ship is here.'),
+      revisao(3, 'Conquista da Aula 1: você já consegue cumprimentar em qualquer horário, soletrar seus dados em inglês, diferenciar «th» com e sem voz, não pôr vogal extra no fim das palavras e ler padrões como «make», «nation» e «knife». Na Aula 2: frases inteiras com o verbo «to be».'),
     ]),
   ],
 });

@@ -111,7 +111,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 6,
+        "min": 5,
         "titulo": "Por que a escrita do inglês engana",
         "explicacao": "PASSO 1: em português, quase sempre você lê como está escrito. Em inglês, não. A mesma letra pode ter sons diferentes. E o mesmo som pode ter escritas diferentes. PASSO 2: por isso, o áudio vem antes da leitura. Ouça a palavra, depois leia. Em dúvida, use um dicionário com áudio. PASSO 3: existe um padrão muito útil: vogal, consoante e «e» no fim. O «e» final fica mudo, mas faz a vogal dizer o próprio nome. PASSO 4: ouça: «cap» vira «cape». «Hop» vira «hope». «Bit» vira «bite». PASSO 5: lembre os nomes das letras da primeira sessão. O «a» diz «êi», o «i» diz «ai» e o «o» diz «ôu». É esse o som que a vogal ganha.",
         "comparacao": "em português você escreve o que fala. Em inglês, a ortografia guarda a história da palavra. Por isso o áudio vem antes da leitura.",
@@ -156,12 +156,14 @@
           {
             "errado": "ler «make» como «mêiki»",
             "certo": "make /meɪk/",
-            "motivo": "O e final não soa; ele só muda a vogal."
+            "motivo": "O e final não soa; ele só muda a vogal.",
+            "audio": "make"
           },
           {
             "errado": "ler «cape» como «kép»",
             "certo": "cape /keɪp/",
-            "motivo": "Com o «e» final, a vogal diz o próprio nome: «êi»."
+            "motivo": "Com o «e» final, a vogal diz o próprio nome: «êi».",
+            "audio": "cape"
           }
         ],
         "tag": "Pronúncia"
@@ -240,17 +242,20 @@
           {
             "errado": "ler «knife» com o k",
             "certo": "knife /naɪf/",
-            "motivo": "O k inicial antes de n não soa."
+            "motivo": "O k inicial antes de n não soa.",
+            "audio": "knife"
           },
           {
             "errado": "ler «nation» como «nêition»",
             "certo": "nation /ˈneɪʃən/",
-            "motivo": "-tion soa «shan»."
+            "motivo": "-tion soa «shan».",
+            "audio": "nation"
           },
           {
             "errado": "ler «hour» com o h",
             "certo": "hour /ˈaʊər/",
-            "motivo": "O h de «hour» não soa."
+            "motivo": "O h de «hour» não soa.",
+            "audio": "hour"
           }
         ],
         "tag": "Pronúncia"
@@ -313,7 +318,7 @@
       },
       {
         "tipo": "exercicios",
-        "min": 6,
+        "min": 7,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -326,7 +331,7 @@
             ],
             "gabarito": "cape",
             "explicacao": "Ouça a vogal: ela diz «êi», longa. É o «e» final mudo que faz isso em «cape».",
-            "id": "en-001-e01"
+            "id": "en-001-e25"
           },
           {
             "tipo": "audio-recognition",
@@ -339,7 +344,20 @@
             ],
             "gabarito": "sheep",
             "explicacao": "Em «sheep» o i é longo, esticado. Em «ship» é curto e rápido.",
-            "id": "en-001-e02"
+            "id": "en-001-e26"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "boat",
+            "opcoes": [
+              "boat",
+              "bite",
+              "bit"
+            ],
+            "gabarito": "boat",
+            "explicacao": "As duas vogais «oa» em «boat» soam «ôu».",
+            "id": "en-001-e27"
           },
           {
             "tipo": "audio-recognition",
@@ -347,7 +365,7 @@
             "audio": "bite",
             "respostaEsperada": "bite",
             "explicacao": "Escreva: bite. A vogal diz «ai» por causa do «e» final mudo.",
-            "id": "en-001-e03"
+            "id": "en-001-e28"
           },
           {
             "tipo": "audio-recognition",
@@ -355,7 +373,7 @@
             "audio": "Name please",
             "respostaEsperada": "Name please",
             "explicacao": "Escreva: name, please. «Name» tem o «e» final mudo e a vogal diz «êi».",
-            "id": "en-001-e04"
+            "id": "en-001-e29"
           },
           {
             "tipo": "multiple-choice",
@@ -367,7 +385,7 @@
             ],
             "gabarito": "this",
             "explicacao": "Em «this» a voz liga. Em «think» e «three» só sai ar.",
-            "id": "en-001-e05"
+            "id": "en-001-e30"
           },
           {
             "tipo": "multiple-choice",
@@ -379,7 +397,19 @@
             ],
             "gabarito": "êi",
             "explicacao": "Duas vogais «ai» juntas soam «êi», como em «day».",
-            "id": "en-001-e06"
+            "id": "en-001-e31"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como soa o final «-tion» em «nation» e «information»?",
+            "opcoes": [
+              "«shan»",
+              "«ti-on»",
+              "«sion» forte"
+            ],
+            "gabarito": "«shan»",
+            "explicacao": "«-tion» no inglês soa «shan» em centenas de palavras parecidas com o português.",
+            "id": "en-001-e32"
           },
           {
             "tipo": "fill-gap",
@@ -391,7 +421,7 @@
             ],
             "gabarito": "hope",
             "explicacao": "O «e» final é mudo, mas faz a vogal dizer o próprio nome: «ôu».",
-            "id": "en-001-e07"
+            "id": "en-001-e33"
           },
           {
             "tipo": "fill-gap",
@@ -403,7 +433,7 @@
             ],
             "gabarito": "knife",
             "explicacao": "Em «knife» o k vem antes do n e fica mudo. Em «key» e «milk» ele soa.",
-            "id": "en-001-e08"
+            "id": "en-001-e34"
           },
           {
             "tipo": "sentence-ordering",
@@ -414,14 +444,14 @@
             ],
             "gabarito": "Name, please.",
             "explicacao": "O pedido vem primeiro e o «please» fecha a frase.",
-            "id": "en-001-e09"
+            "id": "en-001-e35"
           },
           {
             "tipo": "producao",
             "enunciado": "Escreva as letras do seu primeiro nome, separadas por hífen, e diga em voz alta o nome em inglês de cada letra.",
             "respostaEsperada": "F-E-L-I-P-E. Eu digo: éf, ii, él, ai, pi, ii.",
             "explicacao": "Cada letra tem um nome em inglês, diferente do português. Dizer as letras em voz alta treina o ouvido e a boca ao mesmo tempo.",
-            "id": "en-001-e10"
+            "id": "en-001-e36"
           }
         ]
       },
@@ -433,7 +463,7 @@
       {
         "tipo": "revisao",
         "min": 2,
-        "enunciado": "Diga em voz alta: think, this, red, hotel, ship, sheep. Qual é o som de cada «th»?"
+        "enunciado": "Diga em voz alta: think, this, red, hotel, ship, sheep, nation, knife. Qual letra é muda em «knife» e «hour»?"
       }
     ]
   },
