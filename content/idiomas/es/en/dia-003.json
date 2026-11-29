@@ -22,7 +22,7 @@
     "blocos": [
       {
         "tipo": "palavras",
-        "min": 4,
+        "min": 3,
         "itens": [
           {
             "ru": "¿Cómo estás?",
@@ -70,7 +70,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 9,
+        "min": 7,
         "titulo": "Stressed syllable, the accent mark, questions and forms of address",
         "explicacao": "Listen to «café», «hotel» and «teléfono»: each one has one stronger syllable. STEP 1: words ending in a vowel, «n» or «s» are stressed on the second-to-last syllable: «casa», «joven», «mesas». Words ending in another consonant are stressed on the last syllable: «hotel», «ciudad», «español». STEP 2: when a word breaks that rule, an accent mark (´) marks the stressed vowel: «café», «avión», «inglés», «fútbol», «teléfono». Spanish only uses the acute accent; there's no circumflex (^). STEP 3: the accent mark also tells apart words that would otherwise look the same: «tú» (you) × «tu» (your), «él» (he) × «el» (the), «sí» (yes) × «si» (if). STEP 4: questions and exclamations open with ¿ and ¡ and close with ? and !: «¿Cómo estás?», «¡Hola!». Question words always carry an accent: «qué», «quién», «dónde», «cómo», «cuándo». STEP 5: with friends, family and younger people, use «tú» («¿Cómo estás?»). With strangers, older people and formal settings, use «usted», with the verb in the third person («¿Cómo está usted?»). In Colombia, for example, «usted» is even used within families; when in doubt, use «usted». STEP 6: for «you» (plural), Spain uses «vosotros» (informal) and «ustedes» (formal). In Latin America, «ustedes» is used for both. STEP 7: watch out for false friends, words that look familiar but mean something else; the table below has the first ones.",
         "comparacao": "English also uses an accent mark on some borrowed words, but Spanish has no circumflex and marks every question with an opening «¿», which English doesn't do. English «you» covers almost everyone; in Spanish the choice between «tú» and «usted» changes the verb form.",
@@ -116,27 +116,27 @@
               {
                 "palavra": "largo",
                 "parece": "largo",
-                "significa": "large (looks like)"
+                "significa": "long (wide is «ancho»)"
               },
               {
-                "palavra": "long",
-                "parece": "long",
-                "significa": "oficina"
-              },
-              {
-                "palavra": "office (looks like, and here it matches)",
-                "parece": "office (looks like, and here it matches)",
-                "significa": "office"
+                "palavra": "oficina",
+                "parece": "oficina",
+                "significa": "office (repair shop is «taller»)"
               },
               {
                 "palavra": "vaso",
                 "parece": "vaso",
-                "significa": "vase (looks like)"
+                "significa": "drinking glass"
               },
               {
-                "palavra": "glass (for drinking)",
-                "parece": "glass (for drinking)",
-                "significa": "cena"
+                "palavra": "cena",
+                "parece": "cena",
+                "significa": "dinner"
+              },
+              {
+                "palavra": "rato",
+                "parece": "rato",
+                "significa": "moment, short while («ratón» is mouse)"
               }
             ]
           }
@@ -167,7 +167,7 @@
       },
       {
         "tipo": "dialogo",
-        "min": 6,
+        "min": 4,
         "titulo": "Por la calle / On the street",
         "contexto": "Pablo greets Mr. Ruiz, using «usted», and then his friend Lucía, using «tú». Notice when the verb changes: «está» and «estás».",
         "linhas": [
@@ -231,7 +231,7 @@
       },
       {
         "tipo": "texto",
-        "min": 5,
+        "min": 4,
         "titulo": "Un día de Pablo / A day in Pablo's life",
         "ru": "Por la mañana, Pablo dice: «Buenos días.» Por la tarde dice: «Buenas tardes.» Por la noche dice: «Buenas noches.» Con su amiga Lucía dice: «¡Hola! ¿Cómo estás?» Con el señor Ruiz dice: «¿Cómo está usted?» Pablo siempre dice «por favor» y «gracias». Es un chico muy educado.",
         "pt": "In the morning, Pablo says: «Good morning.» In the afternoon he says: «Good afternoon.» At night he says: «Good night.» With his friend Lucía he says: «Hi! How are you?» With Mr. Ruiz he says: «How are you, sir?» Pablo always says «please» and «thank you». He's a very polite young man.",
@@ -251,8 +251,158 @@
         ]
       },
       {
+        "tipo": "exercicios",
+        "min": 8,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "¿Cómo estás?",
+            "opcoes": [
+              "¿Cómo estás?",
+              "¿Cómo está usted?",
+              "¿Cómo está?"
+            ],
+            "gabarito": "¿Cómo estás?",
+            "explicacao": "Listen to the final «s»: that's «tú». Without it, it would be the «usted» form.",
+            "id": "es-001-e25"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Mucho gusto",
+            "opcoes": [
+              "Mucho gusto",
+              "Muchas gracias",
+              "Muy bien"
+            ],
+            "gabarito": "Mucho gusto",
+            "explicacao": "Listen to the «ch» of «mucho» and the hard «g» of «gusto».",
+            "id": "es-001-e26"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Hasta luego",
+            "opcoes": [
+              "Hasta luego",
+              "Adiós",
+              "Buenas noches"
+            ],
+            "gabarito": "Hasta luego",
+            "explicacao": "Listen to the silent «h» of «hasta» and the hard «g» of «luego».",
+            "id": "es-001-e27"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "¿Cómo está usted?",
+            "respostaEsperada": "¿Cómo está usted?",
+            "explicacao": "Write: ¿Cómo está usted?",
+            "id": "es-001-e28"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How do you read «gente»?",
+            "opcoes": [
+              "hénte",
+              "guênte",
+              "djênte"
+            ],
+            "gabarito": "hénte",
+            "explicacao": "The «g» before «e» sounds like a rough h, never like an English «j».",
+            "id": "es-001-e29"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which of these words needs an accent mark?",
+            "opcoes": [
+              "cafe → café",
+              "casa → cása",
+              "mesa → mesá"
+            ],
+            "gabarito": "cafe → café",
+            "explicacao": "It ends in a vowel, but the stress falls on the last syllable.",
+            "id": "es-001-e30"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which word is written with the correct accent?",
+            "opcoes": [
+              "telefono",
+              "telefóno",
+              "teléfono"
+            ],
+            "gabarito": "teléfono",
+            "explicacao": "The stressed syllable is «le»; since it breaks the rule, it carries an accent mark.",
+            "id": "es-001-e31"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "With a stranger, which question do you use?",
+            "opcoes": [
+              "¿Cómo está usted?",
+              "¿Cómo estás?",
+              "¿Cómo eres?"
+            ],
+            "gabarito": "¿Cómo está usted?",
+            "explicacao": "With strangers, you use «usted».",
+            "id": "es-001-e32"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "¿Cómo ___? (you, informal)",
+            "opcoes": [
+              "está",
+              "estás",
+              "estar"
+            ],
+            "gabarito": "estás",
+            "explicacao": "With «tú», the verb ends in «-s»: «¿Cómo estás?».",
+            "id": "es-001-e33"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Hola. ¿Cómo ___ usted? (is)",
+            "opcoes": [
+              "está",
+              "estás",
+              "eres"
+            ],
+            "gabarito": "está",
+            "explicacao": "With «usted», the verb doesn't take «-s»: «está».",
+            "id": "es-001-e34"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «¿Cómo está usted?»",
+            "opcoes": [
+              "¿Cómo",
+              "está",
+              "usted?"
+            ],
+            "gabarito": "¿Cómo está usted?",
+            "explicacao": "The formal question opens with «¿».",
+            "id": "es-001-e35"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «¡Hola, Pablo! ¿Cómo estás?»",
+            "opcoes": [
+              "¡Hola,",
+              "Pablo!",
+              "¿Cómo",
+              "estás?"
+            ],
+            "gabarito": "¡Hola, Pablo! ¿Cómo estás?",
+            "explicacao": "The question opens with ¿ and the exclamation with ¡.",
+            "id": "es-001-e36"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 4,
+        "min": 2,
         "enunciado": "Play both parts of the dialogue out loud. First with a stranger: «Buenas tardes. ¿Cómo está usted? — Muy bien, gracias. ¿Y usted?» Then with a friend: «¡Hola! ¿Cómo estás? — Bien, gracias. ¿Y tú?» Keep your vowels full and say «Hasta luego» at the end."
       },
       {

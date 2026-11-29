@@ -21,7 +21,7 @@
     "blocos": [
       {
         "tipo": "palavras",
-        "min": 4,
+        "min": 3,
         "itens": [
           {
             "ru": "profesor, profesora",
@@ -62,7 +62,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 8,
+        "min": 7,
         "titulo": "Dizer a profissão e fazer perguntas com ser",
         "explicacao": "Ouça: «Soy profesora. ¿Eres profesor?» PASSO 1: a profissão vem depois de «ser», sem artigo: «Soy médica», «Es profesor». O artigo só aparece se houver um adjetivo ou um complemento: «Es un buen médico.» PASSO 2: muitas profissões mudam no feminino: «-o» vira «-a» («médico, médica»; «ingeniero, ingeniera»), «-or» vira «-ora» («profesor, profesora»). Palavras em «-e» e «-ista» não mudam: «estudiante», «periodista». PASSO 3: a pergunta de sim ou não tem a mesma ordem da frase afirmativa; muda a entonação, e a escrita ganha «¿ ?»: «¿Eres profesor?» A forma de «usted» é «¿Es usted médica?» PASSO 4: palavras interrogativas: «¿Quién es?» (quem), «¿Qué es?» (o que), «¿Cómo es?» (como). O verbo vem logo depois do interrogativo: «¿Quién eres tú?», «¿Cómo es Pablo?» PASSO 5: resposta curta: «Sí, soy profesora.» «No, no soy estudiante.» PASSO 6: «oficina» é falso amigo: significa escritório; oficina de conserto é «taller».",
         "comparacao": "em português também dizemos «sou médica» sem artigo, e a pergunta mantém a ordem da afirmação. Em espanhol, a diferença está no «¿» de abertura e no fato de o verbo ir logo depois do interrogativo, sem partículas como o nosso «é que».",
@@ -149,7 +149,7 @@
       },
       {
         "tipo": "dialogo",
-        "min": 6,
+        "min": 4,
         "titulo": "En la escuela / Na escola",
         "contexto": "Marta, a professora, conhece dois alunos novos, Pablo e Sofía.",
         "linhas": [
@@ -205,7 +205,7 @@
       },
       {
         "tipo": "exercicios",
-        "min": 6,
+        "min": 11,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -218,7 +218,7 @@
             ],
             "gabarito": "Ella es médica",
             "explicacao": "Ouça «es» (uma só pessoa) e o final «-a» (feminino).",
-            "id": "es-002-e01"
+            "id": "es-002-e25"
           },
           {
             "tipo": "audio-recognition",
@@ -231,7 +231,7 @@
             ],
             "gabarito": "¿Quién es él?",
             "explicacao": "Ouça «quién»: pergunta quem é a pessoa.",
-            "id": "es-002-e02"
+            "id": "es-002-e26"
           },
           {
             "tipo": "audio-recognition",
@@ -244,7 +244,20 @@
             ],
             "gabarito": "Eres muy simpático",
             "explicacao": "Ouça «eres»: é a forma de «tú».",
-            "id": "es-002-e03"
+            "id": "es-002-e27"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Soy profesora",
+            "opcoes": [
+              "Soy profesora",
+              "Soy profesor",
+              "Eres profesora"
+            ],
+            "gabarito": "Soy profesora",
+            "explicacao": "Ouça o final «-a»: feminino.",
+            "id": "es-002-e28"
           },
           {
             "tipo": "audio-recognition",
@@ -252,7 +265,15 @@
             "audio": "Soy estudiante",
             "respostaEsperada": "Soy estudiante",
             "explicacao": "A profissão vem sem artigo, e o verbo já mostra a pessoa: «Soy estudiante».",
-            "id": "es-002-e04"
+            "id": "es-002-e29"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "Ella es ingeniera",
+            "respostaEsperada": "Ella es ingeniera",
+            "explicacao": "Escreva: Ella es ingeniera.",
+            "id": "es-002-e30"
           },
           {
             "tipo": "fill-gap",
@@ -264,7 +285,7 @@
             ],
             "gabarito": "es",
             "explicacao": "Pablo é «él»: forma «es».",
-            "id": "es-002-e05"
+            "id": "es-002-e31"
           },
           {
             "tipo": "fill-gap",
@@ -276,7 +297,19 @@
             ],
             "gabarito": "médica",
             "explicacao": "Sujeito feminino singular pede «médica».",
-            "id": "es-002-e06"
+            "id": "es-002-e32"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Marta es ___ . (professora)",
+            "opcoes": [
+              "profesora",
+              "profesor",
+              "profesores"
+            ],
+            "gabarito": "profesora",
+            "explicacao": "Marta é mulher: «-or» vira «-ora».",
+            "id": "es-002-e33"
           },
           {
             "tipo": "multiple-choice",
@@ -288,7 +321,7 @@
             ],
             "gabarito": "camarera",
             "explicacao": "Em «-ero», o feminino é «-era».",
-            "id": "es-002-e07"
+            "id": "es-002-e34"
           },
           {
             "tipo": "multiple-choice",
@@ -300,13 +333,24 @@
             ],
             "gabarito": "¿Cómo es Pablo?",
             "explicacao": "«Cómo» pergunta como é a pessoa; «quién», quem é.",
-            "id": "es-002-e08"
+            "id": "es-002-e35"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «¿Eres estudiante?»",
+            "opcoes": [
+              "¿Eres",
+              "estudiante?"
+            ],
+            "gabarito": "¿Eres estudiante?",
+            "explicacao": "Pergunta de sim ou não.",
+            "id": "es-002-e36"
           }
         ]
       },
       {
         "tipo": "producao",
-        "min": 4,
+        "min": 3,
         "enunciado": "Faça uma entrevista sozinho, em voz alta, com as duas vozes. Pergunta: «¿Quién eres? ¿Eres estudiante? ¿Cómo eres?» Resposta com os seus dados: «Soy… Soy… Soy muy…» Depois pergunte sobre outra pessoa: «¿Quién es? ¿Cómo es?»"
       },
       {

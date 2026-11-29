@@ -21,8 +21,132 @@
     "duracaoMin": 30,
     "blocos": [
       {
+        "tipo": "alfabeto",
+        "min": 5,
+        "grupos": [
+          {
+            "nome": "Part 3 — O to V",
+            "letras": [
+              {
+                "maiuscula": "O",
+                "minuscula": "o",
+                "som": "letter name: «oh»",
+                "ipa": "/o/",
+                "exemplo": "ojo",
+                "exemploPt": "eye",
+                "nome": "ó"
+              },
+              {
+                "maiuscula": "P",
+                "minuscula": "p",
+                "som": "letter name: «peh»",
+                "ipa": "/pe/",
+                "exemplo": "pan",
+                "exemploPt": "bread",
+                "nome": "pé"
+              },
+              {
+                "maiuscula": "Q",
+                "minuscula": "q",
+                "som": "letter name: «koo» (always with a silent «u»: que, qui)",
+                "ipa": "/ku/",
+                "exemplo": "queso",
+                "exemploPt": "cheese",
+                "nome": "kú"
+              },
+              {
+                "maiuscula": "R",
+                "minuscula": "r",
+                "som": "letter name: «EH-rreh» (rolled)",
+                "ipa": "/ˈere/",
+                "exemplo": "rojo",
+                "exemploPt": "red",
+                "nome": "érre"
+              },
+              {
+                "maiuscula": "S",
+                "minuscula": "s",
+                "som": "letter name: «EH-seh»",
+                "ipa": "/ˈese/",
+                "exemplo": "sol",
+                "exemploPt": "sun",
+                "nome": "ése"
+              },
+              {
+                "maiuscula": "T",
+                "minuscula": "t",
+                "som": "letter name: «teh»",
+                "ipa": "/te/",
+                "exemplo": "tres",
+                "exemploPt": "three",
+                "nome": "té"
+              },
+              {
+                "maiuscula": "U",
+                "minuscula": "u",
+                "som": "letter name: «oo»",
+                "ipa": "/u/",
+                "exemplo": "uno",
+                "exemploPt": "one",
+                "nome": "ú"
+              },
+              {
+                "maiuscula": "V",
+                "minuscula": "v",
+                "som": "letter name: «OO-beh» (sounds like b)",
+                "ipa": "/ˈuβe/",
+                "exemplo": "vino",
+                "exemploPt": "wine",
+                "nome": "úbe"
+              }
+            ]
+          },
+          {
+            "nome": "Part 4 — W, X, Y, Z",
+            "letras": [
+              {
+                "maiuscula": "W",
+                "minuscula": "w",
+                "som": "letter name: «OO-beh DOH-bleh» (only in foreign words)",
+                "ipa": "/ˈuβe ˈðoβle/",
+                "exemplo": "whisky",
+                "exemploPt": "whisky",
+                "nome": "úbe dóble"
+              },
+              {
+                "maiuscula": "X",
+                "minuscula": "x",
+                "som": "letter name: «EH-kees»",
+                "ipa": "/ˈekis/",
+                "exemplo": "taxi",
+                "exemploPt": "taxi",
+                "nome": "ékis"
+              },
+              {
+                "maiuscula": "Y",
+                "minuscula": "y",
+                "som": "letter name: «ee gree-EH-gah»",
+                "ipa": "/i ˈɡrjeɣa/",
+                "exemplo": "yo",
+                "exemploPt": "I",
+                "nome": "i griéga"
+              },
+              {
+                "maiuscula": "Z",
+                "minuscula": "z",
+                "som": "letter name: «THEH-tah» (th as in «think»)",
+                "ipa": "/ˈθeta/",
+                "exemplo": "zapato",
+                "exemploPt": "shoe",
+                "nome": "théta"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "tipo": "palavras",
-        "min": 4,
+        "min": 3,
         "itens": [
           {
             "ru": "el jamón",
@@ -70,7 +194,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 5,
+        "min": 4,
         "titulo": "Full vowels and the letters j, g, c, qu, z",
         "explicacao": "Listen to the examples before reading each step. STEP 1: Spanish has five vowels: a, e, i, o, u. They're always clear and full-length. A final «e» never turns into an «i» sound: «leche» sounds «LEH-cheh», not «LEH-chee». A final «o» never turns into a «u» sound: «todo» sounds «TOH-doh», not «TOH-doo». STEP 2: there's no nasal vowel. In «pan» and «mano», the «n» is fully pronounced. STEP 3: the letter «j» sounds like a rough, throaty «h», similar to the Scottish «ch» in «loch». «Jamón» sounds «hah-MOHN». It never sounds like «j» in «jam». STEP 4: «g» before «e» and «i» sounds the same as «j»: «gente» sounds «HEN-teh». Before «a», «o» and «u», «g» is hard, as in «go». STEP 5: for a hard «g» before «e» and «i», you write «gu», and the «u» stays silent: «guitarra» sounds «gee-TAH-rrah». STEP 6: «c» before «a», «o» and «u» sounds «k»: «casa». For a «k» sound before «e» and «i», you write «qu», with a silent «u»: «queso» sounds «KEH-so». STEP 7: «c» before «e» and «i», and the letter «z», sound «th» (as in «think») in Spain: «cena» sounds «THEH-nah», «zapato» sounds «thah-PAH-to». In Latin America they sound like «s». Both pronunciations are correct; this course uses the one from Spain.",
         "comparacao": "in English, «g» before «e» is often soft (as in «gentle») and «c» before «e» often sounds like «s». In Spanish, «ge» sounds like a rough «h» and «ce» sounds «th» (or «s» in Latin America). Reading «jamón» as if the «j» were an English «j», or «gente» with a soft «j» sound, is the giveaway accent to avoid.",
@@ -135,24 +259,27 @@
           {
             "errado": "read «jamón» with an English «j» sound",
             "certo": "hah-MOHN",
-            "motivo": "The «j» sounds like a rough, throaty «h», never like the English «j»."
+            "motivo": "The «j» sounds like a rough, throaty «h», never like the English «j».",
+            "audio": "jamón"
           },
           {
             "errado": "read «queso» with the «u» pronounced",
             "certo": "KEH-so",
-            "motivo": "In «que» and «qui» the «u» is silent."
+            "motivo": "In «que» and «qui» the «u» is silent.",
+            "audio": "queso"
           },
           {
             "errado": "read «leche» with a final «i» sound",
             "certo": "LEH-cheh",
-            "motivo": "Spanish final vowels stay full; they don't get reduced."
+            "motivo": "Spanish final vowels stay full; they don't get reduced.",
+            "audio": "leche"
           }
         ],
         "tag": "Pronunciation"
       },
       {
         "tipo": "gramatica",
-        "min": 5,
+        "min": 4,
         "titulo": "The sounds ll, ñ, ch, h, rr, b, v, d, t and s",
         "explicacao": "Keep listening first. STEP 1: «ll» and «y» at the start of a syllable sound like a soft «y», close to the «y» in «yes»: «calle» sounds «KAH-yeh», «yo» sounds «yoh». In Argentina they sound like the «sh» in «she». STEP 2: «ñ» sounds «ny», as in «canyon»: «niño» sounds «NEE-nyo», «España» sounds «es-PAH-nyah». STEP 3: «ch» sounds like the English «ch» in «chair»: «leche», «chico». STEP 4: «h» is always silent: «hola» sounds «OH-lah», «hotel» sounds «oh-TEL». STEP 5: an «r» at the start of a word, and «rr», are strongly rolled: «rojo», «perro». Between vowels, a single «r» is just one quick tap. This changes the meaning: «pero» means «but», and «perro» means «dog». STEP 6: «b» and «v» sound the same, like the English «b»: «vino» sounds «BEE-no». STEP 7: «t» and «d» never soften into «ch» or «j» sounds, not even before «i»: «tío» and «día» keep a crisp, hard sound. STEP 8: «s» is always «s», never «z»: «casa» sounds «KAH-sah», not «KAH-zah».",
         "comparacao": "English shares most of these sounds, so the mistake is swapping a Spanish sound for a similar-sounding English one. The five traps: the final vowel that doesn't reduce, the «j» that's an «h» and not an English «j», the «s» in «casa» that's never a «z», the «t» and «d» that stay hard before «i», and the rolled «rr». English's «y» (yes) and «ny» (canyon) cover «ll» and «ñ» reasonably well, but Spanish keeps them more consistent.",
@@ -226,29 +353,33 @@
           {
             "errado": "read «día» with a soft j sound",
             "certo": "DEE-ah",
-            "motivo": "In Spanish, «d» never softens into a «j»-like sound before «i»."
+            "motivo": "In Spanish, «d» never softens into a «j»-like sound before «i».",
+            "audio": "día"
           },
           {
             "errado": "read «pero» and «perro» the same way",
             "certo": "PEH-ro (single tap) and PEH-rro (rolled)",
-            "motivo": "The rolled «rr» changes the word: but × dog."
+            "motivo": "The rolled «rr» changes the word: but × dog.",
+            "audio": "perro"
           },
           {
             "errado": "read «casa» with a z sound",
             "certo": "KAH-sah",
-            "motivo": "Spanish «s» never sounds like «z»."
+            "motivo": "Spanish «s» never sounds like «z».",
+            "audio": "casa"
           },
           {
             "errado": "read «hotel» with a rough h sound",
             "certo": "oh-TEL",
-            "motivo": "The «h» is silent; the rough-h sound belongs to «j»."
+            "motivo": "The «h» is silent; the rough-h sound belongs to «j».",
+            "audio": "hotel"
           }
         ],
         "tag": "Pronunciation"
       },
       {
         "tipo": "exercicios",
-        "min": 7,
+        "min": 9,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -261,7 +392,7 @@
             ],
             "gabarito": "el queso",
             "explicacao": "Listen to the start: «k» in «que». «Beso» and «peso» start with «b» and «p».",
-            "id": "es-001-e01"
+            "id": "es-001-e13"
           },
           {
             "tipo": "audio-recognition",
@@ -274,7 +405,7 @@
             ],
             "gabarito": "la cena",
             "explicacao": "The starting sound is «th» (or «s»), different from «p» and «b».",
-            "id": "es-001-e02"
+            "id": "es-001-e14"
           },
           {
             "tipo": "audio-recognition",
@@ -287,7 +418,7 @@
             ],
             "gabarito": "el niño",
             "explicacao": "Listen for the «ny» sound in the middle of the word.",
-            "id": "es-001-e03"
+            "id": "es-001-e15"
           },
           {
             "tipo": "audio-recognition",
@@ -300,7 +431,20 @@
             ],
             "gabarito": "la calle",
             "explicacao": "Listen for the soft «y» sound of «ll» and the full final «e».",
-            "id": "es-001-e04"
+            "id": "es-001-e16"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "perro",
+            "opcoes": [
+              "pero",
+              "perro",
+              "pelo"
+            ],
+            "gabarito": "perro",
+            "explicacao": "Listen to the rolled «rr» of «perro».",
+            "id": "es-001-e17"
           },
           {
             "tipo": "audio-recognition",
@@ -308,7 +452,7 @@
             "audio": "la calle",
             "respostaEsperada": "la calle",
             "explicacao": "The soft «y» sound is written «ll»: «calle».",
-            "id": "es-001-e05"
+            "id": "es-001-e18"
           },
           {
             "tipo": "audio-recognition",
@@ -316,7 +460,7 @@
             "audio": "el jamón",
             "respostaEsperada": "el jamón",
             "explicacao": "The rough-h sound before «a» is written «j»: «jamón».",
-            "id": "es-001-e06"
+            "id": "es-001-e19"
           },
           {
             "tipo": "multiple-choice",
@@ -328,7 +472,7 @@
             ],
             "gabarito": "THEH-nah",
             "explicacao": "«c» before «e» sounds «th» in Spain (in Latin America, «s»).",
-            "id": "es-001-e07"
+            "id": "es-001-e20"
           },
           {
             "tipo": "multiple-choice",
@@ -340,7 +484,7 @@
             ],
             "gabarito": "NEE-nyo",
             "explicacao": "The letter «ñ» sounds «ny».",
-            "id": "es-001-e08"
+            "id": "es-001-e21"
           },
           {
             "tipo": "multiple-choice",
@@ -352,18 +496,42 @@
             ],
             "gabarito": "KEH-so",
             "explicacao": "In «que», the «u» is silent.",
-            "id": "es-001-e09"
+            "id": "es-001-e22"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "El ___ es delicioso. (the cheese)",
+            "opcoes": [
+              "queso",
+              "keso",
+              "quiso"
+            ],
+            "gabarito": "queso",
+            "explicacao": "The «k» sound before «e» is written «qu»: «queso».",
+            "id": "es-001-e23"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "La ___ es larga. (the street)",
+            "opcoes": [
+              "caye",
+              "calle",
+              "calhe"
+            ],
+            "gabarito": "calle",
+            "explicacao": "The «ll» sound is written with two «l»'s: «calle».",
+            "id": "es-001-e24"
           }
         ]
       },
       {
         "tipo": "producao",
-        "min": 6,
+        "min": 3,
         "enunciado": "Listen to the sentence and repeat it out loud, first slowly, then faster, five times: «Jorge compra jamón y queso. El perro de Rosa corre por la calle.» Watch the «j» (rough h), the rolled «rr» and the «s» of «Rosa» (never a «z»). Then read again: jamón, gente, queso, cena, zapato, calle, niño, perro."
       },
       {
         "tipo": "revisao",
-        "min": 3,
+        "min": 2,
         "enunciado": "Spell the name of your city in Spanish and say «hola», «gracias» and «adiós» without looking."
       }
     ]

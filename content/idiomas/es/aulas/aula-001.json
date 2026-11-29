@@ -16,12 +16,12 @@
       "blocos": [
         {
           "tipo": "intro",
-          "min": 3,
+          "min": 2,
           "texto": "Vamos começar pelos ouvidos: primeiro você escuta uma cena de café, depois aprende as letras. Você já conhece muito espanhol: hola, gracias, fiesta, siesta, plaza, paella, amigo, adiós. A escrita é regular e muitas palavras parecem com o português, e é exatamente aí que mora o risco: falar um «portunhol» em que as palavras são espanholas e os sons são portugueses. Esta aula ensina os sons que mudam. Ao lado das palavras há uma pronúncia aproximada em letras do português: «h» é um som áspero (como o «r» de «rato» em partes do Brasil); «th» é o som do «th» de «think» em inglês; «nh» e «lh» são os de «ninho» e «filho»; «tch» é o som de «tchau». O acento (á, é) marca a sílaba forte. O áudio usa o espanhol da Espanha. Na América Latina o «th» vira «s»; avisamos quando isso importar. A respelling ajuda, mas não substitui o áudio: ouça sempre antes de repetir."
         },
         {
           "tipo": "dialogo",
-          "min": 5,
+          "min": 4,
           "titulo": "En el café / No café",
           "contexto": "Clara pede um café a Mateo, o garçom. Só ouça e acompanhe: você já vai reconhecer «hola», «buenos días», «por favor», «gracias», «de nada» e «adiós».",
           "linhas": [
@@ -77,7 +77,7 @@
         },
         {
           "tipo": "alfabeto",
-          "min": 10,
+          "min": 6,
           "grupos": [
             {
               "nome": "Parte 1 — A a G",
@@ -223,7 +223,239 @@
                   "nome": "ênhe"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "tipo": "palavras",
+          "min": 5,
+          "itens": [
+            {
+              "ru": "hola",
+              "translit": "ôla",
+              "pt": "oi, olá",
+              "en": "",
+              "audio": "hola"
             },
+            {
+              "ru": "buenos días",
+              "translit": "buénos días",
+              "pt": "bom dia",
+              "en": "",
+              "audio": "buenos días"
+            },
+            {
+              "ru": "buenas tardes",
+              "translit": "buénas tárdes",
+              "pt": "boa tarde",
+              "en": "",
+              "audio": "buenas tardes"
+            },
+            {
+              "ru": "buenas noches",
+              "translit": "buénas nótches",
+              "pt": "boa noite (ao chegar ou ao se despedir)",
+              "en": "",
+              "audio": "buenas noches"
+            },
+            {
+              "ru": "adiós",
+              "translit": "adiós",
+              "pt": "tchau, adeus",
+              "en": "",
+              "audio": "adiós"
+            },
+            {
+              "ru": "gracias",
+              "translit": "gráthias",
+              "pt": "obrigado, obrigada",
+              "en": "",
+              "audio": "gracias"
+            },
+            {
+              "ru": "por favor",
+              "translit": "por fabór",
+              "pt": "por favor",
+              "en": "",
+              "audio": "por favor"
+            },
+            {
+              "ru": "de nada",
+              "translit": "de náda",
+              "pt": "de nada",
+              "en": "",
+              "audio": "de nada"
+            }
+          ]
+        },
+        {
+          "tipo": "exercicios",
+          "min": 10,
+          "itens": [
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "hola",
+              "opcoes": [
+                "hola",
+                "adiós",
+                "gracias"
+              ],
+              "gabarito": "hola",
+              "explicacao": "Ouça o «h» mudo: começa direto na vogal «o».",
+              "id": "es-001-e01"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "buenos días",
+              "opcoes": [
+                "buenos días",
+                "buenas tardes",
+                "buenas noches"
+              ],
+              "gabarito": "buenos días",
+              "explicacao": "Ouça «días» com «d» duro antes de «i».",
+              "id": "es-001-e02"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "por favor",
+              "opcoes": [
+                "por favor",
+                "de nada",
+                "mucho gusto"
+              ],
+              "gabarito": "por favor",
+              "explicacao": "Ouça «por» e o «v» de «favor» quase como «b».",
+              "id": "es-001-e03"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "jamón",
+              "opcoes": [
+                "jamón",
+                "camón",
+                "gamón"
+              ],
+              "gabarito": "jamón",
+              "explicacao": "Ouça o «j», um «h» áspero.",
+              "id": "es-001-e04"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva.",
+              "audio": "buenos días",
+              "respostaEsperada": "buenos días",
+              "explicacao": "Escreva: buenos días.",
+              "id": "es-001-e05"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva.",
+              "audio": "gracias",
+              "respostaEsperada": "gracias",
+              "explicacao": "Escreva «gracias» com «c» antes de «i».",
+              "id": "es-001-e06"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Qual saudação você usa pela manhã?",
+              "opcoes": [
+                "Buenos días.",
+                "Buenas tardes.",
+                "Buenas noches."
+              ],
+              "gabarito": "Buenos días.",
+              "explicacao": "De manhã se diz «buenos días».",
+              "id": "es-001-e07"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "O que se responde a «Gracias»?",
+              "opcoes": [
+                "Por favor.",
+                "De nada.",
+                "Hasta luego."
+              ],
+              "gabarito": "De nada.",
+              "explicacao": "«De nada» é a resposta a um agradecimento.",
+              "id": "es-001-e08"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Como soa o «h» em «hola» e «hotel»?",
+              "opcoes": [
+                "É mudo (não soa).",
+                "Soa como «r» forte.",
+                "Soa como «tch»."
+              ],
+              "gabarito": "É mudo (não soa).",
+              "explicacao": "Em espanhol a letra «h» nunca tem som.",
+              "id": "es-001-e09"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "___ días. (bom dia)",
+              "opcoes": [
+                "Buenos",
+                "Buenas",
+                "Bueno"
+              ],
+              "gabarito": "Buenos",
+              "explicacao": "«Días» é masculino plural: «buenos días».",
+              "id": "es-001-e10"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Muy bien, ___ . (obrigado)",
+              "opcoes": [
+                "gracias",
+                "adiós",
+                "hola"
+              ],
+              "gabarito": "gracias",
+              "explicacao": "«Gracias» agradece.",
+              "id": "es-001-e11"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene: «Un café, por favor.»",
+              "opcoes": [
+                "Un",
+                "café,",
+                "por",
+                "favor."
+              ],
+              "gabarito": "Un café, por favor.",
+              "explicacao": "Pedido simples no café: substantivo e «por favor».",
+              "id": "es-001-e12"
+            }
+          ]
+        },
+        {
+          "tipo": "producao",
+          "min": 3,
+          "enunciado": "Tarefa em voz alta, em três passos. Primeiro, soletre o seu nome (por exemplo: F-E-L-I-P-E: éfe, é, éle, i, pé, é). Depois soletre o nome da sua cidade. Por fim, faça o papel de Clara do diálogo e diga: «Buenos días. Un café, por favor. Gracias. Adiós.» Repita ouvindo o áudio antes de cada frase."
+        }
+      ]
+    },
+    {
+      "sessao": "S2",
+      "titulo": "Os sons que mudam: vogais, j, g, c, z, ll, ñ e rr",
+      "duracaoMin": 30,
+      "blocos": [
+        {
+          "tipo": "revisao",
+          "min": 2,
+          "enunciado": "Soletre o nome da sua cidade em espanhol e diga «hola», «gracias» e «adiós» sem olhar."
+        },
+        {
+          "tipo": "alfabeto",
+          "min": 5,
+          "grupos": [
             {
               "nome": "Parte 3 — O a V",
               "letras": [
@@ -346,86 +578,7 @@
         },
         {
           "tipo": "palavras",
-          "min": 6,
-          "itens": [
-            {
-              "ru": "hola",
-              "translit": "ôla",
-              "pt": "oi, olá",
-              "en": "",
-              "audio": "hola"
-            },
-            {
-              "ru": "buenos días",
-              "translit": "buénos días",
-              "pt": "bom dia",
-              "en": "",
-              "audio": "buenos días"
-            },
-            {
-              "ru": "buenas tardes",
-              "translit": "buénas tárdes",
-              "pt": "boa tarde",
-              "en": "",
-              "audio": "buenas tardes"
-            },
-            {
-              "ru": "buenas noches",
-              "translit": "buénas nótches",
-              "pt": "boa noite (ao chegar ou ao se despedir)",
-              "en": "",
-              "audio": "buenas noches"
-            },
-            {
-              "ru": "adiós",
-              "translit": "adiós",
-              "pt": "tchau, adeus",
-              "en": "",
-              "audio": "adiós"
-            },
-            {
-              "ru": "gracias",
-              "translit": "gráthias",
-              "pt": "obrigado, obrigada",
-              "en": "",
-              "audio": "gracias"
-            },
-            {
-              "ru": "por favor",
-              "translit": "por fabór",
-              "pt": "por favor",
-              "en": "",
-              "audio": "por favor"
-            },
-            {
-              "ru": "de nada",
-              "translit": "de náda",
-              "pt": "de nada",
-              "en": "",
-              "audio": "de nada"
-            }
-          ]
-        },
-        {
-          "tipo": "producao",
-          "min": 6,
-          "enunciado": "Tarefa em voz alta, em três passos. Primeiro, soletre o seu nome (por exemplo: F-E-L-I-P-E: éfe, é, éle, i, pé, é). Depois soletre o nome da sua cidade. Por fim, faça o papel de Clara do diálogo e diga: «Buenos días. Un café, por favor. Gracias. Adiós.» Repita ouvindo o áudio antes de cada frase."
-        }
-      ]
-    },
-    {
-      "sessao": "S2",
-      "titulo": "Os sons que mudam: vogais, j, g, c, z, ll, ñ e rr",
-      "duracaoMin": 30,
-      "blocos": [
-        {
-          "tipo": "revisao",
           "min": 3,
-          "enunciado": "Soletre o nome da sua cidade em espanhol e diga «hola», «gracias» e «adiós» sem olhar."
-        },
-        {
-          "tipo": "palavras",
-          "min": 4,
           "itens": [
             {
               "ru": "el jamón",
@@ -473,7 +626,7 @@
         },
         {
           "tipo": "gramatica",
-          "min": 5,
+          "min": 4,
           "titulo": "Vogais inteiras e as letras j, g, c, qu, z",
           "explicacao": "Ouça os exemplos antes de ler cada passo. PASSO 1: o espanhol tem cinco vogais: a, e, i, o, u. Elas são sempre claras e inteiras. O «e» final não vira «i»: «leche» soa «létche», não «létchi». O «o» final não vira «u»: «todo» soa «tôdo», não «tôdu». PASSO 2: não existe vogal nasal. Em «pan» e «mano», o «n» soa por inteiro. PASSO 3: a letra «j» soa como um «h» áspero, parecido com o «r» de «rato» em partes do Brasil. «Jamón» soa «hamón». Nunca soa «dj». PASSO 4: o «g» antes de «e» e de «i» soa igual ao «j»: «gente» soa «hénte». Antes de «a», «o» e «u», o «g» é duro, como em «gato». PASSO 5: para o «g» duro antes de «e» e «i», escreve-se «gu», e o «u» não soa: «guitarra» soa «guitárra». PASSO 6: o «c» antes de «a», «o» e «u» soa «k»: «casa». Para o «k» antes de «e» e «i», escreve-se «qu», com o «u» mudo: «queso» soa «késo». PASSO 7: o «c» antes de «e» e «i», e a letra «z», soam «th» na Espanha, como o «th» de «think» em inglês: «cena» soa «théna», «zapato» soa «thapáto». Na América Latina soam como «s». As duas pronúncias estão certas; este curso usa a da Espanha.",
           "comparacao": "em português, «ge» soa «jê» e «ce» soa «sê». Em espanhol, «ge» soa «hê» e «ce» soa «thê» (ou «sê» na América Latina). Quem lê «jamón» como «djamón» ou «gente» como «djênte» fala portunhol.",
@@ -538,24 +691,27 @@
             {
               "errado": "ler «jamón» como «djamón»",
               "certo": "hamón",
-              "motivo": "O «j» soa como um «h» áspero, nunca «dj»."
+              "motivo": "O «j» soa como um «h» áspero, nunca «dj».",
+              "audio": "jamón"
             },
             {
               "errado": "ler «queso» como «kuêso»",
               "certo": "késo",
-              "motivo": "Em «que» e «qui» o «u» é mudo."
+              "motivo": "Em «que» e «qui» o «u» é mudo.",
+              "audio": "queso"
             },
             {
               "errado": "ler «leche» como «létchi»",
               "certo": "létche",
-              "motivo": "A vogal final do espanhol não reduz."
+              "motivo": "A vogal final do espanhol não reduz.",
+              "audio": "leche"
             }
           ],
           "tag": "Pronúncia"
         },
         {
           "tipo": "gramatica",
-          "min": 5,
+          "min": 4,
           "titulo": "Os sons ll, ñ, ch, h, rr, b, v, d, t e s",
           "explicacao": "Continue ouvindo primeiro. PASSO 1: «ll» e «y» no começo de sílaba soam como um «lh» suave ou um «i» curto: «calle» soa «cálhe», «yo» soa «iô». Na Argentina soam como o «x» de «xícara». PASSO 2: «ñ» soa «nh»: «niño» soa «nínho», «España» soa «espánha». PASSO 3: «ch» soa «tch»: «leche», «chico». PASSO 4: o «h» é mudo: «hola» soa «ôla», «hotel» soa «otél». PASSO 5: o «r» no começo da palavra e o «rr» são vibrantes fortes: «rojo», «perro». Entre vogais, o «r» simples é uma batida só. Isso muda o sentido: «pero» quer dizer «mas», e «perro» quer dizer «cachorro». PASSO 6: «b» e «v» soam igual, como o «b» de «bola»: «vino» soa «bino». PASSO 7: «t» e «d» nunca viram «tch» e «dj», nem antes de «i»: «tío» e «día» soam duros. PASSO 8: o «s» é sempre «s», nunca «z»: «casa» soa «kása», não «káza».",
           "comparacao": "o português tem quase todos esses sons, e por isso o erro é trocar um som espanhol por um português parecido. As cinco armadilhas: a vogal final que não reduz, o «j» que é «h» e não «dj», o «s» de «casa» que não é «z», o «t» e o «d» que não viram «tch» e «dj» antes de «i», e o «rr» vibrante. O «lh» e o «nh» do português existem em espanhol como «ll» e «ñ».",
@@ -629,29 +785,33 @@
             {
               "errado": "ler «día» como «djia»",
               "certo": "día",
-              "motivo": "Em espanhol o «d» não vira «dj» antes de «i»."
+              "motivo": "Em espanhol o «d» não vira «dj» antes de «i».",
+              "audio": "día"
             },
             {
               "errado": "ler «pero» e «perro» da mesma forma",
               "certo": "péro (batida) e pérro (vibrante)",
-              "motivo": "O «rr» vibrante muda a palavra: mas × cachorro."
+              "motivo": "O «rr» vibrante muda a palavra: mas × cachorro.",
+              "audio": "perro"
             },
             {
               "errado": "ler «casa» como «káza»",
               "certo": "kása",
-              "motivo": "O «s» espanhol nunca soa como «z»."
+              "motivo": "O «s» espanhol nunca soa como «z».",
+              "audio": "casa"
             },
             {
               "errado": "ler «hotel» com um h áspero",
               "certo": "otél",
-              "motivo": "O «h» é mudo; o h áspero é do «j»."
+              "motivo": "O «h» é mudo; o h áspero é do «j».",
+              "audio": "hotel"
             }
           ],
           "tag": "Pronúncia"
         },
         {
           "tipo": "exercicios",
-          "min": 7,
+          "min": 9,
           "itens": [
             {
               "tipo": "audio-recognition",
@@ -664,7 +824,7 @@
               ],
               "gabarito": "el queso",
               "explicacao": "Ouça o início: «k» de «que». «Beso» e «peso» começam com «b» e «p».",
-              "id": "es-001-e01"
+              "id": "es-001-e13"
             },
             {
               "tipo": "audio-recognition",
@@ -677,7 +837,7 @@
               ],
               "gabarito": "la cena",
               "explicacao": "O som inicial é «th» (ou «s»), diferente de «p» e «b».",
-              "id": "es-001-e02"
+              "id": "es-001-e14"
             },
             {
               "tipo": "audio-recognition",
@@ -690,7 +850,7 @@
               ],
               "gabarito": "el niño",
               "explicacao": "Ouça o «nh» no meio da palavra.",
-              "id": "es-001-e03"
+              "id": "es-001-e15"
             },
             {
               "tipo": "audio-recognition",
@@ -703,7 +863,20 @@
               ],
               "gabarito": "la calle",
               "explicacao": "Ouça o «lh» suave do «ll» e o «e» final inteiro.",
-              "id": "es-001-e04"
+              "id": "es-001-e16"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "perro",
+              "opcoes": [
+                "pero",
+                "perro",
+                "pelo"
+              ],
+              "gabarito": "perro",
+              "explicacao": "Ouça o «rr» vibrante de «perro».",
+              "id": "es-001-e17"
             },
             {
               "tipo": "audio-recognition",
@@ -711,7 +884,7 @@
               "audio": "la calle",
               "respostaEsperada": "la calle",
               "explicacao": "O som «lh» suave se escreve «ll»: «calle».",
-              "id": "es-001-e05"
+              "id": "es-001-e18"
             },
             {
               "tipo": "audio-recognition",
@@ -719,7 +892,7 @@
               "audio": "el jamón",
               "respostaEsperada": "el jamón",
               "explicacao": "O som de h áspero antes de «a» se escreve «j»: «jamón».",
-              "id": "es-001-e06"
+              "id": "es-001-e19"
             },
             {
               "tipo": "multiple-choice",
@@ -731,7 +904,7 @@
               ],
               "gabarito": "théna",
               "explicacao": "«c» antes de «e» soa «th» na Espanha (na América Latina, «s»).",
-              "id": "es-001-e07"
+              "id": "es-001-e20"
             },
             {
               "tipo": "multiple-choice",
@@ -743,7 +916,7 @@
               ],
               "gabarito": "nínho",
               "explicacao": "A letra «ñ» soa «nh».",
-              "id": "es-001-e08"
+              "id": "es-001-e21"
             },
             {
               "tipo": "multiple-choice",
@@ -755,13 +928,37 @@
               ],
               "gabarito": "késo",
               "explicacao": "Em «que», o «u» é mudo.",
-              "id": "es-001-e09"
+              "id": "es-001-e22"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "El ___ es delicioso. (o queijo)",
+              "opcoes": [
+                "queso",
+                "keso",
+                "quiso"
+              ],
+              "gabarito": "queso",
+              "explicacao": "O som «k» antes de «e» escreve-se «qu»: «queso».",
+              "id": "es-001-e23"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "La ___ es larga. (a rua)",
+              "opcoes": [
+                "caye",
+                "calle",
+                "calhe"
+              ],
+              "gabarito": "calle",
+              "explicacao": "O «ll» se escreve com dois «l»: «calle».",
+              "id": "es-001-e24"
             }
           ]
         },
         {
           "tipo": "producao",
-          "min": 6,
+          "min": 3,
           "enunciado": "Ouça a frase e repita em voz alta, primeiro devagar, depois mais rápido, cinco vezes: «Jorge compra jamón y queso. El perro de Rosa corre por la calle.» Cuide do «j» (h áspero), do «rr» vibrante e do «s» de «Rosa» (sem «z»). Depois leia de novo: jamón, gente, queso, cena, zapato, calle, niño, perro."
         }
       ]
@@ -778,7 +975,7 @@
         },
         {
           "tipo": "palavras",
-          "min": 4,
+          "min": 3,
           "itens": [
             {
               "ru": "¿Cómo estás?",
@@ -826,7 +1023,7 @@
         },
         {
           "tipo": "gramatica",
-          "min": 9,
+          "min": 7,
           "titulo": "Sílaba forte, til, perguntas e tratamento",
           "explicacao": "Ouça «café», «hotel» e «teléfono»: cada uma tem uma sílaba mais forte. PASSO 1: palavras terminadas em vogal, «n» ou «s» têm a sílaba forte na penúltima: «casa», «joven», «mesas». Terminadas em outra consoante, na última: «hotel», «ciudad», «español». PASSO 2: quando a palavra foge dessa regra, o til (´) marca a vogal forte: «café», «avión», «inglés», «fútbol», «teléfono». O espanhol só usa o acento agudo; não existem o circunflexo (^) nem a crase. PASSO 3: o til também separa palavras iguais: «tú» (pronome) × «tu» (seu), «él» (ele) × «el» (o), «sí» (sim) × «si» (se). PASSO 4: perguntas e exclamações abrem com ¿ e ¡ e fecham com ? e !: «¿Cómo estás?», «¡Hola!». As palavras interrogativas levam til: «qué», «quién», «dónde», «cómo», «cuándo». PASSO 5: com amigos, família e jovens se usa «tú» («¿Cómo estás?»). Com desconhecidos, pessoas mais velhas e em contextos formais se usa «usted», com o verbo na terceira pessoa («¿Cómo está usted?»). Na Colômbia, por exemplo, «usted» aparece até em família; na dúvida, use «usted». PASSO 6: para vários, a Espanha usa «vosotros» (informal) e «ustedes» (formal). Na América Latina se usa «ustedes» nos dois casos. PASSO 7: cuidado com os falsos amigos, palavras que parecem portuguesas e significam outra coisa; a tabela traz os primeiros.",
           "comparacao": "o português também usa o til agudo, mas o espanhol não tem circunflexo, crase nem acento grave, e escreve «¿» no começo da pergunta, coisa que o português não faz. Em português «você» serve para quase todos; em espanhol a escolha entre «tú» e «usted» muda o verbo.",
@@ -923,7 +1120,7 @@
         },
         {
           "tipo": "dialogo",
-          "min": 6,
+          "min": 4,
           "titulo": "Por la calle / Na rua",
           "contexto": "Pablo cumprimenta o senhor Ruiz, com «usted», e depois a amiga Lucía, com «tú». Note quando o verbo muda: «está» e «estás».",
           "linhas": [
@@ -979,7 +1176,7 @@
         },
         {
           "tipo": "texto",
-          "min": 5,
+          "min": 4,
           "titulo": "Un día de Pablo / Um dia de Pablo",
           "ru": "Por la mañana, Pablo dice: «Buenos días.» Por la tarde dice: «Buenas tardes.» Por la noche dice: «Buenas noches.» Con su amiga Lucía dice: «¡Hola! ¿Cómo estás?» Con el señor Ruiz dice: «¿Cómo está usted?» Pablo siempre dice «por favor» y «gracias». Es un chico muy educado.",
           "pt": "De manhã, Pablo diz: «Bom dia.» À tarde diz: «Boa tarde.» À noite diz: «Boa noite.» Com a amiga Lucía diz: «Oi! Como você está?» Com o senhor Ruiz diz: «Como o senhor está?» Pablo sempre diz «por favor» e «obrigado». É um rapaz muito educado.",
@@ -999,8 +1196,158 @@
           ]
         },
         {
+          "tipo": "exercicios",
+          "min": 8,
+          "itens": [
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "¿Cómo estás?",
+              "opcoes": [
+                "¿Cómo estás?",
+                "¿Cómo está usted?",
+                "¿Cómo está?"
+              ],
+              "gabarito": "¿Cómo estás?",
+              "explicacao": "Ouça o «s» final: é o «tú». Sem ele, seria a forma de «usted».",
+              "id": "es-001-e25"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Mucho gusto",
+              "opcoes": [
+                "Mucho gusto",
+                "Muchas gracias",
+                "Muy bien"
+              ],
+              "gabarito": "Mucho gusto",
+              "explicacao": "Ouça o «tch» de «mucho» e o «g» duro de «gusto».",
+              "id": "es-001-e26"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Hasta luego",
+              "opcoes": [
+                "Hasta luego",
+                "Adiós",
+                "Buenas noches"
+              ],
+              "gabarito": "Hasta luego",
+              "explicacao": "Ouça o «h» mudo de «hasta» e o «g» duro de «luego».",
+              "id": "es-001-e27"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva.",
+              "audio": "¿Cómo está usted?",
+              "respostaEsperada": "¿Cómo está usted?",
+              "explicacao": "Escreva: ¿Cómo está usted?",
+              "id": "es-001-e28"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Como se lê «gente»?",
+              "opcoes": [
+                "hénte",
+                "guênte",
+                "djênte"
+              ],
+              "gabarito": "hénte",
+              "explicacao": "O «g» antes de «e» soa como um «h» áspero, nunca «dj».",
+              "id": "es-001-e29"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Qual destas palavras precisa de til?",
+              "opcoes": [
+                "cafe → café",
+                "casa → cása",
+                "mesa → mesá"
+              ],
+              "gabarito": "cafe → café",
+              "explicacao": "Termina em vogal, mas a força está na última sílaba.",
+              "id": "es-001-e30"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Qual palavra está escrita com o til correto?",
+              "opcoes": [
+                "telefono",
+                "telefóno",
+                "teléfono"
+              ],
+              "gabarito": "teléfono",
+              "explicacao": "A sílaba forte é «lé»; como foge da regra, leva til nela.",
+              "id": "es-001-e31"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Com um senhor desconhecido, qual pergunta se usa?",
+              "opcoes": [
+                "¿Cómo está usted?",
+                "¿Cómo estás?",
+                "¿Cómo eres?"
+              ],
+              "gabarito": "¿Cómo está usted?",
+              "explicacao": "Com desconhecidos, usa-se «usted».",
+              "id": "es-001-e32"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "¿Cómo ___? (você, informal)",
+              "opcoes": [
+                "está",
+                "estás",
+                "estar"
+              ],
+              "gabarito": "estás",
+              "explicacao": "Com «tú», o verbo termina em «-s»: «¿Cómo estás?».",
+              "id": "es-001-e33"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Hola. ¿Cómo ___ usted? (está)",
+              "opcoes": [
+                "está",
+                "estás",
+                "eres"
+              ],
+              "gabarito": "está",
+              "explicacao": "Com «usted», o verbo não leva «-s»: «está».",
+              "id": "es-001-e34"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene: «¿Cómo está usted?»",
+              "opcoes": [
+                "¿Cómo",
+                "está",
+                "usted?"
+              ],
+              "gabarito": "¿Cómo está usted?",
+              "explicacao": "A pergunta formal abre com «¿».",
+              "id": "es-001-e35"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene: «¡Hola, Pablo! ¿Cómo estás?»",
+              "opcoes": [
+                "¡Hola,",
+                "Pablo!",
+                "¿Cómo",
+                "estás?"
+              ],
+              "gabarito": "¡Hola, Pablo! ¿Cómo estás?",
+              "explicacao": "A pergunta abre com ¿ e a exclamação com ¡.",
+              "id": "es-001-e36"
+            }
+          ]
+        },
+        {
           "tipo": "producao",
-          "min": 4,
+          "min": 2,
           "enunciado": "Faça os dois papéis do diálogo em voz alta. Primeiro com um senhor desconhecido: «Buenas tardes. ¿Cómo está usted? — Muy bien, gracias. ¿Y usted?» Depois com uma amiga: «¡Hola! ¿Cómo estás? — Bien, gracias. ¿Y tú?» Mantenha as vogais inteiras e diga «Hasta luego» no fim."
         }
       ]
@@ -1030,7 +1377,7 @@
               ],
               "gabarito": "jamón",
               "explicacao": "Ouça o «j», um «h» áspero.",
-              "id": "es-001-e10"
+              "id": "es-001-e37"
             },
             {
               "tipo": "audio-recognition",
@@ -1043,7 +1390,7 @@
               ],
               "gabarito": "perro",
               "explicacao": "Ouça o «rr» vibrante de «perro».",
-              "id": "es-001-e11"
+              "id": "es-001-e38"
             },
             {
               "tipo": "audio-recognition",
@@ -1056,342 +1403,7 @@
               ],
               "gabarito": "buenas tardes",
               "explicacao": "Ouça «tardes» e o «s» final.",
-              "id": "es-001-e12"
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escreva.",
-              "audio": "buenos días",
-              "respostaEsperada": "buenos días",
-              "explicacao": "Escreva: buenos días.",
-              "id": "es-001-e13"
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escreva.",
-              "audio": "por favor",
-              "respostaEsperada": "por favor",
-              "explicacao": "Escreva: por favor.",
-              "id": "es-001-e14"
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escreva.",
-              "audio": "¿Cómo está usted?",
-              "respostaEsperada": "¿Cómo está usted?",
-              "explicacao": "Escreva: ¿Cómo está usted?",
-              "id": "es-001-e15"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Como se lê «jamón»?",
-              "opcoes": [
-                "hamón",
-                "djamón",
-                "zamón"
-              ],
-              "gabarito": "hamón",
-              "explicacao": "O «j» soa como um «h» áspero.",
-              "id": "es-001-e16"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "¡Hola! Buenos días.",
-              "respostaEsperada": "¡Hola! Buenos días.",
-              "explicacao": "Oi! Bom dia.",
-              "id": "es-001-r01",
-              "complemento": true
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Qual destas palavras precisa de til?",
-              "opcoes": [
-                "cafe → café",
-                "casa → cása",
-                "mesa → mesá"
-              ],
-              "gabarito": "cafe → café",
-              "explicacao": "Termina em vogal, mas a força está na última sílaba.",
-              "id": "es-001-e17"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Com um senhor desconhecido, qual pergunta se usa?",
-              "opcoes": [
-                "¿Cómo está usted?",
-                "¿Cómo estás?",
-                "¿Cómo eres?"
-              ],
-              "gabarito": "¿Cómo está usted?",
-              "explicacao": "Com desconhecidos, usa-se «usted».",
-              "id": "es-001-e18"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "___ días. (bom dia)",
-              "opcoes": [
-                "Buenos",
-                "Buenas",
-                "Bueno"
-              ],
-              "gabarito": "Buenos",
-              "explicacao": "«Días» é masculino plural: «buenos días».",
-              "id": "es-001-e19"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "___ tardes. (boa tarde)",
-              "opcoes": [
-                "Buenas",
-                "Buenos",
-                "Buena"
-              ],
-              "gabarito": "Buenas",
-              "explicacao": "«Tardes» é feminino plural: «buenas tardes».",
-              "id": "es-001-e20"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Muy bien, ___ . (obrigado)",
-              "opcoes": [
-                "gracias",
-                "adiós",
-                "hola"
-              ],
-              "gabarito": "gracias",
-              "explicacao": "«Gracias» agradece.",
-              "id": "es-001-e21"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Gracias. — De ___ . (de nada)",
-              "opcoes": [
-                "nada",
-                "favor",
-                "luego"
-              ],
-              "gabarito": "nada",
-              "explicacao": "«De nada» responde a «gracias».",
-              "id": "es-001-e22"
-            },
-            {
-              "tipo": "sentence-ordering",
-              "enunciado": "Ordene: «Muy bien, gracias.»",
-              "opcoes": [
-                "Muy",
-                "bien,",
-                "gracias."
-              ],
-              "gabarito": "Muy bien, gracias.",
-              "explicacao": "Resposta usual a «¿Cómo estás?».",
-              "id": "es-001-e23"
-            },
-            {
-              "tipo": "sentence-ordering",
-              "enunciado": "Ordene: «¿Cómo está usted?»",
-              "opcoes": [
-                "¿Cómo",
-                "está",
-                "usted?"
-              ],
-              "gabarito": "¿Cómo está usted?",
-              "explicacao": "A pergunta formal abre com «¿».",
-              "id": "es-001-e24"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "No, gracias. Solo un café.",
-              "respostaEsperada": "No, gracias. Solo un café.",
-              "explicacao": "Não, obrigada. Só um café.",
-              "id": "es-001-r02",
-              "complemento": true
-            },
-            {
-              "tipo": "producao",
-              "enunciado": "Escreva em espanhol: boa tarde, obrigado e até logo.",
-              "respostaEsperada": "Buenas tardes. Gracias. Hasta luego.",
-              "id": "es-001-e25"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "¿Cómo ___? (você, informal)",
-              "opcoes": [
-                "está",
-                "estás",
-                "estar"
-              ],
-              "gabarito": "estás",
-              "explicacao": "Com «tú», o verbo termina em «-s»: «¿Cómo estás?».",
-              "id": "es-001-e26"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Buenas ___. (boa noite)",
-              "opcoes": [
-                "días",
-                "tardes",
-                "noches"
-              ],
-              "gabarito": "noches",
-              "explicacao": "«Buenas noches» serve para chegar ou se despedir à noite.",
-              "id": "es-001-e27"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "El ___ es delicioso. (o queijo)",
-              "opcoes": [
-                "queso",
-                "keso",
-                "quiso"
-              ],
-              "gabarito": "queso",
-              "explicacao": "O som «k» antes de «e» escreve-se «qu»: «queso».",
-              "id": "es-001-e28"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "La ___ es larga. (a rua)",
-              "opcoes": [
-                "caye",
-                "calle",
-                "calhe"
-              ],
-              "gabarito": "calle",
-              "explicacao": "O «ll» se escreve com dois «l»: «calle».",
-              "id": "es-001-e29"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Como se lê «gente»?",
-              "opcoes": [
-                "hénte",
-                "guênte",
-                "djênte"
-              ],
-              "gabarito": "hénte",
-              "explicacao": "O «g» antes de «e» soa como um «h» áspero, nunca «dj».",
-              "id": "es-001-e30"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "O que se responde a «Gracias»?",
-              "opcoes": [
-                "Por favor.",
-                "De nada.",
-                "Hasta luego."
-              ],
-              "gabarito": "De nada.",
-              "explicacao": "«De nada» é a resposta a um agradecimento.",
-              "id": "es-001-e31"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "Muy bien, gracias. ¿Y usted?",
-              "respostaEsperada": "Muy bien, gracias. ¿Y usted?",
-              "explicacao": "Muito bem, obrigado. E o senhor?",
-              "id": "es-001-r03",
-              "complemento": true
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Qual palavra está escrita com o til correto?",
-              "opcoes": [
-                "telefono",
-                "telefóno",
-                "teléfono"
-              ],
-              "gabarito": "teléfono",
-              "explicacao": "A sílaba forte é «lé»; como foge da regra, leva til nela.",
-              "id": "es-001-e32"
-            },
-            {
-              "tipo": "sentence-ordering",
-              "enunciado": "Ordene: «¡Hola, Pablo! ¿Cómo estás?»",
-              "opcoes": [
-                "¡Hola,",
-                "Pablo!",
-                "¿Cómo",
-                "estás?"
-              ],
-              "gabarito": "¡Hola, Pablo! ¿Cómo estás?",
-              "explicacao": "A pergunta abre com ¿ e a exclamação com ¡.",
-              "id": "es-001-e33"
-            },
-            {
-              "tipo": "sentence-ordering",
-              "enunciado": "Ordene: «Buenas noches, señor Ruiz.»",
-              "opcoes": [
-                "Buenas",
-                "noches,",
-                "señor",
-                "Ruiz."
-              ],
-              "gabarito": "Buenas noches, señor Ruiz.",
-              "explicacao": "Saudação formal com o tratamento «señor».",
-              "id": "es-001-e34"
-            },
-            {
-              "tipo": "producao",
-              "enunciado": "Escreva em espanhol: Muito prazer. Até logo.",
-              "respostaEsperada": "Mucho gusto. Hasta luego.",
-              "id": "es-001-e35"
-            },
-            {
-              "tipo": "producao",
-              "enunciado": "Escreva em espanhol: Como você está? (informal) Muito bem, obrigado.",
-              "respostaEsperada": "¿Cómo estás? Muy bien, gracias.",
-              "id": "es-001-e36"
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escolha.",
-              "audio": "Hasta luego",
-              "opcoes": [
-                "Hasta luego",
-                "Adiós",
-                "Buenas noches"
-              ],
-              "gabarito": "Hasta luego",
-              "explicacao": "Ouça o «h» mudo de «hasta» e o «g» duro de «luego».",
-              "id": "es-001-e37"
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escolha.",
-              "audio": "Mucho gusto",
-              "opcoes": [
-                "Mucho gusto",
-                "Muchas gracias",
-                "Muy bien"
-              ],
-              "gabarito": "Mucho gusto",
-              "explicacao": "Ouça o «tch» de «mucho» e o «g» duro de «gusto».",
-              "id": "es-001-e38"
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escolha.",
-              "audio": "¿Cómo estás?",
-              "opcoes": [
-                "¿Cómo estás?",
-                "¿Cómo está usted?",
-                "¿Cómo está?"
-              ],
-              "gabarito": "¿Cómo estás?",
-              "explicacao": "Ouça o «s» final: é o «tú». Sem ele, seria a forma de «usted».",
               "id": "es-001-e39"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "¡Hola, Pablo! ¿Cómo estás?",
-              "respostaEsperada": "¡Hola, Pablo! ¿Cómo estás?",
-              "explicacao": "Oi, Pablo! Como você está?",
-              "id": "es-001-r04",
-              "complemento": true
             },
             {
               "tipo": "audio-recognition",
@@ -1420,12 +1432,44 @@
               "id": "es-001-e41"
             },
             {
+              "tipo": "repeat",
+              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+              "audio": "¡Hola! Buenos días.",
+              "respostaEsperada": "¡Hola! Buenos días.",
+              "explicacao": "Oi! Bom dia.",
+              "id": "es-001-e42"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+              "audio": "Muy bien, gracias. ¿Y usted?",
+              "respostaEsperada": "Muy bien, gracias. ¿Y usted?",
+              "explicacao": "Muito bem, obrigado. E o senhor?",
+              "id": "es-001-e43"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva.",
+              "audio": "buenos días",
+              "respostaEsperada": "buenos días",
+              "explicacao": "Escreva: buenos días.",
+              "id": "es-001-e44"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva.",
+              "audio": "por favor",
+              "respostaEsperada": "por favor",
+              "explicacao": "Escreva: por favor.",
+              "id": "es-001-e45"
+            },
+            {
               "tipo": "audio-recognition",
               "enunciado": "Ouça e escreva.",
               "audio": "buenas noches",
               "respostaEsperada": "buenas noches",
               "explicacao": "Escreva com «ch» (som tch) e o plural «-es»: «buenas noches».",
-              "id": "es-001-e42"
+              "id": "es-001-e46"
             },
             {
               "tipo": "audio-recognition",
@@ -1433,19 +1477,55 @@
               "audio": "hasta luego",
               "respostaEsperada": "hasta luego",
               "explicacao": "O «h» é mudo, mas se escreve: «hasta».",
-              "id": "es-001-e43"
+              "id": "es-001-e47"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Como se lê «jamón»?",
+              "opcoes": [
+                "hamón",
+                "djamón",
+                "zamón"
+              ],
+              "gabarito": "hamón",
+              "explicacao": "O «j» soa como um «h» áspero.",
+              "id": "es-001-e48"
             },
             {
               "tipo": "fill-gap",
-              "enunciado": "Hola. ¿Cómo ___ usted? (está)",
+              "enunciado": "___ tardes. (boa tarde)",
               "opcoes": [
-                "está",
-                "estás",
-                "eres"
+                "Buenas",
+                "Buenos",
+                "Buena"
               ],
-              "gabarito": "está",
-              "explicacao": "Com «usted», o verbo não leva «-s»: «está».",
-              "id": "es-001-e44"
+              "gabarito": "Buenas",
+              "explicacao": "«Tardes» é feminino plural: «buenas tardes».",
+              "id": "es-001-e49"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Gracias. — De ___ . (de nada)",
+              "opcoes": [
+                "nada",
+                "favor",
+                "luego"
+              ],
+              "gabarito": "nada",
+              "explicacao": "«De nada» responde a «gracias».",
+              "id": "es-001-e50"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Buenas ___. (boa noite)",
+              "opcoes": [
+                "días",
+                "tardes",
+                "noches"
+              ],
+              "gabarito": "noches",
+              "explicacao": "«Buenas noches» serve para chegar ou se despedir à noite.",
+              "id": "es-001-e51"
             },
             {
               "tipo": "fill-gap",
@@ -1457,19 +1537,44 @@
               ],
               "gabarito": "gusto",
               "explicacao": "«Mucho gusto» é a frase feita para dizer «muito prazer».",
-              "id": "es-001-e45"
+              "id": "es-001-e52"
             },
             {
-              "tipo": "fill-gap",
-              "enunciado": "___ luego. (até logo)",
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene: «Muy bien, gracias.»",
               "opcoes": [
-                "Hasta",
-                "Adiós",
-                "Hola"
+                "Muy",
+                "bien,",
+                "gracias."
               ],
-              "gabarito": "Hasta",
-              "explicacao": "«Hasta luego» é a despedida mais comum entre pessoas que vão se ver de novo.",
-              "id": "es-001-e46"
+              "gabarito": "Muy bien, gracias.",
+              "explicacao": "Resposta usual a «¿Cómo estás?».",
+              "id": "es-001-e53"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene: «Buenas noches, señor Ruiz.»",
+              "opcoes": [
+                "Buenas",
+                "noches,",
+                "señor",
+                "Ruiz."
+              ],
+              "gabarito": "Buenas noches, señor Ruiz.",
+              "explicacao": "Saudação formal com o tratamento «señor».",
+              "id": "es-001-e54"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Escreva em espanhol: Muito prazer. Até logo.",
+              "respostaEsperada": "Mucho gusto. Hasta luego.",
+              "id": "es-001-e55"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Escreva em espanhol: Como você está? (informal) Muito bem, obrigado.",
+              "respostaEsperada": "¿Cómo estás? Muy bien, gracias.",
+              "id": "es-001-e56"
             }
           ]
         },

@@ -22,7 +22,7 @@
     "blocos": [
       {
         "tipo": "palavras",
-        "min": 4,
+        "min": 3,
         "itens": [
           {
             "ru": "alto, alta",
@@ -70,7 +70,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 10,
+        "min": 8,
         "titulo": "Adjective agreement, «muy» and negation",
         "explicacao": "Listen: «Pablo es alto. Lucía es alta. Ellos son altos.» The adjective changes along with the person. STEP 1: the adjective agrees in gender and number with the noun or subject: «Pablo es alto», «Lucía es alta», «Ellos son altos», «Ellas son altas». STEP 2: adjectives ending in «-o» change to «-a» in the feminine: «alto, alta». Adjectives ending in «-e» or a consonant don't change: «inteligente», «joven», «fácil». Adjectives ending in «-or», «-ol», «-án» and «-ín» add «-a»: «trabajador, trabajadora», «español, española». STEP 3: the plural adds «-s» after a vowel and «-es» after a consonant: «altos», «inteligentes», «jóvenes», «trabajadores». The word «joven» gains an accent mark in the plural to keep the stress on the same syllable. If it ends in «z», that becomes «c»: «feliz» → «felices». STEP 4: the adjective normally comes after the noun and after «ser»: «Ella es simpática.» STEP 5: «muy» (very) comes before the adjective and never changes form: «muy simpática», «muy jóvenes». STEP 6: negation is «no», always right before the verb: «No soy alto.» The pronoun, if used, goes before the «no»: «Yo no soy médico.» There's no «not» after the verb like in some languages. STEP 7: to answer a yes/no question, «no» is used twice: «¿Eres alta? — No, no soy alta.» The first is the short answer; the second negates the verb. STEP 8: watch two false friends: «largo» means long (wide is «ancho») and «exquisito» means delicious, not weird. The word for weird is «raro» or «extraño».",
         "comparacao": "English adjectives don't change for gender or number at all («tall» stays «tall» whoever you're describing), so this agreement has no English equivalent to lean on — treat it as a new rule, not a translation of anything English does. «No» before the verb works like English «not», except it never splits into a contraction the way English does («I'm not» vs «No soy»).",
@@ -163,7 +163,7 @@
       },
       {
         "tipo": "texto",
-        "min": 6,
+        "min": 4,
         "titulo": "Mis amigos / My friends",
         "ru": "Rosa es mi amiga. Es alta y muy simpática. Luis es mi amigo. No es alto, pero es muy inteligente. Los dos son jóvenes y muy trabajadores. Yo soy Carmen. No soy alta, pero soy simpática. Nosotros somos buenos amigos. ¡Qué bien!",
         "pt": "Rosa is my friend. She's tall and very nice. Luis is my friend. He's not tall, but he's very intelligent. They're both young and very hard-working. I'm Carmen. I'm not tall, but I'm nice. We're good friends. Great!",
@@ -183,13 +183,161 @@
         ]
       },
       {
+        "tipo": "exercicios",
+        "min": 10,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "No es alto",
+            "opcoes": [
+              "No es alto",
+              "No eres alto",
+              "No soy alto"
+            ],
+            "gabarito": "No es alto",
+            "explicacao": "Listen to the form «es».",
+            "id": "es-002-e13"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Ellos son jóvenes",
+            "opcoes": [
+              "Ellos son jóvenes",
+              "Ellas son jóvenes",
+              "Ellos son joven"
+            ],
+            "gabarito": "Ellos son jóvenes",
+            "explicacao": "Listen to «ellos» (masculine) and the plural «jóvenes».",
+            "id": "es-002-e14"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "Ellos no son altos",
+            "respostaEsperada": "Ellos no son altos",
+            "explicacao": "«No» comes before the verb, and «ellos» needs «son».",
+            "id": "es-002-e15"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which sentence is correct for a woman?",
+            "opcoes": [
+              "Soy alta.",
+              "Soy alto.",
+              "Soy altos."
+            ],
+            "gabarito": "Soy alta.",
+            "explicacao": "The adjective agrees: feminine singular.",
+            "id": "es-002-e16"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How do you say «They're not doctors»?",
+            "opcoes": [
+              "Ellos no son médicos.",
+              "Ellos son no médicos.",
+              "Ellos no sois médicos."
+            ],
+            "gabarito": "Ellos no son médicos.",
+            "explicacao": "«No» comes before the verb; «ellos» takes «son».",
+            "id": "es-002-e17"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "What's the plural of «joven»?",
+            "opcoes": [
+              "jóvenes",
+              "jovenes",
+              "jóvens"
+            ],
+            "gabarito": "jóvenes",
+            "explicacao": "A final consonant needs «-es», and the accent mark keeps the stress on the same syllable.",
+            "id": "es-002-e18"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which word means «delicious»?",
+            "opcoes": [
+              "exquisito",
+              "raro",
+              "largo"
+            ],
+            "gabarito": "exquisito",
+            "explicacao": "False friend: «exquisito» means delicious; «raro» means weird.",
+            "id": "es-002-e19"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How do you say «wide» in Spanish?",
+            "opcoes": [
+              "largo",
+              "alto",
+              "ancho"
+            ],
+            "gabarito": "ancho",
+            "explicacao": "«Largo» in Spanish means «long»; width is «ancho».",
+            "id": "es-002-e20"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "What's the plural of «feliz»?",
+            "opcoes": [
+              "felizes",
+              "felizs",
+              "felices"
+            ],
+            "gabarito": "felices",
+            "explicacao": "Words ending in «z» change it to «c» before «-es».",
+            "id": "es-002-e21"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Ella es ___ . (intelligent)",
+            "opcoes": [
+              "intelligent",
+              "inteligenta",
+              "inteligentes"
+            ],
+            "gabarito": "intelligent",
+            "explicacao": "An adjective ending in «-e», singular.",
+            "id": "es-002-e22"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Nosotras somos ___ . (tall)",
+            "opcoes": [
+              "altas",
+              "altos",
+              "alta"
+            ],
+            "gabarito": "altas",
+            "explicacao": "Feminine plural.",
+            "id": "es-002-e23"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «No soy profesor.»",
+            "opcoes": [
+              "No",
+              "soy",
+              "profesor."
+            ],
+            "gabarito": "No soy profesor.",
+            "explicacao": "«No» comes before the verb.",
+            "id": "es-002-e24"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 7,
+        "min": 3,
         "enunciado": "Describe three people you know out loud, using «muy» and «no»: «Pablo es muy simpático. No es alto. Ella es inteligente.» Use one adjective ending in «-o/-a», one in «-e» and one in «-or». Then count how many you got the gender right on."
       },
       {
         "tipo": "revisao",
-        "min": 3,
+        "min": 2,
         "enunciado": "Conjugate «ser» from memory, from «yo» to «ellos», and say two sentences without the pronoun."
       }
     ]

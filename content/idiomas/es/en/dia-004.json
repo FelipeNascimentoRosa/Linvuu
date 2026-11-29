@@ -35,7 +35,7 @@
             ],
             "gabarito": "jamón",
             "explicacao": "Listen to the «j», a rough h.",
-            "id": "es-001-e10"
+            "id": "es-001-e37"
           },
           {
             "tipo": "audio-recognition",
@@ -48,7 +48,7 @@
             ],
             "gabarito": "perro",
             "explicacao": "Listen to the rolled «rr» of «perro».",
-            "id": "es-001-e11"
+            "id": "es-001-e38"
           },
           {
             "tipo": "audio-recognition",
@@ -61,342 +61,7 @@
             ],
             "gabarito": "buenas tardes",
             "explicacao": "Listen to «tardes» and the final «s».",
-            "id": "es-001-e12"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Listen and write.",
-            "audio": "buenos días",
-            "respostaEsperada": "buenos días",
-            "explicacao": "Write: buenos días.",
-            "id": "es-001-e13"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Listen and write.",
-            "audio": "por favor",
-            "respostaEsperada": "por favor",
-            "explicacao": "Write: por favor.",
-            "id": "es-001-e14"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Listen and write.",
-            "audio": "¿Cómo está usted?",
-            "respostaEsperada": "¿Cómo está usted?",
-            "explicacao": "Write: ¿Cómo está usted?",
-            "id": "es-001-e15"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "How do you read «jamón»?",
-            "opcoes": [
-              "hah-MOHN",
-              "djamón",
-              "zamón"
-            ],
-            "gabarito": "hah-MOHN",
-            "explicacao": "The «j» sounds like a rough, throaty h.",
-            "id": "es-001-e16"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Listen, repeat out loud, then reveal the answer.",
-            "audio": "¡Hola! Buenos días.",
-            "respostaEsperada": "¡Hola! Buenos días.",
-            "explicacao": "Hi! Good morning.",
-            "id": "es-001-r01",
-            "complemento": true
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Which of these words needs an accent mark?",
-            "opcoes": [
-              "cafe → café",
-              "casa → cása",
-              "mesa → mesá"
-            ],
-            "gabarito": "cafe → café",
-            "explicacao": "It ends in a vowel, but the stress falls on the last syllable.",
-            "id": "es-001-e17"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "With a stranger, which question do you use?",
-            "opcoes": [
-              "¿Cómo está usted?",
-              "¿Cómo estás?",
-              "¿Cómo eres?"
-            ],
-            "gabarito": "¿Cómo está usted?",
-            "explicacao": "With strangers, you use «usted».",
-            "id": "es-001-e18"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "___ días. (good morning)",
-            "opcoes": [
-              "Buenos",
-              "Buenas",
-              "Bueno"
-            ],
-            "gabarito": "Buenos",
-            "explicacao": "«Días» is masculine plural: «buenos días».",
-            "id": "es-001-e19"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "___ tardes. (good afternoon)",
-            "opcoes": [
-              "Buenas",
-              "Buenos",
-              "Buena"
-            ],
-            "gabarito": "Buenas",
-            "explicacao": "«Tardes» is feminine plural: «buenas tardes».",
-            "id": "es-001-e20"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Muy bien, ___ . (thank you)",
-            "opcoes": [
-              "gracias",
-              "ah-dee-OHS",
-              "hola"
-            ],
-            "gabarito": "gracias",
-            "explicacao": "«Gracias» is how you say thanks.",
-            "id": "es-001-e21"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Gracias. — De ___ . (you're welcome)",
-            "opcoes": [
-              "nada",
-              "favor",
-              "luego"
-            ],
-            "gabarito": "nada",
-            "explicacao": "«De nada» answers «gracias».",
-            "id": "es-001-e22"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Put in order: «Muy bien, gracias.»",
-            "opcoes": [
-              "Muy",
-              "bien,",
-              "gracias."
-            ],
-            "gabarito": "Muy bien, gracias.",
-            "explicacao": "The usual reply to «¿Cómo estás?».",
-            "id": "es-001-e23"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Put in order: «¿Cómo está usted?»",
-            "opcoes": [
-              "¿Cómo",
-              "está",
-              "usted?"
-            ],
-            "gabarito": "¿Cómo está usted?",
-            "explicacao": "The formal question opens with «¿».",
-            "id": "es-001-e24"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Listen, repeat out loud, then reveal the answer.",
-            "audio": "No, gracias. Solo un café.",
-            "respostaEsperada": "No, gracias. Solo un café.",
-            "explicacao": "No, thank you. Just a coffee.",
-            "id": "es-001-r02",
-            "complemento": true
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Write in Spanish: good afternoon, thank you and see you soon.",
-            "respostaEsperada": "Buenas tardes. Gracias. Hasta luego.",
-            "id": "es-001-e25"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "¿Cómo ___? (you, informal)",
-            "opcoes": [
-              "está",
-              "estás",
-              "estar"
-            ],
-            "gabarito": "estás",
-            "explicacao": "With «tú», the verb ends in «-s»: «¿Cómo estás?».",
-            "id": "es-001-e26"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Buenas ___. (good night)",
-            "opcoes": [
-              "días",
-              "tardes",
-              "noches"
-            ],
-            "gabarito": "noches",
-            "explicacao": "«Buenas noches» works both when arriving and when saying goodbye at night.",
-            "id": "es-001-e27"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "El ___ es delicioso. (the cheese)",
-            "opcoes": [
-              "queso",
-              "keso",
-              "quiso"
-            ],
-            "gabarito": "queso",
-            "explicacao": "The «k» sound before «e» is written «qu»: «queso».",
-            "id": "es-001-e28"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "La ___ es larga. (the street)",
-            "opcoes": [
-              "caye",
-              "calle",
-              "calhe"
-            ],
-            "gabarito": "calle",
-            "explicacao": "The «ll» sound is written with two «l»'s: «calle».",
-            "id": "es-001-e29"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "How do you read «gente»?",
-            "opcoes": [
-              "hénte",
-              "guênte",
-              "djênte"
-            ],
-            "gabarito": "hénte",
-            "explicacao": "The «g» before «e» sounds like a rough h, never like an English «j».",
-            "id": "es-001-e30"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "What's the reply to «Gracias»?",
-            "opcoes": [
-              "Por favor.",
-              "De nada.",
-              "Hasta luego."
-            ],
-            "gabarito": "De nada.",
-            "explicacao": "«De nada» is the reply to a «thank you».",
-            "id": "es-001-e31"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Listen, repeat out loud, then reveal the answer.",
-            "audio": "Muy bien, gracias. ¿Y usted?",
-            "respostaEsperada": "Muy bien, gracias. ¿Y usted?",
-            "explicacao": "Very well, thank you. And you, sir?",
-            "id": "es-001-r03",
-            "complemento": true
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Which word is written with the correct accent?",
-            "opcoes": [
-              "telefono",
-              "telefóno",
-              "teléfono"
-            ],
-            "gabarito": "teléfono",
-            "explicacao": "The stressed syllable is «le»; since it breaks the rule, it carries an accent mark.",
-            "id": "es-001-e32"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Put in order: «¡Hola, Pablo! ¿Cómo estás?»",
-            "opcoes": [
-              "¡Hola,",
-              "Pablo!",
-              "¿Cómo",
-              "estás?"
-            ],
-            "gabarito": "¡Hola, Pablo! ¿Cómo estás?",
-            "explicacao": "The question opens with ¿ and the exclamation with ¡.",
-            "id": "es-001-e33"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Put in order: «Buenas noches, señor Ruiz.»",
-            "opcoes": [
-              "Buenas",
-              "noches,",
-              "señor",
-              "Ruiz."
-            ],
-            "gabarito": "Buenas noches, señor Ruiz.",
-            "explicacao": "A formal greeting using the title «señor».",
-            "id": "es-001-e34"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Write in Spanish: Nice to meet you. See you soon.",
-            "respostaEsperada": "Mucho gusto. Hasta luego.",
-            "id": "es-001-e35"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Write in Spanish: How are you? (informal) Very well, thank you.",
-            "respostaEsperada": "¿Cómo estás? Muy bien, gracias.",
-            "id": "es-001-e36"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Listen and choose.",
-            "audio": "Hasta luego",
-            "opcoes": [
-              "Hasta luego",
-              "Adiós",
-              "Buenas noches"
-            ],
-            "gabarito": "Hasta luego",
-            "explicacao": "Listen to the silent «h» of «hasta» and the hard «g» of «luego».",
-            "id": "es-001-e37"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Listen and choose.",
-            "audio": "Mucho gusto",
-            "opcoes": [
-              "Mucho gusto",
-              "Muchas gracias",
-              "Muy bien"
-            ],
-            "gabarito": "Mucho gusto",
-            "explicacao": "Listen to the «ch» of «mucho» and the hard «g» of «gusto».",
-            "id": "es-001-e38"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Listen and choose.",
-            "audio": "¿Cómo estás?",
-            "opcoes": [
-              "¿Cómo estás?",
-              "¿Cómo está usted?",
-              "¿Cómo está?"
-            ],
-            "gabarito": "¿Cómo estás?",
-            "explicacao": "Listen to the final «s»: that's «tú». Without it, it would be the «usted» form.",
             "id": "es-001-e39"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Listen, repeat out loud, then reveal the answer.",
-            "audio": "¡Hola, Pablo! ¿Cómo estás?",
-            "respostaEsperada": "¡Hola, Pablo! ¿Cómo estás?",
-            "explicacao": "Hi, Pablo! How are you?",
-            "id": "es-001-r04",
-            "complemento": true
           },
           {
             "tipo": "audio-recognition",
@@ -425,12 +90,44 @@
             "id": "es-001-e41"
           },
           {
+            "tipo": "repeat",
+            "enunciado": "Listen, repeat out loud, then reveal the answer.",
+            "audio": "¡Hola! Buenos días.",
+            "respostaEsperada": "¡Hola! Buenos días.",
+            "explicacao": "Hi! Good morning.",
+            "id": "es-001-e42"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Listen, repeat out loud, then reveal the answer.",
+            "audio": "Muy bien, gracias. ¿Y usted?",
+            "respostaEsperada": "Muy bien, gracias. ¿Y usted?",
+            "explicacao": "Very well, thank you. And you, sir?",
+            "id": "es-001-e43"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "buenos días",
+            "respostaEsperada": "buenos días",
+            "explicacao": "Write: buenos días.",
+            "id": "es-001-e44"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "por favor",
+            "respostaEsperada": "por favor",
+            "explicacao": "Write: por favor.",
+            "id": "es-001-e45"
+          },
+          {
             "tipo": "audio-recognition",
             "enunciado": "Listen and write.",
             "audio": "buenas noches",
             "respostaEsperada": "buenas noches",
             "explicacao": "Write it with «ch» (the ch sound) and the plural «-es»: «buenas noches».",
-            "id": "es-001-e42"
+            "id": "es-001-e46"
           },
           {
             "tipo": "audio-recognition",
@@ -438,19 +135,55 @@
             "audio": "hasta luego",
             "respostaEsperada": "hasta luego",
             "explicacao": "The «h» is silent, but it's still written: «hasta».",
-            "id": "es-001-e43"
+            "id": "es-001-e47"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How do you read «jamón»?",
+            "opcoes": [
+              "hah-MOHN",
+              "djamón",
+              "zamón"
+            ],
+            "gabarito": "hah-MOHN",
+            "explicacao": "The «j» sounds like a rough, throaty h.",
+            "id": "es-001-e48"
           },
           {
             "tipo": "fill-gap",
-            "enunciado": "Hola. ¿Cómo ___ usted? (is)",
+            "enunciado": "___ tardes. (good afternoon)",
             "opcoes": [
-              "está",
-              "estás",
-              "eres"
+              "Buenas",
+              "Buenos",
+              "Buena"
             ],
-            "gabarito": "está",
-            "explicacao": "With «usted», the verb doesn't take «-s»: «está».",
-            "id": "es-001-e44"
+            "gabarito": "Buenas",
+            "explicacao": "«Tardes» is feminine plural: «buenas tardes».",
+            "id": "es-001-e49"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Gracias. — De ___ . (you're welcome)",
+            "opcoes": [
+              "nada",
+              "favor",
+              "luego"
+            ],
+            "gabarito": "nada",
+            "explicacao": "«De nada» answers «gracias».",
+            "id": "es-001-e50"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Buenas ___. (good night)",
+            "opcoes": [
+              "días",
+              "tardes",
+              "noches"
+            ],
+            "gabarito": "noches",
+            "explicacao": "«Buenas noches» works both when arriving and when saying goodbye at night.",
+            "id": "es-001-e51"
           },
           {
             "tipo": "fill-gap",
@@ -462,19 +195,44 @@
             ],
             "gabarito": "gusto",
             "explicacao": "«Mucho gusto» is the set phrase for «nice to meet you».",
-            "id": "es-001-e45"
+            "id": "es-001-e52"
           },
           {
-            "tipo": "fill-gap",
-            "enunciado": "___ luego. (see you soon)",
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «Muy bien, gracias.»",
             "opcoes": [
-              "Hasta",
-              "Adiós",
-              "Hola"
+              "Muy",
+              "bien,",
+              "gracias."
             ],
-            "gabarito": "Hasta",
-            "explicacao": "«Hasta luego» is the most common goodbye between people who'll see each other again.",
-            "id": "es-001-e46"
+            "gabarito": "Muy bien, gracias.",
+            "explicacao": "The usual reply to «¿Cómo estás?».",
+            "id": "es-001-e53"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «Buenas noches, señor Ruiz.»",
+            "opcoes": [
+              "Buenas",
+              "noches,",
+              "señor",
+              "Ruiz."
+            ],
+            "gabarito": "Buenas noches, señor Ruiz.",
+            "explicacao": "A formal greeting using the title «señor».",
+            "id": "es-001-e54"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Write in Spanish: Nice to meet you. See you soon.",
+            "respostaEsperada": "Mucho gusto. Hasta luego.",
+            "id": "es-001-e55"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Write in Spanish: How are you? (informal) Very well, thank you.",
+            "respostaEsperada": "¿Cómo estás? Muy bien, gracias.",
+            "id": "es-001-e56"
           }
         ]
       },

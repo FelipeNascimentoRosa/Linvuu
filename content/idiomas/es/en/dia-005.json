@@ -22,7 +22,7 @@
     "blocos": [
       {
         "tipo": "dialogo",
-        "min": 5,
+        "min": 4,
         "titulo": "Un grupo nuevo / A new group",
         "contexto": "Ana meets Luis, Marta and Pablo. Listen without reading the text and notice the words «soy», «eres», «es», «somos» and «son». They're today's topic.",
         "linhas": [
@@ -86,7 +86,7 @@
       },
       {
         "tipo": "palavras",
-        "min": 5,
+        "min": 4,
         "itens": [
           {
             "ru": "yo",
@@ -148,7 +148,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 11,
+        "min": 8,
         "titulo": "Subject pronouns and the present of ser",
         "explicacao": "You just heard «soy», «es», «somos» and «son». Now the rule, in short steps. STEP 1: «ser» is the verb for saying who someone is, where they're from, what their profession is, and what they're like. The present tense is irregular: soy, eres, es, somos, sois, son. STEP 2: the verb already shows the person, so the subject pronoun is almost always left out: «Soy Ana», not «Yo soy Ana». You use the pronoun to contrast or emphasize: «Yo soy Ana y ella es Marta.» STEP 3: «tú» (informal) takes «eres»; «usted» (formal) takes the same form as «él» and «ella»: «Usted es médico.» STEP 4: in the plural, «nosotros» takes «somos»; «ellos» and «ellas» take «son»; «ustedes» also takes «son». STEP 5: «vosotros» takes «sois» and is used only in Spain. It doesn't exist in Latin America: people say «ustedes son», for everyone. In Argentina and some Central American countries you'll also hear «vos sos» instead of «tú eres». STEP 6: there are feminine forms: «nosotras», «vosotras», «ellas». A mixed group uses the masculine. STEP 7: there's no required dummy subject like English «it»: you say «Es tarde» (it's late), with no subject at all. STEP 8: the accent mark matters: «él» (he) has an accent; «el» (the) doesn't. «Tú» (you) has an accent; «tu» (your) doesn't.",
         "comparacao": "English «to be» also changes with the person (am/is/are), but English almost always keeps the subject pronoun («I am», «you are»); Spanish usually drops it, since the verb ending already says who. The forms look a little like «to be» in sound, but don't map one-to-one: «soy» = I am, «eres» = you are (informal), «es» = he/she/it is or formal you are, «somos» = we are, «son» = they are or formal you-all are.",
@@ -235,13 +235,161 @@
         "tag": "Verbs"
       },
       {
+        "tipo": "exercicios",
+        "min": 10,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Somos estudiantes",
+            "opcoes": [
+              "Somos estudiantes",
+              "Son estudiantes",
+              "Sois estudiantes"
+            ],
+            "gabarito": "Somos estudiantes",
+            "explicacao": "Listen to the «mos» of «somos».",
+            "id": "es-002-e01"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Vosotros sois amigos",
+            "opcoes": [
+              "Vosotros sois amigos",
+              "Ellos son amigos",
+              "Nosotros somos amigos"
+            ],
+            "gabarito": "Vosotros sois amigos",
+            "explicacao": "Listen to «sois», the form that belongs only to «vosotros».",
+            "id": "es-002-e02"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "Nosotros somos amigos",
+            "respostaEsperada": "Nosotros somos amigos",
+            "explicacao": "Write: Nosotros somos amigos.",
+            "id": "es-002-e03"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "What's the form of «ser» for «usted»?",
+            "opcoes": [
+              "es",
+              "eres",
+              "sois"
+            ],
+            "gabarito": "es",
+            "explicacao": "«Usted» takes the same form as «él» and «ella».",
+            "id": "es-002-e04"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which form of «ser» goes with «vosotros» (Spain)?",
+            "opcoes": [
+              "sois",
+              "son",
+              "somos"
+            ],
+            "gabarito": "sois",
+            "explicacao": "«Vosotros sois».",
+            "id": "es-002-e05"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Yo ___ Ana. (am)",
+            "opcoes": [
+              "soy",
+              "es",
+              "eres"
+            ],
+            "gabarito": "soy",
+            "explicacao": "With «yo», the verb is «soy».",
+            "id": "es-002-e06"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Tú ___ profesor. (are)",
+            "opcoes": [
+              "es",
+              "eres",
+              "soy"
+            ],
+            "gabarito": "eres",
+            "explicacao": "With «tú», «ser» becomes «eres».",
+            "id": "es-002-e07"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Ustedes ___ estudiantes.",
+            "opcoes": [
+              "son",
+              "sois",
+              "somos"
+            ],
+            "gabarito": "son",
+            "explicacao": "«Ustedes» takes the same form as «ellos»: «son».",
+            "id": "es-002-e08"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Nosotros ___ amigos. (are)",
+            "opcoes": [
+              "somos",
+              "son",
+              "sois"
+            ],
+            "gabarito": "somos",
+            "explicacao": "«Nosotros» needs «somos».",
+            "id": "es-002-e09"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Vosotros ___ jóvenes. (are)",
+            "opcoes": [
+              "sois",
+              "son",
+              "somos"
+            ],
+            "gabarito": "sois",
+            "explicacao": "«Vosotros» needs «sois».",
+            "id": "es-002-e10"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Ellos ___ simpáticos.",
+            "opcoes": [
+              "son",
+              "somos",
+              "es"
+            ],
+            "gabarito": "son",
+            "explicacao": "«Ellos son».",
+            "id": "es-002-e11"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «¿Quién es ella?»",
+            "opcoes": [
+              "¿Quién",
+              "es",
+              "ella?"
+            ],
+            "gabarito": "¿Quién es ella?",
+            "explicacao": "The verb comes right after the question word.",
+            "id": "es-002-e12"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 6,
+        "min": 2,
         "enunciado": "First, say your own name out loud: «Soy…». Then introduce three people you know: «Ella es… Él es… Ellos son amigos.» Finally, say all six forms of «ser» in a row, without the pronouns: «soy, eres, es, somos, sois, son»."
       },
       {
         "tipo": "revisao",
-        "min": 3,
+        "min": 2,
         "enunciado": "Review lesson 1 out loud: greet someone with «tú» and with «usted». Then read: jamón, gente, queso, zapato, calle, niño, perro, hotel."
       }
     ]

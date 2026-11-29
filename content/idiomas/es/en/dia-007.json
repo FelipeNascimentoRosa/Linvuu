@@ -22,7 +22,7 @@
     "blocos": [
       {
         "tipo": "palavras",
-        "min": 4,
+        "min": 3,
         "itens": [
           {
             "ru": "profesor, profesora",
@@ -63,7 +63,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 8,
+        "min": 7,
         "titulo": "Saying your profession and asking questions with ser",
         "explicacao": "Listen: «Soy profesora. ¿Eres profesor?» STEP 1: the profession comes right after «ser», with no article: «Soy médica», «Es profesor». The article only appears if there's an adjective or a further description: «Es un buen médico.» STEP 2: many professions change in the feminine: «-o» becomes «-a» («médico, médica»; «ingeniero, ingeniera»), «-or» becomes «-ora» («profesor, profesora»). Words ending in «-e» and «-ista» don't change: «estudiante», «periodista». STEP 3: a yes/no question has the same word order as the statement; what changes is the intonation, and in writing it gets «¿ ?»: «¿Eres profesor?» The «usted» form is «¿Es usted médica?» STEP 4: question words: «¿Quién es?» (who), «¿Qué es?» (what), «¿Cómo es?» (what... like). The verb comes right after the question word: «¿Quién eres tú?», «¿Cómo es Pablo?» STEP 5: short answer: «Sí, soy profesora.» «No, no soy estudiante.» STEP 6: «oficina» is a false friend: it means office; a repair shop is «taller».",
         "comparacao": "English uses an article in «I'm a doctor». Spanish usually omits it before an unqualified profession: «Soy médica». With a qualifier, an article can appear: «Es un buen médico». Spanish questions also use the opening «¿» and do not need English auxiliary «do».",
@@ -150,7 +150,7 @@
       },
       {
         "tipo": "dialogo",
-        "min": 6,
+        "min": 4,
         "titulo": "En la escuela / At school",
         "contexto": "Marta, the teacher, meets two new students, Pablo and Sofía.",
         "linhas": [
@@ -214,7 +214,7 @@
       },
       {
         "tipo": "exercicios",
-        "min": 6,
+        "min": 11,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -227,7 +227,7 @@
             ],
             "gabarito": "Ella es médica",
             "explicacao": "Listen to «es» (one person) and the final «-a» (feminine).",
-            "id": "es-002-e01"
+            "id": "es-002-e25"
           },
           {
             "tipo": "audio-recognition",
@@ -240,7 +240,7 @@
             ],
             "gabarito": "¿Quién es él?",
             "explicacao": "Listen to «quién»: it asks who the person is.",
-            "id": "es-002-e02"
+            "id": "es-002-e26"
           },
           {
             "tipo": "audio-recognition",
@@ -253,7 +253,20 @@
             ],
             "gabarito": "Eres muy simpático",
             "explicacao": "Listen to «eres»: it's the «tú» form.",
-            "id": "es-002-e03"
+            "id": "es-002-e27"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Soy profesora",
+            "opcoes": [
+              "Soy profesora",
+              "Soy profesor",
+              "Eres profesora"
+            ],
+            "gabarito": "Soy profesora",
+            "explicacao": "Listen to the final «-a»: feminine.",
+            "id": "es-002-e28"
           },
           {
             "tipo": "audio-recognition",
@@ -261,7 +274,15 @@
             "audio": "Soy estudiante",
             "respostaEsperada": "Soy estudiante",
             "explicacao": "The profession comes with no article, and the verb already shows the person: «Soy estudiante».",
-            "id": "es-002-e04"
+            "id": "es-002-e29"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "Ella es ingeniera",
+            "respostaEsperada": "Ella es ingeniera",
+            "explicacao": "Write: Ella es ingeniera.",
+            "id": "es-002-e30"
           },
           {
             "tipo": "fill-gap",
@@ -273,7 +294,7 @@
             ],
             "gabarito": "es",
             "explicacao": "Pablo is «él»: the form is «es».",
-            "id": "es-002-e05"
+            "id": "es-002-e31"
           },
           {
             "tipo": "fill-gap",
@@ -285,7 +306,19 @@
             ],
             "gabarito": "médica",
             "explicacao": "A singular feminine subject needs «médica».",
-            "id": "es-002-e06"
+            "id": "es-002-e32"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Marta es ___ . (teacher)",
+            "opcoes": [
+              "profesora",
+              "profesor",
+              "profesores"
+            ],
+            "gabarito": "profesora",
+            "explicacao": "Marta is a woman: «-or» becomes «-ora».",
+            "id": "es-002-e33"
           },
           {
             "tipo": "multiple-choice",
@@ -297,7 +330,7 @@
             ],
             "gabarito": "camarera",
             "explicacao": "In «-ero», the feminine is «-era».",
-            "id": "es-002-e07"
+            "id": "es-002-e34"
           },
           {
             "tipo": "multiple-choice",
@@ -309,13 +342,24 @@
             ],
             "gabarito": "¿Cómo es Pablo?",
             "explicacao": "«Cómo» asks what someone's like; «quién» asks who they are.",
-            "id": "es-002-e08"
+            "id": "es-002-e35"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «¿Eres estudiante?»",
+            "opcoes": [
+              "¿Eres",
+              "estudiante?"
+            ],
+            "gabarito": "¿Eres estudiante?",
+            "explicacao": "A yes/no question.",
+            "id": "es-002-e36"
           }
         ]
       },
       {
         "tipo": "producao",
-        "min": 4,
+        "min": 3,
         "enunciado": "Interview yourself out loud, playing both parts. Question: «¿Quién eres? ¿Eres estudiante? ¿Cómo eres?» Answer with your own details: «Soy… Soy… Soy muy…» Then ask about someone else: «¿Quién es? ¿Cómo es?»"
       },
       {

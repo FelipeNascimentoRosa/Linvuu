@@ -34,7 +34,7 @@
             ],
             "gabarito": "Soy profesora",
             "explicacao": "Ouça o final «-a»: feminino.",
-            "id": "es-002-e09"
+            "id": "es-002-e37"
           },
           {
             "tipo": "audio-recognition",
@@ -47,7 +47,7 @@
             ],
             "gabarito": "Somos estudiantes",
             "explicacao": "Ouça o «mos» de «somos».",
-            "id": "es-002-e10"
+            "id": "es-002-e38"
           },
           {
             "tipo": "audio-recognition",
@@ -60,43 +60,7 @@
             ],
             "gabarito": "No es alto",
             "explicacao": "Ouça a forma «es».",
-            "id": "es-002-e11"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "Ella es ingeniera",
-            "respostaEsperada": "Ella es ingeniera",
-            "explicacao": "Escreva: Ella es ingeniera.",
-            "id": "es-002-e12"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "Nosotros somos amigos",
-            "respostaEsperada": "Nosotros somos amigos",
-            "explicacao": "Escreva: Nosotros somos amigos.",
-            "id": "es-002-e13"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "¿Eres profesor?",
-            "respostaEsperada": "¿Eres profesor?",
-            "explicacao": "Escreva: ¿Eres profesor?",
-            "id": "es-002-e14"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual é a forma de «ser» para «usted»?",
-            "opcoes": [
-              "es",
-              "eres",
-              "sois"
-            ],
-            "gabarito": "es",
-            "explicacao": "«Usted» usa a forma de «él» e «ella».",
-            "id": "es-002-e15"
+            "id": "es-002-e39"
           },
           {
             "tipo": "repeat",
@@ -104,223 +68,39 @@
             "audio": "¡Hola! Yo soy Ana. ¿Y tú?",
             "respostaEsperada": "¡Hola! Yo soy Ana. ¿Y tú?",
             "explicacao": "Oi! Eu sou a Ana. E você?",
-            "id": "es-002-r01",
-            "complemento": true
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual forma de «ser» combina com «vosotros» (Espanha)?",
-            "opcoes": [
-              "sois",
-              "son",
-              "somos"
-            ],
-            "gabarito": "sois",
-            "explicacao": "«Vosotros sois».",
-            "id": "es-002-e16"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual frase está correta para uma mulher?",
-            "opcoes": [
-              "Soy alta.",
-              "Soy alto.",
-              "Soy altos."
-            ],
-            "gabarito": "Soy alta.",
-            "explicacao": "O adjetivo concorda: feminino singular.",
-            "id": "es-002-e17"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Como se diz «Eles não são médicos»?",
-            "opcoes": [
-              "Ellos no son médicos.",
-              "Ellos son no médicos.",
-              "Ellos no sois médicos."
-            ],
-            "gabarito": "Ellos no son médicos.",
-            "explicacao": "O «no» vem antes do verbo; «ellos» usa «son».",
-            "id": "es-002-e18"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual é o plural de «joven»?",
-            "opcoes": [
-              "jóvenes",
-              "jovenes",
-              "jóvens"
-            ],
-            "gabarito": "jóvenes",
-            "explicacao": "Consoante final pede «-es», e o til mantém a força na mesma sílaba.",
-            "id": "es-002-e19"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual palavra significa «delicioso»?",
-            "opcoes": [
-              "exquisito",
-              "raro",
-              "largo"
-            ],
-            "gabarito": "exquisito",
-            "explicacao": "Falso amigo: «exquisito» é delicioso; «raro» é esquisito.",
-            "id": "es-002-e20"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Yo ___ Ana. (sou)",
-            "opcoes": [
-              "soy",
-              "es",
-              "eres"
-            ],
-            "gabarito": "soy",
-            "explicacao": "Com «yo», o verbo é «soy».",
-            "id": "es-002-e21"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Ellos ___ simpáticos.",
-            "opcoes": [
-              "son",
-              "somos",
-              "es"
-            ],
-            "gabarito": "son",
-            "explicacao": "«Ellos son».",
-            "id": "es-002-e22"
+            "id": "es-002-e40"
           },
           {
             "tipo": "repeat",
             "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Mucho gusto, Marta. ¿Quién es él?",
-            "respostaEsperada": "Mucho gusto, Marta. ¿Quién es él?",
-            "explicacao": "Muito prazer, Marta. Quem é ele?",
-            "id": "es-002-r02",
-            "complemento": true
+            "audio": "Sofía es muy inteligente.",
+            "respostaEsperada": "Sofía es muy inteligente.",
+            "explicacao": "A Sofía é muito inteligente.",
+            "id": "es-002-e41"
           },
           {
-            "tipo": "fill-gap",
-            "enunciado": "Ella es ___ . (inteligente)",
-            "opcoes": [
-              "inteligente",
-              "inteligenta",
-              "inteligentes"
-            ],
-            "gabarito": "inteligente",
-            "explicacao": "Adjetivo em «-e» no singular.",
-            "id": "es-002-e23"
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "Ella es ingeniera",
+            "respostaEsperada": "Ella es ingeniera",
+            "explicacao": "Escreva: Ella es ingeniera.",
+            "id": "es-002-e42"
           },
           {
-            "tipo": "fill-gap",
-            "enunciado": "Nosotras somos ___ . (altas)",
-            "opcoes": [
-              "altas",
-              "altos",
-              "alta"
-            ],
-            "gabarito": "altas",
-            "explicacao": "Feminino plural.",
-            "id": "es-002-e24"
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "Nosotros somos amigos",
+            "respostaEsperada": "Nosotros somos amigos",
+            "explicacao": "Escreva: Nosotros somos amigos.",
+            "id": "es-002-e43"
           },
           {
-            "tipo": "sentence-ordering",
-            "enunciado": "Ordene: «No soy profesor.»",
-            "opcoes": [
-              "No",
-              "soy",
-              "profesor."
-            ],
-            "gabarito": "No soy profesor.",
-            "explicacao": "O «no» vem antes do verbo.",
-            "id": "es-002-e25"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Ordene: «¿Eres estudiante?»",
-            "opcoes": [
-              "¿Eres",
-              "estudiante?"
-            ],
-            "gabarito": "¿Eres estudiante?",
-            "explicacao": "Pergunta de sim ou não.",
-            "id": "es-002-e26"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Escreva em espanhol: Ela é médica e não é professora.",
-            "respostaEsperada": "Ella es médica y no es profesora.",
-            "id": "es-002-e27"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Tú ___ profesor. (és)",
-            "opcoes": [
-              "es",
-              "eres",
-              "soy"
-            ],
-            "gabarito": "eres",
-            "explicacao": "Com «tú», «ser» fica «eres».",
-            "id": "es-002-e28"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Ustedes ___ estudiantes.",
-            "opcoes": [
-              "son",
-              "sois",
-              "somos"
-            ],
-            "gabarito": "son",
-            "explicacao": "«Ustedes» usa a forma de «ellos»: «son».",
-            "id": "es-002-e29"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Marta es ___ . (professora)",
-            "opcoes": [
-              "profesora",
-              "profesor",
-              "profesores"
-            ],
-            "gabarito": "profesora",
-            "explicacao": "Marta é mulher: «-or» vira «-ora».",
-            "id": "es-002-e30"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Buenos días. Soy Marta y soy profesora. ¿Y tú?",
-            "respostaEsperada": "Buenos días. Soy Marta y soy profesora. ¿Y tú?",
-            "explicacao": "Bom dia. Sou Marta e sou professora. E você?",
-            "id": "es-002-r03",
-            "complemento": true
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Los niños son ___ . (simpáticos)",
-            "opcoes": [
-              "simpático",
-              "simpáticas",
-              "simpáticos"
-            ],
-            "gabarito": "simpáticos",
-            "explicacao": "Sujeito masculino plural pede adjetivo em «-os».",
-            "id": "es-002-e31"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Como se diz «largo» (de largura) em espanhol?",
-            "opcoes": [
-              "largo",
-              "alto",
-              "ancho"
-            ],
-            "gabarito": "ancho",
-            "explicacao": "«Largo» em espanhol é «comprido»; a largura é «ancho».",
-            "id": "es-002-e32"
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "¿Eres profesor?",
+            "respostaEsperada": "¿Eres profesor?",
+            "explicacao": "Escreva: ¿Eres profesor?",
+            "id": "es-002-e44"
           },
           {
             "tipo": "multiple-choice",
@@ -332,19 +112,55 @@
             ],
             "gabarito": "trabajadora",
             "explicacao": "Adjetivos em «-or» acrescentam «-a».",
-            "id": "es-002-e33"
+            "id": "es-002-e45"
           },
           {
             "tipo": "multiple-choice",
-            "enunciado": "Qual é o plural de «feliz»?",
+            "enunciado": "Qual forma de «ser» combina com «vosotros» (Espanha)?",
             "opcoes": [
-              "felizes",
-              "felizs",
-              "felices"
+              "sois",
+              "son",
+              "somos"
             ],
-            "gabarito": "felices",
-            "explicacao": "Palavras em «z» trocam por «c» antes do «-es».",
-            "id": "es-002-e34"
+            "gabarito": "sois",
+            "explicacao": "«Vosotros sois».",
+            "id": "es-002-e46"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Los niños son ___ . (simpáticos)",
+            "opcoes": [
+              "simpático",
+              "simpáticas",
+              "simpáticos"
+            ],
+            "gabarito": "simpáticos",
+            "explicacao": "Sujeito masculino plural pede adjetivo em «-os».",
+            "id": "es-002-e47"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Tú ___ profesor. (és)",
+            "opcoes": [
+              "es",
+              "eres",
+              "soy"
+            ],
+            "gabarito": "eres",
+            "explicacao": "Com «tú», «ser» fica «eres».",
+            "id": "es-002-e48"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Ustedes ___ estudiantes.",
+            "opcoes": [
+              "son",
+              "sois",
+              "somos"
+            ],
+            "gabarito": "son",
+            "explicacao": "«Ustedes» usa a forma de «ellos»: «son».",
+            "id": "es-002-e49"
           },
           {
             "tipo": "sentence-ordering",
@@ -357,98 +173,7 @@
             ],
             "gabarito": "Ellos no son altos.",
             "explicacao": "O «no» vem antes do verbo.",
-            "id": "es-002-e35"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Ordene: «¿Quién es ella?»",
-            "opcoes": [
-              "¿Quién",
-              "es",
-              "ella?"
-            ],
-            "gabarito": "¿Quién es ella?",
-            "explicacao": "O verbo vem logo depois do interrogativo.",
-            "id": "es-002-e36"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Escreva em espanhol: Nós somos estudantes e eles são engenheiros.",
-            "respostaEsperada": "Somos estudiantes y ellos son ingenieros.",
-            "id": "es-002-e37"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Sofía es muy inteligente.",
-            "respostaEsperada": "Sofía es muy inteligente.",
-            "explicacao": "A Sofía é muito inteligente.",
-            "id": "es-002-r04",
-            "complemento": true
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Escreva em espanhol: A senhora é engenheira? Não, sou médica.",
-            "respostaEsperada": "¿Es usted ingeniera? No, soy médica.",
-            "id": "es-002-e38"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escolha.",
-            "audio": "Ellos son jóvenes",
-            "opcoes": [
-              "Ellos son jóvenes",
-              "Ellas son jóvenes",
-              "Ellos son joven"
-            ],
-            "gabarito": "Ellos son jóvenes",
-            "explicacao": "Ouça «ellos» (masculino) e o plural «jóvenes».",
-            "id": "es-002-e39"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escolha.",
-            "audio": "Vosotros sois amigos",
-            "opcoes": [
-              "Vosotros sois amigos",
-              "Ellos son amigos",
-              "Nosotros somos amigos"
-            ],
-            "gabarito": "Vosotros sois amigos",
-            "explicacao": "Ouça «sois», forma própria de «vosotros».",
-            "id": "es-002-e40"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "Ellos no son altos",
-            "respostaEsperada": "Ellos no son altos",
-            "explicacao": "O «no» vem antes do verbo, e «ellos» pede «son».",
-            "id": "es-002-e41"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Nosotros ___ amigos. (somos)",
-            "opcoes": [
-              "somos",
-              "son",
-              "sois"
-            ],
-            "gabarito": "somos",
-            "explicacao": "«Nosotros» pede «somos».",
-            "id": "es-002-e42"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Vosotros ___ jóvenes. (sois)",
-            "opcoes": [
-              "sois",
-              "son",
-              "somos"
-            ],
-            "gabarito": "sois",
-            "explicacao": "«Vosotros» pede «sois».",
-            "id": "es-002-e43"
+            "id": "es-002-e50"
           },
           {
             "tipo": "sentence-ordering",
@@ -461,7 +186,45 @@
             ],
             "gabarito": "Ella es muy simpática.",
             "explicacao": "«Muy» vem antes do adjetivo, depois do verbo.",
-            "id": "es-002-e44"
+            "id": "es-002-e51"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «¿Quién es ella?»",
+            "opcoes": [
+              "¿Quién",
+              "es",
+              "ella?"
+            ],
+            "gabarito": "¿Quién es ella?",
+            "explicacao": "O verbo vem logo depois do interrogativo.",
+            "id": "es-002-e52"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva em espanhol: Ela é médica e não é professora.",
+            "respostaEsperada": "Ella es médica y no es profesora.",
+            "id": "es-002-e53"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva em espanhol: Nós somos estudantes e eles são engenheiros.",
+            "respostaEsperada": "Somos estudiantes y ellos son ingenieros.",
+            "id": "es-002-e54"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva em espanhol: A senhora é engenheira? Não, sou médica.",
+            "respostaEsperada": "¿Es usted ingeniera? No, soy médica.",
+            "id": "es-002-e55"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "Ellos no son altos",
+            "respostaEsperada": "Ellos no son altos",
+            "explicacao": "O «no» vem antes do verbo, e «ellos» pede «son».",
+            "id": "es-002-e56"
           }
         ]
       },
