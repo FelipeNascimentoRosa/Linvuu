@@ -163,9 +163,9 @@ export function AreaAluno({ idioma, nome, dia, children }: { idioma: string; nom
                 <button type="button" aria-pressed={tema === 'escuro'} onClick={() => escolherTema('escuro')}><svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14A8.8 8.8 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z" /></svg>{T.escuro}</button>
               </div>
               <div className="aa-fonte" role="group" aria-label={LOCALE.codigo === 'en' ? 'Text size' : 'Tamanho do texto'}>
-                <button type="button" aria-pressed={fonte === 'padrao'} aria-label={LOCALE.codigo === 'en' ? 'Default text size' : 'Tamanho de texto padrão'} onClick={() => escolherFonte('padrao')}>A</button>
-                <button type="button" aria-pressed={fonte === 'maior'} aria-label={LOCALE.codigo === 'en' ? 'Larger text size' : 'Texto maior'} onClick={() => escolherFonte('maior')}>A+</button>
-                <button type="button" aria-pressed={fonte === 'grande'} aria-label={LOCALE.codigo === 'en' ? 'Largest text size' : 'Texto grande'} onClick={() => escolherFonte('grande')}>A++</button>
+                <button type="button" aria-pressed={fonte === 'padrao'} aria-label={LOCALE.codigo === 'en' ? 'A — Default text size' : 'A — Tamanho de texto padrão'} onClick={() => escolherFonte('padrao')}>A</button>
+                <button type="button" aria-pressed={fonte === 'maior'} aria-label={LOCALE.codigo === 'en' ? 'A+ — Larger text size' : 'A+ — Texto maior'} onClick={() => escolherFonte('maior')}>A+</button>
+                <button type="button" aria-pressed={fonte === 'grande'} aria-label={LOCALE.codigo === 'en' ? 'A++ — Largest text size' : 'A++ — Texto grande'} onClick={() => escolherFonte('grande')}>A++</button>
               </div>
               <button type="button" className="aa-sons" aria-pressed={sons} onClick={alternarSons}>{T.sonsRotulo}: {sons ? T.sonsLig : T.sonsDesl}</button>
               {temGramatica && <Link className="aa-gramatica" to={`/gramatica/${idioma}`}>{T.gramaticaDo(nome)}</Link>}
