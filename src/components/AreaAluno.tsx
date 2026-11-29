@@ -10,6 +10,7 @@ import { textos } from '../lib/textos';
 import { definirSons, EVENTO_SONS, somClique, somConcluido, sonsLigados } from '../lib/sons';
 import { Traco } from './Traco';
 import { LOCALE } from '../i18n';
+import { EVENTO_META_SEMANAL, definirMetaSemanal, lerMetaSemanal, type MetaSemanal } from '../lib/metaSemanal';
 
 export type Tema = 'claro' | 'escuro';
 export type Fonte = 'padrao' | 'maior' | 'grande';
@@ -50,9 +51,23 @@ export function AreaAluno({ idioma, nome, dia, children }: { idioma: string; nom
     return () => { delete raiz.dataset.temaAluno; if (cor && antes) cor.content = antes; };
   }, [tema]);
   const [sons, setSons] = useState(sonsLigados);
+  const [metaSem, setMetaSem] = useState(lerMetaSemanal);
   // Ao concluir um dia, o traço da barra desenha de novo. A primeira leitura (ao abrir a página) não desenha.
   const [desenho, setDesenho] = useState(0);
   const anterior = useRef<number | null>(null);
+
+  useEffect(() => {
+    const syncMeta = () => setMetaSem(lerMetaSemanal());
+    syncMeta();
+    window.addEventListener(EVENTO_META_SEMANAL, syncMeta);
+    window.addEventListener('linvuu:dias', syncMeta);
+    window.addEventListener('storage', syncMeta);
+    return () => {
+      window.removeEventListener(EVENTO_META_SEMANAL, syncMeta);
+      window.removeEventListener('linvuu:dias', syncMeta);
+      window.removeEventListener('storage', syncMeta);
+    };
+  }, [usuario, idioma]);
 
   useEffect(() => {
     const sync = () => {
@@ -153,6 +168,32 @@ export function AreaAluno({ idioma, nome, dia, children }: { idioma: string; nom
                 <Traco key={desenho} valor={total ? concluidos.length / total : 0} exato altura={24} semente={7} trilha animar={desenho > 0} />
               </div>
               <p className="aa-acalma">{T.acalma(dia, total)}</p>
+              <div className="aa-meta-semanal">
+                <div className="aa-meta-cab">
+                  <span>
+                    {LOCALE.codigo === 'en'
+                      ? (metaSem.concluidasSemana >= metaSem.meta
+                        ? `Weekly goal reached (${metaSem.concluidasSemana}/${metaSem.meta})`
+                        : `Weekly goal: ${metaSem.concluidasSemana} of ${metaSem.meta} sessions`)
+                      : (metaSem.concluidasSemana >= metaSem.meta
+                        ? `Meta da semana batida (${metaSem.concluidasSemana}/${metaSem.meta})`
+                        : `Meta da semana: ${metaSem.concluidasSemana} de ${metaSem.meta} sessões`)}
+                  </span>
+                </div>
+                <div className="aa-meta-opcoes" role="group" aria-label={LOCALE.codigo === 'en' ? 'Sessions per week' : 'Sessões por semana'}>
+                  {([2, 3, 5] as const).map((m: MetaSemanal) => (
+                    <button
+                      key={m}
+                      type="button"
+                      className="aa-meta-btn"
+                      aria-pressed={metaSem.meta === m}
+                      onClick={() => { definirMetaSemanal(m); somClique(); }}
+                    >
+                      {m}×/{LOCALE.codigo === 'en' ? 'wk' : 'sem'}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <CartaoRevisaoSite idioma={idioma} />
@@ -163,9 +204,9 @@ export function AreaAluno({ idioma, nome, dia, children }: { idioma: string; nom
                 <button type="button" aria-pressed={tema === 'escuro'} onClick={() => escolherTema('escuro')}><svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14A8.8 8.8 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z" /></svg>{T.escuro}</button>
               </div>
               <div className="aa-fonte" role="group" aria-label={LOCALE.codigo === 'en' ? 'Text size' : 'Tamanho do texto'}>
-                <button type="button" aria-pressed={fonte === 'padrao'} aria-label={LOCALE.codigo === 'en' ? 'Default text size' : 'Tamanho de texto padrão'} onClick={() => escolherFonte('padrao')}>A</button>
-                <button type="button" aria-pressed={fonte === 'maior'} aria-label={LOCALE.codigo === 'en' ? 'Larger text size' : 'Texto maior'} onClick={() => escolherFonte('maior')}>A+</button>
-                <button type="button" aria-pressed={fonte === 'grande'} aria-label={LOCALE.codigo === 'en' ? 'Largest text size' : 'Texto grande'} onClick={() => escolherFonte('grande')}>A++</button>
+                <button type="button" aria-pressed={fonte === 'padrao'} aria-label={LOCALE.codigo === 'en' ? 'A — Default text size' : 'A — Tamanho de texto padrão'} onClick={() => escolherFonte('padrao')}>A</button>
+                <button type="button" aria-pressed={fonte === 'maior'} aria-label={LOCALE.codigo === 'en' ? 'A+ — Larger text size' : 'A+ — Texto maior'} onClick={() => escolherFonte('maior')}>A+</button>
+                <button type="button" aria-pressed={fonte === 'grande'} aria-label={LOCALE.codigo === 'en' ? 'A++ — Largest text size' : 'A++ — Texto grande'} onClick={() => escolherFonte('grande')}>A++</button>
               </div>
               <button type="button" className="aa-sons" aria-pressed={sons} onClick={alternarSons}>{T.sonsRotulo}: {sons ? T.sonsLig : T.sonsDesl}</button>
               {temGramatica && <Link className="aa-gramatica" to={`/gramatica/${idioma}`}>{T.gramaticaDo(nome)}</Link>}
