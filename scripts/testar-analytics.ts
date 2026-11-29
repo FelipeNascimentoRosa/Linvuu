@@ -53,12 +53,16 @@ assert.equal(data.get(ANALYTICS_CHOICE),'no');
   await fn.capture('lead_captured',{page:'lesson',origin:'texto livre invalido!'});
   await fn.capture('audio_played',{study_language:'ru'});
   await fn.capture('checkout_error',{page:'plans',billing_plan:'trimestral-pix',error:'raw stack'});
+  await fn.capture('select_plan',{page:'plans',billing_plan:'anual-pix'});
+  await fn.capture('select_plan',{page:'plans',billing_plan:'plus'});
   const ev=calls.slice(antes).map(c=>JSON.parse(String(c.init.body)));
-  assert.deepEqual(ev.map(e=>e.event),['paywall_seen','lead_captured','lead_captured','audio_played','checkout_error']);
+  assert.deepEqual(ev.map(e=>e.event),['paywall_seen','lead_captured','lead_captured','audio_played','checkout_error','select_plan','select_plan']);
   assert.equal(ev[1].properties.origin,'fim-aula-1');
   assert.equal(ev[2].properties.origin,undefined);
   assert.equal(ev[3].properties.study_language,'ru');
   assert.equal(ev[4].properties.billing_plan,'trimestral-pix');
+  assert.equal(ev[5].properties.billing_plan,'anual-pix');
+  assert.equal(ev[6].properties.billing_plan,'plus');
   assert.doesNotMatch(JSON.stringify(ev),/leak@example|raw stack|texto livre/);
 }
 console.log('ok: opt-in próprio, recusa/revogação, ID rotativo, payload mínimo, sem storage/rede bloqueiam sem quebrar o app');

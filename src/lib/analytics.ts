@@ -24,7 +24,7 @@ export function criarAnalytics(config:Config,store:Store,pedir:typeof fetch=fetc
   // Revisão espaçada: só a nota da lista fechada (Again/Hard/Good/Easy) e quantos blocos; nunca o bloco, a questão ou a resposta.
   if(typeof props.rating==='string'&&['again','hard','good','easy'].includes(props.rating))properties.rating=props.rating;
   if(Number.isInteger(props.blocks)&&Number(props.blocks)>0&&Number(props.blocks)<=1000)properties.blocks=props.blocks;
-  if(typeof props.billing_plan==='string'&&['mensal','trimestral','trimestral-pix','anual'].includes(props.billing_plan))properties.billing_plan=props.billing_plan;
+  if(typeof props.billing_plan==='string'&&['mensal','trimestral','trimestral-pix','anual','anual-pix','plus'].includes(props.billing_plan))properties.billing_plan=props.billing_plan;
   if(typeof props.origin==='string'&&/^[a-z0-9-]{1,40}$/.test(props.origin))properties.origin=props.origin;
   // Botão clicado: só o identificador da lista fechada (src/config/ctas.ts), nunca o rótulo nem o href.
   if(typeof props.cta==='string'&&(CTAS as readonly string[]).includes(props.cta))properties.cta=props.cta as Cta;
