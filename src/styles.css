@@ -517,3 +517,8 @@ html:not([data-plataforma="nativo"]) :is(a, button, input, select, textarea, sum
 .area-aluno:not([data-tema="escuro"]) .sessao-conquista{background:var(--aula-cartao,var(--bg-elevado));border-color:var(--aula-borda,var(--linha))}
 .area-aluno:not([data-tema="escuro"]) .ex-op{transition:transform var(--dur-1) var(--ease),background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
 @media(prefers-reduced-motion:reduce){.area-aluno .ex-op{transition:none}}
+.sessao-vel{display:flex;justify-content:flex-end;margin:0 0 var(--s-2)}
+.sessao-vel-btn{min-height:44px;padding:6px 14px;border-radius:var(--r-pill);border:1px solid var(--sem-borda,var(--linha-forte));background:var(--sem-superficie,var(--bg-elevado));color:var(--sem-texto,var(--fg-1));font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.sessao-vel-btn[aria-pressed="true"]{background:var(--sem-acao,var(--acao));border-color:var(--sem-acao,var(--acao));color:var(--sem-acao-texto,var(--acao-fg))}
+.sessao-vel-btn:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.ex-audio kbd{padding:2px 6px;border-radius:var(--r-1);border:1px solid var(--sem-borda,var(--linha-forte));background:var(--sem-superficie,var(--bg-elevado));color:var(--sem-texto,var(--fg-1));font-family:inherit;font-size:12px;font-weight:700}
