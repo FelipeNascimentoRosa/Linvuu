@@ -23,9 +23,9 @@ assert.ok(!home.includes('Conheça o Vuu'));
 assert.ok(home.includes('Estamos produzindo livros para os níveis B1–B2. Eles ainda não estão disponíveis.'));
 assert.ok(html('/livros').includes('Estamos produzindo livros para os níveis B1–B2. Eles ainda não estão disponíveis.'));
 assert.ok(!home.includes(PLANOS_AVISO), 'a home apresenta a oferta ativa, sem planos não lançados');
-assert.ok(home.includes('R$ 139') && home.includes('R$ 291,90') && home.includes('R$ 999'));
+assert.ok(home.includes('R$ 59,90') && home.includes('R$ 598,80') && home.includes('R$ 500') && home.includes('R$ 179'));
 assert.ok(home.includes('Experimentar duas aulas grátis'));
-assert.ok(!home.includes('R$ 500'));
+assert.ok(!home.includes('R$ 139'));
 assert.ok(!home.includes('Escolha o idioma</strong>'));
 assert.ok(html('/cursos').includes('<h1>Cursos</h1>'));
 // Aulas ao vivo de russo: pt e en indexáveis; sem preço ou horário inventado.
@@ -43,10 +43,11 @@ assert.ok(!html('/en').includes('lessons explained in English'));
 assert.ok(!html('/assinatura').includes('name="robots" content="noindex"'));
 assert.ok(html('/assinatura').includes('<h1>Planos e preços da Linvuu</h1>'));
 assert.ok(html('/assinatura').includes('id="oferta-atual"'));
-assert.ok(html('/assinatura').includes('R$ 139'));
+assert.ok(html('/assinatura').includes('R$ 59,90'));
 assert.ok(!html('/assinatura').includes(PLANOS_AVISO), 'planos em preparação não aparecem na assinatura');
 assert.ok(html('/assinatura').includes('Testar 2 aulas grátis, sem cartão'));
-assert.ok(html('/assinatura').includes('R$ 291,90'));
+assert.ok(html('/assinatura').includes('R$ 598,80'));
+assert.ok(html('/assinatura').includes('R$ 500') && html('/assinatura').includes('R$ 179'));
 assert.ok(!html('/assinatura').includes('Alguns áudios podem estar temporariamente indisponíveis'));
 for (const rota of ['/entrar', '/cadastro']) assert.ok(html(rota).includes('name="robots" content="noindex"'));
 // A versão EN da assinatura são páginas localizadas genuínas e indexáveis — os alternates

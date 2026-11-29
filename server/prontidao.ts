@@ -88,7 +88,7 @@ function verificacoesProducao(): Verificacao[] {
           console.error(`[Linvuu] prontidao stripe etapa=${etapa} categoria=${categoria} ms=${ms}`);
           throw new Error(erroPreco);
         }
-        // O valor anunciado (src/config/planos.ts) tem de ser o cobrado: R$ 139 por mês, nem outro valor nem outro intervalo.
+        // O valor anunciado (src/config/planos.ts) tem de ser o cobrado: CENTAVOS.mensal/plus/USD por mês, nem outro valor nem outro intervalo.
         const divergente = p.unit_amount !== centavos ? 'valor' : p.recurring?.interval !== 'month' || (p.recurring?.interval_count ?? 1) !== 1 ? 'intervalo' : null;
         if (divergente) {
           console.error(`[Linvuu] prontidao stripe etapa=${etapa} categoria=${divergente} ms=${ms}`);
@@ -96,6 +96,14 @@ function verificacoesProducao(): Verificacao[] {
         }
       };
       await consultar(preco, 'preco-brl', 'brl', CENTAVOS.mensal, 'preco', 'preco-divergente');
+      const plus = process.env.STRIPE_PRICE_ID_PLUS;
+      if (plus) {
+        if (!/^price_[a-zA-Z0-9]+$/.test(plus)) {
+          console.error('[Linvuu] prontidao stripe etapa=config-plus categoria=formato-preco');
+          throw new Error('configuracao');
+        }
+        await consultar(plus, 'preco-plus', 'brl', CENTAVOS.plus, 'preco-plus', 'preco-plus-divergente');
+      }
       // Preço mensal em dólares (linvuu.com): só confere se estiver configurado; sem ele o .com não vende a mensal (o checkout recusa).
       const usd = process.env.STRIPE_PRICE_ID_USD;
       if (usd) {
@@ -111,8 +119,9 @@ function verificacoesProducao(): Verificacao[] {
 
 export function registrarProntidao(app: Express) {
   // O /readyz não revela configuração (testar-seguranca.mjs exige só {ok, checkedAt}). Mas sem a mensal em dólares o linvuu.com
-  // não vende e o /readyz continua verde: o aviso fica no log do servidor, sem expor nada ao público.
+  // não vende e sem STRIPE_PRICE_ID_PLUS o Plus fica indisponível: o aviso fica no log do servidor, sem expor nada ao público.
   if (!process.env.STRIPE_PRICE_ID_USD) console.warn('[Linvuu] STRIPE_PRICE_ID_USD ausente: a mensal em dólares (linvuu.com) não será vendida');
+  if (!process.env.STRIPE_PRICE_ID_PLUS) console.warn('[Linvuu] STRIPE_PRICE_ID_PLUS ausente: o plano Linvuu Plus (.com.br) ficará indisponível');
   const verificar = criarVerificadorProntidao(verificacoesProducao(), {
     falhou: (nome) => console.error(`[Linvuu] prontidao indisponivel: ${nome}`),
   });

@@ -26,7 +26,7 @@ assert.ok(!fs.existsSync('dist-apk/sitemap.xml'), 'APK não empacota sitemap');
 const js = fs.readdirSync('dist-apk/assets').filter((n) => n.endsWith('.js')).map((n) => fs.readFileSync(path.join('dist-apk/assets', n), 'utf8')).join('\n');
 assert.ok(!js.includes('"checkout"'), 'APK não contém ação de checkout');
 assert.ok(!js.includes('checkout.stripe.com'), 'APK não contém link Stripe');
-assert.ok(!/R\$\s*(139|417|291|999|79|125)/.test(js), 'APK não contém preços do website');
+assert.ok(!/R\$\s*(59,90|179,70|169,90|598,80|500|179|29,95|49,90|139|417|291|999)/.test(js), 'APK não contém preços do website');
 assert.ok(js.includes('https://linvuu.com.br/audio'), 'APK usa áudio remoto');
 // Revisão espaçada: o APK tem a sua (chave `linvuu:pratica-apk`) e o site a dele (`linvuu:revisao-web`); nenhum leva o código do outro.
 assert.ok(!js.includes('linvuu:revisao-web'), 'APK não contém o armazém de revisão do Web');

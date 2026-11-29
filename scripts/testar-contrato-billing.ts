@@ -1,34 +1,36 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { PLANOS_WEB, PLANOS_USD, planoSiteValido, planoUsdValido, precoMensalObrigatorio, precoMensalUsdObrigatorio } from '../server/billing-contrato';
-import { CENTAVOS, CENTAVOS_USD, PRECOS, MESES_DO_PACOTE, PRECO_MENSAL, PRECO_TRIMESTRAL, PRECO_TRIMESTRAL_PIX, PRECO_ANUAL, PRECO_ANUAL_MES, PRECO_TRIMESTRAL_PIX_MES } from '../src/config/planos.ts';
+import { PLANOS_WEB, PLANOS_USD, planoSiteValido, planoUsdValido, precoMensalObrigatorio, precoMensalUsdObrigatorio, precoPlusObrigatorio } from '../server/billing-contrato';
+import { CENTAVOS, CENTAVOS_USD, PRECOS, PRECO_MENSAL, PRECO_ANUAL, PRECO_ANUAL_MES, PRECO_ANUAL_PIX, PRECO_ANUAL_PIX_MES, PRECO_PLUS } from '../src/config/planos.ts';
 import { carregarDadosMeta, metaDaRota, aplicarMeta } from '../src/lib/metaRota.ts';
 import { LOCALES_POR_PERFIL, comPerfil } from '../src/i18n/locales.ts';
 
-assert.deepEqual(PLANOS_WEB, ['mensal', 'trimestral', 'trimestral-pix', 'anual']);
+assert.deepEqual(PLANOS_WEB, ['mensal', 'anual', 'anual-pix', 'plus']);
 for (const plano of PLANOS_WEB) assert.equal(planoSiteValido(plano), true, plano);
-for (const entrada of ['', 'gratis', 'premium', 'anual-desconto', null, undefined, 139, {}, [], false, ' mensal', 'mensal ']) {
+for (const entrada of ['', 'gratis', 'premium', 'trimestral', 'trimestral-pix', 'anual-desconto', null, undefined, 59.9, {}, [], false, ' mensal', 'mensal ']) {
   assert.equal(planoSiteValido(entrada), false, JSON.stringify(entrada));
 }
 for (const id of [undefined, '', 'price_', 'prod_abc', 'price_test+erro', 'price_test\n', 'price_abc/def']) {
   assert.throws(() => precoMensalObrigatorio(id), /STRIPE_PRICE_ID/);
+  assert.throws(() => precoPlusObrigatorio(id), /STRIPE_PRICE_ID_PLUS/);
 }
 assert.equal(precoMensalObrigatorio('price_1UO8OKA7XqBfDrgm15gMOYpe'), 'price_1UO8OKA7XqBfDrgm15gMOYpe');
+assert.equal(precoPlusObrigatorio('price_plus123'), 'price_plus123');
 const source = fs.readFileSync('server/billing.ts', 'utf8');
 assert.ok(source.includes('precoMensalObrigatorio(process.env.STRIPE_PRICE_ID)'));
+assert.ok(source.includes('precoPlusObrigatorio(process.env.STRIPE_PRICE_ID_PLUS)'));
 assert.ok(source.includes('planoSiteValido(plano)'));
 assert.ok(!/stripe!?\.products\.create|stripe!?\.prices\.create|stripe!?\.prices\.search/.test(source), 'uma requisição de checkout não cria catálogo Stripe');
 // Fonte única de preço: o texto mostrado, o valor cobrado e o JSON-LD saem dos mesmos números.
 const reais = (c: number) => 'R$ ' + (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : String(c / 100));
 assert.equal(PRECO_MENSAL, reais(CENTAVOS.mensal));
-assert.equal(PRECO_TRIMESTRAL, reais(CENTAVOS.trimestral));
-assert.equal(PRECO_TRIMESTRAL_PIX, reais(CENTAVOS['trimestral-pix']));
 assert.equal(PRECO_ANUAL, reais(CENTAVOS.anual));
-assert.equal(CENTAVOS['trimestral-pix'], Math.round(CENTAVOS.trimestral * 0.7), 'Pix = 30% de desconto sobre o trimestral');
-assert.equal(CENTAVOS.trimestral, CENTAVOS.mensal * MESES_DO_PACOTE.trimestral, 'trimestral no cartão = 3 mensalidades');
+assert.equal(PRECO_ANUAL_PIX, reais(CENTAVOS['anual-pix']));
+assert.equal(PRECO_PLUS, reais(CENTAVOS.plus));
+assert.ok(CENTAVOS['anual-pix'] < CENTAVOS.anual && CENTAVOS.anual < CENTAVOS.mensal * 12, 'anual tem desconto progressivo sobre 12 mensalidades');
 assert.equal(PRECO_ANUAL_MES, reais(Math.round(CENTAVOS.anual / 12)));
-assert.equal(PRECO_TRIMESTRAL_PIX_MES, reais(Math.round(CENTAVOS['trimestral-pix'] / 3)));
-assert.ok(!/\b(13900|41700|29190|99900)\b/.test(source), 'billing.ts não repete valores: usa CENTAVOS');
+assert.equal(PRECO_ANUAL_PIX_MES, reais(Math.round(CENTAVOS['anual-pix'] / 12)));
+assert.ok(!/\b(5990|17970|16990|59880|50000|17900|13900|41700|29190|99900)\b/.test(source), 'billing.ts não repete valores: usa CENTAVOS');
 const d = carregarDadosMeta(process.cwd());
 const ld = JSON.stringify(metaDaRota('/assinatura', d).jsonld);
 for (const c of Object.values(CENTAVOS)) assert.ok(ld.includes(`"price":"${(c / 100).toFixed(2)}"`), `JSON-LD com ${c}`);
@@ -42,7 +44,7 @@ assert.ok(/emReais && /.test(oferta), 'OfertaAtual só mostra Pix e boleto em re
 // ── linvuu.com cobra em dólares (docs/PRECOS-DEFINIDOS.md): só mensal e anual, só cartão, sem FUNDADORES ──
 assert.deepEqual(PLANOS_USD, ['mensal', 'anual']);
 assert.equal(planoUsdValido('mensal'), true); assert.equal(planoUsdValido('anual'), true);
-for (const e of ['trimestral', 'trimestral-pix', 'gratis', '', null, undefined]) assert.equal(planoUsdValido(e), false, String(e));
+for (const e of ['trimestral', 'trimestral-pix', 'anual-pix', 'plus', 'gratis', '', null, undefined]) assert.equal(planoUsdValido(e), false, String(e));
 assert.deepEqual(CENTAVOS_USD, { mensal: 1999, anual: 14900 });
 assert.equal(PRECOS.en.mensal, 'US$19.99'); assert.equal(PRECOS.en.anual, 'US$149.00');
 assert.equal(PRECOS['pt-BR'].mensal, PRECO_MENSAL);

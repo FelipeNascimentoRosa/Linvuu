@@ -47,7 +47,7 @@ export const HOME_BR: Vitrine = {
   planosTitulo: 'Um único acesso para todos os idiomas. Sem pegadinha.',
   planosLead: 'Faça as 2 primeiras aulas de qualquer curso e leia os 2 primeiros capítulos de cada livro antes de pagar. Se assinar e decidir sair, reembolso integral em até 7 dias.',
   planosNotas: [
-    'Trimestral no Pix (30% de desconto) e Anual são pagamentos únicos, sem renovação automática. O plano mensal pode ser cancelado a qualquer momento.',
+    'O plano Anual (até 12× no cartão, boleto ou Pix) é pagamento único, sem renovação automática. Mensal e Linvuu Plus podem ser cancelados em 2 cliques dentro da conta.',
     'O áudio de cada frase usa síntese de voz neural, ajustada para clareza e ritmo didático constante em todo o catálogo.',
   ],
 };

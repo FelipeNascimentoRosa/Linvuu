@@ -12,7 +12,7 @@ import { COMECAR } from './comecar.ts';
 import { HOME_BR, HOME_EN, vitrineDo, type Vitrine } from '../config/oferta-publica.ts';
 import fs from 'node:fs';
 import path from 'node:path';
-import { SESSOES_GRATIS, PRECO_MENSAL, PRECO_TRIMESTRAL, PRECO_TRIMESTRAL_PIX, PRECO_ANUAL, CENTAVOS, CENTAVOS_USD, PRECOS, precoSchema } from '../config/planos.ts';
+import { SESSOES_GRATIS, PRECO_MENSAL, PRECO_ANUAL, PRECO_ANUAL_MES, PRECO_ANUAL_PIX, PRECO_ANUAL_PIX_MES, PRECO_PLUS, CENTAVOS, CENTAVOS_USD, PRECOS, precoSchema } from '../config/planos.ts';
 import { LOCALES, Locale, caminhoEm, localeDoCaminho, localePadrao, semPrefixo, siteDoIdioma, urlAbsolutaEm } from '../i18n/locales.ts';
 import { emailOficial } from '../config/site.ts';
 import { CONTATO, EX_ALUNOS } from './institucional.ts';
@@ -165,8 +165,8 @@ const SEO_EN = {
 const SEO_BR = {
   cursosT: 'Cursos de idiomas online explicados em português',
   cursosD: 'Cursos de inglês, espanhol, francês, italiano, alemão e russo explicados em português, em sessões de 30 minutos. Duas aulas grátis, sem cartão.',
-  assinaturaT: `Planos e preços: a partir de ${PRECO_MENSAL} por mês`,
-  assinaturaD: 'Aprenda idiomas com a Linvuu: plano mensal, trimestral com 30% OFF no Pix e anual. Duas aulas grátis, sem cartão, e cancelamento quando quiser.',
+  assinaturaT: `Planos e preços: a partir de ${PRECO_ANUAL_PIX_MES} por mês`,
+  assinaturaD: `Aprenda idiomas com a Linvuu: mensal ${PRECO_MENSAL}, anual em até 12× de ${PRECO_ANUAL_MES} ou ${PRECO_ANUAL_PIX} no Pix, e Linvuu Plus. 2 aulas grátis.`,
   privT: 'Política de privacidade: dados, cookies e LGPD',
   privD: 'Quais dados a Linvuu coleta, para quê, por quanto tempo ficam guardados e como exercer os seus direitos de titular pela LGPD. Sem juridiquês.',
   termosT: 'Termos de uso do site e dos cursos',
@@ -347,7 +347,7 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
         { '@context': 'https://schema.org', '@type': 'Product', name: en ? 'Linvuu Subscription' : 'Assinatura Linvuu', description: fixas[p].descricao, image: `${SITE}/brand/linvuu-logo.png`, brand: { '@type': 'Brand', name: 'Linvuu' }, ...trechoSchema(aprovadasPorDominio[en ? 'global' : 'br']), offers: ofertasAssinatura(en, SITE) },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: en
           ? [{ '@type': 'Question', name: 'Can I try it without a card?', acceptedAnswer: { '@type': 'Answer', text: 'The first two lessons of every course are free, with no card required.' } }, { '@type': 'Question', name: 'What currency are the prices in?', acceptedAnswer: { '@type': 'Answer', text: 'US dollars: US$19.99 a month or US$149 for 12 months, paid by card.' } }]
-          : [{ '@type': 'Question', name: 'Posso experimentar sem cartão?', acceptedAnswer: { '@type': 'Answer', text: 'As duas primeiras aulas de cada curso são gratuitas, sem cartão.' } }, { '@type': 'Question', name: 'Qual é o desconto no Pix?', acceptedAnswer: { '@type': 'Answer', text: `O plano trimestral custa ${PRECO_TRIMESTRAL_PIX} no Pix, 30% de desconto sobre ${PRECO_TRIMESTRAL}.` } }] },
+          : [{ '@type': 'Question', name: 'Posso experimentar sem cartão?', acceptedAnswer: { '@type': 'Answer', text: 'As duas primeiras aulas de cada curso são gratuitas, sem cartão.' } }, { '@type': 'Question', name: 'Como funcionam o Pix e o parcelamento?', acceptedAnswer: { '@type': 'Answer', text: `Você pode pagar o plano anual em até 12× de ${PRECO_ANUAL_MES} (${PRECO_ANUAL}) no cartão ou à vista no Pix por ${PRECO_ANUAL_PIX}.` } }] },
       );
     }
     if (p === '/russo-online') {
@@ -521,7 +521,7 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
   if (base === '/' || base === '/cursos') {
     const home = HOME[loc.codigo];
     corpo = cabeca(base === '/' ? vitrineDo(loc.codigo).titulo : (base === '/cursos' ? tx.cursos : home.titulo) ?? 'Linvuu · Idiomas para quem fala português', m.descricao ?? home.descricao ?? 'Cursos de inglês, espanhol, alemão, francês, italiano e russo para quem fala português.') + `<h2>${esc(tx.cursos)}</h2>` + li(vitrine.map((c) => `${a(`/curso/${c.id}`, c.nome)}: ${esc(c.descricao)} · ${a(`/gramatica/${c.id}`, tx.gramC(c.nome))}`))
-    if (base === '/' && loc.codigo === 'pt-BR') { corpo += `<p>${a('/curso/de', 'Conhecer o curso de alemão')} · ${a('/curso/ru', 'Conhecer o curso de russo')} · ${a('/livros/de', 'Livro de alemão')} · ${a('/livros/es', 'Livro de espanhol')}</p><p>${esc(LIVROS_EM_PRODUCAO)}</p>${contrasteHtml(HOME_BR)}${autoriaHtml(HOME_BR)}<h2 id="planos">${esc(HOME_BR.planosTitulo)}</h2><p>${esc(HOME_BR.planosLead)}</p><ul><li>Mensal: ${esc(PRECO_MENSAL)}, com renovação automática.</li><li>Três meses no Pix: ${esc(PRECO_TRIMESTRAL_PIX)}, pagamento único e 30% de desconto.</li><li>Anual: ${esc(PRECO_ANUAL)}, pagamento único.</li></ul>${planosNotasHtml(HOME_BR)}<p>${a('/assinatura', 'Ver todos os detalhes da assinatura')} · ${a('/cursos', HOME_BR.cta)}</p>`; }
+    if (base === '/' && loc.codigo === 'pt-BR') { corpo += `<p>${a('/curso/de', 'Conhecer o curso de alemão')} · ${a('/curso/ru', 'Conhecer o curso de russo')} · ${a('/livros/de', 'Livro de alemão')} · ${a('/livros/es', 'Livro de espanhol')}</p><p>${esc(LIVROS_EM_PRODUCAO)}</p>${contrasteHtml(HOME_BR)}${autoriaHtml(HOME_BR)}<h2 id="planos">${esc(HOME_BR.planosTitulo)}</h2><p>${esc(HOME_BR.planosLead)}</p><ul><li>Mensal: ${esc(PRECO_MENSAL)}, com renovação automática.</li><li>Anual: ${esc(PRECO_ANUAL)} (em até 12× de ${esc(PRECO_ANUAL_MES)} no cartão) ou ${esc(PRECO_ANUAL_PIX)} no Pix, pagamento único.</li><li>Linvuu Plus: ${esc(PRECO_PLUS)} por mês.</li></ul>${planosNotasHtml(HOME_BR)}<p>${a('/assinatura', 'Ver todos os detalhes da assinatura')} · ${a('/cursos', HOME_BR.cta)}</p>`; }
     if (base === '/' && loc.codigo !== 'pt-BR') { const g = COMECAR[loc.codigo] ?? COMECAR['pt-BR']; corpo += `${contrasteHtml(HOME_EN)}${autoriaHtml(HOME_EN)}<h2 id="planos">${esc(HOME_EN.planosTitulo)}</h2><p>${esc(HOME_EN.planosLead)}</p><ul><li>Monthly: ${esc(PRECOS.en.mensal)}, automatic renewal.</li><li>Annual: ${esc(PRECOS.en.anual)}, one-time payment.</li></ul>${planosNotasHtml(HOME_EN)}<p>${a('/cursos', HOME_EN.cta)} · ${a('/assinatura', 'See subscription details')}</p><h2>${esc(g.titulo)}</h2><p>${esc(g.lead)}</p><ol>${g.passos.map((x) => `<li><strong>${esc(x.t)}.</strong> ${esc(x.d)}</li>`).join('')}</ol><p>${esc(g.dica)}</p>`; corpo += `<h2>Prefer reading? There is a book.</h2><p>Read Linvuu’s Brazilian Portuguese grammar calmly and come back to the topics whenever you need it. ${a('/livros/br', 'See the book')}</p><p>${a('/materiais-gratuitos', 'Free materials: alphabet and pronunciation')}</p>`; }
   } else {
     const ml = base.match(/^\/livros\/([^/]+)$/), mcl = base.match(/^\/livros\/([^/]+)\/capitulo\/(\d+)$/);
@@ -572,7 +572,7 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
       corpo = cabeca(m.h1 ?? m.titulo, m.descricao);
     }
   }
-  if (base === '/assinatura' && loc.codigo === 'pt-BR') corpo = cabeca(m.h1 ?? m.titulo ?? '', m.descricao) + `<h2 id="oferta-atual">Assinatura Linvuu</h2><p>Acesso a todos os cursos de idiomas.</p><ul><li>Mensal: ${esc(PRECO_MENSAL)}, com renovação automática.</li><li>3 meses: ${esc(PRECO_TRIMESTRAL_PIX)} no Pix (30% OFF) ou ${esc(PRECO_TRIMESTRAL)} no cartão ou boleto, pagamento único.</li><li>12 meses: ${esc(PRECO_ANUAL)}, pagamento único.</li></ul><h2>${esc(HOME_BR.planosTitulo)}</h2><p>${esc(HOME_BR.planosLead)}</p>${planosNotasHtml(HOME_BR)}<h2>Posso experimentar sem cartão?</h2><p>As duas primeiras aulas de cada curso são gratuitas, sem cartão.</p><h2>Qual é o desconto no Pix?</h2><p>O plano trimestral custa ${esc(PRECO_TRIMESTRAL_PIX)} no Pix, 30% de desconto sobre ${esc(PRECO_TRIMESTRAL)}.</p><p>${a('/cursos', 'Testar 2 aulas grátis, sem cartão')} · ${a('/cadastro', 'Criar conta')} · ${a('/termos', 'Consultar termos e condições')}</p>`;
+  if (base === '/assinatura' && loc.codigo === 'pt-BR') corpo = cabeca(m.h1 ?? m.titulo ?? '', m.descricao) + `<h2 id="oferta-atual">Assinatura Linvuu</h2><p>Acesso a todos os cursos de idiomas.</p><ul><li>Mensal: ${esc(PRECO_MENSAL)}, com renovação automática.</li><li>12 meses: ${esc(PRECO_ANUAL)} (até 12× de ${esc(PRECO_ANUAL_MES)} no cartão) ou ${esc(PRECO_ANUAL_PIX)} no Pix, pagamento único.</li><li>Linvuu Plus: ${esc(PRECO_PLUS)} por mês.</li></ul><h2>${esc(HOME_BR.planosTitulo)}</h2><p>${esc(HOME_BR.planosLead)}</p>${planosNotasHtml(HOME_BR)}<h2>Posso experimentar sem cartão?</h2><p>As duas primeiras aulas de cada curso são gratuitas, sem cartão.</p><h2>Como funcionam o Pix e o parcelamento?</h2><p>Você pode pagar o anual em até 12× de ${esc(PRECO_ANUAL_MES)} (${esc(PRECO_ANUAL)}) no cartão ou à vista no Pix por ${esc(PRECO_ANUAL_PIX)}.</p><p>${a('/cursos', 'Testar 2 aulas grátis, sem cartão')} · ${a('/cadastro', 'Criar conta')} · ${a('/termos', 'Consultar termos e condições')}</p>`;
   if (base === '/assinatura' && loc.codigo === 'en') corpo = cabeca(m.h1 ?? m.titulo ?? '', m.descricao) + `<h2 id="oferta-atual">Linvuu Subscription</h2><p>Access to every Linvuu course, with explanations in English.</p><ul><li>Monthly: ${esc(PRECOS.en.mensal)}, with automatic renewal.</li><li>12 months: ${esc(PRECOS.en.anual)}, one-time payment by card.</li></ul><h2>Can I try it without a card?</h2><p>The first two lessons of every course are free, with no card required.</p><h2>What currency are the prices in?</h2><p>Prices are in US dollars, paid by card (Apple Pay and Google Pay where your device supports them). Full refund within 7 days.</p><p>${a('/cursos', 'Try 2 free lessons, no card')} · ${a('/cadastro', 'Create account')} · ${a('/termos', 'Read the terms')}</p>`;
   if (base === '/excluir-conta') {
     // Sem JavaScript a página continua útil: texto completo e o endereço para o pedido.
@@ -647,7 +647,12 @@ const politicaReembolso = (en: boolean): MerchantReturnPolicy => ({ '@type': 'Me
  *  A mesma lista serve ao Product de /assinatura e ao Product de cada livro (o livro inteiro vem com o plano). */
 const ofertasAssinatura = (en: boolean, site: string): Offer[] => (en
   ? [['Monthly', precoSchema(CENTAVOS_USD.mensal)], ['Annual', precoSchema(CENTAVOS_USD.anual)]]
-  : [['Mensal', precoSchema(CENTAVOS.mensal)], ['Trimestral Pix', precoSchema(CENTAVOS['trimestral-pix'])], ['Trimestral cartão ou boleto', precoSchema(CENTAVOS.trimestral)], ['Anual', precoSchema(CENTAVOS.anual)]]
+  : [
+      ['Mensal', precoSchema(CENTAVOS.mensal)],
+      ['Anual cartão ou boleto', precoSchema(CENTAVOS.anual)],
+      ['Anual Pix', precoSchema(CENTAVOS['anual-pix'])],
+      ['Linvuu Plus', precoSchema(CENTAVOS.plus)],
+    ]
 ).map(([name, price]) => ({ '@type': 'Offer' as const, name, price, priceCurrency: en ? 'USD' : 'BRL', availability: 'https://schema.org/InStock', url: `${site}/assinatura`, hasMerchantReturnPolicy: politicaReembolso(en) }));
 /** Article das páginas editoriais (gramática, capítulo de livro, guia de alfabeto, "por que estudar"). `dateModified` só com data
  *  verificável (content/lastmod.json, gerado do git): sem data no manifesto, o campo some, nunca é inventado. */

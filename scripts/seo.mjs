@@ -168,8 +168,8 @@ ${DUVIDAS.map((x) => `- ${md(x.titulo, `${SITE_BR}/gramatica/${x.idioma}/${x.slu
 ## Planos e preços
 - ${md('Página de planos', `${SITE_BR}/assinatura`)}
 - Mensal: ${real(BRL.mensal)} por mês, renovação automática.${fund ? ` Com o código ${fund[1]} (ex-alunos da Udemy): ${fund[2]} por mês, válido até ${fund[3]}.` : ''}
-- Trimestral: ${real(BRL.trimestral)} no cartão ou boleto, ou ${real(BRL['trimestral-pix'])} no Pix; pagamento único.
-- Anual: ${real(BRL.anual)}; pagamento único.
+- Anual: ${real(BRL.anual)} (até 12× no cartão ou boleto) ou ${real(BRL['anual-pix'])} no Pix; pagamento único.
+- Linvuu Plus: ${real(BRL.plus)} por mês, renovação automática.
 - Reembolso integral em até 7 dias.
 
 ## Perguntas frequentes

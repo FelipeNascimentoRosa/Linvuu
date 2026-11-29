@@ -82,7 +82,9 @@ caso('não deixa pagar duas vezes pelo mesmo período', () => {
   assert.deepEqual(podeComprar({ ativa: true, via: 'assinatura', status: 'active', cancelaEm: null, ate: null }, 'anual'), { ok: false, motivo: 'ja-assinante' });
   assert.deepEqual(podeComprar({ ativa: true, via: 'play', status: 'active', cancelaEm: null, ate: null }, 'mensal'), { ok: false, motivo: 'ja-assinante' });
   assert.deepEqual(podeComprar({ ativa: true, via: 'trimestral', status: 'paid', cancelaEm: null, ate: 1 }, 'mensal'), { ok: false, motivo: 'acesso-ativo' });
+  assert.deepEqual(podeComprar({ ativa: true, via: 'trimestral', status: 'paid', cancelaEm: null, ate: 1 }, 'plus'), { ok: false, motivo: 'acesso-ativo' });
   assert.deepEqual(podeComprar({ ativa: true, via: 'trimestral', status: 'paid', cancelaEm: null, ate: 1 }, 'anual'), { ok: true });
+  assert.deepEqual(podeComprar({ ativa: true, via: 'trimestral', status: 'paid', cancelaEm: null, ate: 1 }, 'anual-pix'), { ok: true });
   assert.deepEqual(podeComprar({ ativa: false, via: null, status: null, cancelaEm: null, ate: null }, 'mensal'), { ok: true });
 });
 console.log(`OK: ${casos} casos da política de acesso (início na confirmação, soma, reembolso, disputa, compra duplicada).`);

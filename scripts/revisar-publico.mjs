@@ -121,7 +121,7 @@ try {
     console.log(`JORNADA_VALIDADA ${nome}: posição, conclusão, retomada, reporte, login/cadastro com retorno e acesso pago fechado`);
     await page.goto(base+'/');
     await page.getByRole('heading',{level:1}).waitFor();
-    for (const plano of ['mensal','trimestral-pix','anual']) {
+    for (const plano of ['mensal','anual','plus']) {
       await page.goto(base+'/');
       await page.locator(`#planos a[href*="plano=${plano}"]`).click();
       assert.equal(new URL(page.url()).searchParams.get('plano'),plano,'a oferta selecionada chega à assinatura');

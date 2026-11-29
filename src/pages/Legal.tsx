@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Navegacao } from '../components/Navegacao';
 import { usePageTitle } from '../lib/usePageTitle';
 import { emailOficial } from '../config/site';
-import { PRECO_ANUAL, PRECO_MENSAL, PRECO_TRIMESTRAL, PRECO_TRIMESTRAL_PIX, PRECOS } from '../config/planos';
+import { PRECO_ANUAL, PRECO_ANUAL_PIX, PRECO_MENSAL, PRECO_PLUS, PRECOS } from '../config/planos';
 import { LOCALE, urlEm, useT } from '../i18n';
 
 const ATUALIZADO = '21 de outubro de 2026';
@@ -67,7 +67,7 @@ function TermosPt() {
         <p>Os textos, áudios, exercícios, o design e a marca Linvuu pertencem à Linvuu. <strong>Todos os direitos reservados à Linvuu.</strong> Você pode estudar para uso pessoal. Não é permitido copiar, revender ou redistribuir o conteúdo sem autorização por escrito.</p>
         <h2>Plano pago e reembolso</h2>
         {!APK && (<p>As duas primeiras aulas de cada curso são grátis. Para continuar, há uma assinatura mensal de {PRECO_MENSAL}, cobrada todo mês até você cancelar. O preço e a forma de pagamento aparecem antes da compra.</p>)}
-        {!APK && (<p><strong>Pacotes de pagamento único:</strong> 3 meses por {PRECO_TRIMESTRAL_PIX} no Pix (30% de desconto) ou {PRECO_TRIMESTRAL} no cartão ou boleto; 12 meses por {PRECO_ANUAL}. Os pacotes não se renovam sozinhos. O período começa quando o pagamento é confirmado (Pix e boleto podem levar algum tempo) e, se você comprar um novo pacote antes do fim do atual, o novo período começa quando o atual termina. Quem tem a assinatura mensal ativa não compra pacote por cima dela: primeiro cancela a assinatura.</p>)}
+        {!APK && (<p><strong>Linvuu Plus e pacote anual de pagamento único:</strong> o plano Linvuu Plus custa {PRECO_PLUS}/mês com renovação mensal; o plano anual de 12 meses custa {PRECO_ANUAL} no cartão (em até 12×) ou boleto, ou {PRECO_ANUAL_PIX} no Pix. O pacote anual não se renova sozinho. O período começa quando o pagamento é confirmado (Pix e boleto podem levar algum tempo) e, se você comprar um novo pacote antes do fim do atual, o novo período começa quando o atual termina. Quem tem assinatura recorrente ativa não compra pacote por cima dela: primeiro cancela a assinatura.</p>)}
         <p><strong>Reembolso de 7 dias:</strong> você pode pedir o reembolso integral em até 7 dias depois do pagamento de qualquer plano (mensal ou pacote), sem dar motivo, escrevendo para <a href={`mailto:${emailOficial()}`}>{emailOficial()}</a>. Esse prazo também é o direito de arrependimento previsto no Código de Defesa do Consumidor para compras feitas pela internet.</p>
         <p><strong>Cancelamento da assinatura mensal:</strong> você cancela quando quiser, sem multa. O acesso continua até o fim do período já pago, e não há nova cobrança depois disso.</p>
         <h2>Disponibilidade</h2>

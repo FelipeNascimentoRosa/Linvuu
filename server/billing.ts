@@ -9,7 +9,7 @@ import { getAuth } from 'firebase-admin/auth';
 import { firebaseAdmin } from './firebase-admin';
 import { consultarPlay, playConfigurado } from './play';
 import { registrarWebhookCobranca } from './billing-webhook';
-import { precoMensalObrigatorio, precoMensalUsdObrigatorio, planoSiteValido, planoUsdValido } from './billing-contrato';
+import { precoMensalObrigatorio, precoMensalUsdObrigatorio, precoPlusObrigatorio, planoSiteValido, planoUsdValido } from './billing-contrato';
 import crypto from 'node:crypto';
 import { podeComprar, type Acesso } from './acesso-calculo';
 import { acessoDoRegistro, gravarRegistro, lerRegistro, liberarConversao, reservarConversao } from './acesso';
@@ -236,9 +236,10 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
       // linvuu.com cobra em dólares (docs/PRECOS-DEFINIDOS.md): só mensal e anual, só cartão, sem código FUNDADORES.
       const dolar = perfilDaRequisicao(req) === 'global';
       if (dolar && !planoUsdValido(plano)) { res.status(400).json({ error: 'Plano indisponível neste site.' }); return; }
-      const pix = plano === 'trimestral-pix';
-      const anual = plano === 'anual';
-      const pacote = plano === 'trimestral' || pix || anual;
+      const pix = plano === 'anual-pix';
+      const anual = plano === 'anual' || plano === 'anual-pix';
+      const plus = plano === 'plus';
+      const pacote = plano === 'anual';
       // Quem já tem acesso não paga de novo pelo mesmo período (pacote sobre pacote soma; mensal sobre acesso ativo, não).
       const atual = await acesso(u, true);
       const pode = podeComprar(atual, plano);
@@ -271,17 +272,24 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
         ? await stripe!.checkout.sessions.create({
             ...comum, mode: 'payment', allowed_payment_method_types: ['pix'],
             payment_method_options: { pix: { expires_after_seconds: 86400 } },
-            line_items: [{ quantity: 1, price_data: { currency: 'brl', unit_amount: CENTAVOS['trimestral-pix'], product_data: { name: 'Linvuu: 3 meses de acesso (Pix, 30% de desconto)' } } }],
+            line_items: [{ quantity: 1, price_data: { currency: 'brl', unit_amount: CENTAVOS['anual-pix'], product_data: { name: 'Linvuu: 12 meses de acesso (Pix)' } } }],
             metadata: { plano, uid: u.uid, ...medicao, site: base },
             custom_text: { submit: { message: 'Pagamento único por Pix, sem renovação automática. O QR code aparece na tela seguinte. Reembolso integral em até 7 dias.' } },
           }, opcoes)
         : pacote
         ? await stripe!.checkout.sessions.create({
             ...comum, mode: 'payment', allowed_payment_method_types: ['card', 'boleto'],
-            payment_method_options: { boleto: { expires_after_days: 3 } },
-            line_items: [{ quantity: 1, price_data: { currency: 'brl', unit_amount: anual ? CENTAVOS.anual : CENTAVOS.trimestral, product_data: { name: anual ? 'Linvuu: 12 meses de acesso' : 'Linvuu: 3 meses de acesso' } } }],
-            metadata: { plano: anual ? 'anual' : 'trimestral', uid: u.uid, ...medicao, site: base },
-            custom_text: { submit: { message: 'Pagamento único, sem renovação automática, com reembolso integral em até 7 dias.' } },
+            payment_method_options: { boleto: { expires_after_days: 3 }, card: { installments: { enabled: true } } },
+            line_items: [{ quantity: 1, price_data: { currency: 'brl', unit_amount: CENTAVOS.anual, product_data: { name: 'Linvuu: 12 meses de acesso' } } }],
+            metadata: { plano: 'anual', uid: u.uid, ...medicao, site: base },
+            custom_text: { submit: { message: 'Pagamento único em até 12× no cartão ou boleto à vista, sem renovação automática, com reembolso integral em até 7 dias.' } },
+          }, opcoes)
+        : plus
+        ? await stripe!.checkout.sessions.create({
+            ...comum, mode: 'subscription',
+            custom_text: { submit: { message: 'Linvuu Plus: acesso completo e encontro mensal ao vivo em grupo. Reembolso em até 7 dias; cancele quando quiser.' } },
+            line_items: [{ price: precoPlusObrigatorio(process.env.STRIPE_PRICE_ID_PLUS), quantity: 1 }],
+            metadata: { plano: 'plus', uid: u.uid, ...medicao, site: base },
           }, opcoes)
         : await stripe!.checkout.sessions.create({
             ...comum, mode: 'subscription',

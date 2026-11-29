@@ -76,7 +76,7 @@ export function calcularAcesso(assinaturas: AssinaturaStripe[], sessoes: SessaoP
 /** Uma compra nova pode ser aberta? Evita cobrar duas vezes pelo mesmo período. */
 export function podeComprar(a: Acesso, plano: string): { ok: true } | { ok: false; motivo: 'ja-assinante' | 'acesso-ativo' } {
   if (a.ativa && (a.via === 'assinatura' || a.via === 'play')) return { ok: false, motivo: 'ja-assinante' };
-  // Pacote ativo: pode comprar outro pacote (soma), mas não a mensal por cima do período já pago.
-  if (a.ativa && a.via === 'trimestral' && plano === 'mensal') return { ok: false, motivo: 'acesso-ativo' };
+  // Pacote ativo: pode comprar outro pacote (soma), mas não assinatura recorrente (mensal ou Plus) por cima do período já pago.
+  if (a.ativa && a.via === 'trimestral' && (plano === 'mensal' || plano === 'plus')) return { ok: false, motivo: 'acesso-ativo' };
   return { ok: true };
 }
