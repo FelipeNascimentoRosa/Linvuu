@@ -16,12 +16,68 @@
       "blocos": [
         {
           "tipo": "intro",
-          "min": 3,
-          "texto": "You already know more Portuguese than you think: banana, chocolate, samba, favela, capoeira, açaí, carnaval, Brasil. This course teaches the Portuguese of Brazil: how people really speak in São Paulo, Rio, Salvador or Porto Alegre, with enough formal language to be polite everywhere. Today you learn to greet people, to thank them and to say goodbye. Listen first, then repeat out loud: your mouth has to learn the new sounds, not only your eyes."
+          "min": 2,
+          "texto": "You already know more Portuguese than you think: banana, chocolate, samba, açaí, carnaval, Brasil. In just a few minutes you will hear a real café scene, learn why Brazilian greetings change by time of day, and answer your first practice exercises. Listen first, then repeat out loud so your mouth learns the sounds alongside your ears."
+        },
+        {
+          "tipo": "dialogo",
+          "min": 4,
+          "titulo": "Good morning at the café",
+          "contexto": "Marina walks into a café in the morning. João works at the counter.",
+          "linhas": [
+            {
+              "personagem": "Marina",
+              "ru": "— Bom dia!",
+              "pt": "— Good morning!",
+              "audio": "Bom dia!"
+            },
+            {
+              "personagem": "João",
+              "ru": "— Bom dia! Tudo bem?",
+              "pt": "— Good morning! How are you?",
+              "audio": "Bom dia! Tudo bem?"
+            },
+            {
+              "personagem": "Marina",
+              "ru": "— Tudo bem, e você?",
+              "pt": "— I'm fine, and you?",
+              "audio": "Tudo bem, e você?"
+            },
+            {
+              "personagem": "João",
+              "ru": "— Tudo bem, obrigado. Um café?",
+              "pt": "— I'm fine, thanks. A coffee?",
+              "audio": "Tudo bem, obrigado. Um café?"
+            },
+            {
+              "personagem": "Marina",
+              "ru": "— Sim, por favor.",
+              "pt": "— Yes, please.",
+              "audio": "Sim, por favor."
+            },
+            {
+              "personagem": "João",
+              "ru": "— Aqui está.",
+              "pt": "— Here you go.",
+              "audio": "Aqui está."
+            },
+            {
+              "personagem": "Marina",
+              "ru": "— Obrigada! Tchau!",
+              "pt": "— Thank you! Bye!",
+              "audio": "Obrigada! Tchau!"
+            },
+            {
+              "personagem": "João",
+              "ru": "— De nada. Até logo!",
+              "pt": "— You're welcome. See you soon!",
+              "audio": "De nada. Até logo!"
+            }
+          ]
         },
         {
           "tipo": "palavras",
-          "min": 8,
+          "min": 4,
           "itens": [
             {
               "ru": "oi",
@@ -139,7 +195,7 @@
         },
         {
           "tipo": "gramatica",
-          "min": 8,
+          "min": 5,
           "titulo": "Greeting people: which word, when",
           "explicacao": "STEP 1: «Oi» is the everyday hello, for friends, strangers and shop assistants alike. «Olá» sounds a little more careful, like in a message or when you meet someone formally. STEP 2: use «bom dia» until about noon, «boa tarde» from noon until it gets dark and «boa noite» after that. Unlike in English, «boa noite» is both «good evening» when you arrive and «good night» when you leave. STEP 3: «tudo bem?» is the question everybody asks. The answer is «tudo bem» or «tudo bem, e você?». It is not a medical question: the answer is almost always «tudo bem». STEP 4: to say thank you, men say «obrigado» and women say «obrigada», because the word agrees with the person speaking. Nobody checks who you are thanking.",
           "comparacao": "In English «How are you?» is a greeting, and so is «tudo bem?» in Portuguese. English has one «you» for everybody; Portuguese uses «você» for people you do not know well and for most situations. You do not need «sir» or «madam» in a shop: «bom dia» is enough.",
@@ -179,7 +235,6 @@
             {
               "errado": "«Obrigado» said by a woman about herself",
               "certo": "obrigada",
-              "audio": "Obrigada",
               "motivo": "A woman says «obrigada»; the ending follows the person who speaks."
             },
             {
@@ -190,91 +245,17 @@
             {
               "errado": "answering «tudo bem?» with a long story",
               "certo": "tudo bem, e você?",
-              "audio": "Tudo bem, e você?",
               "motivo": "It is a greeting, not a question about your health. Keep it short."
             }
           ],
           "tag": "Greetings"
         },
         {
-          "tipo": "dialogo",
-          "min": 6,
-          "titulo": "Good morning at the café",
-          "contexto": "Marina walks into a café in the morning. João works at the counter.",
-          "linhas": [
-            {
-              "personagem": "Marina",
-              "ru": "— Bom dia!",
-              "pt": "— Good morning!",
-              "audio": "Bom dia!"
-            },
-            {
-              "personagem": "João",
-              "ru": "— Bom dia! Tudo bem?",
-              "pt": "— Good morning! How are you?",
-              "audio": "Bom dia! Tudo bem?"
-            },
-            {
-              "personagem": "Marina",
-              "ru": "— Tudo bem, e você?",
-              "pt": "— I'm fine, and you?",
-              "audio": "Tudo bem, e você?"
-            },
-            {
-              "personagem": "João",
-              "ru": "— Tudo bem, obrigado. Um café?",
-              "pt": "— I'm fine, thanks. A coffee?",
-              "audio": "Tudo bem, obrigado. Um café?"
-            },
-            {
-              "personagem": "Marina",
-              "ru": "— Sim, por favor.",
-              "pt": "— Yes, please.",
-              "audio": "Sim, por favor."
-            },
-            {
-              "personagem": "João",
-              "ru": "— Aqui está.",
-              "pt": "— Here you go.",
-              "audio": "Aqui está."
-            },
-            {
-              "personagem": "Marina",
-              "ru": "— Obrigada! Tchau!",
-              "pt": "— Thank you! Bye!",
-              "audio": "Obrigada! Tchau!"
-            },
-            {
-              "personagem": "João",
-              "ru": "— De nada. Até logo!",
-              "pt": "— You're welcome. See you soon!",
-              "audio": "De nada. Até logo!"
-            }
-          ]
-        },
-        {
-          "tipo": "producao",
-          "min": 5,
-          "enunciado": "Greet an imaginary neighbor in three different ways, out loud: with «oi», with «bom dia» and with «boa tarde». Then thank them and say goodbye."
-        }
-      ]
-    },
-    {
-      "sessao": "S2",
-      "titulo": "The Portuguese alphabet",
-      "duracaoMin": 30,
-      "blocos": [
-        {
-          "tipo": "revisao",
-          "min": 4,
-          "enunciado": "Say aloud: oi, bom dia, boa tarde, boa noite, tudo bem, obrigado or obrigada, de nada, tchau."
-        },
-        {
           "tipo": "alfabeto",
-          "min": 10,
+          "min": 4,
           "grupos": [
             {
-              "nome": "Part 1 — A to G",
+              "nome": "Part 1 — The 11 letter names that surprise English speakers",
               "letras": [
                 {
                   "maiuscula": "A",
@@ -286,33 +267,6 @@
                   "nome": "á"
                 },
                 {
-                  "maiuscula": "B",
-                  "minuscula": "b",
-                  "som": "name: «bê» (like «bay»)",
-                  "ipa": "/be/",
-                  "exemplo": "bom",
-                  "exemploPt": "good",
-                  "nome": "bê"
-                },
-                {
-                  "maiuscula": "C",
-                  "minuscula": "c",
-                  "som": "name: «cê» (like «say»)",
-                  "ipa": "/se/",
-                  "exemplo": "casa",
-                  "exemploPt": "house",
-                  "nome": "cê"
-                },
-                {
-                  "maiuscula": "D",
-                  "minuscula": "d",
-                  "som": "name: «dê» (like «day»)",
-                  "ipa": "/de/",
-                  "exemplo": "dia",
-                  "exemploPt": "day",
-                  "nome": "dê"
-                },
-                {
                   "maiuscula": "E",
                   "minuscula": "e",
                   "som": "name: «é» (like «eh»)",
@@ -322,15 +276,6 @@
                   "nome": "é"
                 },
                 {
-                  "maiuscula": "F",
-                  "minuscula": "f",
-                  "som": "name: «efe» (EH-fee, open e)",
-                  "ipa": "/ˈɛfi/",
-                  "exemplo": "família",
-                  "exemploPt": "family",
-                  "nome": "éfe"
-                },
-                {
                   "maiuscula": "G",
                   "minuscula": "g",
                   "som": "name: «gê» (like «zhay»)",
@@ -338,12 +283,7 @@
                   "exemplo": "gato",
                   "exemploPt": "cat",
                   "nome": "gê"
-                }
-              ]
-            },
-            {
-              "nome": "Part 2 — H to N",
-              "letras": [
+                },
                 {
                   "maiuscula": "H",
                   "minuscula": "h",
@@ -372,74 +312,6 @@
                   "nome": "jota"
                 },
                 {
-                  "maiuscula": "K",
-                  "minuscula": "k",
-                  "som": "name: «cá» (kah); only in foreign words and abbreviations",
-                  "ipa": "/ka/",
-                  "exemplo": "kiwi",
-                  "exemploPt": "kiwi",
-                  "nome": "cá"
-                },
-                {
-                  "maiuscula": "L",
-                  "minuscula": "l",
-                  "som": "name: «ele» (EH-lee, open e)",
-                  "ipa": "/ˈɛli/",
-                  "exemplo": "livro",
-                  "exemploPt": "book",
-                  "nome": "éle"
-                },
-                {
-                  "maiuscula": "M",
-                  "minuscula": "m",
-                  "som": "name: «eme» (EH~-mee)",
-                  "ipa": "/ˈẽmi/",
-                  "exemplo": "mãe",
-                  "exemploPt": "mother",
-                  "nome": "ême"
-                },
-                {
-                  "maiuscula": "N",
-                  "minuscula": "n",
-                  "som": "name: «ene» (EH-nee)",
-                  "ipa": "/ˈɛni/",
-                  "exemplo": "nome",
-                  "exemploPt": "name",
-                  "nome": "ene"
-                }
-              ]
-            },
-            {
-              "nome": "Part 3 — O to V",
-              "letras": [
-                {
-                  "maiuscula": "O",
-                  "minuscula": "o",
-                  "som": "name: «ó» (like «aw»)",
-                  "ipa": "/ɔ/",
-                  "exemplo": "obrigado",
-                  "exemploPt": "thank you (man)",
-                  "nome": "ó"
-                },
-                {
-                  "maiuscula": "P",
-                  "minuscula": "p",
-                  "som": "name: «pê» (like «pay»)",
-                  "ipa": "/pe/",
-                  "exemplo": "pão",
-                  "exemploPt": "bread",
-                  "nome": "pê"
-                },
-                {
-                  "maiuscula": "Q",
-                  "minuscula": "q",
-                  "som": "name: «quê» (like «kay»); always followed by u",
-                  "ipa": "/ke/",
-                  "exemplo": "queijo",
-                  "exemploPt": "cheese",
-                  "nome": "quê"
-                },
-                {
                   "maiuscula": "R",
                   "minuscula": "r",
                   "som": "name: «erre» (EH-hee, open e)",
@@ -448,47 +320,6 @@
                   "exemploPt": "street",
                   "nome": "érre"
                 },
-                {
-                  "maiuscula": "S",
-                  "minuscula": "s",
-                  "som": "name: «esse» (EH-see, open e)",
-                  "ipa": "/ˈɛsi/",
-                  "exemplo": "sol",
-                  "exemploPt": "sun",
-                  "nome": "ésse"
-                },
-                {
-                  "maiuscula": "T",
-                  "minuscula": "t",
-                  "som": "name: «tê» (like «tay»)",
-                  "ipa": "/te/",
-                  "exemplo": "tarde",
-                  "exemploPt": "afternoon",
-                  "nome": "tê"
-                },
-                {
-                  "maiuscula": "U",
-                  "minuscula": "u",
-                  "som": "name: «u» (like «oo»)",
-                  "ipa": "/u/",
-                  "exemplo": "uva",
-                  "exemploPt": "grape",
-                  "nome": "u"
-                },
-                {
-                  "maiuscula": "V",
-                  "minuscula": "v",
-                  "som": "name: «vê» (like «vay»)",
-                  "ipa": "/ve/",
-                  "exemplo": "vinho",
-                  "exemploPt": "wine",
-                  "nome": "vê"
-                }
-              ]
-            },
-            {
-              "nome": "Part 4 — W, X, Y, Z",
-              "letras": [
                 {
                   "maiuscula": "W",
                   "minuscula": "w",
@@ -530,11 +361,317 @@
           ]
         },
         {
-          "tipo": "gramatica",
+          "tipo": "exercicios",
           "min": 8,
+          "itens": [
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "Bom dia",
+              "opcoes": [
+                "Bom dia",
+                "Boa tarde",
+                "Boa noite"
+              ],
+              "gabarito": "Bom dia",
+              "explicacao": "Listen for «bom» and the «dj» sound in «dia».",
+              "id": "br-001-e01"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "Tudo bem?",
+              "opcoes": [
+                "Tudo bem?",
+                "Até logo",
+                "Com licença"
+              ],
+              "gabarito": "Tudo bem?",
+              "explicacao": "«Tudo bem?» is the everyday way to ask how someone is.",
+              "id": "br-001-e02"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "Obrigada",
+              "opcoes": [
+                "Obrigada",
+                "Obrigado",
+                "De nada"
+              ],
+              "gabarito": "Obrigada",
+              "explicacao": "The final «-a» shows a woman is thanking someone.",
+              "id": "br-001-e03"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "De nada",
+              "opcoes": [
+                "De nada",
+                "Por favor",
+                "Desculpe"
+              ],
+              "gabarito": "De nada",
+              "explicacao": "«De nada» is the standard reply when someone thanks you.",
+              "id": "br-001-e04"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "It is 8 p.m. and you arrive at a restaurant in São Paulo. What do you say?",
+              "opcoes": [
+                "Boa noite!",
+                "Boa tarde!",
+                "Bom dia!"
+              ],
+              "gabarito": "Boa noite!",
+              "explicacao": "In Portuguese, «boa noite» works both when arriving and when leaving after dark.",
+              "id": "br-001-e05"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Which phrase correctly pairs gender with «dia»?",
+              "opcoes": [
+                "Bom dia",
+                "Boa dia",
+                "Boms dia"
+              ],
+              "gabarito": "Bom dia",
+              "explicacao": "«Dia» is masculine, so it takes «bom»: «bom dia». «Tarde» and «noite» take «boa».",
+              "id": "br-001-e06"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "What is the name of the letter «G» in Brazilian Portuguese?",
+              "opcoes": [
+                "gê",
+                "jota",
+                "agá"
+              ],
+              "gabarito": "gê",
+              "explicacao": "Watch out: in Portuguese «G» is «gê» (like zhay), while «J» is «jota».",
+              "id": "br-001-e07"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Which phrase means «excuse me» when passing by or entering a room?",
+              "opcoes": [
+                "com licença",
+                "de nada",
+                "até amanhã"
+              ],
+              "gabarito": "com licença",
+              "explicacao": "«Com licença» asks permission to pass or enter; «desculpe» apologizes.",
+              "id": "br-001-e08"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "___ tarde! (afternoon greeting)",
+              "opcoes": [
+                "Boa",
+                "Bom",
+                "Bem"
+              ],
+              "gabarito": "Boa",
+              "explicacao": "«Tarde» is feminine: «boa tarde».",
+              "id": "br-001-e09"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Um café, por ___. (please)",
+              "opcoes": [
+                "favor",
+                "nada",
+                "bem"
+              ],
+              "gabarito": "favor",
+              "explicacao": "«Por favor» means «please».",
+              "id": "br-001-e10"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Put in order: «Tudo bem, obrigado.»",
+              "opcoes": [
+                "Tudo",
+                "bem,",
+                "obrigado."
+              ],
+              "gabarito": "Tudo bem, obrigado.",
+              "explicacao": "Usual greeting answer followed by thank you.",
+              "id": "br-001-e11"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Write in Portuguese: Good morning! How are you? Fine, thank you (said by a woman). Bye!",
+              "respostaEsperada": "Bom dia! Tudo bem? Tudo bem, obrigada. Tchau!",
+              "id": "br-001-e12"
+            }
+          ]
+        },
+        {
+          "tipo": "producao",
+          "min": 3,
+          "enunciado": "Greet an imaginary café attendant in three ways aloud: «Oi, tudo bem?», «Bom dia, um café, por favor.», and «Obrigado / Obrigada, tchau!»"
+        }
+      ]
+    },
+    {
+      "sessao": "S2",
+      "titulo": "The Portuguese alphabet & everyday spelling",
+      "duracaoMin": 30,
+      "blocos": [
+        {
+          "tipo": "alfabeto",
+          "min": 5,
+          "grupos": [
+            {
+              "nome": "Part 2 — Consonants and vowels close to English (B–V)",
+              "letras": [
+                {
+                  "maiuscula": "B",
+                  "minuscula": "b",
+                  "som": "name: «bê» (like «bay»)",
+                  "ipa": "/be/",
+                  "exemplo": "bom",
+                  "exemploPt": "good",
+                  "nome": "bê"
+                },
+                {
+                  "maiuscula": "C",
+                  "minuscula": "c",
+                  "som": "name: «cê» (like «say»)",
+                  "ipa": "/se/",
+                  "exemplo": "casa",
+                  "exemploPt": "house",
+                  "nome": "cê"
+                },
+                {
+                  "maiuscula": "D",
+                  "minuscula": "d",
+                  "som": "name: «dê» (like «day»)",
+                  "ipa": "/de/",
+                  "exemplo": "dia",
+                  "exemploPt": "day",
+                  "nome": "dê"
+                },
+                {
+                  "maiuscula": "F",
+                  "minuscula": "f",
+                  "som": "name: «efe» (EH-fee, open e)",
+                  "ipa": "/ˈɛfi/",
+                  "exemplo": "família",
+                  "exemploPt": "family",
+                  "nome": "éfe"
+                },
+                {
+                  "maiuscula": "K",
+                  "minuscula": "k",
+                  "som": "name: «cá» (kah); only in foreign words and abbreviations",
+                  "ipa": "/ka/",
+                  "exemplo": "kiwi",
+                  "exemploPt": "kiwi",
+                  "nome": "cá"
+                },
+                {
+                  "maiuscula": "L",
+                  "minuscula": "l",
+                  "som": "name: «ele» (EH-lee, open e)",
+                  "ipa": "/ˈɛli/",
+                  "exemplo": "livro",
+                  "exemploPt": "book",
+                  "nome": "éle"
+                },
+                {
+                  "maiuscula": "M",
+                  "minuscula": "m",
+                  "som": "name: «eme» (EH~-mee)",
+                  "ipa": "/ˈẽmi/",
+                  "exemplo": "mãe",
+                  "exemploPt": "mother",
+                  "nome": "ême"
+                },
+                {
+                  "maiuscula": "N",
+                  "minuscula": "n",
+                  "som": "name: «ene» (EH-nee)",
+                  "ipa": "/ˈɛni/",
+                  "exemplo": "nome",
+                  "exemploPt": "name",
+                  "nome": "ene"
+                },
+                {
+                  "maiuscula": "O",
+                  "minuscula": "o",
+                  "som": "name: «ó» (like «aw»)",
+                  "ipa": "/ɔ/",
+                  "exemplo": "obrigado",
+                  "exemploPt": "thank you (man)",
+                  "nome": "ó"
+                },
+                {
+                  "maiuscula": "P",
+                  "minuscula": "p",
+                  "som": "name: «pê» (like «pay»)",
+                  "ipa": "/pe/",
+                  "exemplo": "pão",
+                  "exemploPt": "bread",
+                  "nome": "pê"
+                },
+                {
+                  "maiuscula": "Q",
+                  "minuscula": "q",
+                  "som": "name: «quê» (like «kay»); always followed by u",
+                  "ipa": "/ke/",
+                  "exemplo": "queijo",
+                  "exemploPt": "cheese",
+                  "nome": "quê"
+                },
+                {
+                  "maiuscula": "S",
+                  "minuscula": "s",
+                  "som": "name: «esse» (EH-see, open e)",
+                  "ipa": "/ˈɛsi/",
+                  "exemplo": "sol",
+                  "exemploPt": "sun",
+                  "nome": "ésse"
+                },
+                {
+                  "maiuscula": "T",
+                  "minuscula": "t",
+                  "som": "name: «tê» (like «tay»)",
+                  "ipa": "/te/",
+                  "exemplo": "tarde",
+                  "exemploPt": "afternoon",
+                  "nome": "tê"
+                },
+                {
+                  "maiuscula": "U",
+                  "minuscula": "u",
+                  "som": "name: «u» (like «oo»)",
+                  "ipa": "/u/",
+                  "exemplo": "uva",
+                  "exemploPt": "grape",
+                  "nome": "u"
+                },
+                {
+                  "maiuscula": "V",
+                  "minuscula": "v",
+                  "som": "name: «vê» (like «vay»)",
+                  "ipa": "/ve/",
+                  "exemplo": "vinho",
+                  "exemploPt": "wine",
+                  "nome": "vê"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "gramatica",
+          "min": 6,
           "titulo": "Spelling out loud and the accented letters",
-          "explicacao": "STEP 1: in Brazil people spell names constantly: on the phone, at the bank, at a hotel, for a delivery. You say the letter names above, in order. STEP 2: a few letters have a different name from English: «e» is «é», «g» is «gê» (ZHAY), «h» is «agá», «j» is «jota», «r» is «erre», «x» is «xis» and «y» is «ípsilon». STEP 3: Portuguese also writes letters with marks, and each mark has a job: «á é í ó ú» show the stressed syllable; «â ê ô» show the stressed syllable and a closed sound; «ã õ» show a nasal vowel; «à» appears only in a contraction (you will see it later); «ç» (cê cedilha) sounds like «s» and only appears before a, o, u: «açaí», «coração», «açúcar». STEP 4: to give your e-mail you say «arroba» for @ and «ponto» for the dot: «ana ponto silva arroba exemplo ponto com».",
-          "comparacao": "English spelling often hides the sound; Portuguese spelling is far more regular. Once you know the rules (next sessions), you can read almost any word aloud correctly. Mind the letter names, which you will hear all the time: «g» is not «gee», «e» is not «ee», «i» is not «eye».",
+          "explicacao": "STEP 1: in Brazil people spell names constantly: on the phone, at the bank, at a hotel, for a delivery. You say the letter names in order. STEP 2: watch the letters whose names differ most from English: «e» is «é», «g» is «gê» (ZHAY), «h» is «agá», «j» is «jota», «r» is «erre», «x» is «xis» and «y» is «ípsilon». STEP 3: Portuguese also writes letters with marks, and each mark has a clear job: «á é í ó ú» mark open stressed vowels; «â ê ô» mark closed stressed vowels; «ã õ» show nasal vowels; «ç» (cê cedilha) sounds like «s» before a, o, u: «açaí», «coração», «açúcar». STEP 4: to give your e-mail aloud in Brazil, say «arroba» for @ and «ponto» for the dot: «ana ponto silva arroba exemplo ponto com».",
+          "comparacao": "English spelling often hides the sound; Portuguese spelling is far more regular. Once you know the marks, you can read new words aloud accurately. Keep letter names straight: «g» is «gê», «e» is «é», «i» is «i» (ee).",
           "tabela": [
             {
               "letter": "ç",
@@ -576,20 +713,170 @@
             {
               "errado": "reading «h» as in «hotel» in English",
               "certo": "(silent)",
-              "motivo": "«Hotel» and «hoje» start with a silent h. Say «oh-TEH-oo» and «OH-zhee»."
+              "motivo": "«Hotel» and «hoje» start with a silent h. Say «oh-TEH-oo» and «OH-zhee».",
+              "audio": "hotel"
             },
             {
               "errado": "saying «ee» for the letter e",
               "certo": "é",
-              "motivo": "The name of the letter e is «é» (eh)."
+              "motivo": "The name of the letter e is «é» (eh). «Ee» is the letter «i»."
             }
           ],
           "tag": "Pronunciation"
         },
         {
+          "tipo": "exercicios",
+          "min": 11,
+          "itens": [
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "gê",
+              "opcoes": [
+                "gê",
+                "jota",
+                "cê"
+              ],
+              "gabarito": "gê",
+              "explicacao": "«Gê» is the name of the letter G in Portuguese.",
+              "id": "br-001-e13"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "é",
+              "opcoes": [
+                "é",
+                "i",
+                "á"
+              ],
+              "gabarito": "é",
+              "explicacao": "The letter E is named «é» (eh), not «ee».",
+              "id": "br-001-e14"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "hotel",
+              "opcoes": [
+                "hotel",
+                "pão",
+                "sol"
+              ],
+              "gabarito": "hotel",
+              "explicacao": "In Portuguese, the initial «h» is silent and the final «l» sounds like «oo».",
+              "id": "br-001-e15"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "pão",
+              "opcoes": [
+                "pão",
+                "bom",
+                "queijo"
+              ],
+              "gabarito": "pão",
+              "explicacao": "Hear the nasal «ão» mark over the «a».",
+              "id": "br-001-e16"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "How do you pronounce the «h» at the start of «hotel» and «hoje» in Portuguese?",
+              "opcoes": [
+                "It is completely silent",
+                "With an English «h» puff",
+                "Like a rolling r"
+              ],
+              "gabarito": "It is completely silent",
+              "explicacao": "Initial «h» in Portuguese is always silent.",
+              "id": "br-001-e17"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "What sound does «ç» (cê cedilha) always make in words like «açaí» and «coração»?",
+              "opcoes": [
+                "s",
+                "k",
+                "tch"
+              ],
+              "gabarito": "s",
+              "explicacao": "«Ç» always sounds like «s» before a, o, or u.",
+              "id": "br-001-e18"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "When reading an e-mail address aloud in Brazil, what word is used for «@»?",
+              "opcoes": [
+                "arroba",
+                "ponto",
+                "til"
+              ],
+              "gabarito": "arroba",
+              "explicacao": "«Arroba» is «@» and «ponto» is the dot.",
+              "id": "br-001-e19"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Which mark indicates a nasal vowel in Portuguese spelling?",
+              "opcoes": [
+                "ã, õ",
+                "á, ó",
+                "ê, ô"
+              ],
+              "gabarito": "ã, õ",
+              "explicacao": "The tilde («til») indicates nasality.",
+              "id": "br-001-e20"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "The name of the letter H in Portuguese is ___.",
+              "opcoes": [
+                "agá",
+                "jota",
+                "xis"
+              ],
+              "gabarito": "agá",
+              "explicacao": "«H» is «agá». «J» is «jota» and «X» is «xis».",
+              "id": "br-001-e21"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "In Portuguese, «ê» with a circumflex marks a stressed ___ vowel.",
+              "opcoes": [
+                "closed",
+                "silent",
+                "nasal"
+              ],
+              "gabarito": "closed",
+              "explicacao": "Circumflex marks a closed stressed vowel, as in «você».",
+              "id": "br-001-e22"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and write.",
+              "audio": "hotel",
+              "respostaEsperada": "hotel",
+              "explicacao": "Write: hotel. Remember the silent initial «h».",
+              "id": "br-001-e23"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Write how you would say the word «açaí» aloud if someone asks which special letter it uses.",
+              "respostaEsperada": "cê cedilha (ç) e acento agudo no í (í).",
+              "id": "br-001-e24"
+            }
+          ]
+        },
+        {
           "tipo": "producao",
-          "min": 8,
-          "enunciado": "Spell your first name and your last name aloud with the Portuguese letter names. Then spell the word «Brasil» (bê, erre, á, esse, i, ele). Finish with: «Meu nome é… (your name). Obrigado/Obrigada.»"
+          "min": 5,
+          "enunciado": "Spell your first name and last name aloud with the Portuguese letter names. Then spell «Brasil» (bê, erre, á, esse, i, ele) and finish with: «Meu nome é… Obrigado/Obrigada.»"
+        },
+        {
+          "tipo": "revisao",
+          "min": 3,
+          "enunciado": "Say aloud from memory the Portuguese names of the tricky letters: E, G, H, I, J, R, X."
         }
       ]
     },
@@ -599,13 +886,8 @@
       "duracaoMin": 30,
       "blocos": [
         {
-          "tipo": "revisao",
-          "min": 3,
-          "enunciado": "Spell your name again, then spell «obrigado», «tchau» and «bom dia» with the Portuguese letter names."
-        },
-        {
           "tipo": "palavras",
-          "min": 5,
+          "min": 4,
           "itens": [
             {
               "ru": "mãe",
@@ -737,62 +1019,60 @@
         },
         {
           "tipo": "gramatica",
-          "min": 9,
+          "min": 6,
           "titulo": "The nasal vowels and where the stress falls",
-          "explicacao": "STEP 1: Portuguese has five oral vowels (a, e, i, o, u), pronounced clearly and without the English «glide»: «a» as in «father», «i» as in «see». STEP 2: the vowels also come in a nasal version. The air goes through the nose and the vowel gets a «nasal» color, without a clear «n» or «m» sound afterwards. You write them with a tilde («ã», «õ») or with «m» or «n» after the vowel: «mãe, pão, bom, sim, bem, um, onde». STEP 3: stress. If a word has an accent mark, stress that syllable: «café, você, último». Without a mark, the stress is on the last syllable when the word ends in «r, l, z, i, u» or in «im, om, um, ã, ão»: «falar, Brasil, feliz, aqui, jardim, irmã». In all other words it is on the second to last syllable, including words in «-em» and «-ens»: «casa, amigo, obrigado, tarde, homem, viagem». STEP 4: unstressed vowels at the end of a word are weak: the final «e» sounds like a short «ee» («noite» = NOY-tchee) and the final «o» sounds like «oo» («obrigado» ends in «doo»).",
-          "comparacao": "English has nasal vowels only as a side effect of an «n» or «m» in words like «sing» or «can't». Portuguese uses them to tell words apart: «pão» (bread) is not «pau» (stick), «mão» (hand) is not «mau» (bad), «lã» (wool) is not «lá» (there). Do not add an «n» sound at the end of «bom», «sim» and «não»: just nasalize the vowel.",
+          "explicacao": "STEP 1: Portuguese has five oral vowels (a, e, i, o, u), spoken clearly without an English «glide». STEP 2: they also come in a nasal version. Air goes through the nose without adding a clear «n» or «m» consonant afterwards. Look for «ã», «õ» or «m/n» closing a syllable: «mãe, pão, bom, sim, bem, um, onde». STEP 3: if a word has an accent mark, stress that syllable: «café, você, último». Without a mark, stress the last syllable when ending in «r, l, z, i, u» or «im, om, um, ã, ão» («Brasil, aqui, irmã»); in all other words stress the second-to-last syllable («casa, obrigado, tarde, homem»). STEP 4: final unstressed «e» sounds like «ee» («noite» = NOY-tchee) and final «o» sounds like «oo» («obrigado» ends in «doo»).",
+          "comparacao": "English nasalizes vowels slightly before n/m, whereas Portuguese uses nasalization to distinguish words: «pão» (bread) is not «pau» (stick), «mão» (hand) is not «mau» (bad). Do not close «bom, sim, não» with your lips or tongue.",
           "tabela": [
             {
               "spelling": "ã, õ",
-              "how_to_say": "nasal vowel (the tilde is the nasal mark)",
+              "how_to_say": "nasal vowel (tilde = nasal mark)",
               "examples": "maçã, limões, mãe"
             },
             {
               "spelling": "ão",
-              "how_to_say": "a nasal «ow»",
+              "how_to_say": "nasal «ow»",
               "examples": "pão, coração, não"
             },
             {
-              "spelling": "vowel + m or n (before a consonant) or final m",
-              "how_to_say": "nasal vowel",
-              "examples": "bom, sim, um, onde, tempo"
+              "spelling": "vowel + m or n (syllable end)",
+              "how_to_say": "nasal vowel without closing consonant",
+              "examples": "bom, sim, um, onde"
             },
             {
-              "spelling": "final e",
-              "how_to_say": "weak «ee»",
-              "examples": "noite, tarde, desculpe"
-            },
-            {
-              "spelling": "final o",
-              "how_to_say": "weak «oo»",
-              "examples": "tudo, obrigado, logo"
+              "spelling": "final unstressed e / o",
+              "how_to_say": "weak «ee» / «oo»",
+              "examples": "noite, tarde / tudo, obrigado"
             }
           ],
           "erros": [
             {
-              "errado": "saying «NOW-n» or «NOWN» for «não»",
+              "errado": "saying «NOW-n» for «não»",
               "certo": "NOW~",
-              "motivo": "Nasalize the vowel; no clear «n» at the end."
+              "motivo": "Nasalize the vowel; no clear «n» at the end.",
+              "audio": "não"
             },
             {
               "errado": "saying «POW-oh» for «pão»",
               "certo": "POW~",
-              "motivo": "The word has one syllable."
+              "motivo": "The word has one syllable.",
+              "audio": "pão"
             },
             {
-              "errado": "saying «BOHM» for «bom» with a clear «m»",
+              "errado": "saying «BOHM» for «bom» with closed lips",
               "certo": "BOH~",
-              "motivo": "Close the vowel with the nose, not with the lips."
+              "motivo": "Close the vowel through the nose, not with the lips.",
+              "audio": "bom"
             }
           ],
           "tag": "Pronunciation"
         },
         {
           "tipo": "gramatica",
-          "min": 9,
+          "min": 6,
           "titulo": "Consonants: r, lh, nh, t and d before i, final l, j and x",
-          "explicacao": "STEP 1: the letter «r» has two sounds. At the beginning of a word, after «n», «l» or «s», and when it is written «rr», it is an «h»-like sound, a little rough in some regions: «rua» (HOO-ah), «carro» (KAH-hoo). Between vowels, it is a quick tap, like the «tt» in American «butter»: «caro» (KAH-roo), «hora» (OH-rah). STEP 2: «lh» sounds like «ly» («filho»), «nh» like «ny» («nenhum», «amanhã»). STEP 3: in most of Brazil «t» before «i» and «d» before «i» become «tch» and «dj»: «tia» (TCHEE-ah), «dia» (DJEE-ah), «noite» (NOY-tchee), «grande» (GRAH~-djee). The same happens before a final unstressed «e» that sounds like «i». STEP 4: a final «l» sounds like «oo»: «Brasil» (brah-ZEE-oo), «hotel» (oh-TEH-oo). STEP 5: «j» and «g» before «e» or «i» are «zh» as in «measure»: «hoje», «gente». «x» and «ch» are «sh»: «xícara», «chá». «s» between vowels is «z»: «casa» (KAH-zah). «c» before e or i is «s»: «cedo».",
-          "comparacao": "You already make most of these sounds in English: «zh» in «measure», «sh», the tap in «butter», the «tch» in «church». The surprises are the rough «h» for the «r», the «dj» and «tch» before «i», and the «oo» at the end of «Brasil». These are not regional accents: you will hear them in São Paulo, Rio, Belo Horizonte and Salvador.",
+          "explicacao": "STEP 1: initial «r», «rr», and «r» after n/l/s sound like an English «h» (a bit throaty): «rua» (HOO-ah), «carro» (KAH-hoo). Between two vowels, a single «r» is a quick tap like American «butter»: «caro» (KAH-roo). STEP 2: «lh» sounds like «ly» («filho»), «nh» like «ny» («nenhum», «amanhã»). STEP 3: in most of Brazil, «t» and «d» before «i» (or final «-te/-de» sounding like «i») become «tch» and «dj»: «tia» (TCHEE-ah), «dia» (DJEE-ah), «noite» (NOY-tchee). STEP 4: final «l» sounds like «oo»: «Brasil» (brah-ZEE-oo), «hotel» (oh-TEH-oo). STEP 5: «j» and «g» before e/i sound like «zh» in «measure» («hoje»); «ch» and «x» sound like «sh» («xícara»); single «s» between vowels sounds like «z» («casa»).",
+          "comparacao": "You already have «zh» (measure), «sh», the «butter» tap, and «tch» in English. The new habits are the «h»-like initial r/rr, «dj/tch» before «i», and the final «-l» turning into «oo» in «Brasil» and «hotel».",
           "tabela": [
             {
               "spelling": "r at the start, rr",
@@ -805,17 +1085,12 @@
               "example": "caro, hora, obrigado"
             },
             {
-              "spelling": "lh",
-              "sound": "ly",
-              "example": "filho, trabalho, olho"
+              "spelling": "lh / nh",
+              "sound": "ly / ny",
+              "example": "filho / amanhã, nenhum"
             },
             {
-              "spelling": "nh",
-              "sound": "ny",
-              "example": "amanhã, nenhum, vinho"
-            },
-            {
-              "spelling": "ti, di (and final -te, -de as «i»)",
+              "spelling": "ti, di (or final -te, -de)",
               "sound": "tchi, dji",
               "example": "tia, dia, noite, grande"
             },
@@ -825,44 +1100,186 @@
               "example": "Brasil, hotel, total"
             },
             {
-              "spelling": "j; g before e, i",
-              "sound": "zh",
-              "example": "hoje, gente, gelado"
-            },
-            {
-              "spelling": "x, ch",
-              "sound": "sh",
-              "example": "xícara, chá, chuva"
-            },
-            {
-              "spelling": "s between vowels",
-              "sound": "z",
-              "example": "casa, mesa, rosa"
+              "spelling": "j; g before e, i / x, ch / s between vowels",
+              "sound": "zh / sh / z",
+              "example": "hoje / xícara / casa"
             }
           ],
           "erros": [
             {
-              "errado": "saying «ROO-ah» with an English «r» for «rua»",
+              "errado": "saying «ROO-ah» with English «r» for «rua»",
               "certo": "HOO-ah",
-              "motivo": "The initial «r» is closer to an English «h»."
+              "motivo": "Initial «r» sounds like English «h».",
+              "audio": "rua"
             },
             {
               "errado": "saying «FEE-lee-oh» for «filho»",
               "certo": "FEE-lyoo",
-              "motivo": "«lh» is one sound, «ly»."
+              "motivo": "«lh» is one sound, «ly».",
+              "audio": "filho"
             },
             {
               "errado": "saying «brah-ZEEL» with a clear «l» for «Brasil»",
               "certo": "brah-ZEE-oo",
-              "motivo": "The final «l» sounds like «oo»."
+              "motivo": "Final «l» sounds like «oo».",
+              "audio": "Brasil"
             }
           ],
           "tag": "Pronunciation"
         },
         {
+          "tipo": "exercicios",
+          "min": 9,
+          "itens": [
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "pão",
+              "opcoes": [
+                "pão",
+                "rua",
+                "filho"
+              ],
+              "gabarito": "pão",
+              "explicacao": "Notice the single-syllable nasal «ão».",
+              "id": "br-001-e25"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "filho",
+              "opcoes": [
+                "filho",
+                "rua",
+                "Brasil"
+              ],
+              "gabarito": "filho",
+              "explicacao": "The digraph «lh» sounds like «ly» in one glide.",
+              "id": "br-001-e26"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "Brasil",
+              "opcoes": [
+                "Brasil",
+                "café",
+                "hoje"
+              ],
+              "gabarito": "Brasil",
+              "explicacao": "Notice that final «-l» becomes «oo», never a hard English «l».",
+              "id": "br-001-e27"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "rua",
+              "opcoes": [
+                "rua",
+                "caro",
+                "noite"
+              ],
+              "gabarito": "rua",
+              "explicacao": "Initial «r» sounds close to an English «h».",
+              "id": "br-001-e28"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Why are «carro» (car) and «caro» (expensive) different words in Portuguese?",
+              "opcoes": [
+                "«rr» is an h-like sound; single «r» between vowels is a quick tap",
+                "«carro» is stressed on the last syllable",
+                "There is no difference in speech"
+              ],
+              "gabarito": "«rr» is an h-like sound; single «r» between vowels is a quick tap",
+              "explicacao": "Single «r» vs «rr» changes the sound and the word completely.",
+              "id": "br-001-e29"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "How does «dia» sound in most of Brazil?",
+              "opcoes": [
+                "DJEE-ah",
+                "DEE-ah",
+                "TCHEE-ah"
+              ],
+              "gabarito": "DJEE-ah",
+              "explicacao": "«d» before «i» usually palatalizes to «dj».",
+              "id": "br-001-e30"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Which word ends with an «oo» sound even though it is written with «-l»?",
+              "opcoes": [
+                "Brasil",
+                "café",
+                "mãe"
+              ],
+              "gabarito": "Brasil",
+              "explicacao": "Final «-l» turns into «oo» across Brazil: «brah-ZEE-oo».",
+              "id": "br-001-e31"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Without an accent mark, which syllable is stressed in «obrigado»?",
+              "opcoes": [
+                "ga",
+                "o",
+                "do"
+              ],
+              "gabarito": "ga",
+              "explicacao": "Words ending in «-o» without an accent mark take stress on the second-to-last syllable.",
+              "id": "br-001-e32"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "In «amanhã», the digraph «nh» sounds like ___.",
+              "opcoes": [
+                "ny",
+                "ly",
+                "sh"
+              ],
+              "gabarito": "ny",
+              "explicacao": "«nh» = «ny» (like «canyon»); «lh» = «ly».",
+              "id": "br-001-e33"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "In «noite», the final unstressed «-te» sounds like ___.",
+              "opcoes": [
+                "tchee",
+                "djee",
+                "teh"
+              ],
+              "gabarito": "tchee",
+              "explicacao": "Final weak «e» sounds like «i», turning «te» into «tchee».",
+              "id": "br-001-e34"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and write.",
+              "audio": "não",
+              "respostaEsperada": "não",
+              "explicacao": "Write: não. One syllable with the nasal tilde over «a».",
+              "id": "br-001-e35"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Write two Portuguese words you learned today that show two different sounds of «r» or «lh/nh».",
+              "respostaEsperada": "rua e caro; filho e nenhum",
+              "id": "br-001-e36"
+            }
+          ]
+        },
+        {
           "tipo": "producao",
-          "min": 4,
-          "enunciado": "Read aloud, slowly: «A rua é grande. O filho de Marina trabalha hoje no hotel. A xícara é cara.» Check the «r», the «lh», the «dj» in «grande» and the final «l» in «hotel»."
+          "min": 3,
+          "enunciado": "Read aloud slowly: «A rua é grande. O filho de Marina trabalha hoje no hotel. A xícara é cara.» Focus on initial «r», «lh», «dj» in «grande» and the final «l» in «hotel»."
+        },
+        {
+          "tipo": "revisao",
+          "min": 2,
+          "enunciado": "Say aloud without looking: «não, pão, mãe, rua, carro, caro, filho, dia, Brasil»."
         }
       ]
     },
@@ -871,11 +1288,6 @@
       "titulo": "Review and practice of lesson 1",
       "duracaoMin": 30,
       "blocos": [
-        {
-          "tipo": "revisao",
-          "min": 5,
-          "enunciado": "Say three greetings, thank someone, spell your name, and read aloud: «não, pão, mãe, rua, carro, filho, dia, Brasil»."
-        },
         {
           "tipo": "exercicios",
           "min": 20,
@@ -891,7 +1303,7 @@
               ],
               "gabarito": "Bom dia",
               "explicacao": "Listen to the nasal «bom» and the «dj» in «dia».",
-              "id": "br-001-e01"
+              "id": "br-001-e37"
             },
             {
               "tipo": "audio-recognition",
@@ -904,7 +1316,7 @@
               ],
               "gabarito": "Boa noite",
               "explicacao": "The final «te» sounds like «tchee».",
-              "id": "br-001-e02"
+              "id": "br-001-e38"
             },
             {
               "tipo": "audio-recognition",
@@ -917,7 +1329,7 @@
               ],
               "gabarito": "Tudo bem?",
               "explicacao": "The nasal «bem» ends the question.",
-              "id": "br-001-e03"
+              "id": "br-001-e39"
             },
             {
               "tipo": "audio-recognition",
@@ -930,7 +1342,7 @@
               ],
               "gabarito": "Obrigada",
               "explicacao": "A woman says «obrigada».",
-              "id": "br-001-e04"
+              "id": "br-001-e40"
             },
             {
               "tipo": "audio-recognition",
@@ -943,7 +1355,7 @@
               ],
               "gabarito": "pão",
               "explicacao": "Nasal «ão»: one syllable.",
-              "id": "br-001-e05"
+              "id": "br-001-e41"
             },
             {
               "tipo": "audio-recognition",
@@ -956,7 +1368,7 @@
               ],
               "gabarito": "filho",
               "explicacao": "The «lh» sounds like «ly».",
-              "id": "br-001-e06"
+              "id": "br-001-e42"
             },
             {
               "tipo": "audio-recognition",
@@ -969,7 +1381,7 @@
               ],
               "gabarito": "Brasil",
               "explicacao": "The final «l» sounds like «oo».",
-              "id": "br-001-e07"
+              "id": "br-001-e43"
             },
             {
               "tipo": "audio-recognition",
@@ -977,7 +1389,7 @@
               "audio": "Boa tarde",
               "respostaEsperada": "Boa tarde",
               "explicacao": "Write: Boa tarde.",
-              "id": "br-001-e08"
+              "id": "br-001-e44"
             },
             {
               "tipo": "audio-recognition",
@@ -985,7 +1397,7 @@
               "audio": "Tudo bem",
               "respostaEsperada": "Tudo bem",
               "explicacao": "Write: Tudo bem.",
-              "id": "br-001-e09"
+              "id": "br-001-e45"
             },
             {
               "tipo": "audio-recognition",
@@ -993,7 +1405,7 @@
               "audio": "Até logo",
               "respostaEsperada": "Até logo",
               "explicacao": "Write: Até logo.",
-              "id": "br-001-e10"
+              "id": "br-001-e46"
             },
             {
               "tipo": "multiple-choice",
@@ -1005,7 +1417,7 @@
               ],
               "gabarito": "Boa tarde",
               "explicacao": "«Boa tarde» is used from noon until dusk.",
-              "id": "br-001-e11"
+              "id": "br-001-e47"
             },
             {
               "tipo": "multiple-choice",
@@ -1017,7 +1429,7 @@
               ],
               "gabarito": "Obrigada",
               "explicacao": "The ending follows the person who speaks.",
-              "id": "br-001-e12"
+              "id": "br-001-e48"
             },
             {
               "tipo": "multiple-choice",
@@ -1029,7 +1441,7 @@
               ],
               "gabarito": "por favor",
               "explicacao": "«De nada» is «you're welcome» and «desculpe» is «sorry».",
-              "id": "br-001-e13"
+              "id": "br-001-e49"
             },
             {
               "tipo": "multiple-choice",
@@ -1041,7 +1453,7 @@
               ],
               "gabarito": "gê",
               "explicacao": "«Gê» sounds like «zhay».",
-              "id": "br-001-e14"
+              "id": "br-001-e50"
             },
             {
               "tipo": "multiple-choice",
@@ -1053,19 +1465,7 @@
               ],
               "gabarito": "oo",
               "explicacao": "The final «l» sounds like «oo».",
-              "id": "br-001-e15"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Which is the stressed syllable in «obrigado»?",
-              "opcoes": [
-                "ga",
-                "o",
-                "do"
-              ],
-              "gabarito": "ga",
-              "explicacao": "Without an accent mark, words ending in a vowel are stressed on the second to last syllable.",
-              "id": "br-001-e16"
+              "id": "br-001-e51"
             },
             {
               "tipo": "fill-gap",
@@ -1077,7 +1477,7 @@
               ],
               "gabarito": "Bom",
               "explicacao": "«Dia» is masculine: «bom dia».",
-              "id": "br-001-e17"
+              "id": "br-001-e52"
             },
             {
               "tipo": "fill-gap",
@@ -1089,11 +1489,11 @@
               ],
               "gabarito": "Boa",
               "explicacao": "«Noite» is feminine: «boa noite».",
-              "id": "br-001-e18"
+              "id": "br-001-e53"
             },
             {
               "tipo": "fill-gap",
-              "enunciado": "Tudo ___ , e você?",
+              "enunciado": "Tudo ___, e você?",
               "opcoes": [
                 "bem",
                 "bom",
@@ -1101,19 +1501,7 @@
               ],
               "gabarito": "bem",
               "explicacao": "The fixed answer is «tudo bem».",
-              "id": "br-001-e19"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "A woman says: ___ !",
-              "opcoes": [
-                "Obrigada",
-                "Obrigado",
-                "Obrigados"
-              ],
-              "gabarito": "Obrigada",
-              "explicacao": "A woman thanks with «obrigada».",
-              "id": "br-001-e20"
+              "id": "br-001-e54"
             },
             {
               "tipo": "sentence-ordering",
@@ -1126,31 +1514,25 @@
               ],
               "gabarito": "Tudo bem, e você?",
               "explicacao": "The usual answer plus a question back.",
-              "id": "br-001-e21"
-            },
-            {
-              "tipo": "sentence-ordering",
-              "enunciado": "Put in order: «Até logo!»",
-              "opcoes": [
-                "Até",
-                "logo!"
-              ],
-              "gabarito": "Até logo!",
-              "explicacao": "A set phrase for «see you soon».",
-              "id": "br-001-e22"
+              "id": "br-001-e55"
             },
             {
               "tipo": "producao",
               "enunciado": "Write in Portuguese: Good morning! How are you? Thank you. Bye.",
               "respostaEsperada": "Bom dia! Tudo bem? Obrigado. Tchau.",
-              "id": "br-001-e23"
+              "id": "br-001-e56"
             }
           ]
         },
         {
           "tipo": "producao",
           "min": 5,
-          "enunciado": "Have a short conversation with an imaginary person: greet them, ask «tudo bem?», answer, thank them and say goodbye. Spell your name at the end."
+          "enunciado": "Have a short café conversation aloud: greet the attendant, ask «tudo bem?», order «um café, por favor», thank them, say goodbye, and spell your first name with Portuguese letter names."
+        },
+        {
+          "tipo": "revisao",
+          "min": 5,
+          "enunciado": "Lesson 1 milestone: you can now greet by time of day, use «obrigado/obrigada», spell names in Portuguese, and read nasal vowels, «lh/nh», «r/rr», «ti/di», and final «-l». Next lesson: pronouns, «ser», and adjectives."
         }
       ]
     }

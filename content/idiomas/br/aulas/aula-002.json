@@ -15,13 +15,8 @@
       "duracaoMin": 30,
       "blocos": [
         {
-          "tipo": "revisao",
-          "min": 5,
-          "enunciado": "Say aloud: bom dia, boa tarde, boa noite, tudo bem, obrigado or obrigada, de nada, tchau. Then spell your first name with the Portuguese letter names and read: rua, carro, filho, noite, hoje, Brasil."
-        },
-        {
           "tipo": "palavras",
-          "min": 8,
+          "min": 5,
           "itens": [
             {
               "ru": "eu",
@@ -111,10 +106,10 @@
         },
         {
           "tipo": "gramatica",
-          "min": 12,
+          "min": 8,
           "titulo": "The subject pronouns and the present of «ser»",
-          "explicacao": "STEP 1: «ser» is the verb for saying who or what someone is: your name, your profession, your nationality and your permanent qualities. Its present tense is irregular and must be learned by heart: eu sou, você é, ele/ela é, a gente é, nós somos, vocês são, eles/elas são. STEP 2: in Brazil «você» is the normal word for «you», with friends, colleagues, shop assistants and strangers. It takes the same verb form as «ele» and «ela»: «você é». In some regions of the South and the Northeast people say «tu», and in Portugal «tu» is common too, but you can use «você» everywhere in Brazil and be understood. STEP 3: in everyday speech «a gente» (literally «the people») replaces «nós». It looks plural but it takes the verb of «ele/ela»: «a gente é», not «a gente somos». «Nós somos» sounds more careful and is common in writing. STEP 4: unlike Spanish or Italian, Brazilian speakers usually keep the subject pronoun, because «você é», «ele é» and «ela é» all use the same form «é». So say «Eu sou Marina», «Ela é Ana». Both «Sou Marina» and «Eu sou Marina» are correct. STEP 5: to give your name, «Eu sou Pedro» is perfectly natural. «Meu nome é Pedro» and «Eu me chamo Pedro» come in lesson 3. Remember that «estar» also means «to be»; you will meet it in lesson 10. Today we use only «ser».",
-          "comparacao": "In English «to be» does every job: «I am a teacher», «I am tired», «I am in Rio». Portuguese splits it into two verbs, «ser» and «estar». Today you learn «ser», for identity and lasting traits. English also has one «you» for all; Portuguese has «você» (singular) and «vocês» (plural), and «a gente» is a very frequent way to say «we».",
+          "explicacao": "STEP 1: «ser» is the verb for saying who or what someone is: your name, your profession, your nationality and permanent qualities. Learn its present forms: eu sou, você é, ele/ela é, a gente é, nós somos, vocês são, eles/elas são. STEP 2: in Brazil «você» is the everyday «you» with friends, colleagues and strangers, taking «é». STEP 3: in everyday speech «a gente» replaces «nós» and takes the third-person form «é»: «a gente é», never «a gente somos». STEP 4: Brazilian speakers usually keep the pronoun («Eu sou Marina», «Ela é Ana») because «você/ele/ela/a gente» all share «é». STEP 5: «estar» also means «to be» for temporary states/locations (lesson 10). Today we focus on «ser».",
+          "comparacao": "In English «to be» covers both identity and temporary state. Portuguese splits them into «ser» (identity, lasting traits) and «estar» (mood, state, location). Also note how Brazilian Portuguese uses «você» (you sg.), «vocês» (you pl.), and «a gente» (we, taking «é»).",
           "tabela": [
             {
               "person": "eu",
@@ -161,7 +156,8 @@
             {
               "errado": "A gente somos de São Paulo.",
               "certo": "A gente é de São Paulo. / Nós somos de São Paulo.",
-              "motivo": "«A gente» takes the verb of «ele/ela»: «é». Use «somos» only with «nós»."
+              "motivo": "«A gente» takes «é». Use «somos» only with «nós».",
+              "audio": "A gente é de São Paulo."
             },
             {
               "errado": "Vocês é Ana e Pedro?",
@@ -177,9 +173,164 @@
           "tag": "Verbs"
         },
         {
+          "tipo": "exercicios",
+          "min": 11,
+          "itens": [
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "Eu sou Marina",
+              "opcoes": [
+                "Eu sou Marina",
+                "Você é Marina",
+                "Nós somos amigos"
+              ],
+              "gabarito": "Eu sou Marina",
+              "explicacao": "«Eu» always pairs with «sou».",
+              "id": "br-002-e01"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "Vocês são amigos",
+              "opcoes": [
+                "Vocês são amigos",
+                "A gente é de São Paulo.",
+                "Eu sou Marina"
+              ],
+              "gabarito": "Vocês são amigos",
+              "explicacao": "«Vocês» is plural you and takes «são».",
+              "id": "br-002-e02"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "A gente é de São Paulo.",
+              "opcoes": [
+                "A gente é de São Paulo.",
+                "Nós somos amigos",
+                "Eu sou Marina"
+              ],
+              "gabarito": "A gente é de São Paulo.",
+              "explicacao": "Even though «a gente» means «we», it takes the singular verb «é».",
+              "id": "br-002-e03"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Which form of «ser» goes with «eu»?",
+              "opcoes": [
+                "sou",
+                "é",
+                "somos"
+              ],
+              "gabarito": "sou",
+              "explicacao": "«Eu sou».",
+              "id": "br-002-e04"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Which sentence is right in everyday Brazilian Portuguese for «we are from São Paulo»?",
+              "opcoes": [
+                "A gente é de São Paulo.",
+                "A gente somos de São Paulo.",
+                "A gente são de São Paulo."
+              ],
+              "gabarito": "A gente é de São Paulo.",
+              "explicacao": "«A gente» always pairs with «é». Only «nós» takes «somos».",
+              "id": "br-002-e05"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "How do you say «you (plural) are» in Portuguese?",
+              "opcoes": [
+                "vocês são",
+                "vocês é",
+                "vocês somos"
+              ],
+              "gabarito": "vocês são",
+              "explicacao": "«Vocês» takes «são».",
+              "id": "br-002-e06"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Why do Brazilians usually say «Ele é Lucas» instead of dropping the pronoun?",
+              "opcoes": [
+                "Because «você, ele, ela, a gente» all share «é»",
+                "Because dropping pronouns is illegal",
+                "Because «ser» does not conjugate"
+              ],
+              "gabarito": "Because «você, ele, ela, a gente» all share «é»",
+              "explicacao": "Keeping the pronoun makes clear who «é» refers to.",
+              "id": "br-002-e07"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Nós ___ amigos. (are)",
+              "opcoes": [
+                "somos",
+                "são",
+                "é"
+              ],
+              "gabarito": "somos",
+              "explicacao": "«Nós» always pairs with «somos».",
+              "id": "br-002-e08"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Ela ___ Ana. (is)",
+              "opcoes": [
+                "é",
+                "sou",
+                "são"
+              ],
+              "gabarito": "é",
+              "explicacao": "«Ela» takes «é».",
+              "id": "br-002-e09"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Eles ___ Carlos e João. (are)",
+              "opcoes": [
+                "são",
+                "somos",
+                "é"
+              ],
+              "gabarito": "são",
+              "explicacao": "«Eles» takes «são».",
+              "id": "br-002-e10"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Put in order: «A gente é de São Paulo.»",
+              "opcoes": [
+                "A",
+                "gente",
+                "é",
+                "de",
+                "São",
+                "Paulo."
+              ],
+              "gabarito": "A gente é de São Paulo.",
+              "explicacao": "Subject («A gente»), verb («é»), origin («de São Paulo»).",
+              "id": "br-002-e11"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Introduce yourself and a friend using «Eu sou...» and «Nós somos...» or «A gente é...».",
+              "respostaEsperada": "Eu sou Marina. Nós somos amigos.",
+              "id": "br-002-e12"
+            }
+          ]
+        },
+        {
           "tipo": "producao",
-          "min": 5,
-          "enunciado": "Say aloud with the names of friends: «Eu sou… Você é… Ela é… Ele é… Nós somos… Vocês são… Eles são…». Then say two sentences with «a gente é»."
+          "min": 4,
+          "enunciado": "Say aloud with friends' names: «Eu sou… Você é… Ela é… Ele é… A gente é… Nós somos… Vocês são… Eles são…»."
+        },
+        {
+          "tipo": "revisao",
+          "min": 2,
+          "enunciado": "Say all 7 forms of «ser» from «eu sou» to «eles são» from memory."
         }
       ]
     },
@@ -189,13 +340,64 @@
       "duracaoMin": 30,
       "blocos": [
         {
-          "tipo": "revisao",
+          "tipo": "dialogo",
           "min": 4,
-          "enunciado": "Say the present of «ser» from memory, from «eu sou» to «eles são». Say one sentence with «você é» and one with «a gente é»."
+          "titulo": "The new colleagues",
+          "contexto": "Camila and Lucas talk about two new people at work.",
+          "linhas": [
+            {
+              "personagem": "Camila",
+              "ru": "— Quem é ele?",
+              "pt": "— Who is he?",
+              "audio": "Quem é ele?"
+            },
+            {
+              "personagem": "Lucas",
+              "ru": "— Ele é Rafael. Ele é novo aqui.",
+              "pt": "— He is Rafael. He is new here.",
+              "audio": "Ele é Rafael. Ele é novo aqui."
+            },
+            {
+              "personagem": "Camila",
+              "ru": "— Ele é simpático?",
+              "pt": "— Is he nice?",
+              "audio": "Ele é simpático?"
+            },
+            {
+              "personagem": "Lucas",
+              "ru": "— Sim, é muito simpático. E ela é Bianca.",
+              "pt": "— Yes, he is very nice. And she is Bianca.",
+              "audio": "Sim, é muito simpático. E ela é Bianca."
+            },
+            {
+              "personagem": "Camila",
+              "ru": "— Ela é alta?",
+              "pt": "— Is she tall?",
+              "audio": "Ela é alta?"
+            },
+            {
+              "personagem": "Lucas",
+              "ru": "— Não, ela não é alta, mas é muito legal.",
+              "pt": "— No, she is not tall, but she is very nice.",
+              "audio": "Não, ela não é alta, mas é muito legal."
+            },
+            {
+              "personagem": "Camila",
+              "ru": "— E vocês são amigos?",
+              "pt": "— And are you friends?",
+              "audio": "E vocês são amigos?"
+            },
+            {
+              "personagem": "Lucas",
+              "ru": "— A gente é, sim!",
+              "pt": "— We are, yes!",
+              "audio": "A gente é, sim!"
+            }
+          ]
         },
         {
           "tipo": "palavras",
-          "min": 6,
+          "min": 4,
           "itens": [
             {
               "ru": "alto, alta",
@@ -271,10 +473,10 @@
         },
         {
           "tipo": "gramatica",
-          "min": 12,
+          "min": 8,
           "titulo": "Adjectives: gender, number, «muito» and «não»",
-          "explicacao": "STEP 1: an adjective agrees in gender and number with the person it describes. For a man: «Pedro é alto»; for a woman: «Ana é alta»; for several people: «Eles são altos», «Elas são altas». STEP 2: adjectives ending in «-o» change to «-a» for the feminine: «alto, alta», «bonito, bonita». Adjectives ending in «-e», «-l» or «-z» have the same form for both genders: «inteligente», «legal», «feliz». STEP 3: for the plural add «-s»: «altos, altas, inteligentes». If the adjective ends in «-l», change to «-is»: «legal» becomes «legais». If it ends in «-z», add «-es»: «feliz» becomes «felizes». STEP 4: «muito» in front of an adjective means «very» and does not change: «Ela é muito alta», «Eles são muito legais». «Um pouco» means «a bit»: «Ele é um pouco baixo». STEP 5: to make a sentence negative, put «não» before the verb: «Eu não sou alto», «Ela não é baixa». For a short answer you repeat the verb, usually with two «não»: «Você é alto? — Não, não sou.» Say «Sim, sou.» for yes. STEP 6: to connect ideas use «e» (and), «mas» (but) and «também» (also): «Ela é alta e simpática, mas não é muito feliz hoje.» Careful: «também» comes after the verb, «Eu também sou…», or at the end.",
-          "comparacao": "In English adjectives never change: «tall» is the same for a man, a woman and ten people. In Portuguese the adjective must match. The rule is mechanical and easy once you see it: «-o» becomes «-a», then add «-s» for the plural. In English you say «She is not tall» with the helper «do» in other verbs («I do not work»); with «ser» Portuguese just puts «não» before the verb, like English puts «not» after «am/is».",
+          "explicacao": "STEP 1: an adjective agrees in gender and number with the person it describes («Pedro é alto», «Ana é alta», «Eles são altos», «Elas são altas»). STEP 2: «-o» becomes «-a» for feminine («alto, alta», «bonito, bonita»); «-e», «-l», «-z» stay identical for masculine and feminine («inteligente», «legal», «feliz»). STEP 3: plural adds «-s» («altos, inteligentes»), «-l» changes to «-is» («legais»), and «-z» adds «-es» («felizes»). STEP 4: «muito» before an adjective means «very» and never changes («Ela é muito alta»). STEP 5: to negate, put «não» BEFORE the verb: «Eu não sou alto», «Ela não é baixa». Short answer for no: «Não, não sou.» STEP 6: connect with «e» (and), «mas» (but), and «também» (also).",
+          "comparacao": "In English adjectives never change: «tall» stays «tall» for one woman or ten men. In Portuguese the adjective agrees («-o/-a» and plural), while «muito» (very) never changes. Also put «não» directly before the verb («Eu não sou alto»), unlike English «not» after «am/is».",
           "tabela": [
             {
               "type": "ends in -o",
@@ -330,65 +532,162 @@
           "tag": "Adjectives"
         },
         {
-          "tipo": "dialogo",
-          "min": 4,
-          "titulo": "The new colleagues",
-          "contexto": "Camila and Lucas talk about two new people at work.",
-          "linhas": [
+          "tipo": "exercicios",
+          "min": 9,
+          "itens": [
             {
-              "personagem": "Camila",
-              "ru": "— Quem é ele?",
-              "pt": "— Who is he?",
-              "audio": "Quem é ele?"
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "Ela é alta",
+              "opcoes": [
+                "Ela é alta",
+                "Ele é alto",
+                "Eles são legais"
+              ],
+              "gabarito": "Ela é alta",
+              "explicacao": "Notice «ela» (she) paired with feminine ending «-a» in «alta».",
+              "id": "br-002-e13"
             },
             {
-              "personagem": "Lucas",
-              "ru": "— Ele é Rafael. Ele é novo aqui.",
-              "pt": "— He is Rafael. He is new here.",
-              "audio": "Ele é Rafael. Ele é novo aqui."
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "Eles são legais",
+              "opcoes": [
+                "Eles são legais",
+                "Ela é alta",
+                "Ele não é alto"
+              ],
+              "gabarito": "Eles são legais",
+              "explicacao": "Notice the plural «-is» ending in «legais».",
+              "id": "br-002-e14"
             },
             {
-              "personagem": "Camila",
-              "ru": "— Ele é simpático?",
-              "pt": "— Is he nice?",
-              "audio": "Ele é simpático?"
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "Eu não sou alto",
+              "opcoes": [
+                "Eu não sou alto",
+                "Ela é alta",
+                "Ele não é alto"
+              ],
+              "gabarito": "Eu não sou alto",
+              "explicacao": "«Não» comes immediately before «sou».",
+              "id": "br-002-e15"
             },
             {
-              "personagem": "Lucas",
-              "ru": "— Sim, é muito simpático. E ela é Bianca.",
-              "pt": "— Yes, he is very nice. And she is Bianca.",
-              "audio": "Sim, é muito simpático. E ela é Bianca."
+              "tipo": "multiple-choice",
+              "enunciado": "How do you say «They (mixed group) are nice/cool»?",
+              "opcoes": [
+                "Eles são legais.",
+                "Eles são legal.",
+                "Eles são legals."
+              ],
+              "gabarito": "Eles são legais.",
+              "explicacao": "Adjectives ending in «-l» replace «-l» with «-is» in the plural.",
+              "id": "br-002-e16"
             },
             {
-              "personagem": "Camila",
-              "ru": "— Ela é alta?",
-              "pt": "— Is she tall?",
-              "audio": "Ela é alta?"
+              "tipo": "multiple-choice",
+              "enunciado": "Which negative sentence has the right word order?",
+              "opcoes": [
+                "Eu não sou alto.",
+                "Eu sou não alto.",
+                "Não eu sou alto."
+              ],
+              "gabarito": "Eu não sou alto.",
+              "explicacao": "«Não» always goes right before the verb.",
+              "id": "br-002-e17"
             },
             {
-              "personagem": "Lucas",
-              "ru": "— Não, ela não é alta, mas é muito legal.",
-              "pt": "— No, she is not tall, but she is very nice.",
-              "audio": "Não, ela não é alta, mas é muito legal."
+              "tipo": "multiple-choice",
+              "enunciado": "How do you say «She is very tall»?",
+              "opcoes": [
+                "Ela é muito alta.",
+                "Ela é muita alta.",
+                "Ela é muito alto."
+              ],
+              "gabarito": "Ela é muito alta.",
+              "explicacao": "«Muito» meaning «very» is invariable; «alta» agrees with «ela».",
+              "id": "br-002-e18"
             },
             {
-              "personagem": "Camila",
-              "ru": "— E vocês são amigos?",
-              "pt": "— And are you friends?",
-              "audio": "E vocês são amigos?"
+              "tipo": "multiple-choice",
+              "enunciado": "What is the plural of «feliz»?",
+              "opcoes": [
+                "felizes",
+                "felizs",
+                "felizis"
+              ],
+              "gabarito": "felizes",
+              "explicacao": "Adjectives ending in «-z» add «-es» in the plural.",
+              "id": "br-002-e19"
             },
             {
-              "personagem": "Lucas",
-              "ru": "— A gente é, sim!",
-              "pt": "— We are, yes!",
-              "audio": "A gente é, sim!"
+              "tipo": "fill-gap",
+              "enunciado": "Ana é muito ___. (tall, feminine)",
+              "opcoes": [
+                "alta",
+                "alto",
+                "altas"
+              ],
+              "gabarito": "alta",
+              "explicacao": "«Ana» is feminine singular -> «alta».",
+              "id": "br-002-e20"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Lucas e Rafael são ___. (intelligent)",
+              "opcoes": [
+                "inteligentes",
+                "inteligenta",
+                "inteligente"
+              ],
+              "gabarito": "inteligentes",
+              "explicacao": "Adjectives ending in «-e» add «-s» in the plural.",
+              "id": "br-002-e21"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Ela ___ é baixa. (is not)",
+              "opcoes": [
+                "não",
+                "nunca",
+                "nada"
+              ],
+              "gabarito": "não",
+              "explicacao": "Put «não» before «é».",
+              "id": "br-002-e22"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Put in order: «Ela não é alta.»",
+              "opcoes": [
+                "Ela",
+                "não",
+                "é",
+                "alta."
+              ],
+              "gabarito": "Ela não é alta.",
+              "explicacao": "Subject + «não» + verb + adjective.",
+              "id": "br-002-e23"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Describe one man and one woman using «é muito...» or «não é...» and an adjective that changes «-o / -a».",
+              "respostaEsperada": "Ele é muito alto. Ela não é baixa.",
+              "id": "br-002-e24"
             }
           ]
         },
         {
           "tipo": "producao",
-          "min": 4,
-          "enunciado": "Describe three people you know with «é muito…», «não é muito…» and «é um pouco…». Use «e» and «mas» at least once. Pay attention to «-o» and «-a»."
+          "min": 3,
+          "enunciado": "Describe three people you know aloud with «é muito…», «não é muito…», and «é um pouco…»."
+        },
+        {
+          "tipo": "revisao",
+          "min": 2,
+          "enunciado": "Say aloud the feminine and plural forms of «alto», «legal», «feliz», and «inteligente»."
         }
       ]
     },
@@ -398,13 +697,8 @@
       "duracaoMin": 30,
       "blocos": [
         {
-          "tipo": "revisao",
-          "min": 4,
-          "enunciado": "Say four sentences with adjectives, two for a man and two for a woman. Make one plural and one negative: «Ana não é baixa», «Eles são legais»."
-        },
-        {
           "tipo": "palavras",
-          "min": 5,
+          "min": 4,
           "itens": [
             {
               "ru": "professor, professora",
@@ -466,10 +760,10 @@
         },
         {
           "tipo": "gramatica",
-          "min": 8,
+          "min": 6,
           "titulo": "Naming a profession and asking with «ser»",
-          "explicacao": "STEP 1: to say a profession, use «ser» and do not put «a» or «an» before it: «Eu sou professora», «Ele é médico». English says «I am a teacher»; Portuguese says «I am teacher». STEP 2: the feminine of professions follows the same logic as adjectives: «-o» becomes «-a» («médico, médica»); «-or» takes «-a» («professor, professora»); some change completely («garçom, garçonete»); and words in «-e» or «-ista» stay the same for both («estudante, motorista, dentista»). STEP 3: a yes/no question has the same word order as a statement, only your voice goes up at the end: «Você é médico?». There is no «do» or «does» and no inversion. You can add «né?» (isn't it?) in speech: «Ela é professora, né?». STEP 4: «quem» means «who»: «Quem é ela?». For «what is he like?», use «como»: «Como ele é?» (literally «how is he?»). It asks for a description: «Ele é alto e simpático».",
-          "comparacao": "English builds questions with «do/does» or by inverting: «Are you a doctor?». Portuguese keeps the statement order and changes only the melody: «Você é médico?». Also, there is no article before the profession: «Sou engenheiro», not «Sou um engenheiro» (that sounds like you are introducing a type of person, and needs an adjective).",
+          "explicacao": "STEP 1: to state a profession, use «ser» with NO article before it: «Eu sou professora», «Ele é médico». English says «I am a teacher»; Portuguese says «Eu sou professor/professora». STEP 2: feminine endings match nouns/adjectives («médico/médica», «professor/professora», «garçom/garçonete»; while «-e» and «-ista» stay identical: «estudante, motorista, dentista»). STEP 3: a yes/no question keeps statement order — only your voice rises at the end: «Você é médico?». No «do/does» and no inversion! Casual speech adds «né?» at the end («Ela é professora, né?»). STEP 4: «quem» means «who» («Quem é você?»), and «Como ele é?» asks what someone is like («Ele é alto e simpático»).",
+          "comparacao": "English uses «a/an» before professions and inverts verb+subject in questions («Are you a doctor?»). Portuguese drops the article («Eu sou médico») and keeps statement word order in yes/no questions («Você é médico?»).",
           "tabela": [
             {
               "pattern": "statement",
@@ -523,7 +817,7 @@
         },
         {
           "tipo": "texto",
-          "min": 8,
+          "min": 6,
           "titulo": "Four friends",
           "ru": "Eu sou Marina e sou professora. Pedro é médico. Ele é muito simpático, mas é um pouco baixo. Ana e Camila são estudantes. Elas são muito inteligentes. Nós somos amigos, e a gente é muito feliz!",
           "pt": "I am Marina and I am a teacher. Pedro is a doctor. He is very nice, but he is a bit short. Ana and Camila are students. They are very intelligent. We are friends, and we are very happy!",
@@ -547,9 +841,157 @@
           ]
         },
         {
+          "tipo": "exercicios",
+          "min": 9,
+          "itens": [
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "Eu sou professor.",
+              "opcoes": [
+                "Eu sou professor.",
+                "Ela é médica.",
+                "Quem é você?"
+              ],
+              "gabarito": "Eu sou professor.",
+              "explicacao": "Notice there is no word for «a» before «professor».",
+              "id": "br-002-e25"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "Ela é médica.",
+              "opcoes": [
+                "Ela é médica.",
+                "Eu sou professor.",
+                "Você é médico?"
+              ],
+              "gabarito": "Ela é médica.",
+              "explicacao": "«Médica» takes feminine «-a» matching «ela».",
+              "id": "br-002-e26"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and choose.",
+              "audio": "Quem é você?",
+              "opcoes": [
+                "Quem é você?",
+                "Você é médico?",
+                "Ele é muito simpático."
+              ],
+              "gabarito": "Quem é você?",
+              "explicacao": "«Quem» asks «who?» right before the verb «é».",
+              "id": "br-002-e27"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "How do you say «I am an engineer (male)» in Portuguese?",
+              "opcoes": [
+                "Eu sou engenheiro.",
+                "Eu sou um engenheiro.",
+                "Eu estou engenheiro."
+              ],
+              "gabarito": "Eu sou engenheiro.",
+              "explicacao": "Use «ser» without «um/uma» before bare professions.",
+              "id": "br-002-e28"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Which yes/no question sounds natural in Brazil?",
+              "opcoes": [
+                "Você é estudante?",
+                "É você estudante?",
+                "Faz você estudante?"
+              ],
+              "gabarito": "Você é estudante?",
+              "explicacao": "Keep normal statement word order and raise your intonation at the end.",
+              "id": "br-002-e29"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Which profession stays the same for both men and women?",
+              "opcoes": [
+                "motorista",
+                "médico",
+                "garçom"
+              ],
+              "gabarito": "motorista",
+              "explicacao": "Nouns ending in «-ista» or «-e» («motorista», «estudante») stay the same for both genders.",
+              "id": "br-002-e30"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "What does «Como ele é?» ask?",
+              "opcoes": [
+                "What he is like",
+                "Who he is",
+                "Where he is"
+              ],
+              "gabarito": "What he is like",
+              "explicacao": "«Como ele é?» asks for a description of someone.",
+              "id": "br-002-e31"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "___ é ela? — Ela é Bianca. (Who)",
+              "opcoes": [
+                "Quem",
+                "Como",
+                "Qual"
+              ],
+              "gabarito": "Quem",
+              "explicacao": "«Quem» means «who».",
+              "id": "br-002-e32"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Ela é ___. (teacher, female)",
+              "opcoes": [
+                "professora",
+                "professor",
+                "um professor"
+              ],
+              "gabarito": "professora",
+              "explicacao": "Feminine of «professor» adds «-a», with no article.",
+              "id": "br-002-e33"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Listen and write.",
+              "audio": "Você é médico?",
+              "respostaEsperada": "Você é médico?",
+              "explicacao": "Write: Você é médico? Statement order with a question mark.",
+              "id": "br-002-e34"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Put in order: «Quem é você?»",
+              "opcoes": [
+                "Quem",
+                "é",
+                "você?"
+              ],
+              "gabarito": "Quem é você?",
+              "explicacao": "Question word + verb «é» + subject.",
+              "id": "br-002-e35"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Write in Portuguese: Are you a student? Yes, I am.",
+              "respostaEsperada": "Você é estudante? Sim, sou.",
+              "id": "br-002-e36"
+            }
+          ]
+        },
+        {
           "tipo": "producao",
-          "min": 5,
-          "enunciado": "Introduce yourself with your profession (or a profession you like): «Eu sou… e sou…». Then ask an imaginary person «Você é…?» and answer for them: «Sim, sou.» or «Não, não sou.»"
+          "min": 3,
+          "enunciado": "Introduce yourself with your profession: «Eu sou… e sou…». Then ask an imaginary friend «Você é…?» and answer «Sim, sou.» or «Não, não sou.»"
+        },
+        {
+          "tipo": "revisao",
+          "min": 2,
+          "enunciado": "Recall the difference between English and Portuguese on professions and yes/no questions."
         }
       ]
     },
@@ -558,11 +1000,6 @@
       "titulo": "Review and practice of lesson 2",
       "duracaoMin": 30,
       "blocos": [
-        {
-          "tipo": "revisao",
-          "min": 5,
-          "enunciado": "Say the present of «ser». Then describe a woman and a man you know, with a profession and two adjectives each. Use «não», «muito» and «mas»."
-        },
         {
           "tipo": "exercicios",
           "min": 20,
@@ -578,7 +1015,7 @@
               ],
               "gabarito": "Eu sou Marina",
               "explicacao": "«Sou» goes with «eu».",
-              "id": "br-002-e01"
+              "id": "br-002-e37"
             },
             {
               "tipo": "audio-recognition",
@@ -591,7 +1028,7 @@
               ],
               "gabarito": "Ela é professora",
               "explicacao": "Listen for «ela», «é» and the feminine ending.",
-              "id": "br-002-e02"
+              "id": "br-002-e38"
             },
             {
               "tipo": "audio-recognition",
@@ -604,7 +1041,7 @@
               ],
               "gabarito": "Vocês são amigos",
               "explicacao": "«Vocês» takes «são».",
-              "id": "br-002-e03"
+              "id": "br-002-e39"
             },
             {
               "tipo": "audio-recognition",
@@ -617,7 +1054,7 @@
               ],
               "gabarito": "Ele não é alto",
               "explicacao": "«Não» comes before the verb.",
-              "id": "br-002-e04"
+              "id": "br-002-e40"
             },
             {
               "tipo": "audio-recognition",
@@ -630,7 +1067,7 @@
               ],
               "gabarito": "Eles são legais",
               "explicacao": "Plural of «legal» is «legais».",
-              "id": "br-002-e05"
+              "id": "br-002-e41"
             },
             {
               "tipo": "audio-recognition",
@@ -638,7 +1075,7 @@
               "audio": "Você é médico?",
               "respostaEsperada": "Você é médico?",
               "explicacao": "Write: Você é médico? A question uses the same word order as a statement.",
-              "id": "br-002-e06"
+              "id": "br-002-e42"
             },
             {
               "tipo": "audio-recognition",
@@ -646,7 +1083,7 @@
               "audio": "Nós somos amigos",
               "respostaEsperada": "Nós somos amigos",
               "explicacao": "Write: Nós somos amigos.",
-              "id": "br-002-e07"
+              "id": "br-002-e43"
             },
             {
               "tipo": "audio-recognition",
@@ -654,19 +1091,7 @@
               "audio": "Ela é muito simpática",
               "respostaEsperada": "Ela é muito simpática",
               "explicacao": "Write: Ela é muito simpática.",
-              "id": "br-002-e08"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Which form of «ser» goes with «eu»?",
-              "opcoes": [
-                "sou",
-                "é",
-                "são"
-              ],
-              "gabarito": "sou",
-              "explicacao": "«Eu sou».",
-              "id": "br-002-e09"
+              "id": "br-002-e44"
             },
             {
               "tipo": "multiple-choice",
@@ -678,7 +1103,7 @@
               ],
               "gabarito": "A gente é de São Paulo.",
               "explicacao": "«A gente» takes the verb of «ele/ela».",
-              "id": "br-002-e10"
+              "id": "br-002-e45"
             },
             {
               "tipo": "multiple-choice",
@@ -690,7 +1115,7 @@
               ],
               "gabarito": "Ela é médica.",
               "explicacao": "No article before the profession, and a feminine ending.",
-              "id": "br-002-e11"
+              "id": "br-002-e46"
             },
             {
               "tipo": "multiple-choice",
@@ -702,19 +1127,7 @@
               ],
               "gabarito": "A description",
               "explicacao": "«Como é?» asks what someone is like.",
-              "id": "br-002-e12"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "What is the plural of «feliz»?",
-              "opcoes": [
-                "felizes",
-                "felizs",
-                "felizis"
-              ],
-              "gabarito": "felizes",
-              "explicacao": "Words ending in «-z» add «-es».",
-              "id": "br-002-e13"
+              "id": "br-002-e47"
             },
             {
               "tipo": "multiple-choice",
@@ -725,8 +1138,8 @@
                 "Não, sou."
               ],
               "gabarito": "Não, não sou.",
-              "explicacao": "Repeat the verb in the «eu» form with «não» in front. In casual speech you will also hear «Não sou, não» and «Sou não».",
-              "id": "br-002-e14"
+              "explicacao": "Repeat the verb in the «eu» form with «não» in front.",
+              "id": "br-002-e48"
             },
             {
               "tipo": "fill-gap",
@@ -738,7 +1151,7 @@
               ],
               "gabarito": "sou",
               "explicacao": "With «eu» use «sou».",
-              "id": "br-002-e15"
+              "id": "br-002-e49"
             },
             {
               "tipo": "fill-gap",
@@ -750,11 +1163,11 @@
               ],
               "gabarito": "são",
               "explicacao": "With «elas» (plural) use «são».",
-              "id": "br-002-e16"
+              "id": "br-002-e50"
             },
             {
               "tipo": "fill-gap",
-              "enunciado": "Ana é muito ___ . (tall, feminine)",
+              "enunciado": "Ana é muito ___. (tall, feminine)",
               "opcoes": [
                 "alta",
                 "alto",
@@ -762,7 +1175,7 @@
               ],
               "gabarito": "alta",
               "explicacao": "Ana is a woman, so the adjective is feminine singular.",
-              "id": "br-002-e17"
+              "id": "br-002-e51"
             },
             {
               "tipo": "fill-gap",
@@ -774,7 +1187,7 @@
               ],
               "gabarito": "somos",
               "explicacao": "«Nós somos».",
-              "id": "br-002-e18"
+              "id": "br-002-e52"
             },
             {
               "tipo": "sentence-ordering",
@@ -787,7 +1200,7 @@
               ],
               "gabarito": "Ela é muito inteligente.",
               "explicacao": "Subject, verb, «muito», adjective.",
-              "id": "br-002-e19"
+              "id": "br-002-e53"
             },
             {
               "tipo": "sentence-ordering",
@@ -800,26 +1213,31 @@
               ],
               "gabarito": "Eu não sou médico.",
               "explicacao": "«Não» goes before the verb.",
-              "id": "br-002-e20"
+              "id": "br-002-e54"
             },
             {
               "tipo": "producao",
               "enunciado": "Write in Portuguese: I am a teacher. She is not tall, but she is very nice.",
               "respostaEsperada": "Eu sou professor. Ela não é alta, mas é muito legal.",
-              "id": "br-002-e21"
+              "id": "br-002-e55"
             },
             {
               "tipo": "producao",
               "enunciado": "Write in Portuguese: Are you a student? Yes, I am.",
               "respostaEsperada": "Você é estudante? Sim, sou.",
-              "id": "br-002-e22"
+              "id": "br-002-e56"
             }
           ]
         },
         {
           "tipo": "producao",
           "min": 5,
-          "enunciado": "Present yourself and two friends in a short speech: names, professions and two adjectives for each. Use «e», «mas», «muito» and at least one «não»."
+          "enunciado": "Present yourself and two friends aloud: names, professions and two adjectives for each. Use «e», «mas», «muito» and at least one «não»."
+        },
+        {
+          "tipo": "revisao",
+          "min": 5,
+          "enunciado": "Lesson 2 milestone: you can introduce yourself with «ser», use «você» and «a gente» naturally, match adjective gender/plural endings, negate with «não», and ask questions by intonation. Next lesson: nationalities, numbers 0–20, and age."
         }
       ]
     }

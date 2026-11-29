@@ -21,7 +21,7 @@
     "blocos": [
       {
         "tipo": "palavras",
-        "min": 5,
+        "min": 4,
         "itens": [
           {
             "ru": "professor, professora",
@@ -83,10 +83,10 @@
       },
       {
         "tipo": "gramatica",
-        "min": 8,
+        "min": 6,
         "titulo": "Naming a profession and asking with «ser»",
-        "explicacao": "STEP 1: to say a profession, use «ser» and do not put «a» or «an» before it: «Eu sou professora», «Ele é médico». English says «I am a teacher»; Portuguese says «I am teacher». STEP 2: the feminine of professions follows the same logic as adjectives: «-o» becomes «-a» («médico, médica»); «-or» takes «-a» («professor, professora»); some change completely («garçom, garçonete»); and words in «-e» or «-ista» stay the same for both («estudante, motorista, dentista»). STEP 3: a yes/no question has the same word order as a statement, only your voice goes up at the end: «Você é médico?». There is no «do» or «does» and no inversion. You can add «né?» (isn't it?) in speech: «Ela é professora, né?». STEP 4: «quem» means «who»: «Quem é ela?». For «what is he like?», use «como»: «Como ele é?» (literally «how is he?»). It asks for a description: «Ele é alto e simpático».",
-        "comparacao": "English builds questions with «do/does» or by inverting: «Are you a doctor?». Portuguese keeps the statement order and changes only the melody: «Você é médico?». Also, there is no article before the profession: «Sou engenheiro», not «Sou um engenheiro» (that sounds like you are introducing a type of person, and needs an adjective).",
+        "explicacao": "STEP 1: to state a profession, use «ser» with NO article before it: «Eu sou professora», «Ele é médico». English says «I am a teacher»; Portuguese says «Eu sou professor/professora». STEP 2: feminine endings match nouns/adjectives («médico/médica», «professor/professora», «garçom/garçonete»; while «-e» and «-ista» stay identical: «estudante, motorista, dentista»). STEP 3: a yes/no question keeps statement order — only your voice rises at the end: «Você é médico?». No «do/does» and no inversion! Casual speech adds «né?» at the end («Ela é professora, né?»). STEP 4: «quem» means «who» («Quem é você?»), and «Como ele é?» asks what someone is like («Ele é alto e simpático»).",
+        "comparacao": "English uses «a/an» before professions and inverts verb+subject in questions («Are you a doctor?»). Portuguese drops the article («Eu sou médico») and keeps statement word order in yes/no questions («Você é médico?»).",
         "tabela": [
           {
             "pattern": "statement",
@@ -140,7 +140,7 @@
       },
       {
         "tipo": "texto",
-        "min": 8,
+        "min": 6,
         "titulo": "Four friends",
         "ru": "Eu sou Marina e sou professora. Pedro é médico. Ele é muito simpático, mas é um pouco baixo. Ana e Camila são estudantes. Elas são muito inteligentes. Nós somos amigos, e a gente é muito feliz!",
         "pt": "I am Marina and I am a teacher. Pedro is a doctor. He is very nice, but he is a bit short. Ana and Camila are students. They are very intelligent. We are friends, and we are very happy!",
@@ -164,14 +164,157 @@
         ]
       },
       {
+        "tipo": "exercicios",
+        "min": 9,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Eu sou professor.",
+            "opcoes": [
+              "Eu sou professor.",
+              "Ela é médica.",
+              "Quem é você?"
+            ],
+            "gabarito": "Eu sou professor.",
+            "explicacao": "Notice there is no word for «a» before «professor».",
+            "id": "br-002-e25"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Ela é médica.",
+            "opcoes": [
+              "Ela é médica.",
+              "Eu sou professor.",
+              "Você é médico?"
+            ],
+            "gabarito": "Ela é médica.",
+            "explicacao": "«Médica» takes feminine «-a» matching «ela».",
+            "id": "br-002-e26"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Quem é você?",
+            "opcoes": [
+              "Quem é você?",
+              "Você é médico?",
+              "Ele é muito simpático."
+            ],
+            "gabarito": "Quem é você?",
+            "explicacao": "«Quem» asks «who?» right before the verb «é».",
+            "id": "br-002-e27"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How do you say «I am an engineer (male)» in Portuguese?",
+            "opcoes": [
+              "Eu sou engenheiro.",
+              "Eu sou um engenheiro.",
+              "Eu estou engenheiro."
+            ],
+            "gabarito": "Eu sou engenheiro.",
+            "explicacao": "Use «ser» without «um/uma» before bare professions.",
+            "id": "br-002-e28"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which yes/no question sounds natural in Brazil?",
+            "opcoes": [
+              "Você é estudante?",
+              "É você estudante?",
+              "Faz você estudante?"
+            ],
+            "gabarito": "Você é estudante?",
+            "explicacao": "Keep normal statement word order and raise your intonation at the end.",
+            "id": "br-002-e29"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which profession stays the same for both men and women?",
+            "opcoes": [
+              "motorista",
+              "médico",
+              "garçom"
+            ],
+            "gabarito": "motorista",
+            "explicacao": "Nouns ending in «-ista» or «-e» («motorista», «estudante») stay the same for both genders.",
+            "id": "br-002-e30"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "What does «Como ele é?» ask?",
+            "opcoes": [
+              "What he is like",
+              "Who he is",
+              "Where he is"
+            ],
+            "gabarito": "What he is like",
+            "explicacao": "«Como ele é?» asks for a description of someone.",
+            "id": "br-002-e31"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "___ é ela? — Ela é Bianca. (Who)",
+            "opcoes": [
+              "Quem",
+              "Como",
+              "Qual"
+            ],
+            "gabarito": "Quem",
+            "explicacao": "«Quem» means «who».",
+            "id": "br-002-e32"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Ela é ___. (teacher, female)",
+            "opcoes": [
+              "professora",
+              "professor",
+              "um professor"
+            ],
+            "gabarito": "professora",
+            "explicacao": "Feminine of «professor» adds «-a», with no article.",
+            "id": "br-002-e33"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "Você é médico?",
+            "respostaEsperada": "Você é médico?",
+            "explicacao": "Write: Você é médico? Statement order with a question mark.",
+            "id": "br-002-e34"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «Quem é você?»",
+            "opcoes": [
+              "Quem",
+              "é",
+              "você?"
+            ],
+            "gabarito": "Quem é você?",
+            "explicacao": "Question word + verb «é» + subject.",
+            "id": "br-002-e35"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Write in Portuguese: Are you a student? Yes, I am.",
+            "respostaEsperada": "Você é estudante? Sim, sou.",
+            "id": "br-002-e36"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 5,
-        "enunciado": "Introduce yourself with your profession (or a profession you like): «Eu sou… e sou…». Then ask an imaginary person «Você é…?» and answer for them: «Sim, sou.» or «Não, não sou.»"
+        "min": 3,
+        "enunciado": "Introduce yourself with your profession: «Eu sou… e sou…». Then ask an imaginary friend «Você é…?» and answer «Sim, sou.» or «Não, não sou.»"
       },
       {
         "tipo": "revisao",
-        "min": 4,
-        "enunciado": "Say four sentences with adjectives, two for a man and two for a woman. Make one plural and one negative: «Ana não é baixa», «Eles são legais»."
+        "min": 2,
+        "enunciado": "Recall the difference between English and Portuguese on professions and yes/no questions."
       }
     ]
   },

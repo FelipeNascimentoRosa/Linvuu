@@ -20,8 +20,64 @@
     "duracaoMin": 30,
     "blocos": [
       {
+        "tipo": "dialogo",
+        "min": 4,
+        "titulo": "The new colleagues",
+        "contexto": "Camila and Lucas talk about two new people at work.",
+        "linhas": [
+          {
+            "personagem": "Camila",
+            "ru": "— Quem é ele?",
+            "pt": "— Who is he?",
+            "audio": "Quem é ele?"
+          },
+          {
+            "personagem": "Lucas",
+            "ru": "— Ele é Rafael. Ele é novo aqui.",
+            "pt": "— He is Rafael. He is new here.",
+            "audio": "Ele é Rafael. Ele é novo aqui."
+          },
+          {
+            "personagem": "Camila",
+            "ru": "— Ele é simpático?",
+            "pt": "— Is he nice?",
+            "audio": "Ele é simpático?"
+          },
+          {
+            "personagem": "Lucas",
+            "ru": "— Sim, é muito simpático. E ela é Bianca.",
+            "pt": "— Yes, he is very nice. And she is Bianca.",
+            "audio": "Sim, é muito simpático. E ela é Bianca."
+          },
+          {
+            "personagem": "Camila",
+            "ru": "— Ela é alta?",
+            "pt": "— Is she tall?",
+            "audio": "Ela é alta?"
+          },
+          {
+            "personagem": "Lucas",
+            "ru": "— Não, ela não é alta, mas é muito legal.",
+            "pt": "— No, she is not tall, but she is very nice.",
+            "audio": "Não, ela não é alta, mas é muito legal."
+          },
+          {
+            "personagem": "Camila",
+            "ru": "— E vocês são amigos?",
+            "pt": "— And are you friends?",
+            "audio": "E vocês são amigos?"
+          },
+          {
+            "personagem": "Lucas",
+            "ru": "— A gente é, sim!",
+            "pt": "— We are, yes!",
+            "audio": "A gente é, sim!"
+          }
+        ]
+      },
+      {
         "tipo": "palavras",
-        "min": 6,
+        "min": 4,
         "itens": [
           {
             "ru": "alto, alta",
@@ -97,10 +153,10 @@
       },
       {
         "tipo": "gramatica",
-        "min": 12,
+        "min": 8,
         "titulo": "Adjectives: gender, number, «muito» and «não»",
-        "explicacao": "STEP 1: an adjective agrees in gender and number with the person it describes. For a man: «Pedro é alto»; for a woman: «Ana é alta»; for several people: «Eles são altos», «Elas são altas». STEP 2: adjectives ending in «-o» change to «-a» for the feminine: «alto, alta», «bonito, bonita». Adjectives ending in «-e», «-l» or «-z» have the same form for both genders: «inteligente», «legal», «feliz». STEP 3: for the plural add «-s»: «altos, altas, inteligentes». If the adjective ends in «-l», change to «-is»: «legal» becomes «legais». If it ends in «-z», add «-es»: «feliz» becomes «felizes». STEP 4: «muito» in front of an adjective means «very» and does not change: «Ela é muito alta», «Eles são muito legais». «Um pouco» means «a bit»: «Ele é um pouco baixo». STEP 5: to make a sentence negative, put «não» before the verb: «Eu não sou alto», «Ela não é baixa». For a short answer you repeat the verb, usually with two «não»: «Você é alto? — Não, não sou.» Say «Sim, sou.» for yes. STEP 6: to connect ideas use «e» (and), «mas» (but) and «também» (also): «Ela é alta e simpática, mas não é muito feliz hoje.» Careful: «também» comes after the verb, «Eu também sou…», or at the end.",
-        "comparacao": "In English adjectives never change: «tall» is the same for a man, a woman and ten people. In Portuguese the adjective must match. The rule is mechanical and easy once you see it: «-o» becomes «-a», then add «-s» for the plural. In English you say «She is not tall» with the helper «do» in other verbs («I do not work»); with «ser» Portuguese just puts «não» before the verb, like English puts «not» after «am/is».",
+        "explicacao": "STEP 1: an adjective agrees in gender and number with the person it describes («Pedro é alto», «Ana é alta», «Eles são altos», «Elas são altas»). STEP 2: «-o» becomes «-a» for feminine («alto, alta», «bonito, bonita»); «-e», «-l», «-z» stay identical for masculine and feminine («inteligente», «legal», «feliz»). STEP 3: plural adds «-s» («altos, inteligentes»), «-l» changes to «-is» («legais»), and «-z» adds «-es» («felizes»). STEP 4: «muito» before an adjective means «very» and never changes («Ela é muito alta»). STEP 5: to negate, put «não» BEFORE the verb: «Eu não sou alto», «Ela não é baixa». Short answer for no: «Não, não sou.» STEP 6: connect with «e» (and), «mas» (but), and «também» (also).",
+        "comparacao": "In English adjectives never change: «tall» stays «tall» for one woman or ten men. In Portuguese the adjective agrees («-o/-a» and plural), while «muito» (very) never changes. Also put «não» directly before the verb («Eu não sou alto»), unlike English «not» after «am/is».",
         "tabela": [
           {
             "type": "ends in -o",
@@ -156,70 +212,162 @@
         "tag": "Adjectives"
       },
       {
-        "tipo": "dialogo",
-        "min": 4,
-        "titulo": "The new colleagues",
-        "contexto": "Camila and Lucas talk about two new people at work.",
-        "linhas": [
+        "tipo": "exercicios",
+        "min": 9,
+        "itens": [
           {
-            "personagem": "Camila",
-            "ru": "— Quem é ele?",
-            "pt": "— Who is he?",
-            "audio": "Quem é ele?"
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Ela é alta",
+            "opcoes": [
+              "Ela é alta",
+              "Ele é alto",
+              "Eles são legais"
+            ],
+            "gabarito": "Ela é alta",
+            "explicacao": "Notice «ela» (she) paired with feminine ending «-a» in «alta».",
+            "id": "br-002-e13"
           },
           {
-            "personagem": "Lucas",
-            "ru": "— Ele é Rafael. Ele é novo aqui.",
-            "pt": "— He is Rafael. He is new here.",
-            "audio": "Ele é Rafael. Ele é novo aqui."
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Eles são legais",
+            "opcoes": [
+              "Eles são legais",
+              "Ela é alta",
+              "Ele não é alto"
+            ],
+            "gabarito": "Eles são legais",
+            "explicacao": "Notice the plural «-is» ending in «legais».",
+            "id": "br-002-e14"
           },
           {
-            "personagem": "Camila",
-            "ru": "— Ele é simpático?",
-            "pt": "— Is he nice?",
-            "audio": "Ele é simpático?"
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Eu não sou alto",
+            "opcoes": [
+              "Eu não sou alto",
+              "Ela é alta",
+              "Ele não é alto"
+            ],
+            "gabarito": "Eu não sou alto",
+            "explicacao": "«Não» comes immediately before «sou».",
+            "id": "br-002-e15"
           },
           {
-            "personagem": "Lucas",
-            "ru": "— Sim, é muito simpático. E ela é Bianca.",
-            "pt": "— Yes, he is very nice. And she is Bianca.",
-            "audio": "Sim, é muito simpático. E ela é Bianca."
+            "tipo": "multiple-choice",
+            "enunciado": "How do you say «They (mixed group) are nice/cool»?",
+            "opcoes": [
+              "Eles são legais.",
+              "Eles são legal.",
+              "Eles são legals."
+            ],
+            "gabarito": "Eles são legais.",
+            "explicacao": "Adjectives ending in «-l» replace «-l» with «-is» in the plural.",
+            "id": "br-002-e16"
           },
           {
-            "personagem": "Camila",
-            "ru": "— Ela é alta?",
-            "pt": "— Is she tall?",
-            "audio": "Ela é alta?"
+            "tipo": "multiple-choice",
+            "enunciado": "Which negative sentence has the right word order?",
+            "opcoes": [
+              "Eu não sou alto.",
+              "Eu sou não alto.",
+              "Não eu sou alto."
+            ],
+            "gabarito": "Eu não sou alto.",
+            "explicacao": "«Não» always goes right before the verb.",
+            "id": "br-002-e17"
           },
           {
-            "personagem": "Lucas",
-            "ru": "— Não, ela não é alta, mas é muito legal.",
-            "pt": "— No, she is not tall, but she is very nice.",
-            "audio": "Não, ela não é alta, mas é muito legal."
+            "tipo": "multiple-choice",
+            "enunciado": "How do you say «She is very tall»?",
+            "opcoes": [
+              "Ela é muito alta.",
+              "Ela é muita alta.",
+              "Ela é muito alto."
+            ],
+            "gabarito": "Ela é muito alta.",
+            "explicacao": "«Muito» meaning «very» is invariable; «alta» agrees with «ela».",
+            "id": "br-002-e18"
           },
           {
-            "personagem": "Camila",
-            "ru": "— E vocês são amigos?",
-            "pt": "— And are you friends?",
-            "audio": "E vocês são amigos?"
+            "tipo": "multiple-choice",
+            "enunciado": "What is the plural of «feliz»?",
+            "opcoes": [
+              "felizes",
+              "felizs",
+              "felizis"
+            ],
+            "gabarito": "felizes",
+            "explicacao": "Adjectives ending in «-z» add «-es» in the plural.",
+            "id": "br-002-e19"
           },
           {
-            "personagem": "Lucas",
-            "ru": "— A gente é, sim!",
-            "pt": "— We are, yes!",
-            "audio": "A gente é, sim!"
+            "tipo": "fill-gap",
+            "enunciado": "Ana é muito ___. (tall, feminine)",
+            "opcoes": [
+              "alta",
+              "alto",
+              "altas"
+            ],
+            "gabarito": "alta",
+            "explicacao": "«Ana» is feminine singular -> «alta».",
+            "id": "br-002-e20"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Lucas e Rafael são ___. (intelligent)",
+            "opcoes": [
+              "inteligentes",
+              "inteligenta",
+              "inteligente"
+            ],
+            "gabarito": "inteligentes",
+            "explicacao": "Adjectives ending in «-e» add «-s» in the plural.",
+            "id": "br-002-e21"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Ela ___ é baixa. (is not)",
+            "opcoes": [
+              "não",
+              "nunca",
+              "nada"
+            ],
+            "gabarito": "não",
+            "explicacao": "Put «não» before «é».",
+            "id": "br-002-e22"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «Ela não é alta.»",
+            "opcoes": [
+              "Ela",
+              "não",
+              "é",
+              "alta."
+            ],
+            "gabarito": "Ela não é alta.",
+            "explicacao": "Subject + «não» + verb + adjective.",
+            "id": "br-002-e23"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Describe one man and one woman using «é muito...» or «não é...» and an adjective that changes «-o / -a».",
+            "respostaEsperada": "Ele é muito alto. Ela não é baixa.",
+            "id": "br-002-e24"
           }
         ]
       },
       {
         "tipo": "producao",
-        "min": 4,
-        "enunciado": "Describe three people you know with «é muito…», «não é muito…» and «é um pouco…». Use «e» and «mas» at least once. Pay attention to «-o» and «-a»."
+        "min": 3,
+        "enunciado": "Describe three people you know aloud with «é muito…», «não é muito…», and «é um pouco…»."
       },
       {
         "tipo": "revisao",
-        "min": 4,
-        "enunciado": "Say the present of «ser» from memory, from «eu sou» to «eles são». Say one sentence with «você é» and one with «a gente é»."
+        "min": 2,
+        "enunciado": "Say aloud the feminine and plural forms of «alto», «legal», «feliz», and «inteligente»."
       }
     ]
   },
