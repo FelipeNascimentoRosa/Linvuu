@@ -40,6 +40,31 @@ const indiceV2 = (idioma: string) => {
   return indicesV2.get(idioma)!;
 };
 
+export type VelocidadeAudio = 1 | 0.75;
+export const EVENTO_VELOCIDADE_AUDIO = 'linvuu:vel-audio';
+const CHAVE_VELOCIDADE_AUDIO = 'linvuu:vel-audio';
+
+export function lerVelocidadeAudio(): VelocidadeAudio {
+  try {
+    return typeof localStorage !== 'undefined' && localStorage.getItem(CHAVE_VELOCIDADE_AUDIO) === '0.75' ? 0.75 : 1;
+  } catch {
+    return 1;
+  }
+}
+
+export function definirVelocidadeAudio(v: VelocidadeAudio): void {
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(CHAVE_VELOCIDADE_AUDIO, String(v));
+  } catch {}
+  if (atual) {
+    atual.playbackRate = v;
+    if ('preservesPitch' in atual) atual.preservesPitch = true;
+  }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(EVENTO_VELOCIDADE_AUDIO, { detail: v }));
+  }
+}
+
 let atual: HTMLAudioElement | null = null;
 let cancelar = 0;
 
@@ -60,7 +85,7 @@ const vozDoNavegador = (texto: string, idioma: string) => new Promise<boolean>((
   if (typeof speechSynthesis === 'undefined') return ok(false);
   const limpo = textoParaAudio(texto).replace(/[—…]/g, ' ');
   const u = new SpeechSynthesisUtterance(limpo);
-  u.lang = LANG[idioma] ?? idioma; u.rate = 0.85;
+  u.lang = LANG[idioma] ?? idioma; u.rate = lerVelocidadeAudio() === 0.75 ? 0.68 : 0.85;
   const v = speechSynthesis.getVoices().find((x) => x.lang.toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase()));
   if (v) u.voice = v;
   // Alguns navegadores não avisam o fim (sem voz do idioma, aba em segundo plano, fala cancelada).
@@ -131,6 +156,9 @@ async function tocar(texto: string, idioma: string, minha: number, aoComecar?: A
       const a = new Audio(origem);
       // Áudio remoto do APK usa CORS, compatível com Cross-Origin-Resource-Policy.
       a.crossOrigin = 'anonymous';
+      const vel = lerVelocidadeAudio();
+      a.playbackRate = vel;
+      if ('preservesPitch' in a) a.preservesPitch = true;
       atual = a;
       // onpause: parar() pausa o áudio; sem isso a promessa ficava pendente e o botão preso em "Ouvindo…".
       await new Promise<void>((ok, erro) => {

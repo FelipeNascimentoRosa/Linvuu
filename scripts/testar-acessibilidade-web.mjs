@@ -122,6 +122,15 @@ try {
         const url = `https://${cen.host}${rota}`;
         await page.goto(url, { waitUntil: 'networkidle' });
         await page.waitForTimeout(300);
+        if (rota === cen.rotaTema) {
+          const btnVel = page.locator('.sessao-vel-btn');
+          await btnVel.waitFor();
+          if ((await btnVel.getAttribute('aria-pressed')) !== 'false') throw new Error(`Botão de velocidade iniciou pressionado em ${url}`);
+          await btnVel.click();
+          if ((await btnVel.getAttribute('aria-pressed')) !== 'true') throw new Error(`Botão de velocidade não ativou 0.75x em ${url}`);
+          await btnVel.click();
+          if ((await btnVel.getAttribute('aria-pressed')) !== 'false') throw new Error(`Botão de velocidade não voltou a 1x em ${url}`);
+        }
         totalBloqueantes += await rodarAxe(page, `${cen.host}${rota} [${vp.nome}, claro]`);
       }
 

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Bloco, Exercicio, Palavra, SessaoAula } from '../lib/aulas';
 import { corrigirResposta, resumirExercicios, normalizarResposta as norm } from '../lib/correcaoExercicios';
 import { consentimento, definirConsentimento, registrar } from '../lib/medicao';
-import { falar, falarLista, falarTrechos, parar, temVoz } from '../lib/audio';
+import { EVENTO_VELOCIDADE_AUDIO, definirVelocidadeAudio, falar, falarLista, falarTrechos, lerVelocidadeAudio, parar, temVoz, type VelocidadeAudio } from '../lib/audio';
 
 import { trechos } from '../lib/narracao';
 import { textos } from '../lib/textos';
@@ -170,6 +170,12 @@ function Exercicios({ itens, idioma, ponto }: { itens: Exercicio[]; idioma: stri
         if (res === null) { if (pode) verificar(); } else avancar();
         return;
       }
+      if ((e.key === 'r' || e.key === 'R') && ex.audio) {
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || alvo?.isContentEditable) return;
+        e.preventDefault();
+        void falar(ex.audio, idioma);
+        return;
+      }
       if (res !== null || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || alvo?.isContentEditable) return;
       if (!/^[1-9]$/.test(e.key)) return;
       const k = Number(e.key) - 1;
@@ -205,7 +211,7 @@ function Exercicios({ itens, idioma, ponto }: { itens: Exercicio[]; idioma: stri
         </div>
       </div>
       <p id="ex-enunciado" className="ex-enunciado">{ex.enunciado}</p>
-      {ex.audio && <div className="ex-audio"><Audio texto={ex.audio} idioma={idioma} /> <span>{T.tocarOuvir}</span></div>}
+      {ex.audio && <div className="ex-audio"><Audio texto={ex.audio} idioma={idioma} /> <span>{T.tocarOuvir} · <kbd>R</kbd></span></div>}
       {comOpcoes && (
         <div className="ex-opcoes" role="radiogroup" aria-label={T.opcoes}>
           {ex.opcoes!.map((o) => (
@@ -417,12 +423,34 @@ export function Sessao({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
       </ol>
   );
 
+  const [vel, setVel] = useState<VelocidadeAudio>(() => lerVelocidadeAudio());
+  useEffect(() => {
+    const aoMudar = (e: Event) => {
+      const det = (e as CustomEvent<VelocidadeAudio>).detail;
+      setVel(det === 0.75 ? 0.75 : 1);
+    };
+    window.addEventListener(EVENTO_VELOCIDADE_AUDIO, aoMudar);
+    return () => window.removeEventListener(EVENTO_VELOCIDADE_AUDIO, aoMudar);
+  }, []);
+
   return (
     <div className={`sessao${compacta ? " app-sessao" : ""}`}>
       {compacta && <div className="app-etapa-progresso"><span>{T.bloco(idx + 1, total, b.min)}</span><strong>{completa ? total : idx + 1}/{total}</strong><progress max={total} value={completa ? total : idx} aria-label={T.blocosSessao} /></div>}
       {voz === false && <p className="nota">{T.semVoz(nomeIdioma ?? idioma)}</p>}
       <div role="status">{provisorio && <p className="nota nota-audio">{provisorio === 'falha' ? T.provisorioFalha : T.provisorio}</p>}</div>
       {compacta ? <details className="app-navegador-etapas"><summary><span>{T.blocosSessao}</span><span>{idx + 1}/{total} <span aria-hidden="true">⌄</span></span></summary>{etapas}</details> : etapas}
+      <div className="sessao-vel">
+        <button
+          type="button"
+          className="sessao-vel-btn"
+          aria-pressed={vel === 0.75}
+          onClick={() => { const prox: VelocidadeAudio = vel === 0.75 ? 1 : 0.75; definirVelocidadeAudio(prox); setVel(prox); }}
+        >
+          {LOCALE.codigo === 'pt-BR'
+            ? (vel === 0.75 ? 'Ritmo do áudio: Devagar (0,75×)' : 'Ritmo do áudio: Normal (1×)')
+            : (vel === 0.75 ? 'Audio pace: Slow (0.75×)' : 'Audio pace: Normal (1×)')}
+        </button>
+      </div>
       <div className="bloco">
         <div className="bloco-topo"><h2 ref={tituloEtapa} className={compacta ? "app-etapa-titulo" : undefined} tabIndex={-1}>{T.rotuloBloco[b.tipo]}</h2><span>{T.bloco(idx + 1, total, b.min)}</span></div>
         <Conteudo key={idx} b={b} idioma={idioma} explicacao={explicacao} ponto={{ idioma, aula, sessao: sessao.sessao, bloco: idx + 1 }} />
