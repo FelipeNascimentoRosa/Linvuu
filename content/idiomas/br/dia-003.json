@@ -21,7 +21,7 @@
     "blocos": [
       {
         "tipo": "palavras",
-        "min": 5,
+        "min": 4,
         "itens": [
           {
             "ru": "mãe",
@@ -153,62 +153,60 @@
       },
       {
         "tipo": "gramatica",
-        "min": 9,
+        "min": 6,
         "titulo": "The nasal vowels and where the stress falls",
-        "explicacao": "STEP 1: Portuguese has five oral vowels (a, e, i, o, u), pronounced clearly and without the English «glide»: «a» as in «father», «i» as in «see». STEP 2: the vowels also come in a nasal version. The air goes through the nose and the vowel gets a «nasal» color, without a clear «n» or «m» sound afterwards. You write them with a tilde («ã», «õ») or with «m» or «n» after the vowel: «mãe, pão, bom, sim, bem, um, onde». STEP 3: stress. If a word has an accent mark, stress that syllable: «café, você, último». Without a mark, the stress is on the last syllable when the word ends in «r, l, z, i, u» or in «im, om, um, ã, ão»: «falar, Brasil, feliz, aqui, jardim, irmã». In all other words it is on the second to last syllable, including words in «-em» and «-ens»: «casa, amigo, obrigado, tarde, homem, viagem». STEP 4: unstressed vowels at the end of a word are weak: the final «e» sounds like a short «ee» («noite» = NOY-tchee) and the final «o» sounds like «oo» («obrigado» ends in «doo»).",
-        "comparacao": "English has nasal vowels only as a side effect of an «n» or «m» in words like «sing» or «can't». Portuguese uses them to tell words apart: «pão» (bread) is not «pau» (stick), «mão» (hand) is not «mau» (bad), «lã» (wool) is not «lá» (there). Do not add an «n» sound at the end of «bom», «sim» and «não»: just nasalize the vowel.",
+        "explicacao": "STEP 1: Portuguese has five oral vowels (a, e, i, o, u), spoken clearly without an English «glide». STEP 2: they also come in a nasal version. Air goes through the nose without adding a clear «n» or «m» consonant afterwards. Look for «ã», «õ» or «m/n» closing a syllable: «mãe, pão, bom, sim, bem, um, onde». STEP 3: if a word has an accent mark, stress that syllable: «café, você, último». Without a mark, stress the last syllable when ending in «r, l, z, i, u» or «im, om, um, ã, ão» («Brasil, aqui, irmã»); in all other words stress the second-to-last syllable («casa, obrigado, tarde, homem»). STEP 4: final unstressed «e» sounds like «ee» («noite» = NOY-tchee) and final «o» sounds like «oo» («obrigado» ends in «doo»).",
+        "comparacao": "English nasalizes vowels slightly before n/m, whereas Portuguese uses nasalization to distinguish words: «pão» (bread) is not «pau» (stick), «mão» (hand) is not «mau» (bad). Do not close «bom, sim, não» with your lips or tongue.",
         "tabela": [
           {
             "spelling": "ã, õ",
-            "how_to_say": "nasal vowel (the tilde is the nasal mark)",
+            "how_to_say": "nasal vowel (tilde = nasal mark)",
             "examples": "maçã, limões, mãe"
           },
           {
             "spelling": "ão",
-            "how_to_say": "a nasal «ow»",
+            "how_to_say": "nasal «ow»",
             "examples": "pão, coração, não"
           },
           {
-            "spelling": "vowel + m or n (before a consonant) or final m",
-            "how_to_say": "nasal vowel",
-            "examples": "bom, sim, um, onde, tempo"
+            "spelling": "vowel + m or n (syllable end)",
+            "how_to_say": "nasal vowel without closing consonant",
+            "examples": "bom, sim, um, onde"
           },
           {
-            "spelling": "final e",
-            "how_to_say": "weak «ee»",
-            "examples": "noite, tarde, desculpe"
-          },
-          {
-            "spelling": "final o",
-            "how_to_say": "weak «oo»",
-            "examples": "tudo, obrigado, logo"
+            "spelling": "final unstressed e / o",
+            "how_to_say": "weak «ee» / «oo»",
+            "examples": "noite, tarde / tudo, obrigado"
           }
         ],
         "erros": [
           {
-            "errado": "saying «NOW-n» or «NOWN» for «não»",
+            "errado": "saying «NOW-n» for «não»",
             "certo": "NOW~",
-            "motivo": "Nasalize the vowel; no clear «n» at the end."
+            "motivo": "Nasalize the vowel; no clear «n» at the end.",
+            "audio": "não"
           },
           {
             "errado": "saying «POW-oh» for «pão»",
             "certo": "POW~",
-            "motivo": "The word has one syllable."
+            "motivo": "The word has one syllable.",
+            "audio": "pão"
           },
           {
-            "errado": "saying «BOHM» for «bom» with a clear «m»",
+            "errado": "saying «BOHM» for «bom» with closed lips",
             "certo": "BOH~",
-            "motivo": "Close the vowel with the nose, not with the lips."
+            "motivo": "Close the vowel through the nose, not with the lips.",
+            "audio": "bom"
           }
         ],
         "tag": "Pronunciation"
       },
       {
         "tipo": "gramatica",
-        "min": 9,
+        "min": 6,
         "titulo": "Consonants: r, lh, nh, t and d before i, final l, j and x",
-        "explicacao": "STEP 1: the letter «r» has two sounds. At the beginning of a word, after «n», «l» or «s», and when it is written «rr», it is an «h»-like sound, a little rough in some regions: «rua» (HOO-ah), «carro» (KAH-hoo). Between vowels, it is a quick tap, like the «tt» in American «butter»: «caro» (KAH-roo), «hora» (OH-rah). STEP 2: «lh» sounds like «ly» («filho»), «nh» like «ny» («nenhum», «amanhã»). STEP 3: in most of Brazil «t» before «i» and «d» before «i» become «tch» and «dj»: «tia» (TCHEE-ah), «dia» (DJEE-ah), «noite» (NOY-tchee), «grande» (GRAH~-djee). The same happens before a final unstressed «e» that sounds like «i». STEP 4: a final «l» sounds like «oo»: «Brasil» (brah-ZEE-oo), «hotel» (oh-TEH-oo). STEP 5: «j» and «g» before «e» or «i» are «zh» as in «measure»: «hoje», «gente». «x» and «ch» are «sh»: «xícara», «chá». «s» between vowels is «z»: «casa» (KAH-zah). «c» before e or i is «s»: «cedo».",
-        "comparacao": "You already make most of these sounds in English: «zh» in «measure», «sh», the tap in «butter», the «tch» in «church». The surprises are the rough «h» for the «r», the «dj» and «tch» before «i», and the «oo» at the end of «Brasil». These are not regional accents: you will hear them in São Paulo, Rio, Belo Horizonte and Salvador.",
+        "explicacao": "STEP 1: initial «r», «rr», and «r» after n/l/s sound like an English «h» (a bit throaty): «rua» (HOO-ah), «carro» (KAH-hoo). Between two vowels, a single «r» is a quick tap like American «butter»: «caro» (KAH-roo). STEP 2: «lh» sounds like «ly» («filho»), «nh» like «ny» («nenhum», «amanhã»). STEP 3: in most of Brazil, «t» and «d» before «i» (or final «-te/-de» sounding like «i») become «tch» and «dj»: «tia» (TCHEE-ah), «dia» (DJEE-ah), «noite» (NOY-tchee). STEP 4: final «l» sounds like «oo»: «Brasil» (brah-ZEE-oo), «hotel» (oh-TEH-oo). STEP 5: «j» and «g» before e/i sound like «zh» in «measure» («hoje»); «ch» and «x» sound like «sh» («xícara»); single «s» between vowels sounds like «z» («casa»).",
+        "comparacao": "You already have «zh» (measure), «sh», the «butter» tap, and «tch» in English. The new habits are the «h»-like initial r/rr, «dj/tch» before «i», and the final «-l» turning into «oo» in «Brasil» and «hotel».",
         "tabela": [
           {
             "spelling": "r at the start, rr",
@@ -221,17 +219,12 @@
             "example": "caro, hora, obrigado"
           },
           {
-            "spelling": "lh",
-            "sound": "ly",
-            "example": "filho, trabalho, olho"
+            "spelling": "lh / nh",
+            "sound": "ly / ny",
+            "example": "filho / amanhã, nenhum"
           },
           {
-            "spelling": "nh",
-            "sound": "ny",
-            "example": "amanhã, nenhum, vinho"
-          },
-          {
-            "spelling": "ti, di (and final -te, -de as «i»)",
+            "spelling": "ti, di (or final -te, -de)",
             "sound": "tchi, dji",
             "example": "tia, dia, noite, grande"
           },
@@ -241,49 +234,186 @@
             "example": "Brasil, hotel, total"
           },
           {
-            "spelling": "j; g before e, i",
-            "sound": "zh",
-            "example": "hoje, gente, gelado"
-          },
-          {
-            "spelling": "x, ch",
-            "sound": "sh",
-            "example": "xícara, chá, chuva"
-          },
-          {
-            "spelling": "s between vowels",
-            "sound": "z",
-            "example": "casa, mesa, rosa"
+            "spelling": "j; g before e, i / x, ch / s between vowels",
+            "sound": "zh / sh / z",
+            "example": "hoje / xícara / casa"
           }
         ],
         "erros": [
           {
-            "errado": "saying «ROO-ah» with an English «r» for «rua»",
+            "errado": "saying «ROO-ah» with English «r» for «rua»",
             "certo": "HOO-ah",
-            "motivo": "The initial «r» is closer to an English «h»."
+            "motivo": "Initial «r» sounds like English «h».",
+            "audio": "rua"
           },
           {
             "errado": "saying «FEE-lee-oh» for «filho»",
             "certo": "FEE-lyoo",
-            "motivo": "«lh» is one sound, «ly»."
+            "motivo": "«lh» is one sound, «ly».",
+            "audio": "filho"
           },
           {
             "errado": "saying «brah-ZEEL» with a clear «l» for «Brasil»",
             "certo": "brah-ZEE-oo",
-            "motivo": "The final «l» sounds like «oo»."
+            "motivo": "Final «l» sounds like «oo».",
+            "audio": "Brasil"
           }
         ],
         "tag": "Pronunciation"
       },
       {
+        "tipo": "exercicios",
+        "min": 9,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "pão",
+            "opcoes": [
+              "pão",
+              "rua",
+              "filho"
+            ],
+            "gabarito": "pão",
+            "explicacao": "Notice the single-syllable nasal «ão».",
+            "id": "br-001-e25"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "filho",
+            "opcoes": [
+              "filho",
+              "rua",
+              "Brasil"
+            ],
+            "gabarito": "filho",
+            "explicacao": "The digraph «lh» sounds like «ly» in one glide.",
+            "id": "br-001-e26"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Brasil",
+            "opcoes": [
+              "Brasil",
+              "café",
+              "hoje"
+            ],
+            "gabarito": "Brasil",
+            "explicacao": "Notice that final «-l» becomes «oo», never a hard English «l».",
+            "id": "br-001-e27"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "rua",
+            "opcoes": [
+              "rua",
+              "caro",
+              "noite"
+            ],
+            "gabarito": "rua",
+            "explicacao": "Initial «r» sounds close to an English «h».",
+            "id": "br-001-e28"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Why are «carro» (car) and «caro» (expensive) different words in Portuguese?",
+            "opcoes": [
+              "«rr» is an h-like sound; single «r» between vowels is a quick tap",
+              "«carro» is stressed on the last syllable",
+              "There is no difference in speech"
+            ],
+            "gabarito": "«rr» is an h-like sound; single «r» between vowels is a quick tap",
+            "explicacao": "Single «r» vs «rr» changes the sound and the word completely.",
+            "id": "br-001-e29"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How does «dia» sound in most of Brazil?",
+            "opcoes": [
+              "DJEE-ah",
+              "DEE-ah",
+              "TCHEE-ah"
+            ],
+            "gabarito": "DJEE-ah",
+            "explicacao": "«d» before «i» usually palatalizes to «dj».",
+            "id": "br-001-e30"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which word ends with an «oo» sound even though it is written with «-l»?",
+            "opcoes": [
+              "Brasil",
+              "café",
+              "mãe"
+            ],
+            "gabarito": "Brasil",
+            "explicacao": "Final «-l» turns into «oo» across Brazil: «brah-ZEE-oo».",
+            "id": "br-001-e31"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Without an accent mark, which syllable is stressed in «obrigado»?",
+            "opcoes": [
+              "ga",
+              "o",
+              "do"
+            ],
+            "gabarito": "ga",
+            "explicacao": "Words ending in «-o» without an accent mark take stress on the second-to-last syllable.",
+            "id": "br-001-e32"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "In «amanhã», the digraph «nh» sounds like ___.",
+            "opcoes": [
+              "ny",
+              "ly",
+              "sh"
+            ],
+            "gabarito": "ny",
+            "explicacao": "«nh» = «ny» (like «canyon»); «lh» = «ly».",
+            "id": "br-001-e33"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "In «noite», the final unstressed «-te» sounds like ___.",
+            "opcoes": [
+              "tchee",
+              "djee",
+              "teh"
+            ],
+            "gabarito": "tchee",
+            "explicacao": "Final weak «e» sounds like «i», turning «te» into «tchee».",
+            "id": "br-001-e34"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "não",
+            "respostaEsperada": "não",
+            "explicacao": "Write: não. One syllable with the nasal tilde over «a».",
+            "id": "br-001-e35"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Write two Portuguese words you learned today that show two different sounds of «r» or «lh/nh».",
+            "respostaEsperada": "rua e caro; filho e nenhum",
+            "id": "br-001-e36"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 4,
-        "enunciado": "Read aloud, slowly: «A rua é grande. O filho de Marina trabalha hoje no hotel. A xícara é cara.» Check the «r», the «lh», the «dj» in «grande» and the final «l» in «hotel»."
+        "min": 3,
+        "enunciado": "Read aloud slowly: «A rua é grande. O filho de Marina trabalha hoje no hotel. A xícara é cara.» Focus on initial «r», «lh», «dj» in «grande» and the final «l» in «hotel»."
       },
       {
         "tipo": "revisao",
-        "min": 3,
-        "enunciado": "Spell your name again, then spell «obrigado», «tchau» and «bom dia» with the Portuguese letter names."
+        "min": 2,
+        "enunciado": "Say aloud without looking: «não, pão, mãe, rua, carro, caro, filho, dia, Brasil»."
       }
     ]
   },

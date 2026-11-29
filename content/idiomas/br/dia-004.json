@@ -34,7 +34,7 @@
             ],
             "gabarito": "Bom dia",
             "explicacao": "Listen to the nasal «bom» and the «dj» in «dia».",
-            "id": "br-001-e01"
+            "id": "br-001-e37"
           },
           {
             "tipo": "audio-recognition",
@@ -47,7 +47,7 @@
             ],
             "gabarito": "Boa noite",
             "explicacao": "The final «te» sounds like «tchee».",
-            "id": "br-001-e02"
+            "id": "br-001-e38"
           },
           {
             "tipo": "audio-recognition",
@@ -60,7 +60,7 @@
             ],
             "gabarito": "Tudo bem?",
             "explicacao": "The nasal «bem» ends the question.",
-            "id": "br-001-e03"
+            "id": "br-001-e39"
           },
           {
             "tipo": "audio-recognition",
@@ -73,7 +73,7 @@
             ],
             "gabarito": "Obrigada",
             "explicacao": "A woman says «obrigada».",
-            "id": "br-001-e04"
+            "id": "br-001-e40"
           },
           {
             "tipo": "audio-recognition",
@@ -86,7 +86,7 @@
             ],
             "gabarito": "pão",
             "explicacao": "Nasal «ão»: one syllable.",
-            "id": "br-001-e05"
+            "id": "br-001-e41"
           },
           {
             "tipo": "audio-recognition",
@@ -99,7 +99,7 @@
             ],
             "gabarito": "filho",
             "explicacao": "The «lh» sounds like «ly».",
-            "id": "br-001-e06"
+            "id": "br-001-e42"
           },
           {
             "tipo": "audio-recognition",
@@ -112,7 +112,7 @@
             ],
             "gabarito": "Brasil",
             "explicacao": "The final «l» sounds like «oo».",
-            "id": "br-001-e07"
+            "id": "br-001-e43"
           },
           {
             "tipo": "audio-recognition",
@@ -120,7 +120,7 @@
             "audio": "Boa tarde",
             "respostaEsperada": "Boa tarde",
             "explicacao": "Write: Boa tarde.",
-            "id": "br-001-e08"
+            "id": "br-001-e44"
           },
           {
             "tipo": "audio-recognition",
@@ -128,7 +128,7 @@
             "audio": "Tudo bem",
             "respostaEsperada": "Tudo bem",
             "explicacao": "Write: Tudo bem.",
-            "id": "br-001-e09"
+            "id": "br-001-e45"
           },
           {
             "tipo": "audio-recognition",
@@ -136,7 +136,7 @@
             "audio": "Até logo",
             "respostaEsperada": "Até logo",
             "explicacao": "Write: Até logo.",
-            "id": "br-001-e10"
+            "id": "br-001-e46"
           },
           {
             "tipo": "multiple-choice",
@@ -148,7 +148,7 @@
             ],
             "gabarito": "Boa tarde",
             "explicacao": "«Boa tarde» is used from noon until dusk.",
-            "id": "br-001-e11"
+            "id": "br-001-e47"
           },
           {
             "tipo": "multiple-choice",
@@ -160,7 +160,7 @@
             ],
             "gabarito": "Obrigada",
             "explicacao": "The ending follows the person who speaks.",
-            "id": "br-001-e12"
+            "id": "br-001-e48"
           },
           {
             "tipo": "multiple-choice",
@@ -172,7 +172,7 @@
             ],
             "gabarito": "por favor",
             "explicacao": "«De nada» is «you're welcome» and «desculpe» is «sorry».",
-            "id": "br-001-e13"
+            "id": "br-001-e49"
           },
           {
             "tipo": "multiple-choice",
@@ -184,7 +184,7 @@
             ],
             "gabarito": "gê",
             "explicacao": "«Gê» sounds like «zhay».",
-            "id": "br-001-e14"
+            "id": "br-001-e50"
           },
           {
             "tipo": "multiple-choice",
@@ -196,19 +196,7 @@
             ],
             "gabarito": "oo",
             "explicacao": "The final «l» sounds like «oo».",
-            "id": "br-001-e15"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Which is the stressed syllable in «obrigado»?",
-            "opcoes": [
-              "ga",
-              "o",
-              "do"
-            ],
-            "gabarito": "ga",
-            "explicacao": "Without an accent mark, words ending in a vowel are stressed on the second to last syllable.",
-            "id": "br-001-e16"
+            "id": "br-001-e51"
           },
           {
             "tipo": "fill-gap",
@@ -220,7 +208,7 @@
             ],
             "gabarito": "Bom",
             "explicacao": "«Dia» is masculine: «bom dia».",
-            "id": "br-001-e17"
+            "id": "br-001-e52"
           },
           {
             "tipo": "fill-gap",
@@ -232,11 +220,11 @@
             ],
             "gabarito": "Boa",
             "explicacao": "«Noite» is feminine: «boa noite».",
-            "id": "br-001-e18"
+            "id": "br-001-e53"
           },
           {
             "tipo": "fill-gap",
-            "enunciado": "Tudo ___ , e você?",
+            "enunciado": "Tudo ___, e você?",
             "opcoes": [
               "bem",
               "bom",
@@ -244,19 +232,7 @@
             ],
             "gabarito": "bem",
             "explicacao": "The fixed answer is «tudo bem».",
-            "id": "br-001-e19"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "A woman says: ___ !",
-            "opcoes": [
-              "Obrigada",
-              "Obrigado",
-              "Obrigados"
-            ],
-            "gabarito": "Obrigada",
-            "explicacao": "A woman thanks with «obrigada».",
-            "id": "br-001-e20"
+            "id": "br-001-e54"
           },
           {
             "tipo": "sentence-ordering",
@@ -269,36 +245,25 @@
             ],
             "gabarito": "Tudo bem, e você?",
             "explicacao": "The usual answer plus a question back.",
-            "id": "br-001-e21"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Put in order: «Até logo!»",
-            "opcoes": [
-              "Até",
-              "logo!"
-            ],
-            "gabarito": "Até logo!",
-            "explicacao": "A set phrase for «see you soon».",
-            "id": "br-001-e22"
+            "id": "br-001-e55"
           },
           {
             "tipo": "producao",
             "enunciado": "Write in Portuguese: Good morning! How are you? Thank you. Bye.",
             "respostaEsperada": "Bom dia! Tudo bem? Obrigado. Tchau.",
-            "id": "br-001-e23"
+            "id": "br-001-e56"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 5,
-        "enunciado": "Have a short conversation with an imaginary person: greet them, ask «tudo bem?», answer, thank them and say goodbye. Spell your name at the end."
+        "enunciado": "Have a short café conversation aloud: greet the attendant, ask «tudo bem?», order «um café, por favor», thank them, say goodbye, and spell your first name with Portuguese letter names."
       },
       {
         "tipo": "revisao",
         "min": 5,
-        "enunciado": "Say three greetings, thank someone, spell your name, and read aloud: «não, pão, mãe, rua, carro, filho, dia, Brasil»."
+        "enunciado": "Lesson 1 milestone: you can now greet by time of day, use «obrigado/obrigada», spell names in Portuguese, and read nasal vowels, «lh/nh», «r/rr», «ti/di», and final «-l». Next lesson: pronouns, «ser», and adjectives."
       }
     ]
   },

@@ -21,12 +21,68 @@
     "blocos": [
       {
         "tipo": "intro",
-        "min": 3,
-        "texto": "You already know more Portuguese than you think: banana, chocolate, samba, favela, capoeira, açaí, carnaval, Brasil. This course teaches the Portuguese of Brazil: how people really speak in São Paulo, Rio, Salvador or Porto Alegre, with enough formal language to be polite everywhere. Today you learn to greet people, to thank them and to say goodbye. Listen first, then repeat out loud: your mouth has to learn the new sounds, not only your eyes."
+        "min": 2,
+        "texto": "You already know more Portuguese than you think: banana, chocolate, samba, açaí, carnaval, Brasil. In just a few minutes you will hear a real café scene, learn why Brazilian greetings change by time of day, and answer your first practice exercises. Listen first, then repeat out loud so your mouth learns the sounds alongside your ears."
+      },
+      {
+        "tipo": "dialogo",
+        "min": 4,
+        "titulo": "Good morning at the café",
+        "contexto": "Marina walks into a café in the morning. João works at the counter.",
+        "linhas": [
+          {
+            "personagem": "Marina",
+            "ru": "— Bom dia!",
+            "pt": "— Good morning!",
+            "audio": "Bom dia!"
+          },
+          {
+            "personagem": "João",
+            "ru": "— Bom dia! Tudo bem?",
+            "pt": "— Good morning! How are you?",
+            "audio": "Bom dia! Tudo bem?"
+          },
+          {
+            "personagem": "Marina",
+            "ru": "— Tudo bem, e você?",
+            "pt": "— I'm fine, and you?",
+            "audio": "Tudo bem, e você?"
+          },
+          {
+            "personagem": "João",
+            "ru": "— Tudo bem, obrigado. Um café?",
+            "pt": "— I'm fine, thanks. A coffee?",
+            "audio": "Tudo bem, obrigado. Um café?"
+          },
+          {
+            "personagem": "Marina",
+            "ru": "— Sim, por favor.",
+            "pt": "— Yes, please.",
+            "audio": "Sim, por favor."
+          },
+          {
+            "personagem": "João",
+            "ru": "— Aqui está.",
+            "pt": "— Here you go.",
+            "audio": "Aqui está."
+          },
+          {
+            "personagem": "Marina",
+            "ru": "— Obrigada! Tchau!",
+            "pt": "— Thank you! Bye!",
+            "audio": "Obrigada! Tchau!"
+          },
+          {
+            "personagem": "João",
+            "ru": "— De nada. Até logo!",
+            "pt": "— You're welcome. See you soon!",
+            "audio": "De nada. Até logo!"
+          }
+        ]
       },
       {
         "tipo": "palavras",
-        "min": 8,
+        "min": 4,
         "itens": [
           {
             "ru": "oi",
@@ -144,7 +200,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 8,
+        "min": 5,
         "titulo": "Greeting people: which word, when",
         "explicacao": "STEP 1: «Oi» is the everyday hello, for friends, strangers and shop assistants alike. «Olá» sounds a little more careful, like in a message or when you meet someone formally. STEP 2: use «bom dia» until about noon, «boa tarde» from noon until it gets dark and «boa noite» after that. Unlike in English, «boa noite» is both «good evening» when you arrive and «good night» when you leave. STEP 3: «tudo bem?» is the question everybody asks. The answer is «tudo bem» or «tudo bem, e você?». It is not a medical question: the answer is almost always «tudo bem». STEP 4: to say thank you, men say «obrigado» and women say «obrigada», because the word agrees with the person speaking. Nobody checks who you are thanking.",
         "comparacao": "In English «How are you?» is a greeting, and so is «tudo bem?» in Portuguese. English has one «you» for everybody; Portuguese uses «você» for people you do not know well and for most situations. You do not need «sir» or «madam» in a shop: «bom dia» is enough.",
@@ -184,7 +240,6 @@
           {
             "errado": "«Obrigado» said by a woman about herself",
             "certo": "obrigada",
-            "audio": "Obrigada",
             "motivo": "A woman says «obrigada»; the ending follows the person who speaks."
           },
           {
@@ -195,72 +250,273 @@
           {
             "errado": "answering «tudo bem?» with a long story",
             "certo": "tudo bem, e você?",
-            "audio": "Tudo bem, e você?",
             "motivo": "It is a greeting, not a question about your health. Keep it short."
           }
         ],
         "tag": "Greetings"
       },
       {
-        "tipo": "dialogo",
-        "min": 6,
-        "titulo": "Good morning at the café",
-        "contexto": "Marina walks into a café in the morning. João works at the counter.",
-        "linhas": [
+        "tipo": "alfabeto",
+        "min": 4,
+        "grupos": [
           {
-            "personagem": "Marina",
-            "ru": "— Bom dia!",
-            "pt": "— Good morning!",
-            "audio": "Bom dia!"
+            "nome": "Part 1 — The 11 letter names that surprise English speakers",
+            "letras": [
+              {
+                "maiuscula": "A",
+                "minuscula": "a",
+                "som": "name: «á» (like «ah»)",
+                "ipa": "/a/",
+                "exemplo": "amigo",
+                "exemploPt": "friend",
+                "nome": "á"
+              },
+              {
+                "maiuscula": "E",
+                "minuscula": "e",
+                "som": "name: «é» (like «eh»)",
+                "ipa": "/ɛ/",
+                "exemplo": "escola",
+                "exemploPt": "school",
+                "nome": "é"
+              },
+              {
+                "maiuscula": "G",
+                "minuscula": "g",
+                "som": "name: «gê» (like «zhay»)",
+                "ipa": "/ʒe/",
+                "exemplo": "gato",
+                "exemploPt": "cat",
+                "nome": "gê"
+              },
+              {
+                "maiuscula": "H",
+                "minuscula": "h",
+                "som": "name: «agá» (ah-GAH); the letter is silent",
+                "ipa": "/aˈga/",
+                "exemplo": "hotel",
+                "exemploPt": "hotel",
+                "nome": "agá"
+              },
+              {
+                "maiuscula": "I",
+                "minuscula": "i",
+                "som": "name: «i» (like «ee»)",
+                "ipa": "/i/",
+                "exemplo": "ilha",
+                "exemploPt": "island",
+                "nome": "i"
+              },
+              {
+                "maiuscula": "J",
+                "minuscula": "j",
+                "som": "name: «jota» (ZHOH-tah)",
+                "ipa": "/ˈʒɔta/",
+                "exemplo": "janeiro",
+                "exemploPt": "January",
+                "nome": "jota"
+              },
+              {
+                "maiuscula": "R",
+                "minuscula": "r",
+                "som": "name: «erre» (EH-hee, open e)",
+                "ipa": "/ˈɛʁi/",
+                "exemplo": "rua",
+                "exemploPt": "street",
+                "nome": "érre"
+              },
+              {
+                "maiuscula": "W",
+                "minuscula": "w",
+                "som": "name: «dáblio» (DAH-blee-oo); foreign words",
+                "ipa": "/ˈdablju/",
+                "exemplo": "web",
+                "exemploPt": "web",
+                "nome": "dáblio"
+              },
+              {
+                "maiuscula": "X",
+                "minuscula": "x",
+                "som": "name: «xis» (like «sheess»)",
+                "ipa": "/ʃis/",
+                "exemplo": "xícara",
+                "exemploPt": "cup",
+                "nome": "xis"
+              },
+              {
+                "maiuscula": "Y",
+                "minuscula": "y",
+                "som": "name: «ípsilon» (EEP-see-lon); foreign words",
+                "ipa": "/ˈipsilõ/",
+                "exemplo": "yoga",
+                "exemploPt": "yoga",
+                "nome": "ípsilon"
+              },
+              {
+                "maiuscula": "Z",
+                "minuscula": "z",
+                "som": "name: «zê» (like «zay»)",
+                "ipa": "/ze/",
+                "exemplo": "zero",
+                "exemploPt": "zero",
+                "nome": "zê"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "exercicios",
+        "min": 8,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Bom dia",
+            "opcoes": [
+              "Bom dia",
+              "Boa tarde",
+              "Boa noite"
+            ],
+            "gabarito": "Bom dia",
+            "explicacao": "Listen for «bom» and the «dj» sound in «dia».",
+            "id": "br-001-e01"
           },
           {
-            "personagem": "João",
-            "ru": "— Bom dia! Tudo bem?",
-            "pt": "— Good morning! How are you?",
-            "audio": "Bom dia! Tudo bem?"
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Tudo bem?",
+            "opcoes": [
+              "Tudo bem?",
+              "Até logo",
+              "Com licença"
+            ],
+            "gabarito": "Tudo bem?",
+            "explicacao": "«Tudo bem?» is the everyday way to ask how someone is.",
+            "id": "br-001-e02"
           },
           {
-            "personagem": "Marina",
-            "ru": "— Tudo bem, e você?",
-            "pt": "— I'm fine, and you?",
-            "audio": "Tudo bem, e você?"
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Obrigada",
+            "opcoes": [
+              "Obrigada",
+              "Obrigado",
+              "De nada"
+            ],
+            "gabarito": "Obrigada",
+            "explicacao": "The final «-a» shows a woman is thanking someone.",
+            "id": "br-001-e03"
           },
           {
-            "personagem": "João",
-            "ru": "— Tudo bem, obrigado. Um café?",
-            "pt": "— I'm fine, thanks. A coffee?",
-            "audio": "Tudo bem, obrigado. Um café?"
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "De nada",
+            "opcoes": [
+              "De nada",
+              "Por favor",
+              "Desculpe"
+            ],
+            "gabarito": "De nada",
+            "explicacao": "«De nada» is the standard reply when someone thanks you.",
+            "id": "br-001-e04"
           },
           {
-            "personagem": "Marina",
-            "ru": "— Sim, por favor.",
-            "pt": "— Yes, please.",
-            "audio": "Sim, por favor."
+            "tipo": "multiple-choice",
+            "enunciado": "It is 8 p.m. and you arrive at a restaurant in São Paulo. What do you say?",
+            "opcoes": [
+              "Boa noite!",
+              "Boa tarde!",
+              "Bom dia!"
+            ],
+            "gabarito": "Boa noite!",
+            "explicacao": "In Portuguese, «boa noite» works both when arriving and when leaving after dark.",
+            "id": "br-001-e05"
           },
           {
-            "personagem": "João",
-            "ru": "— Aqui está.",
-            "pt": "— Here you go.",
-            "audio": "Aqui está."
+            "tipo": "multiple-choice",
+            "enunciado": "Which phrase correctly pairs gender with «dia»?",
+            "opcoes": [
+              "Bom dia",
+              "Boa dia",
+              "Boms dia"
+            ],
+            "gabarito": "Bom dia",
+            "explicacao": "«Dia» is masculine, so it takes «bom»: «bom dia». «Tarde» and «noite» take «boa».",
+            "id": "br-001-e06"
           },
           {
-            "personagem": "Marina",
-            "ru": "— Obrigada! Tchau!",
-            "pt": "— Thank you! Bye!",
-            "audio": "Obrigada! Tchau!"
+            "tipo": "multiple-choice",
+            "enunciado": "What is the name of the letter «G» in Brazilian Portuguese?",
+            "opcoes": [
+              "gê",
+              "jota",
+              "agá"
+            ],
+            "gabarito": "gê",
+            "explicacao": "Watch out: in Portuguese «G» is «gê» (like zhay), while «J» is «jota».",
+            "id": "br-001-e07"
           },
           {
-            "personagem": "João",
-            "ru": "— De nada. Até logo!",
-            "pt": "— You're welcome. See you soon!",
-            "audio": "De nada. Até logo!"
+            "tipo": "multiple-choice",
+            "enunciado": "Which phrase means «excuse me» when passing by or entering a room?",
+            "opcoes": [
+              "com licença",
+              "de nada",
+              "até amanhã"
+            ],
+            "gabarito": "com licença",
+            "explicacao": "«Com licença» asks permission to pass or enter; «desculpe» apologizes.",
+            "id": "br-001-e08"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "___ tarde! (afternoon greeting)",
+            "opcoes": [
+              "Boa",
+              "Bom",
+              "Bem"
+            ],
+            "gabarito": "Boa",
+            "explicacao": "«Tarde» is feminine: «boa tarde».",
+            "id": "br-001-e09"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Um café, por ___. (please)",
+            "opcoes": [
+              "favor",
+              "nada",
+              "bem"
+            ],
+            "gabarito": "favor",
+            "explicacao": "«Por favor» means «please».",
+            "id": "br-001-e10"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «Tudo bem, obrigado.»",
+            "opcoes": [
+              "Tudo",
+              "bem,",
+              "obrigado."
+            ],
+            "gabarito": "Tudo bem, obrigado.",
+            "explicacao": "Usual greeting answer followed by thank you.",
+            "id": "br-001-e11"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Write in Portuguese: Good morning! How are you? Fine, thank you (said by a woman). Bye!",
+            "respostaEsperada": "Bom dia! Tudo bem? Tudo bem, obrigada. Tchau!",
+            "id": "br-001-e12"
           }
         ]
       },
       {
         "tipo": "producao",
-        "min": 5,
-        "enunciado": "Greet an imaginary neighbor in three different ways, out loud: with «oi», with «bom dia» and with «boa tarde». Then thank them and say goodbye."
+        "min": 3,
+        "enunciado": "Greet an imaginary café attendant in three ways aloud: «Oi, tudo bem?», «Bom dia, um café, por favor.», and «Obrigado / Obrigada, tchau!»"
       }
     ]
   },
