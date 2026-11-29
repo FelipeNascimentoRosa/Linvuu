@@ -2,7 +2,7 @@ import { Autoria } from '../components/Autoria';
 import { vitrineDo } from '../config/oferta-publica';
 import { LIVROS_EM_PRODUCAO } from '../lib/livros';
 import { homeText } from '../i18n/home';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import type { Plano } from '../lib/assinatura';
 import { Navegacao } from '../components/Navegacao';
@@ -24,7 +24,7 @@ export default function Assinatura() {
   usePageTitle(LOCALE.codigo === 'pt-BR' ? 'Planos e preços' : 'Linvuu pricing', LOCALE.codigo === 'pt-BR' ? 'Aprenda idiomas com a Linvuu: planos mensal, trimestral com 30% OFF no Pix e anual. Experimente duas aulas grátis, sem cartão.' : undefined, ['pt-BR'], LOCALE.codigo !== 'pt-BR');
   const { usuario, carregando } = useAuth();
   const a = useAssinatura();
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   // Retorno do Stripe não é confirmação de pagamento (Pix e boleto são assíncronos).
   useEffect(() => { if (params.get('ok') === '1') void analytics.capture('checkout_returned', { page: 'plans' }); }, [params]);
   useEffect(() => { void analytics.capture('view_pricing', { page: 'plans' }); }, []);
@@ -35,14 +35,30 @@ export default function Assinatura() {
   const PLANOS: Plano[] = ['mensal', 'trimestral-pix', 'trimestral', 'anual'];
   const pt = LOCALE.codigo === 'pt-BR';
   const pedido = params.get('plano') as Plano | null;
+  const auto = params.get('auto') === '1';
+  const autoDisparado = useRef(false);
   const escolhido0 = pedido && PLANOS.includes(pedido) && (P.moeda === 'BRL' || pedido === 'mensal' || pedido === 'anual') ? pedido : null; // no .com (dólares) só existem mensal e anual
   const escolhido = escolhido0;
   useEffect(() => { if (escolhido === 'trimestral' || escolhido === 'trimestral-pix') setMeioTri(escolhido); }, [escolhido]);
+  useEffect(() => {
+    if (!usuario || carregando || a.carregando || a.ativa || a.indisponivel || !escolhido || !auto || autoDisparado.current) return;
+    autoDisparado.current = true;
+    const next = new URLSearchParams(params);
+    next.delete('auto');
+    setParams(next, { replace: true });
+    setOcupado(true);
+    setErro('');
+    void abrir('checkout', escolhido).catch((e) => {
+      void analytics.capture('checkout_error', { page: 'plans', billing_plan: escolhido });
+      setErro((e as Error).message);
+      setOcupado(false);
+    });
+  }, [usuario, carregando, a.carregando, a.ativa, a.indisponivel, escolhido, auto, params, setParams]);
   const nomePlano: Record<Plano, string> = { mensal: s.mensal, 'trimestral-pix': s.pixBtn, trimestral: s.tresBtn, anual: s.anoBtn };
   const ir = async (t: 'checkout' | 'portal', plano?: Plano) => {
     if (t === 'checkout') void analytics.capture('select_plan', { page: 'plans', billing_plan: plano });
-    // Visitante: vê os preços, mas o pagamento exige conta. O plano escolhido volta na URL e o checkout só abre com um novo clique.
-    if (!usuario) { nav(`/cadastro?proximo=${encodeURIComponent(`/assinatura?plano=${plano ?? 'mensal'}`)}`); return; }
+    // Visitante: vê os preços, mas o pagamento exige conta. O plano escolhido volta marcado com auto=1 para abrir o checkout logo após o login.
+    if (!usuario) { nav(`/cadastro?proximo=${encodeURIComponent(`/assinatura?plano=${plano ?? 'mensal'}&auto=1`)}`); return; }
     setOcupado(true); setErro('');
     try { await abrir(t, plano); } catch (e) {
       if (t === 'checkout' && plano) void analytics.capture('checkout_error', { page: 'plans', billing_plan: plano });

@@ -50,14 +50,14 @@ export function Paywall({ curso, indisponivel, idioma }: { curso: string; indisp
           <ul className="pw-planos" aria-label={brl ? 'Planos disponíveis' : 'Available plans'}>
             {brl ? (
               <>
-                <li><strong>Mensal</strong> · {P.mensal}/mês (cancele quando quiser)</li>
-                <li><strong>3 meses no Pix</strong> · {P.trimestralPix} (30% OFF · ≈ {P.trimestralPixMes}/mês)</li>
-                <li><strong>Anual</strong> · {P.anual} (≈ {P.anualMes}/mês · pagamento único)</li>
+                <li><span><strong>Mensal</strong> · {P.mensal}/mês (cancele quando quiser)</span><Link className="pw-plano-link" to={`/cadastro?proximo=${encodeURIComponent('/assinatura?plano=mensal&auto=1')}`} onClick={() => void analytics.capture('select_plan', { page: idCurso ? 'lesson' : 'grammar', billing_plan: 'mensal' })}>Escolher →</Link></li>
+                <li><span><strong>3 meses no Pix</strong> · {P.trimestralPix} (30% OFF · ≈ {P.trimestralPixMes}/mês)</span><Link className="pw-plano-link" to={`/cadastro?proximo=${encodeURIComponent('/assinatura?plano=trimestral-pix&auto=1')}`} onClick={() => void analytics.capture('select_plan', { page: idCurso ? 'lesson' : 'grammar', billing_plan: 'trimestral-pix' })}>Escolher →</Link></li>
+                <li><span><strong>Anual</strong> · {P.anual} (≈ {P.anualMes}/mês · pagamento único)</span><Link className="pw-plano-link" to={`/cadastro?proximo=${encodeURIComponent('/assinatura?plano=anual&auto=1')}`} onClick={() => void analytics.capture('select_plan', { page: idCurso ? 'lesson' : 'grammar', billing_plan: 'anual' })}>Escolher →</Link></li>
               </>
             ) : (
               <>
-                <li><strong>Monthly</strong> · {P.mensal}/month (cancel any time)</li>
-                <li><strong>Annual</strong> · {P.anual}/year (≈ {P.anualMes}/month · one-time payment)</li>
+                <li><span><strong>Monthly</strong> · {P.mensal}/month (cancel any time)</span><Link className="pw-plano-link" to={`/cadastro?proximo=${encodeURIComponent('/assinatura?plano=mensal&auto=1')}`} onClick={() => void analytics.capture('select_plan', { page: idCurso ? 'lesson' : 'grammar', billing_plan: 'mensal' })}>Choose →</Link></li>
+                <li><span><strong>Annual</strong> · {P.anual}/year (≈ {P.anualMes}/month · one-time payment)</span><Link className="pw-plano-link" to={`/cadastro?proximo=${encodeURIComponent('/assinatura?plano=anual&auto=1')}`} onClick={() => void analytics.capture('select_plan', { page: idCurso ? 'lesson' : 'grammar', billing_plan: 'anual' })}>Choose →</Link></li>
               </>
             )}
           </ul>

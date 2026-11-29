@@ -191,6 +191,7 @@ export const ptBR = {
     semLogin: 'O login ainda não foi ativado neste ambiente.', google: 'Continuar com Google', ou: 'ou com e-mail', nome: 'Nome', email: 'E-mail', senha: 'Senha', minimo: 'Mínimo de 6 caracteres.',
     criarBtn: 'Criar conta grátis', entrarBtn: 'Entrar', esqueci: 'Esqueci minha senha', digiteEmail: 'Digite seu e-mail acima para receber o link de nova senha.', linkEnviado: 'Se existir uma conta com esse e-mail, enviamos o link para criar uma nova senha.',
     aceite: ['Ao criar a conta, você concorda com os', 'Termos de uso', 'e a', 'Política de privacidade'], jaTem: 'Já tem conta?', naoTem: 'Ainda não tem conta?', cadastreGratis: 'Cadastre-se grátis', ajuda: 'Precisa de ajuda?',
+    checkoutSub: 'Depois de entrar ou criar sua conta grátis, abrimos direto o pagamento seguro do plano escolhido.',
   },
   erros: {
     'auth/invalid-credential': 'E-mail ou senha incorretos.', 'auth/wrong-password': 'E-mail ou senha incorretos.', 'auth/user-not-found': 'E-mail ou senha incorretos.', 'auth/invalid-email': 'Esse e-mail não parece válido.',

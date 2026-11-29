@@ -487,3 +487,5 @@ html:not([data-plataforma="nativo"]) :is(a, button, input, select, textarea, sum
 .sessao-captura .news-aceite a,.sessao-captura .news-nota a{color:var(--link)}
 .sessao-captura-cta{margin:var(--s-2) 0 0}
 .pw-planos{list-style:none;margin:var(--s-3) 0 var(--s-4);padding:var(--s-3) var(--s-4);background:var(--bg-elevado);border:var(--borda);border-radius:var(--r-sm);display:grid;gap:6px;font-size:15px;color:var(--fg-1)}
+.pw-planos li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.pw-plano-link{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
