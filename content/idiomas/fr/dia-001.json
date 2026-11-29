@@ -21,14 +21,14 @@
     "blocos": [
       {
         "tipo": "intro",
-        "min": 3,
-        "texto": "Imagine que você chega a uma rua de Paris numa manhã de sol. Duas pessoas se encontram e se cumprimentam. Antes de qualquer regra, você vai ouvir essa cena. Depois, vai repetir. É assim que se aprende uma língua: primeiro o ouvido, depois a explicação. Você já conhece muito francês: «restaurant», «menu», «hôtel», «café», «croissant», «boutique», «bonjour». Ao lado de cada palavra nova há uma pronúncia aproximada em letras do português. O «ü» é o «u» francês: lábios de «u» e língua de «i». O «ö» é o som de «eu». O «ã», o «õ» e o «ẽ» são vogais nasais. Essa ajuda não substitui o áudio: ouça sempre antes de repetir."
+        "min": 2,
+        "texto": "Imagine chegar a Paris de manhã e já entender um cumprimento real na rua antes de qualquer regra pesada. Você já reconhece dezenas de palavras francesas («restaurant», «menu», «hôtel», «café», «croissant», «bonjour»). Aqui você ouve primeiro e responde já nos primeiros minutos. Na pronúncia aproximada: «ü» é o «u» francês (lábios de «u», língua de «i»), «ö» é o som de «eu», e «ã, õ, ẽ» são vogais nasais. Esse apoio nunca substitui o áudio: ouça sempre."
       },
       {
         "tipo": "dialogo",
         "min": 4,
         "titulo": "Bonjour, Lucas ! / Bom dia, Lucas!",
-        "contexto": "De manhã, na rua. Camille e Lucas se encontram e, depois, passam pela vizinha, Madame Martin. Só ouça e acompanhe a tradução: você vai aprender cada palavra em seguida.",
+        "contexto": "De manhã, na rua. Camille e Lucas se encontram e, depois, passam pela vizinha, Madame Martin. Ouça primeiro e acompanhe a tradução.",
         "linhas": [
           {
             "personagem": "Camille",
@@ -93,8 +93,118 @@
         ]
       },
       {
+        "tipo": "alfabeto",
+        "min": 4,
+        "grupos": [
+          {
+            "nome": "As 11 letras que mais mudam para quem fala português",
+            "letras": [
+              {
+                "maiuscula": "E",
+                "minuscula": "e",
+                "som": "nome da letra: «eu» (som de ö)",
+                "ipa": "/ə/",
+                "exemplo": "elle",
+                "exemploPt": "ela",
+                "nome": "eu"
+              },
+              {
+                "maiuscula": "G",
+                "minuscula": "g",
+                "som": "nome da letra: «jê»",
+                "ipa": "/ʒe/",
+                "exemplo": "gare",
+                "exemploPt": "estação",
+                "nome": "gé"
+              },
+              {
+                "maiuscula": "H",
+                "minuscula": "h",
+                "som": "nome da letra: «áx» (o h nunca soa nas palavras)",
+                "ipa": "/aʃ/",
+                "exemplo": "hôtel",
+                "exemploPt": "hotel",
+                "nome": "ache"
+              },
+              {
+                "maiuscula": "J",
+                "minuscula": "j",
+                "som": "nome da letra: «ji»",
+                "ipa": "/ʒi/",
+                "exemplo": "jour",
+                "exemploPt": "dia",
+                "nome": "ji"
+              },
+              {
+                "maiuscula": "Q",
+                "minuscula": "q",
+                "som": "nome da letra: «kü»",
+                "ipa": "/ky/",
+                "exemplo": "quatre",
+                "exemploPt": "quatro",
+                "nome": "ku"
+              },
+              {
+                "maiuscula": "R",
+                "minuscula": "r",
+                "som": "nome da letra: «ér» (r gutural)",
+                "ipa": "/ɛʁ/",
+                "exemplo": "rue",
+                "exemploPt": "rua",
+                "nome": "erre"
+              },
+              {
+                "maiuscula": "U",
+                "minuscula": "u",
+                "som": "nome da letra: «ü» (u francês)",
+                "ipa": "/y/",
+                "exemplo": "une",
+                "exemploPt": "uma",
+                "nome": "u"
+              },
+              {
+                "maiuscula": "W",
+                "minuscula": "w",
+                "som": "nome da letra: «dublevê»",
+                "ipa": "/dubləve/",
+                "exemplo": "wagon",
+                "exemploPt": "vagão",
+                "nome": "double vé"
+              },
+              {
+                "maiuscula": "X",
+                "minuscula": "x",
+                "som": "nome da letra: «iks»",
+                "ipa": "/iks/",
+                "exemplo": "taxi",
+                "exemploPt": "táxi",
+                "nome": "iks"
+              },
+              {
+                "maiuscula": "Y",
+                "minuscula": "y",
+                "som": "nome da letra: «i grék»",
+                "ipa": "/igʁɛk/",
+                "exemplo": "yaourt",
+                "exemploPt": "iogurte",
+                "nome": "i grec"
+              },
+              {
+                "maiuscula": "Z",
+                "minuscula": "z",
+                "som": "nome da letra: «zéd»",
+                "ipa": "/zɛd/",
+                "exemplo": "zéro",
+                "exemploPt": "zero",
+                "nome": "zède"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "tipo": "palavras",
-        "min": 7,
+        "min": 4,
         "itens": [
           {
             "ru": "bonjour",
@@ -193,8 +303,8 @@
         "tipo": "gramatica",
         "min": 5,
         "titulo": "Cumprimentar: qual saudação usar",
-        "explicacao": "PASSO 1: «bonjour» (bõjúr) serve de manhã e durante o dia. É educado com todo mundo: amigos, vizinhos, lojistas. PASSO 2: «bonsoir» (bõsuár) serve do fim da tarde em diante. Pode ser dito ao chegar ou ao se despedir à noite. PASSO 3: «salut» (salü) é informal. Serve para «oi» e também para «tchau», mas só com amigos e família. PASSO 4: «au revoir» (o revuár) é o «tchau» educado para qualquer pessoa. PASSO 5: para perguntar como a pessoa está, diga «Ça va ?» (sa va). A resposta mais comum é «Ça va bien, merci.» (sa va biẽ, mérsi). E, para devolver a pergunta, diga «Et toi ?» (é tuá). PASSO 6: ao entrar numa loja, na França, diga sempre «bonjour». Ao sair, diga «au revoir» ou «merci, au revoir».",
-        "comparacao": "em português «oi» e «tchau» são parecidos e informais. Em francês, «salut» faz os dois papéis, mas «bonjour» e «au revoir» são mais educados. Dizer «bonjour» ao entrar numa loja é obrigatório na cultura francesa.",
+        "explicacao": "PASSO 1: «bonjour» (bõjúr) serve de manhã e durante o dia, com amigos ou em qualquer loja. PASSO 2: «bonsoir» (bõsuár) serve do fim da tarde em diante, só ao chegar. PASSO 3: «salut» (salü) é informal: vale «oi» e «tchau» apenas com amigos e família. PASSO 4: «au revoir» (o revuár) é o «tchau» educado em qualquer situação. PASSO 5: «Ça va ?» pergunta «tudo bem?», e responde-se «Ça va bien, merci. Et toi ?». PASSO 6: na França, ao entrar numa loja diga «bonjour», e ao sair diga «merci, au revoir».",
+        "comparacao": "em português «oi» e «tchau» são informais e separados. Em francês, «salut» faz os dois papéis com amigos, mas dizer «bonjour» ao entrar em lojas e «au revoir» ao sair é regra de convivência essencial.",
         "exemplos": [
           {
             "ru": "Bonjour, madame !",
@@ -224,9 +334,9 @@
             "motivo": "«Salut» é só para amigos; com uma senhora, use «bonjour»."
           },
           {
-            "errado": "Bonne nuit ! (ao chegar a uma loja à noite)",
-            "certo": "Bonsoir !", "audio": "bonsoir",
-            "motivo": "«Bonsoir» pode ser usado ao chegar ou ao se despedir à noite; «au revoir» também é adequado para sair."
+            "errado": "Bonsoir ! (ao sair)",
+            "certo": "Au revoir !",
+            "motivo": "«Bonsoir» é para chegar. Para sair, diga «au revoir»."
           },
           {
             "errado": "Bonjour ! (e sair da loja sem dizer nada)",
@@ -237,265 +347,159 @@
         "tag": "Saudações"
       },
       {
-        "tipo": "alfabeto",
+        "tipo": "exercicios",
         "min": 8,
-        "grupos": [
+        "itens": [
           {
-            "nome": "Parte 1 — A a I",
-            "letras": [
-              {
-                "maiuscula": "A",
-                "minuscula": "a",
-                "som": "nome da letra: «a»",
-                "ipa": "/a/",
-                "exemplo": "ami",
-                "exemploPt": "amigo",
-                "nome": "a"
-              },
-              {
-                "maiuscula": "B",
-                "minuscula": "b",
-                "som": "nome da letra: «bê»",
-                "ipa": "/be/",
-                "exemplo": "bonjour",
-                "exemploPt": "bom dia",
-                "nome": "bé"
-              },
-              {
-                "maiuscula": "C",
-                "minuscula": "c",
-                "som": "nome da letra: «sê»",
-                "ipa": "/se/",
-                "exemplo": "café",
-                "exemploPt": "café",
-                "nome": "cé"
-              },
-              {
-                "maiuscula": "D",
-                "minuscula": "d",
-                "som": "nome da letra: «dê»",
-                "ipa": "/de/",
-                "exemplo": "dix",
-                "exemploPt": "dez",
-                "nome": "dé"
-              },
-              {
-                "maiuscula": "E",
-                "minuscula": "e",
-                "som": "nome da letra: «eu» (som de ö)",
-                "ipa": "/ə/",
-                "exemplo": "elle",
-                "exemploPt": "ela",
-                "nome": "eu"
-              },
-              {
-                "maiuscula": "F",
-                "minuscula": "f",
-                "som": "nome da letra: «éf»",
-                "ipa": "/ɛf/",
-                "exemplo": "fille",
-                "exemploPt": "menina, filha",
-                "nome": "effe"
-              },
-              {
-                "maiuscula": "G",
-                "minuscula": "g",
-                "som": "nome da letra: «jê»",
-                "ipa": "/ʒe/",
-                "exemplo": "gare",
-                "exemploPt": "estação",
-                "nome": "gé"
-              },
-              {
-                "maiuscula": "H",
-                "minuscula": "h",
-                "som": "nome da letra: «áx» (o h nunca soa nas palavras)",
-                "ipa": "/aʃ/",
-                "exemplo": "hôtel",
-                "exemploPt": "hotel",
-                "nome": "ache"
-              },
-              {
-                "maiuscula": "I",
-                "minuscula": "i",
-                "som": "nome da letra: «i»",
-                "ipa": "/i/",
-                "exemplo": "ici",
-                "exemploPt": "aqui",
-                "nome": "i"
-              }
-            ]
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "bonjour",
+            "opcoes": [
+              "bonjour",
+              "bonsoir",
+              "au revoir"
+            ],
+            "gabarito": "bonjour",
+            "explicacao": "«Bonjour» é a saudação padrão do dia na França.",
+            "id": "fr-001-e01"
           },
           {
-            "nome": "Parte 2 — J a R",
-            "letras": [
-              {
-                "maiuscula": "J",
-                "minuscula": "j",
-                "som": "nome da letra: «ji»",
-                "ipa": "/ʒi/",
-                "exemplo": "jour",
-                "exemploPt": "dia",
-                "nome": "ji"
-              },
-              {
-                "maiuscula": "K",
-                "minuscula": "k",
-                "som": "nome da letra: «ká»",
-                "ipa": "/ka/",
-                "exemplo": "kilo",
-                "exemploPt": "quilo",
-                "nome": "ka"
-              },
-              {
-                "maiuscula": "L",
-                "minuscula": "l",
-                "som": "nome da letra: «él»",
-                "ipa": "/ɛl/",
-                "exemplo": "lune",
-                "exemploPt": "lua",
-                "nome": "elle"
-              },
-              {
-                "maiuscula": "M",
-                "minuscula": "m",
-                "som": "nome da letra: «ém»",
-                "ipa": "/ɛm/",
-                "exemplo": "merci",
-                "exemploPt": "obrigado",
-                "nome": "emme"
-              },
-              {
-                "maiuscula": "N",
-                "minuscula": "n",
-                "som": "nome da letra: «én»",
-                "ipa": "/ɛn/",
-                "exemplo": "nom",
-                "exemploPt": "nome, sobrenome",
-                "nome": "enne"
-              },
-              {
-                "maiuscula": "O",
-                "minuscula": "o",
-                "som": "nome da letra: «ô»",
-                "ipa": "/o/",
-                "exemplo": "oui",
-                "exemploPt": "sim",
-                "nome": "o"
-              },
-              {
-                "maiuscula": "P",
-                "minuscula": "p",
-                "som": "nome da letra: «pê»",
-                "ipa": "/pe/",
-                "exemplo": "pain",
-                "exemploPt": "pão",
-                "nome": "pé"
-              },
-              {
-                "maiuscula": "Q",
-                "minuscula": "q",
-                "som": "nome da letra: «kü»",
-                "ipa": "/ky/",
-                "exemplo": "quatre",
-                "exemploPt": "quatro",
-                "nome": "ku"
-              },
-              {
-                "maiuscula": "R",
-                "minuscula": "r",
-                "som": "nome da letra: «ér» (r gutural)",
-                "ipa": "/ɛʁ/",
-                "exemplo": "rue",
-                "exemploPt": "rua",
-                "nome": "erre"
-              }
-            ]
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Bonsoir",
+            "opcoes": [
+              "Bonsoir",
+              "Bonjour",
+              "Au revoir"
+            ],
+            "gabarito": "Bonsoir",
+            "explicacao": "«Bonsoir» termina com «soir» (noite) e serve para chegar ao entardecer/noite.",
+            "id": "fr-001-e02"
           },
           {
-            "nome": "Parte 3 — S a Z",
-            "letras": [
-              {
-                "maiuscula": "S",
-                "minuscula": "s",
-                "som": "nome da letra: «és»",
-                "ipa": "/ɛs/",
-                "exemplo": "sac",
-                "exemploPt": "bolsa, sacola",
-                "nome": "esse"
-              },
-              {
-                "maiuscula": "T",
-                "minuscula": "t",
-                "som": "nome da letra: «tê»",
-                "ipa": "/te/",
-                "exemplo": "table",
-                "exemploPt": "mesa",
-                "nome": "té"
-              },
-              {
-                "maiuscula": "U",
-                "minuscula": "u",
-                "som": "nome da letra: «ü» (u francês)",
-                "ipa": "/y/",
-                "exemplo": "une",
-                "exemploPt": "uma",
-                "nome": "u"
-              },
-              {
-                "maiuscula": "V",
-                "minuscula": "v",
-                "som": "nome da letra: «vê»",
-                "ipa": "/ve/",
-                "exemplo": "ville",
-                "exemploPt": "cidade",
-                "nome": "vé"
-              },
-              {
-                "maiuscula": "W",
-                "minuscula": "w",
-                "som": "nome da letra: «dublevê»",
-                "ipa": "/dubləve/",
-                "exemplo": "wagon",
-                "exemploPt": "vagão",
-                "nome": "double vé"
-              },
-              {
-                "maiuscula": "X",
-                "minuscula": "x",
-                "som": "nome da letra: «iks»",
-                "ipa": "/iks/",
-                "exemplo": "taxi",
-                "exemploPt": "táxi",
-                "nome": "iks"
-              },
-              {
-                "maiuscula": "Y",
-                "minuscula": "y",
-                "som": "nome da letra: «i grék»",
-                "ipa": "/igʁɛk/",
-                "exemplo": "yaourt",
-                "exemploPt": "iogurte",
-                "nome": "i grec"
-              },
-              {
-                "maiuscula": "Z",
-                "minuscula": "z",
-                "som": "nome da letra: «zéd»",
-                "ipa": "/zɛd/",
-                "exemplo": "zéro",
-                "exemploPt": "zero",
-                "nome": "zède"
-              }
-            ]
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "merci",
+            "opcoes": [
+              "merci",
+              "pardon",
+              "salut"
+            ],
+            "gabarito": "merci",
+            "explicacao": "«Merci» agradece com o som gutural do «r» francês.",
+            "id": "fr-001-e03"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Ça va bien",
+            "opcoes": [
+              "Ça va bien",
+              "Bonjour",
+              "Au revoir"
+            ],
+            "gabarito": "Ça va bien",
+            "explicacao": "Resposta padrão a «Ça va ?».",
+            "id": "fr-001-e04"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "S'il vous plaît",
+            "opcoes": [
+              "S'il vous plaît",
+              "Salut",
+              "Au revoir"
+            ],
+            "gabarito": "S'il vous plaît",
+            "explicacao": "Significa «por favor» em pedidos educados.",
+            "id": "fr-001-e05"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Você entra numa padaria em Paris às 10h da manhã. O que diz logo na porta?",
+            "opcoes": [
+              "Bonjour, madame !",
+              "Salut !",
+              "Bonsoir !"
+            ],
+            "gabarito": "Bonjour, madame !",
+            "explicacao": "«Bonjour» mostra respeito ao entrar num comércio durante o dia.",
+            "id": "fr-001-e06"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual resposta devolve o agradecimento quando alguém diz «Merci !»?",
+            "opcoes": [
+              "De rien.",
+              "Pardon.",
+              "Salut."
+            ],
+            "gabarito": "De rien.",
+            "explicacao": "«De rien» = de nada.",
+            "id": "fr-001-e07"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual palavra informal funciona tanto como «oi» quanto como «tchau» entre amigos?",
+            "opcoes": [
+              "salut",
+              "bonjour",
+              "bonsoir"
+            ],
+            "gabarito": "salut",
+            "explicacao": "«Salut» é informal e cobre chegada e despedida entre pessoas próximas.",
+            "id": "fr-001-e08"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual é o nome da letra «U» em francês?",
+            "opcoes": [
+              "ü (lábios de u, língua de i)",
+              "u fechado como em «tudo»",
+              "iú como em inglês"
+            ],
+            "gabarito": "ü (lábios de u, língua de i)",
+            "explicacao": "O nome da letra U já apresenta o famoso som «ü» do francês.",
+            "id": "fr-001-e09"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Ça va bien, merci. ___ toi ? (e você?)",
+            "opcoes": [
+              "Et",
+              "Au",
+              "De"
+            ],
+            "gabarito": "Et",
+            "explicacao": "«Et toi ?» devolve a pergunta a um amigo.",
+            "id": "fr-001-e10"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «Obrigado, tchau.»",
+            "opcoes": [
+              "Merci,",
+              "au",
+              "revoir"
+            ],
+            "gabarito": "Merci, au revoir.",
+            "explicacao": "Combinação clássica ao sair de uma loja na França.",
+            "id": "fr-001-e11"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva em francês: Bom dia! Tudo bem? Tudo bem, obrigado. Tchau!",
+            "respostaEsperada": "Bonjour ! Ça va ? Ça va bien, merci. Au revoir !",
+            "id": "fr-001-e12"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 3,
-        "enunciado": "Soletre em voz alta o seu nome e o seu sobrenome (por exemplo: F-E-L-I-P-E: effe, eu, elle, i, pé, eu). Depois diga: «Bonjour ! Ça va ? Merci. Au revoir.»",
-        "exemplo": "Bonjour ! Ça va ? Merci. Au revoir."
+        "enunciado": "Soletre em voz alta duas letras novas (E «eu», G «jê», H «áx», U «ü») e depois diga em voz alta: «Bonjour, madame ! Ça va bien, merci. Au revoir !»",
+        "exemplo": "Bonjour, madame ! Ça va bien, merci. Au revoir !"
       }
     ]
   },

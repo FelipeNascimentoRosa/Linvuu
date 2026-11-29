@@ -21,9 +21,9 @@
     "blocos": [
       {
         "tipo": "dialogo",
-        "min": 5,
+        "min": 4,
         "titulo": "Le premier jour / O primeiro dia",
-        "contexto": "Hugo e Emma se conhecem no primeiro dia de um curso em Paris. Ouça a cena inteira: você vai ver como eles dizem quem são e como estão.",
+        "contexto": "Hugo e Emma se conhecem no primeiro dia de um curso em Paris. Ouça a cena inteira e repare como dizem quem são e como estão.",
         "linhas": [
           {
             "personagem": "Hugo",
@@ -141,15 +141,57 @@
             "pt": "elas",
             "en": "",
             "audio": "elles"
+          },
+          {
+            "ru": "très",
+            "translit": "tré",
+            "pt": "muito",
+            "en": "",
+            "audio": "très"
+          },
+          {
+            "ru": "un peu",
+            "translit": "ẽ pö",
+            "pt": "um pouco",
+            "en": "",
+            "audio": "un peu"
+          },
+          {
+            "ru": "aussi",
+            "translit": "ôsi",
+            "pt": "também",
+            "en": "",
+            "audio": "aussi"
+          },
+          {
+            "ru": "moi aussi",
+            "translit": "muá ôsi",
+            "pt": "eu também",
+            "en": "",
+            "audio": "moi aussi"
+          },
+          {
+            "ru": "ici",
+            "translit": "isi",
+            "pt": "aqui",
+            "en": "",
+            "audio": "ici"
+          },
+          {
+            "ru": "super",
+            "translit": "süpér",
+            "pt": "que legal, ótimo",
+            "en": "",
+            "audio": "super"
           }
         ]
       },
       {
         "tipo": "gramatica",
-        "min": 11,
+        "min": 7,
         "titulo": "O verbo être: ser e estar",
-        "explicacao": "Ouça primeiro: «je suis», «tu es», «il est», «nous sommes», «vous êtes», «ils sont». PASSO 1: «être» é o verbo mais importante do francês. Ele quer dizer «ser» e também «estar». PASSO 2: com «je», diga «suis» (süí). «Je suis Hugo.» «Je suis content.» PASSO 3: com «tu», diga «es», que soa «é». Com «il», «elle» e «on», diga «est», que também soa «é». As duas formas se escrevem diferente e soam igual. PASSO 4: com «nous», diga «sommes» (som). Com «vous», diga «êtes» (zét). Com «ils» e «elles», diga «sont» (sõ). PASSO 5: o sujeito é obrigatório. Em português dizemos «sou brasileiro». Em francês, sempre «je suis brésilien». PASSO 6: «tu» é informal: amigos, família, crianças. «Vous» é formal: desconhecidos, professores, chefes. «Vous» também é o plural de «tu». Na dúvida, use «vous». PASSO 7: «on» quer dizer «a gente». Na fala do dia a dia, ele substitui «nous». «On est contents» usa a forma de «il»: «est».",
-        "comparacao": "o português tem dois verbos, «ser» e «estar». O francês tem um só, «être», e o contexto decide: «Je suis fatigué» é «estou cansado»; «Je suis français» é «sou francês». Em português, «você» serve para quase todo mundo. Em francês, a escolha entre «tu» e «vous» muda também o verbo.",
+        "explicacao": "Ouça primeiro: «je suis», «tu es», «il est», «nous sommes», «vous êtes», «ils sont». PASSO 1: «être» faz o papel de «ser» e de «estar» («Je suis français» = sou francês; «Je suis fatigué» = estou cansado). PASSO 2: je suis (süí), tu es (é), il/elle/on est (é), nous sommes (som), vous êtes (zét), ils/elles sont (sõ). PASSO 3: o sujeito é obrigatório — sempre «Je suis brésilien», nunca só «Suis brésilien». PASSO 4: «tu» é informal (amigos/família); «vous» é formal (desconhecidos/trabalho) e também plural; «on» equivale ao nosso «a gente» e usa a forma de «il»: «est».",
+        "comparacao": "o português tem dois verbos («ser» e «estar») e pode esconder o sujeito («sou brasileiro»). Em francês há um verbo só («être») e o pronome sujeito é obrigatório; além disso, escolher «tu» ou «vous» muda a forma do verbo.",
         "exemplos": [
           {
             "ru": "Je suis Hugo.",
@@ -233,63 +275,162 @@
         "tag": "Verbos"
       },
       {
-        "tipo": "palavras",
-        "min": 2,
+        "tipo": "exercicios",
+        "min": 9,
         "itens": [
           {
-            "ru": "très",
-            "translit": "tré",
-            "pt": "muito",
-            "en": "",
-            "audio": "très"
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Je suis Hugo.",
+            "opcoes": [
+              "Je suis Hugo.",
+              "Tu es fatigué.",
+              "Nous sommes amis."
+            ],
+            "gabarito": "Je suis Hugo.",
+            "explicacao": "«Je suis» = eu sou / eu estou.",
+            "id": "fr-002-e01"
           },
           {
-            "ru": "un peu",
-            "translit": "ẽ pö",
-            "pt": "um pouco",
-            "en": "",
-            "audio": "un peu"
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Nous sommes amis.",
+            "opcoes": [
+              "Nous sommes amis.",
+              "Ils sont ici.",
+              "Vous êtes madame Martin."
+            ],
+            "gabarito": "Nous sommes amis.",
+            "explicacao": "Com «nous», «être» vira «sommes».",
+            "id": "fr-002-e02"
           },
           {
-            "ru": "aussi",
-            "translit": "ôsi",
-            "pt": "também",
-            "en": "",
-            "audio": "aussi"
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Ils sont ici.",
+            "opcoes": [
+              "Ils sont ici.",
+              "Elle est contente.",
+              "Je suis Hugo."
+            ],
+            "gabarito": "Ils sont ici.",
+            "explicacao": "«Sont» (sõ) com nasal marca «eles/elas são/estão».",
+            "id": "fr-002-e03"
           },
           {
-            "ru": "moi aussi",
-            "translit": "muá ôsi",
-            "pt": "eu também",
-            "en": "",
-            "audio": "moi aussi"
+            "tipo": "multiple-choice",
+            "enunciado": "Qual é a forma de «être» para «tu»?",
+            "opcoes": [
+              "es",
+              "suis",
+              "êtes"
+            ],
+            "gabarito": "es",
+            "explicacao": "«Tu es», enquanto «vous» usa «êtes».",
+            "id": "fr-002-e04"
           },
           {
-            "ru": "ici",
-            "translit": "isi",
-            "pt": "aqui",
-            "en": "",
-            "audio": "ici"
+            "tipo": "multiple-choice",
+            "enunciado": "Qual frase usa o pronome obrigatório corretamente?",
+            "opcoes": [
+              "Je suis brésilien.",
+              "Suis brésilien.",
+              "Brésilien suis."
+            ],
+            "gabarito": "Je suis brésilien.",
+            "explicacao": "Em francês o verbo nunca fica sem sujeito.",
+            "id": "fr-002-e05"
           },
           {
-            "ru": "super",
-            "translit": "süpér",
-            "pt": "que legal, ótimo",
-            "en": "",
-            "audio": "super"
+            "tipo": "multiple-choice",
+            "enunciado": "Com «on» (a gente), qual forma de «être» se usa?",
+            "opcoes": [
+              "est",
+              "sommes",
+              "sont"
+            ],
+            "gabarito": "est",
+            "explicacao": "«On» conjuga sempre na 3ª pessoa do singular: «On est contents.»",
+            "id": "fr-002-e06"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Quando usar «vous»?",
+            "opcoes": [
+              "com desconhecidos, no trabalho ou falando com mais de uma pessoa",
+              "só com amigos íntimos",
+              "só com crianças"
+            ],
+            "gabarito": "com desconhecidos, no trabalho ou falando com mais de uma pessoa",
+            "explicacao": "«Vous» é ao mesmo tempo o «você» formal e o «vocês» plural.",
+            "id": "fr-002-e07"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Je ___ content. (estou)",
+            "opcoes": [
+              "suis",
+              "es",
+              "est"
+            ],
+            "gabarito": "suis",
+            "explicacao": "«Je» combina com «suis».",
+            "id": "fr-002-e08"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Vous ___ madame Martin. (é)",
+            "opcoes": [
+              "êtes",
+              "es",
+              "sont"
+            ],
+            "gabarito": "êtes",
+            "explicacao": "Com «vous», o verbo é «êtes».",
+            "id": "fr-002-e09"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Elle ___ ici. (está)",
+            "opcoes": [
+              "est",
+              "es",
+              "suis"
+            ],
+            "gabarito": "est",
+            "explicacao": "Com «il, elle, on», usa-se «est».",
+            "id": "fr-002-e10"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «Nós somos amigos.»",
+            "opcoes": [
+              "Nous",
+              "sommes",
+              "amis."
+            ],
+            "gabarito": "Nous sommes amis.",
+            "explicacao": "Sujeito («Nous»), verbo («sommes») e complemento.",
+            "id": "fr-002-e11"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva 2 frases em francês sobre você: seu nome com «Je suis...» e onde você está com «Je suis ici».",
+            "respostaEsperada": "Je suis Felipe. Je suis ici.",
+            "id": "fr-002-e12"
           }
         ]
       },
       {
         "tipo": "producao",
-        "min": 4,
-        "enunciado": "Apresente-se em voz alta: «Bonjour ! Je suis…» (seu nome). Depois diga como você está («Je suis… » com «content» ou «fatigué»). Por fim, apresente você e um amigo: «Nous sommes…»",
+        "min": 3,
+        "enunciado": "Apresente-se em voz alta: «Bonjour ! Je suis…» (seu nome), diga como você está («Je suis content / contente») e apresente você e um amigo: «Nous sommes amis.»",
         "exemplo": "Bonjour ! Je suis Felipe. Je suis content. Nous sommes amis."
       },
       {
         "tipo": "revisao",
-        "min": 3,
-        "enunciado": "Aula 1: soletre o seu nome em francês, diga as saudações («bonjour», «salut», «bonsoir», «au revoir», «merci») e responda em voz alta: «Ça va ?»"
+        "min": 2,
+        "enunciado": "Conjugue «être» de memória com os 6 grupos de pronomes: je, tu, il/elle/on, nous, vous, ils/elles."
       }
     ]
   },

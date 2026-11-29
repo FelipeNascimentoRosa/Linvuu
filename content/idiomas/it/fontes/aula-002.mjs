@@ -1,4 +1,4 @@
-import { aula, sessao, intro, revisao, producao, palavras, dialogo, texto, gramatica, exercicios, mc, lacuna, ordem, ouvir, ditado, livre } from '../../../../scripts/dsl-aula.mjs';
+import { aula, sessao, revisao, producao, palavras, dialogo, texto, gramatica, exercicios, mc, lacuna, ordem, ouvir, ditado, repita, livre } from '../../../../scripts/dsl-aula.mjs';
 
 export default aula({
   idioma: 'it', numero: 2, titulo: 'Essere, pronomes e adjetivos', nivel: 'a1',
@@ -6,8 +6,7 @@ export default aula({
   nota: 'Você diz quem é, como está e como são as pessoas, e faz as perguntas básicas com «essere». Próxima aula: apresentações, países, números de 0 a 20 e a idade com «avere».',
   sessoes: [
     sessao('S1', 'Essere: ser e estar', [
-      revisao(3, 'Retome a aula 1 em voz alta: «Buongiorno! Come sta?», «Ciao! Come stai?» e «Sto bene, grazie. E Lei?». Depois soletre «Italia». Qual é a diferença entre «tu» e «Lei»?'),
-      dialogo(5, 'Siamo a Roma! / Estamos em Roma!', 'Luca e Sara chegam a Roma e encontram os amigos Marco e Giulia. Ouça primeiro. Repare na palavra que aparece o tempo todo: «sono», «sei», «è», «siamo», «siete».', [
+      dialogo(4, 'Siamo a Roma! / Estamos em Roma!', 'Luca e Sara chegam a Roma e encontram os amigos Marco e Giulia. Repare nas formas «sono», «sei», «è», «siamo», «siete».', [
         ['Luca', 'Ciao, Sara! Come stai?', 'Oi, Sara! Como você está?'],
         ['Sara', 'Sto bene, grazie! Sono contenta. E tu? Sei stanco?', 'Estou bem, obrigada! Estou contente. E você? Está cansado?'],
         ['Luca', 'Un po\' stanco, ma sono felice. Siamo a Roma!', 'Um pouco cansado, mas estou feliz. Estamos em Roma!'],
@@ -17,13 +16,13 @@ export default aula({
         ['Giulia', 'Un po\', ma siamo felici.', 'Um pouco, mas estamos felizes.'],
         ['Marco', 'Roma è bella! Evviva!', 'Roma é bonita! Viva!'],
       ]),
-      palavras(5, [
+      palavras(3, [
         ['stanco, stanca', 'stánko, stánka', 'cansado, cansada', ''], ['contento, contenta', 'konténto, konténta', 'contente', ''], ['felice', 'felítche', 'feliz', ''], ['simpatico, simpatica', 'simpátiko, simpátika', 'simpático, simpática', ''],
         ['gentile', 'djentíle', 'gentil, amável', ''], ['pronto, pronta', 'prônto, prônta', 'pronto, preparado', ''], ['bello, bella', 'béllo, bélla', 'bonito, bonita', ''], ['un po\'', 'um pó', 'um pouco', ''],
       ]),
-      gramatica(7, 'Os pronomes e o presente de essere', `Você acabou de ouvir «sono», «sei», «è», «siamo» e «siete». São formas do mesmo verbo. PASSO 1: o italiano tem um só verbo para «ser» e para «estar»: «essere». «Sono italiano» quer dizer «sou italiano». «Sono stanco» quer dizer «estou cansado». O verbo é o mesmo, e o contexto mostra o sentido. PASSO 2: os pronomes são sete. «Io» é eu. «Tu» é você, para quem é próximo. «Lui» é ele. «Lei» é ela. «Noi» é nós. «Voi» é vocês. «Loro» é eles ou elas. PASSO 3: o presente de «essere» é irregular, e vale decorar. «Io sono». «Tu sei». «Lui è», «lei è». «Noi siamo». «Voi siete». «Loro sono». PASSO 4: repare que «sono» serve para «io» e para «loro». O contexto resolve. PASSO 5: o «è» da terceira pessoa leva acento. Sem acento, «e» é só a palavra «e»: «Marco è alto e simpatico».`, {
+      gramatica(5, 'Os pronomes e o presente de essere', `PASSO 1: o italiano usa um só verbo para «ser» e «estar»: «essere». PASSO 2: formas do presente: io sono, tu sei, lui/lei è, noi siamo, voi siete, loro sono. PASSO 3: repare que «sono» serve para «io» e «loro», e que «è» leva acento para não confundir com a palavra «e» («Marco è alto e simpatico»).`, {
         tag: 'Verbo essere',
-        comparacao: 'em português usamos dois verbos, «ser» e «estar», e escolhemos entre eles. O italiano só tem «essere». Quem decide é o contexto: «sono stanco» só pode ser «estou cansado».',
+        comparacao: 'em português escolhemos entre «ser» e «estar». Em italiano só existe «essere», e o contexto decide («Sono stanco» = estou cansado).',
         exemplos: [['Io sono stanco.', 'Estou cansado.'], ['Tu sei simpatico.', 'Você é simpático.'], ['Lui è gentile.', 'Ele é gentil.'], ['Noi siamo contenti.', 'Estamos contentes.'], ['Voi siete felici.', 'Vocês estão felizes.'], ['Loro sono amici.', 'Eles são amigos.']],
         tabela: [
           { pronome: 'io (eu)', forma: 'sono', exemplo: 'Io sono stanco.' }, { pronome: 'tu (você, próximo)', forma: 'sei', exemplo: 'Tu sei simpatico.' }, { pronome: 'lui (ele), lei (ela)', forma: 'è', exemplo: 'Lei è molto gentile.' },
@@ -31,20 +30,34 @@ export default aula({
         ],
         erros: [['Io è stanco.', 'Io sono stanco.', 'Com «io», o verbo é «sono».'], ['Lui sono simpatico.', 'Lui è simpatico.', 'Com «lui» e «lei», o verbo é «è».'], ['Voi siamo amici.', 'Voi siete amici.', '«Siamo» é de «noi». «Voi» pede «siete».'], ['Lei e stanca.', 'Lei è stanca.', 'O verbo leva acento. «E» sem acento significa «e».']],
       }),
-      gramatica(5, 'Tu, Lei e voi, e o pronome que some', `PASSO 1: em português dizemos «você» a todo mundo. O italiano não tem «você». PASSO 2: com amigos, família e jovens, usa-se «tu». «Tu sei stanco?» PASSO 3: com desconhecidos, pessoas mais velhas e no trabalho, usa-se «Lei». Você já viu isso na aula 1, em «Come sta?». O verbo fica na forma de «lei»: «Lei è stanco?», o senhor está cansado? PASSO 4: para falar com várias pessoas, usa-se «voi», tanto com amigos quanto com desconhecidos: «Siete stanchi?» PASSO 5: como a forma do verbo já mostra quem fala, o pronome costuma sumir. Diz-se «Sono stanco», e não «Io sono stanco». PASSO 6: o pronome aparece quando você quer destacar ou contrastar: «Io sono Marco, lui è Luca». Cultura: na dúvida entre «tu» e «Lei», use «Lei». É mais seguro.`, {
+      gramatica(5, 'Tu, Lei e voi, e o pronome que some', `PASSO 1: «tu» é para amigos e família («Sei stanco?»). PASSO 2: «Lei» é tratamento formal e usa a forma de 3ª pessoa («Lei è stanco?»). PASSO 3: «voi» serve para várias pessoas («Siete stanchi?»). PASSO 4: como o verbo já mostra a pessoa, o italiano quase sempre omite o pronome: «Sono stanco» (só aparece para dar ênfase: «Io sono Marco, lui è Luca»).`, {
         tag: 'Verbo essere',
-        comparacao: 'o português também omite o pronome às vezes («estou cansado»), mas usa «eu» com mais frequência. O italiano omite quase sempre.',
+        comparacao: 'no Brasil falamos «eu, você, ele» quase o tempo todo. Em italiano, como cada pessoa tem sua própria terminação verbal, o pronome some naturalmente.',
         exemplos: [['Sei stanco?', 'Você está cansado? (amigo)'], ['Lei è stanca?', 'A senhora está cansada?'], ['Siete stanchi?', 'Vocês estão cansados?'], ['Sono felice.', 'Estou feliz.'], ['Io sono Marco, lui è Luca.', 'Eu sou o Marco, ele é o Luca.']],
         tabela: [
           { situacao: 'um amigo', pronome: 'tu', exemplo: 'Sei stanco?' }, { situacao: 'um desconhecido ou pessoa mais velha', pronome: 'Lei', exemplo: 'Lei è stanco?' }, { situacao: 'várias pessoas', pronome: 'voi', exemplo: 'Siete stanchi?' },
         ],
         erros: [['Lei sei stanco?', 'Lei è stanco?', 'Com «Lei», o verbo fica na terceira pessoa: «è».'], ['Voi è stanchi?', 'Voi siete stanchi?', 'Com «voi», o verbo é «siete».'], ['Io sono stanco, io sono felice, io sono pronto.', 'Sono stanco, felice e pronto.', 'O pronome só se repete para destacar. Normalmente some.']],
       }),
-      producao(5, 'Diga em voz alta quatro frases sobre você, com «sono»: duas com adjetivos de ânimo (stanco, contento, felice, pronto) e duas com o seu nome, como em «Sono Felipe». Depois pergunte a alguém, com «Lei»: «Lei è stanco?»'),
+      exercicios(8, [
+        ouvir('Io sono stanco.', ['Io sono stanco.', 'Tu sei simpatico.', 'Loro sono amici.'], 'Io sono stanco.', '«Io» combina com «sono».'),
+        ouvir('Lui è gentile.', ['Lui è gentile.', 'Noi siamo contenti.', 'Voi siete felici.'], 'Lui è gentile.', '«Lui» e «lei» pedem «è» (com acento).'),
+        ouvir('Noi siamo contenti.', ['Noi siamo contenti.', 'Voi siete felici.', 'Loro sono amici.'], 'Noi siamo contenti.', '«Noi» pede «siamo».'),
+        ouvir('Lei è stanca?', ['Lei è stanca?', 'Sei stanco?', 'Siete stanchi?'], 'Lei è stanca?', 'Tratamento formal para senhora: «Lei è stanca?».'),
+        mc('Qual é a forma de «essere» para «voi» (vocês)?', ['siete', 'siamo', 'sono'], 'siete', '«Voi siete»; «siamo» é para «noi».'),
+        mc('Por que o verbo «è» sempre leva acento grave?', ['Para diferenciar de «e» (e), que liga palavras', 'Porque todas as palavras levam acento', 'Para alongar o som como vogal dupla'], 'Para diferenciar de «e» (e), que liga palavras', 'Sem acento, «e» significa «e»: «Marco è alto e simpatico».'),
+        mc('Qual frase soa mais natural no dia a dia italiano?', ['Sono felice.', 'Io sono felice, io sono pronto, io sono Marco.', 'Noi è felici.'], 'Sono felice.', 'Como «sono» já marca «eu», o pronome costuma ficar oculto.'),
+        mc('Como perguntar formalmente a um senhor se ele está cansado?', ['Lei è stanco?', 'Tu sei stanco?', 'Voi è stanco?'], 'Lei è stanco?', 'Com «Lei», usa-se o verbo na 3ª pessoa («è»).'),
+        lacuna('Tu ___ simpatico. (és)', ['sei', 'sono', 'siete'], 'sei', '«Tu» pede «sei».'),
+        lacuna('Marco ___ alto e gentile. (é)', ['è', 'e', 'sei'], 'è', 'Verbo «è» sempre leva acento.'),
+        ordem('Ordene: «Loro sono amici.»', ['Loro', 'sono', 'amici.'], 'Loro sono amici.', '«Loro» + «sono» + substantivo no plural.'),
+        livre('Escreva em italiano: Eu sou (seu nome). Estou feliz! (sem repetir «io» sem necessidade).', 'Sono Felipe. Sono felice!'),
+      ]),
+      producao(3, 'Diga 4 frases sobre você começando direto com «Sono…» (sem repetir «io») e faça uma pergunta formal com «Lei è…».', 'Sono felice e pronto. Lei è stanco?'),
+      revisao(2, 'Conjugue «essere» de memória de «io sono» até «loro sono».'),
     ]),
     sessao('S2', 'Adjetivos: gênero e número', [
-      revisao(3, 'Conjugue «essere» em voz alta, de «io sono» a «loro sono». Qual pronome você usa com um desconhecido?'),
-      dialogo(6, 'Dopo la festa / Depois da festa', 'Marco e Giulia saem de uma festa e se despedem de Luca e Sara. Ouça primeiro. Repare nas terminações dos adjetivos: «stanca» e «stanco», «simpatici», «gentili».', [
+      dialogo(4, 'Dopo la festa / Depois da festa', 'Marco e Giulia saem de uma festa e comentam sobre Luca e Sara. Repare nas vogais finais dos adjetivos.', [
         ['Marco', 'Ciao, Giulia! Come stai?', 'Oi, Giulia! Como você está?'],
         ['Giulia', 'Ciao, Marco! Sono stanca, ma contenta. E tu?', 'Oi, Marco! Estou cansada, mas contente. E você?'],
         ['Marco', 'Anch\'io sono stanco. Che festa! È bella, ma è molto lunga.', 'Eu também estou cansado. Que festa! É bonita, mas é muito longa.'],
@@ -54,22 +67,22 @@ export default aula({
         ['Luca', 'Ciao, Giulia! Ciao, Marco! A presto!', 'Tchau, Giulia! Tchau, Marco! Até breve!'],
         ['Sara', 'Buonanotte, amici!', 'Boa noite, amigos!'],
       ]),
-      palavras(4, [
+      palavras(3, [
         ['alto, alta', 'álto, álta', 'alto, alta', ''], ['basso, bassa', 'básso, bássa', 'baixo, baixa', ''], ['giovane', 'djóvane', 'jovem', ''], ['nuovo, nuova', 'nuóvo, nuóva', 'novo, nova', ''],
         ['vecchio, vecchia', 'vékkio, vékkia', 'velho, velha', ''], ['grande', 'grânde', 'grande', ''], ['piccolo, piccola', 'píkkolo, píkkola', 'pequeno, pequena', ''], ['molto', 'mólto', 'muito (antes de adjetivo)', ''],
       ]),
-      gramatica(5, 'Gênero: o adjetivo muda com a pessoa', `PASSO 1: o adjetivo italiano muda de forma conforme a pessoa que ele descreve. Como em português: «alto» e «alta». PASSO 2: adjetivos que terminam em «o» são masculinos. «Marco è alto». Troque o «o» por «a» e você tem o feminino. «Giulia è alta». PASSO 3: adjetivos que terminam em «e» não mudam no singular. «Marco è gentile». «Giulia è gentile». PASSO 4: o adjetivo concorda com a pessoa, e não com o tratamento. Se você fala com uma mulher e usa «Lei», diz «Lei è stanca?». Se for um homem, diz «Lei è stanco?». PASSO 5: «molto», antes de um adjetivo, quer dizer «muito» e nunca muda: «molto stanca», «molto gentile».`, {
+      gramatica(5, 'Gênero: o adjetivo muda com a pessoa', `PASSO 1: adjetivos terminados em «o» são masculinos («Marco è alto») e viram «a» no feminino («Giulia è alta»). PASSO 2: adjetivos terminados em «e» não mudam no singular («Marco è gentile», «Giulia è gentile»). PASSO 3: «molto» antes de adjetivo nunca muda («molto stanca»).`, {
         tag: 'Adjetivos',
-        comparacao: 'a concordância é a mesma do português: «alto» e «alta». A grande diferença é que muitos adjetivos italianos terminam em «e» e servem para os dois gêneros, como «gentile», «felice» e «grande».',
+        comparacao: 'gênero no singular funciona igual ao português («alto/alta»), mas vários adjetivos terminam em «e» e valem para os dois («gentile, felice, grande»).',
         exemplos: [['Marco è alto.', 'Marco é alto.'], ['Giulia è alta.', 'Giulia é alta.'], ['Marco è gentile.', 'Marco é gentil.'], ['Giulia è molto gentile.', 'Giulia é muito gentil.'], ['Lei è stanca?', 'A senhora está cansada?']],
         tabela: [
           { tipo: 'termina em -o (masculino)', exemplo: 'alto, stanco, contento' }, { tipo: 'termina em -a (feminino)', exemplo: 'alta, stanca, contenta' }, { tipo: 'termina em -e (os dois gêneros)', exemplo: 'gentile, felice, grande' },
         ],
         erros: [['Giulia è stanco.', 'Giulia è stanca.', 'O adjetivo concorda com o sujeito feminino.'], ['Marco è gentila.', 'Marco è gentile.', 'Adjetivo em «e» não tem forma em «a».'], ['Giulia è molta stanca.', 'Giulia è molto stanca.', '«Molto» antes de adjetivo não muda.']],
       }),
-      gramatica(5, 'Número: o plural dos adjetivos', `PASSO 1: no plural, o adjetivo masculino em «o» troca o «o» por «i». «Alto» vira «alti». PASSO 2: o feminino em «a» troca o «a» por «e». «Alta» vira «alte». PASSO 3: o adjetivo em «e» troca o «e» por «i», nos dois gêneros. «Gentile» vira «gentili». PASSO 4: o italiano não forma o plural com «s». PASSO 5: nos adjetivos em «co» e «ca», entra um «h» para manter o som duro. «Stanco» vira «stanchi». «Stanca» vira «stanche». Em «simpatico», o plural é «simpatici». Ouça o áudio. PASSO 6: depois de «essere», o adjetivo concorda com o sujeito: «Marco è stanco». «Giulia è stanca». «Marco e Giulia sono stanchi». Num grupo misto, vale o masculino plural.`, {
+      gramatica(5, 'Número: o plural dos adjetivos', `PASSO 1: masculino «-o» vira «-i» («alto → alti»). PASSO 2: feminino «-a» vira «-e» («alta → alte»). PASSO 3: «-e» vira «-i» nos dois gêneros («gentile → gentili»). O italiano NUNCA faz plural com «s». PASSO 4: em «-co/-ca», entra um «h» para guardar o som duro: «stanco → stanchi», «stanca → stanche» (grupo misto usa masculino plural).`, {
         tag: 'Adjetivos',
-        comparacao: 'o português põe «s» no fim: «alto, altos». O italiano troca a vogal final: «alto, alti», «alta, alte». Não existe «s» de plural em italiano.',
+        comparacao: 'o português coloca «s» no fim; o italiano troca a vogal final («-o→-i, -a→-e, -e→-i»). Não existe «s» de plural.',
         exemplos: [['Marco e Luca sono alti.', 'Marco e Luca são altos.'], ['Giulia e Sara sono alte.', 'Giulia e Sara são altas.'], ['Voi siete gentili.', 'Vocês são gentis.'], ['Loro sono stanchi.', 'Eles estão cansados.'], ['Marco e Giulia sono stanchi.', 'Marco e Giulia estão cansados.']],
         tabela: [
           { tipo: '-o (masculino)', singular: 'alto', plural: 'alti' }, { tipo: '-a (feminino)', singular: 'alta', plural: 'alte' }, { tipo: '-e (masc. e fem.)', singular: 'gentile', plural: 'gentili' },
@@ -77,54 +90,60 @@ export default aula({
         ],
         erros: [['Loro sono alto.', 'Loro sono alti.', 'Sujeito plural exige adjetivo no plural.'], ['Marco e Giulia sono stanche.', 'Marco e Giulia sono stanchi.', 'Grupo misto usa o masculino plural.'], ['Noi siamo gentilis.', 'Noi siamo gentili.', 'O italiano não forma plural com «s».'], ['Giulia e Sara sono stance.', 'Giulia e Sara sono stanche.', 'Em «ca», o plural mantém o som duro e ganha «h».']],
       }),
-      exercicios(3, [
-        ouvir('Sono stanca', ['Sono stanca', 'Sono stanco', 'Sei stanca'], 'Sono stanca', 'Ouça o final: «a» é feminino. «Sono» marca o «eu».'),
-        ouvir('Siamo stanchi', ['Siamo stanchi', 'Siete stanchi', 'Siamo stanche'], 'Siamo stanchi', 'Ouça o começo «siamo», de «noi», e o final «chi», do masculino plural.'),
-        ditado('Loro sono alti', 'Escreva: Loro sono alti. «Loro» pede «sono», e o plural masculino de «alto» é «alti».'),
-        lacuna('Giulia è ___ . (cansada)', ['stanca', 'stanco', 'stanchi'], 'stanca', 'Sujeito feminino singular pede o adjetivo em «a».'),
-        lacuna('Marco e Luca sono ___ . (altos)', ['alti', 'alto', 'alte'], 'alti', 'Dois homens: plural masculino, «alti».'),
-        mc('Qual é o plural de «gentile»?', ['gentili', 'gentile', 'gentiles'], 'gentili', 'Adjetivos em «e» fazem plural em «i». O italiano não usa «s».'),
+      exercicios(8, [
+        ouvir('Sono stanca', ['Sono stanca', 'Sono stanco', 'Sei stanca'], 'Sono stanca', 'Final «-a» indica sujeito feminino.'),
+        ouvir('Siamo stanchi', ['Siamo stanchi', 'Siete stanchi', 'Siamo stanche'], 'Siamo stanchi', 'Ouça «siamo» + plural masculino «stanchi».'),
+        ouvir('Giulia e Sara sono alte.', ['Giulia e Sara sono alte.', 'Marco e Luca sono alti.', 'Voi siete gentili.'], 'Giulia e Sara sono alte.', 'Feminino em «-a» vai para «-e» no plural: «alte».'),
+        mc('Qual é o plural de «gentile»?', ['gentili', 'gentiles', 'gentila'], 'gentili', 'Adjetivos em «-e» viram «-i» no plural; nunca se adiciona «s».'),
+        mc('Qual é o plural de «stanca» (feminino)?', ['stanche', 'stance', 'stanchi'], 'stanche', 'Ganha «h» antes de «e» para manter o som duro: «stanche».'),
+        mc('Como dizer «Giulia está muito cansada»?', ['Giulia è molto stanca.', 'Giulia è molta stanca.', 'Giulia è molto stanco.'], 'Giulia è molto stanca.', '«Molto» não flexiona antes de adjetivos.'),
+        lacuna('Giulia è ___. (cansada)', ['stanca', 'stanco', 'stanchi'], 'stanca', 'Feminino singular em «-a».'),
+        lacuna('Marco e Luca sono ___. (altos)', ['alti', 'alto', 'alte'], 'alti', 'Plural masculino em «-i».'),
+        lacuna('Noi siamo ___. (gentis)', ['gentili', 'gentiles', 'gentile'], 'gentili', 'Plural de «gentile» = «gentili».'),
+        ditado('Loro sono alti', 'Escreva: Loro sono alti.'),
+        ordem('Ordene: «Giulia è molto gentile.»', ['Giulia', 'è', 'molto', 'gentile.'], 'Giulia è molto gentile.', '«Molto» invariável antes de «gentile».'),
+        livre('Escreva em italiano: Marco é alto e Giulia é alta. Eles estão cansados («stanchi»).', 'Marco è alto e Giulia è alta. Sono stanchi.'),
       ]),
-      producao(4, 'Imagine a festa do diálogo. Diga em voz alta uma frase sobre a Giulia, uma sobre o Marco e uma sobre os dois juntos, no plural. Por exemplo: «Giulia è stanca. Marco è stanco. Sono stanchi.»'),
+      producao(3, 'Diga uma frase para Giulia, uma para Marco e uma para os dois juntos no plural.', 'Giulia è stanca. Marco è stanco. Sono stanchi.'),
+      revisao(2, 'Diga o plural de «alto, alta, gentile, stanco, stanca» sem olhar.'),
     ]),
     sessao('S3', 'Perguntar com essere', [
-      revisao(3, 'Descreva em voz alta duas pessoas, uma com um adjetivo em «o» e outra com um adjetivo em «e». Use o feminino e o plural.'),
-      texto(6, 'Marco e Giulia', 'Lui è Marco. È alto e simpatico. Lei è Giulia. È bassa, ma è molto gentile. Marco e Giulia sono amici. Oggi sono stanchi, ma contenti. Dove sono? Sono qui, a casa di Luca. Anche Luca e Sara sono qui. Sono giovani e simpatici. Che festa!', 'Ele é Marco. É alto e simpático. Ela é Giulia. É baixa, mas muito gentil. Marco e Giulia são amigos. Hoje estão cansados, mas contentes. Onde estão? Estão aqui, na casa do Luca. Luca e Sara também estão aqui. São jovens e simpáticos. Que festa!', [
-        ['Como é o Marco?', '«È alto e simpatico.»: é alto e simpático.'],
-        ['Como é a Giulia?', '«È bassa, ma è molto gentile.»: é baixa, mas muito gentil.'],
-        ['Como estão Marco e Giulia hoje?', '«Sono stanchi, ma contenti.»: estão cansados, mas contentes.'],
-        ['Onde eles estão?', '«Sono qui, a casa di Luca.»: estão aqui, na casa do Luca.'],
+      texto(5, 'Marco e Giulia', 'Lui è Marco. È alto e simpatico. Lei è Giulia. È bassa, ma è molto gentile. Marco e Giulia sono amici. Oggi sono stanchi, ma contenti. Dove sono? Sono qui, a casa di Luca. Anche Luca e Sara sono qui. Sono giovani e simpatici. Che festa!', 'Ele é Marco. É alto e simpático. Ela é Giulia. É baixa, mas muito gentil. Marco e Giulia são amigos. Hoje estão cansados, mas contentes. Onde estão? Estão aqui, na casa do Luca. Luca e Sara também estão aqui. São jovens e simpáticos. Que festa!', [
+        ['Como é o Marco?', '«È alto e simpatico.»'],
+        ['Como é a Giulia?', '«È bassa, ma è molto gentile.»'],
+        ['Onde eles estão?', '«Sono qui, a casa di Luca.»'],
       ]),
       palavras(3, [
         ['chi', 'ki', 'quem', ''], ['dove', 'dôve', 'onde', ''], ['come', 'kôme', 'como', ''], ['qui', 'kuí', 'aqui', ''], ['là', 'lá', 'lá, ali', ''], ['ma', 'ma', 'mas', ''], ['anche', 'ánke', 'também', ''],
       ]),
-      gramatica(8, 'Perguntas: chi, dove e come', `Você acabou de ouvir «Dove sono?» no texto. Veja como se pergunta. PASSO 1: em italiano, a pergunta de sim ou não tem a mesma ordem da frase afirmativa. Só a melodia muda: ela sobe no fim. «Sei stanco?», você está cansado? PASSO 2: «chi» pergunta quem. «Chi è lui? — È Marco.» PASSO 3: «dove» pergunta onde. «Dove sei? — Sono qui.» PASSO 4: antes de «è», o «dove» e o «come» perdem a última letra e se juntam ao verbo. Fica «dov'è» e «com'è». O apóstrofo marca a letra que caiu. Diga numa só emissão: «dov'è Giulia?» PASSO 5: «com'è?» pergunta como alguém ou algo é: «Com'è Marco? — È alto.» Já «come stai?» pergunta como a pessoa está. PASSO 6: com várias pessoas, o verbo vai para o plural: «Dove sono Marco e Giulia?» PASSO 7: para responder, comece por «sì» ou «no» e repita o verbo: «Sei stanco? — Sì, sono stanco.» PASSO 8: «qui» é aqui, e «là» é lá: «Giulia è qui, Marco è là.»`, {
+      gramatica(7, 'Perguntas: chi, dove e come', `PASSO 1: na pergunta de sim/não, a ordem não muda — só sobe a voz no fim («Sei stanco?»). PASSO 2: «chi» pergunta quem («Chi è lui?»); «dove» pergunta onde («Dove sei?»); «come» pergunta como. PASSO 3: antes de «è», «dove» e «come» perdem a última letra com apóstrofo: «dov'è» e «com'è».`, {
         tag: 'Perguntas',
-        comparacao: 'em português a pergunta também mantém a ordem da frase e muda só a melodia («Você está cansado?»). Em italiano é igual. A diferença está na contração: «dov\'è» e «com\'è», que nós não temos.',
+        comparacao: 'o português também mantém a ordem e muda só a entonação nas perguntas de sim/não; a novidade do italiano é a contração «dov\'è» e «com\'è».',
         exemplos: [['Sei stanco?', 'Você está cansado?'], ['Chi è Giulia?', 'Quem é a Giulia?'], ['Dov\'è Marco?', 'Onde está o Marco?'], ['Com\'è Marco?', 'Como é o Marco?'], ['Dove sono Luca e Sara?', 'Onde estão Luca e Sara?'], ['Sei stanco? — Sì, sono stanco.', 'Você está cansado? — Sim, estou cansado.']],
         tabela: [
           { interrogativo: 'chi', significado: 'quem', exemplo: 'Chi è Giulia?' }, { interrogativo: 'dove', significado: 'onde', exemplo: 'Dov\'è Marco?' }, { interrogativo: 'come', significado: 'como (modo de ser)', exemplo: 'Com\'è Marco?' }, { interrogativo: 'sì / no', significado: 'sim / não', exemplo: 'Sei stanco? Sì.' },
         ],
         erros: [['Dove è Marco?', 'Dov\'è Marco?', '«Dove» e «è» se juntam na fala e na escrita.'], ['Sei tu stanco?', 'Sei stanco?', 'Não se inverte a ordem. Muda só a melodia.'], ['Chi sei lui?', 'Chi è lui?', 'Com «lui», o verbo é «è».'], ['Come è Marco?', 'Com\'è Marco?', '«Come» e «è» se juntam.']],
       }),
-      exercicios(6, [
-        ouvir('Dov\'è Giulia?', ['Dov\'è Giulia?', 'Chi è Giulia?', 'Com\'è Giulia?'], 'Dov\'è Giulia?', 'Ouça o começo: «dov\'è» tem «dove». «Chi» e «com\'è» soam bem diferentes.'),
-        ouvir('Siete contenti?', ['Siete contenti?', 'Siamo contenti?', 'Sono contenti?'], 'Siete contenti?', 'Ouça a diferença entre «siete», «siamo» e «sono». «Siete» é de «voi».'),
-        ouvir('Com\'è Marco?', ['Com\'è Marco?', 'Dov\'è Marco?', 'Chi è Marco?'], 'Com\'è Marco?', 'Ouça o começo «com\'»: é «come» + «è», e pergunta como ele é.'),
-        ditado('Dov\'è Marco?', 'Escreva: Dov\'è Marco? «Dove» e «è» se juntam, com apóstrofo e acento.'),
-        ditado('Sei stanco?', 'Escreva: Sei stanco? A pergunta tem a mesma ordem da afirmação. Só a melodia sobe.'),
-        mc('Como se diz «Onde está Marco?»', ['Dove è Marco?', 'Dov\'è Marco?', 'Dove sei Marco?'], 'Dov\'è Marco?', '«Dove» e «è» se contraem em «dov\'è».'),
-        mc('Qual verbo italiano traduz «ser» e «estar»?', ['avere', 'parlare', 'essere'], 'essere', 'O italiano tem um só verbo para os dois: «sono italiano» e «sono stanco».'),
-        lacuna('___ è Giulia? (onde)', ['Dov\'', 'Chi', 'Com\''], 'Dov\'', '«Dov\'è Giulia?» pergunta onde.'),
-        lacuna('___ sono Marco e Luca? (onde)', ['Chi', 'Come', 'Dove'], 'Dove', '«Dove» pergunta o lugar. O verbo no plural «sono» concorda com dois sujeitos.'),
-        lacuna('___ è Luca? — È alto e simpatico. (como)', ['Com\'', 'Dov\'', 'Chi'], 'Com\'', 'A resposta descreve Luca, então a pergunta é «com\'è?».'),
-        ordem('Ordene: «Dov\'è Sara?»', ['Dov\'è', 'Sara?'], 'Dov\'è Sara?', 'Pergunta com «dov\'è», seguida do nome.'),
+      exercicios(9, [
+        ouvir('Dov\'è Giulia?', ['Dov\'è Giulia?', 'Chi è Giulia?', 'Com\'è Giulia?'], 'Dov\'è Giulia?', '«Dov\'è» = onde está.'),
+        ouvir('Siete contenti?', ['Siete contenti?', 'Siamo contenti?', 'Sono contenti?'], 'Siete contenti?', '«Siete» corresponde a «voi» (vocês).'),
+        ouvir('Com\'è Marco?', ['Com\'è Marco?', 'Dov\'è Marco?', 'Chi è Marco?'], 'Com\'è Marco?', '«Com\'è» pergunta como alguém é.'),
+        ditado('Dov\'è Marco?', 'Escreva: Dov\'è Marco? Com apóstrofo e acento em «è».'),
+        ditado('Sei stanco?', 'Escreva: Sei stanco?'),
+        mc('Como se escreve «Onde está Marco?» em italiano natural?', ['Dov\'è Marco?', 'Dove è Marco?', 'Dove sei Marco?'], 'Dov\'è Marco?', '«Dove + è» sempre contrai para «dov\'è».'),
+        mc('Qual verbo italiano traduz tanto «ser» quanto «estar»?', ['essere', 'avere', 'parlare'], 'essere', 'Um único verbo cobre os dois sentidos.'),
+        mc('Qual pergunta usa a palavra certa para «Como é o Luca?»?', ['Com\'è Luca?', 'Dov\'è Luca?', 'Chi è Luca?'], 'Com\'è Luca?', '«Com\'è» pede descrição física ou de personalidade.'),
+        lacuna('___ è Giulia? (onde está)', ['Dov\'', 'Chi', 'Com\''], 'Dov\'', '«Dov\'è» pergunta onde alguém está.'),
+        lacuna('___ sono Marco e Luca? (onde)', ['Dove', 'Chi', 'Come'], 'Dove', 'Antes de «sono», «dove» fica inteiro.'),
+        ordem('Ordene: «Dov\'è Sara?»', ['Dov\'è', 'Sara?'], 'Dov\'è Sara?', 'Interrogativo contraído + nome.'),
         livre('Escreva em italiano: Onde está a Sara? Ela está aqui.', 'Dov\'è Sara? È qui.'),
       ]),
-      producao(4, 'Faça em voz alta três perguntas a um amigo imaginário («Come stai?», «Sei stanco?», «Dove sei?») e responda a cada uma. Depois pergunte «Chi è?» sobre uma pessoa da sua família e responda.'),
+      producao(3, 'Faça em voz alta três perguntas («Come stai?», «Sei stanco?», «Dov\'è Marco?») e responda cada uma.', 'Dov\'è Marco? È qui.'),
+      revisao(3, 'Relembre o sentido de «chi, dov\'è, com\'è» e como mudar de afirmação para pergunta.'),
     ]),
     sessao('S4', 'Revisão e prática da aula 2', [
-      dialogo(5, 'Pronto? / Alô?', 'Luca telefona para Sara para saber onde estão os amigos. Ouça primeiro e tente achar, em cada fala, o verbo «essere». Cultura: os italianos atendem ao telefone dizendo «Pronto?».', [
+      dialogo(4, 'Pronto? / Alô?', 'Luca telefona para Sara para saber onde estão os amigos. Cultura: os italianos atendem ao telefone dizendo «Pronto?».', [
         ['Luca', 'Pronto, Sara? Sono Luca. Come stai?', 'Alô, Sara? Aqui é o Luca. Como você está?'],
         ['Sara', 'Ciao, Luca! Sto bene, grazie. E tu?', 'Oi, Luca! Estou bem, obrigada. E você?'],
         ['Luca', 'Bene, grazie. Dov\'è Giulia?', 'Bem, obrigado. Onde está a Giulia?'],
@@ -133,41 +152,31 @@ export default aula({
         ['Sara', 'Marco è là, con Paolo.', 'O Marco está ali, com o Paolo.'],
         ['Luca', 'Chi è Paolo? Com\'è?', 'Quem é o Paolo? Como ele é?'],
         ['Sara', 'Paolo è giovane e molto simpatico. Lui e Marco sono felici!', 'O Paolo é jovem e muito simpático. Ele e o Marco estão felizes!'],
-        ['Luca', 'Perfetto! Ciao, Sara!', 'Perfeito! Tchau, Sara!'],
-        ['Sara', 'Ciao, Luca! A presto!', 'Tchau, Luca! Até breve!'],
       ]),
-      revisao(2, 'Diga em voz alta uma frase com cada pronome: io, tu, lui, lei, noi, voi, loro, usando «essere» e um adjetivo.'),
-      exercicios(18, [
-        ouvir('Buonasera, come sta?', ['Buonasera, come sta?', 'Buongiorno, come stai?', 'Buonasera, come stai?'], 'Buonasera, come sta?', 'Revisão da aula 1: ouça «buonasera» e o final formal «sta».'),
-        ouvir('Sei stanca?', ['Sei stanca?', 'Sei stanco?', 'Sono stanca'], 'Sei stanca?', 'Ouça o final «a», feminino. E é pergunta: a melodia sobe e o verbo é «sei».'),
-        ouvir('Noi siamo felici', ['Noi siamo felici', 'Voi siete felici', 'Loro sono felici'], 'Noi siamo felici', 'Ouça o começo: «noi» e «siamo» vão juntos.'),
-        ouvir('Giulia è alta', ['Giulia è alta', 'Giulia è alto', 'Giulia è alte'], 'Giulia è alta', 'Ouça o final «a»: o sujeito é feminino e singular.'),
-        ditado('Noi siamo amici', 'Escreva: Noi siamo amici. «Noi» pede «siamo». O «ci» de «amici» soa «tchi».'),
-        ditado('Lei è molto gentile', 'Escreva: Lei è molto gentile. O «è» leva acento, e o «g» antes de «e» soa «dj».'),
-        ditado('Siamo stanchi ma contenti', 'Escreva: Siamo stanchi ma contenti. Os dois adjetivos estão no plural masculino, e «stanchi» leva «h».'),
+      exercicios(19, [
+        ouvir('Buonasera, come sta?', ['Buonasera, come sta?', 'Buongiorno, come stai?', 'Buonasera, come stai?'], 'Buonasera, come sta?', 'Saudação formal de fim de tarde/noite + «sta».'),
+        ouvir('Sei stanca?', ['Sei stanca?', 'Sei stanco?', 'Sono stanca'], 'Sei stanca?', 'Pergunta informal para mulher.'),
+        ouvir('Noi siamo felici', ['Noi siamo felici', 'Voi siete felici', 'Loro sono felici'], 'Noi siamo felici', '«Noi siamo».'),
+        ouvir('Giulia è alta', ['Giulia è alta', 'Giulia è alto', 'Giulia è alte'], 'Giulia è alta', 'Feminino singular em «-a».'),
+        repita('Sono stanco, ma contento.', 'Estou cansado, mas contente.'),
+        repita('Giulia è qui. Dov\'è Marco?', 'A Giulia está aqui. Onde está o Marco?'),
+        repita('Noi siamo felici e voi siete stanchi.', 'Nós estamos felizes e vocês estão cansados.'),
+        ditado('Noi siamo amici', 'Escreva: Noi siamo amici.'),
+        ditado('Lei è molto gentile', 'Escreva: Lei è molto gentile.'),
+        ditado('Siamo stanchi ma contenti', 'Escreva: Siamo stanchi ma contenti.'),
         mc('Qual é o verbo certo? «Voi ___ giovani.»', ['siete', 'siamo', 'sono'], 'siete', '«Voi siete».'),
-        mc('Qual é o plural de «stanca»?', ['stanche', 'stance', 'stanchi'], 'stanche', 'Feminino em «ca» vira «che», com «h» para manter o som duro.'),
-        mc('Com um desconhecido, como perguntar «o senhor está cansado?»', ['Lei è stanco?', 'Tu sei stanco?', 'Voi siete stanco?'], 'Lei è stanco?', 'Tratamento formal: «Lei», com o verbo na forma de «lei».'),
-        mc('Qual forma de «essere» serve tanto para «io» quanto para «loro»?', ['sono', 'siamo', 'sei'], 'sono', 'É a única forma repetida. Quem decide é o contexto.'),
-        mc('Como se diz «Luca e Sara são simpáticos»?', ['Luca e Sara sono simpatici', 'Luca e Sara sono simpatico', 'Luca e Sara è simpatici'], 'Luca e Sara sono simpatici', 'Dois sujeitos pedem «sono», e o grupo misto pede o masculino plural, «simpatici».'),
-        mc('Qual frase usa o verbo para «estar»?', ['Sono stanco.', 'Sono Marco.', 'Sono italiano.'], 'Sono stanco.', 'O mesmo «sono» quer dizer «estou» com um estado, como cansaço. Com nome ou nacionalidade, quer dizer «sou».'),
+        mc('Como se diz «Luca e Sara são simpáticos»?', ['Luca e Sara sono simpatici', 'Luca e Sara sono simpatico', 'Luca e Sara è simpatici'], 'Luca e Sara sono simpatici', 'Grupo misto vai no masculino plural: «simpatici».'),
         lacuna('Io ___ contento. (estou)', ['sono', 'sei', 'è'], 'sono', '«Io sono».'),
-        lacuna('Tu ___ simpatico. (és)', ['sono', 'sei', 'è'], 'sei', '«Tu sei»: a segunda pessoa do singular de «essere».'),
-        lacuna('Lui ___ molto gentile. (é)', ['è', 'sono', 'sei'], 'è', '«Lui è»: terceira pessoa do singular.'),
-        lacuna('Noi ___ amici. (somos)', ['siamo', 'siete', 'sono'], 'siamo', '«Noi siamo».'),
-        lacuna('Giulia è molto ___ . (cansada)', ['stanca', 'stanco', 'stanchi'], 'stanca', 'Sujeito feminino, adjetivo feminino. «Molto» não muda.'),
-        lacuna('Marco e Giulia sono ___ . (felizes)', ['felice', 'felicie', 'felici'], 'felici', '«Felice» termina em «e» e faz plural em «i».'),
-        lacuna('Giulia è ___ . (baixa)', ['bassa', 'basso', 'basse'], 'bassa', 'Sujeito feminino singular pede o adjetivo em «a».'),
-        lacuna('Voi ___ giovani. (são)', ['siete', 'siamo', 'sei'], 'siete', '«Voi siete».'),
-        ordem('Ordene: «Marco e Giulia sono molto contenti.»', ['Marco', 'e', 'Giulia', 'sono', 'molto', 'contenti'], 'Marco e Giulia sono molto contenti.', 'Sujeito composto, verbo no plural, adjetivo no plural.'),
-        ordem('Ordene: «Luca e Giulia sono molto gentili.»', ['Luca', 'e', 'Giulia', 'sono', 'molto', 'gentili.'], 'Luca e Giulia sono molto gentili.', '«Molto» não muda, e o adjetivo vai no plural.'),
-        ordem('Ordene: «Dove sono Luca e Sara?»', ['Dove', 'sono', 'Luca', 'e', 'Sara?'], 'Dove sono Luca e Sara?', 'A pergunta mantém a ordem, e «sono» concorda com os dois nomes.'),
+        lacuna('Tu ___ simpatico. (és)', ['sei', 'sono', 'è'], 'sei', '«Tu sei».'),
+        lacuna('Giulia è molto ___. (cansada)', ['stanca', 'stanco', 'stanchi'], 'stanca', 'Feminino singular em «-a».'),
+        lacuna('Marco e Giulia sono ___. (felizes)', ['felici', 'felice', 'felicie'], 'felici', '«Felice» faz plural em «i».'),
+        ordem('Ordene: «Marco e Giulia sono molto contenti.»', ['Marco', 'e', 'Giulia', 'sono', 'molto', 'contenti'], 'Marco e Giulia sono molto contenti.', 'Sujeito composto + «sono» + «molto» + plural masculino.'),
         ordem('Ordene: «Com\'è Paolo?»', ['Com\'è', 'Paolo?'], 'Com\'è Paolo?', '«Com\'è» pergunta como alguém é.'),
         livre('Escreva em italiano: Eu estou cansado, mas contente. Ela é muito simpática.', 'Sono stanco, ma contento. Lei è molto simpatica.'),
-        livre('Escreva em italiano: Marco é alto e Giulia é baixa.', 'Marco è alto e Giulia è bassa.'),
         livre('Escreva em italiano: Nós estamos felizes, mas vocês estão cansados.', 'Siamo felici, ma voi siete stanchi.'),
       ]),
-      producao(5, 'Descreva em voz alta dois amigos imaginários, um homem e uma mulher: como são e como estão hoje. Use «essere», adjetivos e «molto». Depois imagine uma ligação como a do diálogo e faça as perguntas «Dov\'è?», «Chi è?» e «Com\'è?».'),
+      producao(4, 'Descreva em voz alta dois amigos imaginários e pergunte «Dov\'è?», «Chi è?» e «Com\'è?».', 'Dov\'è Giulia? È qui. Com\'è Marco? È alto e simpatico.'),
+      revisao(3, 'Conquista das Aulas 1 e 2: você já cumprimenta em contexto informal/formal, lê os dígrafos italianos, conjuga «essere», concorda adjetivos e pergunta com «chi, dov\'è, com\'è». Próxima aula: apresentações, países e números.'),
     ]),
   ],
 });
