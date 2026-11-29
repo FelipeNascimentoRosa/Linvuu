@@ -202,7 +202,7 @@ function Exercicios({ itens, idioma, ponto }: { itens: Exercicio[]; idioma: stri
           <span style={{ width: `${(100 * (i + (res ? 1 : 0))) / itens.length}%` }} />
         </div>
       </div>
-      <p className="ex-enunciado">{ex.enunciado}</p>
+      <p id="ex-enunciado" className="ex-enunciado">{ex.enunciado}</p>
       {ex.audio && <div className="ex-audio"><Audio texto={ex.audio} idioma={idioma} /> <span>{T.tocarOuvir}</span></div>}
       {comOpcoes && (
         <div className="ex-opcoes" role="radiogroup" aria-label={T.opcoes}>
@@ -214,8 +214,8 @@ function Exercicios({ itens, idioma, ponto }: { itens: Exercicio[]; idioma: stri
       )}
       {ex.tipo === 'sentence-ordering' && (
         <>
-          <div className="ex-montada" aria-live="polite" lang={idioma === 'br' ? 'pt-BR' : idioma}>{ordem.length ? ordem.map((k) => ex.opcoes![k]).join(' ') : <em>{T.pecas}</em>}</div>
-          <div className="ex-opcoes">
+          <div className="ex-montada" aria-live="polite" aria-atomic="true" lang={idioma === 'br' ? 'pt-BR' : idioma}>{ordem.length ? ordem.map((k) => ex.opcoes![k]).join(' ') : <em>{T.pecas}</em>}</div>
+          <div className="ex-opcoes" role="group" aria-label={T.opcoes}>
             {ex.opcoes!.map((o, k) => <button key={k} type="button" className="ex-op" disabled={ordem.includes(k) || res !== null} onClick={() => setOrdem([...ordem, k])} lang={idioma === 'br' ? 'pt-BR' : idioma}>{o}</button>)}
             <button type="button" className="link" disabled={res !== null || !ordem.length} onClick={() => setOrdem([])}>{T.limpar}</button>
           </div>
@@ -223,8 +223,8 @@ function Exercicios({ itens, idioma, ponto }: { itens: Exercicio[]; idioma: stri
       )}
       {!comOpcoes && ex.tipo !== 'sentence-ordering' && ex.tipo !== 'repeat' && (
         ex.tipo === 'producao'
-          ? <textarea className="ex-texto" rows={3} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={T.escrevaPrivado} lang={idioma === 'br' ? 'pt-BR' : idioma} />
-          : <input className="ex-texto" value={texto} disabled={res !== null} onChange={(e) => setTexto(e.target.value)} placeholder={idioma === 'ru' ? T.escrevaCirilico : T.escreva} lang={idioma === 'br' ? 'pt-BR' : idioma} />
+          ? <textarea className="ex-texto" rows={3} aria-labelledby="ex-enunciado" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={T.escrevaPrivado} lang={idioma === 'br' ? 'pt-BR' : idioma} />
+          : <input className="ex-texto" aria-labelledby="ex-enunciado" value={texto} disabled={res !== null} onChange={(e) => setTexto(e.target.value)} placeholder={idioma === 'ru' ? T.escrevaCirilico : T.escreva} lang={idioma === 'br' ? 'pt-BR' : idioma} />
       )}
       <div className="ex-acoes ex-acoes-fixas">
         {res === null ? <button type="button" className="btn btn-primary" disabled={!pode} onClick={verificar}>{ex.tipo === 'producao' ? T.verExemplo : ex.tipo === 'repeat' ? T.mostrarResposta : T.verificar}</button>
@@ -286,7 +286,12 @@ export function Gramatica({ b, idioma, explicacao }: { b: Extract<Bloco, { tipo:
       <h3 className="bloco-sub">{b.titulo}</h3>
       <Narrar itens={[b.explicacao, ...(b.comparacao ? [`Em português: ${b.comparacao}`] : [])]} idioma={idioma} explicacao={explicacao} />
       <Explicacao texto={b.explicacao} />
-      {b.comparacao && <p className="callout comparacao"><strong>{rotuloComparacao}</strong> {b.comparacao}</p>}
+      {b.comparacao && (
+        <aside className="callout comparacao" aria-label={rotuloComparacao}>
+          <span className="comp-selo">{lingua === 'en' ? 'What other apps skip — why it works this way' : 'O que outros cursos pulam — entenda o porquê'}</span>
+          <p><strong>{rotuloComparacao}</strong> {b.comparacao}</p>
+        </aside>
+      )}
       {b.exemplos && <ul className="exemplos">{b.exemplos.map((e) => <li key={e.ru}><div className="ex-linha"><span lang={idioma === 'br' ? 'pt-BR' : idioma} className="ru">{e.ru}</span><Audio texto={e.ru.replace(/\s*\(.*?\)\s*$/, '')} idioma={idioma} /></div><small className="trad">{e.pt}</small></li>)}</ul>}
       {b.tabela && <Tabela linhas={b.tabela} explicacao={lingua} idioma={idioma} />}
       {b.tabelas?.map((t, i) => <div key={i}>{t.titulo && <h4 className="bloco-sub">{t.titulo}</h4>}<Tabela linhas={t.linhas} explicacao={lingua} idioma={idioma} /></div>)}

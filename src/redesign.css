@@ -446,3 +446,16 @@ html[data-tema-aluno="escuro"] .lv-tabbar{background:oklch(20% 0.014 155);border
 .lv-faq-assinatura p{max-width:64ch}
 .texto-legal.lv-assinatura,.site-camadas .texto-legal.lv-assinatura{max-width:1136px}
 .curso-nativo{font-family:var(--font-display);font-size:clamp(24px,2.4vw,32px);color:var(--verde-floresta);margin:4px 0 0}
+
+/* WCAG 2.2: alvos >= 44px, ajuste persistente de fonte na aula e destaque do metodo contrastivo */
+.aa-fonte{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;border:1px solid var(--sem-borda);border-radius:999px;background:var(--cmp-campo)}
+.aa-fonte button{min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--sem-texto);font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:6px 10px}
+.aa-fonte button[aria-pressed="true"]{background:var(--cmp-tema-indicador);color:var(--sem-acao-texto)}
+.area-aluno[data-fonte="maior"] .aa-leitura{font-size:1.14rem;line-height:1.68}
+.area-aluno[data-fonte="grande"] .aa-leitura{font-size:1.28rem;line-height:1.72}
+.som{width:44px;height:44px;min-width:44px;min-height:44px}
+.som[aria-busy="true"]{background:var(--sem-acao,var(--verde-floresta));color:var(--sem-acao-texto,var(--papel-luz));border-color:var(--sem-acao,var(--verde-floresta))}
+.passo,.check,.dialogo-barra .link,.ex-opcoes .link{min-height:44px;display:inline-flex;align-items:center}
+.bloco .callout.comparacao{border-left:4px solid var(--sem-acao,var(--verde-floresta));padding:12px 16px;background:var(--sem-superficie-2,var(--papel-escuro));margin:14px 0;font-weight:400;max-width:72ch}
+.comp-selo{display:block;font-size:13px;font-weight:700;color:var(--sem-acao,var(--verde-floresta));margin-bottom:4px}
+.gramatica .erros{border-left:4px solid var(--err,var(--tijolo));padding-left:16px;margin-top:16px}

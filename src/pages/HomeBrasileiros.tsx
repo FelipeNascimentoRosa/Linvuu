@@ -90,6 +90,14 @@ export default function HomeBrasileiros() {
       <div className="br-why-grid">
         {V.contraste.map((c, i) => <article key={c.t} data-tom={['vermelho', 'ocre', 'verde'][i]}><h3>{c.t}</h3><p>{c.d}</p></article>)}
       </div>
+      <div className="br-comp-wrap" role="region" tabIndex={0} aria-labelledby="br-comp-title">
+        <h3 id="br-comp-title" className="br-comp-title">{V.comparacaoTitulo}</h3>
+        <table className="br-comp">
+          <caption className="sr-only">{V.comparacaoTitulo}</caption>
+          <thead><tr>{V.comparacaoColunas.map((col) => <th key={col} scope="col">{col}</th>)}</tr></thead>
+          <tbody>{V.comparacaoLinhas.map((r) => <tr key={r.ponto}><th scope="row">{r.ponto}</th><td>{r.outros}</td><td className="br-comp-linvuu">{r.linvuu}</td></tr>)}</tbody>
+        </table>
+      </div>
       <div className="br-why-acao">
         <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}`} className="br-why-cta">{h("Fazer a primeira aula de")} {ehCom ? h(idioma.nome) : idioma.nome.toLowerCase()} <span aria-hidden="true">→</span></HomeCourseLink>
         <span>{h("Grátis, sem cartão, no seu ritmo.")}</span>

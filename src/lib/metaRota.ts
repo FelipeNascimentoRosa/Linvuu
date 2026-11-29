@@ -207,7 +207,7 @@ const HOME = {
 };
 
 /** Blocos da vitrine no HTML pré-renderizado (o texto que o Google lê antes do JavaScript): mesma fonte da home React. */
-const contrasteHtml = (V: Vitrine) => `<p>${esc(V.lead)}</p><p>${esc(V.ctaFino)}</p><h2>${esc(V.contrasteTitulo)}</h2><ul>${V.contraste.map((c) => `<li><strong>${esc(c.t)}.</strong> ${esc(c.d)}</li>`).join('')}</ul>`;
+const contrasteHtml = (V: Vitrine) => `<p>${esc(V.lead)}</p><p>${esc(V.ctaFino)}</p><h2>${esc(V.contrasteTitulo)}</h2><ul>${V.contraste.map((c) => `<li><strong>${esc(c.t)}.</strong> ${esc(c.d)}</li>`).join('')}</ul><h3>${esc(V.comparacaoTitulo)}</h3><ul>${V.comparacaoLinhas.map((r) => `<li><strong>${esc(r.ponto)}:</strong> ${esc(r.linvuu)} (${esc(V.comparacaoColunas[1])}: ${esc(r.outros)})</li>`).join('')}</ul>`;
 const autoriaHtml = (V: Vitrine) => `<h2>${esc(V.autoriaTitulo)}</h2><p>${esc(V.autoriaLead)}</p><ul>${V.autoria.map((i) => `<li><strong>${esc(i.t)}.</strong> ${esc(i.d)}</li>`).join('')}</ul><p><a href="/sobre">${esc(V.autoriaLink)}</a></p>`;
 const planosNotasHtml = (V: Vitrine) => `<ul>${V.planosNotas.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`;
 
