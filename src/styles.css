@@ -489,3 +489,16 @@ html:not([data-plataforma="nativo"]) :is(a, button, input, select, textarea, sum
 .pw-planos{list-style:none;margin:var(--s-3) 0 var(--s-4);padding:var(--s-3) var(--s-4);background:var(--bg-elevado);border:var(--borda);border-radius:var(--r-sm);display:grid;gap:6px;font-size:15px;color:var(--fg-1)}
 .pw-planos li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .pw-plano-link{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* Meta semanal e cartão de conquista pós-sessão */
+.aa-meta-semanal{margin-top:8px;padding-top:10px;border-top:1px solid var(--sem-borda);display:grid;gap:8px}
+.aa-meta-cab{font-size:13px;font-weight:600;color:var(--sem-texto)}
+.aa-meta-opcoes{display:flex;gap:6px;flex-wrap:wrap}
+.aa-meta-btn{min-height:44px;padding:6px 12px;border-radius:var(--r-pill);border:1px solid var(--sem-borda);background:var(--sem-superficie);color:var(--sem-texto);font-size:13px;font-weight:600;cursor:pointer}
+.aa-meta-btn[aria-pressed="true"]{background:var(--sem-acao);border-color:var(--sem-acao);color:var(--sem-acao-texto)}
+.sessao-conquista{margin-top:var(--s-4);padding:var(--s-4);border:var(--borda);border-radius:var(--r-sm);background:var(--sem-superficie,var(--bg-elevado));display:grid;gap:10px}
+.sessao-conquista h3{margin:0;font-family:var(--font-display);font-size:19px;color:var(--sem-texto,var(--fg-1))}
+.sessao-conquista-meta{margin:0;font-size:14px;color:var(--sem-texto-2,var(--fg-2))}
+.sessao-conquista-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sessao-conquista-chips li{padding:4px 10px;border-radius:var(--r-pill);border:1px solid var(--sem-borda,var(--linha));background:var(--sem-superficie-2,var(--bg));font-size:14px;color:var(--sem-texto,var(--fg-1))}
+.sessao-conquista-chips li.sessao-conquista-regra{font-weight:600}

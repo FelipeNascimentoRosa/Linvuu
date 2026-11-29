@@ -18,6 +18,7 @@ import { Newsletter } from './Newsletter';
 type PontoDoBloco = { idioma: string; aula: number; sessao: string; bloco: number };
 import { LOCALE, dicionario } from '../i18n';
 import { explicacaoDoCurso } from '../lib/content';
+import { EVENTO_META_SEMANAL, lerMetaSemanal } from '../lib/metaSemanal';
 import colunasJson from '../../content/colunas.json';
 
 const COLUNAS = colunasJson as Record<string, Record<string, string>>;
@@ -370,8 +371,18 @@ export function Sessao({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
   const T = textos(idioma);
   const { usuario } = useAuth();
   const [msgFim, setMsgFim] = useState<string | null>(null);
+  const [metaSem, setMetaSem] = useState(lerMetaSemanal);
+  useEffect(() => {
+    const sync = () => setMetaSem(lerMetaSemanal());
+    window.addEventListener(EVENTO_META_SEMANAL, sync);
+    window.addEventListener('linvuu:dias', sync);
+    return () => { window.removeEventListener(EVENTO_META_SEMANAL, sync); window.removeEventListener('linvuu:dias', sync); };
+  }, []);
   // Um só "Concluir": fecha a sessão e marca o dia na trilha (e na conta), como o botão do rodapé.
   const concluir = () => { setCompleta(true); if (dia) setMsgFim(concluirDia(idioma, dia, !!usuario)); };
+  const palavrasSessao = sessao.blocos.flatMap((x) => (x.tipo === 'palavras' ? x.itens.map((i) => i.ru) : [])).slice(0, 6);
+  const regrasSessao = sessao.blocos.flatMap((x) => (x.tipo === 'gramatica' ? [x.titulo] : [])).slice(0, 3);
+  const exerciciosSessao = sessao.blocos.reduce((n, x) => n + (x.tipo === 'exercicios' ? x.itens.length : 0), 0);
   const chave = chaveSessao(idioma, aula, sessao.sessao);
   const total = sessao.blocos.length;
   const [idx, setIdx] = useState(() => Math.min(lerSessao(chave)?.bloco ?? 0, total - 1));
@@ -420,6 +431,22 @@ export function Sessao({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
       </div>
       {idx === total - 1 && (completa || proximo) && (
         <p className="concluida" role="status">{completa && (msgFim ?? T.concluidaNav)} {proximo && <Link to={proximo} className="btn btn-primary concluida-prox">{T.proxSessao}</Link>}</p>
+      )}
+      {idx === total - 1 && completa && (
+        <section className="sessao-conquista" aria-labelledby="conquista-t">
+          <h3 id="conquista-t">{LOCALE.codigo === 'pt-BR' ? 'O que você destravou nesta sessão' : 'What you unlocked in this session'}</h3>
+          <p className="sessao-conquista-meta">
+            {LOCALE.codigo === 'pt-BR'
+              ? `${exerciciosSessao} exercícios praticados · ${metaSem.concluidasSemana} de ${metaSem.meta} sessões na semana`
+              : `${exerciciosSessao} exercises practised · ${metaSem.concluidasSemana} of ${metaSem.meta} sessions this week`}
+          </p>
+          {(palavrasSessao.length > 0 || regrasSessao.length > 0) && (
+            <ul className="sessao-conquista-chips">
+              {palavrasSessao.map((p) => <li key={p} lang={idioma === 'br' ? 'pt-BR' : idioma}>{p}</li>)}
+              {regrasSessao.map((r) => <li key={r} className="sessao-conquista-regra">{r}</li>)}
+            </ul>
+          )}
+        </section>
       )}
       {!APK && idx === total - 1 && (dia === 4 || dia === 8) && (
         <aside className="sessao-captura" aria-labelledby="sessao-captura-t">

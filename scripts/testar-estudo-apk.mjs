@@ -8,7 +8,7 @@ const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','
 try{
  for(let i=0;i<60;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,250));}
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE_PATH,args:['--no-sandbox']});const context=await semAbertura(browser,);const page=await context.newPage();await page.route('https://linvuu.com.br/**',r=>r.abort());
- await page.goto(base+'/curso/en/dia/1');await page.locator('.app-sessao').waitFor();assert.match(await page.locator('.app-estudo-resumo').innerText(),/leitura e escuta/);
+ await page.goto(base+'/curso/en/dia/1');await page.locator('.app-sessao').waitFor();await page.locator('.app-navegador-etapas summary').click();await page.locator('.passo').filter({hasText:'Exercícios'}).first().waitFor();assert.match(await page.locator('.app-estudo-resumo').innerText(),/aparelho/);
  await page.goto(base+'/curso/en/dia/4');await page.locator('.app-sessao').waitFor();await page.locator('.app-navegador-etapas summary').click();await page.locator('.passo').last().click();
  assert.equal(await page.locator('.sessao-nav .btn-primary').isDisabled(),true);
  await page.locator('.passo').filter({hasText:'Exercícios'}).first().click();
@@ -23,6 +23,6 @@ try{
  assert.match(await page.locator('.app-estudo-resumo').innerText(),/Prática corrigida: \d+\/\d+/);
  await page.locator('.passo').last().click();assert.equal(await page.locator('.sessao-nav .btn-primary').isDisabled(),false);
  await page.reload();await page.locator('.app-sessao').waitFor();assert.match(await page.locator('.app-estudo-resumo').innerText(),/Prática corrigida:/);
- const resultado={passed:['leitura sem promessa de teste','pular prática não conclui sessão','respostas corrigidas liberam conclusão','resumo real de acertos','prática persiste ao reabrir'],respondidos,limite:'Visitante em Chromium, rede bloqueada; sem login real ou sincronização nova'};
+ const resultado={passed:['dia 1 ativo com bloco de exercícios','pular prática não conclui sessão','respostas corrigidas liberam conclusão','resumo real de acertos','prática persiste ao reabrir'],respondidos,limite:'Visitante em Chromium, rede bloqueada; sem login real ou sincronização nova'};
  fs.writeFileSync('design/apk/estudo-rodada2-testes.json',JSON.stringify(resultado,null,2));console.log(JSON.stringify(resultado));
 }finally{await browser?.close();server.kill();}
