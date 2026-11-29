@@ -21,9 +21,9 @@
     "blocos": [
       {
         "tipo": "dialogo",
-        "min": 5,
+        "min": 4,
         "titulo": "Al bar / No bar",
-        "contexto": "Num bar de Roma, a signora Rossi encontra o barista Paolo e o jovem Luca. Ouça primeiro. Repare em quem usa «Come sta?» e em quem usa «Come stai?».",
+        "contexto": "Num bar de Roma, a signora Rossi encontra Paolo e Luca. Repare em quem diz «Come sta?» e quem diz «Come stai?».",
         "linhas": [
           {
             "personagem": "Paolo",
@@ -125,10 +125,10 @@
       },
       {
         "tipo": "gramatica",
-        "min": 5,
+        "min": 4,
         "titulo": "Vogais inteiras e consoantes dobradas",
-        "explicacao": "PASSO 1: as vogais italianas são sempre claras e inteiras. O «e» final de «bene», «latte» e «come» soa «e», nunca «i». O «o» final de «tavolo» e «otto» soa «o», nunca «u». No português do Brasil, «leite» soa «leiti» e «tudo» soa «tudu». Em italiano, não. PASSO 2: toda consoante dobrada é mais longa. Faça uma pequena pausa antes dela. Diga «otto» como «ót-to». PASSO 3: a dobra muda o significado. «Pala» é pá, «palla» é bola. «Caro» é caro, e «carro» é carro. «Nono» é nono, e «nonno» é avô. «Sete» é sede, e «sette» é o número sete. Por isso, ouça com atenção e escreva as duas letras.",
-        "comparacao": "em português as vogais finais fracas se reduzem («leite» soa «leiti», «carro» soa «carru»), e não há consoante dobrada audível: escrevemos «carro» com rr, mas o som é um só. Em italiano a vogal final se mantém inteira e a dobra se ouve de verdade.",
+        "explicacao": "PASSO 1: vogais finais italianas não reduzem: o «e» de «bene, latte» soa «e» (não «i»), e o «o» de «tavolo, otto» soa «o» (não «u»). PASSO 2: toda consoante dobrada dura mais — faça leve apoio antes dela («ot-to»). A dobra muda palavras: «pala» (pá) × «palla» (bola), «nono» (9º) × «nonno» (avô), «sete» (sede) × «sette» (7).",
+        "comparacao": "o brasileiro transforma «leite» em «leiti» e «tudo» em «tudu» e não dobra o som de «tt/ll». Em italiano, vogal final soa inteira e consoante dupla aparece de verdade.",
         "exemplos": [
           {
             "ru": "bene",
@@ -171,12 +171,14 @@
           {
             "errado": "ler «latte» como «látchi»",
             "certo": "látte",
-            "motivo": "A vogal final «e» não vira «i» em italiano."
+            "motivo": "A vogal final «e» não vira «i» e «t» não vira «tch».",
+            "audio": "latte"
           },
           {
             "errado": "ler «palla» como «pala»",
             "certo": "pálla (consoante longa)",
-            "motivo": "A dobra muda a palavra: pá ou bola."
+            "motivo": "A dobra muda a palavra: pá ou bola.",
+            "audio": "palla"
           },
           {
             "errado": "escrever «sete» para o número 7",
@@ -190,8 +192,8 @@
         "tipo": "gramatica",
         "min": 4,
         "titulo": "Acento, h, qu e z",
-        "explicacao": "PASSO 1: a sílaba mais forte da palavra cai, quase sempre, na penúltima: «amíco», «mámma», «bélla». PASSO 2: em algumas palavras ela cai na antepenúltima: «télefono», «álbero». Ouça o áudio e repita. PASSO 3: o acento escrito aparece quase só no fim da palavra, para marcar a vogal forte: «città», «caffè», «perché», «università». PASSO 4: em palavras de uma sílaba, o acento separa duas palavras. «È», com acento, é o verbo «ser, estar». «E», sem acento, é o «e» que liga. «Sì», com acento, é «sim». «Là», com acento, é «lá». PASSO 5: o «h» nunca soa: «ho», «hotel», «hanno». PASSO 6: «qu» soa «ku», com o «u» audível: «quattro» (kuáttro), «questo» (kuêsto). PASSO 7: o «z» soa «ts» ou «dz», conforme a palavra: «grazie» (grátsie), «zucchero» (dzúkkero). Não há regra simples. Aprenda com o áudio.",
-        "comparacao": "o português também tem acento tônico, mas o italiano quase não usa acento escrito. Ele aparece quase só no fim da palavra. E o «h» é mudo nas duas línguas.",
+        "explicacao": "PASSO 1: a sílaba forte cai em geral na penúltima («amíco»); quando escrita no fim da palavra leva acento («città, caffè, perché»). PASSO 2: o acento diferencia monossílabos: «è» (verbo é) × «e» (e); «sì» (sim). PASSO 3: «h» nunca soa («ho, hotel»); «qu» pronuncia o «u» («quattro = kuáttro»); «z» soa «ts» ou «dz» («grazie = grátsie»).",
+        "comparacao": "o italiano quase só marca acento na última sílaba e nos pares como «è/e», mas o «h» mudo funciona igual ao português.",
         "exemplos": [
           {
             "ru": "città",
@@ -230,19 +232,9 @@
             "exemplos": "città, caffè, perché, università"
           },
           {
-            "padrao": "palavras de uma sílaba",
-            "como": "o acento distingue",
-            "exemplos": "è/e, sì/si, là/la"
-          },
-          {
-            "padrao": "h",
-            "como": "nunca soa",
-            "exemplos": "ho, hotel, hanno"
-          },
-          {
-            "padrao": "qu",
-            "como": "ku, com o u audível",
-            "exemplos": "quattro, questo, quando"
+            "padrao": "h / qu",
+            "como": "h mudo / u audível em qu",
+            "exemplos": "hotel / quattro"
           }
         ],
         "erros": [
@@ -254,12 +246,14 @@
           {
             "errado": "ler «hotel» com «h» forte",
             "certo": "otél",
-            "motivo": "O «h» italiano é mudo."
+            "motivo": "O «h» italiano é mudo.",
+            "audio": "hotel"
           },
           {
             "errado": "ler «quattro» como «catro»",
             "certo": "kuáttro",
-            "motivo": "O «u» de «qu» se ouve."
+            "motivo": "O «u» de «qu» se ouve.",
+            "audio": "quattro"
           }
         ],
         "tag": "Pronúncia"
@@ -268,8 +262,8 @@
         "tipo": "gramatica",
         "min": 3,
         "titulo": "Tu ou Lei",
-        "explicacao": "PASSO 1: em italiano há duas maneiras de tratar uma pessoa. PASSO 2: «tu» é para amigos, familiares, crianças e jovens. Pergunta-se «Come stai?». PASSO 3: «Lei» é para desconhecidos, pessoas mais velhas e situações de trabalho. Pergunta-se «Come sta?». PASSO 4: aqui, «Lei» não quer dizer «ela». É uma forma de respeito, e o verbo fica na forma de «ela»: «sta». PASSO 5: na dúvida, use «Lei». Ninguém se ofende por você ser educado. Cultura: se a outra pessoa quiser, ela mesma propõe: «Diamoci del tu», que quer dizer «vamos nos tratar por tu».",
-        "comparacao": "no Brasil dizemos «você» a todo mundo. Em italiano, é preciso escolher entre «tu» e «Lei» desde a primeira frase.",
+        "explicacao": "PASSO 1: «tu» é para amigos e família («Come stai?»). PASSO 2: «Lei» é para desconhecidos, pessoas mais velhas e trabalho («Come sta?»). Na dúvida, use «Lei».",
+        "comparacao": "no Brasil «você» serve para quase tudo; na Itália escolhe-se entre «tu» e «Lei» desde o cumprimento.",
         "exemplos": [
           {
             "ru": "Come stai?",
@@ -318,7 +312,7 @@
       },
       {
         "tipo": "exercicios",
-        "min": 5,
+        "min": 7,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -330,8 +324,8 @@
               "balla"
             ],
             "gabarito": "palla",
-            "explicacao": "Ouça a consoante longa: «palla» tem duas letras «l» e significa bola. «Pala» é pá, com o «l» curto.",
-            "id": "it-001-e01"
+            "explicacao": "Consoante dupla «ll»: «palla» é bola.",
+            "id": "it-001-e25"
           },
           {
             "tipo": "audio-recognition",
@@ -343,8 +337,8 @@
               "nonna"
             ],
             "gabarito": "nonno",
-            "explicacao": "Ouça o «nn» longo e o «o» final. «Nonna» terminaria em «a» e seria a avó.",
-            "id": "it-001-e02"
+            "explicacao": "Duplo «nn» + «o» final: avô.",
+            "id": "it-001-e26"
           },
           {
             "tipo": "audio-recognition",
@@ -356,48 +350,85 @@
               "Chi è?"
             ],
             "gabarito": "Come sta?",
-            "explicacao": "Ouça o final: «sta» é a pergunta formal, para o senhor ou a senhora. «Stai» termina em «i».",
-            "id": "it-001-e03"
+            "explicacao": "«Come sta?» dirige-se formalmente ao senhor/à senhora.",
+            "id": "it-001-e27"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "quattro",
+            "opcoes": [
+              "quattro",
+              "otto",
+              "sette"
+            ],
+            "gabarito": "quattro",
+            "explicacao": "Ouça o «u» audível de «qu» e o «tt» longo.",
+            "id": "it-001-e28"
           },
           {
             "tipo": "audio-recognition",
             "enunciado": "Ouça e escreva.",
             "audio": "sette",
             "respostaEsperada": "sette",
-            "explicacao": "Escreva: sette. Ouça o «tt» longo: são duas letras «t».",
-            "id": "it-001-e04"
+            "explicacao": "Escreva: sette. Duas letras «t».",
+            "id": "it-001-e29"
           },
           {
             "tipo": "audio-recognition",
             "enunciado": "Ouça e escreva.",
             "audio": "Sto bene, grazie",
             "respostaEsperada": "Sto bene, grazie",
-            "explicacao": "Escreva: Sto bene, grazie. Ouça o «e» final inteiro de «bene» e o «zie» de «grazie».",
-            "id": "it-001-e05"
+            "explicacao": "Escreva: Sto bene, grazie.",
+            "id": "it-001-e30"
           },
           {
             "tipo": "multiple-choice",
-            "enunciado": "Como soa o «e» final de «bene»?",
+            "enunciado": "Como soa o «e» final de «bene» e «latte»?",
             "opcoes": [
-              "como «i»",
-              "como «e»",
+              "como «e» inteiro, sem virar «i»",
+              "como «i» bem fraco",
               "não soa"
             ],
-            "gabarito": "como «e»",
-            "explicacao": "As vogais italianas são claras e completas. O «e» final nunca vira «i».",
-            "id": "it-001-e06"
+            "gabarito": "como «e» inteiro, sem virar «i»",
+            "explicacao": "As vogais italianas finais são sempre nítidas.",
+            "id": "it-001-e31"
           },
           {
             "tipo": "multiple-choice",
-            "enunciado": "Qual palavra significa «bola»?",
+            "enunciado": "Qual palavra significa «avô»?",
             "opcoes": [
-              "pala",
-              "palla",
-              "pallo"
+              "nonno",
+              "nono",
+              "nonna"
             ],
-            "gabarito": "palla",
-            "explicacao": "A consoante dobrada muda o sentido: «pala» é pá e «palla» é bola.",
-            "id": "it-001-e07"
+            "gabarito": "nonno",
+            "explicacao": "«nono» (9º) × «nonno» (avô).",
+            "id": "it-001-e32"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Com um desconhecido, pergunta-se: Come ___ ? (formal)",
+            "opcoes": [
+              "sta",
+              "stai",
+              "sto"
+            ],
+            "gabarito": "sta",
+            "explicacao": "«Lei» usa «sta».",
+            "id": "it-001-e33"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "No número ___, dobramos a consoante «t».",
+            "opcoes": [
+              "sette",
+              "sete",
+              "otto"
+            ],
+            "gabarito": "sette",
+            "explicacao": "«Sette» = 7; «sete» = sede.",
+            "id": "it-001-e34"
           },
           {
             "tipo": "sentence-ordering",
@@ -408,20 +439,27 @@
               "sta?"
             ],
             "gabarito": "Piacere, come sta?",
-            "explicacao": "Com «sta» a pergunta é formal, para o senhor ou a senhora.",
-            "id": "it-001-e08"
+            "explicacao": "Cumprimento formal educado.",
+            "id": "it-001-e35"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva em italiano a pergunta «Como você está?» para um amigo e para a senhora Rossi.",
+            "respostaEsperada": "Come stai? Come sta, signora Rossi?",
+            "id": "it-001-e36"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 3,
-        "enunciado": "Leia em voz alta, com as vogais inteiras: «Buongiorno! Come sta? — Sto bene, grazie. E Lei?» Depois, com um amigo: «Ciao! Come stai? — Bene, grazie. E tu?»"
+        "enunciado": "Leia em voz alta cuidando das vogais finais: «Buongiorno, signora Rossi! Come sta? — Sto bene, grazie. E Lei?»",
+        "exemplo": "Buongiorno, signora Rossi!"
       },
       {
         "tipo": "revisao",
         "min": 2,
-        "enunciado": "Leia em voz alta: cena, che, gente, spaghetti, scuola, gnocchi, famiglia. Qual é o som de cada grupo de letras?"
+        "enunciado": "Diga a diferença entre «pala/palla», «e/è» e «Come stai/Come sta»."
       }
     ]
   },

@@ -23,7 +23,7 @@
         "tipo": "dialogo",
         "min": 4,
         "titulo": "Au café / No café",
-        "contexto": "Emma entra num café e pede um café ao garçom. Ouça com atenção as letras que não soam e as ligações.",
+        "contexto": "Emma entra num café e pede um café ao garçom. Ouça as letras mudas do final e as ligações.",
         "linhas": [
           {
             "personagem": "Le serveur",
@@ -118,10 +118,10 @@
       },
       {
         "tipo": "gramatica",
-        "min": 6,
+        "min": 5,
         "titulo": "Acentos e letras mudas",
-        "explicacao": "Ouça primeiro: «café», «père», «garçon», «petit», «bonjour». PASSO 1: o acento agudo, «é», dá um «ê» fechado: «café», «été». PASSO 2: o acento grave, «è», e o circunflexo, «ê», dão um «é» aberto: «père», «mère», «fête». PASSO 3: o circunflexo em «â», «î», «ô» e «û» quase sempre só mostra que uma letra antiga sumiu. Não muda muito o som: «hôtel», «bientôt». PASSO 4: o «ç», com cedilha, soa sempre como «s»: «garçon», «français», «ça». PASSO 5: a maioria das consoantes no fim da palavra não soa: «petit», «grand», «vous», «trop», «bon». PASSO 6: as consoantes «c», «r», «f» e «l» costumam soar no fim. Lembre da palavra inglesa «careful»: «sac», «bonjour», «chef», «animal».",
-        "comparacao": "em português, quase sempre você pronuncia o que escreve. Em francês, muitas letras do fim das palavras não soam. A primeira pergunta diante de uma palavra francesa é: o que eu ouço? E não: o que eu leio?",
+        "explicacao": "PASSO 1: «é» dá «ê» fechado («café, été»); «è» e «ê» dão «é» aberto («père, fête»). PASSO 2: «ç» soa sempre «s» («garçon, français, ça»). PASSO 3: a maioria das consoantes finais não soa («petit, grand, vous, trop, bon»). PASSO 4: só costumam soar no fim as consoantes c, r, f, l (lembre do inglês «careful»): «sac, bonjour, chef, animal».",
+        "comparacao": "em português quase tudo o que se escreve no fim se fala. Em francês muitas letras finais são mudas — pergunte sempre o que você OUVE antes de tentar ler letra por letra.",
         "exemplos": [
           {
             "ru": "un café",
@@ -175,7 +175,8 @@
           {
             "errado": "dizer o «t» de «petit»",
             "certo": "peti (sem «t» final)",
-            "motivo": "A consoante final costuma ser muda."
+            "motivo": "A consoante final costuma ser muda.",
+            "audio": "petit"
           },
           {
             "errado": "«garcon» (sem cedilha)",
@@ -185,17 +186,18 @@
           {
             "errado": "dizer «café» com a última sílaba aberta",
             "certo": "kafé (ê fechado)",
-            "motivo": "O acento agudo dá um «ê» fechado."
+            "motivo": "O acento agudo dá um «ê» fechado.",
+            "audio": "café"
           }
         ],
         "tag": "Pronúncia"
       },
       {
         "tipo": "gramatica",
-        "min": 6,
+        "min": 5,
         "titulo": "Ligação e elisão: as palavras se juntam",
-        "explicacao": "Ouça primeiro: «les amis», «vous avez», «j'aime», «l'ami». PASSO 1: a ligação, em francês «liaison», acontece quando a palavra seguinte começa com vogal. A consoante final, que era muda, passa a soar, ligada à vogal. PASSO 2: o «s» da ligação soa como «z». «Les amis» soa «lê-zami». «Vous avez» soa «vu-zavê». PASSO 3: a elisão corta a vogal final de palavras curtas diante de vogal. No lugar dela, escrevemos um apóstrofo. «Je» mais «aime» vira «j'aime». «Le» mais «ami» vira «l'ami». «Ce» mais «est» vira «c'est». PASSO 4: fale a frase como uma onda contínua, sem pausas entre as palavras. «J'aime le café» soa quase como uma palavra só.",
-        "comparacao": "o português também junta palavras: «de amigo» soa «dami-go». Em francês isso é regra obrigatória: a elisão aparece até na escrita, com o apóstrofo.",
+        "explicacao": "PASSO 1: na «liaison» (ligação), quando uma palavra termina em consoante muda e a próxima começa por vogal, a consoante passa a soar: «les amis» = «lê-zami», «vous avez» = «vu-zavê» (o «s» ligado soa «z»). PASSO 2: na elisão, «je, le, ce» perdem o «e» diante de vogal e ganham apóstrofo: «j'aime», «l'ami», «c'est».",
+        "comparacao": "o português também emenda palavras na fala, mas em francês a elisão entra na escrita com apóstrofo («j'aime, l'ami, c'est») e a «liaison» muda o som do «s» para «z».",
         "exemplos": [
           {
             "ru": "les amis",
@@ -240,7 +242,8 @@
           {
             "errado": "«les amis» sem ligação (lê-ami)",
             "certo": "lê-zami",
-            "motivo": "O «s» liga à vogal e soa como «z»."
+            "motivo": "O «s» liga à vogal e soa como «z».",
+            "audio": "les amis"
           },
           {
             "errado": "«je aime»",
@@ -257,7 +260,7 @@
       },
       {
         "tipo": "exercicios",
-        "min": 5,
+        "min": 8,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -269,8 +272,8 @@
               "le café"
             ],
             "gabarito": "un café",
-            "explicacao": "Ouça o início: «un» tem a nasal «ẽ». «Du» tem o «ü» e «le» tem o «e» fraco.",
-            "id": "fr-001-e01"
+            "explicacao": "Ouça «un» com a vogal nasal «ẽ».",
+            "id": "fr-001-e25"
           },
           {
             "tipo": "audio-recognition",
@@ -282,8 +285,8 @@
               "café"
             ],
             "gabarito": "garçon",
-            "explicacao": "Ouça o «s» do «ç» e a nasal «õ» final.",
-            "id": "fr-001-e02"
+            "explicacao": "Ouça o «ç» (s) e a nasal «õ» no final.",
+            "id": "fr-001-e26"
           },
           {
             "tipo": "audio-recognition",
@@ -295,28 +298,21 @@
               "Bonsoir"
             ],
             "gabarito": "Bonne journée",
-            "explicacao": "A expressão tem duas partes: «bonne» e «journée».",
-            "id": "fr-001-e03"
+            "explicacao": "Votos de um bom dia ao se despedir.",
+            "id": "fr-001-e27"
           },
           {
             "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "un café",
-            "respostaEsperada": "un café",
-            "explicacao": "Escreva: un café. O acento agudo está no «e» final.",
-            "id": "fr-001-e04"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual letra tem o som de um «ê» fechado?",
+            "enunciado": "Ouça e escolha.",
+            "audio": "les amis",
             "opcoes": [
-              "é",
-              "è",
-              "ê"
+              "les amis",
+              "l'ami",
+              "c'est bon"
             ],
-            "gabarito": "é",
-            "explicacao": "O acento agudo dá o «ê» fechado, como em «café».",
-            "id": "fr-001-e05"
+            "gabarito": "les amis",
+            "explicacao": "Repare no som «z» unindo «les» + «amis».",
+            "id": "fr-001-e28"
           },
           {
             "tipo": "multiple-choice",
@@ -327,8 +323,44 @@
               "Soa como «z»"
             ],
             "gabarito": "Não se pronuncia",
-            "explicacao": "A maioria das consoantes finais é muda: «peti».",
-            "id": "fr-001-e06"
+            "explicacao": "Consoante final fora do grupo c-r-f-l costuma ser muda: «peti».",
+            "id": "fr-001-e29"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual letra tem som de «ê» fechado em francês?",
+            "opcoes": [
+              "é",
+              "è",
+              "ê"
+            ],
+            "gabarito": "é",
+            "explicacao": "O acento agudo («é») sempre fecha o som: «kafé».",
+            "id": "fr-001-e30"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual forma faz a elisão correta para «eu gosto»?",
+            "opcoes": [
+              "j'aime",
+              "je aime",
+              "jaime"
+            ],
+            "gabarito": "j'aime",
+            "explicacao": "«Je» perde o «e» diante da vogal e recebe apóstrofo.",
+            "id": "fr-001-e31"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual destas palavras tem a última consoante PRONUNCIADA?",
+            "opcoes": [
+              "bonjour",
+              "petit",
+              "vous"
+            ],
+            "gabarito": "bonjour",
+            "explicacao": "O «r» faz parte do grupo c-r-f-l, por isso soa no fim.",
+            "id": "fr-001-e32"
           },
           {
             "tipo": "fill-gap",
@@ -339,8 +371,28 @@
               "Ça"
             ],
             "gabarito": "Un",
-            "explicacao": "«Un café» é «um café».",
-            "id": "fr-001-e07"
+            "explicacao": "«Un café» = um café.",
+            "id": "fr-001-e33"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Em «les amis», a ligação faz o «s» soar como ___.",
+            "opcoes": [
+              "z",
+              "s",
+              "x"
+            ],
+            "gabarito": "z",
+            "explicacao": "«Lê-zami»: o «s» ligado à vogal seguinte soa «z».",
+            "id": "fr-001-e34"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "un café",
+            "respostaEsperada": "un café",
+            "explicacao": "Escreva: un café. Atenção ao acento agudo em «café».",
+            "id": "fr-001-e35"
           },
           {
             "tipo": "sentence-ordering",
@@ -353,20 +405,20 @@
               "plaît"
             ],
             "gabarito": "Un café, s'il vous plaît.",
-            "explicacao": "É o pedido padrão em qualquer café da França.",
-            "id": "fr-001-e08"
+            "explicacao": "Pedido clássico de café na França.",
+            "id": "fr-001-e36"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 3,
-        "enunciado": "Represente o diálogo «Au café» em voz alta, fazendo as duas vozes. Atenção: «un café» (ẽ kafé), «s'il vous plaît» e «c'est très bon» ligados, sem pausas."
+        "enunciado": "Leia o diálogo «Au café» em voz alta fazendo as duas vozes e ligando as palavras sem pausa em «un café», «s'il vous plaît» e «c'est très bon»."
       },
       {
         "tipo": "revisao",
-        "min": 3,
-        "enunciado": "Diga em voz alta: tu, rue, bon, deux, pain. Qual é o som de cada um? Qual deles tem a vogal nasal «ẽ»?"
+        "min": 2,
+        "enunciado": "Soletre «café» com os nomes franceses das letras e diga qual é o som de «é», «ç», «petit» e «les amis»."
       }
     ]
   },

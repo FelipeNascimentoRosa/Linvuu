@@ -21,9 +21,9 @@
     "blocos": [
       {
         "tipo": "dialogo",
-        "min": 6,
+        "min": 4,
         "titulo": "Dopo la festa / Depois da festa",
-        "contexto": "Marco e Giulia saem de uma festa e se despedem de Luca e Sara. Ouça primeiro. Repare nas terminações dos adjetivos: «stanca» e «stanco», «simpatici», «gentili».",
+        "contexto": "Marco e Giulia saem de uma festa e comentam sobre Luca e Sara. Repare nas vogais finais dos adjetivos.",
         "linhas": [
           {
             "personagem": "Marco",
@@ -77,7 +77,7 @@
       },
       {
         "tipo": "palavras",
-        "min": 4,
+        "min": 3,
         "itens": [
           {
             "ru": "alto, alta",
@@ -141,8 +141,8 @@
         "tipo": "gramatica",
         "min": 5,
         "titulo": "Gênero: o adjetivo muda com a pessoa",
-        "explicacao": "PASSO 1: o adjetivo italiano muda de forma conforme a pessoa que ele descreve. Como em português: «alto» e «alta». PASSO 2: adjetivos que terminam em «o» são masculinos. «Marco è alto». Troque o «o» por «a» e você tem o feminino. «Giulia è alta». PASSO 3: adjetivos que terminam em «e» não mudam no singular. «Marco è gentile». «Giulia è gentile». PASSO 4: o adjetivo concorda com a pessoa, e não com o tratamento. Se você fala com uma mulher e usa «Lei», diz «Lei è stanca?». Se for um homem, diz «Lei è stanco?». PASSO 5: «molto», antes de um adjetivo, quer dizer «muito» e nunca muda: «molto stanca», «molto gentile».",
-        "comparacao": "a concordância é a mesma do português: «alto» e «alta». A grande diferença é que muitos adjetivos italianos terminam em «e» e servem para os dois gêneros, como «gentile», «felice» e «grande».",
+        "explicacao": "PASSO 1: adjetivos terminados em «o» são masculinos («Marco è alto») e viram «a» no feminino («Giulia è alta»). PASSO 2: adjetivos terminados em «e» não mudam no singular («Marco è gentile», «Giulia è gentile»). PASSO 3: «molto» antes de adjetivo nunca muda («molto stanca»).",
+        "comparacao": "gênero no singular funciona igual ao português («alto/alta»), mas vários adjetivos terminam em «e» e valem para os dois («gentile, felice, grande»).",
         "exemplos": [
           {
             "ru": "Marco è alto.",
@@ -202,8 +202,8 @@
         "tipo": "gramatica",
         "min": 5,
         "titulo": "Número: o plural dos adjetivos",
-        "explicacao": "PASSO 1: no plural, o adjetivo masculino em «o» troca o «o» por «i». «Alto» vira «alti». PASSO 2: o feminino em «a» troca o «a» por «e». «Alta» vira «alte». PASSO 3: o adjetivo em «e» troca o «e» por «i», nos dois gêneros. «Gentile» vira «gentili». PASSO 4: o italiano não forma o plural com «s». PASSO 5: nos adjetivos em «co» e «ca», entra um «h» para manter o som duro. «Stanco» vira «stanchi». «Stanca» vira «stanche». Em «simpatico», o plural é «simpatici». Ouça o áudio. PASSO 6: depois de «essere», o adjetivo concorda com o sujeito: «Marco è stanco». «Giulia è stanca». «Marco e Giulia sono stanchi». Num grupo misto, vale o masculino plural.",
-        "comparacao": "o português põe «s» no fim: «alto, altos». O italiano troca a vogal final: «alto, alti», «alta, alte». Não existe «s» de plural em italiano.",
+        "explicacao": "PASSO 1: masculino «-o» vira «-i» («alto → alti»). PASSO 2: feminino «-a» vira «-e» («alta → alte»). PASSO 3: «-e» vira «-i» nos dois gêneros («gentile → gentili»). O italiano NUNCA faz plural com «s». PASSO 4: em «-co/-ca», entra um «h» para guardar o som duro: «stanco → stanchi», «stanca → stanche» (grupo misto usa masculino plural).",
+        "comparacao": "o português coloca «s» no fim; o italiano troca a vogal final («-o→-i, -a→-e, -e→-i»). Não existe «s» de plural.",
         "exemplos": [
           {
             "ru": "Marco e Luca sono alti.",
@@ -279,7 +279,7 @@
       },
       {
         "tipo": "exercicios",
-        "min": 3,
+        "min": 8,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -291,8 +291,8 @@
               "Sei stanca"
             ],
             "gabarito": "Sono stanca",
-            "explicacao": "Ouça o final: «a» é feminino. «Sono» marca o «eu».",
-            "id": "it-002-e01"
+            "explicacao": "Final «-a» indica sujeito feminino.",
+            "id": "it-002-e13"
           },
           {
             "tipo": "audio-recognition",
@@ -304,64 +304,133 @@
               "Siamo stanche"
             ],
             "gabarito": "Siamo stanchi",
-            "explicacao": "Ouça o começo «siamo», de «noi», e o final «chi», do masculino plural.",
-            "id": "it-002-e02"
+            "explicacao": "Ouça «siamo» + plural masculino «stanchi».",
+            "id": "it-002-e14"
           },
           {
             "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "Loro sono alti",
-            "respostaEsperada": "Loro sono alti",
-            "explicacao": "Escreva: Loro sono alti. «Loro» pede «sono», e o plural masculino de «alto» é «alti».",
-            "id": "it-002-e03"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Giulia è ___ . (cansada)",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Giulia e Sara sono alte.",
             "opcoes": [
-              "stanca",
-              "stanco",
-              "stanchi"
+              "Giulia e Sara sono alte.",
+              "Marco e Luca sono alti.",
+              "Voi siete gentili."
             ],
-            "gabarito": "stanca",
-            "explicacao": "Sujeito feminino singular pede o adjetivo em «a».",
-            "id": "it-002-e04"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Marco e Luca sono ___ . (altos)",
-            "opcoes": [
-              "alti",
-              "alto",
-              "alte"
-            ],
-            "gabarito": "alti",
-            "explicacao": "Dois homens: plural masculino, «alti».",
-            "id": "it-002-e05"
+            "gabarito": "Giulia e Sara sono alte.",
+            "explicacao": "Feminino em «-a» vai para «-e» no plural: «alte».",
+            "id": "it-002-e15"
           },
           {
             "tipo": "multiple-choice",
             "enunciado": "Qual é o plural de «gentile»?",
             "opcoes": [
               "gentili",
-              "gentile",
-              "gentiles"
+              "gentiles",
+              "gentila"
             ],
             "gabarito": "gentili",
-            "explicacao": "Adjetivos em «e» fazem plural em «i». O italiano não usa «s».",
-            "id": "it-002-e06"
+            "explicacao": "Adjetivos em «-e» viram «-i» no plural; nunca se adiciona «s».",
+            "id": "it-002-e16"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual é o plural de «stanca» (feminino)?",
+            "opcoes": [
+              "stanche",
+              "stance",
+              "stanchi"
+            ],
+            "gabarito": "stanche",
+            "explicacao": "Ganha «h» antes de «e» para manter o som duro: «stanche».",
+            "id": "it-002-e17"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como dizer «Giulia está muito cansada»?",
+            "opcoes": [
+              "Giulia è molto stanca.",
+              "Giulia è molta stanca.",
+              "Giulia è molto stanco."
+            ],
+            "gabarito": "Giulia è molto stanca.",
+            "explicacao": "«Molto» não flexiona antes de adjetivos.",
+            "id": "it-002-e18"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Giulia è ___. (cansada)",
+            "opcoes": [
+              "stanca",
+              "stanco",
+              "stanchi"
+            ],
+            "gabarito": "stanca",
+            "explicacao": "Feminino singular em «-a».",
+            "id": "it-002-e19"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Marco e Luca sono ___. (altos)",
+            "opcoes": [
+              "alti",
+              "alto",
+              "alte"
+            ],
+            "gabarito": "alti",
+            "explicacao": "Plural masculino em «-i».",
+            "id": "it-002-e20"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Noi siamo ___. (gentis)",
+            "opcoes": [
+              "gentili",
+              "gentiles",
+              "gentile"
+            ],
+            "gabarito": "gentili",
+            "explicacao": "Plural de «gentile» = «gentili».",
+            "id": "it-002-e21"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "Loro sono alti",
+            "respostaEsperada": "Loro sono alti",
+            "explicacao": "Escreva: Loro sono alti.",
+            "id": "it-002-e22"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «Giulia è molto gentile.»",
+            "opcoes": [
+              "Giulia",
+              "è",
+              "molto",
+              "gentile."
+            ],
+            "gabarito": "Giulia è molto gentile.",
+            "explicacao": "«Molto» invariável antes de «gentile».",
+            "id": "it-002-e23"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva em italiano: Marco é alto e Giulia é alta. Eles estão cansados («stanchi»).",
+            "respostaEsperada": "Marco è alto e Giulia è alta. Sono stanchi.",
+            "id": "it-002-e24"
           }
         ]
       },
       {
         "tipo": "producao",
-        "min": 4,
-        "enunciado": "Imagine a festa do diálogo. Diga em voz alta uma frase sobre a Giulia, uma sobre o Marco e uma sobre os dois juntos, no plural. Por exemplo: «Giulia è stanca. Marco è stanco. Sono stanchi.»"
+        "min": 3,
+        "enunciado": "Diga uma frase para Giulia, uma para Marco e uma para os dois juntos no plural.",
+        "exemplo": "Giulia è stanca. Marco è stanco. Sono stanchi."
       },
       {
         "tipo": "revisao",
-        "min": 3,
-        "enunciado": "Conjugue «essere» em voz alta, de «io sono» a «loro sono». Qual pronome você usa com um desconhecido?"
+        "min": 2,
+        "enunciado": "Diga o plural de «alto, alta, gentile, stanco, stanca» sem olhar."
       }
     ]
   },

@@ -21,7 +21,7 @@
     "blocos": [
       {
         "tipo": "exercicios",
-        "min": 24,
+        "min": 22,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -34,20 +34,7 @@
             ],
             "gabarito": "bonjour",
             "explicacao": "Ouça a diferença entre «bonjour» e «bonsoir».",
-            "id": "fr-001-e09"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escolha.",
-            "audio": "merci",
-            "opcoes": [
-              "merci",
-              "pardon",
-              "salut"
-            ],
-            "gabarito": "merci",
-            "explicacao": "Ouça o «r» gutural e o «ci».",
-            "id": "fr-001-e10"
+            "id": "fr-001-e37"
           },
           {
             "tipo": "audio-recognition",
@@ -59,21 +46,8 @@
               "Ça va ?"
             ],
             "gabarito": "Ça va bien",
-            "explicacao": "Ouça «bien», com a nasal «ẽ» no final.",
-            "id": "fr-001-e11"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escolha.",
-            "audio": "Bonsoir",
-            "opcoes": [
-              "Bonsoir",
-              "Bonjour",
-              "Au revoir"
-            ],
-            "gabarito": "Bonsoir",
-            "explicacao": "O fim da palavra muda: «soir» (suár) e «jour» (jur).",
-            "id": "fr-001-e12"
+            "explicacao": "Ouça «bien», com a nasal «ẽ».",
+            "id": "fr-001-e38"
           },
           {
             "tipo": "audio-recognition",
@@ -85,8 +59,8 @@
               "tu"
             ],
             "gabarito": "rue",
-            "explicacao": "«Rue» tem o «ü». Em «roue» ouve-se o «u» de «tudo».",
-            "id": "fr-001-e13"
+            "explicacao": "«Rue» tem o som «ü».",
+            "id": "fr-001-e39"
           },
           {
             "tipo": "audio-recognition",
@@ -98,34 +72,8 @@
               "dont"
             ],
             "gabarito": "deux",
-            "explicacao": "Ouça o som «eu» (dö), diferente do «ü» de «du» e da nasal de «dont».",
-            "id": "fr-001-e14"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escolha.",
-            "audio": "pardon",
-            "opcoes": [
-              "pardon",
-              "merci",
-              "de rien"
-            ],
-            "gabarito": "pardon",
-            "explicacao": "Ouça a nasal «õ» final de «pardon».",
-            "id": "fr-001-e15"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escolha.",
-            "audio": "S'il vous plaît",
-            "opcoes": [
-              "S'il vous plaît",
-              "Salut",
-              "Au revoir"
-            ],
-            "gabarito": "S'il vous plaît",
-            "explicacao": "Expressão de três palavras, dita de uma vez só.",
-            "id": "fr-001-e16"
+            "explicacao": "Ouça o som «ö» em «deux».",
+            "id": "fr-001-e40"
           },
           {
             "tipo": "audio-recognition",
@@ -137,17 +85,32 @@
               "vin"
             ],
             "gabarito": "pain",
-            "explicacao": "Ouça o «p» inicial e a nasal «ẽ».",
-            "id": "fr-001-e17"
+            "explicacao": "Ouça a nasal «ẽ» sem «n» audível.",
+            "id": "fr-001-e41"
           },
           {
             "tipo": "repeat",
             "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Bonjour, Lucas !",
-            "respostaEsperada": "Bonjour, Lucas !",
-            "explicacao": "Bom dia, Lucas!",
-            "id": "fr-001-r01",
-            "complemento": true
+            "audio": "Bonjour, madame ! Un café, s'il vous plaît.",
+            "respostaEsperada": "Bonjour, madame ! Un café, s'il vous plaît.",
+            "explicacao": "Bom dia, senhora! Um café, por favor.",
+            "id": "fr-001-e42"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+            "audio": "Ça va bien, merci. Et toi ?",
+            "respostaEsperada": "Ça va bien, merci. Et toi ?",
+            "explicacao": "Tudo bem, obrigado. E você?",
+            "id": "fr-001-e43"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+            "audio": "Merci, au revoir ! Bonne journée !",
+            "respostaEsperada": "Merci, au revoir ! Bonne journée !",
+            "explicacao": "Obrigado, tchau! Tenha um bom dia!",
+            "id": "fr-001-e44"
           },
           {
             "tipo": "audio-recognition",
@@ -155,7 +118,7 @@
             "audio": "bonjour",
             "respostaEsperada": "bonjour",
             "explicacao": "Escreva: bonjour.",
-            "id": "fr-001-e18"
+            "id": "fr-001-e45"
           },
           {
             "tipo": "audio-recognition",
@@ -163,15 +126,7 @@
             "audio": "au revoir",
             "respostaEsperada": "au revoir",
             "explicacao": "Escreva: au revoir.",
-            "id": "fr-001-e19"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "s'il vous plaît",
-            "respostaEsperada": "s'il vous plaît",
-            "explicacao": "Escreva: s'il vous plaît.",
-            "id": "fr-001-e20"
+            "id": "fr-001-e46"
           },
           {
             "tipo": "audio-recognition",
@@ -179,23 +134,7 @@
             "audio": "merci",
             "respostaEsperada": "merci",
             "explicacao": "Escreva: merci.",
-            "id": "fr-001-e21"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "Ça va bien",
-            "respostaEsperada": "Ça va bien",
-            "explicacao": "Escreva: Ça va bien. Não esqueça a cedilha no «ç».",
-            "id": "fr-001-e22"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "bonsoir",
-            "respostaEsperada": "bonsoir",
-            "explicacao": "Escreva: bonsoir. A grafia «oi» soa «uá».",
-            "id": "fr-001-e23"
+            "id": "fr-001-e47"
           },
           {
             "tipo": "multiple-choice",
@@ -206,20 +145,20 @@
               "route"
             ],
             "gabarito": "rue",
-            "explicacao": "Em «rue», lábios de «u» e língua de «i».",
-            "id": "fr-001-e24"
+            "explicacao": "«u» sozinho = «ü»; «ou» = «u» do português.",
+            "id": "fr-001-e48"
           },
           {
             "tipo": "multiple-choice",
-            "enunciado": "Como soa o «n» de «bon»?",
+            "enunciado": "Qual é a forma correta de «le» + «ami»?",
             "opcoes": [
-              "Nasaliza a vogal, não é consoante",
-              "É um «n» forte, como em «banana»",
-              "Vira um «m»"
+              "l'ami",
+              "le ami",
+              "l'amis"
             ],
-            "gabarito": "Nasaliza a vogal, não é consoante",
-            "explicacao": "A vogal é nasal e o «n» não soa.",
-            "id": "fr-001-e25"
+            "gabarito": "l'ami",
+            "explicacao": "Elisão diante de vogal: «l'ami».",
+            "id": "fr-001-e49"
           },
           {
             "tipo": "multiple-choice",
@@ -230,101 +169,20 @@
               "desculpe"
             ],
             "gabarito": "de nada",
-            "explicacao": "É a resposta a «merci».",
-            "id": "fr-001-e26"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Ça va bien, merci.",
-            "respostaEsperada": "Ça va bien, merci.",
-            "explicacao": "Tudo bem, obrigado.",
-            "id": "fr-001-r02",
-            "complemento": true
+            "explicacao": "Resposta padrão a «merci».",
+            "id": "fr-001-e50"
           },
           {
             "tipo": "multiple-choice",
-            "enunciado": "Qual é a forma correta de «je» + «aime»?",
+            "enunciado": "Como soa o «n» de «bon»?",
             "opcoes": [
-              "j'aime",
-              "je aime",
-              "jaime"
+              "Nasaliza a vogal, não é consoante",
+              "Vira um «m» fechado",
+              "Soa forte como em «banana»"
             ],
-            "gabarito": "j'aime",
-            "explicacao": "Elisão: «je» vira «j'» diante de vogal.",
-            "id": "fr-001-e27"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual palavra tem o som «eu» (ö)?",
-            "opcoes": [
-              "rue",
-              "deux",
-              "pain"
-            ],
-            "gabarito": "deux",
-            "explicacao": "«Deux» soa «dö»; «rue» tem o «ü» e «pain» é nasal.",
-            "id": "fr-001-e28"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual vogal nasal aparece em «pain»?",
-            "opcoes": [
-              "ã",
-              "õ",
-              "ẽ"
-            ],
-            "gabarito": "ẽ",
-            "explicacao": "«Ain» soa como a nasal «ẽ».",
-            "id": "fr-001-e29"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual destas palavras termina em consoante que SOA?",
-            "opcoes": [
-              "bonjour",
-              "petit",
-              "vous"
-            ],
-            "gabarito": "bonjour",
-            "explicacao": "O «r» final costuma soar (c, r, f, l); o «t» de «petit» e o «s» de «vous» são mudos.",
-            "id": "fr-001-e30"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Como se pronuncia o «h» de «hôtel»?",
-            "opcoes": [
-              "Como o «r» de «rato»",
-              "Não se pronuncia",
-              "Como o «h» aspirado do inglês"
-            ],
-            "gabarito": "Não se pronuncia",
-            "explicacao": "O «h» francês é sempre mudo: «hôtel» soa «ôtél».",
-            "id": "fr-001-e31"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual é a forma correta de «le» + «ami»?",
-            "opcoes": [
-              "le ami",
-              "l'amis",
-              "l'ami"
-            ],
-            "gabarito": "l'ami",
-            "explicacao": "Diante de vogal, «le» perde o «e» e usa apóstrofo: «l'ami».",
-            "id": "fr-001-e32"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Você entra numa padaria às dez da manhã. O que diz?",
-            "opcoes": [
-              "Bonjour, madame !",
-              "Bonsoir, madame !",
-              "Au revoir, madame !"
-            ],
-            "gabarito": "Bonjour, madame !",
-            "explicacao": "«Bonjour» é a saudação do dia; «bonsoir» é do fim da tarde; «au revoir» é para sair.",
-            "id": "fr-001-e33"
+            "gabarito": "Nasaliza a vogal, não é consoante",
+            "explicacao": "A vogal fica nasal («bõ») sem fechar os lábios.",
+            "id": "fr-001-e51"
           },
           {
             "tipo": "fill-gap",
@@ -336,145 +194,31 @@
             ],
             "gabarito": "Au",
             "explicacao": "«Au revoir» é a despedida padrão.",
-            "id": "fr-001-e34"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Au revoir, madame !",
-            "respostaEsperada": "Au revoir, madame !",
-            "explicacao": "Tchau, senhora!",
-            "id": "fr-001-r03",
-            "complemento": true
+            "id": "fr-001-e52"
           },
           {
             "tipo": "fill-gap",
-            "enunciado": "Ça ___ ? (tudo bem?)",
-            "opcoes": [
-              "va",
-              "vais",
-              "est"
-            ],
-            "gabarito": "va",
-            "explicacao": "«Ça va ?» é uma expressão fixa.",
-            "id": "fr-001-e35"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Merci ! — De ___ . (de nada)",
-            "opcoes": [
-              "rien",
-              "pardon",
-              "bonjour"
-            ],
-            "gabarito": "rien",
-            "explicacao": "A resposta a «merci» é «de rien».",
-            "id": "fr-001-e36"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Informal: «___ !» (oi, tchau)",
-            "opcoes": [
-              "De rien",
-              "Salut",
-              "Pardon"
-            ],
-            "gabarito": "Salut",
-            "explicacao": "«Salut» é a saudação informal.",
-            "id": "fr-001-e37"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "___ ! (desculpe, com licença)",
-            "opcoes": [
-              "Merci",
-              "Bonsoir",
-              "Pardon"
-            ],
-            "gabarito": "Pardon",
-            "explicacao": "«Pardon» serve para pedir desculpa ou licença.",
-            "id": "fr-001-e38"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "S'il vous ___ . (por favor)",
+            "enunciado": "S'il vous ___. (por favor)",
             "opcoes": [
               "plaît",
               "plaie",
               "pluit"
             ],
             "gabarito": "plaît",
-            "explicacao": "Escreve-se «plaît», com o acento circunflexo.",
-            "id": "fr-001-e39"
+            "explicacao": "Escreve-se «plaît», com circunflexo.",
+            "id": "fr-001-e53"
           },
           {
             "tipo": "fill-gap",
             "enunciado": "Elisão: ___ aime le café. (eu)",
             "opcoes": [
-              "Je",
               "J'",
+              "Je",
               "Jé"
             ],
             "gabarito": "J'",
-            "explicacao": "Diante de vogal, «je» vira «j'»: «j'aime».",
-            "id": "fr-001-e40"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "O «ç» de «garçon» soa como «___».",
-            "opcoes": [
-              "k",
-              "ch",
-              "s"
-            ],
-            "gabarito": "s",
-            "explicacao": "O «ç» (cedilha) sempre soa como «s».",
-            "id": "fr-001-e41"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Em «les amis», a ligação faz o «s» soar como «___».",
-            "opcoes": [
-              "z",
-              "s",
-              "ch"
-            ],
-            "gabarito": "z",
-            "explicacao": "Na ligação, o «s» soa como «z»: «lê-zami».",
-            "id": "fr-001-e42"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Bon___ , monsieur ! (boa noite, ao chegar)",
-            "opcoes": [
-              "soir",
-              "jour",
-              "voir"
-            ],
-            "gabarito": "soir",
-            "explicacao": "«Bonsoir» é a saudação de fim de tarde e noite.",
-            "id": "fr-001-e43"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "De rien. Bonne journée !",
-            "respostaEsperada": "De rien. Bonne journée !",
-            "explicacao": "De nada. Bom dia para a senhora!",
-            "id": "fr-001-r04",
-            "complemento": true
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Ça va bien, merci. ___ toi ? (e você?)",
-            "opcoes": [
-              "Et",
-              "En",
-              "Au"
-            ],
-            "gabarito": "Et",
-            "explicacao": "«Et toi ?» devolve a pergunta ao amigo.",
-            "id": "fr-001-e44"
+            "explicacao": "Diante de vogal, «je» vira «j'».",
+            "id": "fr-001-e54"
           },
           {
             "tipo": "sentence-ordering",
@@ -486,33 +230,8 @@
               "merci"
             ],
             "gabarito": "Ça va bien, merci.",
-            "explicacao": "É a resposta usual a «Ça va ?».",
-            "id": "fr-001-e45"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Ordene: «Bom dia, vou bem.»",
-            "opcoes": [
-              "Bonjour,",
-              "ça",
-              "va",
-              "bien"
-            ],
-            "gabarito": "Bonjour, ça va bien.",
-            "explicacao": "Cumprimento seguido de «ça va bien».",
-            "id": "fr-001-e46"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Ordene: «Obrigado, tchau.»",
-            "opcoes": [
-              "Merci,",
-              "au",
-              "revoir"
-            ],
-            "gabarito": "Merci, au revoir.",
-            "explicacao": "Agradecimento e despedida.",
-            "id": "fr-001-e47"
+            "explicacao": "Resposta usual a «Ça va ?».",
+            "id": "fr-001-e55"
           },
           {
             "tipo": "sentence-ordering",
@@ -524,44 +243,33 @@
               "va ?"
             ],
             "gabarito": "Salut, Lucas ! Ça va ?",
-            "explicacao": "Saudação informal seguida da pergunta.",
-            "id": "fr-001-e48"
+            "explicacao": "Cumprimento informal + pergunta.",
+            "id": "fr-001-e56"
           },
           {
             "tipo": "producao",
-            "enunciado": "Escreva em francês: bom dia, obrigado e tchau.",
-            "respostaEsperada": "Bonjour. Merci. Au revoir.",
-            "id": "fr-001-e49"
+            "enunciado": "Escreva em francês: Bom dia! Um café, por favor. Obrigado, tchau.",
+            "respostaEsperada": "Bonjour ! Un café, s'il vous plaît. Merci, au revoir.",
+            "id": "fr-001-e57"
           },
           {
             "tipo": "producao",
-            "enunciado": "Escreva em francês: Boa noite (ao chegar). Desculpe. Por favor.",
-            "respostaEsperada": "Bonsoir. Pardon. S'il vous plaît.",
-            "id": "fr-001-e50"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Escreva em francês, com elisão: Eu gosto do café.",
+            "enunciado": "Escreva em francês com elisão: Eu gosto de café («Eu gosto» + «le café»).",
             "respostaEsperada": "J'aime le café.",
-            "id": "fr-001-e51"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Escreva em francês: Oi! Tudo bem? Tudo bem, obrigado.",
-            "respostaEsperada": "Salut ! Ça va ? Ça va bien, merci.",
-            "id": "fr-001-e52"
+            "id": "fr-001-e58"
           }
         ]
       },
       {
         "tipo": "producao",
-        "min": 3,
-        "enunciado": "Cumprimente em voz alta um amigo imaginário (salut, ça va, et toi) e, depois, uma senhora numa loja (bonjour, madame, s'il vous plaît, merci, au revoir). Escute-se: o «u» e as nasais estão certos?"
+        "min": 5,
+        "enunciado": "Cumprimente em voz alta um amigo («Salut, ça va ? Et toi ?») e depois atenda uma loja em Paris («Bonjour, madame ! Un pain et un café, s'il vous plaît. Merci, au revoir !»).",
+        "exemplo": "Bonjour, madame ! Un café, s'il vous plaît. Merci, au revoir !"
       },
       {
         "tipo": "revisao",
         "min": 3,
-        "enunciado": "Soletre três palavras do alfabeto de memória e diga as saudações da aula. Depois, ouça de novo o diálogo «Bonjour, Lucas !» e repita as falas da Camille."
+        "enunciado": "Conquista da Aula 1: você já soletra em francês, distingue «ü» de «ou» e «ö», pronuncia vogais nasais sem consoante final, entende letras mudas/liaison/elisão e pede em padaria/café com educação. Próxima aula: o verbo «être» e concordância dos adjetivos."
       }
     ]
   },

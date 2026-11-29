@@ -21,7 +21,7 @@
     "blocos": [
       {
         "tipo": "palavras",
-        "min": 5,
+        "min": 4,
         "itens": [
           {
             "ru": "tu",
@@ -97,10 +97,10 @@
       },
       {
         "tipo": "gramatica",
-        "min": 8,
+        "min": 5,
         "titulo": "Três sons que o português não tem: «u», «eu» e «r»",
-        "explicacao": "Ouça primeiro: «tu», «rue», «deux», «merci». PASSO 1: o «u» francês. Diga «i» e deixe a língua parada, bem na frente da boca. Agora arredonde os lábios, como quem vai assobiar. Sai o «u» francês, que aqui escrevemos «ü». Ele está em «tu» (tü), «rue» (rü) e «salut» (salü). PASSO 2: cuidado. O «u» francês não é o «u» de «tudo». O som do «u» de «tudo» se escreve «ou» em francês: «vous» (vu), «bonjour» (bõjúr). PASSO 3: o som «eu». Diga «ê» e arredonde os lábios, como para dizer «ô». Sai o som de «deux» (dö), «peu» (pö) e «sœur» (sör). PASSO 4: o «r» francês fica na garganta. Ele é parecido com o «r» de «rato» em muitos sotaques do Brasil. Não use o «r» de uma batida só, como em «caro». Treine: «rue», «merci», «rouge».",
-        "comparacao": "o português não tem o «ü» nem o «ö». Por isso, o brasileiro tende a trocar o «u» francês pelo «u» de «tudo», e o «eu» por «e» ou «u». O «r» é o mais fácil: se você diz «rato» com o «r» de garganta, já está perto.",
+        "explicacao": "Ouça primeiro: «tu», «rue», «deux», «merci». PASSO 1: o «u» francês («ü»). Diga «i» com a língua na frente e arredonde os lábios para «u»: «tu», «rue», «salut». Nunca confunda com «ou» («vous», «bonjour»), que soa igual ao «u» de «tudo». PASSO 2: o som «eu» («ö»). Diga «ê» e arredonde os lábios para «ô»: «deux» (dö), «peu» (pö). PASSO 3: o «r» francês sai na garganta, perto do «r» de «rato» em grande parte do Brasil: «rue», «merci».",
+        "comparacao": "o português não tem o «ü» nem o «ö». O brasileiro costuma trocar o «u» francês pelo «u» de «tudo» — trocando sem querer «du» por «dou». O «r» gutural já é familiar no Brasil.",
         "exemplos": [
           {
             "ru": "tu",
@@ -153,27 +153,30 @@
           {
             "errado": "dizer «tu» como em «tudo»",
             "certo": "tü (u francês)",
-            "motivo": "Língua à frente, lábios arredondados."
+            "motivo": "Língua à frente, lábios arredondados.",
+            "audio": "tu"
           },
           {
             "errado": "dizer «deu» para deux",
             "certo": "dö",
-            "motivo": "Lábios de «ô», língua de «ê»."
+            "motivo": "Lábios de «ô», língua de «ê».",
+            "audio": "deux"
           },
           {
             "errado": "dizer «caro» para o r de «rue»",
             "certo": "r de garganta",
-            "motivo": "O «r» francês não é de uma batida de língua."
+            "motivo": "O «r» francês não é de uma batida de língua.",
+            "audio": "rue"
           }
         ],
         "tag": "Pronúncia"
       },
       {
         "tipo": "gramatica",
-        "min": 7,
+        "min": 5,
         "titulo": "Vogais nasais, «h» mudo e «e» fraco",
-        "explicacao": "Ouça primeiro: «bon», «pain», «enfant», «hôtel». PASSO 1: as vogais nasais. O ar sai pelo nariz, e a língua não toca em nada. O português também tem isso: «bom», «lã», «sim». PASSO 2: em francês há três sons nasais principais. «on» soa «õ»: «bon», «bonjour». «an» e «en» soam «ã»: «enfant», «France». «in», «ain» e «un» soam «ẽ»: «pain», «vin», «matin». PASSO 3: depois da vogal nasal, o «n» ou o «m» não se pronuncia como consoante. Diga «bõ», e não «bom» nem «bon-e». PASSO 4: o «h» nunca soa. «Hôtel» soa «ôtél». PASSO 5: o «e» sem acento no fim de uma sílaba é fraco, quase um sopro, e às vezes some: «je», «le», «petite».",
-        "comparacao": "o português tem vogais nasais, então as nasais francesas são mais fáceis para você do que para um inglês. O erro típico é fechar a nasal com um «m» ou um «n» que o francês não tem.",
+        "explicacao": "Ouça primeiro: «bon», «pain», «enfant», «hôtel». PASSO 1: três sons nasais principais: «on» = «õ» («bon, bonjour»), «an/en» = «ã» («enfant, France»), «in/ain/un» = «ẽ» («pain, vin, un»). PASSO 2: o «n» ou «m» depois da vogal nasal não fecha com os lábios nem com a língua — diga «bõ», nunca «bom». PASSO 3: o «h» é sempre mudo («hôtel» = «ôtél»). PASSO 4: o «e» sem acento em sílabas curtas é fraco e às vezes quase some («je, le»).",
+        "comparacao": "como o português tem vogais nasais, você já tem vantagem; o erro típico é fechar o final com «m» ou «n» audíveis («pai-n», «bom»).",
         "exemplos": [
           {
             "ru": "bon",
@@ -216,63 +219,338 @@
             "como": "não se pronuncia",
             "exemplos": "hôtel, homme, heure",
             "erro": "dizer o «h»"
-          },
-          {
-            "som": "«e» fraco",
-            "como": "sopro curto, às vezes some",
-            "exemplos": "je, le, petite",
-            "erro": "dizer «jé» ou «lé» com força"
           }
         ],
         "erros": [
           {
             "errado": "dizer «bom» para bon",
             "certo": "bõ (nasal, sem «m»)",
-            "motivo": "A vogal é nasal, mas o «n» não vira consoante."
+            "motivo": "A vogal é nasal, mas o «n» não vira consoante.",
+            "audio": "bon"
           },
           {
             "errado": "dizer «hôtel» com h aspirado",
             "certo": "ôtél",
-            "motivo": "O «h» francês não se pronuncia."
+            "motivo": "O «h» francês não se pronuncia.",
+            "audio": "hôtel"
           },
           {
             "errado": "dizer «pain» como «pai-n»",
             "certo": "pẽ",
-            "motivo": "As três letras «ain» formam uma só vogal nasal."
+            "motivo": "As três letras «ain» formam uma só vogal nasal.",
+            "audio": "pain"
           }
         ],
         "tag": "Pronúncia"
       },
       {
-        "tipo": "texto",
+        "tipo": "alfabeto",
         "min": 4,
+        "grupos": [
+          {
+            "nome": "As 15 letras restantes do alfabeto (A–V)",
+            "letras": [
+              {
+                "maiuscula": "A",
+                "minuscula": "a",
+                "som": "nome da letra: «a»",
+                "ipa": "/a/",
+                "exemplo": "ami",
+                "exemploPt": "amigo",
+                "nome": "a"
+              },
+              {
+                "maiuscula": "B",
+                "minuscula": "b",
+                "som": "nome da letra: «bê»",
+                "ipa": "/be/",
+                "exemplo": "bonjour",
+                "exemploPt": "bom dia",
+                "nome": "bé"
+              },
+              {
+                "maiuscula": "C",
+                "minuscula": "c",
+                "som": "nome da letra: «sê»",
+                "ipa": "/se/",
+                "exemplo": "café",
+                "exemploPt": "café",
+                "nome": "cé"
+              },
+              {
+                "maiuscula": "D",
+                "minuscula": "d",
+                "som": "nome da letra: «dê»",
+                "ipa": "/de/",
+                "exemplo": "dix",
+                "exemploPt": "dez",
+                "nome": "dé"
+              },
+              {
+                "maiuscula": "F",
+                "minuscula": "f",
+                "som": "nome da letra: «éf»",
+                "ipa": "/ɛf/",
+                "exemplo": "fille",
+                "exemploPt": "menina, filha",
+                "nome": "effe"
+              },
+              {
+                "maiuscula": "I",
+                "minuscula": "i",
+                "som": "nome da letra: «i»",
+                "ipa": "/i/",
+                "exemplo": "ici",
+                "exemploPt": "aqui",
+                "nome": "i"
+              },
+              {
+                "maiuscula": "K",
+                "minuscula": "k",
+                "som": "nome da letra: «ká»",
+                "ipa": "/ka/",
+                "exemplo": "kilo",
+                "exemploPt": "quilo",
+                "nome": "ka"
+              },
+              {
+                "maiuscula": "L",
+                "minuscula": "l",
+                "som": "nome da letra: «él»",
+                "ipa": "/ɛl/",
+                "exemplo": "lune",
+                "exemploPt": "lua",
+                "nome": "elle"
+              },
+              {
+                "maiuscula": "M",
+                "minuscula": "m",
+                "som": "nome da letra: «ém»",
+                "ipa": "/ɛm/",
+                "exemplo": "merci",
+                "exemploPt": "obrigado",
+                "nome": "emme"
+              },
+              {
+                "maiuscula": "N",
+                "minuscula": "n",
+                "som": "nome da letra: «én»",
+                "ipa": "/ɛn/",
+                "exemplo": "nom",
+                "exemploPt": "nome, sobrenome",
+                "nome": "enne"
+              },
+              {
+                "maiuscula": "O",
+                "minuscula": "o",
+                "som": "nome da letra: «ô»",
+                "ipa": "/o/",
+                "exemplo": "oui",
+                "exemploPt": "sim",
+                "nome": "o"
+              },
+              {
+                "maiuscula": "P",
+                "minuscula": "p",
+                "som": "nome da letra: «pê»",
+                "ipa": "/pe/",
+                "exemplo": "pain",
+                "exemploPt": "pão",
+                "nome": "pé"
+              },
+              {
+                "maiuscula": "S",
+                "minuscula": "s",
+                "som": "nome da letra: «és»",
+                "ipa": "/ɛs/",
+                "exemplo": "sac",
+                "exemploPt": "bolsa, sacola",
+                "nome": "esse"
+              },
+              {
+                "maiuscula": "T",
+                "minuscula": "t",
+                "som": "nome da letra: «tê»",
+                "ipa": "/te/",
+                "exemplo": "table",
+                "exemploPt": "mesa",
+                "nome": "té"
+              },
+              {
+                "maiuscula": "V",
+                "minuscula": "v",
+                "som": "nome da letra: «vê»",
+                "ipa": "/ve/",
+                "exemplo": "ville",
+                "exemploPt": "cidade",
+                "nome": "vé"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "texto",
+        "min": 3,
         "titulo": "À la boulangerie / Na padaria",
-        "ru": "C'est le matin, à Paris. Lucas arrive à la boulangerie. La vendeuse dit : « Bonjour, monsieur ! » Lucas répond : « Bonjour, madame ! Un pain, s'il vous plaît. » La vendeuse dit : « Voilà ! » Lucas dit : « Merci. » La vendeuse dit : « De rien. Au revoir ! » Lucas dit : « Au revoir ! » Il est content : le pain est bon !",
-        "pt": "É de manhã, em Paris. Lucas chega à padaria. A vendedora diz: «Bom dia, senhor!» Lucas responde: «Bom dia, senhora! Um pão, por favor.» A vendedora diz: «Aqui está!» Lucas diz: «Obrigado.» A vendedora diz: «De nada. Tchau!» Lucas diz: «Tchau!» Ele está contente: o pão é bom!",
+        "ru": "C'est le matin, à Paris. Lucas arrive à la boulangerie. La vendeuse dit : « Bonjour, monsieur ! » Lucas répond : « Bonjour, madame ! Un pain, s'il vous plaît. » La vendeuse dit : « Voilà ! » Lucas dit : « Merci. » La vendeuse dit : « De rien. Au revoir ! » Lucas dit : « Au revoir ! »",
+        "pt": "É de manhã, em Paris. Lucas chega à padaria. A vendedora diz: «Bom dia, senhor!» Lucas responde: «Bom dia, senhora! Um pão, por favor.» A vendedora diz: «Aqui está!» Lucas diz: «Obrigado.» A vendedora diz: «De nada. Tchau!» Lucas diz: «Tchau!»",
         "perguntas": [
           {
-            "pergunta": "Onde Lucas chega, e em que momento do dia?",
-            "resposta": "Na padaria («boulangerie»), de manhã, em Paris."
-          },
-          {
-            "pergunta": "O que Lucas pede?",
+            "pergunta": "O que Lucas pede na padaria?",
             "resposta": "Um pão: «un pain, s'il vous plaît»."
           },
           {
-            "pergunta": "O que a vendedora responde quando Lucas diz «merci»?",
+            "pergunta": "O que a vendedora responde a «merci»?",
             "resposta": "«De rien» (de nada)."
           }
         ]
       },
       {
-        "tipo": "producao",
-        "min": 3,
-        "enunciado": "Diga cinco vezes, devagar e depois mais rápido: «Un bon pain. Deux rues. Tu as du pain.» Depois repita, como Lucas: «Bonjour, madame ! Un pain, s'il vous plaît. Merci. Au revoir !»"
+        "tipo": "exercicios",
+        "min": 7,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "rue",
+            "opcoes": [
+              "rue",
+              "roue",
+              "tu"
+            ],
+            "gabarito": "rue",
+            "explicacao": "«Rue» tem o som «ü» francês; «roue» tem o «u» igual ao português.",
+            "id": "fr-001-e13"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "deux",
+            "opcoes": [
+              "deux",
+              "du",
+              "dont"
+            ],
+            "gabarito": "deux",
+            "explicacao": "Em «deux», os lábios arredondam no som «ö».",
+            "id": "fr-001-e14"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "pain",
+            "opcoes": [
+              "pain",
+              "bon",
+              "vin"
+            ],
+            "gabarito": "pain",
+            "explicacao": "Ouça a vogal nasal «ẽ» sem pronunciar o «n» no final.",
+            "id": "fr-001-e15"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "bon",
+            "opcoes": [
+              "bon",
+              "pain",
+              "rue"
+            ],
+            "gabarito": "bon",
+            "explicacao": "Vogal nasal «õ» sem fechar os lábios em «m».",
+            "id": "fr-001-e16"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual destas palavras tem o «u» francês («ü», língua de i e lábios de u)?",
+            "opcoes": [
+              "rue",
+              "roue",
+              "route"
+            ],
+            "gabarito": "rue",
+            "explicacao": "Escrito com «u» sozinho -> som «ü». Escrito «ou» -> som normal «u».",
+            "id": "fr-001-e17"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como soa o «n» final em «bon» e «pain»?",
+            "opcoes": [
+              "Apenas nasaliza a vogal; não soa como consoante",
+              "Soa como «n» forte",
+              "Soa como «nh»"
+            ],
+            "gabarito": "Apenas nasaliza a vogal; não soa como consoante",
+            "explicacao": "Não encoste a língua nem feche os lábios depois da nasal francesa.",
+            "id": "fr-001-e18"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como se pronuncia o «h» de «hôtel»?",
+            "opcoes": [
+              "Não se pronuncia (mudo)",
+              "Como «rr» áspero",
+              "Como sopro forte do inglês"
+            ],
+            "gabarito": "Não se pronuncia (mudo)",
+            "explicacao": "O «h» francês é sempre mudo: «ôtél».",
+            "id": "fr-001-e19"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual vogal nasal aparece em «pain» e «vin»?",
+            "opcoes": [
+              "ẽ",
+              "õ",
+              "ã"
+            ],
+            "gabarito": "ẽ",
+            "explicacao": "As grafias «in, ain, un» soam «ẽ».",
+            "id": "fr-001-e20"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Para fazer o som de «deux» (dois), coloque a língua de «ê» e lábios de ___.",
+            "opcoes": [
+              "ô",
+              "i",
+              "a"
+            ],
+            "gabarito": "ô",
+            "explicacao": "É o som «ö» francês: língua de «ê» + lábios arredondados de «ô».",
+            "id": "fr-001-e21"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "pain",
+            "respostaEsperada": "pain",
+            "explicacao": "Escreva: pain (pão). Vogal nasal «ẽ» sem «n» audível no fim.",
+            "id": "fr-001-e22"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "merci",
+            "respostaEsperada": "merci",
+            "explicacao": "Escreva: merci. Atenção ao «r» na garganta.",
+            "id": "fr-001-e23"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva duas palavras francesas que você ouviu hoje na padaria ou no café com som nasal ou «ü».",
+            "respostaEsperada": "pain, bon, salut, rue",
+            "id": "fr-001-e24"
+          }
+        ]
       },
       {
-        "tipo": "revisao",
-        "min": 3,
-        "enunciado": "Sem olhar, diga «bonjour», «bonsoir», «merci» e «au revoir». Depois soletre o nome da sua cidade em francês."
+        "tipo": "producao",
+        "min": 2,
+        "enunciado": "Diga 3 vezes seguidas: «Un bon pain. Deux rues. Bonjour, madame ! Un pain, s'il vous plaît. Merci !»",
+        "exemplo": "Un bon pain. Deux rues."
       }
     ]
   },

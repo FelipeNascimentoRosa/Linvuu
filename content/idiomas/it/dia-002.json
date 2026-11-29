@@ -21,7 +21,7 @@
     "blocos": [
       {
         "tipo": "palavras",
-        "min": 6,
+        "min": 4,
         "itens": [
           {
             "ru": "cena",
@@ -97,10 +97,10 @@
       },
       {
         "tipo": "gramatica",
-        "min": 8,
+        "min": 5,
         "titulo": "Os dois sons de c e g",
-        "explicacao": "Você acabou de ouvir «cena», que soa «tchêna», e «chi», que soa «ki». As duas palavras começam com «c», mas o som é outro. Veja por quê. PASSO 1: a letra «c» tem dois sons. Antes de «a», «o» e «u», é duro, como o «c» de «casa»: «casa», «come», «cura». PASSO 2: antes de «e» e «i», o «c» soa «tch», como em «tchau»: «cena» (tchêna), «cinema» (tchínema), «ciao» (tchao). PASSO 3: para ter o som duro antes de «e» e «i», o italiano escreve «ch». O «h» não soa. Ele só protege o «c»: «che» (kê), «chi» (ki), «perché» (perkê), «chilo» (kílo). PASSO 4: a letra «g» funciona do mesmo jeito. Antes de «a», «o» e «u», é duro: «gatto», «gola», «gusto». PASSO 5: antes de «e» e «i», o «g» soa «dj»: «gente» (djênte), «gita» (djíta). PASSO 6: para o «g» duro antes de «e» e «i», escreve-se «gh»: «spaghetti» (spaguétti), «ghiaccio» (guiátcho). PASSO 7: em «ciao», «giorno» e «arancia», o «i» quase não soa. Ele só avisa que o «c» e o «g» são suaves: «ciao» (tchao), «giorno» (djôrno), «arancia» (arántcha).",
-        "comparacao": "o português faz o mesmo jogo («casa» e «cena», «gato» e «gente»), mas para o som duro usa «qu» e «gu» («quente», «guerra»). O italiano usa «ch» e «gh»: «che», «spaghetti».",
+        "explicacao": "PASSO 1: «c» antes de a, o, u é duro («casa, come»). Antes de e, i soa «tch» («cena = tchêna, ciao = tchao»). Para som duro antes de e, i usa-se «ch» («che = kê, chi = ki» — o «h» não soa). PASSO 2: «g» antes de a, o, u é duro («gatto»); antes de e, i soa «dj» («gente = djênte, gelato = djeláto»). Para som duro antes de e, i usa-se «gh» («spaghetti = spaguétti»). Em «ciao, giorno», o «i» quase não soa.",
+        "comparacao": "o português usa «qu» e «gu» antes de e/i para manter o som duro («quente, guerra»). O italiano usa «ch» e «gh» («che, spaghetti»).",
         "exemplos": [
           {
             "ru": "cena",
@@ -163,27 +163,30 @@
           {
             "errado": "ler «che» como «tchê»",
             "certo": "kê",
-            "motivo": "Com «ch» o som é duro. O «h» protege o «c»."
+            "motivo": "Com «ch» o som é duro. O «h» protege o «c».",
+            "audio": "che"
           },
           {
             "errado": "ler «ciao» como «si-ao»",
             "certo": "tchao",
-            "motivo": "O «c» antes de «i» soa «tch», e o «i» quase não soa."
+            "motivo": "O «c» antes de «i» soa «tch», e o «i» quase não soa.",
+            "audio": "ciao"
           },
           {
             "errado": "ler «spaghetti» como «spadjétti»",
             "certo": "spaguétti",
-            "motivo": "«gh» dá o «g» duro. Sem «h», «ghe» viraria «dje»."
+            "motivo": "«gh» dá o «g» duro. Sem «h», «ghe» viraria «dje».",
+            "audio": "spaghetti"
           }
         ],
         "tag": "Pronúncia"
       },
       {
         "tipo": "gramatica",
-        "min": 7,
+        "min": 5,
         "titulo": "sc, gn, gli e o t e o d",
-        "explicacao": "Agora três combinações que o português também tem. PASSO 1: «sc» antes de «e» e «i» soa «x», como o «ch» de «xícara»: «scena» (xêna), «sci» (xi), «pesce» (pêxe). PASSO 2: antes de «a», «o» e «u», e também em «sch», o «sc» soa «sk»: «scuola» (skuóla), «scarpa» (skárpa), «schermo» (skérmo). PASSO 3: «gn» soa «nh», como no «ninho»: «gnocchi» (nhókki), «signora» (sinhôra), «bagno» (bánho). PASSO 4: «gli» soa «lh», como no «filho»: «figlio» (fílho), «famiglia» (famílha), «aglio» (álho). PASSO 5: atenção ao «t» e ao «d». Em italiano eles são sempre «t» e «d», mesmo antes de «i». «Tipo» é «típo». «Dire» é «díre». Em boa parte do Brasil dizemos «tchipo» e «djire». Em italiano, nunca.",
-        "comparacao": "o «ch» de «chave» é o «sc» de «scena». O «nh» e o «lh» existem nas duas línguas, mas o italiano os escreve «gn» e «gli». E a nossa troca de «t» e «d» por «tch» e «dj» antes de «i» não existe no italiano.",
+        "explicacao": "PASSO 1: «sc» antes de e/i soa «x» («scena = xêna, pesce = pêxe»); antes de a, o, u ou «sch» soa «sk» («scuola = skuóla»). PASSO 2: «gn» soa «nh» («gnocchi = nhókki, signora = sinhôra»); «gli» soa «lh» («figlio = fílho, famiglia = famílha»). PASSO 3: «t» e «d» nunca viram «tch/dj» antes de «i» no italiano: «tipo» soa «típo».",
+        "comparacao": "o «nh» e «lh» do português correspondem a «gn» e «gli» no italiano. Já a nossa troca brasileira de «ti/di» por «tchi/dji» não acontece lá.",
         "exemplos": [
           {
             "ru": "scena",
@@ -222,18 +225,13 @@
             "exemplos": "scuola, scala, schermo"
           },
           {
-            "grafia": "gn",
-            "som": "nh",
-            "exemplos": "gnocchi, signora, bagno"
+            "grafia": "gn / gli",
+            "som": "nh / lh",
+            "exemplos": "gnocchi, signora / figlio, famiglia"
           },
           {
-            "grafia": "gli",
-            "som": "lh",
-            "exemplos": "figlio, famiglia, aglio"
-          },
-          {
-            "grafia": "t, d (mesmo antes de i)",
-            "som": "t e d, sem tch nem dj",
+            "grafia": "t, d (antes de i)",
+            "som": "t e d puros",
             "exemplos": "tipo, dire, dito"
           }
         ],
@@ -241,30 +239,324 @@
           {
             "errado": "ler «tipo» como «tchipo»",
             "certo": "típo",
-            "motivo": "Em italiano, «t» e «d» não viram «tch» e «dj» antes de «i»."
+            "motivo": "Em italiano, «t» e «d» não viram «tch» e «dj» antes de «i».",
+            "audio": "tipo"
           },
           {
             "errado": "ler «scuola» como «xuola»",
             "certo": "skuóla",
-            "motivo": "Antes de «u», «sc» soa «sk»."
+            "motivo": "Antes de «u», «sc» soa «sk».",
+            "audio": "scuola"
           },
           {
-            "errado": "ler «famiglia» como «famíglia», com «g» duro",
+            "errado": "ler «famiglia» como «famíglia»",
             "certo": "famílha",
-            "motivo": "«gli» é um som só, «lh»."
+            "motivo": "«gli» é um som só, «lh».",
+            "audio": "famiglia"
           }
         ],
         "tag": "Pronúncia"
       },
       {
+        "tipo": "alfabeto",
+        "min": 4,
+        "grupos": [
+          {
+            "nome": "As 15 letras mais parecidas com o português",
+            "letras": [
+              {
+                "maiuscula": "A",
+                "minuscula": "a",
+                "som": "nome da letra: «a»",
+                "ipa": "/a/",
+                "exemplo": "amico",
+                "exemploPt": "amigo",
+                "nome": "a"
+              },
+              {
+                "maiuscula": "B",
+                "minuscula": "b",
+                "som": "nome da letra: «bi»",
+                "ipa": "/bi/",
+                "exemplo": "bene",
+                "exemploPt": "bem",
+                "nome": "bi"
+              },
+              {
+                "maiuscula": "D",
+                "minuscula": "d",
+                "som": "nome da letra: «di»",
+                "ipa": "/di/",
+                "exemplo": "dieci",
+                "exemploPt": "dez",
+                "nome": "di"
+              },
+              {
+                "maiuscula": "F",
+                "minuscula": "f",
+                "som": "nome da letra: «éffe»",
+                "ipa": "/ˈɛffe/",
+                "exemplo": "fame",
+                "exemploPt": "fome",
+                "nome": "éffe"
+              },
+              {
+                "maiuscula": "I",
+                "minuscula": "i",
+                "som": "nome da letra: «i»",
+                "ipa": "/i/",
+                "exemplo": "Italia",
+                "exemploPt": "Itália",
+                "nome": "i"
+              },
+              {
+                "maiuscula": "L",
+                "minuscula": "l",
+                "som": "nome da letra: «élle»",
+                "ipa": "/ˈɛlle/",
+                "exemplo": "latte",
+                "exemploPt": "leite",
+                "nome": "élle"
+              },
+              {
+                "maiuscula": "M",
+                "minuscula": "m",
+                "som": "nome da letra: «émme»",
+                "ipa": "/ˈɛmme/",
+                "exemplo": "mamma",
+                "exemploPt": "mamãe",
+                "nome": "émme"
+              },
+              {
+                "maiuscula": "N",
+                "minuscula": "n",
+                "som": "nome da letra: «énne»",
+                "ipa": "/ˈɛnne/",
+                "exemplo": "notte",
+                "exemploPt": "noite",
+                "nome": "énne"
+              },
+              {
+                "maiuscula": "O",
+                "minuscula": "o",
+                "som": "nome da letra: «ó»",
+                "ipa": "/ɔ/",
+                "exemplo": "otto",
+                "exemploPt": "oito",
+                "nome": "ó"
+              },
+              {
+                "maiuscula": "P",
+                "minuscula": "p",
+                "som": "nome da letra: «pi»",
+                "ipa": "/pi/",
+                "exemplo": "pane",
+                "exemploPt": "pão",
+                "nome": "pi"
+              },
+              {
+                "maiuscula": "S",
+                "minuscula": "s",
+                "som": "nome da letra: «ésse»",
+                "ipa": "/ˈɛsse/",
+                "exemplo": "sole",
+                "exemploPt": "sol",
+                "nome": "ésse"
+              },
+              {
+                "maiuscula": "T",
+                "minuscula": "t",
+                "som": "nome da letra: «ti»",
+                "ipa": "/ti/",
+                "exemplo": "tavolo",
+                "exemploPt": "mesa",
+                "nome": "ti"
+              },
+              {
+                "maiuscula": "U",
+                "minuscula": "u",
+                "som": "nome da letra: «u»",
+                "ipa": "/u/",
+                "exemplo": "uno",
+                "exemploPt": "um",
+                "nome": "u"
+              },
+              {
+                "maiuscula": "V",
+                "minuscula": "v",
+                "som": "nome da letra: «vu»",
+                "ipa": "/vu/",
+                "exemplo": "vino",
+                "exemploPt": "vinho",
+                "nome": "vu"
+              },
+              {
+                "maiuscula": "X",
+                "minuscula": "x",
+                "som": "nome da letra: «iks» (estrangeirismos)",
+                "ipa": "/iks/",
+                "exemplo": "taxi",
+                "exemploPt": "táxi",
+                "nome": "iks"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "exercicios",
+        "min": 7,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "cena",
+            "opcoes": [
+              "cena",
+              "chi",
+              "scuola"
+            ],
+            "gabarito": "cena",
+            "explicacao": "«c» antes de «e» soa «tch»: «tchêna».",
+            "id": "it-001-e13"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "chi",
+            "opcoes": [
+              "chi",
+              "cena",
+              "ciao"
+            ],
+            "gabarito": "chi",
+            "explicacao": "O «h» protege o «c» contra o som «tch»: «chi» soa «ki».",
+            "id": "it-001-e14"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "spaghetti",
+            "opcoes": [
+              "spaghetti",
+              "gelato",
+              "gatto"
+            ],
+            "gabarito": "spaghetti",
+            "explicacao": "«gh» antes de «e» mantém o som duro «g».",
+            "id": "it-001-e15"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "famiglia",
+            "opcoes": [
+              "famiglia",
+              "gnocchi",
+              "scuola"
+            ],
+            "gabarito": "famiglia",
+            "explicacao": "Ouça o «gli» com som de «lh» como em «filho».",
+            "id": "it-001-e16"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como se lê «chi» (quem) em italiano?",
+            "opcoes": [
+              "ki",
+              "tchi",
+              "xi"
+            ],
+            "gabarito": "ki",
+            "explicacao": "«ch» antes de e/i sempre tem som duro de «k».",
+            "id": "it-001-e17"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual palavra tem o som de «x» (como «xícara»)?",
+            "opcoes": [
+              "pesce",
+              "scuola",
+              "spaghetti"
+            ],
+            "gabarito": "pesce",
+            "explicacao": "«sc» antes de «e/i» soa «x»; antes de «u» soa «sk».",
+            "id": "it-001-e18"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como se lê «gnocchi»?",
+            "opcoes": [
+              "nhókki",
+              "gnókki",
+              "lhókki"
+            ],
+            "gabarito": "nhókki",
+            "explicacao": "«gn» soa «nh» e «ch» mantém o som duro «k».",
+            "id": "it-001-e19"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Em italiano, como se pronuncia «tipo»?",
+            "opcoes": [
+              "típo (t puro)",
+              "tchipo",
+              "tchípu"
+            ],
+            "gabarito": "típo (t puro)",
+            "explicacao": "O italiano não transforma «t» em «tch» antes de «i».",
+            "id": "it-001-e20"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Spa___etti (som de «g» duro)",
+            "opcoes": [
+              "gh",
+              "g",
+              "gi"
+            ],
+            "gabarito": "gh",
+            "explicacao": "Use «gh» antes de e/i para manter o som duro.",
+            "id": "it-001-e21"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Fi___o (filho: som «lh»)",
+            "opcoes": [
+              "gli",
+              "gn",
+              "lh"
+            ],
+            "gabarito": "gli",
+            "explicacao": "O equivalente ao nosso «lh» é «gli».",
+            "id": "it-001-e22"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "gelato",
+            "respostaEsperada": "gelato",
+            "explicacao": "Escreva: gelato. «g» antes de «e» soa «dj».",
+            "id": "it-001-e23"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva 3 palavras italianas usando cada combinação: «ch» ou «gh», «gn» e «gli».",
+            "respostaEsperada": "spaghetti, gnocchi, famiglia",
+            "id": "it-001-e24"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 6,
-        "enunciado": "Diga cinco vezes, devagar e depois mais rápido: «Che cena! Chi è Gianni? Il figlio di Giorgio mangia gli gnocchi.» Tente não dizer «tch» em «chi». Depois leia em voz alta, sem olhar a pronúncia: cena, chi, gelato, gatto, scuola, gnocchi, figlio."
+        "min": 3,
+        "enunciado": "Leia em voz alta devagar, cuidando do «k» sem «tch»: «Che cena! Chi è Gianni? Il figlio di Giorgio mangia gli gnocchi.»",
+        "exemplo": "Che cena!"
       },
       {
         "tipo": "revisao",
-        "min": 3,
-        "enunciado": "Soletre o nome da sua cidade em italiano e diga «buongiorno», «grazie» e «arrivederci» sem olhar."
+        "min": 2,
+        "enunciado": "Sem olhar, diga a regra de «c/ch», «g/gh», «sc + e/i», «gn» e «gli»."
       }
     ]
   },

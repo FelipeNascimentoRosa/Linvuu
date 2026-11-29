@@ -37,16 +37,12 @@
           {
             "pergunta": "Em quais palavras você ouve o som «nh» e o som «lh»?",
             "resposta": "«Gnocchi» tem o som «nh» e «gli» (de «gli amici») tem o som «lh»."
-          },
-          {
-            "pergunta": "Como Giulia se despede?",
-            "resposta": "«Un abbraccio e a presto!»: um abraço e até breve."
           }
         ]
       },
       {
         "tipo": "exercicios",
-        "min": 19,
+        "min": 18,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -58,8 +54,8 @@
               "arrivederci"
             ],
             "gabarito": "buongiorno",
-            "explicacao": "Ouça «giorno», que soa «djôrno». «Buonasera» termina em «sera» e «arrivederci» é bem mais longa.",
-            "id": "it-001-e09"
+            "explicacao": "Ouça «giorno» («djôrno»).",
+            "id": "it-001-e37"
           },
           {
             "tipo": "audio-recognition",
@@ -71,21 +67,8 @@
               "scusi"
             ],
             "gabarito": "grazie",
-            "explicacao": "Ouça o «zie», com «ts». «Prego» começa com «pr» e «scusi» com «sk».",
-            "id": "it-001-e10"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escolha.",
-            "audio": "Buonasera, signora",
-            "opcoes": [
-              "Buonasera, signora",
-              "Buongiorno, signora",
-              "Arrivederci, signora"
-            ],
-            "gabarito": "Buonasera, signora",
-            "explicacao": "Ouça o começo: «buonasera» tem «sera» e é a saudação do fim da tarde.",
-            "id": "it-001-e11"
+            "explicacao": "Ouça o «ts» de «grazie».",
+            "id": "it-001-e38"
           },
           {
             "tipo": "audio-recognition",
@@ -97,8 +80,8 @@
               "Che sera!"
             ],
             "gabarito": "Che cena!",
-            "explicacao": "Ouça o «c» de «cena», que soa «tch». Em «scena» aparece o «x» do «sc», e em «sera» o «s».",
-            "id": "it-001-e12"
+            "explicacao": "«ch» = «k» e «c+e» = «tch».",
+            "id": "it-001-e39"
           },
           {
             "tipo": "audio-recognition",
@@ -110,8 +93,8 @@
               "fame"
             ],
             "gabarito": "famiglia",
-            "explicacao": "Ouça o final «lha»: o «gli» soa «lh». As outras duas terminam em «ma» e «me».",
-            "id": "it-001-e13"
+            "explicacao": "«gli» soa «lh».",
+            "id": "it-001-e40"
           },
           {
             "tipo": "audio-recognition",
@@ -123,69 +106,56 @@
               "Prego"
             ],
             "gabarito": "Piacere",
-            "explicacao": "Ouça o «tch» no meio: «piatchêre». É o que se diz ao conhecer alguém.",
-            "id": "it-001-e14"
+            "explicacao": "«c+e» soa «tch»: «piatchêre».",
+            "id": "it-001-e41"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+            "audio": "Buongiorno, signora Rossi! Come sta?",
+            "respostaEsperada": "Buongiorno, signora Rossi! Come sta?",
+            "explicacao": "Bom dia, senhora Rossi! Como a senhora está?",
+            "id": "it-001-e42"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+            "audio": "Sto bene, grazie. E tu?",
+            "respostaEsperada": "Sto bene, grazie. E tu?",
+            "explicacao": "Estou bem, obrigado. E você?",
+            "id": "it-001-e43"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+            "audio": "Spaghetti, gnocchi e gelato!",
+            "respostaEsperada": "Spaghetti, gnocchi e gelato!",
+            "explicacao": "Espaguete, nhoque e sorvete!",
+            "id": "it-001-e44"
           },
           {
             "tipo": "audio-recognition",
             "enunciado": "Ouça e escreva.",
             "audio": "arrivederci",
             "respostaEsperada": "arrivederci",
-            "explicacao": "Escreva: arrivederci. Ouça o «tchi» final: o «c» antes de «i» soa «tch».",
-            "id": "it-001-e15"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "per favore",
-            "respostaEsperada": "per favore",
-            "explicacao": "Escreva: per favore. A expressão termina em «e»: o «e» final soa inteiro.",
-            "id": "it-001-e16"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Ciao, Marco! Come stai?",
-            "respostaEsperada": "Ciao, Marco! Come stai?",
-            "explicacao": "Oi, Marco! Como você está?",
-            "id": "it-001-r01",
-            "complemento": true
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "Come sta?",
-            "respostaEsperada": "Come sta?",
-            "explicacao": "Escreva: Come sta? Ouça o final «sta»: é a pergunta formal.",
-            "id": "it-001-e17"
+            "explicacao": "Escreva: arrivederci.",
+            "id": "it-001-e45"
           },
           {
             "tipo": "audio-recognition",
             "enunciado": "Ouça e escreva.",
             "audio": "spaghetti",
             "respostaEsperada": "spaghetti",
-            "explicacao": "Escreva: spaghetti. O «g» duro antes de «e» e «i» se escreve «gh».",
-            "id": "it-001-e18"
+            "explicacao": "Escreva: spaghetti. «gh» protege o som duro.",
+            "id": "it-001-e46"
           },
           {
             "tipo": "audio-recognition",
             "enunciado": "Ouça e escreva.",
-            "audio": "Buonasera",
-            "respostaEsperada": "Buonasera",
-            "explicacao": "Escreva: Buonasera. É uma palavra só, e o «s» vem entre vogais.",
-            "id": "it-001-e19"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Como se lê «cena»?",
-            "opcoes": [
-              "tchêna",
-              "kêna",
-              "sêna"
-            ],
-            "gabarito": "tchêna",
-            "explicacao": "«c» antes de «e» soa «tch».",
-            "id": "it-001-e20"
+            "audio": "Come sta?",
+            "respostaEsperada": "Come sta?",
+            "explicacao": "Escreva: Come sta?",
+            "id": "it-001-e47"
           },
           {
             "tipo": "multiple-choice",
@@ -196,299 +166,68 @@
               "xê"
             ],
             "gabarito": "kê",
-            "explicacao": "Com «ch», o som é duro. O «h» protege o «c».",
-            "id": "it-001-e21"
+            "explicacao": "«ch» antes de e/i sempre soa «k».",
+            "id": "it-001-e48"
           },
           {
             "tipo": "multiple-choice",
-            "enunciado": "Como se lê «gnocchi»?",
+            "enunciado": "Qual palavra tem o som «x» (como «xícara»)?",
             "opcoes": [
-              "nhókki",
-              "gnókki",
-              "nókki"
+              "scena",
+              "scuola",
+              "scarpa"
             ],
-            "gabarito": "nhókki",
-            "explicacao": "«gn» soa «nh», como em «ninho».",
-            "id": "it-001-e22"
+            "gabarito": "scena",
+            "explicacao": "«sc» antes de «e» soa «x».",
+            "id": "it-001-e49"
           },
           {
             "tipo": "multiple-choice",
-            "enunciado": "Qual destas palavras significa «avô»?",
-            "opcoes": [
-              "nonno",
-              "nono",
-              "nena"
-            ],
-            "gabarito": "nonno",
-            "explicacao": "A consoante dobrada muda o sentido: «nono» é nono, e «nonno» é avô.",
-            "id": "it-001-e23"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Com um desconhecido mais velho, qual forma de tratamento se usa?",
+            "enunciado": "Com um desconhecido mais velho, qual tratamento usar?",
             "opcoes": [
               "Lei",
               "tu",
               "ciao"
             ],
             "gabarito": "Lei",
-            "explicacao": "Com desconhecidos, usa-se «Lei», a terceira pessoa.",
-            "id": "it-001-e24"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Ciao, a presto!",
-            "respostaEsperada": "Ciao, a presto!",
-            "explicacao": "Tchau, até breve!",
-            "id": "it-001-r02",
-            "complemento": true
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Em «chi» (quem), como soa o «ch»?",
-            "opcoes": [
-              "como «k»",
-              "como «tch»",
-              "como «x»"
-            ],
-            "gabarito": "como «k»",
-            "explicacao": "«Ch» antes de «e» e «i» tem som duro, de «k». O «h» não soa.",
-            "id": "it-001-e25"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual palavra tem o som «x» (como em «xícara»)?",
-            "opcoes": [
-              "scuola",
-              "scarpa",
-              "scena"
-            ],
-            "gabarito": "scena",
-            "explicacao": "«Sc» antes de «e» soa «x». Antes de «a», «o», «u» soa «sk».",
-            "id": "it-001-e26"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual saudação é só para amigos?",
-            "opcoes": [
-              "ciao",
-              "buongiorno",
-              "arrivederci"
-            ],
-            "gabarito": "ciao",
-            "explicacao": "«Ciao» é íntimo. As outras duas servem para qualquer pessoa.",
-            "id": "it-001-e27"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Como se lê «giorno»?",
-            "opcoes": [
-              "djôrno",
-              "giôrno",
-              "tchôrno"
-            ],
-            "gabarito": "djôrno",
-            "explicacao": "«g» antes de «i» soa «dj», e o «i» quase não soa.",
-            "id": "it-001-e28"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Como se chama a letra «h» em italiano?",
-            "opcoes": [
-              "ákka",
-              "agá",
-              "ha"
-            ],
-            "gabarito": "ákka",
-            "explicacao": "O nome da letra é «ákka». E, nas palavras, o «h» nunca soa.",
-            "id": "it-001-e29"
+            "explicacao": "«Lei» usa a 3ª pessoa («Come sta?»).",
+            "id": "it-001-e50"
           },
           {
             "tipo": "fill-gap",
-            "enunciado": "___ sta? (Como o senhor está?)",
-            "opcoes": [
-              "Come",
-              "Chi",
-              "Che"
-            ],
-            "gabarito": "Come",
-            "explicacao": "«Come sta?» é a pergunta formal.",
-            "id": "it-001-e30"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Sto bene, ___ . (obrigado)",
-            "opcoes": [
-              "grazie",
-              "prego",
-              "ciao"
-            ],
-            "gabarito": "grazie",
-            "explicacao": "«Grazie» agradece.",
-            "id": "it-001-e31"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Grazie! — ___ . (de nada)",
+            "enunciado": "Grazie! — ___. (de nada)",
             "opcoes": [
               "Prego",
               "Scusi",
               "Piacere"
             ],
             "gabarito": "Prego",
-            "explicacao": "«Prego» responde a «grazie».",
-            "id": "it-001-e32"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Sto ___, grazie. (bem)",
-            "opcoes": [
-              "male",
-              "bene",
-              "buono"
-            ],
-            "gabarito": "bene",
-            "explicacao": "«Bene» é o advérbio para «bem». O «e» final soa claro, como «e».",
-            "id": "it-001-e33"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Buongiorno, Paolo! Sto bene, grazie. E Lei?",
-            "respostaEsperada": "Buongiorno, Paolo! Sto bene, grazie. E Lei?",
-            "explicacao": "Bom dia, Paolo! Estou bem, obrigada. E o senhor?",
-            "id": "it-001-r03",
-            "complemento": true
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Per ___ (por favor)",
-            "opcoes": [
-              "favore",
-              "favora",
-              "favori"
-            ],
-            "gabarito": "favore",
-            "explicacao": "A expressão é «per favore», com «e» final.",
-            "id": "it-001-e34"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Pia___ere (prazer: som «tch»)",
-            "opcoes": [
-              "ch",
-              "c",
-              "sc"
-            ],
-            "gabarito": "c",
-            "explicacao": "«C» antes de «e» soa «tch». «Ch» daria som de «k» e «sc» daria «x».",
-            "id": "it-001-e35"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Spa___etti (som de «g» duro)",
-            "opcoes": [
-              "g",
-              "gi",
-              "gh"
-            ],
-            "gabarito": "gh",
-            "explicacao": "Antes de «e» e «i», o «g» soa «dj». Para o som duro escreve-se «gh».",
-            "id": "it-001-e36"
+            "explicacao": "Resposta a «grazie».",
+            "id": "it-001-e51"
           },
           {
             "tipo": "fill-gap",
             "enunciado": "Si___ora (senhora: som «nh»)",
             "opcoes": [
-              "gli",
               "gn",
+              "gli",
               "nh"
             ],
             "gabarito": "gn",
-            "explicacao": "«Gn» soa «nh». «Gli» soa «lh».",
-            "id": "it-001-e37"
+            "explicacao": "«gn» = «nh».",
+            "id": "it-001-e52"
           },
           {
             "tipo": "fill-gap",
             "enunciado": "Fi___o (filho: som «lh»)",
             "opcoes": [
+              "gli",
               "gn",
-              "li",
-              "gli"
+              "li"
             ],
             "gabarito": "gli",
-            "explicacao": "«Gli» soa «lh», como em «figlio» e «famiglia».",
-            "id": "it-001-e38"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Ciao, come ___ ? (a um amigo)",
-            "opcoes": [
-              "stai",
-              "sta",
-              "sto"
-            ],
-            "gabarito": "stai",
-            "explicacao": "Com «tu», o verbo termina em «i»: «stai».",
-            "id": "it-001-e39"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Scusi, signora, come ___ ? (formal)",
-            "opcoes": [
-              "stai",
-              "sta",
-              "sto"
-            ],
-            "gabarito": "sta",
-            "explicacao": "Com «Lei», o verbo termina em «a»: «sta».",
-            "id": "it-001-e40"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Sto bene, grazie. E ___ ? (e o senhor?)",
-            "opcoes": [
-              "Lei",
-              "tu",
-              "chi"
-            ],
-            "gabarito": "Lei",
-            "explicacao": "Se a pergunta anterior foi formal, devolve-se a pergunta com «Lei».",
-            "id": "it-001-e41"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Buongiorno, signora! Sto bene, grazie. E Lei?",
-            "respostaEsperada": "Buongiorno, signora! Sto bene, grazie. E Lei?",
-            "explicacao": "Bom dia, senhora! Estou bem, obrigado. E a senhora?",
-            "id": "it-001-r04",
-            "complemento": true
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Ordene: «Sto bene, grazie.»",
-            "opcoes": [
-              "Sto",
-              "bene,",
-              "grazie"
-            ],
-            "gabarito": "Sto bene, grazie.",
-            "explicacao": "Resposta usual a «Come stai?».",
-            "id": "it-001-e42"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Ordene: «Ciao, come stai?»",
-            "opcoes": [
-              "Ciao,",
-              "come",
-              "stai?"
-            ],
-            "gabarito": "Ciao, come stai?",
-            "explicacao": "Saudação informal seguida da pergunta com «stai».",
-            "id": "it-001-e43"
+            "explicacao": "«gli» = «lh».",
+            "id": "it-001-e53"
           },
           {
             "tipo": "sentence-ordering",
@@ -499,8 +238,8 @@
               "Rossi!"
             ],
             "gabarito": "Buonasera, signora Rossi!",
-            "explicacao": "Primeiro a saudação, depois o tratamento e o sobrenome.",
-            "id": "it-001-e44"
+            "explicacao": "Saudação + tratamento + sobrenome.",
+            "id": "it-001-e54"
           },
           {
             "tipo": "sentence-ordering",
@@ -511,44 +250,27 @@
               "signora?"
             ],
             "gabarito": "Come sta, signora?",
-            "explicacao": "A pergunta formal vem primeiro, e o tratamento fecha a frase.",
-            "id": "it-001-e45"
+            "explicacao": "Pergunta formal educada.",
+            "id": "it-001-e55"
           },
           {
             "tipo": "producao",
-            "enunciado": "Escreva em italiano: bom dia, obrigado e tchau.",
-            "respostaEsperada": "Buongiorno. Grazie. Arrivederci.",
-            "id": "it-001-e46"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Escreva em italiano: Como você está? Estou bem, obrigado. (informal)",
-            "respostaEsperada": "Come stai? Sto bene, grazie.",
-            "id": "it-001-e47"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Escreva em italiano: Por favor, obrigado.",
-            "respostaEsperada": "Per favore, grazie.",
-            "id": "it-001-e48"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Escreva em italiano: Boa noite, senhora. Como a senhora está?",
-            "respostaEsperada": "Buonasera, signora. Come sta?",
-            "id": "it-001-e49"
+            "enunciado": "Escreva em italiano: Oi, Marco! Como você está? Estou bem, obrigado. Tchau!",
+            "respostaEsperada": "Ciao, Marco! Come stai? Sto bene, grazie. Ciao!",
+            "id": "it-001-e56"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 4,
-        "enunciado": "Cumprimente em italiano um amigo e depois um desconhecido mais velho, em voz alta, e despeça-se de cada um. Depois leia o cartão-postal da Giulia em voz alta, devagar, cuidando do «tch», do «nh» e do «lh»."
+        "enunciado": "Cumprimente em italiano um amigo e um desconhecido mais velho, despeça-se de cada um e leia o cartão-postal da Giulia em voz alta.",
+        "exemplo": "Buongiorno, signora! Arrivederci!"
       },
       {
         "tipo": "revisao",
-        "min": 2,
-        "enunciado": "Soletre três palavras do alfabeto de memória e diga as saudações da aula, uma com «tu» e uma com «Lei»."
+        "min": 3,
+        "enunciado": "Conquista da Aula 1: você lê «c/ch, g/gh, sc, gn, gli», mantém as vogais finais inteiras, percebe consoantes dobradas e sabe quando usar «tu» ou «Lei». Próxima aula: o verbo «essere» e concordância."
       }
     ]
   },

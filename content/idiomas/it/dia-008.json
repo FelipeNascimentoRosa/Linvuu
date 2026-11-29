@@ -21,9 +21,9 @@
     "blocos": [
       {
         "tipo": "dialogo",
-        "min": 5,
+        "min": 4,
         "titulo": "Pronto? / Alô?",
-        "contexto": "Luca telefona para Sara para saber onde estão os amigos. Ouça primeiro e tente achar, em cada fala, o verbo «essere». Cultura: os italianos atendem ao telefone dizendo «Pronto?».",
+        "contexto": "Luca telefona para Sara para saber onde estão os amigos. Cultura: os italianos atendem ao telefone dizendo «Pronto?».",
         "linhas": [
           {
             "personagem": "Luca",
@@ -72,24 +72,12 @@
             "ru": "— Paolo è giovane e molto simpatico. Lui e Marco sono felici!",
             "pt": "— O Paolo é jovem e muito simpático. Ele e o Marco estão felizes!",
             "audio": "Paolo è giovane e molto simpatico. Lui e Marco sono felici!"
-          },
-          {
-            "personagem": "Luca",
-            "ru": "— Perfetto! Ciao, Sara!",
-            "pt": "— Perfeito! Tchau, Sara!",
-            "audio": "Perfetto! Ciao, Sara!"
-          },
-          {
-            "personagem": "Sara",
-            "ru": "— Ciao, Luca! A presto!",
-            "pt": "— Tchau, Luca! Até breve!",
-            "audio": "Ciao, Luca! A presto!"
           }
         ]
       },
       {
         "tipo": "exercicios",
-        "min": 18,
+        "min": 19,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -101,8 +89,8 @@
               "Buonasera, come stai?"
             ],
             "gabarito": "Buonasera, come sta?",
-            "explicacao": "Revisão da aula 1: ouça «buonasera» e o final formal «sta».",
-            "id": "it-002-e19"
+            "explicacao": "Saudação formal de fim de tarde/noite + «sta».",
+            "id": "it-002-e37"
           },
           {
             "tipo": "audio-recognition",
@@ -114,8 +102,8 @@
               "Sono stanca"
             ],
             "gabarito": "Sei stanca?",
-            "explicacao": "Ouça o final «a», feminino. E é pergunta: a melodia sobe e o verbo é «sei».",
-            "id": "it-002-e20"
+            "explicacao": "Pergunta informal para mulher.",
+            "id": "it-002-e38"
           },
           {
             "tipo": "audio-recognition",
@@ -127,8 +115,8 @@
               "Loro sono felici"
             ],
             "gabarito": "Noi siamo felici",
-            "explicacao": "Ouça o começo: «noi» e «siamo» vão juntos.",
-            "id": "it-002-e21"
+            "explicacao": "«Noi siamo».",
+            "id": "it-002-e39"
           },
           {
             "tipo": "audio-recognition",
@@ -140,41 +128,56 @@
               "Giulia è alte"
             ],
             "gabarito": "Giulia è alta",
-            "explicacao": "Ouça o final «a»: o sujeito é feminino e singular.",
-            "id": "it-002-e22"
+            "explicacao": "Feminino singular em «-a».",
+            "id": "it-002-e40"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+            "audio": "Sono stanco, ma contento.",
+            "respostaEsperada": "Sono stanco, ma contento.",
+            "explicacao": "Estou cansado, mas contente.",
+            "id": "it-002-e41"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+            "audio": "Giulia è qui. Dov'è Marco?",
+            "respostaEsperada": "Giulia è qui. Dov'è Marco?",
+            "explicacao": "A Giulia está aqui. Onde está o Marco?",
+            "id": "it-002-e42"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+            "audio": "Noi siamo felici e voi siete stanchi.",
+            "respostaEsperada": "Noi siamo felici e voi siete stanchi.",
+            "explicacao": "Nós estamos felizes e vocês estão cansados.",
+            "id": "it-002-e43"
           },
           {
             "tipo": "audio-recognition",
             "enunciado": "Ouça e escreva.",
             "audio": "Noi siamo amici",
             "respostaEsperada": "Noi siamo amici",
-            "explicacao": "Escreva: Noi siamo amici. «Noi» pede «siamo». O «ci» de «amici» soa «tchi».",
-            "id": "it-002-e23"
+            "explicacao": "Escreva: Noi siamo amici.",
+            "id": "it-002-e44"
           },
           {
             "tipo": "audio-recognition",
             "enunciado": "Ouça e escreva.",
             "audio": "Lei è molto gentile",
             "respostaEsperada": "Lei è molto gentile",
-            "explicacao": "Escreva: Lei è molto gentile. O «è» leva acento, e o «g» antes de «e» soa «dj».",
-            "id": "it-002-e24"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Ciao, Sara! Come stai?",
-            "respostaEsperada": "Ciao, Sara! Come stai?",
-            "explicacao": "Oi, Sara! Como você está?",
-            "id": "it-002-r01",
-            "complemento": true
+            "explicacao": "Escreva: Lei è molto gentile.",
+            "id": "it-002-e45"
           },
           {
             "tipo": "audio-recognition",
             "enunciado": "Ouça e escreva.",
             "audio": "Siamo stanchi ma contenti",
             "respostaEsperada": "Siamo stanchi ma contenti",
-            "explicacao": "Escreva: Siamo stanchi ma contenti. Os dois adjetivos estão no plural masculino, e «stanchi» leva «h».",
-            "id": "it-002-e25"
+            "explicacao": "Escreva: Siamo stanchi ma contenti.",
+            "id": "it-002-e46"
           },
           {
             "tipo": "multiple-choice",
@@ -186,52 +189,7 @@
             ],
             "gabarito": "siete",
             "explicacao": "«Voi siete».",
-            "id": "it-002-e26"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual é o plural de «stanca»?",
-            "opcoes": [
-              "stanche",
-              "stance",
-              "stanchi"
-            ],
-            "gabarito": "stanche",
-            "explicacao": "Feminino em «ca» vira «che», com «h» para manter o som duro.",
-            "id": "it-002-e27"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Com um desconhecido, como perguntar «o senhor está cansado?»",
-            "opcoes": [
-              "Lei è stanco?",
-              "Tu sei stanco?",
-              "Voi siete stanco?"
-            ],
-            "gabarito": "Lei è stanco?",
-            "explicacao": "Tratamento formal: «Lei», com o verbo na forma de «lei».",
-            "id": "it-002-e28"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual forma de «essere» serve tanto para «io» quanto para «loro»?",
-            "opcoes": [
-              "sono",
-              "siamo",
-              "sei"
-            ],
-            "gabarito": "sono",
-            "explicacao": "É a única forma repetida. Quem decide é o contexto.",
-            "id": "it-002-e29"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Ciao, Marco! Ciao, Giulia! Siete stanchi?",
-            "respostaEsperada": "Ciao, Marco! Ciao, Giulia! Siete stanchi?",
-            "explicacao": "Oi, Marco! Oi, Giulia! Vocês estão cansados?",
-            "id": "it-002-r02",
-            "complemento": true
+            "id": "it-002-e47"
           },
           {
             "tipo": "multiple-choice",
@@ -242,20 +200,8 @@
               "Luca e Sara è simpatici"
             ],
             "gabarito": "Luca e Sara sono simpatici",
-            "explicacao": "Dois sujeitos pedem «sono», e o grupo misto pede o masculino plural, «simpatici».",
-            "id": "it-002-e30"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual frase usa o verbo para «estar»?",
-            "opcoes": [
-              "Sono stanco.",
-              "Sono Marco.",
-              "Sono italiano."
-            ],
-            "gabarito": "Sono stanco.",
-            "explicacao": "O mesmo «sono» quer dizer «estou» com um estado, como cansaço. Com nome ou nacionalidade, quer dizer «sou».",
-            "id": "it-002-e31"
+            "explicacao": "Grupo misto vai no masculino plural: «simpatici».",
+            "id": "it-002-e48"
           },
           {
             "tipo": "fill-gap",
@@ -267,100 +213,43 @@
             ],
             "gabarito": "sono",
             "explicacao": "«Io sono».",
-            "id": "it-002-e32"
+            "id": "it-002-e49"
           },
           {
             "tipo": "fill-gap",
             "enunciado": "Tu ___ simpatico. (és)",
             "opcoes": [
-              "sono",
               "sei",
+              "sono",
               "è"
             ],
             "gabarito": "sei",
-            "explicacao": "«Tu sei»: a segunda pessoa do singular de «essere».",
-            "id": "it-002-e33"
+            "explicacao": "«Tu sei».",
+            "id": "it-002-e50"
           },
           {
             "tipo": "fill-gap",
-            "enunciado": "Lui ___ molto gentile. (é)",
-            "opcoes": [
-              "è",
-              "sono",
-              "sei"
-            ],
-            "gabarito": "è",
-            "explicacao": "«Lui è»: terceira pessoa do singular.",
-            "id": "it-002-e34"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Noi ___ amici. (somos)",
-            "opcoes": [
-              "siamo",
-              "siete",
-              "sono"
-            ],
-            "gabarito": "siamo",
-            "explicacao": "«Noi siamo».",
-            "id": "it-002-e35"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "È vero. Sono anche molto gentili. Sei pronta?",
-            "respostaEsperada": "È vero. Sono anche molto gentili. Sei pronta?",
-            "explicacao": "É verdade. Também são muito gentis. Você está pronta?",
-            "id": "it-002-r03",
-            "complemento": true
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Giulia è molto ___ . (cansada)",
+            "enunciado": "Giulia è molto ___. (cansada)",
             "opcoes": [
               "stanca",
               "stanco",
               "stanchi"
             ],
             "gabarito": "stanca",
-            "explicacao": "Sujeito feminino, adjetivo feminino. «Molto» não muda.",
-            "id": "it-002-e36"
+            "explicacao": "Feminino singular em «-a».",
+            "id": "it-002-e51"
           },
           {
             "tipo": "fill-gap",
-            "enunciado": "Marco e Giulia sono ___ . (felizes)",
+            "enunciado": "Marco e Giulia sono ___. (felizes)",
             "opcoes": [
+              "felici",
               "felice",
-              "felicie",
-              "felici"
+              "felicie"
             ],
             "gabarito": "felici",
-            "explicacao": "«Felice» termina em «e» e faz plural em «i».",
-            "id": "it-002-e37"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Giulia è ___ . (baixa)",
-            "opcoes": [
-              "bassa",
-              "basso",
-              "basse"
-            ],
-            "gabarito": "bassa",
-            "explicacao": "Sujeito feminino singular pede o adjetivo em «a».",
-            "id": "it-002-e38"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Voi ___ giovani. (são)",
-            "opcoes": [
-              "siete",
-              "siamo",
-              "sei"
-            ],
-            "gabarito": "siete",
-            "explicacao": "«Voi siete».",
-            "id": "it-002-e39"
+            "explicacao": "«Felice» faz plural em «i».",
+            "id": "it-002-e52"
           },
           {
             "tipo": "sentence-ordering",
@@ -374,46 +263,8 @@
               "contenti"
             ],
             "gabarito": "Marco e Giulia sono molto contenti.",
-            "explicacao": "Sujeito composto, verbo no plural, adjetivo no plural.",
-            "id": "it-002-e40"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Giulia è qui. È stanca, ma è molto contenta.",
-            "respostaEsperada": "Giulia è qui. È stanca, ma è molto contenta.",
-            "explicacao": "A Giulia está aqui. Está cansada, mas muito contente.",
-            "id": "it-002-r04",
-            "complemento": true
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Ordene: «Luca e Giulia sono molto gentili.»",
-            "opcoes": [
-              "Luca",
-              "e",
-              "Giulia",
-              "sono",
-              "molto",
-              "gentili."
-            ],
-            "gabarito": "Luca e Giulia sono molto gentili.",
-            "explicacao": "«Molto» não muda, e o adjetivo vai no plural.",
-            "id": "it-002-e41"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Ordene: «Dove sono Luca e Sara?»",
-            "opcoes": [
-              "Dove",
-              "sono",
-              "Luca",
-              "e",
-              "Sara?"
-            ],
-            "gabarito": "Dove sono Luca e Sara?",
-            "explicacao": "A pergunta mantém a ordem, e «sono» concorda com os dois nomes.",
-            "id": "it-002-e42"
+            "explicacao": "Sujeito composto + «sono» + «molto» + plural masculino.",
+            "id": "it-002-e53"
           },
           {
             "tipo": "sentence-ordering",
@@ -424,37 +275,32 @@
             ],
             "gabarito": "Com'è Paolo?",
             "explicacao": "«Com'è» pergunta como alguém é.",
-            "id": "it-002-e43"
+            "id": "it-002-e54"
           },
           {
             "tipo": "producao",
             "enunciado": "Escreva em italiano: Eu estou cansado, mas contente. Ela é muito simpática.",
             "respostaEsperada": "Sono stanco, ma contento. Lei è molto simpatica.",
-            "id": "it-002-e44"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Escreva em italiano: Marco é alto e Giulia é baixa.",
-            "respostaEsperada": "Marco è alto e Giulia è bassa.",
-            "id": "it-002-e45"
+            "id": "it-002-e55"
           },
           {
             "tipo": "producao",
             "enunciado": "Escreva em italiano: Nós estamos felizes, mas vocês estão cansados.",
             "respostaEsperada": "Siamo felici, ma voi siete stanchi.",
-            "id": "it-002-e46"
+            "id": "it-002-e56"
           }
         ]
       },
       {
         "tipo": "producao",
-        "min": 5,
-        "enunciado": "Descreva em voz alta dois amigos imaginários, um homem e uma mulher: como são e como estão hoje. Use «essere», adjetivos e «molto». Depois imagine uma ligação como a do diálogo e faça as perguntas «Dov'è?», «Chi è?» e «Com'è?»."
+        "min": 4,
+        "enunciado": "Descreva em voz alta dois amigos imaginários e pergunte «Dov'è?», «Chi è?» e «Com'è?».",
+        "exemplo": "Dov'è Giulia? È qui. Com'è Marco? È alto e simpatico."
       },
       {
         "tipo": "revisao",
-        "min": 2,
-        "enunciado": "Diga em voz alta uma frase com cada pronome: io, tu, lui, lei, noi, voi, loro, usando «essere» e um adjetivo."
+        "min": 3,
+        "enunciado": "Conquista das Aulas 1 e 2: você já cumprimenta em contexto informal/formal, lê os dígrafos italianos, conjuga «essere», concorda adjetivos e pergunta com «chi, dov'è, com'è». Próxima aula: apresentações, países e números."
       }
     ]
   },

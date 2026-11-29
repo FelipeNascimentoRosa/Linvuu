@@ -21,9 +21,9 @@
     "blocos": [
       {
         "tipo": "dialogo",
-        "min": 5,
+        "min": 4,
         "titulo": "Siamo a Roma! / Estamos em Roma!",
-        "contexto": "Luca e Sara chegam a Roma e encontram os amigos Marco e Giulia. Ouça primeiro. Repare na palavra que aparece o tempo todo: «sono», «sei», «è», «siamo», «siete».",
+        "contexto": "Luca e Sara chegam a Roma e encontram os amigos Marco e Giulia. Repare nas formas «sono», «sei», «è», «siamo», «siete».",
         "linhas": [
           {
             "personagem": "Luca",
@@ -77,7 +77,7 @@
       },
       {
         "tipo": "palavras",
-        "min": 5,
+        "min": 3,
         "itens": [
           {
             "ru": "stanco, stanca",
@@ -139,10 +139,10 @@
       },
       {
         "tipo": "gramatica",
-        "min": 7,
+        "min": 5,
         "titulo": "Os pronomes e o presente de essere",
-        "explicacao": "Você acabou de ouvir «sono», «sei», «è», «siamo» e «siete». São formas do mesmo verbo. PASSO 1: o italiano tem um só verbo para «ser» e para «estar»: «essere». «Sono italiano» quer dizer «sou italiano». «Sono stanco» quer dizer «estou cansado». O verbo é o mesmo, e o contexto mostra o sentido. PASSO 2: os pronomes são sete. «Io» é eu. «Tu» é você, para quem é próximo. «Lui» é ele. «Lei» é ela. «Noi» é nós. «Voi» é vocês. «Loro» é eles ou elas. PASSO 3: o presente de «essere» é irregular, e vale decorar. «Io sono». «Tu sei». «Lui è», «lei è». «Noi siamo». «Voi siete». «Loro sono». PASSO 4: repare que «sono» serve para «io» e para «loro». O contexto resolve. PASSO 5: o «è» da terceira pessoa leva acento. Sem acento, «e» é só a palavra «e»: «Marco è alto e simpatico».",
-        "comparacao": "em português usamos dois verbos, «ser» e «estar», e escolhemos entre eles. O italiano só tem «essere». Quem decide é o contexto: «sono stanco» só pode ser «estou cansado».",
+        "explicacao": "PASSO 1: o italiano usa um só verbo para «ser» e «estar»: «essere». PASSO 2: formas do presente: io sono, tu sei, lui/lei è, noi siamo, voi siete, loro sono. PASSO 3: repare que «sono» serve para «io» e «loro», e que «è» leva acento para não confundir com a palavra «e» («Marco è alto e simpatico»).",
+        "comparacao": "em português escolhemos entre «ser» e «estar». Em italiano só existe «essere», e o contexto decide («Sono stanco» = estou cansado).",
         "exemplos": [
           {
             "ru": "Io sono stanco.",
@@ -229,8 +229,8 @@
         "tipo": "gramatica",
         "min": 5,
         "titulo": "Tu, Lei e voi, e o pronome que some",
-        "explicacao": "PASSO 1: em português dizemos «você» a todo mundo. O italiano não tem «você». PASSO 2: com amigos, família e jovens, usa-se «tu». «Tu sei stanco?» PASSO 3: com desconhecidos, pessoas mais velhas e no trabalho, usa-se «Lei». Você já viu isso na aula 1, em «Come sta?». O verbo fica na forma de «lei»: «Lei è stanco?», o senhor está cansado? PASSO 4: para falar com várias pessoas, usa-se «voi», tanto com amigos quanto com desconhecidos: «Siete stanchi?» PASSO 5: como a forma do verbo já mostra quem fala, o pronome costuma sumir. Diz-se «Sono stanco», e não «Io sono stanco». PASSO 6: o pronome aparece quando você quer destacar ou contrastar: «Io sono Marco, lui è Luca». Cultura: na dúvida entre «tu» e «Lei», use «Lei». É mais seguro.",
-        "comparacao": "o português também omite o pronome às vezes («estou cansado»), mas usa «eu» com mais frequência. O italiano omite quase sempre.",
+        "explicacao": "PASSO 1: «tu» é para amigos e família («Sei stanco?»). PASSO 2: «Lei» é tratamento formal e usa a forma de 3ª pessoa («Lei è stanco?»). PASSO 3: «voi» serve para várias pessoas («Siete stanchi?»). PASSO 4: como o verbo já mostra a pessoa, o italiano quase sempre omite o pronome: «Sono stanco» (só aparece para dar ênfase: «Io sono Marco, lui è Luca»).",
+        "comparacao": "no Brasil falamos «eu, você, ele» quase o tempo todo. Em italiano, como cada pessoa tem sua própria terminação verbal, o pronome some naturalmente.",
         "exemplos": [
           {
             "ru": "Sei stanco?",
@@ -290,14 +290,163 @@
         "tag": "Verbo essere"
       },
       {
+        "tipo": "exercicios",
+        "min": 8,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Io sono stanco.",
+            "opcoes": [
+              "Io sono stanco.",
+              "Tu sei simpatico.",
+              "Loro sono amici."
+            ],
+            "gabarito": "Io sono stanco.",
+            "explicacao": "«Io» combina com «sono».",
+            "id": "it-002-e01"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Lui è gentile.",
+            "opcoes": [
+              "Lui è gentile.",
+              "Noi siamo contenti.",
+              "Voi siete felici."
+            ],
+            "gabarito": "Lui è gentile.",
+            "explicacao": "«Lui» e «lei» pedem «è» (com acento).",
+            "id": "it-002-e02"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Noi siamo contenti.",
+            "opcoes": [
+              "Noi siamo contenti.",
+              "Voi siete felici.",
+              "Loro sono amici."
+            ],
+            "gabarito": "Noi siamo contenti.",
+            "explicacao": "«Noi» pede «siamo».",
+            "id": "it-002-e03"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Lei è stanca?",
+            "opcoes": [
+              "Lei è stanca?",
+              "Sei stanco?",
+              "Siete stanchi?"
+            ],
+            "gabarito": "Lei è stanca?",
+            "explicacao": "Tratamento formal para senhora: «Lei è stanca?».",
+            "id": "it-002-e04"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual é a forma de «essere» para «voi» (vocês)?",
+            "opcoes": [
+              "siete",
+              "siamo",
+              "sono"
+            ],
+            "gabarito": "siete",
+            "explicacao": "«Voi siete»; «siamo» é para «noi».",
+            "id": "it-002-e05"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Por que o verbo «è» sempre leva acento grave?",
+            "opcoes": [
+              "Para diferenciar de «e» (e), que liga palavras",
+              "Porque todas as palavras levam acento",
+              "Para alongar o som como vogal dupla"
+            ],
+            "gabarito": "Para diferenciar de «e» (e), que liga palavras",
+            "explicacao": "Sem acento, «e» significa «e»: «Marco è alto e simpatico».",
+            "id": "it-002-e06"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual frase soa mais natural no dia a dia italiano?",
+            "opcoes": [
+              "Sono felice.",
+              "Io sono felice, io sono pronto, io sono Marco.",
+              "Noi è felici."
+            ],
+            "gabarito": "Sono felice.",
+            "explicacao": "Como «sono» já marca «eu», o pronome costuma ficar oculto.",
+            "id": "it-002-e07"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como perguntar formalmente a um senhor se ele está cansado?",
+            "opcoes": [
+              "Lei è stanco?",
+              "Tu sei stanco?",
+              "Voi è stanco?"
+            ],
+            "gabarito": "Lei è stanco?",
+            "explicacao": "Com «Lei», usa-se o verbo na 3ª pessoa («è»).",
+            "id": "it-002-e08"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Tu ___ simpatico. (és)",
+            "opcoes": [
+              "sei",
+              "sono",
+              "siete"
+            ],
+            "gabarito": "sei",
+            "explicacao": "«Tu» pede «sei».",
+            "id": "it-002-e09"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Marco ___ alto e gentile. (é)",
+            "opcoes": [
+              "è",
+              "e",
+              "sei"
+            ],
+            "gabarito": "è",
+            "explicacao": "Verbo «è» sempre leva acento.",
+            "id": "it-002-e10"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «Loro sono amici.»",
+            "opcoes": [
+              "Loro",
+              "sono",
+              "amici."
+            ],
+            "gabarito": "Loro sono amici.",
+            "explicacao": "«Loro» + «sono» + substantivo no plural.",
+            "id": "it-002-e11"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva em italiano: Eu sou (seu nome). Estou feliz! (sem repetir «io» sem necessidade).",
+            "respostaEsperada": "Sono Felipe. Sono felice!",
+            "id": "it-002-e12"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 5,
-        "enunciado": "Diga em voz alta quatro frases sobre você, com «sono»: duas com adjetivos de ânimo (stanco, contento, felice, pronto) e duas com o seu nome, como em «Sono Felipe». Depois pergunte a alguém, com «Lei»: «Lei è stanco?»"
+        "min": 3,
+        "enunciado": "Diga 4 frases sobre você começando direto com «Sono…» (sem repetir «io») e faça uma pergunta formal com «Lei è…».",
+        "exemplo": "Sono felice e pronto. Lei è stanco?"
       },
       {
         "tipo": "revisao",
-        "min": 3,
-        "enunciado": "Retome a aula 1 em voz alta: «Buongiorno! Come sta?», «Ciao! Come stai?» e «Sto bene, grazie. E Lei?». Depois soletre «Italia». Qual é a diferença entre «tu» e «Lei»?"
+        "min": 2,
+        "enunciado": "Conjugue «essere» de memória de «io sono» até «loro sono»."
       }
     ]
   },

@@ -21,14 +21,14 @@
     "blocos": [
       {
         "tipo": "intro",
-        "min": 3,
-        "texto": "Imagine a cena: você chega a uma praça em Roma e dois amigos se encontram ao seu lado. Em poucos segundos você vai ouvir o italiano pela primeira vez. Não precisa entender tudo. Basta ouvir a melodia. Você já conhece muito italiano: pizza, pasta, espresso, cappuccino, gelato, piano, opera, ciao. O italiano se escreve quase como se fala, e isso ajuda muito um brasileiro. Mas algumas combinações de letras têm regras de som, e é isso que esta aula ensina. Ao lado das palavras há uma pronúncia aproximada em letras do português. «tch» é o som de «tchau». «dj» é o de «djeito». «nh» e «lh» são os de «ninho» e «filho». «x» lê-se como o «ch» de «xícara». «k» e «g» são sempre duros. O acento, como em «á» e «ê», marca a sílaba forte. É uma ajuda, não substitui o áudio: ouça sempre antes de repetir."
+        "min": 2,
+        "texto": "Imagine chegar a uma praça em Roma e já entender uma conversa de verdade logo nos primeiros minutos. Você já conhece dezenas de palavras italianas: pizza, pasta, espresso, cappuccino, gelato, ciao. O italiano se escreve quase como se fala, mas poucas combinações mudam tudo. Na pronúncia aproximada: «tch» = som de «tchau», «dj» = «djeito», «nh» e «lh» = «ninho» e «filho», «x» = «ch» de «xícara». Esse apoio não substitui o áudio: clique e ouça sempre antes de responder."
       },
       {
         "tipo": "dialogo",
-        "min": 5,
+        "min": 4,
         "titulo": "Ciao! Come stai? / Oi! Como vai?",
-        "contexto": "Dois amigos, Marco e Giulia, se encontram numa praça. Ouça primeiro, sem olhar a tradução. Repare na melodia e nas palavras que você já conhece.",
+        "contexto": "Dois amigos, Marco e Giulia, se encontram numa praça. Ouça primeiro e acompanhe a melodia.",
         "linhas": [
           {
             "personagem": "Marco",
@@ -70,29 +70,11 @@
       },
       {
         "tipo": "alfabeto",
-        "min": 8,
+        "min": 4,
         "grupos": [
           {
-            "nome": "Parte 1 — A a G",
+            "nome": "As 11 letras cujo nome ou som mais muda perto do português",
             "letras": [
-              {
-                "maiuscula": "A",
-                "minuscula": "a",
-                "som": "nome da letra: «a»",
-                "ipa": "/a/",
-                "exemplo": "amico",
-                "exemploPt": "amigo",
-                "nome": "a"
-              },
-              {
-                "maiuscula": "B",
-                "minuscula": "b",
-                "som": "nome da letra: «bi»",
-                "ipa": "/bi/",
-                "exemplo": "bene",
-                "exemploPt": "bem",
-                "nome": "bi"
-              },
               {
                 "maiuscula": "C",
                 "minuscula": "c",
@@ -101,15 +83,6 @@
                 "exemplo": "casa",
                 "exemploPt": "casa",
                 "nome": "tchi"
-              },
-              {
-                "maiuscula": "D",
-                "minuscula": "d",
-                "som": "nome da letra: «di»",
-                "ipa": "/di/",
-                "exemplo": "dieci",
-                "exemploPt": "dez",
-                "nome": "di"
               },
               {
                 "maiuscula": "E",
@@ -121,15 +94,6 @@
                 "nome": "é"
               },
               {
-                "maiuscula": "F",
-                "minuscula": "f",
-                "som": "nome da letra: «éffe»",
-                "ipa": "/ˈɛffe/",
-                "exemplo": "fame",
-                "exemploPt": "fome",
-                "nome": "éffe"
-              },
-              {
                 "maiuscula": "G",
                 "minuscula": "g",
                 "som": "nome da letra: «dji»",
@@ -137,12 +101,7 @@
                 "exemplo": "gatto",
                 "exemploPt": "gato",
                 "nome": "dji"
-              }
-            ]
-          },
-          {
-            "nome": "Parte 2 — H a P",
-            "letras": [
+              },
               {
                 "maiuscula": "H",
                 "minuscula": "h",
@@ -152,65 +111,6 @@
                 "exemploPt": "hotel",
                 "nome": "ákka"
               },
-              {
-                "maiuscula": "I",
-                "minuscula": "i",
-                "som": "nome da letra: «i»",
-                "ipa": "/i/",
-                "exemplo": "Italia",
-                "exemploPt": "Itália",
-                "nome": "i"
-              },
-              {
-                "maiuscula": "L",
-                "minuscula": "l",
-                "som": "nome da letra: «élle»",
-                "ipa": "/ˈɛlle/",
-                "exemplo": "latte",
-                "exemploPt": "leite",
-                "nome": "élle"
-              },
-              {
-                "maiuscula": "M",
-                "minuscula": "m",
-                "som": "nome da letra: «émme»",
-                "ipa": "/ˈɛmme/",
-                "exemplo": "mamma",
-                "exemploPt": "mamãe",
-                "nome": "émme"
-              },
-              {
-                "maiuscula": "N",
-                "minuscula": "n",
-                "som": "nome da letra: «énne»",
-                "ipa": "/ˈɛnne/",
-                "exemplo": "notte",
-                "exemploPt": "noite",
-                "nome": "énne"
-              },
-              {
-                "maiuscula": "O",
-                "minuscula": "o",
-                "som": "nome da letra: «ó»",
-                "ipa": "/ɔ/",
-                "exemplo": "otto",
-                "exemploPt": "oito",
-                "nome": "ó"
-              },
-              {
-                "maiuscula": "P",
-                "minuscula": "p",
-                "som": "nome da letra: «pi»",
-                "ipa": "/pi/",
-                "exemplo": "pane",
-                "exemploPt": "pão",
-                "nome": "pi"
-              }
-            ]
-          },
-          {
-            "nome": "Parte 3 — Q a Z",
-            "letras": [
               {
                 "maiuscula": "Q",
                 "minuscula": "q",
@@ -230,42 +130,6 @@
                 "nome": "érre"
               },
               {
-                "maiuscula": "S",
-                "minuscula": "s",
-                "som": "nome da letra: «ésse»",
-                "ipa": "/ˈɛsse/",
-                "exemplo": "sole",
-                "exemploPt": "sol",
-                "nome": "ésse"
-              },
-              {
-                "maiuscula": "T",
-                "minuscula": "t",
-                "som": "nome da letra: «ti»",
-                "ipa": "/ti/",
-                "exemplo": "tavolo",
-                "exemploPt": "mesa",
-                "nome": "ti"
-              },
-              {
-                "maiuscula": "U",
-                "minuscula": "u",
-                "som": "nome da letra: «u»",
-                "ipa": "/u/",
-                "exemplo": "uno",
-                "exemploPt": "um",
-                "nome": "u"
-              },
-              {
-                "maiuscula": "V",
-                "minuscula": "v",
-                "som": "nome da letra: «vu»",
-                "ipa": "/vu/",
-                "exemplo": "vino",
-                "exemploPt": "vinho",
-                "nome": "vu"
-              },
-              {
                 "maiuscula": "Z",
                 "minuscula": "z",
                 "som": "nome da letra: «dzéta»",
@@ -273,16 +137,11 @@
                 "exemplo": "zucchero",
                 "exemploPt": "açúcar",
                 "nome": "dzéta"
-              }
-            ]
-          },
-          {
-            "nome": "Letras de palavras estrangeiras (J, K, W, X, Y)",
-            "letras": [
+              },
               {
                 "maiuscula": "J",
                 "minuscula": "j",
-                "som": "nome da letra: «i lúnga»",
+                "som": "nome da letra: «i lúnga» (estrangeirismos)",
                 "ipa": "/i ˈluŋga/",
                 "exemplo": "jeans",
                 "exemploPt": "jeans",
@@ -291,7 +150,7 @@
               {
                 "maiuscula": "K",
                 "minuscula": "k",
-                "som": "nome da letra: «káppa»",
+                "som": "nome da letra: «káppa» (estrangeirismos)",
                 "ipa": "/ˈkappa/",
                 "exemplo": "kiwi",
                 "exemploPt": "kiwi",
@@ -300,25 +159,16 @@
               {
                 "maiuscula": "W",
                 "minuscula": "w",
-                "som": "nome da letra: «dóppia vu»",
+                "som": "nome da letra: «dóppia vu» (estrangeirismos)",
                 "ipa": "/ˈdoppja vu/",
                 "exemplo": "weekend",
                 "exemploPt": "fim de semana",
                 "nome": "dóppia vu"
               },
               {
-                "maiuscula": "X",
-                "minuscula": "x",
-                "som": "nome da letra: «iks»",
-                "ipa": "/iks/",
-                "exemplo": "taxi",
-                "exemploPt": "táxi",
-                "nome": "iks"
-              },
-              {
                 "maiuscula": "Y",
                 "minuscula": "y",
-                "som": "nome da letra: «ípsilon»",
+                "som": "nome da letra: «ípsilon» (estrangeirismos)",
                 "ipa": "/ˈipsilon/",
                 "exemplo": "yogurt",
                 "exemploPt": "iogurte",
@@ -330,7 +180,7 @@
       },
       {
         "tipo": "palavras",
-        "min": 5,
+        "min": 4,
         "itens": [
           {
             "ru": "ciao",
@@ -394,8 +244,8 @@
         "tipo": "gramatica",
         "min": 5,
         "titulo": "Quando dizer cada saudação",
-        "explicacao": "PASSO 1: «ciao» é a saudação dos amigos e da família. Serve para dizer oi e também tchau. PASSO 2: «buongiorno» vale de manhã e até o começo da tarde. PASSO 3: «buonasera» vale do fim da tarde em diante, quando você chega a algum lugar. PASSO 4: para sair com educação, diga «arrivederci». Serve para todo mundo. PASSO 5: «grazie» agradece e «prego» responde. Quer dizer «de nada». Quando alguém oferece algo, «prego» também quer dizer «fique à vontade». PASSO 6: «scusi» pede licença ou desculpa a um desconhecido. Entre amigos, diz-se «scusa». PASSO 7: «per favore» é «por favor». Cultura: na Itália, quem entra num bar ou numa loja diz «buongiorno» a quem está lá. Entrar em silêncio soa grosseiro.",
-        "comparacao": "em português «tchau» serve para qualquer pessoa. Em italiano, «ciao» é só para quem você trata com intimidade. Com desconhecidos, prefira «buongiorno», «buonasera» e «arrivederci».",
+        "explicacao": "PASSO 1: «ciao» vale oi e tchau entre amigos e família. PASSO 2: «buongiorno» vale de manhã até o início da tarde; «buonasera» do fim da tarde em diante ao chegar. PASSO 3: «arrivederci» é o tchau educado para qualquer pessoa. PASSO 4: «grazie» agradece e «prego» responde («de nada» ou «fique à vontade»). PASSO 5: «scusi» pede licença/desculpa formal (amigos: «scusa»); «per favore» é «por favor». Na Itália, diga «buongiorno» ao entrar num bar ou loja.",
+        "comparacao": "em português «tchau» serve para todo mundo. Em italiano, «ciao» é só para intimidade. Com desconhecidos, use «buongiorno», «buonasera» e «arrivederci».",
         "exemplos": [
           {
             "ru": "Ciao, Marco!",
@@ -453,7 +303,6 @@
           {
             "errado": "Prego! (para agradecer)",
             "certo": "Grazie!",
-            "audio": "grazie",
             "motivo": "Quem agradece diz «grazie». «Prego» é a resposta."
           },
           {
@@ -465,10 +314,158 @@
         "tag": "Saudações"
       },
       {
+        "tipo": "exercicios",
+        "min": 8,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "buongiorno",
+            "opcoes": [
+              "buongiorno",
+              "buonasera",
+              "arrivederci"
+            ],
+            "gabarito": "buongiorno",
+            "explicacao": "«Buongiorno» é a saudação do dia, com som «dj» em «giorno».",
+            "id": "it-001-e01"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "grazie",
+            "opcoes": [
+              "grazie",
+              "prego",
+              "scusi"
+            ],
+            "gabarito": "grazie",
+            "explicacao": "Ouça o «ts» em «grazie»: agradecimento.",
+            "id": "it-001-e02"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "prego",
+            "opcoes": [
+              "prego",
+              "grazie",
+              "ciao"
+            ],
+            "gabarito": "prego",
+            "explicacao": "«Prego» é «de nada» depois de um agradecimento.",
+            "id": "it-001-e03"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Buonasera, signora",
+            "opcoes": [
+              "Buonasera, signora",
+              "Buongiorno, signora",
+              "Arrivederci, signora"
+            ],
+            "gabarito": "Buonasera, signora",
+            "explicacao": "«Buonasera» usa-se ao chegar do fim da tarde em diante.",
+            "id": "it-001-e04"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual saudação se usa APENAS com amigos e família, servindo para oi e tchau?",
+            "opcoes": [
+              "ciao",
+              "buongiorno",
+              "arrivederci"
+            ],
+            "gabarito": "ciao",
+            "explicacao": "Com desconhecidos prefira «buongiorno», «buonasera» e «arrivederci».",
+            "id": "it-001-e05"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Alguém diz «Grazie!» para você. O que você responde?",
+            "opcoes": [
+              "Prego!",
+              "Scusi!",
+              "Come stai?"
+            ],
+            "gabarito": "Prego!",
+            "explicacao": "«Prego» responde ao agradecimento e também significa «fique à vontade».",
+            "id": "it-001-e06"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual é o nome da letra «H» em italiano?",
+            "opcoes": [
+              "ákka",
+              "agá",
+              "ache"
+            ],
+            "gabarito": "ákka",
+            "explicacao": "O nome da letra H é «ákka», e dentro das palavras ela nunca soa.",
+            "id": "it-001-e07"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "São 20h e você entra num restaurante. Como cumprimenta?",
+            "opcoes": [
+              "Buonasera!",
+              "Buongiorno!",
+              "Prego!"
+            ],
+            "gabarito": "Buonasera!",
+            "explicacao": "A partir do fim da tarde dizemos «buonasera».",
+            "id": "it-001-e08"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Per ___. (por favor)",
+            "opcoes": [
+              "favore",
+              "grazie",
+              "prego"
+            ],
+            "gabarito": "favore",
+            "explicacao": "«Per favore» significa «por favor».",
+            "id": "it-001-e09"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Sto ___, grazie. (bem)",
+            "opcoes": [
+              "bene",
+              "male",
+              "ciao"
+            ],
+            "gabarito": "bene",
+            "explicacao": "Resposta padrão: «Sto bene, grazie».",
+            "id": "it-001-e10"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «Sto bene, grazie.»",
+            "opcoes": [
+              "Sto",
+              "bene,",
+              "grazie."
+            ],
+            "gabarito": "Sto bene, grazie.",
+            "explicacao": "Resposta usual a «Come stai?».",
+            "id": "it-001-e11"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva em italiano: Bom dia, senhora! Obrigado! Tchau (educado).",
+            "respostaEsperada": "Buongiorno, signora! Grazie! Arrivederci!",
+            "id": "it-001-e12"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 4,
-        "enunciado": "Soletre em voz alta o seu nome e o seu sobrenome. Depois diga: «Buongiorno! Grazie. Arrivederci.» Por fim, cumprimente um amigo: «Ciao! Come stai?»",
-        "exemplo": "F-E-L-I-P-E: éffe, é, élle, i, pi, é"
+        "min": 3,
+        "enunciado": "Soletre em voz alta 3 letras novas (C «tchi», G «dji», H «ákka», Z «dzéta») e faça o cumprimento: «Buongiorno! Come stai? — Sto bene, grazie. Arrivederci!»",
+        "exemplo": "Buongiorno! Sto bene, grazie. Arrivederci!"
       }
     ]
   },

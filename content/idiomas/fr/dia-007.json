@@ -21,9 +21,9 @@
     "blocos": [
       {
         "tipo": "dialogo",
-        "min": 6,
+        "min": 5,
         "titulo": "À la gare / Na estação",
-        "contexto": "Camille encontra Lucas na estação. Ouça: eles perguntam e negam.",
+        "contexto": "Camille encontra Lucas na estação. Repare em como perguntam e negam.",
         "linhas": [
           {
             "personagem": "Camille",
@@ -77,7 +77,7 @@
       },
       {
         "tipo": "palavras",
-        "min": 4,
+        "min": 3,
         "itens": [
           {
             "ru": "oui",
@@ -125,10 +125,10 @@
       },
       {
         "tipo": "gramatica",
-        "min": 9,
+        "min": 7,
         "titulo": "Negar com ne… pas e fazer perguntas",
-        "explicacao": "Ouça primeiro: «Je suis fatigué» e «Je ne suis pas fatigué». PASSO 1: a negação francesa tem duas partes que envolvem o verbo: «ne» antes e «pas» depois. «Je suis fatigué» vira «Je ne suis pas fatigué». PASSO 2: diante de vogal, «ne» perde o «e»: «Il n'est pas ici». PASSO 3: na fala informal, o «ne» some e só se ouve «pas»: «Je suis pas fatigué». Por escrito, use as duas partes. PASSO 4: para perguntar sim ou não, o jeito mais simples é subir a voz no fim: «Tu es fatigué ?». PASSO 5: ou coloque «est-ce que» no começo: «Est-ce que tu es fatigué ?». Diante de vogal, «que» vira «qu'»: «Est-ce qu'il est ici ?». PASSO 6: respostas curtas: «Oui, je suis fatigué.» «Non, je ne suis pas fatigué.»",
-        "comparacao": "em português basta «não» antes do verbo. Em francês, a negação envolve o verbo, com «ne… pas», e na fala só «pas» costuma aparecer. Para perguntar, o português também sobe a voz; o francês pode ainda acrescentar «est-ce que».",
+        "explicacao": "PASSO 1: a negação francesa abraça o verbo: «ne» antes e «pas» depois («Je ne suis pas fatigué»). Diante de vogal, «ne» vira «n'» («Il n'est pas ici»). PASSO 2: na fala informal do dia a dia, o «ne» costuma cair e fica só o «pas» («Je suis pas fatigué»); na escrita completa mantemos os dois. PASSO 3: para perguntar sim/não, basta subir a entonação no fim («Tu es fatigué ?») ou colocar «Est-ce que» na frente («Est-ce que tu es fatigué ?» — virando «qu'» antes de vogal: «Est-ce qu'il est ici ?»).",
+        "comparacao": "o português coloca um único «não» antes do verbo. O francês envolve o verbo em «ne… pas» (e reduz «ne» a «n'» diante de vogal).",
         "exemplos": [
           {
             "ru": "Je ne suis pas fatigué.",
@@ -199,7 +199,7 @@
       },
       {
         "tipo": "exercicios",
-        "min": 4,
+        "min": 9,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -211,8 +211,8 @@
               "Tu n'es pas content"
             ],
             "gabarito": "Je ne suis pas content",
-            "explicacao": "Ouça «ne… pas» em volta do verbo e o pronome «je».",
-            "id": "fr-002-e06"
+            "explicacao": "Ouça «ne… pas» abraçando o verbo «suis».",
+            "id": "fr-002-e25"
           },
           {
             "tipo": "audio-recognition",
@@ -224,16 +224,57 @@
               "Tu n'es pas fatigué"
             ],
             "gabarito": "Est-ce que tu es fatigué",
-            "explicacao": "A pergunta começa com «est-ce que» (ésk(e)).",
-            "id": "fr-002-e07"
+            "explicacao": "A pergunta começa com «est-ce que» (ésk).",
+            "id": "fr-002-e26"
           },
           {
             "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "Il n'est pas ici",
-            "respostaEsperada": "Il n'est pas ici",
-            "explicacao": "Escreva: Il n'est pas ici. «Ne» vira «n'» diante de «est».",
-            "id": "fr-002-e08"
+            "enunciado": "Ouça e escolha.",
+            "audio": "Il n'est pas ici.",
+            "opcoes": [
+              "Il n'est pas ici.",
+              "Tu es fatigué.",
+              "Je ne suis pas fatigué."
+            ],
+            "gabarito": "Il n'est pas ici.",
+            "explicacao": "Diante de «est», «ne» encurta para «n'».",
+            "id": "fr-002-e27"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Na fala informal do dia a dia, qual parte da negação costuma sumir?",
+            "opcoes": [
+              "o «ne»",
+              "o «pas»",
+              "o verbo"
+            ],
+            "gabarito": "o «ne»",
+            "explicacao": "As pessoas dizem «Je suis pas...», mas na escrita formal mantenha «ne... pas».",
+            "id": "fr-002-e28"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual é a negação certa de «Elle est ici»?",
+            "opcoes": [
+              "Elle n'est pas ici.",
+              "Elle ne pas est ici.",
+              "Elle ne est pas ici."
+            ],
+            "gabarito": "Elle n'est pas ici.",
+            "explicacao": "«ne» vira «n'» diante de vogal e envolve «est» com «pas».",
+            "id": "fr-002-e29"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como transformar «Tu es content» em pergunta usando «est-ce que»?",
+            "opcoes": [
+              "Est-ce que tu es content ?",
+              "Tu est-ce que es content ?",
+              "Es tu est-ce que content ?"
+            ],
+            "gabarito": "Est-ce que tu es content ?",
+            "explicacao": "«Est-ce que» vai inteiro na frente da frase afirmativa.",
+            "id": "fr-002-e30"
           },
           {
             "tipo": "fill-gap",
@@ -244,32 +285,36 @@
               "na"
             ],
             "gabarito": "n'",
-            "explicacao": "Elisão: «ne» perde o «e» diante de vogal.",
-            "id": "fr-002-e09"
+            "explicacao": "Elisão diante de vogal: «n'».",
+            "id": "fr-002-e31"
           },
           {
             "tipo": "fill-gap",
-            "enunciado": "Est-ce ___ tu es fatigué ? (pergunta)",
+            "enunciado": "Est-ce ___ il est ici ? (elidido)",
             "opcoes": [
+              "qu'",
               "que",
-              "qui",
-              "pas"
+              "qui"
             ],
-            "gabarito": "que",
-            "explicacao": "«Est-ce que» introduz a pergunta de sim ou não.",
-            "id": "fr-002-e10"
+            "gabarito": "qu'",
+            "explicacao": "Diante de vogal («il»), «que» vira «qu'».",
+            "id": "fr-002-e32"
           },
           {
-            "tipo": "multiple-choice",
-            "enunciado": "Na fala informal, o que costuma desaparecer na negação?",
-            "opcoes": [
-              "o «ne»",
-              "o «pas»",
-              "o verbo"
-            ],
-            "gabarito": "o «ne»",
-            "explicacao": "Na fala, ouve-se só «pas»: «Je suis pas fatigué». Por escrito, use sempre os dois.",
-            "id": "fr-002-e11"
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "Il n'est pas ici",
+            "respostaEsperada": "Il n'est pas ici",
+            "explicacao": "Escreva: Il n'est pas ici. «Ne» vira «n'» diante de «est».",
+            "id": "fr-002-e33"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "Est-ce que tu es content",
+            "respostaEsperada": "Est-ce que tu es content",
+            "explicacao": "Escreva: Est-ce que tu es content",
+            "id": "fr-002-e34"
           },
           {
             "tipo": "sentence-ordering",
@@ -281,20 +326,27 @@
               "français"
             ],
             "gabarito": "Il n'est pas français.",
-            "explicacao": "«Ne… pas» envolve o verbo; «ne» vira «n'» diante de «est».",
-            "id": "fr-002-e12"
+            "explicacao": "«ne» + verbo + «pas» + adjetivo.",
+            "id": "fr-002-e35"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Responda em francês de forma negativa à pergunta «Tu es fatigué ?».",
+            "respostaEsperada": "Non, je ne suis pas fatigué.",
+            "id": "fr-002-e36"
           }
         ]
       },
       {
         "tipo": "producao",
-        "min": 4,
-        "enunciado": "Responda em voz alta: «Tu es fatigué ? Tu es français ? Est-ce que tu es à Paris ?» Depois faça as mesmas perguntas a um amigo imaginário e invente a resposta dele, com «Oui» ou «Non, … ne … pas»."
+        "min": 3,
+        "enunciado": "Responda em voz alta: «Tu es fatigué ? Est-ce que tu es brésilien ? Est-ce que tu es à Paris ?»",
+        "exemplo": "Non, je ne suis pas fatigué. Oui, je suis brésilien."
       },
       {
         "tipo": "revisao",
         "min": 3,
-        "enunciado": "Passe para o feminino, em voz alta: «Il est content. Il est petit. Il est brésilien. Il est français.»"
+        "enunciado": "Diga de memória como negar com vogal («Il n'est pas...») e duas formas de perguntar em francês."
       }
     ]
   },

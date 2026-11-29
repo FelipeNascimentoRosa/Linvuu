@@ -15,15 +15,10 @@
       "duracaoMin": 30,
       "blocos": [
         {
-          "tipo": "revisao",
-          "min": 3,
-          "enunciado": "Aula 1: soletre o seu nome em francês, diga as saudações («bonjour», «salut», «bonsoir», «au revoir», «merci») e responda em voz alta: «Ça va ?»"
-        },
-        {
           "tipo": "dialogo",
-          "min": 5,
+          "min": 4,
           "titulo": "Le premier jour / O primeiro dia",
-          "contexto": "Hugo e Emma se conhecem no primeiro dia de um curso em Paris. Ouça a cena inteira: você vai ver como eles dizem quem são e como estão.",
+          "contexto": "Hugo e Emma se conhecem no primeiro dia de um curso em Paris. Ouça a cena inteira e repare como dizem quem são e como estão.",
           "linhas": [
             {
               "personagem": "Hugo",
@@ -141,15 +136,57 @@
               "pt": "elas",
               "en": "",
               "audio": "elles"
+            },
+            {
+              "ru": "très",
+              "translit": "tré",
+              "pt": "muito",
+              "en": "",
+              "audio": "très"
+            },
+            {
+              "ru": "un peu",
+              "translit": "ẽ pö",
+              "pt": "um pouco",
+              "en": "",
+              "audio": "un peu"
+            },
+            {
+              "ru": "aussi",
+              "translit": "ôsi",
+              "pt": "também",
+              "en": "",
+              "audio": "aussi"
+            },
+            {
+              "ru": "moi aussi",
+              "translit": "muá ôsi",
+              "pt": "eu também",
+              "en": "",
+              "audio": "moi aussi"
+            },
+            {
+              "ru": "ici",
+              "translit": "isi",
+              "pt": "aqui",
+              "en": "",
+              "audio": "ici"
+            },
+            {
+              "ru": "super",
+              "translit": "süpér",
+              "pt": "que legal, ótimo",
+              "en": "",
+              "audio": "super"
             }
           ]
         },
         {
           "tipo": "gramatica",
-          "min": 11,
+          "min": 7,
           "titulo": "O verbo être: ser e estar",
-          "explicacao": "Ouça primeiro: «je suis», «tu es», «il est», «nous sommes», «vous êtes», «ils sont». PASSO 1: «être» é o verbo mais importante do francês. Ele quer dizer «ser» e também «estar». PASSO 2: com «je», diga «suis» (süí). «Je suis Hugo.» «Je suis content.» PASSO 3: com «tu», diga «es», que soa «é». Com «il», «elle» e «on», diga «est», que também soa «é». As duas formas se escrevem diferente e soam igual. PASSO 4: com «nous», diga «sommes» (som). Com «vous», diga «êtes» (zét). Com «ils» e «elles», diga «sont» (sõ). PASSO 5: o sujeito é obrigatório. Em português dizemos «sou brasileiro». Em francês, sempre «je suis brésilien». PASSO 6: «tu» é informal: amigos, família, crianças. «Vous» é formal: desconhecidos, professores, chefes. «Vous» também é o plural de «tu». Na dúvida, use «vous». PASSO 7: «on» quer dizer «a gente». Na fala do dia a dia, ele substitui «nous». «On est contents» usa a forma de «il»: «est».",
-          "comparacao": "o português tem dois verbos, «ser» e «estar». O francês tem um só, «être», e o contexto decide: «Je suis fatigué» é «estou cansado»; «Je suis français» é «sou francês». Em português, «você» serve para quase todo mundo. Em francês, a escolha entre «tu» e «vous» muda também o verbo.",
+          "explicacao": "Ouça primeiro: «je suis», «tu es», «il est», «nous sommes», «vous êtes», «ils sont». PASSO 1: «être» faz o papel de «ser» e de «estar» («Je suis français» = sou francês; «Je suis fatigué» = estou cansado). PASSO 2: je suis (süí), tu es (é), il/elle/on est (é), nous sommes (som), vous êtes (zét), ils/elles sont (sõ). PASSO 3: o sujeito é obrigatório — sempre «Je suis brésilien», nunca só «Suis brésilien». PASSO 4: «tu» é informal (amigos/família); «vous» é formal (desconhecidos/trabalho) e também plural; «on» equivale ao nosso «a gente» e usa a forma de «il»: «est».",
+          "comparacao": "o português tem dois verbos («ser» e «estar») e pode esconder o sujeito («sou brasileiro»). Em francês há um verbo só («être») e o pronome sujeito é obrigatório; além disso, escolher «tu» ou «vous» muda a forma do verbo.",
           "exemplos": [
             {
               "ru": "Je suis Hugo.",
@@ -233,58 +270,162 @@
           "tag": "Verbos"
         },
         {
-          "tipo": "palavras",
-          "min": 2,
+          "tipo": "exercicios",
+          "min": 9,
           "itens": [
             {
-              "ru": "très",
-              "translit": "tré",
-              "pt": "muito",
-              "en": "",
-              "audio": "très"
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Je suis Hugo.",
+              "opcoes": [
+                "Je suis Hugo.",
+                "Tu es fatigué.",
+                "Nous sommes amis."
+              ],
+              "gabarito": "Je suis Hugo.",
+              "explicacao": "«Je suis» = eu sou / eu estou.",
+              "id": "fr-002-e01"
             },
             {
-              "ru": "un peu",
-              "translit": "ẽ pö",
-              "pt": "um pouco",
-              "en": "",
-              "audio": "un peu"
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Nous sommes amis.",
+              "opcoes": [
+                "Nous sommes amis.",
+                "Ils sont ici.",
+                "Vous êtes madame Martin."
+              ],
+              "gabarito": "Nous sommes amis.",
+              "explicacao": "Com «nous», «être» vira «sommes».",
+              "id": "fr-002-e02"
             },
             {
-              "ru": "aussi",
-              "translit": "ôsi",
-              "pt": "também",
-              "en": "",
-              "audio": "aussi"
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Ils sont ici.",
+              "opcoes": [
+                "Ils sont ici.",
+                "Elle est contente.",
+                "Je suis Hugo."
+              ],
+              "gabarito": "Ils sont ici.",
+              "explicacao": "«Sont» (sõ) com nasal marca «eles/elas são/estão».",
+              "id": "fr-002-e03"
             },
             {
-              "ru": "moi aussi",
-              "translit": "muá ôsi",
-              "pt": "eu também",
-              "en": "",
-              "audio": "moi aussi"
+              "tipo": "multiple-choice",
+              "enunciado": "Qual é a forma de «être» para «tu»?",
+              "opcoes": [
+                "es",
+                "suis",
+                "êtes"
+              ],
+              "gabarito": "es",
+              "explicacao": "«Tu es», enquanto «vous» usa «êtes».",
+              "id": "fr-002-e04"
             },
             {
-              "ru": "ici",
-              "translit": "isi",
-              "pt": "aqui",
-              "en": "",
-              "audio": "ici"
+              "tipo": "multiple-choice",
+              "enunciado": "Qual frase usa o pronome obrigatório corretamente?",
+              "opcoes": [
+                "Je suis brésilien.",
+                "Suis brésilien.",
+                "Brésilien suis."
+              ],
+              "gabarito": "Je suis brésilien.",
+              "explicacao": "Em francês o verbo nunca fica sem sujeito.",
+              "id": "fr-002-e05"
             },
             {
-              "ru": "super",
-              "translit": "süpér",
-              "pt": "que legal, ótimo",
-              "en": "",
-              "audio": "super"
+              "tipo": "multiple-choice",
+              "enunciado": "Com «on» (a gente), qual forma de «être» se usa?",
+              "opcoes": [
+                "est",
+                "sommes",
+                "sont"
+              ],
+              "gabarito": "est",
+              "explicacao": "«On» conjuga sempre na 3ª pessoa do singular: «On est contents.»",
+              "id": "fr-002-e06"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Quando usar «vous»?",
+              "opcoes": [
+                "com desconhecidos, no trabalho ou falando com mais de uma pessoa",
+                "só com amigos íntimos",
+                "só com crianças"
+              ],
+              "gabarito": "com desconhecidos, no trabalho ou falando com mais de uma pessoa",
+              "explicacao": "«Vous» é ao mesmo tempo o «você» formal e o «vocês» plural.",
+              "id": "fr-002-e07"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Je ___ content. (estou)",
+              "opcoes": [
+                "suis",
+                "es",
+                "est"
+              ],
+              "gabarito": "suis",
+              "explicacao": "«Je» combina com «suis».",
+              "id": "fr-002-e08"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Vous ___ madame Martin. (é)",
+              "opcoes": [
+                "êtes",
+                "es",
+                "sont"
+              ],
+              "gabarito": "êtes",
+              "explicacao": "Com «vous», o verbo é «êtes».",
+              "id": "fr-002-e09"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Elle ___ ici. (está)",
+              "opcoes": [
+                "est",
+                "es",
+                "suis"
+              ],
+              "gabarito": "est",
+              "explicacao": "Com «il, elle, on», usa-se «est».",
+              "id": "fr-002-e10"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene: «Nós somos amigos.»",
+              "opcoes": [
+                "Nous",
+                "sommes",
+                "amis."
+              ],
+              "gabarito": "Nous sommes amis.",
+              "explicacao": "Sujeito («Nous»), verbo («sommes») e complemento.",
+              "id": "fr-002-e11"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Escreva 2 frases em francês sobre você: seu nome com «Je suis...» e onde você está com «Je suis ici».",
+              "respostaEsperada": "Je suis Felipe. Je suis ici.",
+              "id": "fr-002-e12"
             }
           ]
         },
         {
           "tipo": "producao",
-          "min": 4,
-          "enunciado": "Apresente-se em voz alta: «Bonjour ! Je suis…» (seu nome). Depois diga como você está («Je suis… » com «content» ou «fatigué»). Por fim, apresente você e um amigo: «Nous sommes…»",
+          "min": 3,
+          "enunciado": "Apresente-se em voz alta: «Bonjour ! Je suis…» (seu nome), diga como você está («Je suis content / contente») e apresente você e um amigo: «Nous sommes amis.»",
           "exemplo": "Bonjour ! Je suis Felipe. Je suis content. Nous sommes amis."
+        },
+        {
+          "tipo": "revisao",
+          "min": 2,
+          "enunciado": "Conjugue «être» de memória com os 6 grupos de pronomes: je, tu, il/elle/on, nous, vous, ils/elles."
         }
       ]
     },
@@ -294,13 +435,8 @@
       "duracaoMin": 30,
       "blocos": [
         {
-          "tipo": "revisao",
-          "min": 3,
-          "enunciado": "Conjugue «être» de memória, em voz alta, com os seis pronomes: je, tu, il/elle, nous, vous, ils/elles."
-        },
-        {
           "tipo": "palavras",
-          "min": 5,
+          "min": 4,
           "itens": [
             {
               "ru": "content / contente",
@@ -362,10 +498,10 @@
         },
         {
           "tipo": "gramatica",
-          "min": 11,
+          "min": 6,
           "titulo": "O adjetivo concorda em gênero e número",
-          "explicacao": "Ouça primeiro: «petit» e «petite». A diferença é a última letra. PASSO 1: em francês o adjetivo concorda com o sujeito. Se a pessoa é uma mulher, o adjetivo vai para o feminino. Em geral, acrescenta-se «e». «Content» vira «contente». «Petit» vira «petite». PASSO 2: o «e» muda o som. Quando ele aparece, a consoante final passa a soar. «Petit» soa «peti». «Petite» soa «petit». É esse som que mostra o feminino na fala. PASSO 3: adjetivos que já terminam em «e» não mudam: «triste», «jeune», «rouge». PASSO 4: algumas terminações mudam mais. «Brésilien» vira «brésilienne». «Heureux» vira «heureuse». PASSO 5: no plural, acrescenta-se «s», que não se pronuncia. «Petit» vira «petits», mas os dois soam «peti». Se já termina em «s», fica igual: «français», «français». PASSO 6: com «on», o adjetivo pode ir para o plural: «On est contents».",
-          "comparacao": "em português também concordamos o adjetivo: «cansado» e «cansada». Mas, em francês, o final muda o som de uma maneira que o português não tem: o «e» do feminino faz a consoante final soar, e o «s» do plural fica mudo.",
+          "explicacao": "PASSO 1: se a pessoa é mulher, acrescenta-se «e» («content → contente», «petit → petite»). PASSO 2: o «e» final faz a consoante anterior soar na fala: «petit» (peti) × «petite» (petit); «français» (frãsé) × «française» (frãséz). PASSO 3: adjetivos que já terminam em «e» não mudam («triste»). PASSO 4: padrões especiais: «-ien → -ienne» («brésilien → brésilienne») e «-eux → -euse» («heureux → heureuse»). PASSO 5: no plural acrescenta-se «s», mas o «s» final não se pronuncia («petit» e «petits» soam igual).",
+          "comparacao": "como o português, o francês concorda gênero e número, mas com um efeito sonoro curioso: o «e» do feminino faz a consoante final aparecer na pronúncia, enquanto o «s» do plural continua mudo.",
           "exemplos": [
             {
               "ru": "Il est petit.",
@@ -443,14 +579,15 @@
             {
               "errado": "dizer o «s» final de «petits»",
               "certo": "peti (o «s» do plural é mudo)",
-              "motivo": "O «s» do plural não soa."
+              "motivo": "O «s» do plural não soa.",
+              "audio": "petits"
             }
           ],
           "tag": "Adjetivos e possessivos"
         },
         {
           "tipo": "texto",
-          "min": 5,
+          "min": 4,
           "titulo": "Deux amis / Dois amigos",
           "ru": "Voici Léa et Hugo. Léa est brésilienne. Elle est grande et très contente. Hugo est français. Il est petit et un peu fatigué. Léa et Hugo sont amis. Ils sont à Paris. Léa n'est pas fatiguée. Elle est heureuse ! Hugo n'est pas triste. Il est content aussi.",
           "pt": "Aqui estão a Léa e o Hugo. Léa é brasileira. Ela é alta e está muito contente. Hugo é francês. Ele é baixo e está um pouco cansado. Léa e Hugo são amigos. Eles estão em Paris. Léa não está cansada. Ela está feliz! Hugo não está triste. Ele também está contente.",
@@ -471,7 +608,7 @@
         },
         {
           "tipo": "exercicios",
-          "min": 3,
+          "min": 10,
           "itens": [
             {
               "tipo": "audio-recognition",
@@ -483,8 +620,8 @@
                 "Ils sont petits"
               ],
               "gabarito": "Elle est petite",
-              "explicacao": "Ouça o final: «petite» tem o «t» audível; «petit» não.",
-              "id": "fr-002-e01"
+              "explicacao": "Ouça o «t» final audível em «petite», marcando o feminino.",
+              "id": "fr-002-e13"
             },
             {
               "tipo": "audio-recognition",
@@ -496,52 +633,136 @@
                 "Ils sont français"
               ],
               "gabarito": "Il est français",
-              "explicacao": "Em «française», o «z» final soa. Em «français», não.",
-              "id": "fr-002-e02"
+              "explicacao": "Sem «e» feminino, o «s» final fica mudo.",
+              "id": "fr-002-e14"
             },
             {
-              "tipo": "fill-gap",
-              "enunciado": "Elle est ___ . (cansada)",
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Elle est heureuse.",
               "opcoes": [
-                "fatiguée",
-                "fatigué",
-                "fatigués"
+                "Elle est heureuse.",
+                "Il est petit.",
+                "Elles sont contentes."
               ],
-              "gabarito": "fatiguée",
-              "explicacao": "Sujeito feminino singular: acrescenta-se «e».",
-              "id": "fr-002-e03"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Il est ___ . (brasileiro)",
-              "opcoes": [
-                "brésilien",
-                "brésilienne",
-                "brésiliens"
-              ],
-              "gabarito": "brésilien",
-              "explicacao": "Sujeito masculino singular: forma base.",
-              "id": "fr-002-e04"
+              "gabarito": "Elle est heureuse.",
+              "explicacao": "«Heureuse» tem o final sonoro em «z» do feminino.",
+              "id": "fr-002-e15"
             },
             {
               "tipo": "multiple-choice",
-              "enunciado": "Qual adjetivo não muda no feminino?",
+              "enunciado": "Qual adjetivo não muda do masculino para o feminino no singular?",
               "opcoes": [
                 "triste",
                 "petit",
                 "content"
               ],
               "gabarito": "triste",
-              "explicacao": "Os adjetivos que já terminam em «e» não mudam.",
-              "id": "fr-002-e05"
+              "explicacao": "Adjetivos terminados em «e» mudo servem para ambos os gêneros.",
+              "id": "fr-002-e16"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Qual é o feminino de «brésilien»?",
+              "opcoes": [
+                "brésilienne",
+                "brésiliena",
+                "brésiliène"
+              ],
+              "gabarito": "brésilienne",
+              "explicacao": "Adjetivos em «-ien» dobram o «n» e ganham «e»: «brésilienne».",
+              "id": "fr-002-e17"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Qual é o feminino de «heureux» (feliz)?",
+              "opcoes": [
+                "heureuse",
+                "heureuxa",
+                "heureux"
+              ],
+              "gabarito": "heureuse",
+              "explicacao": "Adjetivos em «-eux» fazem o feminino em «-euse».",
+              "id": "fr-002-e18"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Na fala, qual é a diferença entre «petit» e «petits»?",
+              "opcoes": [
+                "Soam exatamente iguais; o «s» do plural é mudo",
+                "«Petits» ganha «s» forte",
+                "«Petit» termina em «t» audível"
+              ],
+              "gabarito": "Soam exatamente iguais; o «s» do plural é mudo",
+              "explicacao": "Só o feminino «petite» faz o «t» soar.",
+              "id": "fr-002-e19"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Elle est ___. (cansada)",
+              "opcoes": [
+                "fatiguée",
+                "fatigué",
+                "fatigués"
+              ],
+              "gabarito": "fatiguée",
+              "explicacao": "Feminino singular acrescenta «e».",
+              "id": "fr-002-e20"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Il est ___. (brasileiro)",
+              "opcoes": [
+                "brésilien",
+                "brésilienne",
+                "brésiliens"
+              ],
+              "gabarito": "brésilien",
+              "explicacao": "Masculino singular: forma base.",
+              "id": "fr-002-e21"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Marie est ___. (contente)",
+              "opcoes": [
+                "contente",
+                "content",
+                "contents"
+              ],
+              "gabarito": "contente",
+              "explicacao": "Com «Marie», acrescenta-se «e» e o «t» passa a soar.",
+              "id": "fr-002-e22"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene: «Ela é brasileira.»",
+              "opcoes": [
+                "Elle",
+                "est",
+                "brésilienne."
+              ],
+              "gabarito": "Elle est brésilienne.",
+              "explicacao": "Sujeito feminino + verbo + nacionalidade no feminino.",
+              "id": "fr-002-e23"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Escreva 2 frases comparando um amigo e uma amiga com «grand/grande» ou «brésilien/brésilienne».",
+              "respostaEsperada": "Il est grand. Elle est brésilienne.",
+              "id": "fr-002-e24"
             }
           ]
         },
         {
           "tipo": "producao",
           "min": 3,
-          "enunciado": "Diga seis frases descrevendo você, um amigo e uma amiga: «Je suis…», «Il est…», «Elle est…», com os adjetivos da aula.",
+          "enunciado": "Diga 4 frases em voz alta descrevendo você, um amigo e uma amiga («Je suis… Il est… Elle est…») reparando na diferença de som do feminino.",
           "exemplo": "Je suis brésilien. Il est petit. Elle est contente."
+        },
+        {
+          "tipo": "revisao",
+          "min": 3,
+          "enunciado": "Diga sem olhar o feminino de «content, petit, français, brésilien, heureux, triste»."
         }
       ]
     },
@@ -551,15 +772,10 @@
       "duracaoMin": 30,
       "blocos": [
         {
-          "tipo": "revisao",
-          "min": 3,
-          "enunciado": "Passe para o feminino, em voz alta: «Il est content. Il est petit. Il est brésilien. Il est français.»"
-        },
-        {
           "tipo": "dialogo",
-          "min": 6,
+          "min": 5,
           "titulo": "À la gare / Na estação",
-          "contexto": "Camille encontra Lucas na estação. Ouça: eles perguntam e negam.",
+          "contexto": "Camille encontra Lucas na estação. Repare em como perguntam e negam.",
           "linhas": [
             {
               "personagem": "Camille",
@@ -613,7 +829,7 @@
         },
         {
           "tipo": "palavras",
-          "min": 4,
+          "min": 3,
           "itens": [
             {
               "ru": "oui",
@@ -661,10 +877,10 @@
         },
         {
           "tipo": "gramatica",
-          "min": 9,
+          "min": 7,
           "titulo": "Negar com ne… pas e fazer perguntas",
-          "explicacao": "Ouça primeiro: «Je suis fatigué» e «Je ne suis pas fatigué». PASSO 1: a negação francesa tem duas partes que envolvem o verbo: «ne» antes e «pas» depois. «Je suis fatigué» vira «Je ne suis pas fatigué». PASSO 2: diante de vogal, «ne» perde o «e»: «Il n'est pas ici». PASSO 3: na fala informal, o «ne» some e só se ouve «pas»: «Je suis pas fatigué». Por escrito, use as duas partes. PASSO 4: para perguntar sim ou não, o jeito mais simples é subir a voz no fim: «Tu es fatigué ?». PASSO 5: ou coloque «est-ce que» no começo: «Est-ce que tu es fatigué ?». Diante de vogal, «que» vira «qu'»: «Est-ce qu'il est ici ?». PASSO 6: respostas curtas: «Oui, je suis fatigué.» «Non, je ne suis pas fatigué.»",
-          "comparacao": "em português basta «não» antes do verbo. Em francês, a negação envolve o verbo, com «ne… pas», e na fala só «pas» costuma aparecer. Para perguntar, o português também sobe a voz; o francês pode ainda acrescentar «est-ce que».",
+          "explicacao": "PASSO 1: a negação francesa abraça o verbo: «ne» antes e «pas» depois («Je ne suis pas fatigué»). Diante de vogal, «ne» vira «n'» («Il n'est pas ici»). PASSO 2: na fala informal do dia a dia, o «ne» costuma cair e fica só o «pas» («Je suis pas fatigué»); na escrita completa mantemos os dois. PASSO 3: para perguntar sim/não, basta subir a entonação no fim («Tu es fatigué ?») ou colocar «Est-ce que» na frente («Est-ce que tu es fatigué ?» — virando «qu'» antes de vogal: «Est-ce qu'il est ici ?»).",
+          "comparacao": "o português coloca um único «não» antes do verbo. O francês envolve o verbo em «ne… pas» (e reduz «ne» a «n'» diante de vogal).",
           "exemplos": [
             {
               "ru": "Je ne suis pas fatigué.",
@@ -735,7 +951,7 @@
         },
         {
           "tipo": "exercicios",
-          "min": 4,
+          "min": 9,
           "itens": [
             {
               "tipo": "audio-recognition",
@@ -747,8 +963,8 @@
                 "Tu n'es pas content"
               ],
               "gabarito": "Je ne suis pas content",
-              "explicacao": "Ouça «ne… pas» em volta do verbo e o pronome «je».",
-              "id": "fr-002-e06"
+              "explicacao": "Ouça «ne… pas» abraçando o verbo «suis».",
+              "id": "fr-002-e25"
             },
             {
               "tipo": "audio-recognition",
@@ -760,16 +976,57 @@
                 "Tu n'es pas fatigué"
               ],
               "gabarito": "Est-ce que tu es fatigué",
-              "explicacao": "A pergunta começa com «est-ce que» (ésk(e)).",
-              "id": "fr-002-e07"
+              "explicacao": "A pergunta começa com «est-ce que» (ésk).",
+              "id": "fr-002-e26"
             },
             {
               "tipo": "audio-recognition",
-              "enunciado": "Ouça e escreva.",
-              "audio": "Il n'est pas ici",
-              "respostaEsperada": "Il n'est pas ici",
-              "explicacao": "Escreva: Il n'est pas ici. «Ne» vira «n'» diante de «est».",
-              "id": "fr-002-e08"
+              "enunciado": "Ouça e escolha.",
+              "audio": "Il n'est pas ici.",
+              "opcoes": [
+                "Il n'est pas ici.",
+                "Tu es fatigué.",
+                "Je ne suis pas fatigué."
+              ],
+              "gabarito": "Il n'est pas ici.",
+              "explicacao": "Diante de «est», «ne» encurta para «n'».",
+              "id": "fr-002-e27"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Na fala informal do dia a dia, qual parte da negação costuma sumir?",
+              "opcoes": [
+                "o «ne»",
+                "o «pas»",
+                "o verbo"
+              ],
+              "gabarito": "o «ne»",
+              "explicacao": "As pessoas dizem «Je suis pas...», mas na escrita formal mantenha «ne... pas».",
+              "id": "fr-002-e28"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Qual é a negação certa de «Elle est ici»?",
+              "opcoes": [
+                "Elle n'est pas ici.",
+                "Elle ne pas est ici.",
+                "Elle ne est pas ici."
+              ],
+              "gabarito": "Elle n'est pas ici.",
+              "explicacao": "«ne» vira «n'» diante de vogal e envolve «est» com «pas».",
+              "id": "fr-002-e29"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Como transformar «Tu es content» em pergunta usando «est-ce que»?",
+              "opcoes": [
+                "Est-ce que tu es content ?",
+                "Tu est-ce que es content ?",
+                "Es tu est-ce que content ?"
+              ],
+              "gabarito": "Est-ce que tu es content ?",
+              "explicacao": "«Est-ce que» vai inteiro na frente da frase afirmativa.",
+              "id": "fr-002-e30"
             },
             {
               "tipo": "fill-gap",
@@ -780,32 +1037,36 @@
                 "na"
               ],
               "gabarito": "n'",
-              "explicacao": "Elisão: «ne» perde o «e» diante de vogal.",
-              "id": "fr-002-e09"
+              "explicacao": "Elisão diante de vogal: «n'».",
+              "id": "fr-002-e31"
             },
             {
               "tipo": "fill-gap",
-              "enunciado": "Est-ce ___ tu es fatigué ? (pergunta)",
+              "enunciado": "Est-ce ___ il est ici ? (elidido)",
               "opcoes": [
+                "qu'",
                 "que",
-                "qui",
-                "pas"
+                "qui"
               ],
-              "gabarito": "que",
-              "explicacao": "«Est-ce que» introduz a pergunta de sim ou não.",
-              "id": "fr-002-e10"
+              "gabarito": "qu'",
+              "explicacao": "Diante de vogal («il»), «que» vira «qu'».",
+              "id": "fr-002-e32"
             },
             {
-              "tipo": "multiple-choice",
-              "enunciado": "Na fala informal, o que costuma desaparecer na negação?",
-              "opcoes": [
-                "o «ne»",
-                "o «pas»",
-                "o verbo"
-              ],
-              "gabarito": "o «ne»",
-              "explicacao": "Na fala, ouve-se só «pas»: «Je suis pas fatigué». Por escrito, use sempre os dois.",
-              "id": "fr-002-e11"
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva.",
+              "audio": "Il n'est pas ici",
+              "respostaEsperada": "Il n'est pas ici",
+              "explicacao": "Escreva: Il n'est pas ici. «Ne» vira «n'» diante de «est».",
+              "id": "fr-002-e33"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva.",
+              "audio": "Est-ce que tu es content",
+              "respostaEsperada": "Est-ce que tu es content",
+              "explicacao": "Escreva: Est-ce que tu es content",
+              "id": "fr-002-e34"
             },
             {
               "tipo": "sentence-ordering",
@@ -817,15 +1078,27 @@
                 "français"
               ],
               "gabarito": "Il n'est pas français.",
-              "explicacao": "«Ne… pas» envolve o verbo; «ne» vira «n'» diante de «est».",
-              "id": "fr-002-e12"
+              "explicacao": "«ne» + verbo + «pas» + adjetivo.",
+              "id": "fr-002-e35"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Responda em francês de forma negativa à pergunta «Tu es fatigué ?».",
+              "respostaEsperada": "Non, je ne suis pas fatigué.",
+              "id": "fr-002-e36"
             }
           ]
         },
         {
           "tipo": "producao",
-          "min": 4,
-          "enunciado": "Responda em voz alta: «Tu es fatigué ? Tu es français ? Est-ce que tu es à Paris ?» Depois faça as mesmas perguntas a um amigo imaginário e invente a resposta dele, com «Oui» ou «Non, … ne … pas»."
+          "min": 3,
+          "enunciado": "Responda em voz alta: «Tu es fatigué ? Est-ce que tu es brésilien ? Est-ce que tu es à Paris ?»",
+          "exemplo": "Non, je ne suis pas fatigué. Oui, je suis brésilien."
+        },
+        {
+          "tipo": "revisao",
+          "min": 3,
+          "enunciado": "Diga de memória como negar com vogal («Il n'est pas...») e duas formas de perguntar em francês."
         }
       ]
     },
@@ -835,13 +1108,8 @@
       "duracaoMin": 30,
       "blocos": [
         {
-          "tipo": "revisao",
-          "min": 3,
-          "enunciado": "Conjugue «être» em voz alta e diga duas frases afirmativas e duas negativas. Depois ouça de novo o diálogo «Le premier jour» e repita as falas da Emma."
-        },
-        {
           "tipo": "exercicios",
-          "min": 24,
+          "min": 22,
           "itens": [
             {
               "tipo": "audio-recognition",
@@ -853,8 +1121,8 @@
                 "Il est fatigué"
               ],
               "gabarito": "Je suis fatigué",
-              "explicacao": "Ouça o pronome.",
-              "id": "fr-002-e13"
+              "explicacao": "Ouça o pronome «je» com «suis».",
+              "id": "fr-002-e37"
             },
             {
               "tipo": "audio-recognition",
@@ -866,21 +1134,8 @@
                 "Elles sont contentes"
               ],
               "gabarito": "Elle est contente",
-              "explicacao": "Ouça o final: «contente» tem o «t» audível.",
-              "id": "fr-002-e14"
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escolha.",
-              "audio": "Nous sommes amis",
-              "opcoes": [
-                "Nous sommes amis",
-                "Vous êtes amis",
-                "Ils sont amis"
-              ],
-              "gabarito": "Nous sommes amis",
-              "explicacao": "Ouça «sommes».",
-              "id": "fr-002-e15"
+              "explicacao": "Ouça o «t» final audível em «contente».",
+              "id": "fr-002-e38"
             },
             {
               "tipo": "audio-recognition",
@@ -892,8 +1147,8 @@
                 "Nous sommes français"
               ],
               "gabarito": "Vous êtes française",
-              "explicacao": "Ouça o «z» final de «française», sinal do feminino.",
-              "id": "fr-002-e16"
+              "explicacao": "Ouça o «z» final em «française».",
+              "id": "fr-002-e39"
             },
             {
               "tipo": "audio-recognition",
@@ -905,8 +1160,8 @@
                 "Ils sont fatigués"
               ],
               "gabarito": "Elles sont fatiguées",
-              "explicacao": "Ouça «sont» (sõ) com nasal, diferente de «est» (é).",
-              "id": "fr-002-e17"
+              "explicacao": "Ouça a nasal «sõ» de «sont».",
+              "id": "fr-002-e40"
             },
             {
               "tipo": "audio-recognition",
@@ -918,8 +1173,32 @@
                 "Il n'est pas content"
               ],
               "gabarito": "Tu n'es pas content",
-              "explicacao": "Ouça o «n'» colado a «es» e o «pas».",
-              "id": "fr-002-e18"
+              "explicacao": "Ouça «n'es pas».",
+              "id": "fr-002-e41"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+              "audio": "Bonjour ! Je suis brésilien et je suis content.",
+              "respostaEsperada": "Bonjour ! Je suis brésilien et je suis content.",
+              "explicacao": "Bom dia! Eu sou brasileiro e estou contente.",
+              "id": "fr-002-e42"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+              "audio": "Elle n'est pas fatiguée. Elle est heureuse !",
+              "respostaEsperada": "Elle n'est pas fatiguée. Elle est heureuse !",
+              "explicacao": "Ela não está cansada. Ela está feliz!",
+              "id": "fr-002-e43"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+              "audio": "Est-ce que tu es prêt ? Oui, je suis prêt.",
+              "respostaEsperada": "Est-ce que tu es prêt ? Oui, je suis prêt.",
+              "explicacao": "Você está pronto? Sim, estou pronto.",
+              "id": "fr-002-e44"
             },
             {
               "tipo": "audio-recognition",
@@ -927,48 +1206,23 @@
               "audio": "Je ne suis pas fatigué",
               "respostaEsperada": "Je ne suis pas fatigué",
               "explicacao": "Escreva: Je ne suis pas fatigué.",
-              "id": "fr-002-e19"
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escreva.",
-              "audio": "Est-ce que tu es content",
-              "respostaEsperada": "Est-ce que tu es content",
-              "explicacao": "Escreva: Est-ce que tu es content.",
-              "id": "fr-002-e20"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "Bonjour ! Je suis Hugo. Et toi ?",
-              "respostaEsperada": "Bonjour ! Je suis Hugo. Et toi ?",
-              "explicacao": "Bom dia! Eu sou o Hugo. E você?",
-              "id": "fr-002-r01",
-              "complemento": true
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escreva.",
-              "audio": "Tu es brésilien",
-              "respostaEsperada": "Tu es brésilien",
-              "explicacao": "Escreva: Tu es brésilien.",
-              "id": "fr-002-e21"
+              "id": "fr-002-e45"
             },
             {
               "tipo": "audio-recognition",
               "enunciado": "Ouça e escreva.",
               "audio": "Elle est française",
               "respostaEsperada": "Elle est française",
-              "explicacao": "Escreva: Elle est française. O feminino termina em «e».",
-              "id": "fr-002-e22"
+              "explicacao": "Escreva: Elle est française.",
+              "id": "fr-002-e46"
             },
             {
               "tipo": "audio-recognition",
               "enunciado": "Ouça e escreva.",
               "audio": "Nous sommes contents",
               "respostaEsperada": "Nous sommes contents",
-              "explicacao": "Escreva: Nous sommes contents. O «s» do plural é mudo, mas se escreve.",
-              "id": "fr-002-e23"
+              "explicacao": "Escreva: Nous sommes contents.",
+              "id": "fr-002-e47"
             },
             {
               "tipo": "multiple-choice",
@@ -980,112 +1234,31 @@
               ],
               "gabarito": "êtes",
               "explicacao": "«Vous êtes».",
-              "id": "fr-002-e24"
+              "id": "fr-002-e48"
             },
             {
               "tipo": "multiple-choice",
-              "enunciado": "Qual frase está correta?",
-              "opcoes": [
-                "Elle est contente.",
-                "Elle est content.",
-                "Elle es contente."
-              ],
-              "gabarito": "Elle est contente.",
-              "explicacao": "Feminino com «e» e «est».",
-              "id": "fr-002-e25"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Quando usar «vous»?",
-              "opcoes": [
-                "com desconhecidos e com mais de uma pessoa",
-                "só com amigos",
-                "só com crianças"
-              ],
-              "gabarito": "com desconhecidos e com mais de uma pessoa",
-              "explicacao": "«Vous» é formal e plural.",
-              "id": "fr-002-e26"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Qual é o feminino de «brésilien»?",
-              "opcoes": [
-                "brésilienne",
-                "brésiliène",
-                "brésilienn"
-              ],
-              "gabarito": "brésilienne",
-              "explicacao": "«-ien» vira «-ienne».",
-              "id": "fr-002-e27"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "Ça va bien, merci. Je suis très contente !",
-              "respostaEsperada": "Ça va bien, merci. Je suis très contente !",
-              "explicacao": "Tudo bem, obrigada. Estou muito contente!",
-              "id": "fr-002-r02",
-              "complemento": true
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Qual é o feminino de «grand»?",
-              "opcoes": [
-                "granda",
-                "grandes",
-                "grande"
-              ],
-              "gabarito": "grande",
-              "explicacao": "O feminino acrescenta «e»: «grande».",
-              "id": "fr-002-e28"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Com «on», qual frase está correta?",
+              "enunciado": "Com «on», qual frase está certa?",
               "opcoes": [
                 "On est contents.",
                 "On sommes contents.",
                 "On êtes contents."
               ],
               "gabarito": "On est contents.",
-              "explicacao": "«On» usa a forma de «il»: «est».",
-              "id": "fr-002-e29"
+              "explicacao": "«On» conjuga com «est».",
+              "id": "fr-002-e49"
             },
             {
               "tipo": "multiple-choice",
-              "enunciado": "Qual é a forma de «être» para «je»?",
-              "opcoes": [
-                "es",
-                "suis",
-                "sont"
-              ],
-              "gabarito": "suis",
-              "explicacao": "«Je suis».",
-              "id": "fr-002-e30"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Qual é a negação correta de «Elle est ici»?",
-              "opcoes": [
-                "Elle ne pas est ici.",
-                "Elle n'est ici pas.",
-                "Elle n'est pas ici."
-              ],
-              "gabarito": "Elle n'est pas ici.",
-              "explicacao": "«Ne» e «pas» envolvem o verbo, e «ne» vira «n'» diante de vogal.",
-              "id": "fr-002-e31"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Um amigo pergunta «Tu es fatigué ?». Qual resposta é correta?",
+              "enunciado": "Um amigo pergunta «Tu es fatigué ?». Qual resposta completa está correta?",
               "opcoes": [
                 "Non, je ne suis pas fatigué.",
                 "Non, tu ne suis pas fatigué.",
                 "Non, je ne pas suis fatigué."
               ],
               "gabarito": "Non, je ne suis pas fatigué.",
-              "explicacao": "Responde-se com «je» e a negação envolve o verbo.",
-              "id": "fr-002-e32"
+              "explicacao": "Sujeito «je», verbo «suis» abraçado por «ne… pas».",
+              "id": "fr-002-e50"
             },
             {
               "tipo": "fill-gap",
@@ -1096,20 +1269,32 @@
                 "jamais"
               ],
               "gabarito": "pas",
-              "explicacao": "A negação é «ne… pas».",
-              "id": "fr-002-e33"
+              "explicacao": "Negação padrão: «ne… pas».",
+              "id": "fr-002-e51"
             },
             {
               "tipo": "fill-gap",
-              "enunciado": "Tu ___ content. (és)",
+              "enunciado": "Nous ___ brésiliens. (somos)",
               "opcoes": [
-                "es",
-                "est",
-                "êtes"
+                "sommes",
+                "êtes",
+                "sont"
               ],
-              "gabarito": "es",
-              "explicacao": "«Tu es».",
-              "id": "fr-002-e34"
+              "gabarito": "sommes",
+              "explicacao": "«Nous sommes».",
+              "id": "fr-002-e52"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Marie est ___. (feliz)",
+              "opcoes": [
+                "heureuse",
+                "heureux",
+                "heureuses"
+              ],
+              "gabarito": "heureuse",
+              "explicacao": "«-eux» vira «-euse» no feminino.",
+              "id": "fr-002-e53"
             },
             {
               "tipo": "fill-gap",
@@ -1121,109 +1306,7 @@
               ],
               "gabarito": "sont",
               "explicacao": "«Ils sont».",
-              "id": "fr-002-e35"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "Bonjour, Lucas ! Tu es fatigué ?",
-              "respostaEsperada": "Bonjour, Lucas ! Tu es fatigué ?",
-              "explicacao": "Bom dia, Lucas! Você está cansado?",
-              "id": "fr-002-r03",
-              "complemento": true
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Il ___ est pas ici. (não)",
-              "opcoes": [
-                "n'",
-                "ne",
-                "na"
-              ],
-              "gabarito": "n'",
-              "explicacao": "Elisão diante de vogal.",
-              "id": "fr-002-e36"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Nous ___ brésiliens. (somos)",
-              "opcoes": [
-                "êtes",
-                "sont",
-                "sommes"
-              ],
-              "gabarito": "sommes",
-              "explicacao": "Com «nous», «être» faz «sommes».",
-              "id": "fr-002-e37"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Madame, vous ___ contente ? (está)",
-              "opcoes": [
-                "êtes",
-                "es",
-                "est"
-              ],
-              "gabarito": "êtes",
-              "explicacao": "Com «vous», «être» faz «êtes».",
-              "id": "fr-002-e38"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Elle est ___ . (pequena)",
-              "opcoes": [
-                "petit",
-                "petite",
-                "petites"
-              ],
-              "gabarito": "petite",
-              "explicacao": "Sujeito feminino singular: acrescenta-se «e»: «petite».",
-              "id": "fr-002-e39"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Elles ___ fatiguées. (estão)",
-              "opcoes": [
-                "est",
-                "êtes",
-                "sont"
-              ],
-              "gabarito": "sont",
-              "explicacao": "Com «elles», «être» faz «sont».",
-              "id": "fr-002-e40"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Il ___ pas brésilien. (não é)",
-              "opcoes": [
-                "n'est",
-                "ne est",
-                "n'es"
-              ],
-              "gabarito": "n'est",
-              "explicacao": "Diante de vogal, «ne» vira «n'»: «il n'est pas».",
-              "id": "fr-002-e41"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Marie est ___ . (feliz)",
-              "opcoes": [
-                "heureux",
-                "heureuse",
-                "heureuses"
-              ],
-              "gabarito": "heureuse",
-              "explicacao": "Os adjetivos em «-eux» fazem o feminino em «-euse».",
-              "id": "fr-002-e42"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "Non, elle n'est pas ici. Elle est à Paris.",
-              "respostaEsperada": "Non, elle n'est pas ici. Elle est à Paris.",
-              "explicacao": "Não, ela não está aqui. Está em Paris.",
-              "id": "fr-002-r04",
-              "complemento": true
+              "id": "fr-002-e54"
             },
             {
               "tipo": "sentence-ordering",
@@ -1235,26 +1318,12 @@
                 "fatiguée"
               ],
               "gabarito": "Elle n'est pas fatiguée.",
-              "explicacao": "«Ne… pas» envolve o verbo.",
-              "id": "fr-002-e43"
+              "explicacao": "«ne… pas» abraça o verbo com elisão.",
+              "id": "fr-002-e55"
             },
             {
               "tipo": "sentence-ordering",
-              "enunciado": "Ordene: «Est-ce que tu es content ?»",
-              "opcoes": [
-                "Est-ce",
-                "que",
-                "tu",
-                "es",
-                "content"
-              ],
-              "gabarito": "Est-ce que tu es content",
-              "explicacao": "«Est-ce que» mais a frase afirmativa.",
-              "id": "fr-002-e44"
-            },
-            {
-              "tipo": "sentence-ordering",
-              "enunciado": "Ordene: «A senhora é francesa, madame.»",
+              "enunciado": "Ordene: «Vous êtes française, madame.»",
               "opcoes": [
                 "Vous",
                 "êtes",
@@ -1262,54 +1331,33 @@
                 "madame"
               ],
               "gabarito": "Vous êtes française, madame.",
-              "explicacao": "«Vous êtes» e o adjetivo no feminino, porque a pessoa é uma mulher.",
-              "id": "fr-002-e45"
-            },
-            {
-              "tipo": "sentence-ordering",
-              "enunciado": "Ordene: «Eles não estão cansados.»",
-              "opcoes": [
-                "Ils",
-                "ne",
-                "sont",
-                "pas",
-                "fatigués"
-              ],
-              "gabarito": "Ils ne sont pas fatigués.",
-              "explicacao": "«Ne… pas» envolve «sont».",
-              "id": "fr-002-e46"
+              "explicacao": "«Vous êtes» com adjetivo no feminino para madame.",
+              "id": "fr-002-e56"
             },
             {
               "tipo": "producao",
-              "enunciado": "Escreva em francês: Eu sou brasileiro. Ela não está cansada. Você é feliz?",
+              "enunciado": "Escreva em francês: Eu sou brasileiro. Ela não está cansada. Você está feliz?",
               "respostaEsperada": "Je suis brésilien. Elle n'est pas fatiguée. Tu es heureux ?",
-              "id": "fr-002-e47"
+              "id": "fr-002-e57"
             },
             {
               "tipo": "producao",
-              "enunciado": "Escreva em francês: Nós somos amigos. Ele não está cansado.",
-              "respostaEsperada": "Nous sommes amis. Il n'est pas fatigué.",
-              "id": "fr-002-e48"
-            },
-            {
-              "tipo": "producao",
-              "enunciado": "Escreva em francês: Eles são pequenos. Ela é brasileira.",
-              "respostaEsperada": "Ils sont petits. Elle est brésilienne.",
-              "id": "fr-002-e49"
-            },
-            {
-              "tipo": "producao",
-              "enunciado": "Escreva em francês: Eu sou a Emma. Eu sou brasileira e estou contente.",
-              "respostaEsperada": "Je suis Emma. Je suis brésilienne et je suis contente.",
-              "id": "fr-002-e50"
+              "enunciado": "Escreva em francês: Nós somos amigos. Eles são franceses.",
+              "respostaEsperada": "Nous sommes amis. Ils sont français.",
+              "id": "fr-002-e58"
             }
           ]
         },
         {
           "tipo": "producao",
-          "min": 3,
-          "enunciado": "Apresente, em voz alta, dois amigos imaginários: um francês e uma brasileira, com como eles estão. Use pelo menos uma frase negativa.",
+          "min": 5,
+          "enunciado": "Apresente em voz alta dois amigos imaginários (um homem e uma mulher), dizendo nacionalidade, estado de espírito e pelo menos uma frase negativa.",
           "exemplo": "Il est français. Il est content. Elle est brésilienne. Elle n'est pas fatiguée."
+        },
+        {
+          "tipo": "revisao",
+          "min": 3,
+          "enunciado": "Conquista das Aulas 1 e 2: você já cumprimenta, soletra em francês, pronuncia «ü, ö» e nasais, conjuga «être», concorda adjetivos e faz negativas e perguntas. Próxima aula: apresentações, países, números e idade."
         }
       ]
     }

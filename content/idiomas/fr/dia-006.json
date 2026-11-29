@@ -21,7 +21,7 @@
     "blocos": [
       {
         "tipo": "palavras",
-        "min": 5,
+        "min": 4,
         "itens": [
           {
             "ru": "content / contente",
@@ -83,10 +83,10 @@
       },
       {
         "tipo": "gramatica",
-        "min": 11,
+        "min": 6,
         "titulo": "O adjetivo concorda em gênero e número",
-        "explicacao": "Ouça primeiro: «petit» e «petite». A diferença é a última letra. PASSO 1: em francês o adjetivo concorda com o sujeito. Se a pessoa é uma mulher, o adjetivo vai para o feminino. Em geral, acrescenta-se «e». «Content» vira «contente». «Petit» vira «petite». PASSO 2: o «e» muda o som. Quando ele aparece, a consoante final passa a soar. «Petit» soa «peti». «Petite» soa «petit». É esse som que mostra o feminino na fala. PASSO 3: adjetivos que já terminam em «e» não mudam: «triste», «jeune», «rouge». PASSO 4: algumas terminações mudam mais. «Brésilien» vira «brésilienne». «Heureux» vira «heureuse». PASSO 5: no plural, acrescenta-se «s», que não se pronuncia. «Petit» vira «petits», mas os dois soam «peti». Se já termina em «s», fica igual: «français», «français». PASSO 6: com «on», o adjetivo pode ir para o plural: «On est contents».",
-        "comparacao": "em português também concordamos o adjetivo: «cansado» e «cansada». Mas, em francês, o final muda o som de uma maneira que o português não tem: o «e» do feminino faz a consoante final soar, e o «s» do plural fica mudo.",
+        "explicacao": "PASSO 1: se a pessoa é mulher, acrescenta-se «e» («content → contente», «petit → petite»). PASSO 2: o «e» final faz a consoante anterior soar na fala: «petit» (peti) × «petite» (petit); «français» (frãsé) × «française» (frãséz). PASSO 3: adjetivos que já terminam em «e» não mudam («triste»). PASSO 4: padrões especiais: «-ien → -ienne» («brésilien → brésilienne») e «-eux → -euse» («heureux → heureuse»). PASSO 5: no plural acrescenta-se «s», mas o «s» final não se pronuncia («petit» e «petits» soam igual).",
+        "comparacao": "como o português, o francês concorda gênero e número, mas com um efeito sonoro curioso: o «e» do feminino faz a consoante final aparecer na pronúncia, enquanto o «s» do plural continua mudo.",
         "exemplos": [
           {
             "ru": "Il est petit.",
@@ -164,14 +164,15 @@
           {
             "errado": "dizer o «s» final de «petits»",
             "certo": "peti (o «s» do plural é mudo)",
-            "motivo": "O «s» do plural não soa."
+            "motivo": "O «s» do plural não soa.",
+            "audio": "petits"
           }
         ],
         "tag": "Adjetivos e possessivos"
       },
       {
         "tipo": "texto",
-        "min": 5,
+        "min": 4,
         "titulo": "Deux amis / Dois amigos",
         "ru": "Voici Léa et Hugo. Léa est brésilienne. Elle est grande et très contente. Hugo est français. Il est petit et un peu fatigué. Léa et Hugo sont amis. Ils sont à Paris. Léa n'est pas fatiguée. Elle est heureuse ! Hugo n'est pas triste. Il est content aussi.",
         "pt": "Aqui estão a Léa e o Hugo. Léa é brasileira. Ela é alta e está muito contente. Hugo é francês. Ele é baixo e está um pouco cansado. Léa e Hugo são amigos. Eles estão em Paris. Léa não está cansada. Ela está feliz! Hugo não está triste. Ele também está contente.",
@@ -192,7 +193,7 @@
       },
       {
         "tipo": "exercicios",
-        "min": 3,
+        "min": 10,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -204,8 +205,8 @@
               "Ils sont petits"
             ],
             "gabarito": "Elle est petite",
-            "explicacao": "Ouça o final: «petite» tem o «t» audível; «petit» não.",
-            "id": "fr-002-e01"
+            "explicacao": "Ouça o «t» final audível em «petite», marcando o feminino.",
+            "id": "fr-002-e13"
           },
           {
             "tipo": "audio-recognition",
@@ -217,57 +218,136 @@
               "Ils sont français"
             ],
             "gabarito": "Il est français",
-            "explicacao": "Em «française», o «z» final soa. Em «français», não.",
-            "id": "fr-002-e02"
+            "explicacao": "Sem «e» feminino, o «s» final fica mudo.",
+            "id": "fr-002-e14"
           },
           {
-            "tipo": "fill-gap",
-            "enunciado": "Elle est ___ . (cansada)",
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Elle est heureuse.",
             "opcoes": [
-              "fatiguée",
-              "fatigué",
-              "fatigués"
+              "Elle est heureuse.",
+              "Il est petit.",
+              "Elles sont contentes."
             ],
-            "gabarito": "fatiguée",
-            "explicacao": "Sujeito feminino singular: acrescenta-se «e».",
-            "id": "fr-002-e03"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Il est ___ . (brasileiro)",
-            "opcoes": [
-              "brésilien",
-              "brésilienne",
-              "brésiliens"
-            ],
-            "gabarito": "brésilien",
-            "explicacao": "Sujeito masculino singular: forma base.",
-            "id": "fr-002-e04"
+            "gabarito": "Elle est heureuse.",
+            "explicacao": "«Heureuse» tem o final sonoro em «z» do feminino.",
+            "id": "fr-002-e15"
           },
           {
             "tipo": "multiple-choice",
-            "enunciado": "Qual adjetivo não muda no feminino?",
+            "enunciado": "Qual adjetivo não muda do masculino para o feminino no singular?",
             "opcoes": [
               "triste",
               "petit",
               "content"
             ],
             "gabarito": "triste",
-            "explicacao": "Os adjetivos que já terminam em «e» não mudam.",
-            "id": "fr-002-e05"
+            "explicacao": "Adjetivos terminados em «e» mudo servem para ambos os gêneros.",
+            "id": "fr-002-e16"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual é o feminino de «brésilien»?",
+            "opcoes": [
+              "brésilienne",
+              "brésiliena",
+              "brésiliène"
+            ],
+            "gabarito": "brésilienne",
+            "explicacao": "Adjetivos em «-ien» dobram o «n» e ganham «e»: «brésilienne».",
+            "id": "fr-002-e17"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual é o feminino de «heureux» (feliz)?",
+            "opcoes": [
+              "heureuse",
+              "heureuxa",
+              "heureux"
+            ],
+            "gabarito": "heureuse",
+            "explicacao": "Adjetivos em «-eux» fazem o feminino em «-euse».",
+            "id": "fr-002-e18"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Na fala, qual é a diferença entre «petit» e «petits»?",
+            "opcoes": [
+              "Soam exatamente iguais; o «s» do plural é mudo",
+              "«Petits» ganha «s» forte",
+              "«Petit» termina em «t» audível"
+            ],
+            "gabarito": "Soam exatamente iguais; o «s» do plural é mudo",
+            "explicacao": "Só o feminino «petite» faz o «t» soar.",
+            "id": "fr-002-e19"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Elle est ___. (cansada)",
+            "opcoes": [
+              "fatiguée",
+              "fatigué",
+              "fatigués"
+            ],
+            "gabarito": "fatiguée",
+            "explicacao": "Feminino singular acrescenta «e».",
+            "id": "fr-002-e20"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Il est ___. (brasileiro)",
+            "opcoes": [
+              "brésilien",
+              "brésilienne",
+              "brésiliens"
+            ],
+            "gabarito": "brésilien",
+            "explicacao": "Masculino singular: forma base.",
+            "id": "fr-002-e21"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Marie est ___. (contente)",
+            "opcoes": [
+              "contente",
+              "content",
+              "contents"
+            ],
+            "gabarito": "contente",
+            "explicacao": "Com «Marie», acrescenta-se «e» e o «t» passa a soar.",
+            "id": "fr-002-e22"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «Ela é brasileira.»",
+            "opcoes": [
+              "Elle",
+              "est",
+              "brésilienne."
+            ],
+            "gabarito": "Elle est brésilienne.",
+            "explicacao": "Sujeito feminino + verbo + nacionalidade no feminino.",
+            "id": "fr-002-e23"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva 2 frases comparando um amigo e uma amiga com «grand/grande» ou «brésilien/brésilienne».",
+            "respostaEsperada": "Il est grand. Elle est brésilienne.",
+            "id": "fr-002-e24"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 3,
-        "enunciado": "Diga seis frases descrevendo você, um amigo e uma amiga: «Je suis…», «Il est…», «Elle est…», com os adjetivos da aula.",
+        "enunciado": "Diga 4 frases em voz alta descrevendo você, um amigo e uma amiga («Je suis… Il est… Elle est…») reparando na diferença de som do feminino.",
         "exemplo": "Je suis brésilien. Il est petit. Elle est contente."
       },
       {
         "tipo": "revisao",
         "min": 3,
-        "enunciado": "Conjugue «être» de memória, em voz alta, com os seis pronomes: je, tu, il/elle, nous, vous, ils/elles."
+        "enunciado": "Diga sem olhar o feminino de «content, petit, français, brésilien, heureux, triste»."
       }
     ]
   },
