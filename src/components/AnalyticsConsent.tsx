@@ -2,7 +2,7 @@ import {useCallback,useEffect,useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {LOCALE} from '../i18n';
 import {analytics,rotaAnalytics,EVENTO_CONSENTIMENTO,type AnalyticsChoice} from '../lib/analytics';
-import {metaPixel} from '../lib/metaPixel';
+import {metaPixel, rotaSeguraParaPixel} from '../lib/metaPixel';
 import {tiktokPixel} from '../lib/tiktokPixel';
 import {clarity} from '../lib/clarity';
 import {ctaDoAlvo,registrarCta} from '../lib/cta';
@@ -28,7 +28,7 @@ export function AnalyticsConsent(){
  // O evento do PostHog continua dependendo do consentimento; o contador do servidor não guarda quem clicou.
  useEffect(()=>{const aoClicar=(e:MouseEvent)=>{const cta=ctaDoAlvo(e.target);if(cta)registrarCta(cta);};document.addEventListener('click',aoClicar,true);return()=>document.removeEventListener('click',aoClicar,true);},[]);
  useEffect(()=>{if(APK)return;if(choice==='yes')clarity.permitir();else if(choice==='no')clarity.recusar();},[choice]);
- useEffect(()=>{if(!APK&&adChoice==='yes'){metaPixel.pageView();tiktokPixel.pageView();}},[pathname,search,adChoice]);
+ useEffect(()=>{if(!APK&&adChoice==='yes'){metaPixel.pageView();tiktokPixel.pageView();try{if(rotaSeguraParaPixel(pathname,search)&&sessionStorage.getItem('linvuu:reg-pendente')==='1'){sessionStorage.removeItem('linvuu:reg-pendente');metaPixel.completeRegistration();tiktokPixel.completeRegistration();}}catch{/* ok */}}},[pathname,search,adChoice]);
  const medir=useCallback((el:HTMLElement|null)=>{const raiz=document.documentElement;if(!el||APK){raiz.style.removeProperty('--lv-consent-h');return;}const ro=new ResizeObserver(()=>raiz.style.setProperty('--lv-consent-h',`${Math.ceil(el.getBoundingClientRect().height)+16}px`));ro.observe(el);},[]);
  useEffect(()=>()=>{document.documentElement.style.removeProperty('--lv-consent-h');},[]);
  // Foco do teclado nunca fica atrás do aviso (WCAG 2.4.11): se cair embaixo dele, a página rola até aparecer.

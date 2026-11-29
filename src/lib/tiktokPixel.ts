@@ -48,7 +48,9 @@ export function criarTikTokPixel(store: Store, runtime: () => { win: PixelWindow
     const key = r.path + r.search; if (lastPage === key) return; const q = tracker(); if (!q) return; q.page(); lastPage = key;
   }
   function checkout() { tracker()?.track('InitiateCheckout'); }
-  return { choose, pageView, checkout };
+  function lead() { tracker()?.track('SubmitForm'); }
+  function completeRegistration() { tracker()?.track('CompleteRegistration'); }
+  return { choose, pageView, checkout, lead, completeRegistration };
 }
 const storage: Store = { getItem: k => localStorage.getItem(k), setItem: (k,v) => localStorage.setItem(k,v) };
 export const tiktokPixel = criarTikTokPixel(storage, () => typeof window === 'undefined' || typeof document === 'undefined' ? null : { win: window as PixelWindow, doc: document, path: window.location.pathname, search: window.location.search });

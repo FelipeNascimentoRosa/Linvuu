@@ -63,7 +63,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const r = APK
         ? await m.signInWithCredential(auth, m.GoogleAuthProvider.credential(await (await import('../plataforma/apk/googleNativo')).idTokenGoogle()))
         : await m.signInWithPopup(auth, new m.GoogleAuthProvider());
-      if (m.getAdditionalUserInfo(r)?.isNewUser) void analytics.capture('signup_completed', { page: 'signup' });
+      if (m.getAdditionalUserInfo(r)?.isNewUser) {
+        void analytics.capture('signup_completed', { page: 'signup' });
+        try { sessionStorage.setItem('linvuu:reg-pendente', '1'); } catch { /* ok */ }
+      }
     },
     entrarComEmail: async (email, senha) => {
       const { auth, m } = await carregarAuth();
@@ -82,6 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       setUsuario(paraUsuario(cred.user));
       void analytics.capture('signup_completed', { page: 'signup' });
+      try { sessionStorage.setItem('linvuu:reg-pendente', '1'); } catch { /* ok */ }
       // Em segundo plano: se o Firestore demorar ou recusar, a conta já está criada e o perfil é refeito no próximo login.
       void garantirPerfil(cred.user.uid, paraUsuario(cred.user).nome, cred.user.email ?? email.trim())
         .finally(() => { criandoConta.current = false; });

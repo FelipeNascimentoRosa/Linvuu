@@ -10,7 +10,10 @@ import { textos } from '../lib/textos';
 import { chaveSessao, lerSessao, salvarSessao } from '../lib/progresso';
 import { somErro } from '../lib/sons';
 import { useAuth } from '../lib/AuthContext';
+import { analytics } from '../lib/analytics';
+import { APK } from '../plataforma';
 import { concluirDia } from './AreaAluno';
+import { Newsletter } from './Newsletter';
 /** Onde o bloco está: idioma, aula, sessão ("S3") e posição do bloco (a partir de 1). */
 type PontoDoBloco = { idioma: string; aula: number; sessao: string; bloco: number };
 import { LOCALE, dicionario } from '../i18n';
@@ -38,6 +41,7 @@ function Audio({ texto, idioma, rotulo }: { texto: string; idioma: string; rotul
     if (estado === 'tocando' || estado === 'carregando') { pedido.current++; parar(); setEstado('parado'); return; }
     const meu = ++pedido.current;
     setEstado('carregando');
+    void analytics.capture('audio_played', { study_language: idioma });
     const r = await falar(texto, idioma, () => { if (vivo.current && meu === pedido.current) setEstado('tocando'); });
     if (!vivo.current || meu !== pedido.current) return;
     if (r === 'erro') { setEstado('erro'); window.setTimeout(() => { if (vivo.current && meu === pedido.current) setEstado('parado'); }, 4000); } else setEstado('parado');
@@ -411,6 +415,28 @@ export function Sessao({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
       </div>
       {idx === total - 1 && (completa || proximo) && (
         <p className="concluida" role="status">{completa && (msgFim ?? T.concluidaNav)} {proximo && <Link to={proximo} className="btn btn-primary concluida-prox">{T.proxSessao}</Link>}</p>
+      )}
+      {!APK && idx === total - 1 && (dia === 4 || dia === 8) && (
+        <aside className="sessao-captura" aria-labelledby="sessao-captura-t">
+          <h3 id="sessao-captura-t">
+            {LOCALE.codigo === 'pt-BR'
+              ? (dia === 4 ? 'Gostou da aula 1? Receba o resumo e o plano de estudo por e-mail.' : 'Você concluiu as 2 aulas grátis.')
+              : (dia === 4 ? 'Finished lesson 1? Get the lesson summary and study plan by e-mail.' : 'You completed the 2 free lessons.')}
+          </h3>
+          <p className="sessao-captura-sub">
+            {LOCALE.codigo === 'pt-BR'
+              ? (dia === 4 ? 'Enviamos as regras principais da aula e um lembrete para você continuar no seu ritmo.' : 'Receba o resumo das aulas grátis por e-mail ou veja os planos para liberar todo o curso.')
+              : (dia === 4 ? 'Get the key grammar takeaways and a simple study plan to keep going at your pace.' : 'Get the free lessons summary by e-mail or compare plans to unlock the full course.')}
+          </p>
+          <Newsletter origem={dia === 4 ? 'fim-aula-1' : 'fim-aula-2'} />
+          {dia === 8 && (
+            <p className="sessao-captura-cta">
+              <Link to="/assinatura" className="btn btn-ghost" data-cta="sessao_ver_planos">
+                {LOCALE.codigo === 'pt-BR' ? 'Ver planos e preços' : 'See plans and pricing'}
+              </Link>
+            </p>
+          )}
+        </aside>
       )}
     </div>
   );
