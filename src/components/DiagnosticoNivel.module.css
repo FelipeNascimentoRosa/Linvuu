@@ -1,0 +1,41 @@
+/* Estilos do diagnóstico de 90s (CSS Module: somente var(), validado por validar:design). */
+.faixa{margin:20px 0 24px;padding:18px 22px;border:1px solid var(--site-borda-cartao);border-radius:var(--site-r-card);background:var(--home-marfim-forte);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px}
+.faixaTexto{display:grid;gap:4px;max-width:62ch}
+.faixaTexto strong{font-family:var(--font-display);font-size:20px;color:var(--verde-floresta)}
+.faixaTexto p{margin:0;font-size:15px;line-height:1.5;color:var(--site-texto-secundario)}
+.abrirBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:var(--r-pill);border:1px solid var(--verde-floresta);background:var(--verde-floresta);color:var(--papel-luz);font-size:15px;font-weight:700;cursor:pointer;transition:background-color var(--dur-1) var(--ease)}
+.abrirBtn:hover{background:var(--site-acao-hover)}
+.abrirBtn:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+
+.modal{margin:auto;padding:0;width:min(620px,calc(100vw - 24px));max-height:90vh;border:1px solid var(--site-borda-cartao);border-radius:var(--site-r-card);background:var(--site-cartao);color:var(--grafite);box-shadow:var(--sombra-flutuante)}
+.modal::backdrop{background:rgba(29,31,28,.55)}
+.corpo{padding:24px;display:grid;gap:16px}
+.topo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--site-divisor);padding-bottom:12px}
+.topo h2{margin:0;font-family:var(--font-display);font-size:24px;line-height:1.2;color:var(--verde-floresta)}
+.passoInfo{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--site-texto-secundario)}
+.fechar{min-width:44px;min-height:44px;padding:0 12px;border-radius:var(--r-pill);border:1px solid var(--site-borda-controle);background:var(--home-marfim-forte);color:var(--grafite);font-size:16px;font-weight:700;cursor:pointer}
+.fechar:hover{background:var(--papel-escuro)}
+
+.pergunta{margin:0;font-size:17px;font-weight:700;line-height:1.4;color:var(--grafite)}
+.grade{display:grid;gap:10px}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.opcao{min-height:48px;padding:12px 16px;border-radius:var(--site-r-control);border:1px solid var(--site-borda-controle);background:var(--papel-claro);color:var(--grafite);font-size:15px;font-weight:500;text-align:left;cursor:pointer;transition:background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
+.opcao:hover{background:var(--home-marfim-forte);border-color:var(--verde-floresta)}
+.opcao[aria-pressed="true"]{background:var(--home-azul-claro);border-color:var(--verde-floresta);color:var(--home-azul-texto);font-weight:700}
+.opcao:focus-visible,.fechar:focus-visible,.audioBtn:focus-visible,.ctaFinal:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+
+.audioLinha{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.audioBtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--site-borda-controle);background:var(--home-azul-claro);color:var(--home-azul-texto);font-size:14px;font-weight:700;cursor:pointer}
+.audioBtn:hover:not(:disabled){background:var(--home-azul-hover)}
+
+.resultado{display:grid;gap:14px}
+.badgeNivel{padding:14px 16px;border-radius:var(--site-r-control);background:var(--site-superficie-verde);color:var(--grafite);display:grid;gap:4px}
+.badgeNivel strong{font-size:17px;color:var(--verde-floresta)}
+.badgeNivel p{margin:0;font-size:14px;line-height:1.5}
+.habitos{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.5;color:var(--grafite)}
+.acoesFim{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.ctaFinal{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r-pill);background:var(--verde-floresta);color:var(--papel-luz);font-size:16px;font-weight:700;text-decoration:none}
+.ctaFinal:hover{background:var(--site-acao-hover)}
+.reiniciar{min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--link);font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
+.captura{padding-top:14px;border-top:1px solid var(--site-divisor);display:grid;gap:8px}
+.captura p{margin:0;font-size:14px;line-height:1.5;color:var(--site-texto-secundario)}

@@ -8,6 +8,7 @@ import { LOCALE, LOCALES, useT } from '../i18n';
 import { gratis } from '../config/planos';
 import { PerguntasCurso } from '../components/PerguntasCurso';
 import { CartaoRevisaoSite } from '../components/CartaoRevisaoSite';
+import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
 import { pontoDeRetomada, useDiasFeitos } from '../lib/retomar';
 import NaoEncontrada from './NaoEncontrada';
 import CursoBr from './CursoBr';
@@ -87,6 +88,7 @@ export default function Curso() {
         </figure>}
       </header>
 
+      {website && <DiagnosticoNivel idiomaInicial={curso.id} />}
       {website && (
         <section className="curso-diferencial" aria-labelledby="curso-dif-title">
           <h2 id="curso-dif-title">{LOCALE.codigo === 'pt-BR' ? 'O que explicamos e outros cursos costumam pular' : 'What this course explains that apps skip'}</h2>
