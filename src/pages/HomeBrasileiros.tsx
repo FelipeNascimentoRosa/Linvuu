@@ -16,6 +16,7 @@ import { CURSOS_ATIVOS, cursoComExplicacaoNoSite, coberturaNoSite } from '../lib
 const CATALOGO = { 'pt-BR': ['en', 'es', 'de', 'fr', 'it', 'ru'], en: ['br', 'es', 'de', 'fr', 'ru'] } as const;
 import './home-brasileiros.css';
 import { Avaliacoes } from '../components/Avaliacoes';
+import { ComparadorFraseViva } from '../components/ComparadorFraseViva';
 
 const TODOS = [
   { id: 'en', nome: 'Inglês', oi: 'Hello', frase: 'Hello. A coffee, please.', lang: 'en' },
@@ -216,6 +217,7 @@ export default function HomeBrasileiros() {
       <div className="br-why-grid">
         {V.contraste.map((c, i) => <article key={c.t} data-tom={['vermelho', 'ocre', 'verde'][i]}><h3>{c.t}</h3><p>{c.d}</p></article>)}
       </div>
+      <ComparadorFraseViva idioma={idioma.id} />
       <div className="br-comp-wrap" role="region" tabIndex={0} aria-labelledby="br-comp-title">
         <h3 id="br-comp-title" className="br-comp-title">{V.comparacaoTitulo}</h3>
         <table className="br-comp">
