@@ -1,4 +1,5 @@
 import { analytics } from './analytics';
+import { registrarSessaoSemana } from './metaSemanal';
 // Progresso local por usuário. A sincronização dos dias com o servidor fica em progressoConta.ts.
 const CHAVE = 'linvuu:progresso:v1';
 let usuarioAtual: string | null = null;
@@ -38,6 +39,7 @@ export const marcarDia = (idioma: string, dia: number, feito: boolean, registrar
     if (feito) s.add(k); else s.delete(k);
     localStorage.setItem(chaveLocal(CHAVE_DIAS), JSON.stringify([...s]));
     if(feito&&!jaFeito&&registrar)void analytics.capture('lesson_completed',{study_language:idioma,lesson:dia});
+    if(feito&&!jaFeito)registrarSessaoSemana(idioma,dia);
     if (registrar && usuarioAtual) registrarPendenciaDia(idioma, dia, feito);
     window.dispatchEvent(new Event('linvuu:dias'));
   } catch { /* navegador sem armazenamento */ }
