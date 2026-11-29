@@ -34,8 +34,8 @@ export function AreaAluno({ idioma, nome, dia, children }: { idioma: string; nom
   const grupos = gruposDoCurso(idioma);
   const total = stats?.total ?? 0;
   const [concluidos, setConcluidos] = useState<number[]>([]);
-  // No celular ou nas aulas grátis de visitante (Dia 1–8), a trilha começa recolhida para focar 100% na aula.
-  const [recolhida, setRecolhida] = useState(() => typeof window !== 'undefined' && (window.innerWidth <= 900 || (dia <= 8 && !usuario)));
+  // No celular a trilha começa recolhida, para a aula aparecer primeiro.
+  const [recolhida, setRecolhida] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 900);
   const [busca, setBusca] = useState('');
   const [abertos, setAbertos] = useState<Record<number, boolean>>({});
   const [tema, setTema] = useState<Tema>(lerTema);
