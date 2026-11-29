@@ -12,11 +12,16 @@ import { Traco } from './Traco';
 import { LOCALE } from '../i18n';
 
 export type Tema = 'claro' | 'escuro';
+export type Fonte = 'padrao' | 'maior' | 'grande';
 /** Na trilha, o título da aula já aparece no grupo: a sessão não precisa repeti-lo. */
 const semPrefixo = (titulo: string, prefixo?: string) => (prefixo && titulo.startsWith(`${prefixo}: `) ? titulo.slice(prefixo.length + 2) : titulo);
 const CHAVE_TEMA = 'linvuu:tema-aluno';
+const CHAVE_FONTE = 'linvuu:fonte-aluno';
 const lerTema = (): Tema => {
   try { return localStorage.getItem(CHAVE_TEMA) === 'escuro' ? 'escuro' : 'claro'; } catch { return 'claro'; }
+};
+const lerFonte = (): Fonte => {
+  try { const v = localStorage.getItem(CHAVE_FONTE); return v === 'maior' || v === 'grande' ? v : 'padrao'; } catch { return 'padrao'; }
 };
 
 /** Trilha lateral da área do aluno: saudação, progresso, aulas recolhíveis, busca, tema e atalho para a gramática. */
@@ -33,6 +38,7 @@ export function AreaAluno({ idioma, nome, dia, children }: { idioma: string; nom
   const [busca, setBusca] = useState('');
   const [abertos, setAbertos] = useState<Record<number, boolean>>({});
   const [tema, setTema] = useState<Tema>(lerTema);
+  const [fonte, setFonte] = useState<Fonte>(lerFonte);
   const [avisoTema, setAvisoTema] = useState('');
   // O tema da aula vale para a página inteira (cabeçalho e barra do topo), não só para a área do aluno.
   useEffect(() => {
@@ -82,6 +88,14 @@ export function AreaAluno({ idioma, nome, dia, children }: { idioma: string; nom
     somClique();
   };
 
+  const escolherFonte = (f: Fonte) => {
+    setFonte(f);
+    const rotulo = LOCALE.codigo === 'en' ? (f === 'grande' ? 'Large text' : f === 'maior' ? 'Larger text' : 'Default text') : (f === 'grande' ? 'Texto grande' : f === 'maior' ? 'Texto maior' : 'Texto padrão');
+    setAvisoTema(rotulo);
+    try { localStorage.setItem(CHAVE_FONTE, f); } catch { /* sem armazenamento */ }
+    somClique();
+  };
+
   const alternarSons = () => {
     const novo = !sons;
     definirSons(novo);
@@ -118,7 +132,7 @@ export function AreaAluno({ idioma, nome, dia, children }: { idioma: string; nom
   };
 
   return (
-    <div className="area-aluno" data-recolhida={recolhida || undefined} data-tema={tema}>
+    <div className="area-aluno" data-recolhida={recolhida || undefined} data-tema={tema} data-fonte={fonte}>
       <p className="sr-only" role="status" aria-live="polite">{avisoTema}</p>
       <aside className="aa-lateral" aria-label={T.trilhaAluno}>
         <div className="aa-topo">
@@ -147,6 +161,11 @@ export function AreaAluno({ idioma, nome, dia, children }: { idioma: string; nom
               <div className="aa-tema" role="group" aria-label={T.tema} data-ativo={tema}>
                 <button type="button" aria-pressed={tema === 'claro'} onClick={() => escolherTema('claro')}><svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></svg>{T.claro}</button>
                 <button type="button" aria-pressed={tema === 'escuro'} onClick={() => escolherTema('escuro')}><svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14A8.8 8.8 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z" /></svg>{T.escuro}</button>
+              </div>
+              <div className="aa-fonte" role="group" aria-label={LOCALE.codigo === 'en' ? 'Text size' : 'Tamanho do texto'}>
+                <button type="button" aria-pressed={fonte === 'padrao'} aria-label={LOCALE.codigo === 'en' ? 'Default text size' : 'Tamanho de texto padrão'} onClick={() => escolherFonte('padrao')}>A</button>
+                <button type="button" aria-pressed={fonte === 'maior'} aria-label={LOCALE.codigo === 'en' ? 'Larger text size' : 'Texto maior'} onClick={() => escolherFonte('maior')}>A+</button>
+                <button type="button" aria-pressed={fonte === 'grande'} aria-label={LOCALE.codigo === 'en' ? 'Largest text size' : 'Texto grande'} onClick={() => escolherFonte('grande')}>A++</button>
               </div>
               <button type="button" className="aa-sons" aria-pressed={sons} onClick={alternarSons}>{T.sonsRotulo}: {sons ? T.sonsLig : T.sonsDesl}</button>
               {temGramatica && <Link className="aa-gramatica" to={`/gramatica/${idioma}`}>{T.gramaticaDo(nome)}</Link>}

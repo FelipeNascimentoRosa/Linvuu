@@ -108,6 +108,15 @@
 .br-why-grid h3{margin:0;font-size:24px;line-height:1.2;color:var(--br-green)}
 .br-why-grid p{margin:0;font-size:16px;line-height:1.55}
 .br-why-grid .br-text-link{margin-top:auto}
+.br-comp-wrap{margin-top:40px;background:var(--home-marfim-forte);border:1px solid var(--site-borda-cartao);border-radius:var(--site-r-card);padding:24px;overflow-x:auto}
+.br-comp-wrap:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+.br-comp-title{margin:0 0 16px;font-size:clamp(20px,2.2vw,26px);color:var(--verde-floresta)}
+.br-comp{width:100%;border-collapse:collapse;min-width:560px;font-size:15px;line-height:1.55}
+.br-comp th,.br-comp td{padding:12px 14px;border-top:1px solid var(--site-borda-cartao);text-align:left;vertical-align:top}
+.br-comp thead th{border-top:0;font-weight:700;color:var(--verde-floresta);font-size:14px}
+.br-comp tbody th{font-weight:700;color:var(--grafite);width:26%}
+.br-comp td{color:var(--site-texto-secundario);width:37%}
+.br-comp td.br-comp-linvuu{color:var(--grafite);background:var(--home-azul-claro);font-weight:600}
 .br-current a{display:inline-flex;align-items:center;min-height:44px}
 /* .com — faixa «In translation» (lote I1): cursos ainda parciais em inglês, com a contagem real, abaixo da grade dos completos. */
 .br-traducao{margin-top:24px;padding:20px 24px;border-radius:var(--site-r-card);background:var(--papel-escuro);color:var(--grafite)}

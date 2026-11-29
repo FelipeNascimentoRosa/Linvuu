@@ -87,6 +87,26 @@ export default function Curso() {
         </figure>}
       </header>
 
+      {website && (
+        <section className="curso-diferencial" aria-labelledby="curso-dif-title">
+          <h2 id="curso-dif-title">{LOCALE.codigo === 'pt-BR' ? 'O que explicamos e outros cursos costumam pular' : 'What this course explains that apps skip'}</h2>
+          <div className="curso-dif-grid">
+            <div>
+              <h3>{LOCALE.codigo === 'pt-BR' ? 'Explicação a partir da sua língua' : 'Contrastive rules in plain English'}</h3>
+              <p>{LOCALE.codigo === 'pt-BR' ? `Em vez de decorar frases soltas, você entende por que ${curso.nome.toLowerCase()} muda de ordem ou som perto do português e vê os erros comuns antes de repeti-los.` : `Every grammar block compares ${curso.nome} directly with English habits and highlights common traps clearly.`}</p>
+            </div>
+            <div>
+              <h3>{LOCALE.codigo === 'pt-BR' ? 'Uso real no trabalho e em viagens' : 'Real-world reading, work, and travel'}</h3>
+              <p>{LOCALE.codigo === 'pt-BR' ? 'Diálogos práticos, áudio claro em cada frase e revisão espaçada para você responder com segurança em reuniões, viagens e estudos sem depender de tradutor.' : 'Practical dialogues, sentence-level audio, and FSRS spaced review to help you communicate and read independently.'}</p>
+            </div>
+            <div>
+              <h3>{LOCALE.codigo === 'pt-BR' ? '2 aulas completas grátis' : '2 full free lessons'}</h3>
+              <p>{LOCALE.codigo === 'pt-BR' ? 'Teste as 8 primeiras sessões (Aulas 1 e 2) com áudio e exercícios corrigidos na hora, sem cartão de crédito.' : 'Try the first 8 sessions (Lessons 1 and 2) with full audio and instant exercises before subscribing.'}</p>
+            </div>
+          </div>
+        </section>
+      )}
+
       {(website || LOCALE.codigo === 'pt-BR') && <nav className="site-course-nav" aria-label={LOCALE.codigo === 'pt-BR' ? 'Níveis e opções do curso' : 'Course levels and options'}>{Object.keys(aulasPorNivel).filter(Boolean).map(n => <a key={n} href={`#nivel-${n}`}>{NIVEL_LABEL[n] ?? n}</a>)}{website && LOCALE.codigo === 'pt-BR' && livro?.link?.startsWith('/livros/') && <Link to={livro.link}>Livro de {curso.nome}</Link>}<Link to="/#planos">{LOCALE.codigo === 'pt-BR' ? 'Comparar planos' : 'Compare plans'}</Link></nav>}
       {website && LOCALE.codigo === 'pt-BR' && APRESENTACOES_CURSO[curso.id] && <section aria-labelledby="curso-apresentacao" className="texto-legal">
         <h2 id="curso-apresentacao" className="pagina-h2">{APRESENTACOES_CURSO[curso.id].titulo}</h2>

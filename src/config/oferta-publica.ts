@@ -7,6 +7,9 @@ export type Vitrine = {
   tituloSeo: string; titulo: string; descricao: string; lead: string;
   cta: string; ctaFino: string;
   contrasteTitulo: string; contraste: readonly { t: string; d: string }[];
+  comparacaoTitulo: string;
+  comparacaoColunas: readonly [string, string, string];
+  comparacaoLinhas: readonly { ponto: string; outros: string; linvuu: string }[];
   autoriaTitulo: string; autoriaLead: string; autoria: readonly { t: string; d: string }[]; autoriaLink: string;
   planosTitulo: string; planosLead: string; planosNotas: readonly string[];
 };
@@ -14,16 +17,24 @@ export type Vitrine = {
 /** Home e planos do linvuu.com.br (português). `titulo` é o <h1>; `tituloSeo` e `descricao` vão para <title> e <meta>. */
 export const HOME_BR: Vitrine = {
   tituloSeo: 'Linvuu — Idiomas explicados em português, com áudio',
-  titulo: 'Aprenda a lógica do idioma, não a jogar um aplicativo.',
+  titulo: 'Entenda o idioma de verdade e pare de travar.',
   descricao: 'Cursos de 6 idiomas explicados em português, do zero ao A2, com gramática clara e áudio em cada frase. Faça 2 aulas grátis, sem cartão.',
-  lead: 'Inglês, espanhol, alemão, francês, italiano e russo explicados em português a partir dos hábitos de quem fala português. Gramática completa, exceções reais e áudio em cada frase — em sessões de 30 minutos.',
+  lead: 'Aprenda inglês, espanhol, alemão, francês, italiano ou russo para trabalhar, viajar e acessar conteúdo na fonte — com cada regra explicada em português, áudio em cada frase e revisão no ritmo da sua memória.',
   cta: 'Experimentar duas aulas grátis',
-  ctaFino: 'Aulas 1 e 2 liberadas em todos os cursos e 2 capítulos grátis em cada livro. Sem pedir cartão.',
-  contrasteTitulo: 'O que aplicativos de jogo escondem, a Linvuu explica',
+  ctaFino: 'Aulas 1 e 2 completas liberadas em todos os 6 idiomas e 2 capítulos grátis em cada livro. Sem pedir cartão.',
+  contrasteTitulo: 'Por que quem trava em outros cursos destrava na Linvuu',
   contraste: [
-    { t: 'Explicado a partir do português', d: 'Quem fala português comete erros previsíveis em alemão, russo ou inglês. Cada lição começa no hábito que faz você errar, mostra a regra sem rodeios e coloca os dois sistemas lado a lado.' },
-    { t: 'Gramática, fonética e áudio do dia 1 ao A2', d: 'Em vez de adivinhar frases soltas por tentativa e erro, você estuda alfabeto, pronúncia, tabelas de casos e conjugações com explicação clara e áudio em cada frase.' },
-    { t: 'Revisão espaçada no ritmo da memória', d: 'Sem vidas perdidas nem cobrança artificial de sequência. O sistema calcula quando uma estrutura está prestes a sumir da memória e devolve o exercício na hora certa.' },
+    { t: 'Chega de decorar frase sem saber montar a sua', d: 'Você entende a lógica comparada direto com o português — onde o outro idioma funciona igual e onde a regra muda — para montar suas próprias frases no trabalho, em viagens e em conversas reais.' },
+    { t: 'Ouvido treinado nos sons que o português não tem', d: 'Cada palavra, diálogo e exemplo traz áudio em ritmo claro. Você aprende a diferenciar sons como th, r e vogais curtas e longas antes de enfrentar fala rápida.' },
+    { t: 'Sem recomeçar o básico todo ano', d: 'Sem vidas perdidas nem cobrança artificial de sequência. A revisão espaçada acompanha seus erros e devolve exatamente o que estava prestes a sumir da memória, em sessões de 30 minutos.' },
+  ],
+  comparacaoTitulo: 'O que explicamos e outros cursos costumam pular',
+  comparacaoColunas: ['Na hora de estudar', 'Aplicativos de jogo', 'Curso Linvuu'],
+  comparacaoLinhas: [
+    { ponto: 'Regra e ordem das palavras', outros: 'Você tenta adivinhar o padrão por tentativa e erro.', linvuu: 'Explicamos o porquê comparando direto com o português.' },
+    { ponto: 'Sons que não existem em português', outros: 'Frases soltas sem mostrar como pronunciar nem pares mínimos.', linvuu: 'Guia prático de pronúncia, comparações sonoras e áudio em cada frase.' },
+    { ponto: 'Erros típicos de brasileiros', outros: 'Marca vermelho sem explicar qual hábito causou o erro.', linvuu: 'Bloco «Erros comuns» mostrando exatamente o tropeço e a forma certa.' },
+    { ponto: 'Fixação no longo prazo', outros: 'Foco em pontos, vidas e notificação diária.', linvuu: 'Revisão espaçada (FSRS) calculada no ritmo real da sua memória.' },
   ],
   autoriaTitulo: 'Feito por professores, não por algoritmo de engajamento',
   autoriaLead: 'Todo o material da Linvuu é escrito e revisado por Felipe Nascimento Rosa e Luiza Nascimento Rosa, matemáticos de formação com prática direta em ensino de idiomas e linguística contrastiva.',
@@ -44,16 +55,24 @@ export const HOME_BR: Vitrine = {
 /** Home e planos do linvuu.com (inglês). Mesma estrutura do .com.br; só a língua e o catálogo mudam. */
 export const HOME_EN: Vitrine = {
   tituloSeo: 'Linvuu — Language courses for English speakers',
-  titulo: 'Learn how a language actually works, not how to tap a game.',
+  titulo: 'Stop memorizing phrases. Understand the language and speak.',
   descricao: 'Spanish, German, French, Russian and Brazilian Portuguese, fully explained in English, with audio on every sentence. Try 2 lessons free, no card.',
-  lead: 'Spanish, German, French, Russian and Brazilian Portuguese, fully explained in English — built around the exact habits English speakers carry into a new language. Clear grammar, real exceptions, and audio on every sentence in focused 30-minute sessions.',
+  lead: 'Structured courses in Spanish, German, French, Russian and Brazilian Portuguese for English speakers — built for real conversations, work, and travel, with every rule explained in clear English and sentence-level audio.',
   cta: 'Try 2 lessons free',
   ctaFino: 'First 2 full lessons unlocked in every course. No credit card required.',
-  contrasteTitulo: 'What gamified apps hide, Linvuu explains',
+  contrasteTitulo: 'Why learners who get stuck in apps break through on Linvuu',
   contraste: [
-    { t: 'Built for English speakers', d: 'English speakers hit predictable walls — grammatical gender, verb aspect, cases, and false friends. Every lesson addresses those exact friction points in plain English.' },
-    { t: 'Complete A1–A2 structure', d: 'You don’t guess rules from random phrases. You learn the sound system, full grammar tables, real exceptions and sentence-level audio from day one through A2.' },
-    { t: 'Spaced repetition without gimmicks', d: 'No hearts, no streak anxiety. Our spaced-repetition engine tracks what is fading and brings the exact structure back right before you forget it.' },
+    { t: 'Build your own sentences instead of tapping scripts', d: 'You see how each language works side by side with English — where patterns match and where rules shift — so you can adapt phrases for work, travel, and real conversations.' },
+    { t: 'Ear training for unfamiliar sounds from day one', d: 'Every word, dialogue, and example carries clear sentence-level audio and direct pronunciation cues, so unfamiliar sounds click before you meet fast speech.' },
+    { t: 'Long-term retention without gamified pressure', d: 'No hearts, no streak anxiety. Our FSRS spaced-repetition engine tracks what is fading and surfaces the exact structure right before you forget it, in focused 30-minute sessions.' },
+  ],
+  comparacaoTitulo: 'What Linvuu explains that gamified apps leave out',
+  comparacaoColunas: ['When you study', 'Gamified apps', 'Linvuu courses'],
+  comparacaoLinhas: [
+    { ponto: 'Grammar & word order', outros: 'You guess the rule through trial-and-error prompts.', linvuu: 'Clear explanations comparing each structure with English.' },
+    { ponto: 'Sounds English does not have', outros: 'Isolated clips without guidance on tongue or stress.', linvuu: 'Direct pronunciation cues, sound contrasts, and sentence audio.' },
+    { ponto: 'Predictable English-speaker traps', outros: 'Marks an answer red without saying why it went wrong.', linvuu: 'Dedicated «Common mistakes» block naming the habit and fix.' },
+    { ponto: 'Memory retention', outros: 'Built around hearts, XP points, and daily streaks.', linvuu: 'Spaced repetition (FSRS) timed to actual recall.' },
   ],
   autoriaTitulo: 'Written by teachers, not engagement algorithms',
   autoriaLead: 'Every course on Linvuu is written and reviewed by Felipe Nascimento Rosa and Luiza Nascimento Rosa — mathematicians and language educators focused on structured, contrastive teaching.',
