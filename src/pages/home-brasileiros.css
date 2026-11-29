@@ -192,6 +192,15 @@
 .br-home-leve .br-palco button:focus-visible{outline-color:var(--home-azul-texto)}
 .br-home-leve .br-error{color:var(--site-erro);min-height:0}
 .br-home-leve .br-error:not(:empty){margin-top:8px}
+.br-home-leve .br-desafio{margin-top:18px;padding-top:16px;border-top:1px solid var(--linha);display:grid;gap:10px}
+.br-home-leve .br-desafio-q{font-size:15px;font-weight:700;line-height:1.4;color:var(--verde-floresta)}
+.br-home-leve .br-desafio-opcoes{display:grid;gap:8px}
+.br-home-leve .br-desafio-btn{min-height:44px;padding:10px 14px;border-radius:var(--site-r-control);border:1px solid var(--site-borda-controle);background:var(--papel-claro);color:var(--grafite);font-size:14px;line-height:1.35;text-align:left;cursor:pointer;transition:background-color .15s,border-color .15s}
+.br-home-leve .br-desafio-btn:hover{background:var(--home-marfim-forte)}
+.br-home-leve .br-desafio-btn[data-estado="ok"]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.br-home-leve .br-desafio-btn[data-estado="err"]{background:var(--erro-bg);border-color:var(--erro);color:var(--erro)}
+.br-home-leve .br-desafio-resp{display:grid;gap:8px;padding:12px 14px;border-radius:var(--site-r-control);background:var(--home-marfim-forte);font-size:14px;line-height:1.5;color:var(--grafite)}
+.br-home-leve .br-desafio-resp .br-text-link{justify-self:start;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding-bottom:0;border-bottom:1px solid var(--br-gold)}
 .br-home-leve .br-section{padding-block:clamp(32px,4.5vw,56px)}
 .br-home-leve .br-section-head h2{margin:0 0 10px}
 .br-home-leve .br-section-head{margin-bottom:24px}
