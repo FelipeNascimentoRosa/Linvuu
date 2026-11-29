@@ -36,7 +36,7 @@ try {
   ok(h('x-frame-options') === 'DENY', 'X-Frame-Options: DENY');
   ok(/max-age=\d{7,}/.test(h('strict-transport-security')), 'HSTS');
   ok(h('referrer-policy') !== '', 'Referrer-Policy');
-  ok(h('permissions-policy').includes('camera=()'), 'Permissions-Policy');
+  ok(h('permissions-policy').includes('camera=()') && h('permissions-policy').includes('microphone=(self)'), 'Permissions-Policy');
   const csp = h('content-security-policy');
   ok(csp.includes("default-src 'self'") && csp.includes("object-src 'none'") && csp.includes("frame-ancestors 'none'"), 'CSP com default-src, object-src e frame-ancestors');
   ok(!/script-src[^;]*unsafe-(inline|eval)/.test(csp), 'CSP sem unsafe-inline/unsafe-eval em scripts');

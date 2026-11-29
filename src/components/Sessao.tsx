@@ -14,6 +14,7 @@ import { analytics } from '../lib/analytics';
 import { APK } from '../plataforma';
 import { concluirDia } from './AreaAluno';
 import { Newsletter } from './Newsletter';
+import { GravadorVoz } from './GravadorVoz';
 /** Onde o bloco está: idioma, aula, sessão ("S3") e posição do bloco (a partir de 1). */
 type PontoDoBloco = { idioma: string; aula: number; sessao: string; bloco: number };
 import { LOCALE, dicionario } from '../i18n';
@@ -231,6 +232,7 @@ function Exercicios({ itens, idioma, ponto }: { itens: Exercicio[]; idioma: stri
         {res === null ? <button type="button" className="btn btn-primary" disabled={!pode} onClick={verificar}>{ex.tipo === 'producao' ? T.verExemplo : ex.tipo === 'repeat' ? T.mostrarResposta : T.verificar}</button>
           : <button type="button" className="btn btn-primary" onClick={avancar}>{i + 1 >= itens.length ? T.verResultado : T.proximo}</button>}
       </div>
+      {ex.tipo === 'repeat' && <GravadorVoz key={ex.id} idioma={idioma} />}
       {res && (
         <div className="ex-retorno">
           <div className={`ex-feedback ${res}${ex.tipo === 'repeat' ? ' repita' : ''}`} role="status">
@@ -317,6 +319,7 @@ function Conteudo({ b, idioma, explicacao, ponto }: { b: Bloco; idioma: string; 
       <div className="callout callout-tarefa">
         <p><strong>{T.suaVez}</strong> {b.enunciado}</p>
         {b.exemplo && <><button type="button" className="link" onClick={() => setExemplo((v) => !v)}>{exemplo ? T.esconder : T.verExemplo}</button>{exemplo && <p lang={idioma === 'br' ? 'pt-BR' : idioma} className="ru">{b.exemplo}</p>}</>}
+        <GravadorVoz idioma={idioma} />
       </div>
     );
     case 'alfabeto': return (
@@ -344,6 +347,7 @@ function Conteudo({ b, idioma, explicacao, ponto }: { b: Bloco; idioma: string; 
           <button type="button" className="link" onClick={parar}>{T.parar}</button>
           <label className="check"><input type="checkbox" checked={trad} onChange={(e) => setTrad(e.target.checked)} /> {T.mostrarTrad}</label>
         </div>
+        <GravadorVoz idioma={idioma} />
         <ul className="dialogo">{b.linhas.map((l, i) => (
           <li key={i}><span className="quem">{l.rotulo ?? l.personagem}</span><div><span lang={idioma === 'br' ? 'pt-BR' : idioma} className="ru">{l.ru}</span>{trad && <small className="trad">{l.pt}</small>}</div><Audio texto={l.audio ?? l.ru} idioma={idioma} /></li>
         ))}</ul>
