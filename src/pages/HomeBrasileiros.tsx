@@ -8,6 +8,7 @@ import { OfertaAtual } from '../components/OfertaAtual';
 import { vitrineDo } from '../config/oferta-publica';
 import { Link } from 'react-router-dom';
 import { falar } from '../lib/audio';
+import { analytics } from '../lib/analytics';
 import { usePageTitle } from '../lib/usePageTitle';
 import { CURSOS_ATIVOS, cursoComExplicacaoNoSite, coberturaNoSite } from '../lib/content';
 
@@ -28,6 +29,96 @@ const TODOS = [
 // Cada público vê os cursos que não são a sua própria língua (em /en some o inglês; em / some o português para estrangeiros).
 const idiomasDoSite = TODOS.filter((i) => i.id !== LOCALE.cursoOculto);
 
+type DesafioMini = { pergunta: string; opcoes: readonly [string, string]; correta: 0 | 1; explicacao: string };
+const DESAFIOS: Record<string, { 'pt-BR'?: DesafioMini; en?: DesafioMini }> = {
+  en: {
+    'pt-BR': {
+      pergunta: 'Por que «please» termina em «e», mas o som para no «s»?',
+      opcoes: ['O «e» final em inglês costuma ser mudo na fala', 'O «e» final sempre soa como «i» curto'],
+      correta: 0,
+      explicacao: 'Esse «e» final não soa: ele só avisa que o som anterior fica longo («pliiz»).',
+    },
+  },
+  es: {
+    'pt-BR': {
+      pergunta: 'Por que «Hola» começa direto na vogal, sem som de «r»?',
+      opcoes: ['Em espanhol, só o «j» é mudo', 'A letra «h» em espanhol nunca tem som'],
+      correta: 1,
+      explicacao: 'Em espanhol, o «h» é sempre mudo («ôla»); o som áspero de garganta fica com o «j» (jamón).',
+    },
+    en: {
+      pergunta: 'In “Hola”, how is the opening letter “h” pronounced?',
+      opcoes: ['Like a soft English “h”', 'It is completely silent (“OH-lah”)'],
+      correta: 1,
+      explicacao: 'Spanish “h” is always silent; the rough throat sound belongs to “j” (as in “jamón”), never “h”.',
+    },
+  },
+  fr: {
+    'pt-BR': {
+      pergunta: 'Em «s’il vous plaît», por que o «s» e o «t» finais não aparecem no áudio?',
+      opcoes: ['Consoantes finais como s e t quase sempre são mudas', 'Elas só somem antes de café'],
+      correta: 0,
+      explicacao: 'No francês, letras finais como s, t, d e x costumam ficar mudas — você diz «vu plé».',
+    },
+    en: {
+      pergunta: 'In “s’il vous plaît”, why are the final “s” and “t” unheard?',
+      opcoes: ['Final consonants like s and t are usually silent', 'Only polite phrases drop their endings'],
+      correta: 0,
+      explicacao: 'French usually keeps final s, t, d and x silent (“voo pleh”), unless linked to a following vowel.',
+    },
+  },
+  it: {
+    'pt-BR': {
+      pergunta: 'Em «Buongiorno», por que o «gi» soa como «dj» («buondjôrno»)?',
+      opcoes: ['«c/g + e, i» têm som suave («tch/dj»); com «h» ficam duros', 'Em italiano o «g» antes de «i» nunca soa'],
+      correta: 0,
+      explicacao: 'No italiano, «gi/ge» soam «dj»; para manter o som duro como em «spaghetti», entra um «h» («gh»).',
+    },
+    en: {
+      pergunta: 'Why does “gi” in “Buongiorno” sound like an English “j”?',
+      opcoes: ['“c/g” soften before e/i; inserting “h” keeps them hard', 'Italian “g” always sounds like “j”'],
+      correta: 0,
+      explicacao: 'Italian turns “c/g” soft before e or i (“ch/j”); whenever a hard sound is needed, it adds “h” (as in “spaghetti”).',
+    },
+  },
+  de: {
+    'pt-BR': {
+      pergunta: 'Por que «Tag» e «Kaffee» têm inicial maiúscula no meio da frase?',
+      opcoes: ['É apenas ênfase para cumprimentos formais', 'Em alemão, todo substantivo começa com maiúscula'],
+      correta: 1,
+      explicacao: 'Todo substantivo alemão leva maiúscula — isso ajuda você a bater o olho e achar os nomes na frase.',
+    },
+    en: {
+      pergunta: 'Why are “Tag” and “Kaffee” capitalized mid-sentence?',
+      opcoes: ['Only greetings get capital letters', 'Every noun in German starts with a capital letter'],
+      correta: 1,
+      explicacao: 'German capitalizes every noun (common or proper), making it easy to spot key words at a glance.',
+    },
+  },
+  ru: {
+    'pt-BR': {
+      pergunta: 'Em «Мне кофе», onde ficou o verbo «quero / dê»?',
+      opcoes: ['Falta um artigo antes de «кофе»', 'A expressão dispensa verbo extra — forma e contexto já resolvem'],
+      correta: 1,
+      explicacao: 'Em russo, o pronome na forma certa («мне», a mim) + entonação educada já fecham o pedido.',
+    },
+    en: {
+      pergunta: 'Why does Cyrillic «р» in «Здравствуйте» not sound like an English “p”?',
+      opcoes: ['Cyrillic «р» is rolled “r”, not “p”', 'Cyrillic «р» is silent in greetings'],
+      correta: 0,
+      explicacao: 'Several Cyrillic letters share shapes with Latin ones but change sounds: «р» is “r”, «в» is “v”, «н» is “n”.',
+    },
+  },
+  br: {
+    en: {
+      pergunta: 'Why does “bom dia” sound like “bohn DJEE-ah” across most of Brazil?',
+      opcoes: ['“d” before “i” softens to “dj”, and final “-m” nasalizes the vowel', 'Brazilians drop the “d” in greetings'],
+      correta: 0,
+      explicacao: 'In most of Brazil, “d” before “i” glides to “j/dj” and final “-m” nasalizes the preceding vowel cleanly.',
+    },
+  },
+};
+
 export default function HomeBrasileiros() {
   // No .com só entram os cursos com aulas explicadas em inglês; a cobertura vem do índice carregado antes de abrir o site.
   const idiomas = idiomasDoSite.filter((i) => cursoComExplicacaoNoSite(i.id));
@@ -42,7 +133,8 @@ export default function HomeBrasileiros() {
   const [idioma, setIdioma] = useState(principais[0] ?? idiomas[0]);
   const [tocando, setTocando] = useState(false);
   const [erro, setErro] = useState('');
-  const escolher = (id: string) => { const i = idiomas.find((x) => x.id === id); if (i && !tocando) { setIdioma(i); setErro(''); } };
+  const [resposta, setResposta] = useState<number | null>(null);
+  const escolher = (id: string) => { const i = idiomas.find((x) => x.id === id); if (i && !tocando) { setIdioma(i); setErro(''); setResposta(null); } };
   // Abas (padrão WAI-ARIA): setas esquerda/direita, Home e End trocam o idioma e levam o foco junto.
   const teclaAba = (e: React.KeyboardEvent) => {
     const n = principais.findIndex((i) => i.id === idioma.id); let alvo = -1;
@@ -52,10 +144,14 @@ export default function HomeBrasileiros() {
   };
   const ouvir = async () => {
     setErro(''); setTocando(true);
-    try { await falar(idioma.frase, idioma.lang); }
+    try {
+      await falar(idioma.frase, idioma.lang);
+      void analytics.capture('audio_played', { page: 'home', study_language: idioma.id });
+    }
     catch { setErro(h('Não foi possível tocar o áudio. Tente novamente.')); }
     finally { setTocando(false); }
   };
+  const desafio = DESAFIOS[idioma.id]?.[ehCom ? 'en' : 'pt-BR'];
   // Mesmo esqueleto e desenho nos dois domínios (Felipe, 19/11/2026: o .com espelha o .com.br); muda só a língua.
   return <div className="br-home br-home-leve">
     <section className="br-hero" aria-labelledby="br-h1">
@@ -81,6 +177,36 @@ export default function HomeBrasileiros() {
               <button className="br-ouvir" type="button" onClick={ouvir} disabled={tocando} aria-label={tocando ? undefined : `${h("Ouça aqui e repita em")} ${h(idioma.nome)}`}><span aria-hidden="true">▶</span> {tocando ? h("Ouvindo…") : h("Ouça aqui e repita")}</button>
             </div>
             <p role="status" className="br-error">{erro}</p>
+            {desafio && (
+              <div className="br-desafio">
+                <p className="br-desafio-q" id="br-desafio-q">{desafio.pergunta}</p>
+                <div className="br-desafio-opcoes" role="group" aria-labelledby="br-desafio-q">
+                  {desafio.opcoes.map((opc, idx) => (
+                    <button
+                      key={opc}
+                      type="button"
+                      className="br-desafio-btn"
+                      aria-pressed={resposta === idx}
+                      data-estado={resposta === null ? undefined : idx === desafio.correta ? 'ok' : resposta === idx ? 'err' : undefined}
+                      onClick={() => setResposta(idx)}
+                    >
+                      {opc}
+                    </button>
+                  ))}
+                </div>
+                {resposta !== null && (
+                  <div className="br-desafio-resp" role="status" aria-live="polite">
+                    <p>
+                      <strong>{ehCom ? (resposta === desafio.correta ? 'Spot on. ' : 'Not quite — ') : (resposta === desafio.correta ? 'Acertou. ' : 'Quase — ')}</strong>
+                      {desafio.explicacao}
+                    </p>
+                    <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}/dia/1`} className="br-text-link">
+                      {ehCom ? 'Continue to Lesson 1 free' : 'Continuar na Aula 1 grátis'} <span aria-hidden="true">→</span>
+                    </HomeCourseLink>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
