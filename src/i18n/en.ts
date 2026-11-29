@@ -193,6 +193,7 @@ export const en: Dicionario = {
     semLogin: 'Sign-in has not been enabled in this environment yet.', google: 'Continue with Google', ou: 'or with e-mail', nome: 'Name', email: 'E-mail', senha: 'Password', minimo: 'At least 6 characters.',
     criarBtn: 'Create free account', entrarBtn: 'Sign in', esqueci: 'I forgot my password', digiteEmail: 'Type your e-mail above to receive a link to set a new password.', linkEnviado: 'If an account exists for that e-mail, we have sent a link to set a new password.',
     aceite: ['By creating an account you agree to the', 'Terms of use', 'and the', 'Privacy policy'], jaTem: 'Already have an account?', naoTem: 'No account yet?', cadastreGratis: 'Sign up free', ajuda: 'Need help?',
+    checkoutSub: 'Right after you sign in or create your free account, we will open secure checkout for your chosen plan.',
   },
   erros: {
     'auth/invalid-credential': 'Wrong e-mail or password.', 'auth/wrong-password': 'Wrong e-mail or password.', 'auth/user-not-found': 'Wrong e-mail or password.', 'auth/invalid-email': 'That e-mail does not look valid.',

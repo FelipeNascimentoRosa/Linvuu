@@ -26,6 +26,7 @@ export default function Conta({ modo }: { modo: 'entrar' | 'cadastro' }) {
   // Só caminhos internos (evita redirecionar para outro site com ?proximo=//site-falso.com).
   const pedido = params.get('proximo') ?? '';
   const destino = /^\/(?![\/\\])/.test(pedido) ? pedido : '/';
+  const indoCheckout = /^\/assinatura\?.*plano=/.test(destino);
   const emailInput = useRef<HTMLInputElement>(null);
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
@@ -57,6 +58,10 @@ export default function Conta({ modo }: { modo: 'entrar' | 'cadastro' }) {
       <div className="conta-card">
         <h1>{cadastro ? c.criarH : c.entrarH}</h1>
         <p className="conta-sub">{cadastro ? c.criarSub : c.entrarSub}</p>
+
+        {indoCheckout && (
+          <p className="conta-ok" role="status">{c.checkoutSub}</p>
+        )}
 
         {!configurado && (
           <p className="conta-aviso" role="status">{c.semLogin}</p>
