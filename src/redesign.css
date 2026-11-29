@@ -253,9 +253,12 @@ a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
 .aa-vazio{padding:12px 6px;color:var(--sem-texto-2);font-size:14px}
 /* Troca de aula: a página entra com fade curto (a aula é remontada por chave em AreaAluno). */
 @keyframes aa-entrada{from{opacity:0}to{opacity:1}}
-.aa-conteudo{min-width:0;position:relative;background:var(--papel);color:var(--grafite);animation:aa-entrada var(--dur-2) var(--ease) both}
+.aa-conteudo{min-width:0;position:relative;background:var(--aula-papel,var(--papel));color:var(--grafite);animation:aa-entrada var(--dur-2) var(--ease) both}
 .aa-leitura{max-width:820px;margin:0 auto;padding:40px var(--pad) 80px}
-.aa-nav{position:static;background:var(--papel);padding:16px 0 20px;align-items:center;flex-wrap:wrap}
+.aa-nav{position:static;background:var(--aula-papel,var(--papel));padding:16px 0 20px;align-items:center;flex-wrap:wrap}
+.area-aluno[data-tema="escuro"] .aa-conteudo,
+.area-aluno[data-tema="escuro"] .aa-nav{background:var(--sem-fundo)}
+.area-aluno:not([data-tema="escuro"]) .bloco{background:var(--aula-cartao,var(--papel-claro));border-color:var(--aula-borda,var(--border));border-radius:var(--r-aula-card,var(--r-md))}
 .dia-meta{margin:8px 0 0;font-size:15px;color:var(--sem-texto-2,var(--muted));font-weight:500}
 .aa-marcar-bloco{display:grid;justify-items:center;gap:6px}
 .aa-marcar{min-width:220px;justify-content:center;box-shadow:none;transform:none}

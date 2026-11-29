@@ -508,3 +508,12 @@ html:not([data-plataforma="nativo"]) :is(a, button, input, select, textarea, sum
 .gravador-btn{min-height:44px}
 .gravador-nota{font-size:13px;color:var(--sem-texto-2,var(--fg-2))}
 .gravador-voz .erro{flex-basis:100%;margin:4px 0 0;color:var(--sem-erro,var(--erro))}
+
+/* Lote 2A — Editorial Solar: cantos acolhedores e destaques claros de alto contraste na sala */
+.area-aluno .sessao-conquista,.area-aluno .gravador-voz,.area-aluno .aa-meta-semanal{border-radius:var(--r-aula-card,var(--r-sm))}
+.area-aluno .ex-op,.area-aluno .gravador-btn{border-radius:var(--r-aula-control,var(--r-pill))}
+.area-aluno:not([data-tema="escuro"]) .callout-tarefa{background:var(--home-azul-claro);color:var(--home-azul-texto);border-radius:var(--r-aula-card,var(--r-sm))}
+.area-aluno:not([data-tema="escuro"]) .comparacao{background:var(--site-metodo-ocre);color:var(--grafite)}
+.area-aluno:not([data-tema="escuro"]) .sessao-conquista{background:var(--aula-cartao,var(--bg-elevado));border-color:var(--aula-borda,var(--linha))}
+.area-aluno:not([data-tema="escuro"]) .ex-op{transition:transform var(--dur-1) var(--ease),background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
+@media(prefers-reduced-motion:reduce){.area-aluno .ex-op{transition:none}}

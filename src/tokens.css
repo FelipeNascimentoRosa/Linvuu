@@ -7,6 +7,12 @@
 /* Tokens da identidade Linvuu (sistema de design aprovado em 2026-10-07). */
 :root{
   --barra-topo-h:40px; /* faixa fina do topo; a sugestão de idioma ocupa exatamente esta altura */
+  /* Sala de aula (Lote 2A Editorial Solar): herda calor da home mantendo contraste AAA em tema claro. */
+  --aula-papel:var(--home-marfim);
+  --aula-cartao:var(--site-cartao);
+  --aula-borda:var(--site-borda-cartao);
+  --r-aula-card:14px;
+  --r-aula-control:10px;
 /* Paleta de marca: só estas quatro. */
 --verde-floresta:#1E3B2F;
 --papel:#F3F2EE; /* 12/11/2026: era #F5F1E8 (creme, regra cream-palette do Impeccable); papel mais neutro, mais contraste com os cartões */

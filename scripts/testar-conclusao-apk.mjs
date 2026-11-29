@@ -7,12 +7,25 @@ import {assinaturaExercicios} from '../src/lib/revisao/estudoModelo.ts';
 import {iniciarRevisao} from '../src/lib/revisao/revisaoModelo.ts';
 const semAbertura=async(b,o)=>{const c=await b.newContext(o);await c.addInitScript(()=>{try{localStorage.setItem('linvuu:primeira-abertura:v1','1');}catch{}});return c;}; // estes testes começam depois das telas da primeira abertura
 const base='http://127.0.0.1:4366',passed=[],measurements=[];
+function praticaInicial(lang){
+  const aula=JSON.parse(fs.readFileSync(`content/idiomas/${lang}/dia-001.json`,'utf8'));
+  const bloco=aula.sessao.blocos.findIndex(b=>b.tipo==='exercicios');
+  if(bloco<0)return null;
+  const itens=aula.sessao.blocos[bloco].itens;
+  const origem=itens.flatMap((e,n)=>!['repeat','producao'].includes(e.tipo)?[n]:[]);
+  const assinatura=assinaturaExercicios(itens);
+  return {chave:`linvuu:pratica-apk:v1:visitante:${lang}:1:S1:bloco:${bloco}`,valor:JSON.stringify({versao:2,assinatura,acertos:origem.length,total:origem.length,em:new Date().toISOString()})};
+}
+const praticaEn=praticaInicial('en'),praticaBr=praticaInicial('br');
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--outDir','dist-apk','--host','127.0.0.1','--port','4366','--strictPort'],{stdio:'ignore'});let browser;
 try{
  for(let i=0;i<60;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,250));}
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE_PATH,args:['--no-sandbox']});
  for(const locale of ['', '/en'])for(const motion of ['reduce','no-preference']){
-  const context=await semAbertura(browser,{viewport:{width:320,height:720},reducedMotion:motion}),page=await context.newPage();await page.route('https://linvuu.com.br/**',r=>r.abort());
+  const context=await semAbertura(browser,{viewport:{width:320,height:720},reducedMotion:motion});
+  const seed=locale?praticaBr:praticaEn;
+  if(seed)await context.addInitScript(({chave,valor})=>{try{localStorage.setItem(chave,valor);}catch{}},seed);
+  const page=await context.newPage();await page.route('https://linvuu.com.br/**',r=>r.abort());
   console.log('CONCLUSAO_CTX',locale||'pt',motion);
   await page.goto(base+locale+`/curso/${locale?'br':'en'}/dia/1`);await page.locator('.app-sessao').waitFor();
   await page.locator('.app-navegador-etapas summary').click();await page.locator('.passo').last().click();
@@ -35,12 +48,14 @@ try{
   await page.locator('.sessao-nav .btn-primary').click();assert.equal(await page.locator('.app-conclusao').getAttribute('data-nova'),'nao');
   passed.push(`${locale||'pt'} ${motion}: leitura sem nota fictícia, foco, dois temas/200%, movimento limitado, sem replay`);await context.close();
  }
- const context=await semAbertura(browser,{viewport:{width:320,height:720},reducedMotion:'reduce'}),page=await context.newPage();await page.route('https://linvuu.com.br/**',r=>r.abort());
+ const context=await semAbertura(browser,{viewport:{width:320,height:720},reducedMotion:'reduce'});
+ if(praticaEn)await context.addInitScript(({chave,valor})=>{try{if(!localStorage.getItem('linvuu:sem-seed-pratica'))localStorage.setItem(chave,valor);}catch{}},praticaEn);
+ const page=await context.newPage();await page.route('https://linvuu.com.br/**',r=>r.abort());
  await page.goto(base+'/curso/en/dia/1');await page.locator('.app-sessao').waitFor();await page.locator('.app-navegador-etapas summary').click();await page.locator('.passo').last().click();
  await page.evaluate(()=>{window.__storageSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.startsWith('linvuu:progresso:v1'))throw Error('quota-test');return window.__storageSet.call(this,k,v);};});
  await page.locator('.sessao-nav .btn-primary').click();assert.equal(await page.locator('.app-conclusao').count(),0);assert.match(await page.locator('.app-sessao [role=alert]').innerText(),/Não foi possível confirmar/);
  await page.evaluate(()=>Storage.prototype.setItem=window.__storageSet);await page.locator('.sessao-nav .btn-primary').click();await page.locator('.app-conclusao').waitFor();passed.push('falha de gravação não celebra nem marca conclusão; retry funciona');
- await page.evaluate(()=>localStorage.clear());await page.reload();await page.locator('.app-sessao').waitFor();await page.locator('.app-navegador-etapas summary').click();await page.locator('.passo').last().click();
+ await page.evaluate((seed)=>{localStorage.clear();localStorage.setItem('linvuu:primeira-abertura:v1','1');if(seed)localStorage.setItem(seed.chave,seed.valor);},praticaEn);await page.reload();await page.locator('.app-sessao').waitFor();await page.locator('.app-navegador-etapas summary').click();await page.locator('.passo').last().click();
  await page.evaluate(()=>{window.__storageSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.startsWith('linvuu:dias-concluidos:v1'))throw Error('day-quota-test');return window.__storageSet.call(this,k,v);};});
  await page.locator('.sessao-nav .btn-primary').click();await page.locator('.app-conclusao').waitFor();assert.equal(await page.locator('.app-conclusao').getAttribute('data-confirmada'),'nao');assert.equal(await page.locator('.app-conclusao .concluida-prox').count(),0);assert.equal(await page.locator('.app-conclusao').getAttribute('data-nova'),'nao');
  await page.evaluate(()=>Storage.prototype.setItem=window.__storageSet);await page.locator('.app-conclusao button').click();assert.equal(await page.locator('.app-conclusao').getAttribute('data-confirmada'),'sim');passed.push('gravação parcial do percurso fica pendente, sem celebração ou próximo passo; retry confirma');
