@@ -35,7 +35,7 @@
             ],
             "gabarito": "Soy profesora",
             "explicacao": "Listen to the final «-a»: feminine.",
-            "id": "es-002-e09"
+            "id": "es-002-e37"
           },
           {
             "tipo": "audio-recognition",
@@ -48,7 +48,7 @@
             ],
             "gabarito": "Somos estudiantes",
             "explicacao": "Listen to the «mos» of «somos».",
-            "id": "es-002-e10"
+            "id": "es-002-e38"
           },
           {
             "tipo": "audio-recognition",
@@ -61,43 +61,7 @@
             ],
             "gabarito": "No es alto",
             "explicacao": "Listen to the form «es».",
-            "id": "es-002-e11"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Listen and write.",
-            "audio": "Ella es ingeniera",
-            "respostaEsperada": "Ella es ingeniera",
-            "explicacao": "Write: Ella es ingeniera.",
-            "id": "es-002-e12"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Listen and write.",
-            "audio": "Nosotros somos amigos",
-            "respostaEsperada": "Nosotros somos amigos",
-            "explicacao": "Write: Nosotros somos amigos.",
-            "id": "es-002-e13"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Listen and write.",
-            "audio": "¿Eres profesor?",
-            "respostaEsperada": "¿Eres profesor?",
-            "explicacao": "Write: ¿Eres profesor?",
-            "id": "es-002-e14"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "What's the form of «ser» for «usted»?",
-            "opcoes": [
-              "es",
-              "eres",
-              "sois"
-            ],
-            "gabarito": "es",
-            "explicacao": "«Usted» takes the same form as «él» and «ella».",
-            "id": "es-002-e15"
+            "id": "es-002-e39"
           },
           {
             "tipo": "repeat",
@@ -105,223 +69,39 @@
             "audio": "¡Hola! Yo soy Ana. ¿Y tú?",
             "respostaEsperada": "¡Hola! Yo soy Ana. ¿Y tú?",
             "explicacao": "Hi! I'm Ana. And you?",
-            "id": "es-002-r01",
-            "complemento": true
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Which form of «ser» goes with «vosotros» (Spain)?",
-            "opcoes": [
-              "sois",
-              "son",
-              "somos"
-            ],
-            "gabarito": "sois",
-            "explicacao": "«Vosotros sois».",
-            "id": "es-002-e16"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Which sentence is correct for a woman?",
-            "opcoes": [
-              "Soy alta.",
-              "Soy alto.",
-              "Soy altos."
-            ],
-            "gabarito": "Soy alta.",
-            "explicacao": "The adjective agrees: feminine singular.",
-            "id": "es-002-e17"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "How do you say «They're not doctors»?",
-            "opcoes": [
-              "Ellos no son médicos.",
-              "Ellos son no médicos.",
-              "Ellos no sois médicos."
-            ],
-            "gabarito": "Ellos no son médicos.",
-            "explicacao": "«No» comes before the verb; «ellos» takes «son».",
-            "id": "es-002-e18"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "What's the plural of «joven»?",
-            "opcoes": [
-              "jóvenes",
-              "jovenes",
-              "jóvens"
-            ],
-            "gabarito": "jóvenes",
-            "explicacao": "A final consonant needs «-es», and the accent mark keeps the stress on the same syllable.",
-            "id": "es-002-e19"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Which word means «delicious»?",
-            "opcoes": [
-              "exquisito",
-              "raro",
-              "largo"
-            ],
-            "gabarito": "exquisito",
-            "explicacao": "False friend: «exquisito» means delicious; «raro» means weird.",
-            "id": "es-002-e20"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Yo ___ Ana. (am)",
-            "opcoes": [
-              "soy",
-              "es",
-              "eres"
-            ],
-            "gabarito": "soy",
-            "explicacao": "With «yo», the verb is «soy».",
-            "id": "es-002-e21"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Ellos ___ simpáticos.",
-            "opcoes": [
-              "son",
-              "somos",
-              "es"
-            ],
-            "gabarito": "son",
-            "explicacao": "«Ellos son».",
-            "id": "es-002-e22"
+            "id": "es-002-e40"
           },
           {
             "tipo": "repeat",
             "enunciado": "Listen, repeat out loud, then reveal the answer.",
-            "audio": "Mucho gusto, Marta. ¿Quién es él?",
-            "respostaEsperada": "Mucho gusto, Marta. ¿Quién es él?",
-            "explicacao": "Nice to meet you, Marta. Who's he?",
-            "id": "es-002-r02",
-            "complemento": true
+            "audio": "Sofía es muy inteligente.",
+            "respostaEsperada": "Sofía es muy inteligente.",
+            "explicacao": "Sofía is very intelligent.",
+            "id": "es-002-e41"
           },
           {
-            "tipo": "fill-gap",
-            "enunciado": "Ella es ___ . (intelligent)",
-            "opcoes": [
-              "intelligent",
-              "inteligenta",
-              "inteligentes"
-            ],
-            "gabarito": "intelligent",
-            "explicacao": "An adjective ending in «-e», singular.",
-            "id": "es-002-e23"
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "Ella es ingeniera",
+            "respostaEsperada": "Ella es ingeniera",
+            "explicacao": "Write: Ella es ingeniera.",
+            "id": "es-002-e42"
           },
           {
-            "tipo": "fill-gap",
-            "enunciado": "Nosotras somos ___ . (tall)",
-            "opcoes": [
-              "altas",
-              "altos",
-              "alta"
-            ],
-            "gabarito": "altas",
-            "explicacao": "Feminine plural.",
-            "id": "es-002-e24"
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "Nosotros somos amigos",
+            "respostaEsperada": "Nosotros somos amigos",
+            "explicacao": "Write: Nosotros somos amigos.",
+            "id": "es-002-e43"
           },
           {
-            "tipo": "sentence-ordering",
-            "enunciado": "Put in order: «No soy profesor.»",
-            "opcoes": [
-              "No",
-              "soy",
-              "profesor."
-            ],
-            "gabarito": "No soy profesor.",
-            "explicacao": "«No» comes before the verb.",
-            "id": "es-002-e25"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Put in order: «¿Eres estudiante?»",
-            "opcoes": [
-              "¿Eres",
-              "estudiante?"
-            ],
-            "gabarito": "¿Eres estudiante?",
-            "explicacao": "A yes/no question.",
-            "id": "es-002-e26"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Write in Spanish: She's a doctor and she's not a teacher.",
-            "respostaEsperada": "Ella es médica y no es profesora.",
-            "id": "es-002-e27"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Tú ___ profesor. (are)",
-            "opcoes": [
-              "es",
-              "eres",
-              "soy"
-            ],
-            "gabarito": "eres",
-            "explicacao": "With «tú», «ser» becomes «eres».",
-            "id": "es-002-e28"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Ustedes ___ estudiantes.",
-            "opcoes": [
-              "son",
-              "sois",
-              "somos"
-            ],
-            "gabarito": "son",
-            "explicacao": "«Ustedes» takes the same form as «ellos»: «son».",
-            "id": "es-002-e29"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Marta es ___ . (teacher)",
-            "opcoes": [
-              "profesora",
-              "profesor",
-              "profesores"
-            ],
-            "gabarito": "profesora",
-            "explicacao": "Marta is a woman: «-or» becomes «-ora».",
-            "id": "es-002-e30"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Listen, repeat out loud, then reveal the answer.",
-            "audio": "Buenos días. Soy Marta y soy profesora. ¿Y tú?",
-            "respostaEsperada": "Buenos días. Soy Marta y soy profesora. ¿Y tú?",
-            "explicacao": "Good morning. I'm Marta and I'm a teacher. And you?",
-            "id": "es-002-r03",
-            "complemento": true
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Los niños son ___ . (nice)",
-            "opcoes": [
-              "simpático",
-              "simpáticas",
-              "simpáticos"
-            ],
-            "gabarito": "simpáticos",
-            "explicacao": "A masculine plural subject needs the adjective in «-os».",
-            "id": "es-002-e31"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "How do you say «wide» in Spanish?",
-            "opcoes": [
-              "largo",
-              "alto",
-              "ancho"
-            ],
-            "gabarito": "ancho",
-            "explicacao": "«Largo» in Spanish means «long»; width is «ancho».",
-            "id": "es-002-e32"
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "¿Eres profesor?",
+            "respostaEsperada": "¿Eres profesor?",
+            "explicacao": "Write: ¿Eres profesor?",
+            "id": "es-002-e44"
           },
           {
             "tipo": "multiple-choice",
@@ -333,19 +113,55 @@
             ],
             "gabarito": "trabajadora",
             "explicacao": "Adjectives ending in «-or» add «-a».",
-            "id": "es-002-e33"
+            "id": "es-002-e45"
           },
           {
             "tipo": "multiple-choice",
-            "enunciado": "What's the plural of «feliz»?",
+            "enunciado": "Which form of «ser» goes with «vosotros» (Spain)?",
             "opcoes": [
-              "felizes",
-              "felizs",
-              "felices"
+              "sois",
+              "son",
+              "somos"
             ],
-            "gabarito": "felices",
-            "explicacao": "Words ending in «z» change it to «c» before «-es».",
-            "id": "es-002-e34"
+            "gabarito": "sois",
+            "explicacao": "«Vosotros sois».",
+            "id": "es-002-e46"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Los niños son ___ . (nice)",
+            "opcoes": [
+              "simpático",
+              "simpáticas",
+              "simpáticos"
+            ],
+            "gabarito": "simpáticos",
+            "explicacao": "A masculine plural subject needs the adjective in «-os».",
+            "id": "es-002-e47"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Tú ___ profesor. (are)",
+            "opcoes": [
+              "es",
+              "eres",
+              "soy"
+            ],
+            "gabarito": "eres",
+            "explicacao": "With «tú», «ser» becomes «eres».",
+            "id": "es-002-e48"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Ustedes ___ estudiantes.",
+            "opcoes": [
+              "son",
+              "sois",
+              "somos"
+            ],
+            "gabarito": "son",
+            "explicacao": "«Ustedes» takes the same form as «ellos»: «son».",
+            "id": "es-002-e49"
           },
           {
             "tipo": "sentence-ordering",
@@ -358,98 +174,7 @@
             ],
             "gabarito": "Ellos no son altos.",
             "explicacao": "«No» comes before the verb.",
-            "id": "es-002-e35"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Put in order: «¿Quién es ella?»",
-            "opcoes": [
-              "¿Quién",
-              "es",
-              "ella?"
-            ],
-            "gabarito": "¿Quién es ella?",
-            "explicacao": "The verb comes right after the question word.",
-            "id": "es-002-e36"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Write in Spanish: We're students and they're engineers.",
-            "respostaEsperada": "Somos estudiantes y ellos son ingenieros.",
-            "id": "es-002-e37"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Listen, repeat out loud, then reveal the answer.",
-            "audio": "Sofía es muy inteligente.",
-            "respostaEsperada": "Sofía es muy inteligente.",
-            "explicacao": "Sofía is very intelligent.",
-            "id": "es-002-r04",
-            "complemento": true
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Write in Spanish: Are you an engineer, ma'am? No, I'm a doctor.",
-            "respostaEsperada": "¿Es usted ingeniera? No, soy médica.",
-            "id": "es-002-e38"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Listen and choose.",
-            "audio": "Ellos son jóvenes",
-            "opcoes": [
-              "Ellos son jóvenes",
-              "Ellas son jóvenes",
-              "Ellos son joven"
-            ],
-            "gabarito": "Ellos son jóvenes",
-            "explicacao": "Listen to «ellos» (masculine) and the plural «jóvenes».",
-            "id": "es-002-e39"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Listen and choose.",
-            "audio": "Vosotros sois amigos",
-            "opcoes": [
-              "Vosotros sois amigos",
-              "Ellos son amigos",
-              "Nosotros somos amigos"
-            ],
-            "gabarito": "Vosotros sois amigos",
-            "explicacao": "Listen to «sois», the form that belongs only to «vosotros».",
-            "id": "es-002-e40"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Listen and write.",
-            "audio": "Ellos no son altos",
-            "respostaEsperada": "Ellos no son altos",
-            "explicacao": "«No» comes before the verb, and «ellos» needs «son».",
-            "id": "es-002-e41"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Nosotros ___ amigos. (are)",
-            "opcoes": [
-              "somos",
-              "son",
-              "sois"
-            ],
-            "gabarito": "somos",
-            "explicacao": "«Nosotros» needs «somos».",
-            "id": "es-002-e42"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "Vosotros ___ jóvenes. (are)",
-            "opcoes": [
-              "sois",
-              "son",
-              "somos"
-            ],
-            "gabarito": "sois",
-            "explicacao": "«Vosotros» needs «sois».",
-            "id": "es-002-e43"
+            "id": "es-002-e50"
           },
           {
             "tipo": "sentence-ordering",
@@ -462,7 +187,45 @@
             ],
             "gabarito": "Ella es muy simpática.",
             "explicacao": "«Muy» comes before the adjective, after the verb.",
-            "id": "es-002-e44"
+            "id": "es-002-e51"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «¿Quién es ella?»",
+            "opcoes": [
+              "¿Quién",
+              "es",
+              "ella?"
+            ],
+            "gabarito": "¿Quién es ella?",
+            "explicacao": "The verb comes right after the question word.",
+            "id": "es-002-e52"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Write in Spanish: She's a doctor and she's not a teacher.",
+            "respostaEsperada": "Ella es médica y no es profesora.",
+            "id": "es-002-e53"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Write in Spanish: We're students and they're engineers.",
+            "respostaEsperada": "Somos estudiantes y ellos son ingenieros.",
+            "id": "es-002-e54"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Write in Spanish: Are you an engineer, ma'am? No, I'm a doctor.",
+            "respostaEsperada": "¿Es usted ingeniera? No, soy médica.",
+            "id": "es-002-e55"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "Ellos no son altos",
+            "respostaEsperada": "Ellos no son altos",
+            "explicacao": "«No» comes before the verb, and «ellos» needs «son».",
+            "id": "es-002-e56"
           }
         ]
       },

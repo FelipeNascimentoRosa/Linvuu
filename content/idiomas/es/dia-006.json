@@ -21,7 +21,7 @@
     "blocos": [
       {
         "tipo": "palavras",
-        "min": 4,
+        "min": 3,
         "itens": [
           {
             "ru": "alto, alta",
@@ -69,7 +69,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 10,
+        "min": 8,
         "titulo": "Concordância do adjetivo, «muy» e a negação",
         "explicacao": "Ouça: «Pablo es alto. Lucía es alta. Ellos son altos.» O adjetivo muda junto com a pessoa. PASSO 1: o adjetivo concorda em gênero e número com o substantivo ou o sujeito: «Pablo es alto», «Lucía es alta», «Ellos son altos», «Ellas son altas». PASSO 2: adjetivos em «-o» mudam para «-a» no feminino: «alto, alta». Adjetivos em «-e» ou em consoante não mudam: «inteligente», «joven», «fácil». Adjetivos em «-or», «-ol», «-án» e «-ín» acrescentam «-a»: «trabajador, trabajadora», «español, española». PASSO 3: o plural acrescenta «-s» depois de vogal e «-es» depois de consoante: «altos», «inteligentes», «jóvenes», «trabajadores». A palavra «joven» ganha til no plural para manter a força na mesma sílaba. Se termina em «z», troca por «c»: «feliz» → «felices». PASSO 4: o adjetivo normalmente vem depois do substantivo e depois de «ser»: «Ella es simpática.» PASSO 5: «muy» (muito) vem antes de adjetivo e nunca muda: «muy simpática», «muy jóvenes». PASSO 6: a negação é «no», sempre antes do verbo: «No soy alto.» O pronome fica antes do «no»: «Yo no soy médico.» Não existe «não» depois do verbo. PASSO 7: para responder a uma pergunta de sim ou não, usa-se «no» duas vezes: «¿Eres alta? — No, no soy alta.» O primeiro é a resposta; o segundo nega o verbo. PASSO 8: cuidado com dois falsos amigos: «largo» é comprido (largo é «ancho») e «exquisito» é delicioso, não «esquisito». A palavra para «esquisito» é «raro» ou «extraño».",
         "comparacao": "a concordância é igual à do português («alto, alta, altos, altas»), e o «no» antes do verbo corresponde ao nosso «não». As diferenças são o «muy» fixo (em português dizemos «muito» para adjetivo e para verbo) e o plural de palavras terminadas em consoante («joven» → «jóvenes», com til, e não «jovens»).",
@@ -162,7 +162,7 @@
       },
       {
         "tipo": "texto",
-        "min": 6,
+        "min": 4,
         "titulo": "Mis amigos / Meus amigos",
         "ru": "Rosa es mi amiga. Es alta y muy simpática. Luis es mi amigo. No es alto, pero es muy inteligente. Los dos son jóvenes y muy trabajadores. Yo soy Carmen. No soy alta, pero soy simpática. Nosotros somos buenos amigos. ¡Qué bien!",
         "pt": "Rosa é minha amiga. É alta e muito simpática. Luis é meu amigo. Não é alto, mas é muito inteligente. Os dois são jovens e muito trabalhadores. Eu sou Carmen. Não sou alta, mas sou simpática. Nós somos bons amigos. Que bom!",
@@ -182,13 +182,161 @@
         ]
       },
       {
+        "tipo": "exercicios",
+        "min": 10,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "No es alto",
+            "opcoes": [
+              "No es alto",
+              "No eres alto",
+              "No soy alto"
+            ],
+            "gabarito": "No es alto",
+            "explicacao": "Ouça a forma «es».",
+            "id": "es-002-e13"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Ellos son jóvenes",
+            "opcoes": [
+              "Ellos son jóvenes",
+              "Ellas son jóvenes",
+              "Ellos son joven"
+            ],
+            "gabarito": "Ellos son jóvenes",
+            "explicacao": "Ouça «ellos» (masculino) e o plural «jóvenes».",
+            "id": "es-002-e14"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "Ellos no son altos",
+            "respostaEsperada": "Ellos no son altos",
+            "explicacao": "O «no» vem antes do verbo, e «ellos» pede «son».",
+            "id": "es-002-e15"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual frase está correta para uma mulher?",
+            "opcoes": [
+              "Soy alta.",
+              "Soy alto.",
+              "Soy altos."
+            ],
+            "gabarito": "Soy alta.",
+            "explicacao": "O adjetivo concorda: feminino singular.",
+            "id": "es-002-e16"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como se diz «Eles não são médicos»?",
+            "opcoes": [
+              "Ellos no son médicos.",
+              "Ellos son no médicos.",
+              "Ellos no sois médicos."
+            ],
+            "gabarito": "Ellos no son médicos.",
+            "explicacao": "O «no» vem antes do verbo; «ellos» usa «son».",
+            "id": "es-002-e17"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual é o plural de «joven»?",
+            "opcoes": [
+              "jóvenes",
+              "jovenes",
+              "jóvens"
+            ],
+            "gabarito": "jóvenes",
+            "explicacao": "Consoante final pede «-es», e o til mantém a força na mesma sílaba.",
+            "id": "es-002-e18"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual palavra significa «delicioso»?",
+            "opcoes": [
+              "exquisito",
+              "raro",
+              "largo"
+            ],
+            "gabarito": "exquisito",
+            "explicacao": "Falso amigo: «exquisito» é delicioso; «raro» é esquisito.",
+            "id": "es-002-e19"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como se diz «largo» (de largura) em espanhol?",
+            "opcoes": [
+              "largo",
+              "alto",
+              "ancho"
+            ],
+            "gabarito": "ancho",
+            "explicacao": "«Largo» em espanhol é «comprido»; a largura é «ancho».",
+            "id": "es-002-e20"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual é o plural de «feliz»?",
+            "opcoes": [
+              "felizes",
+              "felizs",
+              "felices"
+            ],
+            "gabarito": "felices",
+            "explicacao": "Palavras em «z» trocam por «c» antes do «-es».",
+            "id": "es-002-e21"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Ella es ___ . (inteligente)",
+            "opcoes": [
+              "inteligente",
+              "inteligenta",
+              "inteligentes"
+            ],
+            "gabarito": "inteligente",
+            "explicacao": "Adjetivo em «-e» no singular.",
+            "id": "es-002-e22"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Nosotras somos ___ . (altas)",
+            "opcoes": [
+              "altas",
+              "altos",
+              "alta"
+            ],
+            "gabarito": "altas",
+            "explicacao": "Feminino plural.",
+            "id": "es-002-e23"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «No soy profesor.»",
+            "opcoes": [
+              "No",
+              "soy",
+              "profesor."
+            ],
+            "gabarito": "No soy profesor.",
+            "explicacao": "O «no» vem antes do verbo.",
+            "id": "es-002-e24"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 7,
+        "min": 3,
         "enunciado": "Descreva em voz alta três pessoas que você conhece, com «muy» e com «no»: «Pablo es muy simpático. No es alto. Ella es inteligente.» Use um adjetivo em «-o/-a», um em «-e» e um em «-or». Depois conte quantos adjetivos você acertou o gênero."
       },
       {
         "tipo": "revisao",
-        "min": 3,
+        "min": 2,
         "enunciado": "Conjugue «ser» de memória, de «yo» a «ellos», e diga duas frases sem o pronome."
       }
     ]

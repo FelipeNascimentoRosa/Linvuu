@@ -21,7 +21,7 @@
     "blocos": [
       {
         "tipo": "palavras",
-        "min": 4,
+        "min": 3,
         "itens": [
           {
             "ru": "¿Cómo estás?",
@@ -69,7 +69,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 9,
+        "min": 7,
         "titulo": "Sílaba forte, til, perguntas e tratamento",
         "explicacao": "Ouça «café», «hotel» e «teléfono»: cada uma tem uma sílaba mais forte. PASSO 1: palavras terminadas em vogal, «n» ou «s» têm a sílaba forte na penúltima: «casa», «joven», «mesas». Terminadas em outra consoante, na última: «hotel», «ciudad», «español». PASSO 2: quando a palavra foge dessa regra, o til (´) marca a vogal forte: «café», «avión», «inglés», «fútbol», «teléfono». O espanhol só usa o acento agudo; não existem o circunflexo (^) nem a crase. PASSO 3: o til também separa palavras iguais: «tú» (pronome) × «tu» (seu), «él» (ele) × «el» (o), «sí» (sim) × «si» (se). PASSO 4: perguntas e exclamações abrem com ¿ e ¡ e fecham com ? e !: «¿Cómo estás?», «¡Hola!». As palavras interrogativas levam til: «qué», «quién», «dónde», «cómo», «cuándo». PASSO 5: com amigos, família e jovens se usa «tú» («¿Cómo estás?»). Com desconhecidos, pessoas mais velhas e em contextos formais se usa «usted», com o verbo na terceira pessoa («¿Cómo está usted?»). Na Colômbia, por exemplo, «usted» aparece até em família; na dúvida, use «usted». PASSO 6: para vários, a Espanha usa «vosotros» (informal) e «ustedes» (formal). Na América Latina se usa «ustedes» nos dois casos. PASSO 7: cuidado com os falsos amigos, palavras que parecem portuguesas e significam outra coisa; a tabela traz os primeiros.",
         "comparacao": "o português também usa o til agudo, mas o espanhol não tem circunflexo, crase nem acento grave, e escreve «¿» no começo da pergunta, coisa que o português não faz. Em português «você» serve para quase todos; em espanhol a escolha entre «tú» e «usted» muda o verbo.",
@@ -166,7 +166,7 @@
       },
       {
         "tipo": "dialogo",
-        "min": 6,
+        "min": 4,
         "titulo": "Por la calle / Na rua",
         "contexto": "Pablo cumprimenta o senhor Ruiz, com «usted», e depois a amiga Lucía, com «tú». Note quando o verbo muda: «está» e «estás».",
         "linhas": [
@@ -222,7 +222,7 @@
       },
       {
         "tipo": "texto",
-        "min": 5,
+        "min": 4,
         "titulo": "Un día de Pablo / Um dia de Pablo",
         "ru": "Por la mañana, Pablo dice: «Buenos días.» Por la tarde dice: «Buenas tardes.» Por la noche dice: «Buenas noches.» Con su amiga Lucía dice: «¡Hola! ¿Cómo estás?» Con el señor Ruiz dice: «¿Cómo está usted?» Pablo siempre dice «por favor» y «gracias». Es un chico muy educado.",
         "pt": "De manhã, Pablo diz: «Bom dia.» À tarde diz: «Boa tarde.» À noite diz: «Boa noite.» Com a amiga Lucía diz: «Oi! Como você está?» Com o senhor Ruiz diz: «Como o senhor está?» Pablo sempre diz «por favor» e «obrigado». É um rapaz muito educado.",
@@ -242,8 +242,158 @@
         ]
       },
       {
+        "tipo": "exercicios",
+        "min": 8,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "¿Cómo estás?",
+            "opcoes": [
+              "¿Cómo estás?",
+              "¿Cómo está usted?",
+              "¿Cómo está?"
+            ],
+            "gabarito": "¿Cómo estás?",
+            "explicacao": "Ouça o «s» final: é o «tú». Sem ele, seria a forma de «usted».",
+            "id": "es-001-e25"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Mucho gusto",
+            "opcoes": [
+              "Mucho gusto",
+              "Muchas gracias",
+              "Muy bien"
+            ],
+            "gabarito": "Mucho gusto",
+            "explicacao": "Ouça o «tch» de «mucho» e o «g» duro de «gusto».",
+            "id": "es-001-e26"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Hasta luego",
+            "opcoes": [
+              "Hasta luego",
+              "Adiós",
+              "Buenas noches"
+            ],
+            "gabarito": "Hasta luego",
+            "explicacao": "Ouça o «h» mudo de «hasta» e o «g» duro de «luego».",
+            "id": "es-001-e27"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "¿Cómo está usted?",
+            "respostaEsperada": "¿Cómo está usted?",
+            "explicacao": "Escreva: ¿Cómo está usted?",
+            "id": "es-001-e28"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como se lê «gente»?",
+            "opcoes": [
+              "hénte",
+              "guênte",
+              "djênte"
+            ],
+            "gabarito": "hénte",
+            "explicacao": "O «g» antes de «e» soa como um «h» áspero, nunca «dj».",
+            "id": "es-001-e29"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual destas palavras precisa de til?",
+            "opcoes": [
+              "cafe → café",
+              "casa → cása",
+              "mesa → mesá"
+            ],
+            "gabarito": "cafe → café",
+            "explicacao": "Termina em vogal, mas a força está na última sílaba.",
+            "id": "es-001-e30"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual palavra está escrita com o til correto?",
+            "opcoes": [
+              "telefono",
+              "telefóno",
+              "teléfono"
+            ],
+            "gabarito": "teléfono",
+            "explicacao": "A sílaba forte é «lé»; como foge da regra, leva til nela.",
+            "id": "es-001-e31"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Com um senhor desconhecido, qual pergunta se usa?",
+            "opcoes": [
+              "¿Cómo está usted?",
+              "¿Cómo estás?",
+              "¿Cómo eres?"
+            ],
+            "gabarito": "¿Cómo está usted?",
+            "explicacao": "Com desconhecidos, usa-se «usted».",
+            "id": "es-001-e32"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "¿Cómo ___? (você, informal)",
+            "opcoes": [
+              "está",
+              "estás",
+              "estar"
+            ],
+            "gabarito": "estás",
+            "explicacao": "Com «tú», o verbo termina em «-s»: «¿Cómo estás?».",
+            "id": "es-001-e33"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Hola. ¿Cómo ___ usted? (está)",
+            "opcoes": [
+              "está",
+              "estás",
+              "eres"
+            ],
+            "gabarito": "está",
+            "explicacao": "Com «usted», o verbo não leva «-s»: «está».",
+            "id": "es-001-e34"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «¿Cómo está usted?»",
+            "opcoes": [
+              "¿Cómo",
+              "está",
+              "usted?"
+            ],
+            "gabarito": "¿Cómo está usted?",
+            "explicacao": "A pergunta formal abre com «¿».",
+            "id": "es-001-e35"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «¡Hola, Pablo! ¿Cómo estás?»",
+            "opcoes": [
+              "¡Hola,",
+              "Pablo!",
+              "¿Cómo",
+              "estás?"
+            ],
+            "gabarito": "¡Hola, Pablo! ¿Cómo estás?",
+            "explicacao": "A pergunta abre com ¿ e a exclamação com ¡.",
+            "id": "es-001-e36"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 4,
+        "min": 2,
         "enunciado": "Faça os dois papéis do diálogo em voz alta. Primeiro com um senhor desconhecido: «Buenas tardes. ¿Cómo está usted? — Muy bien, gracias. ¿Y usted?» Depois com uma amiga: «¡Hola! ¿Cómo estás? — Bien, gracias. ¿Y tú?» Mantenha as vogais inteiras e diga «Hasta luego» no fim."
       },
       {

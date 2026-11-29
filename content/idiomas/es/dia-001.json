@@ -21,12 +21,12 @@
     "blocos": [
       {
         "tipo": "intro",
-        "min": 3,
+        "min": 2,
         "texto": "Vamos começar pelos ouvidos: primeiro você escuta uma cena de café, depois aprende as letras. Você já conhece muito espanhol: hola, gracias, fiesta, siesta, plaza, paella, amigo, adiós. A escrita é regular e muitas palavras parecem com o português, e é exatamente aí que mora o risco: falar um «portunhol» em que as palavras são espanholas e os sons são portugueses. Esta aula ensina os sons que mudam. Ao lado das palavras há uma pronúncia aproximada em letras do português: «h» é um som áspero (como o «r» de «rato» em partes do Brasil); «th» é o som do «th» de «think» em inglês; «nh» e «lh» são os de «ninho» e «filho»; «tch» é o som de «tchau». O acento (á, é) marca a sílaba forte. O áudio usa o espanhol da Espanha. Na América Latina o «th» vira «s»; avisamos quando isso importar. A respelling ajuda, mas não substitui o áudio: ouça sempre antes de repetir."
       },
       {
         "tipo": "dialogo",
-        "min": 5,
+        "min": 4,
         "titulo": "En el café / No café",
         "contexto": "Clara pede um café a Mateo, o garçom. Só ouça e acompanhe: você já vai reconhecer «hola», «buenos días», «por favor», «gracias», «de nada» e «adiós».",
         "linhas": [
@@ -82,7 +82,7 @@
       },
       {
         "tipo": "alfabeto",
-        "min": 10,
+        "min": 6,
         "grupos": [
           {
             "nome": "Parte 1 — A a G",
@@ -228,130 +228,12 @@
                 "nome": "ênhe"
               }
             ]
-          },
-          {
-            "nome": "Parte 3 — O a V",
-            "letras": [
-              {
-                "maiuscula": "O",
-                "minuscula": "o",
-                "som": "nome da letra: «ó»",
-                "ipa": "/o/",
-                "exemplo": "ojo",
-                "exemploPt": "olho",
-                "nome": "ó"
-              },
-              {
-                "maiuscula": "P",
-                "minuscula": "p",
-                "som": "nome da letra: «pé»",
-                "ipa": "/pe/",
-                "exemplo": "pan",
-                "exemploPt": "pão",
-                "nome": "pé"
-              },
-              {
-                "maiuscula": "Q",
-                "minuscula": "q",
-                "som": "nome da letra: «kú» (sempre com «u» mudo: que, qui)",
-                "ipa": "/ku/",
-                "exemplo": "queso",
-                "exemploPt": "queijo",
-                "nome": "kú"
-              },
-              {
-                "maiuscula": "R",
-                "minuscula": "r",
-                "som": "nome da letra: «érre» (vibrante)",
-                "ipa": "/ˈere/",
-                "exemplo": "rojo",
-                "exemploPt": "vermelho",
-                "nome": "érre"
-              },
-              {
-                "maiuscula": "S",
-                "minuscula": "s",
-                "som": "nome da letra: «ése»",
-                "ipa": "/ˈese/",
-                "exemplo": "sol",
-                "exemploPt": "sol",
-                "nome": "ése"
-              },
-              {
-                "maiuscula": "T",
-                "minuscula": "t",
-                "som": "nome da letra: «té»",
-                "ipa": "/te/",
-                "exemplo": "tres",
-                "exemploPt": "três",
-                "nome": "té"
-              },
-              {
-                "maiuscula": "U",
-                "minuscula": "u",
-                "som": "nome da letra: «ú»",
-                "ipa": "/u/",
-                "exemplo": "uno",
-                "exemploPt": "um",
-                "nome": "ú"
-              },
-              {
-                "maiuscula": "V",
-                "minuscula": "v",
-                "som": "nome da letra: «úbe» (soa como o b)",
-                "ipa": "/ˈuβe/",
-                "exemplo": "vino",
-                "exemploPt": "vinho",
-                "nome": "úbe"
-              }
-            ]
-          },
-          {
-            "nome": "Parte 4 — W, X, Y, Z",
-            "letras": [
-              {
-                "maiuscula": "W",
-                "minuscula": "w",
-                "som": "nome da letra: «úbe dóble» (só em palavras estrangeiras)",
-                "ipa": "/ˈuβe ˈðoβle/",
-                "exemplo": "whisky",
-                "exemploPt": "uísque",
-                "nome": "úbe dóble"
-              },
-              {
-                "maiuscula": "X",
-                "minuscula": "x",
-                "som": "nome da letra: «ékis»",
-                "ipa": "/ˈekis/",
-                "exemplo": "taxi",
-                "exemploPt": "táxi",
-                "nome": "ékis"
-              },
-              {
-                "maiuscula": "Y",
-                "minuscula": "y",
-                "som": "nome da letra: «i griéga»",
-                "ipa": "/i ˈɡrjeɣa/",
-                "exemplo": "yo",
-                "exemploPt": "eu",
-                "nome": "i griéga"
-              },
-              {
-                "maiuscula": "Z",
-                "minuscula": "z",
-                "som": "nome da letra: «théta» (th como em «think»)",
-                "ipa": "/ˈθeta/",
-                "exemplo": "zapato",
-                "exemploPt": "sapato",
-                "nome": "théta"
-              }
-            ]
           }
         ]
       },
       {
         "tipo": "palavras",
-        "min": 6,
+        "min": 5,
         "itens": [
           {
             "ru": "hola",
@@ -412,8 +294,155 @@
         ]
       },
       {
+        "tipo": "exercicios",
+        "min": 10,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "hola",
+            "opcoes": [
+              "hola",
+              "adiós",
+              "gracias"
+            ],
+            "gabarito": "hola",
+            "explicacao": "Ouça o «h» mudo: começa direto na vogal «o».",
+            "id": "es-001-e01"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "buenos días",
+            "opcoes": [
+              "buenos días",
+              "buenas tardes",
+              "buenas noches"
+            ],
+            "gabarito": "buenos días",
+            "explicacao": "Ouça «días» com «d» duro antes de «i».",
+            "id": "es-001-e02"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "por favor",
+            "opcoes": [
+              "por favor",
+              "de nada",
+              "mucho gusto"
+            ],
+            "gabarito": "por favor",
+            "explicacao": "Ouça «por» e o «v» de «favor» quase como «b».",
+            "id": "es-001-e03"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "jamón",
+            "opcoes": [
+              "jamón",
+              "camón",
+              "gamón"
+            ],
+            "gabarito": "jamón",
+            "explicacao": "Ouça o «j», um «h» áspero.",
+            "id": "es-001-e04"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "buenos días",
+            "respostaEsperada": "buenos días",
+            "explicacao": "Escreva: buenos días.",
+            "id": "es-001-e05"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "gracias",
+            "respostaEsperada": "gracias",
+            "explicacao": "Escreva «gracias» com «c» antes de «i».",
+            "id": "es-001-e06"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual saudação você usa pela manhã?",
+            "opcoes": [
+              "Buenos días.",
+              "Buenas tardes.",
+              "Buenas noches."
+            ],
+            "gabarito": "Buenos días.",
+            "explicacao": "De manhã se diz «buenos días».",
+            "id": "es-001-e07"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "O que se responde a «Gracias»?",
+            "opcoes": [
+              "Por favor.",
+              "De nada.",
+              "Hasta luego."
+            ],
+            "gabarito": "De nada.",
+            "explicacao": "«De nada» é a resposta a um agradecimento.",
+            "id": "es-001-e08"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como soa o «h» em «hola» e «hotel»?",
+            "opcoes": [
+              "É mudo (não soa).",
+              "Soa como «r» forte.",
+              "Soa como «tch»."
+            ],
+            "gabarito": "É mudo (não soa).",
+            "explicacao": "Em espanhol a letra «h» nunca tem som.",
+            "id": "es-001-e09"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "___ días. (bom dia)",
+            "opcoes": [
+              "Buenos",
+              "Buenas",
+              "Bueno"
+            ],
+            "gabarito": "Buenos",
+            "explicacao": "«Días» é masculino plural: «buenos días».",
+            "id": "es-001-e10"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Muy bien, ___ . (obrigado)",
+            "opcoes": [
+              "gracias",
+              "adiós",
+              "hola"
+            ],
+            "gabarito": "gracias",
+            "explicacao": "«Gracias» agradece.",
+            "id": "es-001-e11"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «Un café, por favor.»",
+            "opcoes": [
+              "Un",
+              "café,",
+              "por",
+              "favor."
+            ],
+            "gabarito": "Un café, por favor.",
+            "explicacao": "Pedido simples no café: substantivo e «por favor».",
+            "id": "es-001-e12"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 6,
+        "min": 3,
         "enunciado": "Tarefa em voz alta, em três passos. Primeiro, soletre o seu nome (por exemplo: F-E-L-I-P-E: éfe, é, éle, i, pé, é). Depois soletre o nome da sua cidade. Por fim, faça o papel de Clara do diálogo e diga: «Buenos días. Un café, por favor. Gracias. Adiós.» Repita ouvindo o áudio antes de cada frase."
       }
     ]

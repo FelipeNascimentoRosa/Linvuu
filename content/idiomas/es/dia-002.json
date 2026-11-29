@@ -20,8 +20,132 @@
     "duracaoMin": 30,
     "blocos": [
       {
+        "tipo": "alfabeto",
+        "min": 5,
+        "grupos": [
+          {
+            "nome": "Parte 3 — O a V",
+            "letras": [
+              {
+                "maiuscula": "O",
+                "minuscula": "o",
+                "som": "nome da letra: «ó»",
+                "ipa": "/o/",
+                "exemplo": "ojo",
+                "exemploPt": "olho",
+                "nome": "ó"
+              },
+              {
+                "maiuscula": "P",
+                "minuscula": "p",
+                "som": "nome da letra: «pé»",
+                "ipa": "/pe/",
+                "exemplo": "pan",
+                "exemploPt": "pão",
+                "nome": "pé"
+              },
+              {
+                "maiuscula": "Q",
+                "minuscula": "q",
+                "som": "nome da letra: «kú» (sempre com «u» mudo: que, qui)",
+                "ipa": "/ku/",
+                "exemplo": "queso",
+                "exemploPt": "queijo",
+                "nome": "kú"
+              },
+              {
+                "maiuscula": "R",
+                "minuscula": "r",
+                "som": "nome da letra: «érre» (vibrante)",
+                "ipa": "/ˈere/",
+                "exemplo": "rojo",
+                "exemploPt": "vermelho",
+                "nome": "érre"
+              },
+              {
+                "maiuscula": "S",
+                "minuscula": "s",
+                "som": "nome da letra: «ése»",
+                "ipa": "/ˈese/",
+                "exemplo": "sol",
+                "exemploPt": "sol",
+                "nome": "ése"
+              },
+              {
+                "maiuscula": "T",
+                "minuscula": "t",
+                "som": "nome da letra: «té»",
+                "ipa": "/te/",
+                "exemplo": "tres",
+                "exemploPt": "três",
+                "nome": "té"
+              },
+              {
+                "maiuscula": "U",
+                "minuscula": "u",
+                "som": "nome da letra: «ú»",
+                "ipa": "/u/",
+                "exemplo": "uno",
+                "exemploPt": "um",
+                "nome": "ú"
+              },
+              {
+                "maiuscula": "V",
+                "minuscula": "v",
+                "som": "nome da letra: «úbe» (soa como o b)",
+                "ipa": "/ˈuβe/",
+                "exemplo": "vino",
+                "exemploPt": "vinho",
+                "nome": "úbe"
+              }
+            ]
+          },
+          {
+            "nome": "Parte 4 — W, X, Y, Z",
+            "letras": [
+              {
+                "maiuscula": "W",
+                "minuscula": "w",
+                "som": "nome da letra: «úbe dóble» (só em palavras estrangeiras)",
+                "ipa": "/ˈuβe ˈðoβle/",
+                "exemplo": "whisky",
+                "exemploPt": "uísque",
+                "nome": "úbe dóble"
+              },
+              {
+                "maiuscula": "X",
+                "minuscula": "x",
+                "som": "nome da letra: «ékis»",
+                "ipa": "/ˈekis/",
+                "exemplo": "taxi",
+                "exemploPt": "táxi",
+                "nome": "ékis"
+              },
+              {
+                "maiuscula": "Y",
+                "minuscula": "y",
+                "som": "nome da letra: «i griéga»",
+                "ipa": "/i ˈɡrjeɣa/",
+                "exemplo": "yo",
+                "exemploPt": "eu",
+                "nome": "i griéga"
+              },
+              {
+                "maiuscula": "Z",
+                "minuscula": "z",
+                "som": "nome da letra: «théta» (th como em «think»)",
+                "ipa": "/ˈθeta/",
+                "exemplo": "zapato",
+                "exemploPt": "sapato",
+                "nome": "théta"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "tipo": "palavras",
-        "min": 4,
+        "min": 3,
         "itens": [
           {
             "ru": "el jamón",
@@ -69,7 +193,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 5,
+        "min": 4,
         "titulo": "Vogais inteiras e as letras j, g, c, qu, z",
         "explicacao": "Ouça os exemplos antes de ler cada passo. PASSO 1: o espanhol tem cinco vogais: a, e, i, o, u. Elas são sempre claras e inteiras. O «e» final não vira «i»: «leche» soa «létche», não «létchi». O «o» final não vira «u»: «todo» soa «tôdo», não «tôdu». PASSO 2: não existe vogal nasal. Em «pan» e «mano», o «n» soa por inteiro. PASSO 3: a letra «j» soa como um «h» áspero, parecido com o «r» de «rato» em partes do Brasil. «Jamón» soa «hamón». Nunca soa «dj». PASSO 4: o «g» antes de «e» e de «i» soa igual ao «j»: «gente» soa «hénte». Antes de «a», «o» e «u», o «g» é duro, como em «gato». PASSO 5: para o «g» duro antes de «e» e «i», escreve-se «gu», e o «u» não soa: «guitarra» soa «guitárra». PASSO 6: o «c» antes de «a», «o» e «u» soa «k»: «casa». Para o «k» antes de «e» e «i», escreve-se «qu», com o «u» mudo: «queso» soa «késo». PASSO 7: o «c» antes de «e» e «i», e a letra «z», soam «th» na Espanha, como o «th» de «think» em inglês: «cena» soa «théna», «zapato» soa «thapáto». Na América Latina soam como «s». As duas pronúncias estão certas; este curso usa a da Espanha.",
         "comparacao": "em português, «ge» soa «jê» e «ce» soa «sê». Em espanhol, «ge» soa «hê» e «ce» soa «thê» (ou «sê» na América Latina). Quem lê «jamón» como «djamón» ou «gente» como «djênte» fala portunhol.",
@@ -134,24 +258,27 @@
           {
             "errado": "ler «jamón» como «djamón»",
             "certo": "hamón",
-            "motivo": "O «j» soa como um «h» áspero, nunca «dj»."
+            "motivo": "O «j» soa como um «h» áspero, nunca «dj».",
+            "audio": "jamón"
           },
           {
             "errado": "ler «queso» como «kuêso»",
             "certo": "késo",
-            "motivo": "Em «que» e «qui» o «u» é mudo."
+            "motivo": "Em «que» e «qui» o «u» é mudo.",
+            "audio": "queso"
           },
           {
             "errado": "ler «leche» como «létchi»",
             "certo": "létche",
-            "motivo": "A vogal final do espanhol não reduz."
+            "motivo": "A vogal final do espanhol não reduz.",
+            "audio": "leche"
           }
         ],
         "tag": "Pronúncia"
       },
       {
         "tipo": "gramatica",
-        "min": 5,
+        "min": 4,
         "titulo": "Os sons ll, ñ, ch, h, rr, b, v, d, t e s",
         "explicacao": "Continue ouvindo primeiro. PASSO 1: «ll» e «y» no começo de sílaba soam como um «lh» suave ou um «i» curto: «calle» soa «cálhe», «yo» soa «iô». Na Argentina soam como o «x» de «xícara». PASSO 2: «ñ» soa «nh»: «niño» soa «nínho», «España» soa «espánha». PASSO 3: «ch» soa «tch»: «leche», «chico». PASSO 4: o «h» é mudo: «hola» soa «ôla», «hotel» soa «otél». PASSO 5: o «r» no começo da palavra e o «rr» são vibrantes fortes: «rojo», «perro». Entre vogais, o «r» simples é uma batida só. Isso muda o sentido: «pero» quer dizer «mas», e «perro» quer dizer «cachorro». PASSO 6: «b» e «v» soam igual, como o «b» de «bola»: «vino» soa «bino». PASSO 7: «t» e «d» nunca viram «tch» e «dj», nem antes de «i»: «tío» e «día» soam duros. PASSO 8: o «s» é sempre «s», nunca «z»: «casa» soa «kása», não «káza».",
         "comparacao": "o português tem quase todos esses sons, e por isso o erro é trocar um som espanhol por um português parecido. As cinco armadilhas: a vogal final que não reduz, o «j» que é «h» e não «dj», o «s» de «casa» que não é «z», o «t» e o «d» que não viram «tch» e «dj» antes de «i», e o «rr» vibrante. O «lh» e o «nh» do português existem em espanhol como «ll» e «ñ».",
@@ -225,29 +352,33 @@
           {
             "errado": "ler «día» como «djia»",
             "certo": "día",
-            "motivo": "Em espanhol o «d» não vira «dj» antes de «i»."
+            "motivo": "Em espanhol o «d» não vira «dj» antes de «i».",
+            "audio": "día"
           },
           {
             "errado": "ler «pero» e «perro» da mesma forma",
             "certo": "péro (batida) e pérro (vibrante)",
-            "motivo": "O «rr» vibrante muda a palavra: mas × cachorro."
+            "motivo": "O «rr» vibrante muda a palavra: mas × cachorro.",
+            "audio": "perro"
           },
           {
             "errado": "ler «casa» como «káza»",
             "certo": "kása",
-            "motivo": "O «s» espanhol nunca soa como «z»."
+            "motivo": "O «s» espanhol nunca soa como «z».",
+            "audio": "casa"
           },
           {
             "errado": "ler «hotel» com um h áspero",
             "certo": "otél",
-            "motivo": "O «h» é mudo; o h áspero é do «j»."
+            "motivo": "O «h» é mudo; o h áspero é do «j».",
+            "audio": "hotel"
           }
         ],
         "tag": "Pronúncia"
       },
       {
         "tipo": "exercicios",
-        "min": 7,
+        "min": 9,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -260,7 +391,7 @@
             ],
             "gabarito": "el queso",
             "explicacao": "Ouça o início: «k» de «que». «Beso» e «peso» começam com «b» e «p».",
-            "id": "es-001-e01"
+            "id": "es-001-e13"
           },
           {
             "tipo": "audio-recognition",
@@ -273,7 +404,7 @@
             ],
             "gabarito": "la cena",
             "explicacao": "O som inicial é «th» (ou «s»), diferente de «p» e «b».",
-            "id": "es-001-e02"
+            "id": "es-001-e14"
           },
           {
             "tipo": "audio-recognition",
@@ -286,7 +417,7 @@
             ],
             "gabarito": "el niño",
             "explicacao": "Ouça o «nh» no meio da palavra.",
-            "id": "es-001-e03"
+            "id": "es-001-e15"
           },
           {
             "tipo": "audio-recognition",
@@ -299,7 +430,20 @@
             ],
             "gabarito": "la calle",
             "explicacao": "Ouça o «lh» suave do «ll» e o «e» final inteiro.",
-            "id": "es-001-e04"
+            "id": "es-001-e16"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "perro",
+            "opcoes": [
+              "pero",
+              "perro",
+              "pelo"
+            ],
+            "gabarito": "perro",
+            "explicacao": "Ouça o «rr» vibrante de «perro».",
+            "id": "es-001-e17"
           },
           {
             "tipo": "audio-recognition",
@@ -307,7 +451,7 @@
             "audio": "la calle",
             "respostaEsperada": "la calle",
             "explicacao": "O som «lh» suave se escreve «ll»: «calle».",
-            "id": "es-001-e05"
+            "id": "es-001-e18"
           },
           {
             "tipo": "audio-recognition",
@@ -315,7 +459,7 @@
             "audio": "el jamón",
             "respostaEsperada": "el jamón",
             "explicacao": "O som de h áspero antes de «a» se escreve «j»: «jamón».",
-            "id": "es-001-e06"
+            "id": "es-001-e19"
           },
           {
             "tipo": "multiple-choice",
@@ -327,7 +471,7 @@
             ],
             "gabarito": "théna",
             "explicacao": "«c» antes de «e» soa «th» na Espanha (na América Latina, «s»).",
-            "id": "es-001-e07"
+            "id": "es-001-e20"
           },
           {
             "tipo": "multiple-choice",
@@ -339,7 +483,7 @@
             ],
             "gabarito": "nínho",
             "explicacao": "A letra «ñ» soa «nh».",
-            "id": "es-001-e08"
+            "id": "es-001-e21"
           },
           {
             "tipo": "multiple-choice",
@@ -351,18 +495,42 @@
             ],
             "gabarito": "késo",
             "explicacao": "Em «que», o «u» é mudo.",
-            "id": "es-001-e09"
+            "id": "es-001-e22"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "El ___ es delicioso. (o queijo)",
+            "opcoes": [
+              "queso",
+              "keso",
+              "quiso"
+            ],
+            "gabarito": "queso",
+            "explicacao": "O som «k» antes de «e» escreve-se «qu»: «queso».",
+            "id": "es-001-e23"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "La ___ es larga. (a rua)",
+            "opcoes": [
+              "caye",
+              "calle",
+              "calhe"
+            ],
+            "gabarito": "calle",
+            "explicacao": "O «ll» se escreve com dois «l»: «calle».",
+            "id": "es-001-e24"
           }
         ]
       },
       {
         "tipo": "producao",
-        "min": 6,
+        "min": 3,
         "enunciado": "Ouça a frase e repita em voz alta, primeiro devagar, depois mais rápido, cinco vezes: «Jorge compra jamón y queso. El perro de Rosa corre por la calle.» Cuide do «j» (h áspero), do «rr» vibrante e do «s» de «Rosa» (sem «z»). Depois leia de novo: jamón, gente, queso, cena, zapato, calle, niño, perro."
       },
       {
         "tipo": "revisao",
-        "min": 3,
+        "min": 2,
         "enunciado": "Soletre o nome da sua cidade em espanhol e diga «hola», «gracias» e «adiós» sem olhar."
       }
     ]
