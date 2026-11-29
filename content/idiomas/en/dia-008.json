@@ -55,33 +55,7 @@
             ],
             "gabarito": "I am from Brazil",
             "explicacao": "Ouça o sujeito logo no começo: «I am».",
-            "id": "en-002-e09"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escolha.",
-            "audio": "She is not tired",
-            "opcoes": [
-              "She is not tired",
-              "She is tired",
-              "He is not tired"
-            ],
-            "gabarito": "She is not tired",
-            "explicacao": "Ouça «not» depois do verbo e o sujeito «she».",
-            "id": "en-002-e10"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escolha.",
-            "audio": "Are you a student",
-            "opcoes": [
-              "Are you a student",
-              "Is he a student",
-              "Are they students"
-            ],
-            "gabarito": "Are you a student",
-            "explicacao": "Ouça o verbo no começo e depois «you»: é pergunta.",
-            "id": "en-002-e11"
+            "id": "en-002-e37"
           },
           {
             "tipo": "audio-recognition",
@@ -94,29 +68,7 @@
             ],
             "gabarito": "He is a teacher",
             "explicacao": "Ouça o sujeito «he» e a profissão «teacher», com o som «ti» no começo.",
-            "id": "en-002-e12"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Where are you from",
-            "respostaEsperada": "Where are you from?",
-            "explicacao": "De onde você é?",
-            "id": "en-002-r01",
-            "complemento": true
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escolha.",
-            "audio": "We are not late",
-            "opcoes": [
-              "We are not late",
-              "We are late",
-              "They are not late"
-            ],
-            "gabarito": "We are not late",
-            "explicacao": "Ouça se aparece «not» depois de «are» e o sujeito «we».",
-            "id": "en-002-e13"
+            "id": "en-002-e38"
           },
           {
             "tipo": "audio-recognition",
@@ -129,20 +81,7 @@
             ],
             "gabarito": "Is she busy",
             "explicacao": "Ouça o verbo «is» no começo e o sujeito «she», com o som «shii».",
-            "id": "en-002-e14"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escolha.",
-            "audio": "I am hungry and tired",
-            "opcoes": [
-              "I am hungry and tired",
-              "I am happy and tired",
-              "I am hungry and busy"
-            ],
-            "gabarito": "I am hungry and tired",
-            "explicacao": "Ouça as duas palavras que descrevem como a pessoa está: «hungry» e «tired».",
-            "id": "en-002-e15"
+            "id": "en-002-e39"
           },
           {
             "tipo": "audio-recognition",
@@ -155,16 +94,7 @@
             ],
             "gabarito": "Yes, he is",
             "explicacao": "Ouça se a resposta começa com «yes» ou «no» e qual é o sujeito.",
-            "id": "en-002-e16"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "She is not tired",
-            "respostaEsperada": "She is not tired.",
-            "explicacao": "Ela não está cansada.",
-            "id": "en-002-r02",
-            "complemento": true
+            "id": "en-002-e40"
           },
           {
             "tipo": "audio-recognition",
@@ -177,7 +107,31 @@
             ],
             "gabarito": "It is cold",
             "explicacao": "Ouça a última palavra: «cold» é frio, «hot» é calor e «late» é tarde.",
-            "id": "en-002-e17"
+            "id": "en-002-e41"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+            "audio": "Hi! I'm from Brazil. Nice to meet you.",
+            "respostaEsperada": "Hi! I'm from Brazil. Nice to meet you.",
+            "explicacao": "Oi! Eu sou do Brasil. Prazer em conhecer você.",
+            "id": "en-002-e42"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+            "audio": "I'm not tired. We are ready!",
+            "respostaEsperada": "I'm not tired. We are ready!",
+            "explicacao": "Eu não estou cansado. Nós estamos prontos!",
+            "id": "en-002-e43"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+            "audio": "Are you a student? Yes, I am.",
+            "respostaEsperada": "Are you a student? Yes, I am.",
+            "explicacao": "Você é estudante? Sim, sou.",
+            "id": "en-002-e44"
           },
           {
             "tipo": "audio-recognition",
@@ -185,15 +139,7 @@
             "audio": "We are happy",
             "respostaEsperada": "We are happy",
             "explicacao": "Escreva: we are happy. Sujeito «we» com o verbo «are».",
-            "id": "en-002-e18"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "He is a doctor",
-            "respostaEsperada": "He is a doctor",
-            "explicacao": "Escreva: he is a doctor, com o «a» antes da profissão.",
-            "id": "en-002-e19"
+            "id": "en-002-e45"
           },
           {
             "tipo": "audio-recognition",
@@ -201,16 +147,7 @@
             "audio": "I am not tired",
             "respostaEsperada": "I am not tired",
             "explicacao": "Escreva: i am not tired. O «not» fica depois do «am».",
-            "id": "en-002-e20"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "He is a teacher",
-            "respostaEsperada": "He is a teacher.",
-            "explicacao": "Ele é professor.",
-            "id": "en-002-r03",
-            "complemento": true
+            "id": "en-002-e46"
           },
           {
             "tipo": "audio-recognition",
@@ -218,15 +155,7 @@
             "audio": "What is your name",
             "respostaEsperada": "What is your name",
             "explicacao": "Escreva: what is your name. Palavra interrogativa, verbo e sujeito.",
-            "id": "en-002-e21"
-          },
-          {
-            "tipo": "audio-recognition",
-            "enunciado": "Ouça e escreva.",
-            "audio": "Are they ready",
-            "respostaEsperada": "Are they ready",
-            "explicacao": "Escreva: are they ready. O verbo «are» vem antes de «they».",
-            "id": "en-002-e22"
+            "id": "en-002-e47"
           },
           {
             "tipo": "multiple-choice",
@@ -238,7 +167,7 @@
             ],
             "gabarito": "is",
             "explicacao": "«he», «she» e «it» usam «is».",
-            "id": "en-002-e23"
+            "id": "en-002-e48"
           },
           {
             "tipo": "multiple-choice",
@@ -250,40 +179,7 @@
             ],
             "gabarito": "Yes, I am.",
             "explicacao": "A resposta curta com «yes» não se contrai, e «am» é a forma de «I».",
-            "id": "en-002-e24"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Is she busy",
-            "respostaEsperada": "Is she busy?",
-            "explicacao": "Ela está ocupada?",
-            "id": "en-002-r04",
-            "complemento": true
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual frase está correta?",
-            "opcoes": [
-              "She is not a teacher.",
-              "She not is a teacher.",
-              "She no is a teacher."
-            ],
-            "gabarito": "She is not a teacher.",
-            "explicacao": "O «not» fica depois do «to be», e não se usa «no» para negar o verbo.",
-            "id": "en-002-e25"
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual é a contração de «he is»?",
-            "opcoes": [
-              "he's",
-              "his",
-              "hes'"
-            ],
-            "gabarito": "he's",
-            "explicacao": "A contração usa apóstrofo no lugar da vogal: he's.",
-            "id": "en-002-e26"
+            "id": "en-002-e49"
           },
           {
             "tipo": "multiple-choice",
@@ -295,7 +191,7 @@
             ],
             "gabarito": "It's cold.",
             "explicacao": "Em inglês o sujeito não some: usa-se «it». E o frio usa «to be», não «have».",
-            "id": "en-002-e27"
+            "id": "en-002-e50"
           },
           {
             "tipo": "multiple-choice",
@@ -307,73 +203,7 @@
             ],
             "gabarito": "I am a teacher.",
             "explicacao": "Profissão no singular leva artigo. «Teacher» começa com som de consoante, então é «a».",
-            "id": "en-002-e28"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Yes, he is",
-            "respostaEsperada": "Yes, he is.",
-            "explicacao": "Sim, ele é.",
-            "id": "en-002-r05",
-            "complemento": true
-          },
-          {
-            "tipo": "multiple-choice",
-            "enunciado": "Qual é a contração certa de «they are»?",
-            "opcoes": [
-              "they're",
-              "theyre",
-              "they's"
-            ],
-            "gabarito": "they're",
-            "explicacao": "A contração troca a vogal de «are» por apóstrofo: they're.",
-            "id": "en-002-e29"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "I ___ Brazilian. (sou)",
-            "opcoes": [
-              "am",
-              "is",
-              "are"
-            ],
-            "gabarito": "am",
-            "explicacao": "«am» só combina com «I».",
-            "id": "en-002-e30"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "They ___ students. (são)",
-            "opcoes": [
-              "are",
-              "is",
-              "am"
-            ],
-            "gabarito": "are",
-            "explicacao": "«they» usa «are».",
-            "id": "en-002-e31"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "He ___ not here. (não está)",
-            "opcoes": [
-              "is",
-              "are",
-              "am"
-            ],
-            "gabarito": "is",
-            "explicacao": "«he» usa «is».",
-            "id": "en-002-e32"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "We are happy",
-            "respostaEsperada": "We are happy.",
-            "explicacao": "Nós estamos felizes.",
-            "id": "en-002-r06",
-            "complemento": true
+            "id": "en-002-e51"
           },
           {
             "tipo": "fill-gap",
@@ -385,7 +215,7 @@
             ],
             "gabarito": "Are",
             "explicacao": "Em pergunta, o verbo vem antes do sujeito, e «you» usa «are».",
-            "id": "en-002-e33"
+            "id": "en-002-e52"
           },
           {
             "tipo": "fill-gap",
@@ -396,19 +226,7 @@
             ],
             "gabarito": "an",
             "explicacao": "«Engineer» começa com som de vogal, então o artigo é «an».",
-            "id": "en-002-e34"
-          },
-          {
-            "tipo": "fill-gap",
-            "enunciado": "___ cold today! (está frio hoje)",
-            "opcoes": [
-              "It's",
-              "Is",
-              "He's"
-            ],
-            "gabarito": "It's",
-            "explicacao": "O sujeito «it» é obrigatório na frase do tempo.",
-            "id": "en-002-e35"
+            "id": "en-002-e53"
           },
           {
             "tipo": "fill-gap",
@@ -420,28 +238,19 @@
             ],
             "gabarito": "isn't",
             "explicacao": "Com «he», o verbo é «is», e a forma negativa é «isn't».",
-            "id": "en-002-e36"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "I am not tired",
-            "respostaEsperada": "I am not tired.",
-            "explicacao": "Eu não estou cansado.",
-            "id": "en-002-r07",
-            "complemento": true
+            "id": "en-002-e54"
           },
           {
             "tipo": "fill-gap",
-            "enunciado": "We are ___ ready. (não estamos prontos)",
+            "enunciado": "I ___ hungry! (estou com fome)",
             "opcoes": [
-              "not",
-              "no",
-              "isn't"
+              "am",
+              "have",
+              "is"
             ],
-            "gabarito": "not",
-            "explicacao": "O «not» vem depois do «are» e nega o verbo. O «no» não serve aqui.",
-            "id": "en-002-e37"
+            "gabarito": "am",
+            "explicacao": "Fome usa o verbo «to be», nunca «have».",
+            "id": "en-002-e55"
           },
           {
             "tipo": "sentence-ordering",
@@ -454,20 +263,7 @@
             ],
             "gabarito": "Where are you from?",
             "explicacao": "Palavra interrogativa, depois o verbo, depois o sujeito.",
-            "id": "en-002-e38"
-          },
-          {
-            "tipo": "sentence-ordering",
-            "enunciado": "Ordene: «She is not happy.»",
-            "opcoes": [
-              "She",
-              "is",
-              "not",
-              "happy"
-            ],
-            "gabarito": "She is not happy.",
-            "explicacao": "O «not» vem depois do verbo.",
-            "id": "en-002-e39"
+            "id": "en-002-e56"
           },
           {
             "tipo": "sentence-ordering",
@@ -480,57 +276,27 @@
             ],
             "gabarito": "Is he a doctor?",
             "explicacao": "Pergunta de sim ou não: o verbo «is» vem antes do sujeito «he».",
-            "id": "en-002-e40"
-          },
-          {
-            "tipo": "repeat",
-            "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-            "audio": "Are they ready",
-            "respostaEsperada": "Are they ready?",
-            "explicacao": "Eles estão prontos?",
-            "id": "en-002-r08",
-            "complemento": true
+            "id": "en-002-e57"
           },
           {
             "tipo": "producao",
-            "enunciado": "Escreva 4 frases em inglês: quem você é, de onde é, como está agora e uma frase negativa.",
-            "respostaEsperada": "I am Felipe. I am from Brazil. I am tired. I am not a doctor.",
-            "explicacao": "Escrever quatro frases seguidas mostra se você domina «am», «is» e «are», o «not» depois do verbo e o sujeito sempre presente.",
-            "id": "en-002-e41"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Escreva uma pergunta de sim ou não sobre um amigo e as duas respostas curtas, uma com «yes» e outra com «no».",
-            "respostaEsperada": "Is Maria a doctor? Yes, she is. No, she isn't.",
-            "explicacao": "Uma pergunta e as duas respostas curtas treinam o verbo no começo da pergunta e a resposta com «yes» sem contração.",
-            "id": "en-002-e42"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Escreva em inglês: está frio e você está com fome.",
-            "respostaEsperada": "It's cold. I'm hungry.",
-            "explicacao": "O sujeito «it» é obrigatório na frase do tempo, e fome usa «to be», nunca «have».",
-            "id": "en-002-e43"
-          },
-          {
-            "tipo": "producao",
-            "enunciado": "Corrija, escrevendo certo: «Am tired. He no is here.»",
-            "respostaEsperada": "I am tired. He is not here.",
-            "explicacao": "Sem sujeito a frase fica errada, e o «not» deve vir depois do verbo. Corrigir erros fixa a regra.",
-            "id": "en-002-e44"
+            "enunciado": "Escreva 4 frases em inglês: quem você é, de onde é, como está agora e uma negativa («I'm not...»).",
+            "respostaEsperada": "I am Felipe. I am from Brazil. I am happy. I am not tired.",
+            "explicacao": "Com esse bloco você fecha toda a apresentação básica em inglês: afirmar, negar e perguntar com segurança.",
+            "id": "en-002-e58"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 5,
-        "enunciado": "Fale: apresente-se em 5 frases, como o Carlos fez no texto: nome, origem, profissão ou estudo, como você está e uma frase negativa. Depois faça duas perguntas a um colega, como a Emma fez.",
+        "enunciado": "Fale: apresente-se em 5 frases, como o Carlos fez no texto: nome, origem, profissão ou estudo, como você está e uma frase negativa. Depois faça duas perguntas a um colega: «Are you a student? Where are you from?»",
         "exemplo": "Hello! I'm Felipe. I'm from Brazil. I'm a teacher. I'm happy. I'm not tired. Are you a student? Where are you from?"
       },
       {
         "tipo": "revisao",
         "min": 3,
-        "enunciado": "Já consigo? Soletrar o meu nome e cumprimentar como na aula 1. Dizer quem sou, de onde sou e como estou com «am», «is» e «are». Negar com «not». Perguntar com o verbo no começo e responder curto, sem contrair no «yes». Se algum item falhar, refaça a sessão correspondente."
+        "enunciado": "Conquista das Aulas 1 e 2: você já cumprimenta, soletra em inglês, reconhece os sons que o português não tem e domina «to be» para se apresentar, negar com «not», perguntar invertendo o verbo e responder curto. Próxima aula: países, números e idade."
       }
     ]
   },

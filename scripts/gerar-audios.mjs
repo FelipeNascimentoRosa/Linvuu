@@ -11,6 +11,7 @@
 // O texto lido pela voz NÃO tem acento tônico (U+0301): o acento é só gráfico.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import pkg from 'node-edge-tts';
 
 const { EdgeTTS } = pkg;
@@ -88,7 +89,9 @@ async function main() {
   const csvNarr = path.join(raiz, 'content', 'audio', `${idioma}-narracao-gravar.csv`);
   if (fs.existsSync(csvNarr)) { const ja = new Set(linhas.map((l) => l.arquivo)); linhas = linhas.concat(lerCsv(fs.readFileSync(csvNarr, 'utf8')).filter((l) => !ja.has(l.arquivo))); }
   fs.mkdirSync(dir, { recursive: true });
-  const existe = (l) => fs.existsSync(path.join(dir, l.arquivo));
+  const v2IdxPath = path.join(raiz, 'public', 'audio', 'v2', idioma, 'index.json');
+  const v2Index = fs.existsSync(v2IdxPath) ? new Set(JSON.parse(fs.readFileSync(v2IdxPath, 'utf8'))) : new Set();
+  const existe = (l) => fs.existsSync(path.join(dir, l.arquivo)) || v2Index.has(l.arquivo.replace('.mp3', ''));
   let pendentes = linhas.filter((l) => refazer.has(l.arquivo.replace('.mp3', '')) || !existe(l));
   const pulados = linhas.length - pendentes.length;
   if (limite > 0 && pendentes.length > limite) {
@@ -133,4 +136,4 @@ async function main() {
   if (falhas.length) { console.error('Falhas:\n' + falhas.slice(0, 20).join('\n')); process.exitCode = 1; }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main();

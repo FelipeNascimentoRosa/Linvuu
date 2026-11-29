@@ -77,7 +77,7 @@
       },
       {
         "tipo": "palavras",
-        "min": 4,
+        "min": 3,
         "itens": [
           {
             "ru": "tired",
@@ -146,7 +146,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 7,
+        "min": 5,
         "titulo": "Dizer «não»: am not, is not, are not",
         "explicacao": "PASSO 1: para dizer «não», coloque «not» depois do «to be». Ouça: «I am not tired». «She is not here». «They are not ready». PASSO 2: em português, a negação vem antes do verbo: «não estou cansado». Em inglês, vem depois do verbo: «I am not tired». PASSO 3: o «not» fica sempre depois do verbo. Não diga «He not is happy». PASSO 4: não confunda «no» e «not». «No» é a resposta: não. «Not» nega o verbo. Diga assim: «No, I am not tired». PASSO 5: repare no diálogo. O Ben disse «we are not ready». Foi o «not» depois de «are».",
         "comparacao": "em português a negação vem ANTES do verbo, como em «não estou cansado». Em inglês, com «to be», ela vem DEPOIS, como em «I am not tired».",
@@ -229,7 +229,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 7,
+        "min": 5,
         "titulo": "Contrações da negativa, o «it» e estar com fome",
         "explicacao": "PASSO 1: na fala, quase ninguém diz «is not». Diz «isn't», que soa «ízent». E «are not» vira «aren't», que soa «árent». PASSO 2: com «he», «she», «it», «you», «we» e «they» há duas formas certas. «He isn't» ou «He's not». «You aren't» ou «You're not». Escolha a que sair mais natural. PASSO 3: com «I» há uma forma só: «I'm not». A forma «amn't» não existe no inglês padrão. PASSO 4: o «it» também serve para falar do tempo. Em português dizemos «está frio», sem sujeito. Em inglês diga «It's cold». Nunca «is cold». PASSO 5: para fome, frio, calor e cansaço, use o «to be». Em português dizemos «estou com fome». Em inglês, diga «I'm hungry». Nunca use «have». Não existe «I have hungry».",
         "comparacao": "em português dizemos «estou com fome» e «está frio» sem sujeito. Em inglês, fome, frio, calor e cansaço usam o «to be», e o sujeito «it» aparece sempre na frase do tempo.",
@@ -315,15 +315,164 @@
         "tag": "Verbos"
       },
       {
+        "tipo": "exercicios",
+        "min": 8,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "She is not tired",
+            "opcoes": [
+              "She is not tired",
+              "She is tired",
+              "He is not tired"
+            ],
+            "gabarito": "She is not tired",
+            "explicacao": "Ouça «she is» e o «not» logo depois do verbo.",
+            "id": "en-002-e13"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "We are not late",
+            "opcoes": [
+              "We are not late",
+              "We are late",
+              "They are not late"
+            ],
+            "gabarito": "We are not late",
+            "explicacao": "Sujeito «we», verbo «are» e negação «not».",
+            "id": "en-002-e14"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "It's cold.",
+            "opcoes": [
+              "It's cold.",
+              "It's hot.",
+              "I'm hungry."
+            ],
+            "gabarito": "It's cold.",
+            "explicacao": "Ouça «cold» (frio) com o sujeito obrigatório «it».",
+            "id": "en-002-e15"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual frase está certa em inglês?",
+            "opcoes": [
+              "He is not happy.",
+              "He not is happy.",
+              "He no is happy."
+            ],
+            "gabarito": "He is not happy.",
+            "explicacao": "Em inglês, o «not» fica sempre DEPOIS do verbo «to be».",
+            "id": "en-002-e16"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como se contrai «I am not» no inglês padrão?",
+            "opcoes": [
+              "I'm not",
+              "I amn't",
+              "I no"
+            ],
+            "gabarito": "I'm not",
+            "explicacao": "Não existe «amn't»: com «I», a única contração negativa é «I'm not».",
+            "id": "en-002-e17"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como dizer «Está frio hoje» em inglês?",
+            "opcoes": [
+              "It's cold today.",
+              "Is cold today.",
+              "Have cold today."
+            ],
+            "gabarito": "It's cold today.",
+            "explicacao": "Frases sobre o tempo exigem o sujeito «it» antes do verbo.",
+            "id": "en-002-e18"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como dizer «Estou com fome» em inglês?",
+            "opcoes": [
+              "I'm hungry.",
+              "I have hungry.",
+              "Me hungry."
+            ],
+            "gabarito": "I'm hungry.",
+            "explicacao": "Fome, calor, frio e sono usam o verbo «to be», e nunca «have».",
+            "id": "en-002-e19"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "We are ___ ready. (não estamos prontos)",
+            "opcoes": [
+              "not",
+              "no",
+              "isn't"
+            ],
+            "gabarito": "not",
+            "explicacao": "Para negar o verbo «are», usamos «not».",
+            "id": "en-002-e20"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "He ___ not here. (não está aqui)",
+            "opcoes": [
+              "is",
+              "are",
+              "am"
+            ],
+            "gabarito": "is",
+            "explicacao": "«He» usa «is».",
+            "id": "en-002-e21"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "___ cold today! (está frio hoje)",
+            "opcoes": [
+              "It's",
+              "Is",
+              "He's"
+            ],
+            "gabarito": "It's",
+            "explicacao": "Sem sujeito a frase fica errada: use «It's».",
+            "id": "en-002-e22"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «She is not happy.»",
+            "opcoes": [
+              "She",
+              "is",
+              "not",
+              "happy."
+            ],
+            "gabarito": "She is not happy.",
+            "explicacao": "Em inglês, a ordem negativa é sujeito + verbo + not.",
+            "id": "en-002-e23"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva 2 frases em inglês: algo que você NÃO está agora («I'm not...») e como está o tempo («It's...»).",
+            "respostaEsperada": "I'm not tired. It's hot.",
+            "explicacao": "Treinar a negativa depois do verbo e o sujeito «it» elimina dois dos tropeços mais comuns de brasileiros.",
+            "id": "en-002-e24"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 4,
+        "min": 3,
         "enunciado": "Responda em voz alta, com frases inteiras: Você está cansado? Você está com fome? Você está atrasado? Use «I'm» ou «I'm not». Depois diga se hoje está frio ou calor onde você está, começando com «It's».",
         "exemplo": "I'm not tired. I'm hungry. I'm not late. It's hot."
       },
       {
         "tipo": "revisao",
-        "min": 4,
-        "enunciado": "Escreva as 7 formas de «to be» (I, you, he, she, it, we, they) e a contração de cada uma. Depois diga em voz alta a diferença entre «a teacher» e «an engineer»."
+        "min": 2,
+        "enunciado": "Escreva sem olhar a negativa de «I am», «he is» e «they are» nas duas formas (sem e com contração)."
       }
     ]
   },

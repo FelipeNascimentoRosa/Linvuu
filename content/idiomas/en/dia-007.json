@@ -21,7 +21,7 @@
     "blocos": [
       {
         "tipo": "dialogo",
-        "min": 5,
+        "min": 4,
         "titulo": "Nice to meet you / Prazer em conhecer",
         "contexto": "Emma e Jake se encontram numa sala de aula. Ouça sem a tradução e conte quantas perguntas aparecem. Depois repare que o verbo vem antes de «you».",
         "linhas": [
@@ -186,7 +186,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 6,
+        "min": 5,
         "titulo": "Perguntas de sim ou não e respostas curtas",
         "explicacao": "PASSO 1: para perguntar «sim ou não», o verbo sobe para o começo. «You are tired» vira «Are you tired?». «He is a doctor» vira «Is he a doctor?». PASSO 2: em português basta mudar a entonação. Em inglês, a ordem das palavras muda. PASSO 3: responda com uma resposta curta. «Yes, I am.» ou «No, I'm not.». «Yes, he is.» ou «No, he isn't.». PASSO 4: na resposta com «yes», não se contrai. Diga «Yes, I am». Nunca «Yes, I'm». O verbo fica no fim da frase e é forte. PASSO 5: na resposta com «no», pode contrair: «No, I'm not». «No, they aren't».",
         "comparacao": "em português basta mudar a entonação, como em «você está cansado?». Em inglês, a ordem das palavras muda: o verbo sobe para o começo.",
@@ -336,8 +336,34 @@
       },
       {
         "tipo": "exercicios",
-        "min": 5,
+        "min": 8,
         "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Are you a student",
+            "opcoes": [
+              "Are you a student",
+              "Is he a student",
+              "Are they students"
+            ],
+            "gabarito": "Are you a student",
+            "explicacao": "Ouça o verbo «are» na frente de «you»: isso já marca que é pergunta.",
+            "id": "en-002-e25"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Where are you from?",
+            "opcoes": [
+              "Where are you from?",
+              "What's your name?",
+              "How are you?"
+            ],
+            "gabarito": "Where are you from?",
+            "explicacao": "«Where» (onde) + «from» (de origem): pergunta de onde a pessoa é.",
+            "id": "en-002-e26"
+          },
           {
             "tipo": "multiple-choice",
             "enunciado": "Como transformar «You are tired» em pergunta?",
@@ -348,7 +374,7 @@
             ],
             "gabarito": "Are you tired?",
             "explicacao": "Na pergunta com «to be», o verbo sobe para antes do sujeito.",
-            "id": "en-002-e01"
+            "id": "en-002-e27"
           },
           {
             "tipo": "multiple-choice",
@@ -360,7 +386,7 @@
             ],
             "gabarito": "Yes, he is.",
             "explicacao": "A resposta curta com «yes» não se contrai e repete o sujeito.",
-            "id": "en-002-e02"
+            "id": "en-002-e28"
           },
           {
             "tipo": "multiple-choice",
@@ -372,7 +398,19 @@
             ],
             "gabarito": "De onde você é?",
             "explicacao": "«Where» é onde, e «from» indica a origem.",
-            "id": "en-002-e03"
+            "id": "en-002-e29"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual pergunta está na ordem certa em inglês?",
+            "opcoes": [
+              "How are you?",
+              "How you are?",
+              "Are how you?"
+            ],
+            "gabarito": "How are you?",
+            "explicacao": "Palavra interrogativa + verbo («are») + sujeito («you»).",
+            "id": "en-002-e30"
           },
           {
             "tipo": "fill-gap",
@@ -384,7 +422,7 @@
             ],
             "gabarito": "What",
             "explicacao": "«What» pergunta o que ou qual. Para nome, use «what».",
-            "id": "en-002-e04"
+            "id": "en-002-e31"
           },
           {
             "tipo": "fill-gap",
@@ -396,7 +434,7 @@
             ],
             "gabarito": "Where",
             "explicacao": "«Where» pergunta o lugar, e «from» dá a origem.",
-            "id": "en-002-e05"
+            "id": "en-002-e32"
           },
           {
             "tipo": "fill-gap",
@@ -408,7 +446,7 @@
             ],
             "gabarito": "aren't",
             "explicacao": "Com «they», o verbo é «are». A forma negativa é «aren't».",
-            "id": "en-002-e06"
+            "id": "en-002-e33"
           },
           {
             "tipo": "sentence-ordering",
@@ -421,7 +459,7 @@
             ],
             "gabarito": "Are you a student?",
             "explicacao": "Pergunta de sim ou não: o verbo vem primeiro, depois o sujeito.",
-            "id": "en-002-e07"
+            "id": "en-002-e34"
           },
           {
             "tipo": "audio-recognition",
@@ -429,7 +467,14 @@
             "audio": "Where are you from",
             "respostaEsperada": "Where are you from",
             "explicacao": "Escreva: where are you from. A ordem é palavra interrogativa, verbo e sujeito.",
-            "id": "en-002-e08"
+            "id": "en-002-e35"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva em inglês a pergunta «Qual é o seu nome?» e a sua resposta completa.",
+            "respostaEsperada": "What is your name? My name is Felipe.",
+            "explicacao": "Perguntar com «What is» e responder com «My name is» ou «I'm» resolve qualquer primeira apresentação.",
+            "id": "en-002-e36"
           }
         ]
       },
@@ -441,7 +486,7 @@
       },
       {
         "tipo": "revisao",
-        "min": 3,
+        "min": 2,
         "enunciado": "Transforme em negativa: «I am happy. She is here. They are students.» Depois transforme em pergunta: «You are tired. He is busy.»"
       }
     ]

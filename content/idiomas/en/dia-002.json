@@ -4,7 +4,7 @@
   "fase": 1,
   "nivel": "a1",
   "status": "publicada",
-  "titulo": "Sons, alfabeto e primeiras palavras: Sons que o português não tem",
+  "titulo": "Sons, alfabeto e primeiras palavras: Sons que o português não tem: th, r, h e vogais",
   "objetivo": "Aula 1, sessão 2 de 4 · 30 min",
   "aula": {
     "numero": 1,
@@ -16,12 +16,12 @@
   },
   "sessao": {
     "sessao": "S2",
-    "titulo": "Sons que o português não tem",
+    "titulo": "Sons que o português não tem: th, r, h e vogais",
     "duracaoMin": 30,
     "blocos": [
       {
         "tipo": "palavras",
-        "min": 5,
+        "min": 4,
         "itens": [
           {
             "ru": "think",
@@ -111,7 +111,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 7,
+        "min": 5,
         "titulo": "O «th» e o «r»: os dois sons mais difíceis",
         "explicacao": "PASSO 1: o «th» tem dois sons. Nos dois, a ponta da língua fica levemente entre os dentes. PASSO 2: no primeiro, só sai ar, sem voz. É o som de «think», «thank» e «three». Sopre devagar, como um «s» bem molinho. PASSO 3: no segundo, a voz liga. É o som de «this», «that» e «mother». Encoste os dedos na garganta: ela deve vibrar. PASSO 4: não troque o «th» por «t», «f», «s» nem «d». «Three» não é «tree», e nem «free». PASSO 5: agora o «r» americano. A língua puxa para trás e não toca o céu da boca. Os lábios ficam um pouco arredondados, como para dizer «u». Não é o «rr» de «rato», e não é o «r» de «caro». PASSO 6: esse «r» também soa no fim da palavra: «car» e «teacher».",
         "comparacao": "o português não tem o «th» e não tem este «r». Por isso, o brasileiro troca o «th» por «t», «f» ou «d» e usa o «rr» de «rato». Esses dois pontos concentram boa parte do sotaque brasileiro em inglês.",
@@ -182,7 +182,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 7,
+        "min": 5,
         "titulo": "O «h», o fim da palavra e as vogais curtas e longas",
         "explicacao": "PASSO 1: o «h» no começo da palavra é só um sopro leve de ar, como quando você embaça um vidro. Ouça em «hello», «house» e «hotel». Ele existe: «hotel» não é «otel». E não é áspero como o «rr» de «rato». PASSO 2: consoante no fim da palavra fica sozinha, sem vogal extra. Diga «stop», e não «stópi». Diga «bed», e não «bédi». Diga «Facebook» sem um «i» no fim. PASSO 3: a vogal do inglês pode ser curta ou longa, e isso muda a palavra. «Ship» tem o i curto e quer dizer navio. «Sheep» tem o i longo e quer dizer ovelha. PASSO 4: para o i longo, estique o som e abra um pouco o sorriso. Para o curto, seja rápido e relaxado. PASSO 5: treine mais dois pares: «live» e «leave», «full» e «fool». Para nós, parecem iguais. Para quem fala inglês, são palavras diferentes.",
         "comparacao": "o português costuma colocar uma vogal depois das consoantes finais, e «internet» vira «internéti». Em inglês, a palavra termina na consoante. O «h» inicial também é diferente: em português ele é mudo, em inglês é um sopro.",
@@ -250,21 +250,314 @@
           {
             "errado": "dizer ship e sheep igual",
             "certo": "ship × sheep",
-            "motivo": "O i curto e o i longo são palavras diferentes."
+            "motivo": "O i curto e o i longo são palavras diferentes.",
+            "audio": "sheep"
           }
         ],
         "tag": "Pronúncia"
       },
       {
+        "tipo": "alfabeto",
+        "min": 4,
+        "grupos": [
+          {
+            "nome": "As 15 letras mais parecidas com o português",
+            "letras": [
+              {
+                "maiuscula": "B",
+                "minuscula": "b",
+                "som": "nome da letra: «bi»",
+                "ipa": "/biː/",
+                "exemplo": "book",
+                "exemploPt": "livro",
+                "nome": "bee"
+              },
+              {
+                "maiuscula": "C",
+                "minuscula": "c",
+                "som": "nome da letra: «si»",
+                "ipa": "/siː/",
+                "exemplo": "cat",
+                "exemploPt": "gato",
+                "nome": "see"
+              },
+              {
+                "maiuscula": "D",
+                "minuscula": "d",
+                "som": "nome da letra: «di»",
+                "ipa": "/diː/",
+                "exemplo": "dog",
+                "exemploPt": "cachorro",
+                "nome": "dee"
+              },
+              {
+                "maiuscula": "F",
+                "minuscula": "f",
+                "som": "nome da letra: «éf»",
+                "ipa": "/ɛf/",
+                "exemplo": "fish",
+                "exemploPt": "peixe",
+                "nome": "eff"
+              },
+              {
+                "maiuscula": "L",
+                "minuscula": "l",
+                "som": "nome da letra: «él»",
+                "ipa": "/ɛl/",
+                "exemplo": "lamp",
+                "exemploPt": "lâmpada",
+                "nome": "ell"
+              },
+              {
+                "maiuscula": "M",
+                "minuscula": "m",
+                "som": "nome da letra: «ém»",
+                "ipa": "/ɛm/",
+                "exemplo": "milk",
+                "exemploPt": "leite",
+                "nome": "em"
+              },
+              {
+                "maiuscula": "N",
+                "minuscula": "n",
+                "som": "nome da letra: «én»",
+                "ipa": "/ɛn/",
+                "exemplo": "name",
+                "exemploPt": "nome",
+                "nome": "en"
+              },
+              {
+                "maiuscula": "O",
+                "minuscula": "o",
+                "som": "nome da letra: «ôu»",
+                "ipa": "/oʊ/",
+                "exemplo": "orange",
+                "exemploPt": "laranja",
+                "nome": "oh"
+              },
+              {
+                "maiuscula": "P",
+                "minuscula": "p",
+                "som": "nome da letra: «pi»",
+                "ipa": "/piː/",
+                "exemplo": "pen",
+                "exemploPt": "caneta",
+                "nome": "pee"
+              },
+              {
+                "maiuscula": "S",
+                "minuscula": "s",
+                "som": "nome da letra: «és»",
+                "ipa": "/ɛs/",
+                "exemplo": "sun",
+                "exemploPt": "sol",
+                "nome": "ess"
+              },
+              {
+                "maiuscula": "T",
+                "minuscula": "t",
+                "som": "nome da letra: «ti»",
+                "ipa": "/tiː/",
+                "exemplo": "table",
+                "exemploPt": "mesa",
+                "nome": "tea"
+              },
+              {
+                "maiuscula": "U",
+                "minuscula": "u",
+                "som": "nome da letra: «iú»",
+                "ipa": "/juː/",
+                "exemplo": "umbrella",
+                "exemploPt": "guarda-chuva",
+                "nome": "you"
+              },
+              {
+                "maiuscula": "V",
+                "minuscula": "v",
+                "som": "nome da letra: «vi»",
+                "ipa": "/viː/",
+                "exemplo": "video",
+                "exemploPt": "vídeo",
+                "nome": "vee"
+              },
+              {
+                "maiuscula": "X",
+                "minuscula": "x",
+                "som": "nome da letra: «éks»",
+                "ipa": "/ɛks/",
+                "exemplo": "box",
+                "exemploPt": "caixa",
+                "nome": "ex"
+              },
+              {
+                "maiuscula": "Z",
+                "minuscula": "z",
+                "som": "nome da letra: «zi»",
+                "ipa": "/ziː/",
+                "exemplo": "zoo",
+                "exemploPt": "zoológico",
+                "nome": "zee"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "exercicios",
+        "min": 7,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Three",
+            "opcoes": [
+              "Three",
+              "Tree",
+              "Free"
+            ],
+            "gabarito": "Three",
+            "explicacao": "Ouça o ar saindo entre a língua e os dentes: é «three» (três), não «tree» (árvore).",
+            "id": "en-001-e13"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "sheep",
+            "opcoes": [
+              "ship",
+              "sheep",
+              "chip"
+            ],
+            "gabarito": "sheep",
+            "explicacao": "Em «sheep» o i é longo e esticado; em «ship» é curto e rápido.",
+            "id": "en-001-e14"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "ship",
+            "opcoes": [
+              "ship",
+              "sheep",
+              "teacher"
+            ],
+            "gabarito": "ship",
+            "explicacao": "Repare como o i de «ship» é curto e seco.",
+            "id": "en-001-e15"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "this",
+            "opcoes": [
+              "think",
+              "this",
+              "three"
+            ],
+            "gabarito": "this",
+            "explicacao": "Em «this», a garganta vibra junto com a língua entre os dentes.",
+            "id": "en-001-e16"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "hotel",
+            "opcoes": [
+              "hotel",
+              "house",
+              "hello"
+            ],
+            "gabarito": "hotel",
+            "explicacao": "Ouça o sopro leve do «h» logo no começo de «hotel».",
+            "id": "en-001-e17"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Em qual palavra o «th» liga a voz (vibra na garganta)?",
+            "opcoes": [
+              "mother",
+              "think",
+              "three"
+            ],
+            "gabarito": "mother",
+            "explicacao": "«Think» e «three» têm só ar. Em «mother» e «this», a garganta vibra.",
+            "id": "en-001-e18"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como evitar sotaque brasileiro ao falar «stop» e «bed»?",
+            "opcoes": [
+              "terminar na consoante sem pôr «i»",
+              "pôr um «i» bem fraco no final",
+              "alongar a primeira letra"
+            ],
+            "gabarito": "terminar na consoante sem pôr «i»",
+            "explicacao": "O português puxa uma vogal extra («stópi»); em inglês a palavra fecha seco na consoante.",
+            "id": "en-001-e19"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual é o som certo do «h» no começo de «house» e «hotel»?",
+            "opcoes": [
+              "sopro leve de ar",
+              "mudo como em português",
+              "«rr» forte de garganta"
+            ],
+            "gabarito": "sopro leve de ar",
+            "explicacao": "Em português o h inicial é mudo; em inglês é um sopro leve, como embaçar um vidro.",
+            "id": "en-001-e20"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "«___» significa navio (vogal curta) e «sheep» significa ovelha (vogal longa).",
+            "opcoes": [
+              "ship",
+              "sheep",
+              "stop"
+            ],
+            "gabarito": "ship",
+            "explicacao": "A duração da vogal muda completamente o sentido da palavra.",
+            "id": "en-001-e21"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Para dizer «vermelho» (___), a língua puxa para trás sem tocar o céu da boca.",
+            "opcoes": [
+              "red",
+              "bed",
+              "head"
+            ],
+            "gabarito": "red",
+            "explicacao": "O «r» inicial do inglês se faz sem tocar o céu da boca.",
+            "id": "en-001-e22"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva.",
+            "audio": "Hello",
+            "respostaEsperada": "Hello",
+            "explicacao": "Escreva: hello. Lembre do sopro leve do «h» no começo e dos dois «l».",
+            "id": "en-001-e23"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva dois pares de palavras em que a vogal curta × longa ou o «th» mudam o sentido.",
+            "respostaEsperada": "ship e sheep; three e tree",
+            "explicacao": "Trocar vogal curta por longa ou «th» por «t» cria outra palavra em inglês.",
+            "id": "en-001-e24"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 6,
-        "enunciado": "Primeiro diga estes pares devagar, mostrando a diferença: «ship, sheep», «full, fool», «live, leave». Depois diga cinco vezes, devagar e mais rápido: «This is three thin things.», que quer dizer «Isto são três coisas finas». Por fim: «The red ship is here.», que quer dizer «O navio vermelho está aqui». Note que, nessas frases, os sons difíceis aparecem juntos. Se puder, grave a sua voz e compare com o áudio.",
+        "min": 3,
+        "enunciado": "Diga estes pares devagar mostrando o contraste: «ship, sheep», «live, leave», «full, fool». Depois fale 3 vezes seguidas: «This is three thin things.» («Isto são três coisas finas») e «The red ship is here.»",
         "exemplo": "This is three thin things. The red ship is here."
       },
       {
         "tipo": "revisao",
-        "min": 5,
-        "enunciado": "Sem olhar, soletre em voz alta o nome da sua cidade e diga «hello», «good morning», «please», «thank you», «you're welcome», «sorry», «excuse me» e «goodbye»."
+        "min": 2,
+        "enunciado": "Sem olhar, diga um exemplo de palavra com «th» sem voz, um com «th» com voz, um com «r» no fim e soletre a palavra «cat» e «book» com os nomes ingleses das letras."
       }
     ]
   },

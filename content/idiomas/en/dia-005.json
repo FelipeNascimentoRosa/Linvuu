@@ -21,7 +21,7 @@
     "blocos": [
       {
         "tipo": "dialogo",
-        "min": 5,
+        "min": 4,
         "titulo": "First day at school / Primeiro dia na escola",
         "contexto": "Carlos e Maria chegam à primeira aula de inglês e conhecem a professora. Ouça a cena sem olhar a tradução. Depois ouça de novo e repare nas palavras «I'm», «we are» e «is».",
         "linhas": [
@@ -77,7 +77,7 @@
       },
       {
         "tipo": "palavras",
-        "min": 4,
+        "min": 3,
         "itens": [
           {
             "ru": "I",
@@ -195,7 +195,7 @@
       },
       {
         "tipo": "gramatica",
-        "min": 7,
+        "min": 5,
         "titulo": "To be: ser e estar",
         "explicacao": "PASSO 1: em inglês, um só verbo faz o papel de «ser» e de «estar». É o «to be». Quando você ouviu «I'm a teacher», era ser. Quando ouviu «we are happy», era estar. PASSO 2: o verbo muda com quem fala. Com «I», diga «am». Com «he», «she» e «it», diga «is». Com «we», «you» e «they», diga «are». PASSO 3: o sujeito é obrigatório. Em português você diz «sou brasileiro», sem o «eu». Em inglês, diga «I am Brazilian». Nunca diga «am Brazilian». PASSO 4: «you» serve para uma pessoa e para várias. Serve também para tratar alguém de modo formal ou informal. Não existe «tu», «você» e «o senhor» separados. PASSO 5: «it» é para coisas e animais, como em «it is a cat». Cultura: para um professor, use o título e o sobrenome, como «Ms. Green». O «you» continua o mesmo.",
         "comparacao": "em português o verbo já mostra quem é o sujeito, então o pronome some, como em «sou» e «somos». Em inglês o verbo muda pouco, e por isso o sujeito precisa aparecer.",
@@ -304,9 +304,9 @@
       },
       {
         "tipo": "gramatica",
-        "min": 6,
+        "min": 5,
         "titulo": "A, an e as contrações",
-        "explicacao": "PASSO 1: antes de uma profissão no singular, use «a» ou «an». Em português não usamos: dizemos «sou professor». Em inglês: «I am a teacher». PASSO 2: o som da palavra seguinte decide. Se ela começa com som de consoante, use «a»: «a teacher», «a student», «a doctor». PASSO 3: se começa com som de vogal, use «an»: «an engineer», «an apple», «an egg». PASSO 4: no plural, não use nenhum dos dois: «we are students». PASSO 5: na fala, os nativos contraem. «I am» vira «I'm», que soa «aim». «You are» vira «you're». «He is» vira «he's». Ouça o áudio e repita. PASSO 6: a contração troca uma letra por um apóstrofo. Na escrita formal você pode usar a forma inteira, mas na fala use a curta.",
+        "explicacao": "PASSO 1: antes de uma profissão no singular, use «a» ou «an». Em português não usamos: dizemos «sou professor». Em inglês: «I am a teacher». PASSO 2: o som da palavra seguinte decide. Se ela começa com som de consoante, use «a»: «a teacher», «a student», «a doctor». PASSO 3: se começa com som de vogal, use «an»: «an engineer», «an apple», «an egg». PASSO 4: no plural, não use nenhum dos dois: «we are students». PASSO 5: na fala do dia a dia, as formas contraem. «I am» vira «I'm», que soa «aim». «You are» vira «you're». «He is» vira «he's». Ouça o áudio e repita. PASSO 6: a contração troca uma letra por um apóstrofo. Na escrita formal você pode usar a forma inteira, mas na fala use a curta.",
         "comparacao": "em português dizemos «sou professor», sem artigo. Em inglês, uma profissão no singular sempre leva «a» ou «an».",
         "exemplos": [
           {
@@ -386,15 +386,164 @@
         "tag": "Verbos"
       },
       {
+        "tipo": "exercicios",
+        "min": 8,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "I am a teacher.",
+            "opcoes": [
+              "I am a teacher.",
+              "He is a doctor.",
+              "They are students."
+            ],
+            "gabarito": "I am a teacher.",
+            "explicacao": "Ouça «I am» (eu sou) e «a teacher» (um professor / uma professora).",
+            "id": "en-002-e01"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "She is happy.",
+            "opcoes": [
+              "She is happy.",
+              "He is a doctor.",
+              "We are ready."
+            ],
+            "gabarito": "She is happy.",
+            "explicacao": "«She is» refere-se a ela; aqui «to be» significa «está».",
+            "id": "en-002-e02"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "We are ready.",
+            "opcoes": [
+              "We are ready.",
+              "You are Brazilian.",
+              "They are students."
+            ],
+            "gabarito": "We are ready.",
+            "explicacao": "«We» (nós) combina sempre com «are».",
+            "id": "en-002-e03"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como se diz «Sou estudante» em inglês, sem esquecer do sujeito obrigatório?",
+            "opcoes": [
+              "I am a student.",
+              "Am a student.",
+              "I is student."
+            ],
+            "gabarito": "I am a student.",
+            "explicacao": "Em inglês o sujeito não some e profissão/ocupação no singular leva «a».",
+            "id": "en-002-e04"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual frase usa o artigo certo antes da profissão?",
+            "opcoes": [
+              "She is an engineer.",
+              "She is a engineer.",
+              "She is engineer."
+            ],
+            "gabarito": "She is an engineer.",
+            "explicacao": "«Engineer» começa com som de vogal, então pede «an».",
+            "id": "en-002-e05"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual é a contração certa de «he is»?",
+            "opcoes": [
+              "he's",
+              "his",
+              "hes'"
+            ],
+            "gabarito": "he's",
+            "explicacao": "O apóstrofo entra exatamente no lugar da letra «i» removida.",
+            "id": "en-002-e06"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Para coisas e animais no singular, qual pronome usamos?",
+            "opcoes": [
+              "it",
+              "he",
+              "they"
+            ],
+            "gabarito": "it",
+            "explicacao": "«It» substitui coisas e animais no singular, como «It is a cat.»",
+            "id": "en-002-e07"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "I ___ Brazilian. (sou)",
+            "opcoes": [
+              "am",
+              "is",
+              "are"
+            ],
+            "gabarito": "am",
+            "explicacao": "«am» só combina com «I».",
+            "id": "en-002-e08"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "They ___ students. (são)",
+            "opcoes": [
+              "are",
+              "is",
+              "am"
+            ],
+            "gabarito": "are",
+            "explicacao": "«they» usa «are».",
+            "id": "en-002-e09"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "He ___ a doctor. (é)",
+            "opcoes": [
+              "is",
+              "are",
+              "am"
+            ],
+            "gabarito": "is",
+            "explicacao": "«he», «she» e «it» usam «is».",
+            "id": "en-002-e10"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «I am a student.»",
+            "opcoes": [
+              "I",
+              "am",
+              "a",
+              "student."
+            ],
+            "gabarito": "I am a student.",
+            "explicacao": "Sujeito («I»), verbo («am»), artigo («a») e ocupação («student»).",
+            "id": "en-002-e11"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva 2 frases sobre você em inglês: seu nome com «I'm» e sua profissão ou «student» usando «a» ou «an».",
+            "respostaEsperada": "I'm Felipe. I'm a teacher.",
+            "explicacao": "Usar «a» antes de som de consoante e «an» antes de vogal já evita um dos erros mais comuns de brasileiros.",
+            "id": "en-002-e12"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
-        "min": 4,
-        "enunciado": "Diga em voz alta, trocando o sujeito: «I am Brazilian. You are happy. He is a doctor. She is a teacher. We are students. They are ready.» Depois apresente-se como a Maria fez: «Hi! I'm ... . I'm a student. I'm Brazilian.» Diga o seu nome no lugar das reticências.",
+        "min": 3,
+        "enunciado": "Diga em voz alta, trocando o sujeito: «I am Brazilian. You are happy. He is a doctor. She is a teacher. We are students. They are ready.» Depois apresente-se como a Maria fez: «Hi! I'm ... . I'm a student. I'm Brazilian.»",
         "exemplo": "Hi! I'm Carlos. I'm a student. I'm Brazilian."
       },
       {
         "tipo": "revisao",
-        "min": 4,
-        "enunciado": "Soletre o seu nome em inglês e diga as saudações da aula 1: «good morning», «thank you», «please» e «goodbye». Qual é o som do «th» de «thank»?"
+        "min": 2,
+        "enunciado": "Soletre o seu nome em inglês e diga as 3 formas de «to be» no presente («am», «is», «are») com um pronome para cada."
       }
     ]
   },

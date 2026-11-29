@@ -11,17 +11,17 @@
   "sessoes": [
     {
       "sessao": "S1",
-      "titulo": "Ouça primeiro: o alfabeto e as saudações",
+      "titulo": "Ouça primeiro: seu primeiro pedido e as letras que enganam",
       "duracaoMin": 30,
       "blocos": [
         {
           "tipo": "intro",
           "min": 2,
-          "texto": "Bem-vindo ao inglês! Você já conhece muitas palavras: shopping, e-mail, internet, ok, hot dog. Nesta aula você começa pelo som, não pela escrita. Primeiro você vai ouvir uma conversa de verdade, num café. Não precisa entender tudo. Depois, descobrimos o que cada palavra quer dizer. Ao lado das palavras há uma pronúncia aproximada em letras do português. A sílaba forte leva acento, como em «helôu» e «hotél». O «sh» soa como o «ch» de «chave», o «tch» como o «tch» de «tchau» e o «dj» como o «dj» de «djim». Vogal dobrada, como em «pliiz», marca um som mais longo. Esse apoio não substitui o áudio: ouça sempre."
+          "texto": "Bem-vindo ao inglês! Em poucos minutos você já vai ouvir uma cena real num café, entender cada palavra e responder aos seus primeiros exercícios. Você já conhece dezenas de termos: shopping, e-mail, internet, ok, hot dog. Aqui começamos pelo som, não pela escrita. Ao lado das palavras há uma pronúncia aproximada em português: a sílaba forte leva acento («helôu», «hotél»), «sh» soa como o «ch» de «chave», «tch» como em «tchau», «dj» como em «djim», e vogal dobrada («pliiz») marca som longo. Esse apoio nunca substitui o áudio: clique e ouça sempre."
         },
         {
           "tipo": "dialogo",
-          "min": 5,
+          "min": 4,
           "titulo": "Good morning! / Bom dia!",
           "contexto": "Emma entra num café de manhã e faz um pedido. Ouça a cena inteira antes de olhar a tradução. Depois ouça de novo, linha por linha, e repita em voz alta.",
           "linhas": [
@@ -89,10 +89,10 @@
         },
         {
           "tipo": "alfabeto",
-          "min": 8,
+          "min": 4,
           "grupos": [
             {
-              "nome": "Parte 1 — A a I",
+              "nome": "As 11 letras que mais confundem quem fala português",
               "letras": [
                 {
                   "maiuscula": "A",
@@ -104,33 +104,6 @@
                   "nome": "ay"
                 },
                 {
-                  "maiuscula": "B",
-                  "minuscula": "b",
-                  "som": "nome da letra: «bi»",
-                  "ipa": "/biː/",
-                  "exemplo": "book",
-                  "exemploPt": "livro",
-                  "nome": "bee"
-                },
-                {
-                  "maiuscula": "C",
-                  "minuscula": "c",
-                  "som": "nome da letra: «si»",
-                  "ipa": "/siː/",
-                  "exemplo": "cat",
-                  "exemploPt": "gato",
-                  "nome": "see"
-                },
-                {
-                  "maiuscula": "D",
-                  "minuscula": "d",
-                  "som": "nome da letra: «di»",
-                  "ipa": "/diː/",
-                  "exemplo": "dog",
-                  "exemploPt": "cachorro",
-                  "nome": "dee"
-                },
-                {
                   "maiuscula": "E",
                   "minuscula": "e",
                   "som": "nome da letra: «ii»",
@@ -140,13 +113,13 @@
                   "nome": "ee"
                 },
                 {
-                  "maiuscula": "F",
-                  "minuscula": "f",
-                  "som": "nome da letra: «éf»",
-                  "ipa": "/ɛf/",
-                  "exemplo": "fish",
-                  "exemploPt": "peixe",
-                  "nome": "eff"
+                  "maiuscula": "I",
+                  "minuscula": "i",
+                  "som": "nome da letra: «ai»",
+                  "ipa": "/aɪ/",
+                  "exemplo": "ice",
+                  "exemploPt": "gelo",
+                  "nome": "eye"
                 },
                 {
                   "maiuscula": "G",
@@ -158,29 +131,6 @@
                   "nome": "gee"
                 },
                 {
-                  "maiuscula": "H",
-                  "minuscula": "h",
-                  "som": "nome da letra: «êitch»",
-                  "ipa": "/eɪtʃ/",
-                  "exemplo": "house",
-                  "exemploPt": "casa",
-                  "nome": "aitch"
-                },
-                {
-                  "maiuscula": "I",
-                  "minuscula": "i",
-                  "som": "nome da letra: «ai»",
-                  "ipa": "/aɪ/",
-                  "exemplo": "ice",
-                  "exemploPt": "gelo",
-                  "nome": "eye"
-                }
-              ]
-            },
-            {
-              "nome": "Parte 2 — J a R",
-              "letras": [
-                {
                   "maiuscula": "J",
                   "minuscula": "j",
                   "som": "nome da letra: «djêi»",
@@ -190,6 +140,15 @@
                   "nome": "jay"
                 },
                 {
+                  "maiuscula": "H",
+                  "minuscula": "h",
+                  "som": "nome da letra: «êitch»",
+                  "ipa": "/eɪtʃ/",
+                  "exemplo": "house",
+                  "exemploPt": "casa",
+                  "nome": "aitch"
+                },
+                {
                   "maiuscula": "K",
                   "minuscula": "k",
                   "som": "nome da letra: «kêi»",
@@ -197,51 +156,6 @@
                   "exemplo": "key",
                   "exemploPt": "chave",
                   "nome": "kay"
-                },
-                {
-                  "maiuscula": "L",
-                  "minuscula": "l",
-                  "som": "nome da letra: «él»",
-                  "ipa": "/ɛl/",
-                  "exemplo": "lamp",
-                  "exemploPt": "lâmpada",
-                  "nome": "ell"
-                },
-                {
-                  "maiuscula": "M",
-                  "minuscula": "m",
-                  "som": "nome da letra: «ém»",
-                  "ipa": "/ɛm/",
-                  "exemplo": "milk",
-                  "exemploPt": "leite",
-                  "nome": "em"
-                },
-                {
-                  "maiuscula": "N",
-                  "minuscula": "n",
-                  "som": "nome da letra: «én»",
-                  "ipa": "/ɛn/",
-                  "exemplo": "name",
-                  "exemploPt": "nome",
-                  "nome": "en"
-                },
-                {
-                  "maiuscula": "O",
-                  "minuscula": "o",
-                  "som": "nome da letra: «ôu»",
-                  "ipa": "/oʊ/",
-                  "exemplo": "orange",
-                  "exemploPt": "laranja",
-                  "nome": "oh"
-                },
-                {
-                  "maiuscula": "P",
-                  "minuscula": "p",
-                  "som": "nome da letra: «pi»",
-                  "ipa": "/piː/",
-                  "exemplo": "pen",
-                  "exemploPt": "caneta",
-                  "nome": "pee"
                 },
                 {
                   "maiuscula": "Q",
@@ -260,47 +174,6 @@
                   "exemplo": "rain",
                   "exemploPt": "chuva",
                   "nome": "are"
-                }
-              ]
-            },
-            {
-              "nome": "Parte 3 — S a Z",
-              "letras": [
-                {
-                  "maiuscula": "S",
-                  "minuscula": "s",
-                  "som": "nome da letra: «és»",
-                  "ipa": "/ɛs/",
-                  "exemplo": "sun",
-                  "exemploPt": "sol",
-                  "nome": "ess"
-                },
-                {
-                  "maiuscula": "T",
-                  "minuscula": "t",
-                  "som": "nome da letra: «ti»",
-                  "ipa": "/tiː/",
-                  "exemplo": "table",
-                  "exemploPt": "mesa",
-                  "nome": "tea"
-                },
-                {
-                  "maiuscula": "U",
-                  "minuscula": "u",
-                  "som": "nome da letra: «iú»",
-                  "ipa": "/juː/",
-                  "exemplo": "umbrella",
-                  "exemploPt": "guarda-chuva",
-                  "nome": "you"
-                },
-                {
-                  "maiuscula": "V",
-                  "minuscula": "v",
-                  "som": "nome da letra: «vi»",
-                  "ipa": "/viː/",
-                  "exemplo": "video",
-                  "exemploPt": "vídeo",
-                  "nome": "vee"
                 },
                 {
                   "maiuscula": "W",
@@ -312,15 +185,6 @@
                   "nome": "double you"
                 },
                 {
-                  "maiuscula": "X",
-                  "minuscula": "x",
-                  "som": "nome da letra: «éks»",
-                  "ipa": "/ɛks/",
-                  "exemplo": "box",
-                  "exemploPt": "caixa",
-                  "nome": "ex"
-                },
-                {
                   "maiuscula": "Y",
                   "minuscula": "y",
                   "som": "nome da letra: «uai»",
@@ -328,15 +192,6 @@
                   "exemplo": "yes",
                   "exemploPt": "sim",
                   "nome": "why"
-                },
-                {
-                  "maiuscula": "Z",
-                  "minuscula": "z",
-                  "som": "nome da letra: «zi»",
-                  "ipa": "/ziː/",
-                  "exemplo": "zoo",
-                  "exemploPt": "zoológico",
-                  "nome": "zee"
                 }
               ]
             }
@@ -344,7 +199,7 @@
         },
         {
           "tipo": "palavras",
-          "min": 5,
+          "min": 4,
           "itens": [
             {
               "ru": "hello",
@@ -441,7 +296,7 @@
         },
         {
           "tipo": "gramatica",
-          "min": 6,
+          "min": 5,
           "titulo": "Quando dizer cada saudação",
           "explicacao": "PASSO 1: de manhã, diga «good morning». Fala-se «gud mórnin». Serve até mais ou menos o meio-dia. PASSO 2: «hello» e «hi» servem a qualquer hora. O «hi» é mais informal, como o nosso «oi». PASSO 3: «good night» serve só para se despedir à noite ou para ir dormir. Não use para chegar. PASSO 4: «please» quer dizer por favor. Ele vem no fim do pedido: «water, please». PASSO 5: quando alguém agradece, a resposta é «you're welcome». Quer dizer de nada. PASSO 6: «excuse me» serve para chamar a atenção de alguém ou para passar. «Sorry» serve quando você errou ou esbarrou em alguém. Cultura: nos países de língua inglesa, «please» e «thank you» são ditos o tempo todo, até com quem serve o seu café.",
           "comparacao": "em português, «boa noite» serve para chegar e para sair. Em inglês, «good night» só serve para se despedir ou ir dormir. Para chegar à noite, use «hello» ou «hi».",
@@ -518,7 +373,12 @@
             }
           ],
           "erros": [
-            {"errado": "Good night! ao chegar a um lugar à noite", "certo": "Hello!", "motivo": "«Good night» só serve para se despedir.", "audio": "Hello"}, {"errado": "Good night! ao cumprimentar um amigo à noite", "certo": "Hi!", "motivo": "«Good night» só serve para se despedir.", "audio": "hi"},
+            {
+              "errado": "Good night! ao chegar a um lugar à noite",
+              "certo": "Hello! ou Hi!",
+              "motivo": "«Good night» só serve para se despedir.",
+              "audio": "Hello!"
+            },
             {
               "errado": "Sorry! para chamar um desconhecido",
               "certo": "Excuse me!",
@@ -538,21 +398,171 @@
           "tag": "Saudações"
         },
         {
+          "tipo": "exercicios",
+          "min": 8,
+          "itens": [
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Good morning!",
+              "opcoes": [
+                "Good morning!",
+                "Good night!",
+                "Goodbye!"
+              ],
+              "gabarito": "Good morning!",
+              "explicacao": "«Morning» é de manhã. Você ouviu o cumprimento do início do café.",
+              "id": "en-001-e01"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Apple juice, please.",
+              "opcoes": [
+                "Apple juice, please.",
+                "Orange juice? Apple juice?",
+                "Water, please."
+              ],
+              "gabarito": "Apple juice, please.",
+              "explicacao": "«Apple» é maçã e «please» fecha o pedido com educação.",
+              "id": "en-001-e02"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Thank you very much.",
+              "opcoes": [
+                "Thank you very much.",
+                "You're welcome.",
+                "Excuse me!"
+              ],
+              "gabarito": "Thank you very much.",
+              "explicacao": "Ouça «thank you» para agradecer; «very much» reforça: muito obrigado.",
+              "id": "en-001-e03"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Excuse me!",
+              "opcoes": [
+                "Excuse me!",
+                "Sorry!",
+                "Good night!"
+              ],
+              "gabarito": "Excuse me!",
+              "explicacao": "«Excuse me!» chama a atenção de alguém com educação.",
+              "id": "en-001-e04"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Good night!",
+              "opcoes": [
+                "Good night!",
+                "Good morning!",
+                "Hello!"
+              ],
+              "gabarito": "Good night!",
+              "explicacao": "«Good night!» serve só para se despedir à noite ou ir dormir.",
+              "id": "en-001-e05"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Você chegou a um hotel às 21h. Como cumprimenta na recepção?",
+              "opcoes": [
+                "Hello! ou Hi!",
+                "Good night!",
+                "Goodbye!"
+              ],
+              "gabarito": "Hello! ou Hi!",
+              "explicacao": "Ao contrário do português, «good night» só se usa ao sair ou ir dormir.",
+              "id": "en-001-e06"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Você esbarrou sem querer numa pessoa na rua. O que diz na hora?",
+              "opcoes": [
+                "Sorry!",
+                "Excuse me!",
+                "You're welcome."
+              ],
+              "gabarito": "Sorry!",
+              "explicacao": "«Sorry» pede desculpa por um erro ou esbarrão; «excuse me» chama atenção ou pede passagem.",
+              "id": "en-001-e07"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Alguém diz «Thank you!» para você. Qual é a resposta certa?",
+              "opcoes": [
+                "You're welcome.",
+                "Thank you.",
+                "Please."
+              ],
+              "gabarito": "You're welcome.",
+              "explicacao": "Quem recebe o agradecimento responde «You're welcome» (de nada).",
+              "id": "en-001-e08"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Qual letra tem o nome «êi» em inglês?",
+              "opcoes": [
+                "A",
+                "E",
+                "I"
+              ],
+              "gabarito": "A",
+              "explicacao": "Armadilha clássica: em inglês, A soa «êi», E soa «ii» e I soa «ai».",
+              "id": "en-001-e09"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Water, ___. (Água, por favor.)",
+              "opcoes": [
+                "please",
+                "sorry",
+                "welcome"
+              ],
+              "gabarito": "please",
+              "explicacao": "«Please» fecha o pedido com educação.",
+              "id": "en-001-e10"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene o cumprimento educado: «Good morning, Tom.»",
+              "opcoes": [
+                "Good",
+                "morning,",
+                "Tom."
+              ],
+              "gabarito": "Good morning, Tom.",
+              "explicacao": "Primeiro vem a saudação, depois o nome da pessoa.",
+              "id": "en-001-e11"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Escreva em inglês como pedir água num café e agradecer em seguida.",
+              "respostaEsperada": "Water, please. Thank you very much.",
+              "explicacao": "Combinar «please» no pedido e «thank you» ao receber garante atendimento educado em qualquer viagem.",
+              "id": "en-001-e12"
+            }
+          ]
+        },
+        {
           "tipo": "producao",
-          "min": 4,
-          "enunciado": "Soletre em voz alta o seu nome e o seu sobrenome, uma letra por vez, com o nome inglês de cada letra (por exemplo: F, E, L, I, P, E). Depois faça o pedido do café como a Emma, em voz alta: «Good morning! Juice, please. Thank you very much. Goodbye!»",
-          "exemplo": "F, E, L, I, P, E. Good morning! Juice, please. Thank you very much. Goodbye!"
+          "min": 3,
+          "enunciado": "Soletre em voz alta o seu primeiro nome usando os nomes ingleses das letras que já viu (como A «êi», E «ii», I «ai», R «ár»). Depois faça o pedido da Emma em voz alta: «Good morning! Apple juice, please. Thank you very much. Goodbye!»",
+          "exemplo": "A, R, I. Good morning! Apple juice, please. Thank you very much. Goodbye!"
         }
       ]
     },
     {
       "sessao": "S2",
-      "titulo": "Sons que o português não tem",
+      "titulo": "Sons que o português não tem: th, r, h e vogais",
       "duracaoMin": 30,
       "blocos": [
         {
           "tipo": "palavras",
-          "min": 5,
+          "min": 4,
           "itens": [
             {
               "ru": "think",
@@ -642,7 +652,7 @@
         },
         {
           "tipo": "gramatica",
-          "min": 7,
+          "min": 5,
           "titulo": "O «th» e o «r»: os dois sons mais difíceis",
           "explicacao": "PASSO 1: o «th» tem dois sons. Nos dois, a ponta da língua fica levemente entre os dentes. PASSO 2: no primeiro, só sai ar, sem voz. É o som de «think», «thank» e «three». Sopre devagar, como um «s» bem molinho. PASSO 3: no segundo, a voz liga. É o som de «this», «that» e «mother». Encoste os dedos na garganta: ela deve vibrar. PASSO 4: não troque o «th» por «t», «f», «s» nem «d». «Three» não é «tree», e nem «free». PASSO 5: agora o «r» americano. A língua puxa para trás e não toca o céu da boca. Os lábios ficam um pouco arredondados, como para dizer «u». Não é o «rr» de «rato», e não é o «r» de «caro». PASSO 6: esse «r» também soa no fim da palavra: «car» e «teacher».",
           "comparacao": "o português não tem o «th» e não tem este «r». Por isso, o brasileiro troca o «th» por «t», «f» ou «d» e usa o «rr» de «rato». Esses dois pontos concentram boa parte do sotaque brasileiro em inglês.",
@@ -713,7 +723,7 @@
         },
         {
           "tipo": "gramatica",
-          "min": 7,
+          "min": 5,
           "titulo": "O «h», o fim da palavra e as vogais curtas e longas",
           "explicacao": "PASSO 1: o «h» no começo da palavra é só um sopro leve de ar, como quando você embaça um vidro. Ouça em «hello», «house» e «hotel». Ele existe: «hotel» não é «otel». E não é áspero como o «rr» de «rato». PASSO 2: consoante no fim da palavra fica sozinha, sem vogal extra. Diga «stop», e não «stópi». Diga «bed», e não «bédi». Diga «Facebook» sem um «i» no fim. PASSO 3: a vogal do inglês pode ser curta ou longa, e isso muda a palavra. «Ship» tem o i curto e quer dizer navio. «Sheep» tem o i longo e quer dizer ovelha. PASSO 4: para o i longo, estique o som e abra um pouco o sorriso. Para o curto, seja rápido e relaxado. PASSO 5: treine mais dois pares: «live» e «leave», «full» e «fool». Para nós, parecem iguais. Para quem fala inglês, são palavras diferentes.",
           "comparacao": "o português costuma colocar uma vogal depois das consoantes finais, e «internet» vira «internéti». Em inglês, a palavra termina na consoante. O «h» inicial também é diferente: em português ele é mudo, em inglês é um sopro.",
@@ -781,21 +791,314 @@
             {
               "errado": "dizer ship e sheep igual",
               "certo": "ship × sheep",
-              "motivo": "O i curto e o i longo são palavras diferentes."
+              "motivo": "O i curto e o i longo são palavras diferentes.",
+              "audio": "sheep"
             }
           ],
           "tag": "Pronúncia"
         },
         {
+          "tipo": "alfabeto",
+          "min": 4,
+          "grupos": [
+            {
+              "nome": "As 15 letras mais parecidas com o português",
+              "letras": [
+                {
+                  "maiuscula": "B",
+                  "minuscula": "b",
+                  "som": "nome da letra: «bi»",
+                  "ipa": "/biː/",
+                  "exemplo": "book",
+                  "exemploPt": "livro",
+                  "nome": "bee"
+                },
+                {
+                  "maiuscula": "C",
+                  "minuscula": "c",
+                  "som": "nome da letra: «si»",
+                  "ipa": "/siː/",
+                  "exemplo": "cat",
+                  "exemploPt": "gato",
+                  "nome": "see"
+                },
+                {
+                  "maiuscula": "D",
+                  "minuscula": "d",
+                  "som": "nome da letra: «di»",
+                  "ipa": "/diː/",
+                  "exemplo": "dog",
+                  "exemploPt": "cachorro",
+                  "nome": "dee"
+                },
+                {
+                  "maiuscula": "F",
+                  "minuscula": "f",
+                  "som": "nome da letra: «éf»",
+                  "ipa": "/ɛf/",
+                  "exemplo": "fish",
+                  "exemploPt": "peixe",
+                  "nome": "eff"
+                },
+                {
+                  "maiuscula": "L",
+                  "minuscula": "l",
+                  "som": "nome da letra: «él»",
+                  "ipa": "/ɛl/",
+                  "exemplo": "lamp",
+                  "exemploPt": "lâmpada",
+                  "nome": "ell"
+                },
+                {
+                  "maiuscula": "M",
+                  "minuscula": "m",
+                  "som": "nome da letra: «ém»",
+                  "ipa": "/ɛm/",
+                  "exemplo": "milk",
+                  "exemploPt": "leite",
+                  "nome": "em"
+                },
+                {
+                  "maiuscula": "N",
+                  "minuscula": "n",
+                  "som": "nome da letra: «én»",
+                  "ipa": "/ɛn/",
+                  "exemplo": "name",
+                  "exemploPt": "nome",
+                  "nome": "en"
+                },
+                {
+                  "maiuscula": "O",
+                  "minuscula": "o",
+                  "som": "nome da letra: «ôu»",
+                  "ipa": "/oʊ/",
+                  "exemplo": "orange",
+                  "exemploPt": "laranja",
+                  "nome": "oh"
+                },
+                {
+                  "maiuscula": "P",
+                  "minuscula": "p",
+                  "som": "nome da letra: «pi»",
+                  "ipa": "/piː/",
+                  "exemplo": "pen",
+                  "exemploPt": "caneta",
+                  "nome": "pee"
+                },
+                {
+                  "maiuscula": "S",
+                  "minuscula": "s",
+                  "som": "nome da letra: «és»",
+                  "ipa": "/ɛs/",
+                  "exemplo": "sun",
+                  "exemploPt": "sol",
+                  "nome": "ess"
+                },
+                {
+                  "maiuscula": "T",
+                  "minuscula": "t",
+                  "som": "nome da letra: «ti»",
+                  "ipa": "/tiː/",
+                  "exemplo": "table",
+                  "exemploPt": "mesa",
+                  "nome": "tea"
+                },
+                {
+                  "maiuscula": "U",
+                  "minuscula": "u",
+                  "som": "nome da letra: «iú»",
+                  "ipa": "/juː/",
+                  "exemplo": "umbrella",
+                  "exemploPt": "guarda-chuva",
+                  "nome": "you"
+                },
+                {
+                  "maiuscula": "V",
+                  "minuscula": "v",
+                  "som": "nome da letra: «vi»",
+                  "ipa": "/viː/",
+                  "exemplo": "video",
+                  "exemploPt": "vídeo",
+                  "nome": "vee"
+                },
+                {
+                  "maiuscula": "X",
+                  "minuscula": "x",
+                  "som": "nome da letra: «éks»",
+                  "ipa": "/ɛks/",
+                  "exemplo": "box",
+                  "exemploPt": "caixa",
+                  "nome": "ex"
+                },
+                {
+                  "maiuscula": "Z",
+                  "minuscula": "z",
+                  "som": "nome da letra: «zi»",
+                  "ipa": "/ziː/",
+                  "exemplo": "zoo",
+                  "exemploPt": "zoológico",
+                  "nome": "zee"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "exercicios",
+          "min": 7,
+          "itens": [
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Three",
+              "opcoes": [
+                "Three",
+                "Tree",
+                "Free"
+              ],
+              "gabarito": "Three",
+              "explicacao": "Ouça o ar saindo entre a língua e os dentes: é «three» (três), não «tree» (árvore).",
+              "id": "en-001-e13"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "sheep",
+              "opcoes": [
+                "ship",
+                "sheep",
+                "chip"
+              ],
+              "gabarito": "sheep",
+              "explicacao": "Em «sheep» o i é longo e esticado; em «ship» é curto e rápido.",
+              "id": "en-001-e14"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "ship",
+              "opcoes": [
+                "ship",
+                "sheep",
+                "teacher"
+              ],
+              "gabarito": "ship",
+              "explicacao": "Repare como o i de «ship» é curto e seco.",
+              "id": "en-001-e15"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "this",
+              "opcoes": [
+                "think",
+                "this",
+                "three"
+              ],
+              "gabarito": "this",
+              "explicacao": "Em «this», a garganta vibra junto com a língua entre os dentes.",
+              "id": "en-001-e16"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "hotel",
+              "opcoes": [
+                "hotel",
+                "house",
+                "hello"
+              ],
+              "gabarito": "hotel",
+              "explicacao": "Ouça o sopro leve do «h» logo no começo de «hotel».",
+              "id": "en-001-e17"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Em qual palavra o «th» liga a voz (vibra na garganta)?",
+              "opcoes": [
+                "mother",
+                "think",
+                "three"
+              ],
+              "gabarito": "mother",
+              "explicacao": "«Think» e «three» têm só ar. Em «mother» e «this», a garganta vibra.",
+              "id": "en-001-e18"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Como evitar sotaque brasileiro ao falar «stop» e «bed»?",
+              "opcoes": [
+                "terminar na consoante sem pôr «i»",
+                "pôr um «i» bem fraco no final",
+                "alongar a primeira letra"
+              ],
+              "gabarito": "terminar na consoante sem pôr «i»",
+              "explicacao": "O português puxa uma vogal extra («stópi»); em inglês a palavra fecha seco na consoante.",
+              "id": "en-001-e19"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Qual é o som certo do «h» no começo de «house» e «hotel»?",
+              "opcoes": [
+                "sopro leve de ar",
+                "mudo como em português",
+                "«rr» forte de garganta"
+              ],
+              "gabarito": "sopro leve de ar",
+              "explicacao": "Em português o h inicial é mudo; em inglês é um sopro leve, como embaçar um vidro.",
+              "id": "en-001-e20"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "«___» significa navio (vogal curta) e «sheep» significa ovelha (vogal longa).",
+              "opcoes": [
+                "ship",
+                "sheep",
+                "stop"
+              ],
+              "gabarito": "ship",
+              "explicacao": "A duração da vogal muda completamente o sentido da palavra.",
+              "id": "en-001-e21"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Para dizer «vermelho» (___), a língua puxa para trás sem tocar o céu da boca.",
+              "opcoes": [
+                "red",
+                "bed",
+                "head"
+              ],
+              "gabarito": "red",
+              "explicacao": "O «r» inicial do inglês se faz sem tocar o céu da boca.",
+              "id": "en-001-e22"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva.",
+              "audio": "Hello",
+              "respostaEsperada": "Hello",
+              "explicacao": "Escreva: hello. Lembre do sopro leve do «h» no começo e dos dois «l».",
+              "id": "en-001-e23"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Escreva dois pares de palavras em que a vogal curta × longa ou o «th» mudam o sentido.",
+              "respostaEsperada": "ship e sheep; three e tree",
+              "explicacao": "Trocar vogal curta por longa ou «th» por «t» cria outra palavra em inglês.",
+              "id": "en-001-e24"
+            }
+          ]
+        },
+        {
           "tipo": "producao",
-          "min": 6,
-          "enunciado": "Primeiro diga estes pares devagar, mostrando a diferença: «ship, sheep», «full, fool», «live, leave». Depois diga cinco vezes, devagar e mais rápido: «This is three thin things.», que quer dizer «Isto são três coisas finas». Por fim: «The red ship is here.», que quer dizer «O navio vermelho está aqui». Note que, nessas frases, os sons difíceis aparecem juntos. Se puder, grave a sua voz e compare com o áudio.",
+          "min": 3,
+          "enunciado": "Diga estes pares devagar mostrando o contraste: «ship, sheep», «live, leave», «full, fool». Depois fale 3 vezes seguidas: «This is three thin things.» («Isto são três coisas finas») e «The red ship is here.»",
           "exemplo": "This is three thin things. The red ship is here."
         },
         {
           "tipo": "revisao",
-          "min": 5,
-          "enunciado": "Sem olhar, soletre em voz alta o nome da sua cidade e diga «hello», «good morning», «please», «thank you», «you're welcome», «sorry», «excuse me» e «goodbye»."
+          "min": 2,
+          "enunciado": "Sem olhar, diga um exemplo de palavra com «th» sem voz, um com «th» com voz, um com «r» no fim e soletre a palavra «cat» e «book» com os nomes ingleses das letras."
         }
       ]
     },
@@ -896,7 +1199,7 @@
         },
         {
           "tipo": "gramatica",
-          "min": 6,
+          "min": 5,
           "titulo": "Por que a escrita do inglês engana",
           "explicacao": "PASSO 1: em português, quase sempre você lê como está escrito. Em inglês, não. A mesma letra pode ter sons diferentes. E o mesmo som pode ter escritas diferentes. PASSO 2: por isso, o áudio vem antes da leitura. Ouça a palavra, depois leia. Em dúvida, use um dicionário com áudio. PASSO 3: existe um padrão muito útil: vogal, consoante e «e» no fim. O «e» final fica mudo, mas faz a vogal dizer o próprio nome. PASSO 4: ouça: «cap» vira «cape». «Hop» vira «hope». «Bit» vira «bite». PASSO 5: lembre os nomes das letras da primeira sessão. O «a» diz «êi», o «i» diz «ai» e o «o» diz «ôu». É esse o som que a vogal ganha.",
           "comparacao": "em português você escreve o que fala. Em inglês, a ortografia guarda a história da palavra. Por isso o áudio vem antes da leitura.",
@@ -941,12 +1244,14 @@
             {
               "errado": "ler «make» como «mêiki»",
               "certo": "make /meɪk/",
-              "motivo": "O e final não soa; ele só muda a vogal."
+              "motivo": "O e final não soa; ele só muda a vogal.",
+              "audio": "make"
             },
             {
               "errado": "ler «cape» como «kép»",
               "certo": "cape /keɪp/",
-              "motivo": "Com o «e» final, a vogal diz o próprio nome: «êi»."
+              "motivo": "Com o «e» final, a vogal diz o próprio nome: «êi».",
+              "audio": "cape"
             }
           ],
           "tag": "Pronúncia"
@@ -1025,17 +1330,20 @@
             {
               "errado": "ler «knife» com o k",
               "certo": "knife /naɪf/",
-              "motivo": "O k inicial antes de n não soa."
+              "motivo": "O k inicial antes de n não soa.",
+              "audio": "knife"
             },
             {
               "errado": "ler «nation» como «nêition»",
               "certo": "nation /ˈneɪʃən/",
-              "motivo": "-tion soa «shan»."
+              "motivo": "-tion soa «shan».",
+              "audio": "nation"
             },
             {
               "errado": "ler «hour» com o h",
               "certo": "hour /ˈaʊər/",
-              "motivo": "O h de «hour» não soa."
+              "motivo": "O h de «hour» não soa.",
+              "audio": "hour"
             }
           ],
           "tag": "Pronúncia"
@@ -1098,7 +1406,7 @@
         },
         {
           "tipo": "exercicios",
-          "min": 6,
+          "min": 7,
           "itens": [
             {
               "tipo": "audio-recognition",
@@ -1111,7 +1419,7 @@
               ],
               "gabarito": "cape",
               "explicacao": "Ouça a vogal: ela diz «êi», longa. É o «e» final mudo que faz isso em «cape».",
-              "id": "en-001-e01"
+              "id": "en-001-e25"
             },
             {
               "tipo": "audio-recognition",
@@ -1124,7 +1432,20 @@
               ],
               "gabarito": "sheep",
               "explicacao": "Em «sheep» o i é longo, esticado. Em «ship» é curto e rápido.",
-              "id": "en-001-e02"
+              "id": "en-001-e26"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "boat",
+              "opcoes": [
+                "boat",
+                "bite",
+                "bit"
+              ],
+              "gabarito": "boat",
+              "explicacao": "As duas vogais «oa» em «boat» soam «ôu».",
+              "id": "en-001-e27"
             },
             {
               "tipo": "audio-recognition",
@@ -1132,7 +1453,7 @@
               "audio": "bite",
               "respostaEsperada": "bite",
               "explicacao": "Escreva: bite. A vogal diz «ai» por causa do «e» final mudo.",
-              "id": "en-001-e03"
+              "id": "en-001-e28"
             },
             {
               "tipo": "audio-recognition",
@@ -1140,7 +1461,7 @@
               "audio": "Name please",
               "respostaEsperada": "Name please",
               "explicacao": "Escreva: name, please. «Name» tem o «e» final mudo e a vogal diz «êi».",
-              "id": "en-001-e04"
+              "id": "en-001-e29"
             },
             {
               "tipo": "multiple-choice",
@@ -1152,7 +1473,7 @@
               ],
               "gabarito": "this",
               "explicacao": "Em «this» a voz liga. Em «think» e «three» só sai ar.",
-              "id": "en-001-e05"
+              "id": "en-001-e30"
             },
             {
               "tipo": "multiple-choice",
@@ -1164,7 +1485,19 @@
               ],
               "gabarito": "êi",
               "explicacao": "Duas vogais «ai» juntas soam «êi», como em «day».",
-              "id": "en-001-e06"
+              "id": "en-001-e31"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Como soa o final «-tion» em «nation» e «information»?",
+              "opcoes": [
+                "«shan»",
+                "«ti-on»",
+                "«sion» forte"
+              ],
+              "gabarito": "«shan»",
+              "explicacao": "«-tion» no inglês soa «shan» em centenas de palavras parecidas com o português.",
+              "id": "en-001-e32"
             },
             {
               "tipo": "fill-gap",
@@ -1176,7 +1509,7 @@
               ],
               "gabarito": "hope",
               "explicacao": "O «e» final é mudo, mas faz a vogal dizer o próprio nome: «ôu».",
-              "id": "en-001-e07"
+              "id": "en-001-e33"
             },
             {
               "tipo": "fill-gap",
@@ -1188,7 +1521,7 @@
               ],
               "gabarito": "knife",
               "explicacao": "Em «knife» o k vem antes do n e fica mudo. Em «key» e «milk» ele soa.",
-              "id": "en-001-e08"
+              "id": "en-001-e34"
             },
             {
               "tipo": "sentence-ordering",
@@ -1199,14 +1532,14 @@
               ],
               "gabarito": "Name, please.",
               "explicacao": "O pedido vem primeiro e o «please» fecha a frase.",
-              "id": "en-001-e09"
+              "id": "en-001-e35"
             },
             {
               "tipo": "producao",
               "enunciado": "Escreva as letras do seu primeiro nome, separadas por hífen, e diga em voz alta o nome em inglês de cada letra.",
               "respostaEsperada": "F-E-L-I-P-E. Eu digo: éf, ii, él, ai, pi, ii.",
               "explicacao": "Cada letra tem um nome em inglês, diferente do português. Dizer as letras em voz alta treina o ouvido e a boca ao mesmo tempo.",
-              "id": "en-001-e10"
+              "id": "en-001-e36"
             }
           ]
         },
@@ -1218,7 +1551,7 @@
         {
           "tipo": "revisao",
           "min": 2,
-          "enunciado": "Diga em voz alta: think, this, red, hotel, ship, sheep. Qual é o som de cada «th»?"
+          "enunciado": "Diga em voz alta: think, this, red, hotel, ship, sheep, nation, knife. Qual letra é muda em «knife» e «hour»?"
         }
       ]
     },
@@ -1250,7 +1583,7 @@
         },
         {
           "tipo": "exercicios",
-          "min": 16,
+          "min": 17,
           "itens": [
             {
               "tipo": "audio-recognition",
@@ -1263,33 +1596,7 @@
               ],
               "gabarito": "Good morning",
               "explicacao": "Ouça: «morning» é de manhã. «Night» é à noite e «goodbye» é despedida.",
-              "id": "en-001-e11"
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escolha.",
-              "audio": "Thank you",
-              "opcoes": [
-                "Thank you",
-                "Sorry",
-                "Excuse me"
-              ],
-              "gabarito": "Thank you",
-              "explicacao": "Ouça o «th» do começo, com a língua entre os dentes: é agradecimento.",
-              "id": "en-001-e12"
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escolha.",
-              "audio": "Excuse me",
-              "opcoes": [
-                "Excuse me",
-                "Please",
-                "You're welcome"
-              ],
-              "gabarito": "Excuse me",
-              "explicacao": "Ouça «excuse me»: chama a atenção de alguém. Não é pedido nem resposta a agradecimento.",
-              "id": "en-001-e13"
+              "id": "en-001-e37"
             },
             {
               "tipo": "audio-recognition",
@@ -1302,16 +1609,7 @@
               ],
               "gabarito": "Three",
               "explicacao": "O «th» tem a língua entre os dentes, só ar. Em «tree» soa «t», e em «free» soa «f».",
-              "id": "en-001-e14"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "Hello, my name is Ana.",
-              "respostaEsperada": "Hello, my name is Ana.",
-              "explicacao": "Olá, meu nome é Ana.",
-              "id": "en-001-r01",
-              "complemento": true
+              "id": "en-001-e38"
             },
             {
               "tipo": "audio-recognition",
@@ -1323,8 +1621,21 @@
                 "Apple juice, thank you"
               ],
               "gabarito": "Apple juice, please",
-              "explicacao": "Ouça a primeira palavra («apple») e a última («please»): o pedido termina com «please».",
-              "id": "en-001-e15"
+              "explicacao": "Ouça «apple» (maçã) e «please» fechando o pedido.",
+              "id": "en-001-e39"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Excuse me",
+              "opcoes": [
+                "Excuse me",
+                "Please",
+                "You're welcome"
+              ],
+              "gabarito": "Excuse me",
+              "explicacao": "«Excuse me» chama a atenção de alguém com educação.",
+              "id": "en-001-e40"
             },
             {
               "tipo": "audio-recognition",
@@ -1336,8 +1647,8 @@
                 "Goodbye"
               ],
               "gabarito": "Good night",
-              "explicacao": "Ouça a segunda palavra: «night», com o ditongo «ai». É a despedida da noite.",
-              "id": "en-001-e16"
+              "explicacao": "«Night» com som «ai»: despedida à noite.",
+              "id": "en-001-e41"
             },
             {
               "tipo": "audio-recognition",
@@ -1349,30 +1660,32 @@
                 "No, please"
               ],
               "gabarito": "No, thank you",
-              "explicacao": "Ouça a primeira palavra: «no» é não. A frase termina com «thank you».",
-              "id": "en-001-e17"
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escolha.",
-              "audio": "Hello, Anna",
-              "opcoes": [
-                "Hello, Anna",
-                "Hello, Emma",
-                "Hi, Anna"
-              ],
-              "gabarito": "Hello, Anna",
-              "explicacao": "Ouça a primeira palavra e o nome. «Hello» é mais comprido que «hi».",
-              "id": "en-001-e18"
+              "explicacao": "Recusa educada: «No, thank you».",
+              "id": "en-001-e42"
             },
             {
               "tipo": "repeat",
               "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "Nice to meet you.",
-              "respostaEsperada": "Nice to meet you.",
-              "explicacao": "Prazer em conhecer você.",
-              "id": "en-001-r02",
-              "complemento": true
+              "audio": "Good morning! Apple juice, please.",
+              "respostaEsperada": "Good morning! Apple juice, please.",
+              "explicacao": "Bom dia! Suco de maçã, por favor.",
+              "id": "en-001-e43"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+              "audio": "Excuse me! Name, please.",
+              "respostaEsperada": "Excuse me! Name, please.",
+              "explicacao": "Com licença! Seu nome, por favor.",
+              "id": "en-001-e44"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+              "audio": "Thank you very much. You're welcome.",
+              "respostaEsperada": "Thank you very much. You're welcome.",
+              "explicacao": "Muito obrigado. De nada.",
+              "id": "en-001-e45"
             },
             {
               "tipo": "audio-recognition",
@@ -1380,7 +1693,7 @@
               "audio": "Hello",
               "respostaEsperada": "Hello",
               "explicacao": "Escreva: hello. O «h» no começo existe, mesmo sendo um sopro leve.",
-              "id": "en-001-e19"
+              "id": "en-001-e46"
             },
             {
               "tipo": "audio-recognition",
@@ -1388,7 +1701,7 @@
               "audio": "Goodbye",
               "respostaEsperada": "Goodbye",
               "explicacao": "Escreva: goodbye, em uma palavra só.",
-              "id": "en-001-e20"
+              "id": "en-001-e47"
             },
             {
               "tipo": "audio-recognition",
@@ -1396,36 +1709,7 @@
               "audio": "Thank you very much",
               "respostaEsperada": "Thank you very much",
               "explicacao": "Escreva: thank you very much. São quatro palavras.",
-              "id": "en-001-e21"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "Good morning.",
-              "respostaEsperada": "Good morning.",
-              "explicacao": "Bom dia.",
-              "id": "en-001-r03",
-              "complemento": true
-            },
-            {
-              "tipo": "audio-recognition",
-              "enunciado": "Ouça e escreva.",
-              "audio": "Good night",
-              "respostaEsperada": "Good night",
-              "explicacao": "Escreva: good night. Duas palavras, e a escrita «igh» soa «ai».",
-              "id": "en-001-e22"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Qual palavra começa com o som «th» de «think»?",
-              "opcoes": [
-                "three",
-                "tree",
-                "free"
-              ],
-              "gabarito": "three",
-              "explicacao": "«Three» começa com «th»; «tree» começa com «tr» e «free» com «f».",
-              "id": "en-001-e23"
+              "id": "en-001-e48"
             },
             {
               "tipo": "multiple-choice",
@@ -1437,7 +1721,7 @@
               ],
               "gabarito": "ela diz o próprio nome (êi)",
               "explicacao": "O «e» final é mudo, mas faz a vogal ser longa.",
-              "id": "en-001-e24"
+              "id": "en-001-e49"
             },
             {
               "tipo": "multiple-choice",
@@ -1449,16 +1733,7 @@
               ],
               "gabarito": "pronunciar um sopro leve",
               "explicacao": "O h inicial existe, mas é leve. Não é mudo e não é áspero.",
-              "id": "en-001-e25"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "How are you?",
-              "respostaEsperada": "How are you?",
-              "explicacao": "Como você está?",
-              "id": "en-001-r04",
-              "complemento": true
+              "id": "en-001-e50"
             },
             {
               "tipo": "multiple-choice",
@@ -1470,52 +1745,7 @@
               ],
               "gabarito": "knife",
               "explicacao": "Em «knife» o k não soa: «náif». Em «cat» e «red» todas as letras soam.",
-              "id": "en-001-e26"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Alguém agradece a você. O que você responde?",
-              "opcoes": [
-                "You're welcome.",
-                "Good night.",
-                "Excuse me."
-              ],
-              "gabarito": "You're welcome.",
-              "explicacao": "«You're welcome» é a resposta a um agradecimento. Quer dizer de nada.",
-              "id": "en-001-e27"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Você esbarrou em alguém sem querer. O que diz?",
-              "opcoes": [
-                "Sorry!",
-                "Please!",
-                "Hello!"
-              ],
-              "gabarito": "Sorry!",
-              "explicacao": "«Sorry» pede desculpa por um erro ou esbarrão.",
-              "id": "en-001-e28"
-            },
-            {
-              "tipo": "multiple-choice",
-              "enunciado": "Qual par tem vogais diferentes, uma curta e uma longa?",
-              "opcoes": [
-                "ship e sheep",
-                "ship e ship",
-                "sheep e sheep"
-              ],
-              "gabarito": "ship e sheep",
-              "explicacao": "«Ship» tem o i curto e «sheep» tem o i longo. Por isso são palavras diferentes.",
-              "id": "en-001-e29"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "I'm fine, thank you.",
-              "respostaEsperada": "I'm fine, thank you.",
-              "explicacao": "Estou bem, obrigado.",
-              "id": "en-001-r05",
-              "complemento": true
+              "id": "en-001-e51"
             },
             {
               "tipo": "multiple-choice",
@@ -1527,76 +1757,7 @@
               ],
               "gabarito": "êitch",
               "explicacao": "O nome inglês da letra H é «êitch». «Agá» é o nome em português.",
-              "id": "en-001-e30"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Thank ___. (obrigado)",
-              "opcoes": [
-                "you",
-                "me",
-                "we"
-              ],
-              "gabarito": "you",
-              "explicacao": "«Thank you» é a forma completa. Quer dizer obrigado a você.",
-              "id": "en-001-e31"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Good ___. (boa noite, ao se despedir)",
-              "opcoes": [
-                "night",
-                "morning",
-                "please"
-              ],
-              "gabarito": "night",
-              "explicacao": "«Good night» serve ao se despedir ou ir dormir. «Morning» é de manhã.",
-              "id": "en-001-e32"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "___ me. (com licença)",
-              "opcoes": [
-                "Excuse",
-                "Sorry",
-                "Please"
-              ],
-              "gabarito": "Excuse",
-              "explicacao": "«Excuse me» chama a atenção; «sorry» pede desculpa.",
-              "id": "en-001-e33"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "Excuse me.",
-              "respostaEsperada": "Excuse me.",
-              "explicacao": "Com licença.",
-              "id": "en-001-r06",
-              "complemento": true
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Good ___! (bom dia)",
-              "opcoes": [
-                "morning",
-                "night",
-                "please"
-              ],
-              "gabarito": "morning",
-              "explicacao": "«Good morning» é o cumprimento da manhã.",
-              "id": "en-001-e34"
-            },
-            {
-              "tipo": "fill-gap",
-              "enunciado": "Orange juice, ___. (por favor)",
-              "opcoes": [
-                "please",
-                "sorry",
-                "welcome"
-              ],
-              "gabarito": "please",
-              "explicacao": "«Please» fecha o pedido e quer dizer por favor.",
-              "id": "en-001-e35"
+              "id": "en-001-e52"
             },
             {
               "tipo": "fill-gap",
@@ -1608,16 +1769,7 @@
               ],
               "gabarito": "welcome",
               "explicacao": "A resposta a um agradecimento é «you're welcome».",
-              "id": "en-001-e36"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "Thank you very much.",
-              "respostaEsperada": "Thank you very much.",
-              "explicacao": "Muito obrigado.",
-              "id": "en-001-r07",
-              "complemento": true
+              "id": "en-001-e53"
             },
             {
               "tipo": "fill-gap",
@@ -1628,8 +1780,8 @@
                 "night"
               ],
               "gabarito": "sorry",
-              "explicacao": "«Sorry» é a palavra para pedir desculpa.",
-              "id": "en-001-e37"
+              "explicacao": "«Sorry» pede desculpa por um erro ou esbarrão.",
+              "id": "en-001-e54"
             },
             {
               "tipo": "fill-gap",
@@ -1641,7 +1793,7 @@
               ],
               "gabarito": "bite",
               "explicacao": "Com o «e» final mudo, o «i» diz «ai»: «bite».",
-              "id": "en-001-e38"
+              "id": "en-001-e55"
             },
             {
               "tipo": "sentence-ordering",
@@ -1654,28 +1806,7 @@
               ],
               "gabarito": "Thank you very much.",
               "explicacao": "Forma enfática de agradecer: «very much» reforça o «thank you».",
-              "id": "en-001-e39"
-            },
-            {
-              "tipo": "sentence-ordering",
-              "enunciado": "Ordene: «Good morning, Anna.»",
-              "opcoes": [
-                "Good",
-                "morning",
-                "Anna"
-              ],
-              "gabarito": "Good morning, Anna.",
-              "explicacao": "Primeiro o cumprimento e depois o nome da pessoa.",
-              "id": "en-001-e40"
-            },
-            {
-              "tipo": "repeat",
-              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
-              "audio": "You're welcome.",
-              "respostaEsperada": "You're welcome.",
-              "explicacao": "De nada.",
-              "id": "en-001-r08",
-              "complemento": true
+              "id": "en-001-e56"
             },
             {
               "tipo": "sentence-ordering",
@@ -1687,41 +1818,27 @@
               ],
               "gabarito": "Good night, Tom.",
               "explicacao": "A despedida vem primeiro e o nome fecha a frase.",
-              "id": "en-001-e41"
+              "id": "en-001-e57"
             },
             {
               "tipo": "producao",
-              "enunciado": "Escreva em inglês: uma saudação, um agradecimento e uma despedida.",
-              "respostaEsperada": "Hello! Thank you. Goodbye.",
-              "explicacao": "Uma saudação, um agradecimento e uma despedida são as três frases que você mais vai usar no dia a dia.",
-              "id": "en-001-e42"
-            },
-            {
-              "tipo": "producao",
-              "enunciado": "Você está num café. Escreva, em inglês, como pedir uma água e agradecer.",
-              "respostaEsperada": "Water, please. Thank you very much.",
-              "explicacao": "Pedir com «please» e agradecer com «thank you» é o que torna o pedido educado em inglês.",
-              "id": "en-001-e43"
-            },
-            {
-              "tipo": "producao",
-              "enunciado": "Escreva o que você diz para chamar a atenção de um desconhecido e o que diz para pedir desculpa ao esbarrar em alguém.",
-              "respostaEsperada": "Excuse me! Sorry!",
-              "explicacao": "São duas frases diferentes: «excuse me» chama a atenção e «sorry» pede desculpa. Não troque uma pela outra.",
-              "id": "en-001-e44"
+              "enunciado": "Você está num café ou hotel. Escreva um diálogo curto pedindo água, soletrando o seu nome e agradecendo.",
+              "respostaEsperada": "Water, please. My name is Felipe: F-E-L-I-P-E. Thank you very much!",
+              "explicacao": "Com esse repertório da Aula 1 você já pede, soletra seus dados e agradece com naturalidade.",
+              "id": "en-001-e58"
             }
           ]
         },
         {
           "tipo": "producao",
           "min": 5,
-          "enunciado": "Diga em voz alta: soletre o seu nome; cumprimente; agradeça; peça licença; despeça-se. Depois leia «this is three thin things» sem pressa. Por fim, leia o texto da Emma em voz alta, devagar e depois mais rápido, sem olhar a tradução.",
-          "exemplo": "F, E, L, I, P, E. Hello! Thank you. Excuse me. Goodbye. This is three thin things."
+          "enunciado": "Diga em voz alta: soletre o seu nome completo; faça um pedido no café; agradeça; peça licença e despeça-se. Depois leia «The red ship is here» e o texto da Emma em voz alta sem olhar a tradução.",
+          "exemplo": "F, E, L, I, P, E. Good morning! Water, please. Thank you. Excuse me. Goodbye. The red ship is here."
         },
         {
           "tipo": "revisao",
-          "min": 4,
-          "enunciado": "Releia as dicas de pronúncia da sessão 2 e escolha as duas em que você mais erra. Treine só essas duas por um minuto, em voz alta, com uma palavra de exemplo cada."
+          "min": 3,
+          "enunciado": "Conquista da Aula 1: você já consegue cumprimentar em qualquer horário, soletrar seus dados em inglês, diferenciar «th» com e sem voz, não pôr vogal extra no fim das palavras e ler padrões como «make», «nation» e «knife». Na Aula 2: frases inteiras com o verbo «to be»."
         }
       ]
     }
