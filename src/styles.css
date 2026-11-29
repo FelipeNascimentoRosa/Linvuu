@@ -489,3 +489,9 @@ html:not([data-plataforma="nativo"]) :is(a, button, input, select, textarea, sum
 .pw-planos{list-style:none;margin:var(--s-3) 0 var(--s-4);padding:var(--s-3) var(--s-4);background:var(--bg-elevado);border:var(--borda);border-radius:var(--r-sm);display:grid;gap:6px;font-size:15px;color:var(--fg-1)}
 .pw-planos li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .pw-plano-link{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* Gravador local opcional (MediaRecorder) em dialogo, producao e repeat */
+.gravador-voz{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 4px}
+.gravador-btn{min-height:44px}
+.gravador-nota{font-size:13px;color:var(--sem-texto-2,var(--fg-2))}
+.gravador-voz .erro{flex-basis:100%;margin:4px 0 0;color:var(--sem-erro,var(--erro))}
