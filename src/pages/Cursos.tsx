@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CURSOS_ATIVOS as CURSOS, cursoComExplicacaoNoSite } from '../lib/content';
 import { CursoCard, LivroDoCurso } from '../components/CursoCard';
+import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
 import { usePageTitle } from '../lib/usePageTitle';
 import { LOCALE, useT } from '../i18n';
 import '../site-publico.css';
@@ -31,6 +32,7 @@ export default function Cursos() {
   return (
     <div className="pagina site-publico site-catalogo">
       <header className="site-intro site-intro-cursos"><h1 className="pagina-h1">{LOCALE.codigo === 'pt-BR' ? 'Cursos de idiomas' : 'Language courses'}</h1></header>
+      {import.meta.env.VITE_ALVO !== 'apk' && <DiagnosticoNivel />}
       <div className="filtros">
         <div className="search-field filtro-busca">
           <label htmlFor="q">{t.cursosPagina.buscar}</label>
