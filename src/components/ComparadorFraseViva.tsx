@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { HomeCourseLink } from './HomeCourseLink';
 import { LOCALE } from '../i18n';
 import { falar } from '../lib/audio';
@@ -149,6 +149,31 @@ export function ComparadorFraseViva({ idioma }: { idioma: string }) {
   const ex = mapa[idioma] ?? (ehCom ? EXEMPLOS_EN.br : EXEMPLOS_BR.en);
   const [escolha, setEscolha] = useState<number | null>(null);
   const [ouvindo, setOuvindo] = useState(false);
+  const [atoAtivo, setAtoAtivo] = useState<0 | 1 | 2>(0);
+  const atosRef = useRef<Array<HTMLElement | null>>([null, null, null]);
+
+  useEffect(() => { setEscolha(null); }, [idioma]);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const idx = Number((entry.target as HTMLElement).dataset.ato);
+          if (idx === 0 || idx === 1 || idx === 2) setAtoAtivo(idx);
+        }
+      },
+      { threshold: 0.55, rootMargin: '-15% 0px -35% 0px' },
+    );
+    for (const el of atosRef.current) if (el) obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const irParaAto = (idx: 0 | 1 | 2) => {
+    setAtoAtivo(idx);
+    atosRef.current[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   const tocar = async () => {
     setOuvindo(true);
@@ -159,6 +184,18 @@ export function ComparadorFraseViva({ idioma }: { idioma: string }) {
     finally { setOuvindo(false); }
   };
 
+  const passos = ehCom
+    ? [
+        { num: '01', titulo: 'Loose phrases', rotulo: 'Why mass repetition stalls' },
+        { num: '02', titulo: 'Structure + voice', rotulo: 'Contrastive rule & audio' },
+        { num: '03', titulo: 'Active build + FSRS', rotulo: 'Assemble & retain it' },
+      ]
+    : [
+        { num: '01', titulo: 'Frase decorada', rotulo: 'Por que a repetição trava' },
+        { num: '02', titulo: 'Regra + áudio', rotulo: 'Engenharia contrastiva' },
+        { num: '03', titulo: 'Montagem + FSRS', rotulo: 'Prática e retenção real' },
+      ];
+
   return (
     <div className="br-engrenagem" aria-labelledby="br-eng-title">
       <h3 id="br-eng-title" className="br-eng-title">
@@ -168,53 +205,140 @@ export function ComparadorFraseViva({ idioma }: { idioma: string }) {
       </h3>
       <p className="br-eng-sub">
         {ehCom
-          ? 'Tapping loose word tiles trains recognition on a screen. Speaking requires knowing the structural rule that builds new sentences on the spot.'
-          : 'Tocar em pecinhas soltas treina reconhecimento passivo na tela. Falar de verdade exige entender a regra que permite montar qualquer frase nova sem decorar roteiro.'}
+          ? 'Scroll through the 3 steps below: see why isolated tiles fail, hear the structural rule in action, and assemble a real sentence.'
+          : 'Role pelos 3 passos abaixo: veja onde o treino solto falha, ouça a regra em ação na fala real e teste a montagem agora.'}
       </p>
 
-      <div className="br-eng-grid">
-        <article className="br-eng-card br-eng-card-cego">
-          <h4>{ehCom ? 'Mass-repetition apps' : 'Apps de repetição em massa'}</h4>
-          <p className="br-eng-amostra" lang={ex.lang}>“{ex.decorada}”</p>
-          <p className="br-eng-texto">{ex.decoradaTrad}</p>
-          <p className="br-eng-trava">{ex.travamento}</p>
-        </article>
+      <div className="br-scrolly">
+        <aside className="br-scrolly-palco" aria-label={ehCom ? 'Three-step method viewer' : 'Visor do método em 3 atos'}>
+          <div className="br-scrolly-passos" role="tablist" aria-label={ehCom ? 'Method steps' : 'Atos do método'}>
+            {passos.map((p, idx) => {
+              const i = idx as 0 | 1 | 2;
+              return (
+                <button
+                  key={p.num}
+                  type="button"
+                  role="tab"
+                  aria-selected={atoAtivo === i}
+                  aria-current={atoAtivo === i ? 'step' : undefined}
+                  className="br-scrolly-passo"
+                  onClick={() => irParaAto(i)}
+                >
+                  <span className="br-scrolly-num">{p.num}</span>
+                  <span>{p.titulo}</span>
+                </button>
+              );
+            })}
+          </div>
 
-        <article className="br-eng-card br-eng-card-vivo">
-          <h4>{ehCom ? 'Sentence engineering on Linvuu' : 'Engenharia da frase na Linvuu'}</h4>
-          <p className="br-eng-regra">{ex.regra}</p>
-          <div className="br-eng-audio">
-            <span className="br-eng-alvo" lang={ex.lang}>{ex.fraseAlvo}</span>
-            <button type="button" className="br-eng-ouvir" onClick={tocar} disabled={ouvindo}>
-              <span aria-hidden="true">▶</span> {ouvindo ? (ehCom ? 'Playing…' : 'Ouvindo…') : (ehCom ? 'Hear phrase' : 'Ouvir frase')}
-            </button>
+          <div className="br-scrolly-quadro" aria-live="polite">
+            <p className="br-scrolly-etiqueta">{passos[atoAtivo].rotulo}</p>
+            {atoAtivo === 0 && (
+              <>
+                <p className="br-eng-amostra" lang={ex.lang}>“{ex.decorada}”</p>
+                <p className="br-eng-trava">{ex.travamento}</p>
+              </>
+            )}
+            {atoAtivo === 1 && (
+              <>
+                <div className="br-eng-audio">
+                  <span className="br-eng-alvo" lang={ex.lang}>{ex.fraseAlvo}</span>
+                  <button type="button" className="br-eng-ouvir" onClick={tocar} disabled={ouvindo}>
+                    <span aria-hidden="true">▶</span> {ouvindo ? (ehCom ? 'Playing…' : 'Ouvindo…') : (ehCom ? 'Hear phrase' : 'Ouvir frase')}
+                  </button>
+                </div>
+                <p className="br-eng-regra">{ex.regra}</p>
+              </>
+            )}
+            {atoAtivo === 2 && (
+              <>
+                <p className="br-eng-amostra" lang={ex.lang}>{ex.fraseAlvo}</p>
+                <p className="br-eng-regra">
+                  {escolha !== null
+                    ? ex.explicacao
+                    : ehCom
+                      ? 'Test the rule in step 03 beside this panel, then lock it in with FSRS spaced repetition.'
+                      : 'Teste a regra no passo 03 ao lado e leve só o que errar para a revisão FSRS (sem perder vidas nem dias seguidos).'}
+                </p>
+                <HomeCourseLink cta="home_comecar" to={`/curso/${idioma}/dia/1`} className="br-text-link">
+                  {ehCom ? 'Start Lesson 1 free' : 'Praticar na Aula 1 grátis'} <span aria-hidden="true">→</span>
+                </HomeCourseLink>
+              </>
+            )}
           </div>
-          <div className="br-eng-opcoes" role="group" aria-label={ehCom ? 'Test the rule now' : 'Teste a regra agora'}>
-            {ex.opcoes.map((opc, idx) => (
-              <button
-                key={opc}
-                type="button"
-                className="br-desafio-btn"
-                aria-pressed={escolha === idx}
-                data-estado={escolha === null ? undefined : idx === ex.correta ? 'ok' : escolha === idx ? 'err' : undefined}
-                onClick={() => setEscolha(idx)}
-              >
-                {opc}
+        </aside>
+
+        <div className="br-scrolly-atos">
+          <article
+            ref={(el) => { atosRef.current[0] = el; }}
+            data-ato="0"
+            data-ativo={atoAtivo === 0}
+            className="br-scrolly-ato br-eng-card br-eng-card-cego"
+          >
+            <span className="br-scrolly-ato-num">01</span>
+            <h4>{ehCom ? 'Act 1 — Mass-repetition apps' : 'Ato 1 — O que apps de jogo repetem'}</h4>
+            <p className="br-eng-amostra" lang={ex.lang}>“{ex.decorada}”</p>
+            <p className="br-eng-texto">{ex.decoradaTrad}</p>
+            <p className="br-eng-trava">{ex.travamento}</p>
+          </article>
+
+          <article
+            ref={(el) => { atosRef.current[1] = el; }}
+            data-ato="1"
+            data-ativo={atoAtivo === 1}
+            className="br-scrolly-ato br-eng-card br-eng-card-vivo"
+          >
+            <span className="br-scrolly-ato-num">02</span>
+            <h4>{ehCom ? 'Act 2 — Phonetics & structure in your language' : 'Ato 2 — Explicação contrastiva + áudio real'}</h4>
+            <p className="br-eng-regra">{ex.regra}</p>
+            <div className="br-eng-audio">
+              <span className="br-eng-alvo" lang={ex.lang}>{ex.fraseAlvo}</span>
+              <button type="button" className="br-eng-ouvir" onClick={tocar} disabled={ouvindo}>
+                <span aria-hidden="true">▶</span> {ouvindo ? (ehCom ? 'Playing…' : 'Ouvindo…') : (ehCom ? 'Hear phrase' : 'Ouvir frase')}
               </button>
-            ))}
-          </div>
-          {escolha !== null && (
-            <div className="br-eng-resp" role="status" aria-live="polite">
-              <p>
-                <strong>{ehCom ? (escolha === ex.correta ? 'Exactly. ' : 'Look closer — ') : (escolha === ex.correta ? 'É isso. ' : 'Repare — ')}</strong>
-                {ex.explicacao}
-              </p>
-              <HomeCourseLink cta="home_comecar" to={`/curso/${idioma}/dia/1`} className="br-text-link">
-                {ehCom ? 'Start Lesson 1 free' : 'Praticar na Aula 1 grátis'} <span aria-hidden="true">→</span>
-              </HomeCourseLink>
             </div>
-          )}
-        </article>
+          </article>
+
+          <article
+            ref={(el) => { atosRef.current[2] = el; }}
+            data-ato="2"
+            data-ativo={atoAtivo === 2}
+            className="br-scrolly-ato br-eng-card br-eng-card-vivo"
+          >
+            <span className="br-scrolly-ato-num">03</span>
+            <h4>{ehCom ? 'Act 3 — Build & retain with FSRS' : 'Ato 3 — Montagem ativa + memória FSRS'}</h4>
+            <p className="br-eng-texto">
+              {ehCom
+                ? 'Choose the natural sentence below. In full lessons, mistakes are scheduled with FSRS spaced repetition instead of cutting your lives.'
+                : 'Escolha a construção correta abaixo. Nas aulas, só o que você erra volta no tempo exato do FSRS — zero punição.'}
+            </p>
+            <div className="br-eng-opcoes" role="group" aria-label={ehCom ? 'Test the rule now' : 'Teste a regra agora'}>
+              {ex.opcoes.map((opc, idx) => (
+                <button
+                  key={opc}
+                  type="button"
+                  className="br-desafio-btn"
+                  aria-pressed={escolha === idx}
+                  data-estado={escolha === null ? undefined : idx === ex.correta ? 'ok' : escolha === idx ? 'err' : undefined}
+                  onClick={() => { setEscolha(idx); setAtoAtivo(2); }}
+                >
+                  {opc}
+                </button>
+              ))}
+            </div>
+            {escolha !== null && (
+              <div className="br-eng-resp" role="status" aria-live="polite">
+                <p>
+                  <strong>{ehCom ? (escolha === ex.correta ? 'Exactly. ' : 'Look closer — ') : (escolha === ex.correta ? 'É isso. ' : 'Repare — ')}</strong>
+                  {ex.explicacao}
+                </p>
+                <HomeCourseLink cta="home_comecar" to={`/curso/${idioma}/dia/1`} className="br-text-link">
+                  {ehCom ? 'Start Lesson 1 free' : 'Praticar na Aula 1 grátis'} <span aria-hidden="true">→</span>
+                </HomeCourseLink>
+              </div>
+            )}
+          </article>
+        </div>
       </div>
     </div>
   );

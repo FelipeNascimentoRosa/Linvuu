@@ -17,6 +17,7 @@ const CATALOGO = { 'pt-BR': ['en', 'es', 'de', 'fr', 'it', 'ru'], en: ['br', 'es
 import './home-brasileiros.css';
 import { Avaliacoes } from '../components/Avaliacoes';
 import { ComparadorFraseViva } from '../components/ComparadorFraseViva';
+import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
 
 const TODOS = [
   { id: 'en', nome: 'Inglês', oi: 'Hello', frase: 'Hello. A coffee, please.', lang: 'en' },
@@ -155,6 +156,7 @@ export default function HomeBrasileiros() {
   const desafio = DESAFIOS[idioma.id]?.[ehCom ? 'en' : 'pt-BR'];
   // Mesmo esqueleto e desenho nos dois domínios (Felipe, 19/11/2026: o .com espelha o .com.br); muda só a língua.
   return <div className="br-home br-home-leve">
+    <div className="br-scroll-progresso" aria-hidden="true" />
     <section className="br-hero" aria-labelledby="br-h1">
       <div className="br-hero-in">
         <div className="br-hero-topo br-hero-topo-simples">
@@ -214,24 +216,27 @@ export default function HomeBrasileiros() {
     </section>
     <section className="br-section br-why br-motion-item" id="por-que-online" aria-labelledby="br-why-title">
       <div className="br-section-head"><div><h2 id="br-why-title">{V.contrasteTitulo}</h2></div></div>
-      <div className="br-why-grid">
-        {V.contraste.map((c, i) => <article key={c.t} data-tom={['vermelho', 'ocre', 'verde'][i]}><h3>{c.t}</h3><p>{c.d}</p></article>)}
-      </div>
       <ComparadorFraseViva idioma={idioma.id} />
-      <div className="br-comp-wrap" role="region" tabIndex={0} aria-labelledby="br-comp-title">
-        <h3 id="br-comp-title" className="br-comp-title">{V.comparacaoTitulo}</h3>
-        <table className="br-comp">
-          <caption className="sr-only">{V.comparacaoTitulo}</caption>
-          <thead><tr>{V.comparacaoColunas.map((col) => <th key={col} scope="col">{col}</th>)}</tr></thead>
-          <tbody>{V.comparacaoLinhas.map((r) => <tr key={r.ponto}><th scope="row">{r.ponto}</th><td>{r.outros}</td><td className="br-comp-linvuu">{r.linvuu}</td></tr>)}</tbody>
-        </table>
-      </div>
+      <details className="br-comp-details">
+        <summary className="br-comp-summary">{V.comparacaoTitulo}</summary>
+        <div className="br-comp-wrap" role="region" tabIndex={0} aria-labelledby="br-comp-title">
+          <span id="br-comp-title" className="sr-only">{V.comparacaoTitulo}</span>
+          <table className="br-comp">
+            <caption className="sr-only">{V.comparacaoTitulo}</caption>
+            <thead><tr>{V.comparacaoColunas.map((col) => <th key={col} scope="col">{col}</th>)}</tr></thead>
+            <tbody>{V.comparacaoLinhas.map((r) => <tr key={r.ponto}><th scope="row">{r.ponto}</th><td>{r.outros}</td><td className="br-comp-linvuu">{r.linvuu}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </details>
       <div className="br-why-acao">
         <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}`} className="br-why-cta">{h("Fazer a primeira aula de")} {ehCom ? h(idioma.nome) : idioma.nome.toLowerCase()} <span aria-hidden="true">→</span></HomeCourseLink>
         <span>{h("Grátis, sem cartão, no seu ritmo.")}</span>
         <Link className="br-text-link" to="/russo-online">{h("Ver aulas ao vivo")}</Link>
       </div>
     </section>
+    <div className="br-section br-diagnostico-wrap" id="diagnostico">
+      {import.meta.env.VITE_ALVO !== 'apk' && <DiagnosticoNivel idiomaInicial={idioma.id} />}
+    </div>
     <section className="br-section br-motion-item" id="idiomas" aria-labelledby="titulo-livros"><span id="cursos" /><div className="br-section-head"><div><h2 id="titulo-livros">{ehCom ? 'Choose your language.' : 'Escolha seu idioma.'}</h2></div><p>{ehCom ? 'Courses include audio and exercises. The first 2 lessons are free.' : 'Os cursos incluem áudio e exercícios. As 2 primeiras aulas são grátis.'}</p></div><div className="site-publico site-catalogo"><div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} /><LivroDoCurso curso={c} /></div>)}</div></div></section>
     <section className="br-book"><div><h2>{ehCom ? 'Prefer reading? There is a book.' : 'Prefere ler? Cada idioma tem um livro.'}</h2><p>{ehCom ? 'Read Linvuu’s Brazilian Portuguese grammar calmly and come back to the topics whenever you need it.' : 'Explore os livros da Linvuu e volte à gramática quando precisar.'}</p></div><Link className="br-text-link" to="/livros">{ehCom ? 'See the book' : 'Ver os livros'} <span aria-hidden="true">→</span></Link></section>
     <section className="br-section br-autoria br-motion-item" id="autoria" aria-labelledby="br-autoria-title">
