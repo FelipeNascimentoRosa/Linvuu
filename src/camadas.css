@@ -163,7 +163,7 @@ html[data-tema-aluno="claro"]{color-scheme:light}
 main.site-camadas{min-height:100vh}
 
 /* A arte ocupa todo o cartão; os textos e links continuam nas camadas existentes. */
-.site-camadas .site-catalogo .catalogo-idioma:has(.catalogo-rabisco){background-color:var(--papel-claro);background-image:linear-gradient(rgba(246,247,249,.86),rgba(246,247,249,.86)),var(--catalogo-arte);background-size:cover;background-position:center bottom;background-repeat:no-repeat;transition:box-shadow var(--dur-2)}
+.site-camadas .site-catalogo .catalogo-idioma:has(.catalogo-rabisco){background-color:var(--papel-claro);background-image:linear-gradient(rgba(245,245,242,.86),rgba(245,245,242,.86)),var(--catalogo-arte);background-size:cover;background-position:center bottom;background-repeat:no-repeat;transition:box-shadow var(--dur-2)}
 .site-camadas .site-catalogo .catalogo-idioma:has(.catalogo-rabisco-en){--catalogo-arte:url('/assets/catalogo/en.webp')}
 .site-camadas .site-catalogo .catalogo-idioma:has(.catalogo-rabisco-es){--catalogo-arte:url('/assets/catalogo/es.webp')}
 .site-camadas .site-catalogo .catalogo-idioma:has(.catalogo-rabisco-de){--catalogo-arte:url('/assets/catalogo/de.webp')}
