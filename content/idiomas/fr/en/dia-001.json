@@ -238,6 +238,112 @@
         "tag": "Greetings"
       },
       {
+        "tipo": "exercicios",
+        "min": 6,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Bonjour, madame !",
+            "opcoes": [
+              "Bonjour, madame !",
+              "Bonsoir, monsieur !",
+              "Au revoir, madame !"
+            ],
+            "gabarito": "Bonjour, madame !",
+            "explicacao": "French adds the polite title «madame» or «monsieur» right after «Bonjour».",
+            "id": "fr-en-001-e01"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Bonsoir",
+            "opcoes": [
+              "Bonsoir",
+              "Bonjour",
+              "Salut"
+            ],
+            "gabarito": "Bonsoir",
+            "explicacao": "«Bonsoir» (-soir means evening) replaces «Bonjour» from late afternoon onward.",
+            "id": "fr-en-001-e02"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Ça va bien, merci.",
+            "opcoes": [
+              "Ça va bien, merci.",
+              "Au revoir !",
+              "S'il vous plaît"
+            ],
+            "gabarito": "Ça va bien, merci.",
+            "explicacao": "The standard reply to «Ça va ?» — notice the nasal vowel at the end of «bien».",
+            "id": "fr-en-001-e03"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Au revoir, madame !",
+            "opcoes": [
+              "Au revoir, madame !",
+              "Bonjour, Lucas !",
+              "Salut, Camille ! Ça va ?"
+            ],
+            "gabarito": "Au revoir, madame !",
+            "explicacao": "Polite goodbye when leaving a shop or neighbor.",
+            "id": "fr-en-001-e04"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "You walk into a French bakery at 6:30 p.m. What do you say at the door?",
+            "opcoes": [
+              "Bonsoir, madame !",
+              "Salut !",
+              "Au revoir !"
+            ],
+            "gabarito": "Bonsoir, madame !",
+            "explicacao": "From late afternoon onward, greet shopkeepers with «Bonsoir» plus «madame» or «monsieur».",
+            "id": "fr-en-001-e05"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which greeting is informal (for friends and family) and works for both «hi» and «bye»?",
+            "opcoes": [
+              "Salut",
+              "Bonjour",
+              "Au revoir"
+            ],
+            "gabarito": "Salut",
+            "explicacao": "Save «salut» for people you know well; use «bonjour» and «au revoir» with strangers and in shops.",
+            "id": "fr-en-001-e06"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Ça va bien, ___. Et toi ?",
+            "opcoes": [
+              "merci",
+              "bonjour",
+              "madame"
+            ],
+            "gabarito": "merci",
+            "explicacao": "«Merci» (thank you) follows «Ça va bien» before you ask «Et toi ?» (and you?).",
+            "id": "fr-en-001-e07"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put the polite goodbye in order: «Merci, au revoir.»",
+            "opcoes": [
+              "au",
+              "revoir.",
+              "Merci,"
+            ],
+            "gabarito": "Merci, au revoir.",
+            "explicacao": "Start with «Merci,» and finish with «au revoir.» when stepping out of a French shop.",
+            "id": "fr-en-001-e08"
+          }
+        ]
+      },
+      {
         "tipo": "alfabeto",
         "min": 8,
         "grupos": [

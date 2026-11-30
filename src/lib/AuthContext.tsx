@@ -26,6 +26,7 @@ export const useAuth = () => {
   if (!c) throw new Error('useAuth fora do AuthProvider');
   return c;
 };
+export const useUsuarioOpcional = () => useContext(AuthCtx)?.usuario ?? null;
 
 const paraUsuario = (u: import('firebase/auth').User): Usuario => ({
   uid: u.uid, nome: u.displayName || (u.email ?? '').split('@')[0], email: u.email ?? '', foto: u.photoURL,

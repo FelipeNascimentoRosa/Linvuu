@@ -69,116 +69,6 @@
         ]
       },
       {
-        "tipo": "alfabeto",
-        "min": 4,
-        "grupos": [
-          {
-            "nome": "As 11 letras cujo nome ou som mais muda perto do português",
-            "letras": [
-              {
-                "maiuscula": "C",
-                "minuscula": "c",
-                "som": "nome da letra: «tchi»",
-                "ipa": "/tʃi/",
-                "exemplo": "casa",
-                "exemploPt": "casa",
-                "nome": "tchi"
-              },
-              {
-                "maiuscula": "E",
-                "minuscula": "e",
-                "som": "nome da letra: «é»",
-                "ipa": "/e/",
-                "exemplo": "essere",
-                "exemploPt": "ser, estar",
-                "nome": "é"
-              },
-              {
-                "maiuscula": "G",
-                "minuscula": "g",
-                "som": "nome da letra: «dji»",
-                "ipa": "/dʒi/",
-                "exemplo": "gatto",
-                "exemploPt": "gato",
-                "nome": "dji"
-              },
-              {
-                "maiuscula": "H",
-                "minuscula": "h",
-                "som": "nome da letra: «ákka» (o h nunca soa)",
-                "ipa": "/ˈakka/",
-                "exemplo": "hotel",
-                "exemploPt": "hotel",
-                "nome": "ákka"
-              },
-              {
-                "maiuscula": "Q",
-                "minuscula": "q",
-                "som": "nome da letra: «ku»",
-                "ipa": "/ku/",
-                "exemplo": "quattro",
-                "exemploPt": "quatro",
-                "nome": "ku"
-              },
-              {
-                "maiuscula": "R",
-                "minuscula": "r",
-                "som": "nome da letra: «érre» (r vibrado, de uma batida ou mais)",
-                "ipa": "/ˈɛrre/",
-                "exemplo": "rosso",
-                "exemploPt": "vermelho",
-                "nome": "érre"
-              },
-              {
-                "maiuscula": "Z",
-                "minuscula": "z",
-                "som": "nome da letra: «dzéta»",
-                "ipa": "/ˈdzɛta/",
-                "exemplo": "zucchero",
-                "exemploPt": "açúcar",
-                "nome": "dzéta"
-              },
-              {
-                "maiuscula": "J",
-                "minuscula": "j",
-                "som": "nome da letra: «i lúnga» (estrangeirismos)",
-                "ipa": "/i ˈluŋga/",
-                "exemplo": "jeans",
-                "exemploPt": "jeans",
-                "nome": "i lúnga"
-              },
-              {
-                "maiuscula": "K",
-                "minuscula": "k",
-                "som": "nome da letra: «káppa» (estrangeirismos)",
-                "ipa": "/ˈkappa/",
-                "exemplo": "kiwi",
-                "exemploPt": "kiwi",
-                "nome": "káppa"
-              },
-              {
-                "maiuscula": "W",
-                "minuscula": "w",
-                "som": "nome da letra: «dóppia vu» (estrangeirismos)",
-                "ipa": "/ˈdoppja vu/",
-                "exemplo": "weekend",
-                "exemploPt": "fim de semana",
-                "nome": "dóppia vu"
-              },
-              {
-                "maiuscula": "Y",
-                "minuscula": "y",
-                "som": "nome da letra: «ípsilon» (estrangeirismos)",
-                "ipa": "/ˈipsilon/",
-                "exemplo": "yogurt",
-                "exemploPt": "iogurte",
-                "nome": "ípsilon"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "tipo": "palavras",
         "min": 4,
         "itens": [
@@ -458,6 +348,116 @@
             "enunciado": "Escreva em italiano: Bom dia, senhora! Obrigado! Tchau (educado).",
             "respostaEsperada": "Buongiorno, signora! Grazie! Arrivederci!",
             "id": "it-001-e12"
+          }
+        ]
+      },
+      {
+        "tipo": "alfabeto",
+        "min": 4,
+        "grupos": [
+          {
+            "nome": "As 11 letras cujo nome ou som mais muda perto do português",
+            "letras": [
+              {
+                "maiuscula": "C",
+                "minuscula": "c",
+                "som": "nome da letra: «tchi»",
+                "ipa": "/tʃi/",
+                "exemplo": "casa",
+                "exemploPt": "casa",
+                "nome": "tchi"
+              },
+              {
+                "maiuscula": "E",
+                "minuscula": "e",
+                "som": "nome da letra: «é»",
+                "ipa": "/e/",
+                "exemplo": "essere",
+                "exemploPt": "ser, estar",
+                "nome": "é"
+              },
+              {
+                "maiuscula": "G",
+                "minuscula": "g",
+                "som": "nome da letra: «dji»",
+                "ipa": "/dʒi/",
+                "exemplo": "gatto",
+                "exemploPt": "gato",
+                "nome": "dji"
+              },
+              {
+                "maiuscula": "H",
+                "minuscula": "h",
+                "som": "nome da letra: «ákka» (o h nunca soa)",
+                "ipa": "/ˈakka/",
+                "exemplo": "hotel",
+                "exemploPt": "hotel",
+                "nome": "ákka"
+              },
+              {
+                "maiuscula": "Q",
+                "minuscula": "q",
+                "som": "nome da letra: «ku»",
+                "ipa": "/ku/",
+                "exemplo": "quattro",
+                "exemploPt": "quatro",
+                "nome": "ku"
+              },
+              {
+                "maiuscula": "R",
+                "minuscula": "r",
+                "som": "nome da letra: «érre» (r vibrado, de uma batida ou mais)",
+                "ipa": "/ˈɛrre/",
+                "exemplo": "rosso",
+                "exemploPt": "vermelho",
+                "nome": "érre"
+              },
+              {
+                "maiuscula": "Z",
+                "minuscula": "z",
+                "som": "nome da letra: «dzéta»",
+                "ipa": "/ˈdzɛta/",
+                "exemplo": "zucchero",
+                "exemploPt": "açúcar",
+                "nome": "dzéta"
+              },
+              {
+                "maiuscula": "J",
+                "minuscula": "j",
+                "som": "nome da letra: «i lúnga» (estrangeirismos)",
+                "ipa": "/i ˈluŋga/",
+                "exemplo": "jeans",
+                "exemploPt": "jeans",
+                "nome": "i lúnga"
+              },
+              {
+                "maiuscula": "K",
+                "minuscula": "k",
+                "som": "nome da letra: «káppa» (estrangeirismos)",
+                "ipa": "/ˈkappa/",
+                "exemplo": "kiwi",
+                "exemploPt": "kiwi",
+                "nome": "káppa"
+              },
+              {
+                "maiuscula": "W",
+                "minuscula": "w",
+                "som": "nome da letra: «dóppia vu» (estrangeirismos)",
+                "ipa": "/ˈdoppja vu/",
+                "exemplo": "weekend",
+                "exemploPt": "fim de semana",
+                "nome": "dóppia vu"
+              },
+              {
+                "maiuscula": "Y",
+                "minuscula": "y",
+                "som": "nome da letra: «ípsilon» (estrangeirismos)",
+                "ipa": "/ˈipsilon/",
+                "exemplo": "yogurt",
+                "exemploPt": "iogurte",
+                "nome": "ípsilon"
+              }
+            ]
           }
         ]
       },

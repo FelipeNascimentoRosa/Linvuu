@@ -20,7 +20,7 @@ export const ptBR = {
     sub: 'Entre no idioma desde a primeira sessão: diálogos, áudio e fala. A gramática e o vocabulário entram quando você precisa, explicados em português, com os erros que brasileiros costumam cometer.',
     botao: 'Fazer as 2 primeiras aulas grátis',
     verCursos: 'Ver os cursos',
-    nota: (aulas: string) => APK ? 'As duas primeiras aulas de cada curso são gratuitas.' : `Sem cartão para começar. Depois da 2ª aula, R$ 139/mês. Aulas já no ar: ${aulas}.`,
+    nota: (aulas: string) => APK ? 'As duas primeiras aulas de cada curso são gratuitas.' : `Sem cartão para começar. Depois da 2ª aula, a partir de R$ 41,67/mês no anual Pix (R$ 500) ou R$ 59,90/mês. Aulas já no ar: ${aulas}.`,
     amostraRotulo: 'Exemplo de uma sessão', amostraAbas: 'Idioma do exemplo', amostraFrase: 'Olá. Um café, por favor.', ouvir: 'Ouvir', inicioCaminho: 'Início do caminho',
     amostraMeta: (min: number) => `Aula 1 · sessão 1 de 4 · ${min} minutos`,
   },
@@ -65,7 +65,7 @@ export const ptBR = {
   faqItens: [
     { p: 'Funciona para quem nunca estudou o idioma?', r: 'Sim. A trilha começa do zero, pelos sons e pela escrita. Se você já sabe algo, abra o curso e escolha a aula pelo título: a lista mostra o tema de cada sessão.' },
     { p: 'O que você consegue fazer em cada nível?', r: 'A1, do zero: se apresentar, pedir o que precisa e entender frases do dia a dia. A2, dia a dia: falar de rotina, compras, passado e planos, em frases simples. B1, independente: se virar em viagem, estudo e trabalho; contar experiências e dar opinião. Os níveis são os do Quadro Europeu Comum de Referência para Línguas (QECR). A Linvuu emite um certificado próprio a cada nível concluído; ele não substitui exames oficiais.' },
-    { p: 'Quanto custa?', r: APK ? 'As compras dentro do aplicativo ainda não estão disponíveis.' : 'As 2 primeiras aulas de cada curso são grátis, sem cartão. Depois, a assinatura custa R$ 139 por mês, com todos os cursos. Você cancela quando quiser e pode pedir reembolso integral em até 7 dias.' },
+    { p: 'Quanto custa?', r: APK ? 'As compras dentro do aplicativo ainda não estão disponíveis.' : 'As 2 primeiras aulas de cada curso são grátis, sem cartão. Depois, você escolhe entre R$ 59,90/mês no Mensal, 12× de R$ 49,90 (R$ 598,80) ou R$ 500 à vista no Pix anual (sem renovação automática), ou R$ 179/mês no Linvuu Plus — todos com acesso completo aos 6 cursos. Você cancela quando quiser e pode pedir reembolso integral em até 7 dias.' },
     { p: 'Quanto tempo preciso por dia?', r: 'Cada aula tem 4 sessões de cerca de 30 minutos. O ideal é 1 hora por dia, mas uma sessão já conta. Com a conta criada, o progresso fica salvo e você continua em qualquer aparelho.' },
     { p: 'Vou ficar fluente?', r: 'A Linvuu entrega método, prática e constância; o nível que você alcança depende das suas horas de estudo e do uso real do idioma. As trilhas foram desenhadas para levar você do zero a uma base sólida, até o B1.' },
     { p: 'Quem está por trás da Linvuu?', r: 'O método vem das aulas ao vivo dos professores que criaram a Linvuu. Cada curso é escrito por professores, com explicações pensadas para quem fala português, e passa por revisão antes de ser publicado.' },

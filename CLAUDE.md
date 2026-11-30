@@ -18,7 +18,7 @@ Resposta seca e técnica: sem preâmbulo, sem desculpa, sem elogio, sem narrar a
 - **Vercel** serve **linvuu.com.br** (perfil `br`, pt-BR, BRL) e **linvuu.com** (perfil `global`, EN, USD) por **Host em runtime** (`server/dominio.ts`, `src/i18n/locales.ts`). Render não hospeda mais nada.
 - Stack: React 19, Vite, TypeScript strict, react-router 7, Express 5 (`server.ts`), Firebase, Stripe, Capacitor (APK com `VITE_ALVO=apk`).
 - Preços: só em `src/config/planos.ts`. Copy de venda: `src/config/oferta-publica.ts`.
-- Dono: Felipe Nascimento Rosa. Marca: verde #1E3B2F, papel #F3F2EE, grafite #1D1F1C, ocre #B7791F.
+- Dono: Felipe Nascimento Rosa. Marca: verde #173F40, papel #E6EFEE, grafite #1D2B2A, ocre #5B3A29.
 
 ## LEI DO .com — proibido traduzir pedagogia PT→EN (Felipe, 26/11/2026)
 - **Nunca** traduzir explicação, introdução, pronúncia, `comparacao`, `erros`, distratores ou enunciados do curso em português para o .com. Nem usar texto PT como rascunho.
