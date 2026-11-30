@@ -12,23 +12,33 @@ h1,h2,h3,h4{font-family:var(--font-display);font-variation-settings:var(--fraunc
 .traco-linha{stroke:var(--ocre);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .traco-trilha{stroke:var(--linha-forte);stroke-width:1;stroke-dasharray:1 5;stroke-linecap:round}
 
-/* Cabeçalho */
-.lv-head{position:sticky;top:0;z-index:50;background:var(--papel);border-bottom:1px solid var(--linha)}
-.lv-head-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);height:68px;display:flex;align-items:center;gap:32px}
+/* Cabeçalho unificado em todas as guias (verde-floresta + papel-luz + indicador ocre ativo e barra de rolagem) */
+.lv-head{position:sticky;top:0;z-index:50;background:var(--verde-floresta);color:var(--papel-luz);border-bottom:1px solid var(--linha-sobre-marca)}
+.lv-head-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);height:68px;display:flex;align-items:center;gap:24px}
 .lv-logo img{display:block;height:30px;width:auto}
-.lv-nav{display:flex;gap:28px;margin-left:12px;flex:1}
-.lv-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
-.lv-nav a,.lv-entrar{color:var(--grafite);text-decoration:none;font-size:15px;padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap}
-/* 821–1100px: sete links não cabem com 28px de intervalo; o intervalo cai em vez de o texto quebrar em duas linhas. */
-@media(min-width:821px) and (max-width:1100px){.lv-head-in{gap:20px}.lv-nav{gap:16px;margin-left:0}}
-.lv-nav a:hover,.lv-entrar:hover{border-bottom-color:var(--ocre)}
-.lv-conta{display:flex;align-items:center;gap:20px;position:relative}
-.lv-head-cta{padding:9px 18px;font-size:14px}
-.lv-burger{display:none;background:none;border:0;color:var(--grafite);padding:8px;min-width:44px;min-height:44px;cursor:pointer}
-.lv-mobile{display:flex;flex-direction:column;padding:8px var(--pad) 20px;border-top:1px solid var(--linha);background:var(--papel)}
-.lv-mobile a:not(.btn){padding:12px 0;border-bottom:1px solid var(--linha);color:var(--grafite);text-decoration:none}
+.lv-nav{display:flex;gap:10px;margin-left:8px;flex:1;align-items:center}
+.lv-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:var(--r-pill);color:var(--papel-luz);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;transition:background-color 180ms var(--ease),color 180ms var(--ease)}
+.lv-entrar{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-pill);color:var(--papel-luz);text-decoration:none;font-size:15px;font-weight:600;border:1px solid var(--linha-sobre-marca-forte);white-space:nowrap;transition:background-color 180ms var(--ease),border-color 180ms var(--ease)}
+/* 821–1100px: sete links compactados com respiro limpo sem quebrar em duas linhas. */
+@media(min-width:821px) and (max-width:1100px){.lv-head-in{gap:14px}.lv-nav{gap:4px;margin-left:0}.lv-nav a{padding:0 9px;font-size:14px}}
+.lv-nav a:hover{background:var(--site-superficie-inversa);color:var(--papel-luz)}
+.lv-nav a[aria-current="page"]{background:var(--ocre-claro);color:var(--verde-floresta);font-weight:700}
+.lv-entrar:hover{background:var(--site-superficie-inversa);border-color:var(--ocre-claro)}
+.lv-head :is(a,button):focus-visible{outline:2px solid var(--ocre-claro);outline-offset:2px}
+.lv-conta{display:flex;align-items:center;gap:14px;position:relative}
+.lv-head-cta{padding:9px 18px;font-size:14px;background:var(--ocre-claro);color:var(--verde-floresta);border-color:var(--ocre-claro)}
+.lv-head-cta:hover{background:var(--papel-luz);border-color:var(--papel-luz);color:var(--verde-floresta)}
+.lv-head .avatar-btn{border:1px solid var(--linha-sobre-marca-forte);background:var(--site-superficie-inversa);color:var(--papel-luz)}
+.lv-head .menu-conta{color:var(--grafite)}
+.lv-burger{display:none;background:none;border:0;color:var(--papel-luz);padding:8px;min-width:44px;min-height:44px;cursor:pointer}
+.lv-mobile{display:flex;flex-direction:column;padding:8px var(--pad) 20px;border-top:1px solid var(--linha-sobre-marca);background:var(--verde-900);color:var(--papel-luz)}
+.lv-mobile a:not(.btn){padding:12px 10px;border-bottom:1px solid var(--linha-sobre-marca);color:var(--papel-luz);text-decoration:none;border-radius:var(--r-2)}
+.lv-mobile a[aria-current="page"]{background:var(--ocre-claro);color:var(--verde-floresta);font-weight:700;border-bottom-color:transparent}
 .lv-mobile .menu-mobile-conta{display:flex;gap:10px;margin-top:16px}
+.lv-mobile .menu-mobile-conta .btn-ghost{background:var(--papel-luz);color:var(--verde-floresta);border-color:var(--papel-luz)}
+.lv-scroll-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ocre-claro);transform-origin:0 50%;pointer-events:none}
 @media(max-width:820px){.lv-nav,.lv-conta{display:none}.lv-burger{display:block;margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.lv-scroll-bar{display:none}}
 
 /* Hero */
 /* Linha de contexto acima do título (coleção, capítulo, seção): texto comum, sem caixa-alta espaçada (12/11/2026). */
@@ -416,6 +426,8 @@ html[data-tema-aluno="escuro"] .lv-entrar,
 html[data-tema-aluno="escuro"] .lv-burger,
 html[data-tema-aluno="escuro"] .lv-mobile a:not(.btn){color:#EDE8DC}
 html[data-tema-aluno="escuro"] .lv-head-cta{background:#9CCBB0;border-color:#9CCBB0;color:#18211C}
+html[data-tema-aluno="escuro"] .lv-nav a[aria-current="page"],
+html[data-tema-aluno="escuro"] .lv-mobile a[aria-current="page"]{background:#9CCBB0;color:#18211C}
 html[data-tema-aluno="escuro"] .lv-logo img{content:url(/brand/linvuu-wordmark-papel.svg)}
 
 /* ===== Celular e app: áreas seguras (notch e barra de gestos) ===== */

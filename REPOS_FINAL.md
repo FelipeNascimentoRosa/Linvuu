@@ -30,6 +30,8 @@ o registro de recusas deste arquivo e propor alternativa permissiva. O que já e
 | Lighthouse + `@lhci/cli` | `scripts/seo-tools/`, `lighthouserc.cjs`, `.github/workflows/qualidade-seo.yml` | 13.6.0 / 0.16.0 | Apache-2.0 | desempenho, SEO, acessibilidade, boas práticas |
 | axe-core | `scripts/seo-tools/node_modules/` (transitivo de `@lhci/cli`) | 4.14.0 | MPL-2.0 | violações WCAG 2.0/2.1/2.2 A e AA |
 | Playwright | `node_modules/` (instalado com `--no-save`, igual ao CI) | 1.64.1 | Apache-2.0 | render do React e contexto da página para o axe |
+| `motion` (`framer/motion`) | `package.json` | 14.14.0 | MIT | Scrollytelling guiado por rolagem (`useScroll`/`useTransform`/`useSpring`) na Home e Header |
+| `lenis` (`darkroomengineering/lenis`) | `package.json` | 1.3.29 | MIT | rolagem suave sincronizada ao Scrollytelling (desligada em `prefers-reduced-motion` e APK) |
 
 Duas notas técnicas:
 

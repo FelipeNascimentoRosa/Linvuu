@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { motion, useScroll, useSpring } from 'motion/react';
 import { useAuth } from '../lib/AuthContext';
 import { LOCALE, useT } from '../i18n';
 import { homeText } from '../i18n/home';
@@ -37,12 +38,14 @@ export function Header() {
 
   const proximo = /^\/(?:curso|gramatica|livros)(?:\/|$)/.test(loc.pathname) ? `?proximo=${encodeURIComponent(loc.pathname + loc.search + loc.hash)}` : '';
   const deslogar = async () => { await sair(); setConta(false); setMenu(false); nav('/'); };
+  const { scrollYProgress } = useScroll();
+  const barraScroll = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
 
   return (
     <header className="lv-head">
       <div className="lv-head-in">
         <Link to="/" className="lv-logo" aria-label={t.geral.paginaInicial}>
-          <img src="/brand/linvuu-wordmark-verde.svg" alt="Linvuu" width="104" height="33" />
+          <img src="/brand/linvuu-wordmark-papel.svg" alt="Linvuu" width="104" height="33" />
         </Link>
 
         <nav className="lv-nav" aria-label={t.geral.principal}>
@@ -90,6 +93,7 @@ export function Header() {
           )}
         </nav>
       )}
+      <motion.div className="lv-scroll-bar" style={{ scaleX: barraScroll }} aria-hidden="true" />
     </header>
   );
 }

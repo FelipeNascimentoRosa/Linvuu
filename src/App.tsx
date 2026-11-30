@@ -33,6 +33,7 @@ import { Header, BarraInferior, Footer, PrimeiraAbertura } from '@plataforma/Chr
 import { SugestaoIdioma } from './components/SugestaoIdioma';
 import NaoEncontrada from './pages/NaoEncontrada';
 import Carregando from './components/Carregando';
+import { SmoothScroll } from './components/SmoothScroll';
 import { LOCALE, useT } from './i18n';
 import { indisponivelNoDominio } from './lib/disponibilidadeDominio';
 
@@ -65,6 +66,7 @@ export default function App() {
   return (
     <>
       <a href="#conteudo-principal" className="skip-link">{t.geral.pular}</a>
+      <SmoothScroll />
       <RolarAoTopo />
       {!NATIVO && <SugestaoIdioma />}
       <Header />
