@@ -379,7 +379,7 @@ a.livro:focus-visible{outline:2px solid var(--ocre);outline-offset:6px}
 .topico{border:1.5px solid var(--border);border-radius:var(--r-md);background:var(--papel-claro);padding:0 22px}
 .topico[open]{border-color:var(--text)}
 ::placeholder{color:var(--muted);opacity:1}
-::selection{background:var(--verde-100,#D6E4DA);color:var(--grafite)}
+::selection{background:var(--verde-100,#E6EFEE);color:var(--grafite)}
 input,textarea{caret-color:var(--verde-floresta)}
 .topico{min-width:0;overflow-wrap:anywhere}
 .topico table{display:block;max-width:100%;overflow-x:auto}
@@ -473,7 +473,7 @@ p, li { text-wrap: pretty; }
 .palavras dd { margin: 0; }
 button, .btn { min-width: 44px; min-height: 44px; }
 .lv-plano-preco, .lv-plano-equiv, .aa-dia, .lvr-item-n { font-variant-numeric: tabular-nums; }
-html:not([data-plataforma="nativo"]) :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #0D7A56 !important; outline-offset: 2px !important; }
+html:not([data-plataforma="nativo"]) :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #7A4D33 !important; outline-offset: 2px !important; }
 @media (forced-colors: active) {
   html:not([data-plataforma="nativo"]) :is(a, button, input, select, textarea, summary):focus-visible { outline-color: Highlight !important; }
 }

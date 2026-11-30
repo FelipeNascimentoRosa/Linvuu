@@ -10,28 +10,28 @@
 /* ---------- 1. Tokens ---------- */
 :root {
   /* Paleta de marca (só estas quatro) */
-  --verde-floresta: #1E3B2F;
-  --papel: #F5F1E8;
-  --grafite: #1D1F1C;
-  --ocre: #B7791F;
+  --verde-floresta: #173F40;
+  --papel: #E6EFEE;
+  --grafite: #1D2B2A;
+  --ocre: #5B3A29;
 
   /* Derivados */
-  --verde-900: #152A21;
-  --verde-700: #2D4D3F;
-  --verde-200: #C9D3C9;
-  --verde-100: #E4E6DA;
-  --papel-claro: #FAF8F2;
-  --papel-escuro: #EAE4D6;
-  --papel-borda: #DCD5C4;
-  --grafite-80: #3E403B;
-  --grafite-65: #5C5E57;
-  --grafite-50: #80817A;
-  --ocre-escuro: #94611A;   /* só traços e linhas */
-  --ocre-claro: #EFDFC2;
+  --verde-900: #0F2E2F;
+  --verde-700: #24595A;
+  --verde-200: #C9D8D4;
+  --verde-100: #E6EFEE;
+  --papel-claro: #FBF8F2;
+  --papel-escuro: #F7F2E9;
+  --papel-borda: #D4C8B4;
+  --grafite-80: #23302F;
+  --grafite-65: #3E5453;
+  --grafite-50: #5B6E6D;
+  --ocre-escuro: #7A4D33;   /* só traços e linhas */
+  --ocre-claro: #E8DCC8;
 
   /* Erro (uso mínimo) */
-  --tijolo: #8C2F1E;
-  --tijolo-claro: #F2DED6;
+  --tijolo: #8A3B2B;
+  --tijolo-claro: #F6E6E2;
 
   /* Semânticos */
   --bg: var(--papel);
@@ -43,8 +43,8 @@
   --fg-3: var(--grafite-65);
   --fg-sobre-marca: var(--papel);
   --fg-sobre-marca-2: var(--verde-200);
-  --linha: rgba(29, 31, 28, .14);
-  --linha-forte: rgba(29, 31, 28, .58);
+  --linha: rgba(29, 43, 42, .14);
+  --linha-forte: rgba(29, 43, 42, .58);
   --progresso: var(--ocre);
   --erro: var(--tijolo);
   --erro-bg: var(--tijolo-claro);
@@ -82,7 +82,7 @@
   --r-control: 2px;
   --r-max: 4px;
   --borda: 1px solid var(--linha);
-  --sombra-flutuante: 0 1px 0 rgba(29, 31, 28, .04), 0 12px 32px -12px rgba(29, 31, 28, .22);
+  --sombra-flutuante: 0 1px 0 rgba(29, 43, 42, .04), 0 12px 32px -12px rgba(29, 43, 42, .22);
 
   --max: 1200px;
   --max-texto: 68ch;

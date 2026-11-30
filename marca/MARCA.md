@@ -42,7 +42,7 @@ Como usar em qualquer ferramenta: cole este arquivo inteiro, depois peça a peç
 - `linvuu-mark.png`: símbolo quadrado (256 × 256), L em creme sobre verde com sublinhado ocre.
 - `avatar-1080.png`: símbolo em 1080 × 1080 para avatares e ícones.
 
-**Descrição do símbolo.** Uma letra L serifada em creme (`#F5F1E8`) sobre o verde floresta (`#1E3B2F`). Um traço ocre (`#B7791F`), levemente irregular, desenhado como se fosse caneta, corre por baixo da letra. Esse traço é a barra de progresso da marca.
+**Descrição do símbolo.** Uma letra L serifada em creme (`#E6EFEE`) sobre o verde floresta (`#173F40`). Um traço ocre (`#5B3A29`), levemente irregular, desenhado como se fosse caneta, corre por baixo da letra. Esse traço é a barra de progresso da marca.
 
 **Área de proteção.** Mantenha ao redor do logotipo um espaço livre igual à altura da letra "L" do símbolo. Nada encosta na marca.
 
@@ -63,20 +63,20 @@ Só quatro cores de marca. Qualquer outra cor é derivada delas (mistura ou tom 
 
 | Nome | Hex | Uso |
 |---|---|---|
-| Verde floresta | `#1E3B2F` | cor de marca: fundos de destaque, títulos de bloco, botões principais |
-| Papel | `#F5F1E8` | fundo padrão de todas as peças |
-| Grafite | `#1D1F1C` | texto principal |
-| Ocre queimado | `#B7791F` | **apenas traços e linhas** (barra de progresso, sublinhados, separadores). Nunca texto, nunca fundo grande. |
+| Verde floresta | `#173F40` | cor de marca: fundos de destaque, títulos de bloco, botões principais |
+| Papel | `#E6EFEE` | fundo padrão de todas as peças |
+| Grafite | `#1D2B2A` | texto principal |
+| Ocre queimado | `#5B3A29` | **apenas traços e linhas** (barra de progresso, sublinhados, separadores). Nunca texto, nunca fundo grande. |
 
 **Derivados permitidos** (já definidos em `linvuu.css`):
-- Verde: `#152A21` (hover, texto escuro), `#2D4D3F`, `#C9D3C9` (texto sobre verde, secundário), `#E4E6DA` (fundo de sucesso).
-- Papel: `#FAF8F2` (cartão elevado), `#EAE4D6` (fundo recuado, tabela zebrada), `#DCD5C4` (borda).
-- Grafite: `#3E403B` (texto secundário), `#5C5E57` (legenda, texto de apoio).
-- Ocre: `#94611A` (linha mais forte, só traço), `#EFDFC2` (realce de fundo, usado com moderação).
+- Verde: `#0F2E2F` (hover, texto escuro), `#24595A`, `#C9D8D4` (texto sobre verde, secundário), `#E6EFEE` (fundo de sucesso).
+- Papel: `#FBF8F2` (cartão elevado), `#F7F2E9` (fundo recuado, tabela zebrada), `#D4C8B4` (borda).
+- Grafite: `#23302F` (texto secundário), `#3E5453` (legenda, texto de apoio).
+- Ocre: `#7A4D33` (linha mais forte, só traço), `#E8DCC8` (realce de fundo, usado com moderação).
 
-**Única cor fora da paleta:** tijolo `#8C2F1E` para erro em exercício (fundo `#F2DED6`). Uso mínimo, só em resposta errada.
+**Única cor fora da paleta:** tijolo `#8A3B2B` para erro em exercício (fundo `#F6E6E2`). Uso mínimo, só em resposta errada.
 
-**Contraste.** Texto sobre papel: grafite (`#1D1F1C`) ou grafite-80. Texto sobre verde: papel ou `#C9D3C9`. Nunca texto ocre; nunca texto cinza mais claro que `#5C5E57` sobre papel.
+**Contraste.** Texto sobre papel: grafite (`#1D2B2A`) ou grafite-80. Texto sobre verde: papel ou `#C9D8D4`. Nunca texto ocre; nunca texto cinza mais claro que `#3E5453` sobre papel.
 
 **Proporção sugerida** numa página: 70% papel, 20% grafite, 8% verde, 2% ocre.
 
@@ -132,7 +132,7 @@ Três famílias de marca, mais uma de apoio:
 
 **Sombras:** só em elementos flutuantes (menu, popover). Nunca em cartão de conteúdo.
 
-**Bordas:** 1 px, cor `rgba(29,31,28,.14)` para separação comum; `rgba(29,31,28,.58)` para campos de formulário (contraste 3:1).
+**Bordas:** 1 px, cor `rgba(29,43,42,.14)` para separação comum; `rgba(29,43,42,.58)` para campos de formulário (contraste 3:1).
 
 **Movimento:** curto e discreto (120–250 ms). Nada de animação que atrapalha a leitura.
 
@@ -150,7 +150,7 @@ Três famílias de marca, mais uma de apoio:
 ```html
 <svg class="lv-progresso-svg" viewBox="0 0 400 18" aria-hidden="true">
   <path d="M4 11 C 70 8, 140 14, 210 10 S 340 12, 396 7"
-        fill="none" stroke="#B7791F" stroke-width="5" stroke-linecap="round"/>
+        fill="none" stroke="#5B3A29" stroke-width="5" stroke-linecap="round"/>
 </svg>
 ```
 
