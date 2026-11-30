@@ -7,6 +7,8 @@ import { SESSOES_GRATIS } from '../config/planos';
 import { LOCALE, useT } from '../i18n';
 import { PerguntasCurso } from '../components/PerguntasCurso';
 import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
+import { CertificadoNivel } from '../components/CertificadoNivel';
+import { useDiasFeitos } from '../lib/retomar';
 import { emailOficial } from '../config/site';
 import { APRESENTACOES_CURSO_EN } from '../lib/apresentacoes';
 
@@ -18,6 +20,7 @@ export default function CursoBr() {
   const p = t.portugues;
   usePageTitle(c.tituloSeo, c.descSeo, ['en']);
   const grupos = gruposDoCurso('br');
+  const feitos = useDiasFeitos('br');
   const stats = statusDoCurso('br');
   const cob = coberturaDoCurso('br');
   const cobertura = t.cursoPagina.cobertura(cob.traduzidas, cob.total, t.linguas[cob.reserva]);
@@ -89,6 +92,12 @@ export default function CursoBr() {
           </section>
         );
       })}
+      <CertificadoNivel
+        cursoId="br"
+        idiomaNome={LOCALE.codigo === 'pt-BR' ? 'Português do Brasil' : 'Brazilian Portuguese'}
+        grupos={grupos}
+        feitos={feitos}
+      />
     </div>
   );
 }
