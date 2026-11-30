@@ -11,7 +11,7 @@ Se a matriz divergir dos sitemaps, o CI falha. Para atualizar: `npm run audit:ro
 | Perfil / idioma da interface | `br` · pt-BR | `global` · en |
 | Moeda | reais (BRL) | dólares (USD) |
 | Quem é o aluno | fala português | fala inglês |
-| Sitemap | `/sitemap.xml` (arquivo `sitemap.xml`) | `/sitemap.xml` (arquivo interno `sitemap-global.xml`) |
+| Sitemap | `/sitemap.xml` (arquivo `content/sitemaps/br.xml`) | `/sitemap.xml` (arquivo `content/sitemaps/com.xml`) |
 
 Um único serviço atende os dois; o que separa é o cabeçalho **Host**, em tempo de execução (`server/dominio.ts`).
 Sitemaps e llms.txt nascem de `scripts/seo.mjs`, das mesmas listas de `src/lib/metaRota.ts`.

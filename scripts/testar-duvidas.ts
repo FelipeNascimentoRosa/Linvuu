@@ -70,7 +70,7 @@ assert.ok(!/from ['"][^'"]*content\//.test(modulo) && !/import\(['"][^'"]*conten
 // Endereço que não existe: 404 de verdade, como o resto do site.
 comPerfil('br', () => assert.equal(metaDaRota('/gramatica/es/nao-existe', d).status, 404, 'slug inexistente responde 404'));
 // O sitemap gerado lista as páginas só no .com.br.
-const br = fs.readFileSync(path.join(raiz, 'public', 'sitemap.xml'), 'utf8'), gl = fs.readFileSync(path.join(raiz, 'public', 'sitemap-global.xml'), 'utf8');
+const br = fs.readFileSync(path.join(raiz, 'content', 'sitemaps', 'br.xml'), 'utf8'), gl = fs.readFileSync(path.join(raiz, 'content', 'sitemaps', 'com.xml'), 'utf8');
 for (const x of DUVIDAS) {
   assert.ok(br.includes(`<loc>https://linvuu.com.br${caminhoDuvida(x)}</loc>`), `${caminhoDuvida(x)} no sitemap do .com.br (rode node scripts/seo.mjs)`);
   assert.ok(!gl.includes(caminhoDuvida(x)), `${caminhoDuvida(x)} fora do sitemap do .com`);

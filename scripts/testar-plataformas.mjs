@@ -20,9 +20,9 @@ garantirBuild('dist-apk/index.html', 'build:apk');
 
 assert.ok(fs.existsSync('dist/index.html'), 'build website existe');
 assert.ok(fs.existsSync('dist-apk/index.html'), 'build apk existe');
-assert.ok(fs.existsSync('dist/sitemap.xml'), 'website mantém sitemap');
+assert.ok(fs.existsSync('content/sitemaps/br.xml') && fs.existsSync('content/sitemaps/com.xml'), 'sitemaps dos dois domínios existem');
 assert.ok(!fs.existsSync('dist-apk/audio'), 'APK não empacota MP3');
-assert.ok(!fs.existsSync('dist-apk/sitemap.xml'), 'APK não empacota sitemap');
+assert.ok(!fs.existsSync('dist-apk/sitemap.xml') && !fs.existsSync('dist-apk/content/sitemaps'), 'APK não empacota sitemap');
 const js = fs.readdirSync('dist-apk/assets').filter((n) => n.endsWith('.js')).map((n) => fs.readFileSync(path.join('dist-apk/assets', n), 'utf8')).join('\n');
 assert.ok(!js.includes('"checkout"'), 'APK não contém ação de checkout');
 assert.ok(!js.includes('checkout.stripe.com'), 'APK não contém link Stripe');

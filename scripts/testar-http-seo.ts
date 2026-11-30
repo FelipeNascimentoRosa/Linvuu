@@ -104,9 +104,7 @@ try {
       assert.ok(!html.includes('name="robots" content="noindex"'), `alternativa indexável: ${alvo}`);
       assert.ok(html.includes(`rel="canonical" href="${alvo}"`), `canonical da alternativa: ${alvo}`);
     }
-    for (const aux of ['/sitemap-brasil.xml', '/sitemap-internacional.xml']) assert.equal((await get(host, aux)).status, 404, `${host}${aux}: nome auxiliar nao existe`);
-    assert.equal((await get(host, '/sitemap-global.xml')).status, 404, `${host}: sitemap auxiliar interno bloqueado`);
-    for (const interno of ['/sitemap-global.xml.br', '/robots-global.txt', '/robots-global.txt.br', '/llms-global.txt', '/llms-global.txt.br', '/llms-full-global.txt', '/llms-full-global.txt.br', '/sitemap-brasil.xml.br', '/sitemap-internacional.xml.br', '/prerender/br/index.html', '/prerender/global/index.html', '/%73itemap-global.xml', '/sitemap-global%2exml', '/prerender/%67lobal/index.html', '/%73itemap.xml', '/%72obots.txt', '/%6clms.txt', host === 'linvuu.com' ? '/%73itemap-brasil.xml' : '/%73itemap-internacional.xml']) {
+    for (const interno of ['/robots-global.txt', '/robots-global.txt.br', '/llms-global.txt', '/llms-global.txt.br', '/llms-full-global.txt', '/llms-full-global.txt.br', '/prerender/br/index.html', '/prerender/global/index.html', '/prerender/%67lobal/index.html', '/%73itemap.xml', '/%72obots.txt', '/%6clms.txt']) {
       assert.equal((await get(host, interno)).status, 404, `${host}: artefato auxiliar bloqueado ${interno}`);
     }
     const legado = await get(host, '/sitemap.xml');
