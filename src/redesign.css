@@ -105,11 +105,11 @@ h1,h2,h3,h4{font-family:var(--font-display);font-variation-settings:var(--fraunc
 /* Calor: saudação nos cartões, exercício, fotos, carta */
 .lv-saud{font-family:var(--font-display);font-variation-settings:var(--fraunces-display);font-size:44px;line-height:1.05;font-weight:600;color:var(--verde-floresta);display:block;margin-bottom:4px}
 
-.bloqueio-aula{border:1px solid var(--verde,#1E3B2F);border-radius:0;padding:28px;margin:24px 0;background:var(--papel-claro)}
+.bloqueio-aula{border:1px solid var(--verde,#162E5C);border-radius:0;padding:28px;margin:24px 0;background:var(--papel-claro)}
 .area-aluno[data-tema="escuro"] .bloqueio-aula{background:var(--papel-claro);border-color:var(--border-strong)}
 .area-aluno[data-tema="escuro"] .bloqueio-aula .erro{color:#E9A08A}
 .bloqueio-aula h2{margin:0 0 8px}
-.bloqueio-aula .erro{color:#8C2F1E}
+.bloqueio-aula .erro{color:#9F2F1B}
 .link-btn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
 
 .lv-planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:20px auto 0 0;max-width:760px}
@@ -131,7 +131,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-variation-settings:var(--fraunc
 .livro h3{font-family:'Newsreader Variable',serif;font-weight:500;font-size:22px;line-height:1.2}
 .livro p{font-size:15px}
 a.livro:hover,a.livro:focus-visible{transform:none;box-shadow:none;border-color:transparent}
-a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
+a.livro:focus-visible{outline:2px solid var(--verde,#162E5C);outline-offset:4px}
 @media(max-width:700px){.livro{width:240px}}
 .livro{position:relative}
 .livro h3,.livro p{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -153,23 +153,23 @@ a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
    Regras da área usam só --sem-* e --cmp-*. */
 .area-aluno{
   --sem-bg:var(--papel-luz); --sem-superficie:var(--papel-claro); --sem-superficie-2:var(--papel-escuro);
-  --sem-texto:#1D1F1C; --sem-texto-2:rgba(29,31,28,.68); --sem-borda:rgba(29,31,28,.14);
-  --sem-acao:#1E3B2F; --sem-acao-texto:var(--papel-luz); --sem-destaque:#B7791F; --sem-foco:#B7791F; --sem-foco-halo:rgba(183,121,31,.25);
+  --sem-texto:#111622; --sem-texto-2:rgba(17,22,34,.70); --sem-borda:rgba(17,22,34,.14);
+  --sem-acao:#162E5C; --sem-acao-texto:#FFFFFF; --sem-destaque:#9F2F1B; --sem-foco:#9F2F1B; --sem-foco-halo:rgba(159,47,27,.25);
   --cmp-tema-indicador:var(--sem-acao); --cmp-campo:var(--sem-superficie-2); --cmp-cartao:var(--sem-superficie);
   display:grid;grid-template-columns:320px minmax(0,1fr);min-height:calc(100vh - 120px);
   align-items:start;transition:grid-template-columns var(--dur-2) var(--ease),background-color var(--dur-2) var(--ease);
 }
-/* Escuro: elevação em 5 níveis de luminância (oklch, ~7% por degrau). Sem sombra: sombra preta some em fundo escuro. */
+/* Escuro: elevação em 5 níveis de cobalto noturno. Sem sombra: sombra preta some em fundo escuro. */
 .area-aluno[data-tema="escuro"]{
-  --elev-0:oklch(15% 0.012 155); --elev-1:oklch(20% 0.014 155); --elev-2:oklch(27% 0.018 155); --elev-3:oklch(35% 0.025 155); --elev-4:oklch(45% 0.035 155);
+  --elev-0:#0D1320; --elev-1:#151E30; --elev-2:#1E2A42; --elev-3:#283754; --elev-4:#34476B;
   --sem-bg:var(--elev-0); --sem-superficie:var(--elev-1); --sem-superficie-2:var(--elev-2); --sem-superficie-3:var(--elev-3); --sem-superficie-4:var(--elev-4);
-  --sem-texto:var(--papel-luz); --sem-texto-2:var(--papel-texto-suave); --sem-borda:rgba(237,232,220,.14);
-  --sem-acao:#9CCBB0; --sem-acao-texto:#18211C; --sem-destaque:#D9A441; --sem-foco:#D9A441; --sem-foco-halo:rgba(217,164,65,.25);
+  --sem-texto:var(--papel-luz); --sem-texto-2:var(--papel-texto-suave); --sem-borda:rgba(239,243,250,.16);
+  --sem-acao:#7AA7FF; --sem-acao-texto:#0A1220; --sem-destaque:#F28B72; --sem-foco:#F28B72; --sem-foco-halo:rgba(242,139,114,.28);
   --cmp-tema-indicador:var(--sem-acao); --cmp-campo:var(--sem-superficie-2); --cmp-cartao:var(--sem-superficie);
-  --papel:var(--elev-1); --papel-claro:var(--elev-2); --grafite:#EDE8DC; --papel-escuro:var(--elev-2); --surface:var(--elev-2); --quente:var(--elev-2); --bg:var(--elev-1);
-  --border:rgba(237,232,220,.16); --border-strong:rgba(237,232,220,.32); --linha:rgba(237,232,220,.16); --linha-forte:rgba(237,232,220,.32);
-  --text:#EDE8DC; --muted:rgba(237,232,220,.74); --faint:rgba(237,232,220,.6); --ink:#EDE8DC;
-  --btn-primary-bg:#9CCBB0; --btn-primary-fg:#18211C; --btn-primary-hover:#B7DCC6;
+  --papel:var(--elev-1); --papel-claro:var(--elev-2); --grafite:#EFF3FA; --papel-escuro:var(--elev-2); --surface:var(--elev-2); --quente:var(--elev-2); --bg:var(--elev-1);
+  --border:rgba(239,243,250,.16); --border-strong:rgba(239,243,250,.32); --linha:rgba(239,243,250,.16); --linha-forte:rgba(239,243,250,.32);
+  --text:#EFF3FA; --muted:#B0BDD4; --faint:#8E9FBC; --ink:#EFF3FA;
+  --btn-primary-bg:#7AA7FF; --btn-primary-fg:#0A1220; --btn-primary-hover:#9BBDFC;
 }
 .area-aluno[data-recolhida]{grid-template-columns:56px minmax(0,1fr)}
 .aa-lateral{
@@ -245,7 +245,7 @@ a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
   font-size:11px;font-weight:700;color:var(--sem-acao-texto);
 }
 .aa-dia.feito .aa-marca{background:var(--sem-acao);border-color:var(--sem-acao);color:var(--sem-acao-texto,var(--papel))}
-.area-aluno[data-tema="escuro"] .aa-dia.feito .aa-marca{color:#18211C}
+.area-aluno[data-tema="escuro"] .aa-dia.feito .aa-marca{color:#0A1220}
 .aa-dia-n{font-variant-numeric:tabular-nums;color:var(--sem-texto-2);font-size:13px}
 .aa-dia-t{display:grid;gap:2px;min-width:0}
 .aa-dia-t small{font-size:12px;color:var(--sem-texto-2)}
@@ -264,11 +264,11 @@ a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
 .aa-marcar{min-width:220px;justify-content:center;box-shadow:none;transform:none}
 .aa-marcar:hover{transform:none;box-shadow:none}
 .aa-aviso{margin:0;font-size:14px;font-weight:600;color:var(--verde-floresta);text-align:center}
-.area-aluno[data-tema="escuro"] .aa-aviso{color:#9CCBB0}
+.area-aluno[data-tema="escuro"] .aa-aviso{color:#7AA7FF}
 .aa-aviso-leve{margin:0;font-size:13px;color:var(--muted);text-align:center}
 .btn-ok{background:transparent;color:var(--verde-floresta);border:1.5px solid var(--verde-floresta)}
 .btn-ok:hover{background:var(--verde-100)}
-.area-aluno[data-tema="escuro"] .btn-ok{color:#9CCBB0;border-color:#9CCBB0}
+.area-aluno[data-tema="escuro"] .btn-ok{color:#7AA7FF;border-color:#7AA7FF}
 @media(max-width:900px){
   .area-aluno,.area-aluno[data-recolhida]{grid-template-columns:1fr}
   .aa-lateral{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--sem-borda)}
@@ -278,16 +278,16 @@ a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
   .aa-nav{position:static}
   .aa-marcar{min-width:0;flex:1}
 }
-.area-aluno[data-tema="escuro"] .kicker-pagina{color:#9CCBB0}
-.area-aluno[data-tema="escuro"] .btn-primary{background:#9CCBB0;color:#18211C;border-color:#9CCBB0}
-.area-aluno[data-tema="escuro"] .btn-primary:hover{background:#B7DCC6;border-color:#B7DCC6}
+.area-aluno[data-tema="escuro"] .kicker-pagina{color:#7AA7FF}
+.area-aluno[data-tema="escuro"] .btn-primary{background:#7AA7FF;color:#0A1220;border-color:#7AA7FF}
+.area-aluno[data-tema="escuro"] .btn-primary:hover{background:#9BBDFC;border-color:#9BBDFC}
 
 /* Acessibilidade (AAA): foco sempre visível, nunca removido. */
 .area-aluno :focus-visible{outline:2px solid var(--sem-foco);outline-offset:2px;box-shadow:0 0 0 4px var(--sem-foco-halo);transition:box-shadow var(--dur-1) var(--ease)}
 /* Mais contraste quando o sistema pede. */
 @media (prefers-contrast:more){
-  .area-aluno{--sem-texto-2:#1D1F1C;--sem-borda:rgba(29,31,28,.5)}
-  .area-aluno[data-tema="escuro"]{--sem-texto-2:var(--papel-luz);--sem-borda:rgba(237,232,220,.5)}
+  .area-aluno{--sem-texto-2:#111622;--sem-borda:rgba(17,22,34,.5)}
+  .area-aluno[data-tema="escuro"]{--sem-texto-2:var(--papel-luz);--sem-borda:rgba(239,243,250,.5)}
 }
 /* Modo de cores forçadas (alto contraste do sistema): bordas e foco vêm do sistema, sem sombra. */
 @media (forced-colors:active){
@@ -300,33 +300,32 @@ a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
 }
 /* Tela só em tons de cinza (e-ink, impressão em P&B): os acentos viram o texto, sem depender de cor. */
 @media (monochrome){
-  .area-aluno{--sem-acao:#1D1F1C;--sem-acao-texto:var(--papel-luz);--sem-destaque:#1D1F1C;--sem-foco:#1D1F1C}
-  .area-aluno[data-tema="escuro"]{--sem-acao:#EDE8DC;--sem-acao-texto:#18211C;--sem-destaque:#EDE8DC;--sem-foco:#EDE8DC}
+  .area-aluno{--sem-acao:#111622;--sem-acao-texto:var(--papel-luz);--sem-destaque:#111622;--sem-foco:#111622}
+  .area-aluno[data-tema="escuro"]{--sem-acao:#EFF3FA;--sem-acao-texto:#0A1220;--sem-destaque:#EFF3FA;--sem-foco:#EFF3FA}
 }
 /* Caixa de tarefa ("Agora é com você"): o fundo claro fixo de styles.css deixava o texto claro do escuro invisível. */
 .area-aluno[data-tema="escuro"] .callout-tarefa{background:var(--sem-superficie-2)}
 .area-aluno[data-tema="escuro"] .comparacao{background:var(--sem-superficie-2);border-left-color:var(--sem-acao);color:var(--sem-texto)}
 .area-aluno[data-tema="escuro"] .erros .errado{color:#f2a79b}
 .area-aluno[data-tema="escuro"] .erros .certo{color:var(--sem-acao)}
-/* Escuro, camada de cores de estado: a trilha legada usava verde-floresta e vermelho sobre fundo claro, o que sumia no escuro.
-   Verde-sálvia (acerto, passo feito, link), coral (erro) e âmbar (atenção), todos medidos em 4,5:1 ou mais sobre as superfícies escuras. */
+/* Escuro, camada de cores de estado: azul cobalto claro (acerto, passo feito, link), coral (erro) e lacre claro (atenção). */
 .area-aluno[data-tema="escuro"]{
-  --accent:#9CCBB0; --accent-dark:#9CCBB0; --on-accent:#18211C;
-  --ok:#9CCBB0; --ok-bg:rgba(156,203,176,.14); --err:#F2A79B; --err-bg:rgba(242,167,155,.14);
-  --warn:#F1D08A; --warn-bg:rgba(217,164,65,.16);
+  --accent:#7AA7FF; --accent-dark:#7AA7FF; --on-accent:#0A1220;
+  --ok:#7AA7FF; --ok-bg:rgba(122,167,255,.14); --err:#F2A79B; --err-bg:rgba(242,167,155,.14);
+  --warn:#F28B72; --warn-bg:rgba(242,139,114,.16);
 }
 .area-aluno[data-tema="escuro"] .passo{background:var(--sem-superficie-2);color:var(--sem-texto)}
-.area-aluno[data-tema="escuro"] .passo.feito{background:rgba(156,203,176,.12);border-color:var(--ok);color:var(--ok)}
-.area-aluno[data-tema="escuro"] .passo.atual{background:var(--sem-texto);border-color:var(--sem-destaque);color:#18211C}
-.area-aluno[data-tema="escuro"] .passo.atual span{background:rgba(24,33,28,.14);color:#18211C}
+.area-aluno[data-tema="escuro"] .passo.feito{background:rgba(122,167,255,.14);border-color:var(--ok);color:var(--ok)}
+.area-aluno[data-tema="escuro"] .passo.atual{background:var(--sem-texto);border-color:var(--sem-destaque);color:#0A1220}
+.area-aluno[data-tema="escuro"] .passo.atual span{background:rgba(10,18,32,.14);color:#0A1220}
 .area-aluno[data-tema="escuro"] .passo:hover:not(.atual){border-color:var(--sem-destaque)}
-.area-aluno[data-tema="escuro"] .ipa{color:#F1D08A}
+.area-aluno[data-tema="escuro"] .ipa{color:#F5B3A2}
 .area-aluno[data-tema="escuro"] .link,
 .area-aluno[data-tema="escuro"] .link-gramatica{color:var(--sem-acao)}
 .area-aluno[data-tema="escuro"] .ex-op.errada{border-color:var(--err);background:var(--err-bg);color:var(--err)}
 .area-aluno[data-tema="escuro"] .ex-feedback.erro,
 .area-aluno[data-tema="escuro"] .conta-erro{background:var(--err-bg);color:var(--err)}
-.area-aluno[data-tema="escuro"] .concluida{background:rgba(156,203,176,.14);color:var(--sem-acao)}
+.area-aluno[data-tema="escuro"] .concluida{background:rgba(122,167,255,.14);color:var(--sem-acao)}
 .area-aluno[data-tema="escuro"] .concluida a{color:var(--sem-acao)}
 .area-aluno[data-tema="escuro"] .nota{background:var(--sem-superficie-2);color:var(--sem-texto)}
 /* Botão desligado continua legível: some o brilho, não o texto. */
@@ -406,16 +405,16 @@ a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
 }
 
 /* ===== Tema escuro da aula também no topo da página ===== */
-html[data-tema-aluno="escuro"] body{background:oklch(15% 0.012 155)}
+html[data-tema-aluno="escuro"] body{background:#0D1320}
 html[data-tema-aluno="escuro"] .barra-topo,
 html[data-tema-aluno="escuro"] .lv-head,
-html[data-tema-aluno="escuro"] .lv-mobile{background:oklch(20% 0.014 155);color:#EDE8DC;border-color:rgba(237,232,220,.16)}
+html[data-tema-aluno="escuro"] .lv-mobile{background:#151E30;color:#EFF3FA;border-color:rgba(239,243,250,.16)}
 html[data-tema-aluno="escuro"] .barra-topo a,
 html[data-tema-aluno="escuro"] .lv-nav a,
 html[data-tema-aluno="escuro"] .lv-entrar,
 html[data-tema-aluno="escuro"] .lv-burger,
-html[data-tema-aluno="escuro"] .lv-mobile a:not(.btn){color:#EDE8DC}
-html[data-tema-aluno="escuro"] .lv-head-cta{background:#9CCBB0;border-color:#9CCBB0;color:#18211C}
+html[data-tema-aluno="escuro"] .lv-mobile a:not(.btn){color:#EFF3FA}
+html[data-tema-aluno="escuro"] .lv-head-cta{background:#7AA7FF;border-color:#7AA7FF;color:#0A1220}
 html[data-tema-aluno="escuro"] .lv-logo img{content:url(/brand/linvuu-wordmark-papel.svg)}
 
 /* ===== Celular e app: áreas seguras (notch e barra de gestos) ===== */
@@ -432,7 +431,7 @@ html[data-plataforma="nativo"] .lv-tabbar{position:fixed;left:0;right:0;bottom:0
 .lv-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;color:var(--fg-3);font-size:11px;font-weight:600;text-decoration:none}
 .lv-tab.on,.lv-tab-estudar{color:var(--verde-floresta)}
 .lv-tab-pilula{width:40px;height:26px;border-radius:var(--r-pill);background:var(--verde-floresta);color:var(--papel);display:grid;place-items:center}
-html[data-tema-aluno="escuro"] .lv-tabbar{background:oklch(20% 0.014 155);border-color:rgba(237,232,220,.16)}.lv-card a:focus-visible{outline:2px solid var(--verde-floresta);outline-offset:4px}.lv-card>a{display:block;color:inherit;text-decoration:none}
+html[data-tema-aluno="escuro"] .lv-tabbar{background:#151E30;border-color:rgba(239,243,250,.16)}.lv-card a:focus-visible{outline:2px solid var(--verde-floresta);outline-offset:4px}.lv-card>a{display:block;color:inherit;text-decoration:none}
 /* /assinatura (13/11/2026): os planos numa fileira só, cartões de mesma altura com o botão na base; o trimestral escolhe
    o meio de pagamento num seletor dentro do cartão (um preço, um botão). No celular, um cartão por linha. */
 .lv-assinatura .lv-planos.lv-planos-3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}

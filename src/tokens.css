@@ -13,33 +13,33 @@
   --aula-borda:var(--site-borda-cartao);
   --r-aula-card:14px;
   --r-aula-control:10px;
-/* Paleta de marca: só estas quatro. */
---verde-floresta:#1E3B2F;
---papel:#F3F2EE; /* 12/11/2026: era #F5F1E8 (creme, regra cream-palette do Impeccable); papel mais neutro, mais contraste com os cartões */
---grafite:#1D1F1C;
---ocre:#B7791F;
+/* Paleta de marca: Opção A — Tinta & Cobalto (substitui verde + creme). */
+--verde-floresta:#162E5C;
+--papel:#F6F7F9;
+--grafite:#111622;
+--ocre:#9F2F1B;
 
 /* Derivados (misturas das quatro, nunca cores novas) */
---verde-900:#152A21;
---verde-800:#1E3B2F;
---verde-700:#2D4D3F;
---verde-200:#C9D3C9;
---verde-100:#E4E6DA;
---papel-claro:#FBFAF7;
---papel-escuro:#E8E6DF;
---papel-borda:#DCD5C4;
---grafite-80:#3E403B;
---grafite-65:#5C5E57;
---grafite-50:#80817A;
---ocre-escuro:#94611A; /* só linhas/traços; nunca texto */
---ocre-claro:#EFDFC2;
---mat-ocre:#BD945C; /* paleta de Materiais gratuitos (Felipe, 18/11/2026): ocre, verde-noite e vermelho */
---mat-verde:#2F403A;
---mat-vermelho:#B6271F;
+--verde-900:#0E1F40;
+--verde-800:#162E5C;
+--verde-700:#23437D;
+--verde-200:#C6D4EC;
+--verde-100:#E6EDF8;
+--papel-claro:#FFFFFF;
+--papel-escuro:#EAEEF4;
+--papel-borda:#D3DBE8;
+--grafite-80:#333C4F;
+--grafite-65:#454E63;
+--grafite-50:#6B758A;
+--ocre-escuro:#9F2F1B; /* lacre queimado: passa >=4,5:1 em claro e >=3:1 em foco */
+--ocre-claro:#F7DFD9;
+--mat-ocre:#9F2F1B;
+--mat-verde:#162E5C;
+--mat-vermelho:#9F2F1B;
 
-/* Única cor fora da paleta: erro em exercícios. Uso mínimo. */
---tijolo:#8C2F1E;
---tijolo-claro:#F2DED6;
+/* Única cor auxiliar: erro em exercícios. */
+--tijolo:#9F2F1B;
+--tijolo-claro:#F7DFD9;
 
 /* Semânticos */
 --bg:var(--papel);
@@ -49,27 +49,27 @@
 --fg-1:var(--grafite);
 --fg-2:var(--grafite-80);
 --fg-3:var(--grafite-65);
---fg-4:var(--grafite-65); /* grafite-50 (3,5:1) não passa para texto */
+--fg-4:var(--grafite-65); /* grafite-50 não passa 4,5:1 para texto */
 --fg-sobre-marca:var(--papel);
---fg-sobre-marca-2:#C9D3C9;
---linha:rgba(29,31,28,.14);
---linha-forte:rgba(29,31,28,.58); /* borda de controle: ≥3:1 sobre papel */
---linha-media:rgba(29,31,28,.28);
---linha-sobre-marca:rgba(243,242,238,.22);
---linha-sobre-marca-forte:rgba(243,242,238,.55);
---papel-luz:#F3F2EE; /* o papel da marca como cor FIXA: a área do aluno no escuro redefine --papel, isto não muda */
---papel-texto-suave:rgba(243,242,238,.72); /* texto secundário sobre verde/grafite */
---papel-texto-forte:rgba(243,242,238,.86);
+--fg-sobre-marca-2:#C6D4EC;
+--linha:rgba(17,22,34,.13);
+--linha-forte:rgba(17,22,34,.56); /* borda de controle: >=3:1 sobre papel */
+--linha-media:rgba(17,22,34,.26);
+--linha-sobre-marca:rgba(246,247,249,.22);
+--linha-sobre-marca-forte:rgba(246,247,249,.55);
+--papel-luz:#F6F7F9; /* papel da marca como cor fixa: a área do aluno no escuro redefine --papel */
+--papel-texto-suave:rgba(239,243,250,.76); /* texto secundário sobre cobalto/noite */
+--papel-texto-forte:rgba(239,243,250,.90);
 --acao:var(--verde-floresta);
 --acao-hover:var(--verde-900);
---acao-fg:var(--papel);
+--acao-fg:var(--papel-claro);
 --link:var(--verde-floresta);
---progresso:var(--ocre); /* ocre: SOMENTE traços e linhas */
+--progresso:var(--ocre); /* lacre queimado: traços e linhas */
 --ok:var(--verde-floresta);
 --ok-bg:var(--verde-100);
 --erro:var(--tijolo);
 --erro-bg:var(--tijolo-claro);
---foco:#94611A; /* ocre escuro: 4,17:1 sobre verde-100 (o ocre puro dava 2,88:1 e falhava WCAG 1.4.11) */
+--foco:#9F2F1B; /* 6,76:1 sobre papel e passível >=3:1 sobre superfícies claras */
 }
 :root{
 /* Newsreader não tem cirílico: o navegador usa Literata glifo a glifo para Привет, Здравствуйте etc. */
@@ -146,69 +146,68 @@
 /* Movimento: durações acima. Interface até 200 ms (MARCA §5); o traço da barra de progresso usa --dur-traco. */
 }
 
-/* Website: tons da composição aprovada. Mantidos aqui para reutilização entre páginas. */
+/* Website: tons da composição Tinta & Cobalto. Centralizados para reutilização entre páginas. */
 :root{
---site-ocre-texto:#956015;
---tinta:#2D4A63; /* só confiança e pagamento (garantia, Stripe). Nunca em botão, título, link ou área do aluno. */
---site-branco:#fff;
---home-marfim:#FAF6EE;
---home-marfim-forte:#F4EFE4;
---home-azul-claro:#D7EAF7;
---home-azul-hover:#C1DEEF;
---home-azul-texto:#183B54;
---site-cartao:#fffdf8;
---site-acao-hover:#2d5140;
---site-texto-lead:#4b514a;
---site-texto-nota:#555c53;
---site-halo:#dfe6d7;
---site-borda-cartao:#d6dacd;
---site-sombra-demo:#1e3b2f16;
---site-borda-controle:#b8c3b3;
---site-seletor:#edf1e7;
---site-texto-contexto:#586553;
---site-texto-traducao:#596155;
---site-onda:#78917b;
---site-divisor-demo:#dde2d6;
---site-borda-balao:#cdd5c4;
---site-superficie-verde:#e3e9d7;
---site-superficie-ocre:#edddbd;
---site-erro:#9c2d24;
---site-divisor:#d9ddcf;
---site-texto-secundario:#535c50;
---site-metodo-verde:#e8ecdf;
---site-metodo-ocre:#ecdfc7;
---site-metodo-neutro:#e4e8e5;
---site-texto-inverso:#d6dfd0;
---site-borda-inversa:#7e9580;
---site-plano:#f9f6ef;
---site-selecao-borda:#d4b174;
---site-texto-plano:#4c624b;
---site-divisor-inverso:#6e856e;
---site-superficie-inversa:#2d4d3b;
---site-borda-opcao:#becbb4;
---site-selecao:#e6ddbd;
---site-borda-idioma:#d7ddcf;
---site-idioma-verde:#ecefe4;
---site-idioma-ocre:#eee3cf;
---site-idioma-neutro:#e5eae7;
---site-sombra-cartao:#1e3b2f12;
---site-texto-idioma:#46503f;
---site-colecao:#e9dfce;
---site-lombada:#355a43;
---site-sombra-livro:#cbbf9c;
---site-livro-destaque:#e6c68f;
---site-divisor-faq:#cbd3c3;
---site-texto-faq:#4e5949;
+--site-ocre-texto:#9F2F1B;
+--tinta:#1D4B73; /* confiança e pagamento (garantia, Stripe). */
+--site-branco:#FFFFFF;
+--home-marfim:#F6F7F9;
+--home-marfim-forte:#EAEEF4;
+--home-azul-claro:#DCE7F7;
+--home-azul-hover:#C6D9F2;
+--home-azul-texto:#10274D;
+--site-cartao:#FFFFFF;
+--site-acao-hover:#0E1F40;
+--site-texto-lead:#3B4457;
+--site-texto-nota:#454E63;
+--site-halo:#DCE6F5;
+--site-borda-cartao:#D3DBE8;
+--site-sombra-demo:#11162216;
+--site-borda-controle:#AEBCD4;
+--site-seletor:#EDF2F9;
+--site-texto-contexto:#3B4457;
+--site-texto-traducao:#454E63;
+--site-onda:#5B79AD;
+--site-divisor-demo:#D7DFEC;
+--site-borda-balao:#C3CFE3;
+--site-superficie-verde:#E4ECF8;
+--site-superficie-ocre:#F7DFD9;
+--site-erro:#9F2F1B;
+--site-divisor:#D3DBE8;
+--site-texto-secundario:#454E63;
+--site-metodo-verde:#E8EFFA;
+--site-metodo-ocre:#F8E6E1;
+--site-metodo-neutro:#EDF0F5;
+--site-texto-inverso:#DCE4F2;
+--site-borda-inversa:#6D88B8;
+--site-plano:#F2F5FA;
+--site-selecao-borda:#8AA7DB;
+--site-texto-plano:#33435E;
+--site-divisor-inverso:#5A76A8;
+--site-superficie-inversa:#1D3A70;
+--site-borda-opcao:#B7C6DF;
+--site-selecao:#DCE7F7;
+--site-borda-idioma:#D3DBE8;
+--site-idioma-verde:#EDF2F9;
+--site-idioma-ocre:#F9EAE6;
+--site-idioma-neutro:#EFF2F7;
+--site-sombra-cartao:#11162212;
+--site-texto-idioma:#33435E;
+--site-colecao:#E8EEF6;
+--site-lombada:#162E5C;
+--site-sombra-livro:#BAC6DA;
+--site-livro-destaque:#E8B8AC;
+--site-divisor-faq:#CBD5E4;
+--site-texto-faq:#3B4457;
 --site-r-card:20px;
 --site-r-control:12px;
 
-/* Sombra macia no site público (nov/2026). O cartão da área do aluno continua sem sombra
-   (--r-card:0 e --sombra-flutuante acima); estas valem só para a composição do website. */
---site-sombra-suave:0 2px 0 rgba(30,59,47,.04),0 18px 38px -30px rgba(30,59,47,.75);
---site-sombra-alta:0 26px 48px -30px rgba(30,59,47,.8);
---site-sombra-botao:0 16px 30px -18px rgba(30,59,47,.75);
---site-sombra-controle:0 10px 20px -12px rgba(30,59,47,.65);
---site-sombra-cena:0 30px 72px -36px rgba(30,59,47,.55);
---site-sombra-linha:0 1px 0 rgba(30,59,47,.06);
---site-sombra-barra:0 18px 40px -22px rgba(30,59,47,.6);
+/* Sombra macia no site público. O cartão da área do aluno continua sem sombra (--r-card:0). */
+--site-sombra-suave:0 2px 0 rgba(17,22,34,.04),0 18px 38px -30px rgba(17,22,34,.45);
+--site-sombra-alta:0 26px 48px -30px rgba(17,22,34,.48);
+--site-sombra-botao:0 16px 30px -18px rgba(22,46,92,.65);
+--site-sombra-controle:0 10px 20px -12px rgba(22,46,92,.45);
+--site-sombra-cena:0 30px 72px -36px rgba(17,22,34,.40);
+--site-sombra-linha:0 1px 0 rgba(17,22,34,.06);
+--site-sombra-barra:0 18px 40px -22px rgba(17,22,34,.40);
 }
