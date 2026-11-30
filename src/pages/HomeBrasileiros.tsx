@@ -3,7 +3,7 @@ import { HomeCourseLink } from '../components/HomeCourseLink';
 import { CursoCard, LivroDoCurso } from '../components/CursoCard';
 import { homeText as h } from '../i18n/home';
 import { LOCALE } from '../i18n';
-import { useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { OfertaAtual } from '../components/OfertaAtual';
 import { vitrineDo } from '../config/oferta-publica';
 import { Link } from 'react-router-dom';
@@ -152,9 +152,37 @@ export default function HomeBrasileiros() {
     catch { setErro(h('Não foi possível tocar o áudio. Tente novamente.')); }
     finally { setTocando(false); }
   };
+  const raizRef = useRef<HTMLDivElement>(null);
+  // Revelação editorial no scroll (sem opacity:0 para nunca derrubar contraste no axe nem esconder conteúdo sem JS).
+  useEffect(() => {
+    const raiz = raizRef.current;
+    if (!raiz || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const itens = Array.from(raiz.querySelectorAll<HTMLElement>('.br-motion-item'));
+    const corte = window.innerHeight * 0.92;
+    const obs = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) {
+          if (!e.isIntersecting) continue;
+          (e.target as HTMLElement).dataset.motion = 'visivel';
+          obs.unobserve(e.target);
+        }
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -5% 0px' },
+    );
+    for (const el of itens) {
+      if (el.getBoundingClientRect().top > corte) {
+        el.dataset.motion = 'pendente';
+        obs.observe(el);
+      } else {
+        el.dataset.motion = 'visivel';
+      }
+    }
+    return () => obs.disconnect();
+  }, []);
   const desafio = DESAFIOS[idioma.id]?.[ehCom ? 'en' : 'pt-BR'];
   // Mesmo esqueleto e desenho nos dois domínios (Felipe, 19/11/2026: o .com espelha o .com.br); muda só a língua.
-  return <div className="br-home br-home-leve">
+  return <div ref={raizRef} className="br-home br-home-leve">
     <section className="br-hero" aria-labelledby="br-h1">
       <div className="br-hero-in">
         <div className="br-hero-topo br-hero-topo-simples">
@@ -172,10 +200,20 @@ export default function HomeBrasileiros() {
             {principais.map((i) => <button key={i.id} type="button" role="tab" id={`br-aba-${i.id}`} aria-selected={i.id === idioma.id} aria-controls="br-frase" tabIndex={i.id === idioma.id ? 0 : -1} onClick={() => escolher(i.id)}>{h(i.nome)}</button>)}
           </div>
           <div className="br-frase-painel" id="br-frase" role="tabpanel" aria-labelledby={`br-aba-${idioma.id}`}>
-            <p className="br-frase" lang={idioma.lang} key={idioma.id}>{idioma.frase}</p>
+            <p className="br-frase" lang={idioma.lang} key={idioma.id}>
+              {idioma.frase.split(' ').map((palavra, n) => (
+                <span key={`${idioma.id}-${n}`} style={{ '--n': n } as CSSProperties}>
+                  {n > 0 ? '\u00A0' : ''}{palavra}
+                </span>
+              ))}
+            </p>
             <p className="br-nota">{h("Olá. Um café, por favor.")}</p>
             <div className="br-som">
-              <button className="br-ouvir" type="button" onClick={ouvir} disabled={tocando} aria-label={tocando ? undefined : `${h("Ouça aqui e repita em")} ${h(idioma.nome)}`}><span aria-hidden="true">▶</span> {tocando ? h("Ouvindo…") : h("Ouça aqui e repita")}</button>
+              <button className="br-ouvir" type="button" onClick={ouvir} disabled={tocando} aria-label={tocando ? undefined : `${h("Ouça aqui e repita em")} ${h(idioma.nome)}`}>
+                <span aria-hidden="true">{tocando ? '❚❚' : '▶'}</span>
+                <span>{tocando ? h("Ouvindo…") : h("Ouça aqui e repita")}</span>
+                <span className={`br-wave-mini${tocando ? ' playing' : ''}`} aria-hidden="true"><i /><i /><i /><i /><i /></span>
+              </button>
             </div>
             <p role="status" className="br-error">{erro}</p>
             {desafio && (
