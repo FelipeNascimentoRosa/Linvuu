@@ -18,7 +18,7 @@ export type Vitrine = {
 export const HOME_BR: Vitrine = {
   tituloSeo: 'Linvuu — Idiomas explicados em português, com áudio',
   titulo: 'Entenda o idioma de verdade e pare de travar.',
-  descricao: 'Cursos de 6 idiomas explicados em português, do zero ao A2, com gramática clara e áudio em cada frase. Faça 2 aulas grátis, sem cartão.',
+  descricao: 'Cursos de 6 idiomas explicados em português, do zero ao B1, com gramática clara e áudio em cada frase. Faça 2 aulas grátis, sem cartão.',
   lead: 'Aprenda inglês, espanhol, alemão, francês, italiano ou russo para trabalhar, viajar e acessar conteúdo na fonte — com cada regra explicada em português, áudio em cada frase e revisão no ritmo da sua memória.',
   cta: 'Experimentar duas aulas grátis',
   ctaFino: 'Aulas 1 e 2 completas liberadas em todos os 6 idiomas e 2 capítulos grátis em cada livro. Sem pedir cartão.',

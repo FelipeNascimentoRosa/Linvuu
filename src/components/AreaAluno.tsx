@@ -47,7 +47,7 @@ export function AreaAluno({ idioma, nome, dia, children }: { idioma: string; nom
     raiz.dataset.temaAluno = tema;
     const cor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     const antes = cor?.content;
-    if (cor) cor.content = tema === 'escuro' ? '#1A221D' : (getComputedStyle(document.documentElement).getPropertyValue('--papel').trim() || '#F3F2EE');
+    if (cor) cor.content = tema === 'escuro' ? '#0D1320' : (getComputedStyle(document.documentElement).getPropertyValue('--papel').trim() || '#F6F7F9');
     return () => { delete raiz.dataset.temaAluno; if (cor && antes) cor.content = antes; };
   }, [tema]);
   const [sons, setSons] = useState(sonsLigados);
