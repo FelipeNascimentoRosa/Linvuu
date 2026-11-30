@@ -10,7 +10,7 @@ Leia antes de mexer em rota, redirect, sitemap, robots, canonical, hreflang, met
 | Meta por rota (título, description, canonical, robots, hreflang, JSON-LD). **Fonte única**, também usada pelo servidor e pelo teste | `src/lib/metaRota.ts` (não existe `server/metaRota.ts`; o CLAUDE.md antigo errava) |
 | Perfil por Host | `src/i18n/locales.ts` (`perfilDoHost`, `comPerfil`) |
 | Vitrine do que cada domínio oferece | `src/lib/content.ts` (`cursoComExplicacaoNoSite`), `content/indice.json`, `content/indice.en.json` |
-| Geração de sitemaps, robots, `llms*.txt` | `scripts/seo.mjs` → `public/sitemap.xml`, `public/sitemap-global.xml`, `public/sitemap-brasil.xml`, `public/sitemap-internacional.xml`, `public/robots.txt`, `public/robots-global.txt`, `public/llms*.txt` |
+| Geração de sitemaps, robots, `llms*.txt` | `scripts/seo.mjs` → `public/sitemap.xml`, `public/sitemap-global.xml`, `public/robots.txt`, `public/robots-global.txt`, `public/llms*.txt` |
 | Entrega dos sitemaps/robots | `server/app.ts` (rota explícita antes do `express.static`; o Search Console recusa sitemap servido como `text/html`) |
 | Pré-render e validação | `scripts/prerender.mjs`, `scripts/validar-prerender.mjs` |
 | Matriz viva de rotas por domínio | `specs/MAPA-ROTAS-E-DOMINIOS.md` (gerada por `npm run audit:rotas-dominios`; se mudar, `-- --atualizar-mapa` e commitar) |

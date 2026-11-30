@@ -62,8 +62,10 @@ for (const [perfil, loc] of LOCALES_POR_PERFIL) comPerfil(perfil, () => {
 });
 
 // Dois sitemaps: .com.br (português) e .com (inglês e espanhol). Cada URL é verificada no perfil do seu próprio domínio.
-const sitemapBr = fs.readFileSync('public/sitemap-brasil.xml', 'utf8');
-const sitemapEn = fs.readFileSync('public/sitemap-internacional.xml', 'utf8');
+// Um sitemap por dominio e mais nenhum: nomes auxiliares (sitemap-brasil, sitemap-internacional) nao podem voltar ao repositorio.
+assert.deepEqual(fs.readdirSync('public').filter((f) => /^sitemap.*.xml$/.test(f)).sort(), ['sitemap-global.xml', 'sitemap.xml'], 'public/ deve ter so sitemap.xml (.com.br) e sitemap-global.xml (.com)');
+const sitemapBr = fs.readFileSync('public/sitemap.xml', 'utf8');
+const sitemapEn = fs.readFileSync('public/sitemap-global.xml', 'utf8');
 assert.ok([...sitemapBr.matchAll(/<loc>(.*?)<\/loc>/g)].every((m) => new URL(m[1]).hostname === 'linvuu.com.br'));
 assert.ok([...sitemapEn.matchAll(/<loc>(.*?)<\/loc>/g)].every((m) => new URL(m[1]).hostname === 'linvuu.com'));
 const sitemap = sitemapBr + sitemapEn;
