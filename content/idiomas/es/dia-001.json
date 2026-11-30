@@ -81,157 +81,6 @@
         ]
       },
       {
-        "tipo": "alfabeto",
-        "min": 6,
-        "grupos": [
-          {
-            "nome": "Parte 1 — A a G",
-            "letras": [
-              {
-                "maiuscula": "A",
-                "minuscula": "a",
-                "som": "nome da letra: «a»",
-                "ipa": "/a/",
-                "exemplo": "amigo",
-                "exemploPt": "amigo",
-                "nome": "a"
-              },
-              {
-                "maiuscula": "B",
-                "minuscula": "b",
-                "som": "nome da letra: «bé»",
-                "ipa": "/be/",
-                "exemplo": "bien",
-                "exemploPt": "bem",
-                "nome": "bé"
-              },
-              {
-                "maiuscula": "C",
-                "minuscula": "c",
-                "som": "nome da letra: «thé» (th como em «think»)",
-                "ipa": "/θe/",
-                "exemplo": "casa",
-                "exemploPt": "casa",
-                "nome": "thé"
-              },
-              {
-                "maiuscula": "D",
-                "minuscula": "d",
-                "som": "nome da letra: «dé»",
-                "ipa": "/de/",
-                "exemplo": "día",
-                "exemploPt": "dia",
-                "nome": "dé"
-              },
-              {
-                "maiuscula": "E",
-                "minuscula": "e",
-                "som": "nome da letra: «é»",
-                "ipa": "/e/",
-                "exemplo": "escuela",
-                "exemploPt": "escola",
-                "nome": "é"
-              },
-              {
-                "maiuscula": "F",
-                "minuscula": "f",
-                "som": "nome da letra: «éfe»",
-                "ipa": "/ˈefe/",
-                "exemplo": "familia",
-                "exemploPt": "família",
-                "nome": "éfe"
-              },
-              {
-                "maiuscula": "G",
-                "minuscula": "g",
-                "som": "nome da letra: «hé» (h áspero)",
-                "ipa": "/xe/",
-                "exemplo": "gato",
-                "exemploPt": "gato",
-                "nome": "hé"
-              }
-            ]
-          },
-          {
-            "nome": "Parte 2 — H a Ñ",
-            "letras": [
-              {
-                "maiuscula": "H",
-                "minuscula": "h",
-                "som": "nome da letra: «átche» (a letra h nunca soa)",
-                "ipa": "/ˈatʃe/",
-                "exemplo": "hotel",
-                "exemploPt": "hotel",
-                "nome": "átche"
-              },
-              {
-                "maiuscula": "I",
-                "minuscula": "i",
-                "som": "nome da letra: «i»",
-                "ipa": "/i/",
-                "exemplo": "isla",
-                "exemploPt": "ilha",
-                "nome": "i"
-              },
-              {
-                "maiuscula": "J",
-                "minuscula": "j",
-                "som": "nome da letra: «hóta» (h áspero)",
-                "ipa": "/ˈxota/",
-                "exemplo": "jamón",
-                "exemploPt": "presunto",
-                "nome": "hóta"
-              },
-              {
-                "maiuscula": "K",
-                "minuscula": "k",
-                "som": "nome da letra: «ká»",
-                "ipa": "/ka/",
-                "exemplo": "kilo",
-                "exemploPt": "quilo",
-                "nome": "ká"
-              },
-              {
-                "maiuscula": "L",
-                "minuscula": "l",
-                "som": "nome da letra: «éle»",
-                "ipa": "/ˈele/",
-                "exemplo": "luz",
-                "exemploPt": "luz",
-                "nome": "éle"
-              },
-              {
-                "maiuscula": "M",
-                "minuscula": "m",
-                "som": "nome da letra: «éme»",
-                "ipa": "/ˈeme/",
-                "exemplo": "mesa",
-                "exemploPt": "mesa",
-                "nome": "éme"
-              },
-              {
-                "maiuscula": "N",
-                "minuscula": "n",
-                "som": "nome da letra: «éne»",
-                "ipa": "/ˈene/",
-                "exemplo": "noche",
-                "exemploPt": "noite",
-                "nome": "éne"
-              },
-              {
-                "maiuscula": "Ñ",
-                "minuscula": "ñ",
-                "som": "nome da letra: «ênhe» (som de «nh»)",
-                "ipa": "/ˈeɲe/",
-                "exemplo": "niño",
-                "exemploPt": "menino, criança",
-                "nome": "ênhe"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "tipo": "palavras",
         "min": 5,
         "itens": [
@@ -437,6 +286,157 @@
             "gabarito": "Un café, por favor.",
             "explicacao": "Pedido simples no café: substantivo e «por favor».",
             "id": "es-001-e12"
+          }
+        ]
+      },
+      {
+        "tipo": "alfabeto",
+        "min": 6,
+        "grupos": [
+          {
+            "nome": "Parte 1 — A a G",
+            "letras": [
+              {
+                "maiuscula": "A",
+                "minuscula": "a",
+                "som": "nome da letra: «a»",
+                "ipa": "/a/",
+                "exemplo": "amigo",
+                "exemploPt": "amigo",
+                "nome": "a"
+              },
+              {
+                "maiuscula": "B",
+                "minuscula": "b",
+                "som": "nome da letra: «bé»",
+                "ipa": "/be/",
+                "exemplo": "bien",
+                "exemploPt": "bem",
+                "nome": "bé"
+              },
+              {
+                "maiuscula": "C",
+                "minuscula": "c",
+                "som": "nome da letra: «thé» (th como em «think»)",
+                "ipa": "/θe/",
+                "exemplo": "casa",
+                "exemploPt": "casa",
+                "nome": "thé"
+              },
+              {
+                "maiuscula": "D",
+                "minuscula": "d",
+                "som": "nome da letra: «dé»",
+                "ipa": "/de/",
+                "exemplo": "día",
+                "exemploPt": "dia",
+                "nome": "dé"
+              },
+              {
+                "maiuscula": "E",
+                "minuscula": "e",
+                "som": "nome da letra: «é»",
+                "ipa": "/e/",
+                "exemplo": "escuela",
+                "exemploPt": "escola",
+                "nome": "é"
+              },
+              {
+                "maiuscula": "F",
+                "minuscula": "f",
+                "som": "nome da letra: «éfe»",
+                "ipa": "/ˈefe/",
+                "exemplo": "familia",
+                "exemploPt": "família",
+                "nome": "éfe"
+              },
+              {
+                "maiuscula": "G",
+                "minuscula": "g",
+                "som": "nome da letra: «hé» (h áspero)",
+                "ipa": "/xe/",
+                "exemplo": "gato",
+                "exemploPt": "gato",
+                "nome": "hé"
+              }
+            ]
+          },
+          {
+            "nome": "Parte 2 — H a Ñ",
+            "letras": [
+              {
+                "maiuscula": "H",
+                "minuscula": "h",
+                "som": "nome da letra: «átche» (a letra h nunca soa)",
+                "ipa": "/ˈatʃe/",
+                "exemplo": "hotel",
+                "exemploPt": "hotel",
+                "nome": "átche"
+              },
+              {
+                "maiuscula": "I",
+                "minuscula": "i",
+                "som": "nome da letra: «i»",
+                "ipa": "/i/",
+                "exemplo": "isla",
+                "exemploPt": "ilha",
+                "nome": "i"
+              },
+              {
+                "maiuscula": "J",
+                "minuscula": "j",
+                "som": "nome da letra: «hóta» (h áspero)",
+                "ipa": "/ˈxota/",
+                "exemplo": "jamón",
+                "exemploPt": "presunto",
+                "nome": "hóta"
+              },
+              {
+                "maiuscula": "K",
+                "minuscula": "k",
+                "som": "nome da letra: «ká»",
+                "ipa": "/ka/",
+                "exemplo": "kilo",
+                "exemploPt": "quilo",
+                "nome": "ká"
+              },
+              {
+                "maiuscula": "L",
+                "minuscula": "l",
+                "som": "nome da letra: «éle»",
+                "ipa": "/ˈele/",
+                "exemplo": "luz",
+                "exemploPt": "luz",
+                "nome": "éle"
+              },
+              {
+                "maiuscula": "M",
+                "minuscula": "m",
+                "som": "nome da letra: «éme»",
+                "ipa": "/ˈeme/",
+                "exemplo": "mesa",
+                "exemploPt": "mesa",
+                "nome": "éme"
+              },
+              {
+                "maiuscula": "N",
+                "minuscula": "n",
+                "som": "nome da letra: «éne»",
+                "ipa": "/ˈene/",
+                "exemplo": "noche",
+                "exemploPt": "noite",
+                "nome": "éne"
+              },
+              {
+                "maiuscula": "Ñ",
+                "minuscula": "ñ",
+                "som": "nome da letra: «ênhe» (som de «nh»)",
+                "ipa": "/ˈeɲe/",
+                "exemplo": "niño",
+                "exemploPt": "menino, criança",
+                "nome": "ênhe"
+              }
+            ]
           }
         ]
       },

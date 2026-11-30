@@ -5,8 +5,12 @@ const BASE=(import.meta.env.VITE_AUDIO_BASE_URL || 'https://linvuu.com.br/audio'
 export const textoParaAudio=(t:string)=>t.normalize('NFC').replace(/\u0301/g,'').trim();
 export function hashTexto(t:string){let h=0x811c9dc5;for(const c of new TextEncoder().encode(textoParaAudio(t))){h^=c;h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');}
 export type FonteAudio='gravacao'|'voz-do-navegador';
+export type VelocidadeAudio=1|0.75;
+export const EVENTO_VELOCIDADE_AUDIO='linvuu:vel-audio';
+const CHAVE_VELOCIDADE_AUDIO='linvuu:vel-audio';
+export function lerVelocidadeAudio():VelocidadeAudio{try{return typeof localStorage!=='undefined'&&localStorage.getItem(CHAVE_VELOCIDADE_AUDIO)==='0.75'?0.75:1;}catch{return 1;}}
 export type EstadoAudio={fase:'parado'|'carregando'|'tocando'|'pausado'|'concluido'|'erro';velocidade:number;erro:'rede'|'arquivo'|'acesso'|null;trecho:number;total:number;repetivel:boolean};
-let estado:EstadoAudio={fase:'parado',velocidade:1,erro:null,trecho:0,total:0,repetivel:false};
+let estado:EstadoAudio={fase:'parado',velocidade:lerVelocidadeAudio(),erro:null,trecho:0,total:0,repetivel:false};
 const ouvintes=new Set<()=>void>();
 export const lerEstadoAudio=()=>estado;
 export const observarAudio=(fn:()=>void)=>{ouvintes.add(fn);return ()=>{ouvintes.delete(fn);};};
@@ -71,7 +75,7 @@ async function executar(itens:Trecho[]){
     finalizar=()=>resolve(null);
     void origem(itens[i]).then(url=>{if(minha===geracao)finalizar=null;resolve(url);},reject);
    });if(!url||minha!==geracao)return;
-   const a=new Audio();a.crossOrigin='anonymous';a.src=url;a.playbackRate=estado.velocidade;atual=a;
+   const a=new Audio();a.crossOrigin='anonymous';a.src=url;a.playbackRate=estado.velocidade;if('preservesPitch' in a)a.preservesPitch=true;atual=a;
    await new Promise<void>((resolve,reject)=>{
     let pronto=false;let timer:ReturnType<typeof setTimeout>;const esperar=()=>{clearTimeout(timer);timer=setTimeout(()=>terminar(new Error('rede')),15000);};
     const terminar=(erro?:Error)=>{if(pronto)return;pronto=true;clearTimeout(timer);finalizar=null;a.onended=null;a.onerror=null;a.onwaiting=null;a.onplaying=null;a.onpause=null;erro?reject(erro):resolve();};
@@ -88,7 +92,8 @@ export async function falarLista(textos:string[],idioma='ru'){await executar(tex
 export async function falarTrechos(itens:Trecho[]){await executar(itens);}
 export function pausar(){if(estado.fase==='tocando'&&atual){atual.pause();informar({fase:'pausado'});}else if(estado.fase==='carregando')parar();}
 export async function retomar(){if(estado.fase!=='pausado'||!atual)return;const alvo=atual,minha=geracao;try{await alvo.play();if(minha===geracao&&atual===alvo)informar({fase:'tocando'});}catch{if(minha===geracao&&atual===alvo)informar({fase:'erro',erro:'arquivo'});}}
-export function definirVelocidade(v:number){if(![0.75,1,1.25].includes(v))return;informar({velocidade:v});if(atual)atual.playbackRate=v;}
+export function definirVelocidade(v:number){if(![0.75,1,1.25].includes(v))return;informar({velocidade:v});if(atual){atual.playbackRate=v;if('preservesPitch' in atual)atual.preservesPitch=true;}}
+export function definirVelocidadeAudio(v:VelocidadeAudio):void{try{if(typeof localStorage!=='undefined')localStorage.setItem(CHAVE_VELOCIDADE_AUDIO,String(v));}catch{}informar({velocidade:v});if(atual){atual.playbackRate=v;if('preservesPitch' in atual)atual.preservesPitch=true;}if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent(EVENTO_VELOCIDADE_AUDIO,{detail:v}));}
 export async function repetirTrecho(){const t=ultima[posicao];if(t)await executar([t]);}
 export async function tentarNovamente(){recuperarRedeAudio();if(ultima.length)await executar(ultima);}
 export async function temVoz(idioma:string){try{return(await indiceAudio(idioma)).size>0;}catch{return false;}}
