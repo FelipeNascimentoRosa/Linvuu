@@ -3,6 +3,7 @@
 import type { Express, Request, Response, NextFunction } from 'express';
 import { SITE_URL, SITE_GLOBAL_URL } from '../src/config/site.ts';
 import { comPerfil, perfilDoHost, type Perfil } from '../src/i18n/locales.ts';
+import { indisponivelNoDominio } from '../src/lib/disponibilidadeDominio.ts';
 
 const HOST_BR = new URL(SITE_URL).hostname;
 const HOST_GLOBAL = new URL(SITE_GLOBAL_URL).hostname;
@@ -18,22 +19,34 @@ export function baseDaRequisicao(req: Request, padrao: string): string {
   return h === HOST_BR || h === HOST_GLOBAL ? `https://${h}` : padrao;
 }
 
-/** O que o servidor deve responder antes de montar a página, ou null para seguir. Pura, para teste. */
+/**
+ * O que o servidor deve responder antes de montar a página, ou null para seguir. Pura, para teste.
+ * Regra dos dois domínios: explicação em português = linvuu.com.br; explicação em inglês = linvuu.com.
+ * Todo endereço antigo ou do domínio errado vai ao endereço canônico num único salto (sem cadeia):
+ *  - www e barra final saem;
+ *  - /en/... (edição inglesa) é do .com; /es/... (sem edição própria) cai no domínio em que foi pedido;
+ *  - conteúdo que só existe no outro domínio (ex.: /curso/br no .com.br, /livros/ru no .com) segue para lá.
+ * Se o caminho não existe em nenhum dos dois, devolve null e a página responde 404.
+ */
 export function redirecionamentoDeDominio(host: string, caminho: string, consulta: string): string | null {
   const h = host.toLowerCase();
+  const apex = h.replace(/^www\./, '');
+  if (apex !== HOST_BR && apex !== HOST_GLOBAL) return null;
   const q = consulta ? `?${consulta}` : '';
-  // www + barra final num só salto: vai direto ao endereço canônico (sem a cadeia www → apex → sem barra).
-  const semBarra = caminho.length > 1 ? caminho.replace(/\/+$/, '') || '/' : caminho;
-  if (h === `www.${HOST_GLOBAL}`) return `${SITE_GLOBAL_URL}${semBarra}${q}`;
-  if (h === `www.${HOST_BR}`) return `${SITE_URL}${semBarra}${q}`;
-  // /en no .com é apenas o endereço antigo da mesma edição inglesa.
-  const prefixo = h === HOST_GLOBAL && caminho.match(/^\/(en)(?=\/|$)/)?.[1];
-  if (prefixo) {
-    const resto = caminho.slice(3) || '/';
-    return `${SITE_GLOBAL_URL}${resto}${q}`;
+  let p = caminho.length > 1 ? caminho.replace(/\/+$/, '') || '/' : caminho;
+  const atual = `https://${h}${p}${q}`;
+  const prefixo = p.match(/^\/(en|es)(?=\/|$)/)?.[1];
+  if (prefixo) p = p.slice(3) || '/';
+  // Endereços antigos do curso de português para estrangeiros.
+  if (/^\/(portugues|brazilian-portuguese)$/.test(p)) p = '/curso/br';
+  let destino: 'br' | 'global' = prefixo === 'en' ? 'global' : apex === HOST_BR ? 'br' : 'global';
+  if (indisponivelNoDominio(destino, p)) {
+    const outro = destino === 'br' ? 'global' : 'br';
+    if (indisponivelNoDominio(outro, p)) return null;
+    destino = outro;
   }
-  if (h === HOST_GLOBAL && /^\/portugues\/?$/.test(caminho)) return `${SITE_GLOBAL_URL}/curso/br${q}`;
-  return null;
+  const novo = `${destino === 'br' ? SITE_URL : SITE_GLOBAL_URL}${p}${q}`;
+  return novo === atual ? null : novo;
 }
 
 export function registrarDominio(app: Express) {
