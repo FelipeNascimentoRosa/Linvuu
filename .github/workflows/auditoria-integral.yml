@@ -194,8 +194,8 @@ jobs:
           from pathlib import Path
           import re
           urls=[]
-          for nome in ['sitemap.xml','sitemap-global.xml']:
-              s=Path('public',nome).read_text()
+          for nome in ['br.xml','com.xml']:
+              s=Path('content/sitemaps',nome).read_text()
               urls.extend(re.findall(r'<loc>(.*?)</loc>',s))
           print('\n'.join(sorted(set(urls))))
           PY

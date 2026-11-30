@@ -10,8 +10,7 @@ on:
       - 'public/fotos/**'
       - 'public/robots.txt'
       - 'public/robots-global.txt'
-      - 'public/sitemap.xml'
-      - 'public/sitemap-global.xml'
+      - 'content/sitemaps/**'
       - 'scripts/seo.mjs'
       - 'scripts/prerender.mjs'
       - 'scripts/validar-prerender.mjs'
@@ -65,7 +64,7 @@ jobs:
           GOOGLE_ROBOTS_BIN: ${{ runner.temp }}/linvuu-robots/linvuu-google-robots
         run: |
           node scripts/seo.mjs
-          git diff --exit-code -- public/robots.txt public/robots-global.txt public/sitemap.xml public/sitemap-global.xml
+          git diff --exit-code -- public/robots.txt public/robots-global.txt content/sitemaps/br.xml content/sitemaps/com.xml
           node scripts/testar-robots-google.mjs
 
   paridade-head:

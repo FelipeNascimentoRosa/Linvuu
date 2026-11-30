@@ -24,12 +24,12 @@ const SITE = 'https://linvuu.com.br';
 // 1) Regenera o sitemap com o gerador oficial e lê a lista de URLs dele —
 //    a lista de rotas tem uma única fonte (scripts/seo.mjs), sem duplicar regras.
 execFileSync('node', [path.join(raiz, 'scripts', 'seo.mjs')], { stdio: 'inherit' });
-const sitemap = fs.readFileSync(path.join(raiz, 'public', 'sitemap.xml'), 'utf8');
+const sitemap = fs.readFileSync(path.join(raiz, 'content', 'sitemaps', 'br.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-// Sitemap do .com (inglês). Até 12/11/2026 este gerador lia só o sitemap.xml do .com.br, e o sitemap-global.xml
+// Sitemap do .com (inglês). Até 12/11/2026 este gerador lia só o sitemap.xml do .com.br, e o sitemap do .com
 // saía sem nenhum <lastmod>. As URLs do .com entram com a chave legada «/en…», que é a que scripts/seo.mjs lê.
 const SITE_GLOBAL = 'https://linvuu.com';
-const global = fs.readFileSync(path.join(raiz, 'public', 'sitemap-global.xml'), 'utf8');
+const global = fs.readFileSync(path.join(raiz, 'content', 'sitemaps', 'com.xml'), 'utf8');
 for (const m of global.matchAll(/<loc>(.*?)<\/loc>/g)) { const p = m[1].slice(SITE_GLOBAL.length) || '/'; urls.push(`${SITE}${p === '/' ? '/en' : '/en' + p}`); }
 
 // 2) Data do último commit que tocou um ficheiro (cache por ficheiro).

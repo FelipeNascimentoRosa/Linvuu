@@ -8,8 +8,8 @@ import { SESSOES_GRATIS } from '../src/config/planos.ts';
 const d = carregarDadosMeta(process.cwd());
 assert.ok(d, 'metadados carregados');
 const base = fs.readFileSync('index.html', 'utf8');
-const SITEMAP_BR = fs.readFileSync('public/sitemap.xml', 'utf8');
-const SITEMAP_GLOBAL = fs.readFileSync('public/sitemap-global.xml', 'utf8');
+const SITEMAP_BR = fs.readFileSync('content/sitemaps/br.xml', 'utf8');
+const SITEMAP_GLOBAL = fs.readFileSync('content/sitemaps/com.xml', 'utf8');
 let sessoes = 0, pagas = 0, gratuitas = 0;
 const inventario: { url: string; status: number; noindex: boolean; tipo: string }[] = [];
 for (const [perfil, loc] of LOCALES_POR_PERFIL) comPerfil(perfil, () => {
@@ -62,10 +62,11 @@ for (const [perfil, loc] of LOCALES_POR_PERFIL) comPerfil(perfil, () => {
 });
 
 // Dois sitemaps: .com.br (português) e .com (inglês e espanhol). Cada URL é verificada no perfil do seu próprio domínio.
-// Um sitemap por dominio e mais nenhum: nomes auxiliares (sitemap-brasil, sitemap-internacional) nao podem voltar ao repositorio.
-assert.deepEqual(fs.readdirSync('public').filter((f) => /^sitemap.*.xml$/.test(f)).sort(), ['sitemap-global.xml', 'sitemap.xml'], 'public/ deve ter so sitemap.xml (.com.br) e sitemap-global.xml (.com)');
-const sitemapBr = fs.readFileSync('public/sitemap.xml', 'utf8');
-const sitemapEn = fs.readFileSync('public/sitemap-global.xml', 'utf8');
+// Um sitemap por dominio, fora de public/: nenhum sitemap pode virar URL propria e nada alem de br.xml e com.xml existe.
+assert.deepEqual(fs.readdirSync('public').filter((f) => f.startsWith('sitemap')), [], 'public/ nao pode ter sitemap');
+assert.deepEqual(fs.readdirSync('content/sitemaps').sort(), ['br.xml', 'com.xml'], 'content/sitemaps tem so br.xml e com.xml');
+const sitemapBr = SITEMAP_BR;
+const sitemapEn = SITEMAP_GLOBAL;
 assert.ok([...sitemapBr.matchAll(/<loc>(.*?)<\/loc>/g)].every((m) => new URL(m[1]).hostname === 'linvuu.com.br'));
 assert.ok([...sitemapEn.matchAll(/<loc>(.*?)<\/loc>/g)].every((m) => new URL(m[1]).hostname === 'linvuu.com'));
 const sitemap = sitemapBr + sitemapEn;

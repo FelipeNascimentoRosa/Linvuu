@@ -11,7 +11,6 @@
 # seo.mjs e ficam fora desta regra (evita renormalizar arquivo que ninguém pediu).
 #
 # motor-processo.02 — FILA-DE-TRABALHO.md §4 #9 e §11 #13.
-public/sitemap.xml text eol=lf
-public/sitemap-global.xml text eol=lf
+content/sitemaps/*.xml text eol=lf
 public/robots.txt text eol=lf
 public/robots-global.txt text eol=lf

@@ -22,7 +22,7 @@ Isso é melhor que prerender de build para este produto: as 1.840 sessões e os 
 |---|---|---|
 | Páginas HTML públicas | 3.784 respostas HTTP com meta coerente | `scripts/testar-http-seo.ts` |
 | Sitemap `.com.br` | `public/sitemap.xml`, **87 URLs** | contagem de `<loc>` (`node scripts/seo.mjs` regenera) |
-| Sitemap `.com` | `public/sitemap-global.xml`, **46 URLs** (eram 35 em 09/11 antes do PR #537) | contagem de `<loc>` |
+| Sitemap `.com` | `content/sitemaps/com.xml`, **46 URLs** (eram 35 em 09/11 antes do PR #537) | contagem de `<loc>` |
 | `robots.txt` | existe; `Allow: /`, `Disallow: /api/` e `/admin/`, `Sitemap:` declarado | `public/robots.txt`; `public/robots-global.txt` |
 | `favicon` | existe (`/brand/favicon-64.png` + `apple-touch-icon`) | `index.html:22-23` |
 | `webmanifest` (PWA) | **não existe** — e não é prioridade: o app do celular é o APK. O `manifest` do `vite.config.ts:70` é o manifest de build do Vite (modulepreload), outro assunto | `vite.config.ts:69-70` |
