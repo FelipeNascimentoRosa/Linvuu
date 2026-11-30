@@ -13,33 +13,62 @@
   --aula-borda:var(--site-borda-cartao);
   --r-aula-card:14px;
   --r-aula-control:10px;
-/* Paleta de marca: só estas quatro. */
---verde-floresta:#1E3B2F;
---papel:#F3F2EE; /* 12/11/2026: era #F5F1E8 (creme, regra cream-palette do Impeccable); papel mais neutro, mais contraste com os cartões */
---grafite:#1D1F1C;
---ocre:#B7791F;
+/* Paleta Salt & Cedar (editorial costeiro: Deep Teal, Mist, Paper, Sand e Cedar). */
+--verde-floresta:#173F40;
+--papel:#E6EFEE;
+--grafite:#1D2B2A;
+--ocre:#5B3A29;
 
-/* Derivados (misturas das quatro, nunca cores novas) */
---verde-900:#152A21;
---verde-800:#1E3B2F;
---verde-700:#2D4D3F;
---verde-200:#C9D3C9;
---verde-100:#E4E6DA;
---papel-claro:#FBFAF7;
---papel-escuro:#E8E6DF;
---papel-borda:#DCD5C4;
---grafite-80:#3E403B;
---grafite-65:#5C5E57;
---grafite-50:#80817A;
---ocre-escuro:#94611A; /* só linhas/traços; nunca texto */
---ocre-claro:#EFDFC2;
---mat-ocre:#BD945C; /* paleta de Materiais gratuitos (Felipe, 18/11/2026): ocre, verde-noite e vermelho */
---mat-verde:#2F403A;
---mat-vermelho:#B6271F;
+/* Derivados e superfícies Salt & Cedar */
+--verde-900:#0F2E2F;
+--verde-800:#173F40;
+--verde-700:#24595A;
+--verde-200:#C9D8D4;
+--verde-100:#E6EFEE;
+--papel-claro:#FBF8F2;
+--papel-escuro:#F7F2E9;
+--papel-borda:#D4C8B4;
+--grafite-80:#23302F;
+--grafite-65:#3E5453;
+--grafite-50:#5B6E6D;
+--ocre-escuro:#7A4D33; /* bronze cedar: >= 5,3:1 sobre paper, mist e sand */
+--ocre-claro:#E8DCC8;
+--mat-ocre:#7A4D33;
+--mat-verde:#173F40;
+--mat-vermelho:#8A3B2B;
 
-/* Única cor fora da paleta: erro em exercícios. Uso mínimo. */
---tijolo:#8C2F1E;
---tijolo-claro:#F2DED6;
+/* Bandas Salt & Cedar exatas para uso nas seções via var() */
+--sc-teal:#173F40;
+--sc-teal-2:#0F2E2F;
+--sc-teal-mid:#24595A;
+--sc-teal-pack:#21504F;
+--sc-teal-pack-end:#123334;
+--sc-mist:#E6EFEE;
+--sc-paper:#F7F2E9;
+--sc-sand:#E8DCC8;
+--sc-sand-panel:#ECE2D1;
+--sc-card:#F6F0E4;
+--sc-cedar:#5B3A29;
+--sc-bronze:#7A4D33;
+--sc-gold:#C9A77C;
+--sc-cream-soft:#F3EFE6;
+--sc-dark-head:#0B1C1C;
+--sc-cover:#2C4D4C;
+--sc-edge-1:#EFE7D8;
+--sc-edge-2:#D3C7B1;
+--sc-edge-3:#ECE3D3;
+--sc-edge-4:#CDBFA6;
+--sc-flap:#DFE9E7;
+--sc-slate:#42605E;
+--sc-cedar-light:#8A5B3F;
+--sc-ph-1:#CFDCD9;
+--sc-ph-2:#9FB7B3;
+--sc-ph-3:#6F8F8B;
+--sc-teal-glow:#24595A;
+
+/* Única cor auxiliar: erro em exercícios. */
+--tijolo:#8A3B2B;
+--tijolo-claro:#F6E6E2;
 
 /* Semânticos */
 --bg:var(--papel);
@@ -49,27 +78,27 @@
 --fg-1:var(--grafite);
 --fg-2:var(--grafite-80);
 --fg-3:var(--grafite-65);
---fg-4:var(--grafite-65); /* grafite-50 (3,5:1) não passa para texto */
---fg-sobre-marca:var(--papel);
---fg-sobre-marca-2:#C9D3C9;
---linha:rgba(29,31,28,.14);
---linha-forte:rgba(29,31,28,.58); /* borda de controle: ≥3:1 sobre papel */
---linha-media:rgba(29,31,28,.28);
---linha-sobre-marca:rgba(243,242,238,.22);
---linha-sobre-marca-forte:rgba(243,242,238,.55);
---papel-luz:#F3F2EE; /* o papel da marca como cor FIXA: a área do aluno no escuro redefine --papel, isto não muda */
---papel-texto-suave:rgba(243,242,238,.72); /* texto secundário sobre verde/grafite */
---papel-texto-forte:rgba(243,242,238,.86);
+--fg-4:var(--grafite-65);
+--fg-sobre-marca:var(--papel-claro);
+--fg-sobre-marca-2:#C9D8D4;
+--linha:rgba(91,58,41,.18);
+--linha-forte:rgba(35,48,47,.48);
+--linha-media:rgba(91,58,41,.28);
+--linha-sobre-marca:rgba(243,239,230,.24);
+--linha-sobre-marca-forte:rgba(243,239,230,.52);
+--papel-luz:#FBF8F2;
+--papel-texto-suave:rgba(243,239,230,.78);
+--papel-texto-forte:rgba(243,239,230,.92);
 --acao:var(--verde-floresta);
 --acao-hover:var(--verde-900);
---acao-fg:var(--papel);
+--acao-fg:var(--papel-claro);
 --link:var(--verde-floresta);
---progresso:var(--ocre); /* ocre: SOMENTE traços e linhas */
+--progresso:var(--ocre-escuro);
 --ok:var(--verde-floresta);
 --ok-bg:var(--verde-100);
 --erro:var(--tijolo);
 --erro-bg:var(--tijolo-claro);
---foco:#94611A; /* ocre escuro: 4,17:1 sobre verde-100 (o ocre puro dava 2,88:1 e falhava WCAG 1.4.11) */
+--foco:#7A4D33;
 }
 :root{
 /* Newsreader não tem cirílico: o navegador usa Literata glifo a glifo para Привет, Здравствуйте etc. */
@@ -146,69 +175,68 @@
 /* Movimento: durações acima. Interface até 200 ms (MARCA §5); o traço da barra de progresso usa --dur-traco. */
 }
 
-/* Website: tons da composição aprovada. Mantidos aqui para reutilização entre páginas. */
+/* Website: tons da composição Salt & Cedar. Centralizados para reutilização entre páginas. */
 :root{
---site-ocre-texto:#956015;
---tinta:#2D4A63; /* só confiança e pagamento (garantia, Stripe). Nunca em botão, título, link ou área do aluno. */
---site-branco:#fff;
---home-marfim:#FAF6EE;
---home-marfim-forte:#F4EFE4;
---home-azul-claro:#D7EAF7;
---home-azul-hover:#C1DEEF;
---home-azul-texto:#183B54;
---site-cartao:#fffdf8;
---site-acao-hover:#2d5140;
---site-texto-lead:#4b514a;
---site-texto-nota:#555c53;
---site-halo:#dfe6d7;
---site-borda-cartao:#d6dacd;
---site-sombra-demo:#1e3b2f16;
---site-borda-controle:#b8c3b3;
---site-seletor:#edf1e7;
---site-texto-contexto:#586553;
---site-texto-traducao:#596155;
---site-onda:#78917b;
---site-divisor-demo:#dde2d6;
---site-borda-balao:#cdd5c4;
---site-superficie-verde:#e3e9d7;
---site-superficie-ocre:#edddbd;
---site-erro:#9c2d24;
---site-divisor:#d9ddcf;
---site-texto-secundario:#535c50;
---site-metodo-verde:#e8ecdf;
---site-metodo-ocre:#ecdfc7;
---site-metodo-neutro:#e4e8e5;
---site-texto-inverso:#d6dfd0;
---site-borda-inversa:#7e9580;
---site-plano:#f9f6ef;
---site-selecao-borda:#d4b174;
---site-texto-plano:#4c624b;
---site-divisor-inverso:#6e856e;
---site-superficie-inversa:#2d4d3b;
---site-borda-opcao:#becbb4;
---site-selecao:#e6ddbd;
---site-borda-idioma:#d7ddcf;
---site-idioma-verde:#ecefe4;
---site-idioma-ocre:#eee3cf;
---site-idioma-neutro:#e5eae7;
---site-sombra-cartao:#1e3b2f12;
---site-texto-idioma:#46503f;
---site-colecao:#e9dfce;
---site-lombada:#355a43;
---site-sombra-livro:#cbbf9c;
---site-livro-destaque:#e6c68f;
---site-divisor-faq:#cbd3c3;
---site-texto-faq:#4e5949;
+--site-ocre-texto:#7A4D33;
+--tinta:#173F40; /* confiança e pagamento (garantia, Stripe). */
+--site-branco:#FBF8F2;
+--home-marfim:#E6EFEE;
+--home-marfim-forte:#F7F2E9;
+--home-azul-claro:#E8DCC8;
+--home-azul-hover:#DFCEB4;
+--home-azul-texto:#173F40;
+--site-cartao:#FBF8F2;
+--site-acao-hover:#0F2E2F;
+--site-texto-lead:#23302F;
+--site-texto-nota:#3E5453;
+--site-halo:#DCE8E6;
+--site-borda-cartao:#D4C8B4;
+--site-sombra-demo:#0F2E2F18;
+--site-borda-controle:#B9AE9A;
+--site-seletor:#E6EFEE;
+--site-texto-contexto:#23302F;
+--site-texto-traducao:#3E5453;
+--site-onda:#C9A77C;
+--site-divisor-demo:#D4C8B4;
+--site-borda-balao:#C9B9A2;
+--site-superficie-verde:#E6EFEE;
+--site-superficie-ocre:#E8DCC8;
+--site-erro:#8A3B2B;
+--site-divisor:#D4C8B4;
+--site-texto-secundario:#3E5453;
+--site-metodo-verde:#E6EFEE;
+--site-metodo-ocre:#F7F2E9;
+--site-metodo-neutro:#E8DCC8;
+--site-texto-inverso:#F3EFE6;
+--site-borda-inversa:#4F7575;
+--site-plano:#F6F0E4;
+--site-selecao-borda:#C9A77C;
+--site-texto-plano:#23302F;
+--site-divisor-inverso:#3D6666;
+--site-superficie-inversa:#21504F;
+--site-borda-opcao:#B9AE9A;
+--site-selecao:#E8DCC8;
+--site-borda-idioma:#D4C8B4;
+--site-idioma-verde:#E6EFEE;
+--site-idioma-ocre:#F7F2E9;
+--site-idioma-neutro:#EFE5D3;
+--site-sombra-cartao:#0F2E2F14;
+--site-texto-idioma:#23302F;
+--site-colecao:#E8DCC8;
+--site-lombada:#173F40;
+--site-sombra-livro:#C9B9A2;
+--site-livro-destaque:#C9A77C;
+--site-divisor-faq:#D4C8B4;
+--site-texto-faq:#23302F;
 --site-r-card:20px;
 --site-r-control:12px;
 
-/* Sombra macia no site público (nov/2026). O cartão da área do aluno continua sem sombra
-   (--r-card:0 e --sombra-flutuante acima); estas valem só para a composição do website. */
---site-sombra-suave:0 2px 0 rgba(30,59,47,.04),0 18px 38px -30px rgba(30,59,47,.75);
---site-sombra-alta:0 26px 48px -30px rgba(30,59,47,.8);
---site-sombra-botao:0 16px 30px -18px rgba(30,59,47,.75);
---site-sombra-controle:0 10px 20px -12px rgba(30,59,47,.65);
---site-sombra-cena:0 30px 72px -36px rgba(30,59,47,.55);
---site-sombra-linha:0 1px 0 rgba(30,59,47,.06);
---site-sombra-barra:0 18px 40px -22px rgba(30,59,47,.6);
+/* Sombra macia no site público. O cartão da área do aluno continua sem sombra (--r-card:0). */
+--site-sombra-suave:0 2px 0 rgba(17,22,34,.04),0 18px 38px -30px rgba(17,22,34,.45);
+--site-sombra-alta:0 26px 48px -30px rgba(17,22,34,.48);
+--site-sombra-botao:0 16px 30px -18px rgba(22,46,92,.65);
+--site-sombra-controle:0 10px 20px -12px rgba(22,46,92,.45);
+--site-sombra-cena:0 30px 72px -36px rgba(17,22,34,.40);
+--site-sombra-linha:0 1px 0 rgba(17,22,34,.06);
+--site-sombra-barra:0 18px 40px -22px rgba(17,22,34,.40);
 }

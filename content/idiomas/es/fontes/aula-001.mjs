@@ -11,18 +11,6 @@ export default aula({
         ['Mateo', '¡Hola! Buenos días.', 'Oi! Bom dia.'], ['Clara', 'Buenos días. Un café, por favor.', 'Bom dia. Um café, por favor.'], ['Mateo', '¿Y un jamón?', 'E um presunto?'], ['Clara', 'No, gracias. Solo un café.', 'Não, obrigada. Só um café.'],
         ['Mateo', 'Aquí tiene.', 'Aqui está.'], ['Clara', 'Gracias.', 'Obrigada.'], ['Mateo', 'De nada.', 'De nada.'], ['Clara', 'Adiós, hasta luego.', 'Tchau, até logo.'],
       ]),
-      alfabeto(6, [
-        ['Parte 1 — A a G', [
-          ['A', 'a', 'nome da letra: «a»', '/a/', 'amigo', 'amigo', 'a'], ['B', 'b', 'nome da letra: «bé»', '/be/', 'bien', 'bem', 'bé'], ['C', 'c', 'nome da letra: «thé» (th como em «think»)', '/θe/', 'casa', 'casa', 'thé'],
-          ['D', 'd', 'nome da letra: «dé»', '/de/', 'día', 'dia', 'dé'], ['E', 'e', 'nome da letra: «é»', '/e/', 'escuela', 'escola', 'é'], ['F', 'f', 'nome da letra: «éfe»', '/ˈefe/', 'familia', 'família', 'éfe'],
-          ['G', 'g', 'nome da letra: «hé» (h áspero)', '/xe/', 'gato', 'gato', 'hé'],
-        ]],
-        ['Parte 2 — H a Ñ', [
-          ['H', 'h', 'nome da letra: «átche» (a letra h nunca soa)', '/ˈatʃe/', 'hotel', 'hotel', 'átche'], ['I', 'i', 'nome da letra: «i»', '/i/', 'isla', 'ilha', 'i'], ['J', 'j', 'nome da letra: «hóta» (h áspero)', '/ˈxota/', 'jamón', 'presunto', 'hóta'],
-          ['K', 'k', 'nome da letra: «ká»', '/ka/', 'kilo', 'quilo', 'ká'], ['L', 'l', 'nome da letra: «éle»', '/ˈele/', 'luz', 'luz', 'éle'], ['M', 'm', 'nome da letra: «éme»', '/ˈeme/', 'mesa', 'mesa', 'éme'],
-          ['N', 'n', 'nome da letra: «éne»', '/ˈene/', 'noche', 'noite', 'éne'], ['Ñ', 'ñ', 'nome da letra: «ênhe» (som de «nh»)', '/ˈeɲe/', 'niño', 'menino, criança', 'ênhe'],
-        ]],
-      ]),
       palavras(5, [
         ['hola', 'ôla', 'oi, olá', ''], ['buenos días', 'buénos días', 'bom dia', ''], ['buenas tardes', 'buénas tárdes', 'boa tarde', ''], ['buenas noches', 'buénas nótches', 'boa noite (ao chegar ou ao se despedir)', ''],
         ['adiós', 'adiós', 'tchau, adeus', ''], ['gracias', 'gráthias', 'obrigado, obrigada', ''], ['por favor', 'por fabór', 'por favor', ''], ['de nada', 'de náda', 'de nada', ''],
@@ -40,6 +28,18 @@ export default aula({
         lacuna('___ días. (bom dia)', ['Buenos', 'Buenas', 'Bueno'], 'Buenos', '«Días» é masculino plural: «buenos días».'),
         lacuna('Muy bien, ___ . (obrigado)', ['gracias', 'adiós', 'hola'], 'gracias', '«Gracias» agradece.'),
         ordem('Ordene: «Un café, por favor.»', ['Un', 'café,', 'por', 'favor.'], 'Un café, por favor.', 'Pedido simples no café: substantivo e «por favor».'),
+      ]),
+      alfabeto(6, [
+        ['Parte 1 — A a G', [
+          ['A', 'a', 'nome da letra: «a»', '/a/', 'amigo', 'amigo', 'a'], ['B', 'b', 'nome da letra: «bé»', '/be/', 'bien', 'bem', 'bé'], ['C', 'c', 'nome da letra: «thé» (th como em «think»)', '/θe/', 'casa', 'casa', 'thé'],
+          ['D', 'd', 'nome da letra: «dé»', '/de/', 'día', 'dia', 'dé'], ['E', 'e', 'nome da letra: «é»', '/e/', 'escuela', 'escola', 'é'], ['F', 'f', 'nome da letra: «éfe»', '/ˈefe/', 'familia', 'família', 'éfe'],
+          ['G', 'g', 'nome da letra: «hé» (h áspero)', '/xe/', 'gato', 'gato', 'hé'],
+        ]],
+        ['Parte 2 — H a Ñ', [
+          ['H', 'h', 'nome da letra: «átche» (a letra h nunca soa)', '/ˈatʃe/', 'hotel', 'hotel', 'átche'], ['I', 'i', 'nome da letra: «i»', '/i/', 'isla', 'ilha', 'i'], ['J', 'j', 'nome da letra: «hóta» (h áspero)', '/ˈxota/', 'jamón', 'presunto', 'hóta'],
+          ['K', 'k', 'nome da letra: «ká»', '/ka/', 'kilo', 'quilo', 'ká'], ['L', 'l', 'nome da letra: «éle»', '/ˈele/', 'luz', 'luz', 'éle'], ['M', 'm', 'nome da letra: «éme»', '/ˈeme/', 'mesa', 'mesa', 'éme'],
+          ['N', 'n', 'nome da letra: «éne»', '/ˈene/', 'noche', 'noite', 'éne'], ['Ñ', 'ñ', 'nome da letra: «ênhe» (som de «nh»)', '/ˈeɲe/', 'niño', 'menino, criança', 'ênhe'],
+        ]],
       ]),
       producao(3, 'Tarefa em voz alta, em três passos. Primeiro, soletre o seu nome (por exemplo: F-E-L-I-P-E: éfe, é, éle, i, pé, é). Depois soletre o nome da sua cidade. Por fim, faça o papel de Clara do diálogo e diga: «Buenos días. Un café, por favor. Gracias. Adiós.» Repita ouvindo o áudio antes de cada frase.'),
     ]),

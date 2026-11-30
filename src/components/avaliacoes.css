@@ -8,7 +8,7 @@
 .av-texto{margin:8px 0;line-height:1.55}
 .av-autor{margin:0;font-size:.9rem;color:var(--grafite-65)}
 .av-selo{display:inline-block;white-space:nowrap;margin:4px 0 0 8px;padding:2px 8px;border-radius:999px;background:var(--ocre-claro);color:var(--grafite);font-size:.78rem}
-.av-form-caixa{margin-top:28px;padding:20px;background:var(--papel-claro);border:1px solid var(--papel-borda);border-radius:10px;max-width:640px}
+.av-form-caixa{color:var(--grafite-80);margin-top:28px;padding:20px;background:var(--papel-claro);border:1px solid var(--papel-borda);border-radius:10px;max-width:640px}
 .av-intro{color:var(--grafite-65);font-size:1rem;max-width:62ch}
 .av-form{display:grid;gap:14px}
 .av-form label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
@@ -31,3 +31,4 @@
 .av-iniciais{display:grid;place-items:center;background:var(--verde-floresta);color:var(--papel);font-weight:700;letter-spacing:.02em}
 .av-com-foto .av-foto{width:32px;height:32px}
 .av-fonte{color:var(--grafite-65);margin:0 0 8px;max-width:62ch}
+.av-form-caixa>h3{color:var(--verde-floresta)}
