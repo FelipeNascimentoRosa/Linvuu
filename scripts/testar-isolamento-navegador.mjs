@@ -21,7 +21,9 @@ try {
    const page=await context.newPage(); const r=await page.goto(`https://${host}/sobre`,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200);
    await page.locator('main a[href="/livros"]').last().waitFor({state:'visible',timeout:20000});
    await page.locator('main a[href="/livros"]').last().click();await page.waitForURL(`https://${host}/livros`);assert.equal(new URL(page.url()).hostname,host);
-   const missing=await page.goto(`https://${host}${host.endsWith('.br')?'/curso/br':'/livros/ru'}`,{waitUntil:'domcontentloaded'});assert.equal(missing.status(),404);assert.equal(new URL(page.url()).hostname,host);
+   // Conteúdo do outro domínio: o visitante é levado ao domínio da explicação certa (português = .com.br; inglês = .com).
+   const outro=host.endsWith('.br')?'linvuu.com':'linvuu.com.br';
+   const missing=await page.goto(`https://${host}${host.endsWith('.br')?'/curso/br':'/livros/ru'}`,{waitUntil:'domcontentloaded'});assert.equal(missing.status(),200);assert.equal(new URL(page.url()).hostname,outro);
    if(host==='linvuu.com') {
      await page.goto(`https://${host}/curso/it/dia/248`,{waitUntil:'domcontentloaded'});
      await page.getByText('This lesson is not yet available for English speakers.').waitFor({state:'visible',timeout:20000});

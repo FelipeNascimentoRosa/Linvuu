@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { redirecionamentoDeDominio } from '../server/dominio.ts';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { carregarDadosMeta, metaDaRota } from '../src/lib/metaRota.ts';
@@ -54,8 +55,10 @@ try {
       const { host, p, perfil, codigo } = alvos[cursor++];
       const r = await get(host, p);
       if (indisponivelNoDominio(perfil, p)) {
-        assert.equal(r.status, 404, `${host}${p}`);
-        assert.equal(r.headers.get('location'), null, `${host}${p}: n?o troca de dom?nio`);
+        // Conteúdo do outro domínio: um único 301 para o endereço certo; sem destino, 404.
+        const destino = redirecionamentoDeDominio(host, p.split('?')[0], p.split('?')[1] ?? '');
+        assert.equal(r.status, destino ? 301 : 404, `${host}${p}`);
+        assert.equal(r.headers.get('location'), destino, `${host}${p}: destino do redirecionamento`);
         await r.arrayBuffer();
       } else {
         const m = comPerfil(perfil, () => metaDaRota(p, d));
