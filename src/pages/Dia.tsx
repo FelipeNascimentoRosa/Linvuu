@@ -104,7 +104,7 @@ export default function Dia() {
           <header className="dia-header">
             {/* O título vem primeiro; a posição na trilha vira uma linha abaixo dele (antes eram dois rótulos empilhados
                 acima do h1 — proibição «kicker-above-heading» do Impeccable, auditoria de 13/11/2026). */}
-            <h1 className="pagina-h1">{aula.aula && aula.titulo.startsWith(`${aula.aula.titulo}: `) ? aula.titulo.slice(aula.aula.titulo.length + 2) : aula.titulo}</h1>
+            <h1 className="pagina-h1">{aula.aula && aula.titulo.startsWith(`${aula.aula.titulo}: `) ? aula.titulo.slice(aula.aula.titulo.length + 2) : aula.titulo}{curso && <span className="dia-titulo-idioma">{` · ${curso.nome}`}</span>}</h1>
             <p className="dia-meta">
               {aula.aula ? T.kickerAula(aula.aula.numero, aula.sessao?.sessao.replace('S', '') ?? '', aula.aula.sessoes, aula.sessao?.duracaoMin ?? 30) : T.kickerDia(dia, total, fase?.titulo ?? '', NIVEL_LABEL[aula.nivel])}
               {aula.aula && <> · {aula.aula.titulo}</>}

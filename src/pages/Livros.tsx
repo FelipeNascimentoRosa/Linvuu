@@ -1,3 +1,4 @@
+import { ALFABETO_DO_CURSO, caminhoAlfabeto } from '../lib/materiaisRelacionados';
 import { Autoria } from '../components/Autoria';
 import { Fragment, useEffect, useState, type ReactElement } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -144,6 +145,7 @@ export function LivroPagina() {
           </div>
         </div>
       </header>
+      {LOCALE.codigo === 'pt-BR' && ALFABETO_DO_CURSO[m.id] && <p className="lvr-sub">Antes do capítulo 1, vale o <Link to={caminhoAlfabeto(ALFABETO_DO_CURSO[m.id])}>{`guia gratuito do alfabeto de ${m.nome.toLowerCase()}`}</Link>: letras e sons em uma página, com áudio.</p>}
       {LOCALE.codigo === 'pt-BR' && APRESENTACOES_LIVRO[m.id] && <section aria-labelledby="lvr-apresentacao" className="texto-legal">
         <h2 id="lvr-apresentacao" className="pagina-h2">{APRESENTACOES_LIVRO[m.id].titulo}</h2>
         {APRESENTACOES_LIVRO[m.id].paragrafos.map((p) => <p key={p}>{p}</p>)}
@@ -272,7 +274,7 @@ export function LivroCapitulo() {
       <div className="lvr-leitura">
         <article className="lvr-artigo">
           <header className="lvr-cab">
-            <h1 className="lvr-titulo">{cap.titulo}</h1>
+            <h1 className="lvr-titulo">{cap.titulo}<span className="lvr-titulo-idioma">{` · ${m.nome}`}</span></h1>
             <p className="lvr-info">{t.capInfo(m.nome, cap.n, cap.nivel, minutosDeLeitura(cap), autoresTexto())}</p>
           </header>
           <Blocos c={cap} />

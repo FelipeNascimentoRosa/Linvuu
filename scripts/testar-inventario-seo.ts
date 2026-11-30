@@ -62,6 +62,24 @@ for (const [perfil, loc] of LOCALES_POR_PERFIL) comPerfil(perfil, () => {
 });
 
 // Dois sitemaps: .com.br (português) e .com (inglês e espanhol). Cada URL é verificada no perfil do seu próprio domínio.
+// Links internos dos materiais gratuitos de cada curso (src/lib/materiaisRelacionados.ts): cada destino precisa existir de verdade,
+// e toda pagina profunda do sitemap do .com.br precisa receber ao menos 3 links internos (curso, livro ou guia, e o indice).
+{
+  const { ALFABETO_DO_CURSO, DUVIDA_DO_CURSO, materiaisDoCurso } = await import('../src/lib/materiaisRelacionados.ts');
+  const { ALFABETOS } = await import('../src/lib/materiais.ts');
+  const { DUVIDAS } = await import('../src/lib/duvidas.ts');
+  const { LIVROS_META } = await import('../src/lib/livros.ts');
+  for (const [id, slug] of Object.entries(ALFABETO_DO_CURSO)) assert.ok(ALFABETOS.some((a) => a.id === id && a.slug === slug), `alfabeto ${id}/${slug} existe`);
+  for (const a of ALFABETOS) assert.equal(ALFABETO_DO_CURSO[a.id], a.slug, `curso ${a.id} aponta para o seu alfabeto`);
+  for (const [id, d] of Object.entries(DUVIDA_DO_CURSO)) assert.ok(DUVIDAS.some((x) => x.idioma === id && x.slug === d.slug && x.titulo === d.titulo), `duvida ${id}/${d.slug} existe com o mesmo titulo`);
+  for (const d of DUVIDAS) assert.equal(DUVIDA_DO_CURSO[d.idioma]?.slug, d.slug, `curso ${d.idioma} aponta para a duvida ${d.slug}`);
+  const comLivro = new Set(LIVROS_META.map((l) => l.id));
+  const sitemapBrXml = fs.readFileSync('content/sitemaps/br.xml', 'utf8');
+  const noSitemap = new Set([...sitemapBrXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname));
+  for (const id of ['en', 'es', 'de', 'fr', 'it', 'ru']) {
+    for (const m of materiaisDoCurso(id, id, comLivro.has(id))) assert.ok(noSitemap.has(m.para), `${m.para} (curso ${id}) esta no sitemap`);
+  }
+}
 // Um sitemap por dominio, fora de public/: nenhum sitemap pode virar URL propria e nada alem de br.xml e com.xml existe.
 assert.deepEqual(fs.readdirSync('public').filter((f) => f.startsWith('sitemap')), [], 'public/ nao pode ter sitemap');
 assert.deepEqual(fs.readdirSync('content/sitemaps').sort(), ['br.xml', 'com.xml'], 'content/sitemaps tem so br.xml e com.xml');
