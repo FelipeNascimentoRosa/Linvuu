@@ -93,116 +93,6 @@
         ]
       },
       {
-        "tipo": "alfabeto",
-        "min": 4,
-        "grupos": [
-          {
-            "nome": "As 11 letras que mais confundem quem fala português",
-            "letras": [
-              {
-                "maiuscula": "A",
-                "minuscula": "a",
-                "som": "nome da letra: «êi»",
-                "ipa": "/eɪ/",
-                "exemplo": "apple",
-                "exemploPt": "maçã",
-                "nome": "ay"
-              },
-              {
-                "maiuscula": "E",
-                "minuscula": "e",
-                "som": "nome da letra: «ii»",
-                "ipa": "/iː/",
-                "exemplo": "egg",
-                "exemploPt": "ovo",
-                "nome": "ee"
-              },
-              {
-                "maiuscula": "I",
-                "minuscula": "i",
-                "som": "nome da letra: «ai»",
-                "ipa": "/aɪ/",
-                "exemplo": "ice",
-                "exemploPt": "gelo",
-                "nome": "eye"
-              },
-              {
-                "maiuscula": "G",
-                "minuscula": "g",
-                "som": "nome da letra: «dji»",
-                "ipa": "/dʒiː/",
-                "exemplo": "green",
-                "exemploPt": "verde",
-                "nome": "gee"
-              },
-              {
-                "maiuscula": "J",
-                "minuscula": "j",
-                "som": "nome da letra: «djêi»",
-                "ipa": "/dʒeɪ/",
-                "exemplo": "juice",
-                "exemploPt": "suco",
-                "nome": "jay"
-              },
-              {
-                "maiuscula": "H",
-                "minuscula": "h",
-                "som": "nome da letra: «êitch»",
-                "ipa": "/eɪtʃ/",
-                "exemplo": "house",
-                "exemploPt": "casa",
-                "nome": "aitch"
-              },
-              {
-                "maiuscula": "K",
-                "minuscula": "k",
-                "som": "nome da letra: «kêi»",
-                "ipa": "/keɪ/",
-                "exemplo": "key",
-                "exemploPt": "chave",
-                "nome": "kay"
-              },
-              {
-                "maiuscula": "Q",
-                "minuscula": "q",
-                "som": "nome da letra: «kiú»",
-                "ipa": "/kjuː/",
-                "exemplo": "question",
-                "exemploPt": "pergunta",
-                "nome": "cue"
-              },
-              {
-                "maiuscula": "R",
-                "minuscula": "r",
-                "som": "nome da letra: «ár»",
-                "ipa": "/ɑːr/",
-                "exemplo": "rain",
-                "exemploPt": "chuva",
-                "nome": "are"
-              },
-              {
-                "maiuscula": "W",
-                "minuscula": "w",
-                "som": "nome da letra: «dâbliu»",
-                "ipa": "/ˈdʌbəl.juː/",
-                "exemplo": "water",
-                "exemploPt": "água",
-                "nome": "double you"
-              },
-              {
-                "maiuscula": "Y",
-                "minuscula": "y",
-                "som": "nome da letra: «uai»",
-                "ipa": "/waɪ/",
-                "exemplo": "yes",
-                "exemploPt": "sim",
-                "nome": "why"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "tipo": "palavras",
         "min": 4,
         "itens": [
@@ -549,6 +439,116 @@
             "respostaEsperada": "Water, please. Thank you very much.",
             "explicacao": "Combinar «please» no pedido e «thank you» ao receber garante atendimento educado em qualquer viagem.",
             "id": "en-001-e12"
+          }
+        ]
+      },
+      {
+        "tipo": "alfabeto",
+        "min": 4,
+        "grupos": [
+          {
+            "nome": "As 11 letras que mais confundem quem fala português",
+            "letras": [
+              {
+                "maiuscula": "A",
+                "minuscula": "a",
+                "som": "nome da letra: «êi»",
+                "ipa": "/eɪ/",
+                "exemplo": "apple",
+                "exemploPt": "maçã",
+                "nome": "ay"
+              },
+              {
+                "maiuscula": "E",
+                "minuscula": "e",
+                "som": "nome da letra: «ii»",
+                "ipa": "/iː/",
+                "exemplo": "egg",
+                "exemploPt": "ovo",
+                "nome": "ee"
+              },
+              {
+                "maiuscula": "I",
+                "minuscula": "i",
+                "som": "nome da letra: «ai»",
+                "ipa": "/aɪ/",
+                "exemplo": "ice",
+                "exemploPt": "gelo",
+                "nome": "eye"
+              },
+              {
+                "maiuscula": "G",
+                "minuscula": "g",
+                "som": "nome da letra: «dji»",
+                "ipa": "/dʒiː/",
+                "exemplo": "green",
+                "exemploPt": "verde",
+                "nome": "gee"
+              },
+              {
+                "maiuscula": "J",
+                "minuscula": "j",
+                "som": "nome da letra: «djêi»",
+                "ipa": "/dʒeɪ/",
+                "exemplo": "juice",
+                "exemploPt": "suco",
+                "nome": "jay"
+              },
+              {
+                "maiuscula": "H",
+                "minuscula": "h",
+                "som": "nome da letra: «êitch»",
+                "ipa": "/eɪtʃ/",
+                "exemplo": "house",
+                "exemploPt": "casa",
+                "nome": "aitch"
+              },
+              {
+                "maiuscula": "K",
+                "minuscula": "k",
+                "som": "nome da letra: «kêi»",
+                "ipa": "/keɪ/",
+                "exemplo": "key",
+                "exemploPt": "chave",
+                "nome": "kay"
+              },
+              {
+                "maiuscula": "Q",
+                "minuscula": "q",
+                "som": "nome da letra: «kiú»",
+                "ipa": "/kjuː/",
+                "exemplo": "question",
+                "exemploPt": "pergunta",
+                "nome": "cue"
+              },
+              {
+                "maiuscula": "R",
+                "minuscula": "r",
+                "som": "nome da letra: «ár»",
+                "ipa": "/ɑːr/",
+                "exemplo": "rain",
+                "exemploPt": "chuva",
+                "nome": "are"
+              },
+              {
+                "maiuscula": "W",
+                "minuscula": "w",
+                "som": "nome da letra: «dâbliu»",
+                "ipa": "/ˈdʌbəl.juː/",
+                "exemplo": "water",
+                "exemploPt": "água",
+                "nome": "double you"
+              },
+              {
+                "maiuscula": "Y",
+                "minuscula": "y",
+                "som": "nome da letra: «uai»",
+                "ipa": "/waɪ/",
+                "exemplo": "yes",
+                "exemploPt": "sim",
+                "nome": "why"
+              }
+            ]
           }
         ]
       },

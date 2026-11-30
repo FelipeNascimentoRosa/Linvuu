@@ -88,116 +88,6 @@
           ]
         },
         {
-          "tipo": "alfabeto",
-          "min": 4,
-          "grupos": [
-            {
-              "nome": "As 11 letras que mais mudam para quem fala português",
-              "letras": [
-                {
-                  "maiuscula": "E",
-                  "minuscula": "e",
-                  "som": "nome da letra: «eu» (som de ö)",
-                  "ipa": "/ə/",
-                  "exemplo": "elle",
-                  "exemploPt": "ela",
-                  "nome": "eu"
-                },
-                {
-                  "maiuscula": "G",
-                  "minuscula": "g",
-                  "som": "nome da letra: «jê»",
-                  "ipa": "/ʒe/",
-                  "exemplo": "gare",
-                  "exemploPt": "estação",
-                  "nome": "gé"
-                },
-                {
-                  "maiuscula": "H",
-                  "minuscula": "h",
-                  "som": "nome da letra: «áx» (o h nunca soa nas palavras)",
-                  "ipa": "/aʃ/",
-                  "exemplo": "hôtel",
-                  "exemploPt": "hotel",
-                  "nome": "ache"
-                },
-                {
-                  "maiuscula": "J",
-                  "minuscula": "j",
-                  "som": "nome da letra: «ji»",
-                  "ipa": "/ʒi/",
-                  "exemplo": "jour",
-                  "exemploPt": "dia",
-                  "nome": "ji"
-                },
-                {
-                  "maiuscula": "Q",
-                  "minuscula": "q",
-                  "som": "nome da letra: «kü»",
-                  "ipa": "/ky/",
-                  "exemplo": "quatre",
-                  "exemploPt": "quatro",
-                  "nome": "ku"
-                },
-                {
-                  "maiuscula": "R",
-                  "minuscula": "r",
-                  "som": "nome da letra: «ér» (r gutural)",
-                  "ipa": "/ɛʁ/",
-                  "exemplo": "rue",
-                  "exemploPt": "rua",
-                  "nome": "erre"
-                },
-                {
-                  "maiuscula": "U",
-                  "minuscula": "u",
-                  "som": "nome da letra: «ü» (u francês)",
-                  "ipa": "/y/",
-                  "exemplo": "une",
-                  "exemploPt": "uma",
-                  "nome": "u"
-                },
-                {
-                  "maiuscula": "W",
-                  "minuscula": "w",
-                  "som": "nome da letra: «dublevê»",
-                  "ipa": "/dubləve/",
-                  "exemplo": "wagon",
-                  "exemploPt": "vagão",
-                  "nome": "double vé"
-                },
-                {
-                  "maiuscula": "X",
-                  "minuscula": "x",
-                  "som": "nome da letra: «iks»",
-                  "ipa": "/iks/",
-                  "exemplo": "taxi",
-                  "exemploPt": "táxi",
-                  "nome": "iks"
-                },
-                {
-                  "maiuscula": "Y",
-                  "minuscula": "y",
-                  "som": "nome da letra: «i grék»",
-                  "ipa": "/igʁɛk/",
-                  "exemplo": "yaourt",
-                  "exemploPt": "iogurte",
-                  "nome": "i grec"
-                },
-                {
-                  "maiuscula": "Z",
-                  "minuscula": "z",
-                  "som": "nome da letra: «zéd»",
-                  "ipa": "/zɛd/",
-                  "exemplo": "zéro",
-                  "exemploPt": "zero",
-                  "nome": "zède"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "tipo": "palavras",
           "min": 4,
           "itens": [
@@ -487,6 +377,116 @@
               "enunciado": "Escreva em francês: Bom dia! Tudo bem? Tudo bem, obrigado. Tchau!",
               "respostaEsperada": "Bonjour ! Ça va ? Ça va bien, merci. Au revoir !",
               "id": "fr-001-e12"
+            }
+          ]
+        },
+        {
+          "tipo": "alfabeto",
+          "min": 4,
+          "grupos": [
+            {
+              "nome": "As 11 letras que mais mudam para quem fala português",
+              "letras": [
+                {
+                  "maiuscula": "E",
+                  "minuscula": "e",
+                  "som": "nome da letra: «eu» (som de ö)",
+                  "ipa": "/ə/",
+                  "exemplo": "elle",
+                  "exemploPt": "ela",
+                  "nome": "eu"
+                },
+                {
+                  "maiuscula": "G",
+                  "minuscula": "g",
+                  "som": "nome da letra: «jê»",
+                  "ipa": "/ʒe/",
+                  "exemplo": "gare",
+                  "exemploPt": "estação",
+                  "nome": "gé"
+                },
+                {
+                  "maiuscula": "H",
+                  "minuscula": "h",
+                  "som": "nome da letra: «áx» (o h nunca soa nas palavras)",
+                  "ipa": "/aʃ/",
+                  "exemplo": "hôtel",
+                  "exemploPt": "hotel",
+                  "nome": "ache"
+                },
+                {
+                  "maiuscula": "J",
+                  "minuscula": "j",
+                  "som": "nome da letra: «ji»",
+                  "ipa": "/ʒi/",
+                  "exemplo": "jour",
+                  "exemploPt": "dia",
+                  "nome": "ji"
+                },
+                {
+                  "maiuscula": "Q",
+                  "minuscula": "q",
+                  "som": "nome da letra: «kü»",
+                  "ipa": "/ky/",
+                  "exemplo": "quatre",
+                  "exemploPt": "quatro",
+                  "nome": "ku"
+                },
+                {
+                  "maiuscula": "R",
+                  "minuscula": "r",
+                  "som": "nome da letra: «ér» (r gutural)",
+                  "ipa": "/ɛʁ/",
+                  "exemplo": "rue",
+                  "exemploPt": "rua",
+                  "nome": "erre"
+                },
+                {
+                  "maiuscula": "U",
+                  "minuscula": "u",
+                  "som": "nome da letra: «ü» (u francês)",
+                  "ipa": "/y/",
+                  "exemplo": "une",
+                  "exemploPt": "uma",
+                  "nome": "u"
+                },
+                {
+                  "maiuscula": "W",
+                  "minuscula": "w",
+                  "som": "nome da letra: «dublevê»",
+                  "ipa": "/dubləve/",
+                  "exemplo": "wagon",
+                  "exemploPt": "vagão",
+                  "nome": "double vé"
+                },
+                {
+                  "maiuscula": "X",
+                  "minuscula": "x",
+                  "som": "nome da letra: «iks»",
+                  "ipa": "/iks/",
+                  "exemplo": "taxi",
+                  "exemploPt": "táxi",
+                  "nome": "iks"
+                },
+                {
+                  "maiuscula": "Y",
+                  "minuscula": "y",
+                  "som": "nome da letra: «i grék»",
+                  "ipa": "/igʁɛk/",
+                  "exemplo": "yaourt",
+                  "exemploPt": "iogurte",
+                  "nome": "i grec"
+                },
+                {
+                  "maiuscula": "Z",
+                  "minuscula": "z",
+                  "som": "nome da letra: «zéd»",
+                  "ipa": "/zɛd/",
+                  "exemplo": "zéro",
+                  "exemploPt": "zero",
+                  "nome": "zède"
+                }
+              ]
             }
           ]
         },
