@@ -33,8 +33,8 @@ try {
         await page.getByRole('tab', {name:'Inglês', exact:true}).focus();
         await page.keyboard.press('ArrowRight');
         assert.equal(await page.getByRole('tab', {name:'Espanhol', exact:true}).getAttribute('aria-selected'),'true');
-        assert.match(await page.getByRole('tabpanel').innerText(),/Un café, por favor/);
-        assert.equal(await page.getByRole('button', {name:'Ouça aqui e repita em Espanhol'}).count(),1);
+        assert.match(await page.locator('.lv-brochura__frase').innerText(),/Me gusta mucho este café/);
+        assert.equal(await page.getByRole('button', {name:'Ouvir frase'}).count(),1);
         assert.equal(await page.locator('.catalogo-idioma').filter({has: page.getByRole('heading', {name: 'Espanhol', exact: true})}).locator('a[href="/curso/es"]').count(), 1);
         assert.equal(await page.locator('.catalogo-idioma').filter({has: page.getByRole('heading', {name: 'Espanhol', exact: true})}).locator('a[href="/livros/es"]').count(), 1);
         await page.keyboard.press('Home');
@@ -129,7 +129,7 @@ try {
       assert.equal(await page.locator('.lv-plano-escolhido').count(),1,'o plano selecionado é destacado');
     }
     await page.goto(base+'/assinatura#oferta-atual');
-    await page.getByRole('heading',{name:'Um único acesso para todos os idiomas. Sem pegadinha.',exact:true}).waitFor();
+    await page.getByRole('heading',{name:'Um único acesso para todos os idiomas.',exact:true}).waitFor();
     await page.waitForFunction(()=>document.getElementById('oferta-atual')?.getBoundingClientRect().top < 300);
     assert.equal(errors.length,0,`${nome}: erros JS: ${errors.join('; ')}`);
     await context.close();
@@ -149,7 +149,7 @@ try {
   });
   const english = await global.newPage();
   await english.goto('https://linvuu.com/');
-  await english.getByRole('button',{name:/^Listen and repeat in /}).waitFor();
+  await english.getByRole('button',{name:'Hear phrase'}).waitFor();
   assert.equal(await english.locator('html').getAttribute('lang'),'en');
   assert.equal(await english.locator('.br-resume, .br-hero .br-cta-linha, #br-aba-en').count(),0);
   assert.equal(await english.locator('.lv-nav').getByRole('link',{name:'Grammar',exact:true}).count(),0);

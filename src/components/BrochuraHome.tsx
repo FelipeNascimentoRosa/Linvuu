@@ -132,8 +132,9 @@ export function BrochuraHome({ idioma, oi, ehCom, titulo, abas }: { idioma: stri
     const onTurn = () => { if (state === 0) setTurn(!turned); };
     const onSheet = (e: MouseEvent) => { if ((e.target as HTMLElement).closest('button, a')) return; if (state < 2) step(1); };
     const layout = () => {
-      const w = root.clientWidth || window.innerWidth;
-      const m = reduce ? 'static' : w >= 860 ? 'h' : 'v';
+      const desktop = window.matchMedia('(min-width:860px)').matches;
+      const w = desktop ? 860 : 0;
+      const m = reduce ? 'static' : desktop ? 'h' : 'v';
       if (m === mode) return; mode = m;
       root.classList.toggle('is-h', m === 'h' || (m === 'static' && w >= 860));
       root.classList.toggle('is-v', m === 'v' || (m === 'static' && w < 860));
@@ -170,7 +171,7 @@ export function BrochuraHome({ idioma, oi, ehCom, titulo, abas }: { idioma: stri
   };
 
   return (
-    <section ref={rootRef} className="lv-brochura is-s0 is-h" aria-labelledby="br-h1">
+    <section ref={rootRef} className="lv-brochura is-s0" aria-labelledby="br-h1">
       <div className="lv-brochura__track">
         <div className="lv-brochura__stage">
           <div className="lv-brochura__intro">
