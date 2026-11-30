@@ -106,9 +106,8 @@ for (const g of grupos) for (const c of g.em) {
 const xml = (linhas) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${linhas.join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(raiz, 'public', 'sitemap.xml'), xml(linhasBr));
 fs.writeFileSync(path.join(raiz, 'public', 'sitemap-global.xml'), xml(linhasGlobal));
-// Enderecos publicos exclusivos; os nomes historicos permanecem apenas como arquivos internos para testes legados.
-fs.writeFileSync(path.join(raiz, 'public', 'sitemap-brasil.xml'), xml(linhasBr));
-fs.writeFileSync(path.join(raiz, 'public', 'sitemap-internacional.xml'), xml(linhasGlobal));
+// Um sitemap por dominio, e so: public/sitemap.xml (.com.br) e public/sitemap-global.xml (.com, arquivo interno: o servidor o entrega
+// em /sitemap.xml quando o Host e linvuu.com; a URL /sitemap-global.xml responde 404).
 // A página de gramática carrega suas amostras abertas desta API; o acesso pago continua protegido no servidor.
 const robots = (site) => {
   const agents = ['*', 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Google-Extended', 'PerplexityBot'];

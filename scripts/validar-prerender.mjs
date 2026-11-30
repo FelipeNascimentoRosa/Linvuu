@@ -5,8 +5,8 @@ import path from 'node:path';
 if (process.env.VITE_ALVO === 'apk') { console.log('[validar-prerender] APK: validacao do HTML web nao se aplica.'); process.exit(0); }
 const raiz = process.cwd();
 const configs = [
-  { site: 'linvuu.com.br', perfil: 'br', sitemap: 'sitemap-brasil.xml' },
-  { site: 'linvuu.com', perfil: 'global', sitemap: 'sitemap-internacional.xml' },
+  { site: 'linvuu.com.br', perfil: 'br', sitemap: 'sitemap.xml' },
+  { site: 'linvuu.com', perfil: 'global', sitemap: 'sitemap-global.xml' },
 ];
 const falhas = [];
 const resultados = [];

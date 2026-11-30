@@ -28,7 +28,7 @@ const destino = path.join(raiz, 'server-files');
 const obrigatorios = ['index.html', path.join('.vite', 'manifest.json'), 'sitemap.xml', 'robots.txt'];
 // Opcionais: o seo.mjs gera-os sempre, mas o pré-render pode falhar sem derrubar o build.
 const opcionais = [
-  'sitemap-brasil.xml', 'sitemap-internacional.xml', 'sitemap-global.xml',
+  'sitemap-global.xml',
   'robots-global.txt', 'llms.txt', 'llms-global.txt', 'llms-full.txt', 'llms-full-global.txt',
   'prerender',
 ];

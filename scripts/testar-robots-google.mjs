@@ -8,8 +8,8 @@ const bin = process.env.GOOGLE_ROBOTS_BIN;
 assert(bin, 'Defina GOOGLE_ROBOTS_BIN com o caminho do executável oficial compilado.');
 // Os dois domínios: cada um com o seu robots.txt e o seu sitemap.
 const dominios = [
-  { site: 'https://linvuu.com.br', robots: 'public/robots.txt', sitemap: 'public/sitemap-brasil.xml' },
-  { site: 'https://linvuu.com', robots: 'public/robots-global.txt', sitemap: 'public/sitemap-internacional.xml' },
+  { site: 'https://linvuu.com.br', robots: 'public/robots.txt', sitemap: 'public/sitemap.xml' },
+  { site: 'https://linvuu.com', robots: 'public/robots-global.txt', sitemap: 'public/sitemap-global.xml' },
 ];
 let total = 0;
 for (const { site, robots: arqRobots, sitemap } of dominios) {

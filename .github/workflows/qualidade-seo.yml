@@ -12,8 +12,6 @@ on:
       - 'public/robots-global.txt'
       - 'public/sitemap.xml'
       - 'public/sitemap-global.xml'
-      - 'public/sitemap-brasil.xml'
-      - 'public/sitemap-internacional.xml'
       - 'scripts/seo.mjs'
       - 'scripts/prerender.mjs'
       - 'scripts/validar-prerender.mjs'
@@ -67,7 +65,7 @@ jobs:
           GOOGLE_ROBOTS_BIN: ${{ runner.temp }}/linvuu-robots/linvuu-google-robots
         run: |
           node scripts/seo.mjs
-          git diff --exit-code -- public/robots.txt public/robots-global.txt public/sitemap.xml public/sitemap-global.xml public/sitemap-brasil.xml public/sitemap-internacional.xml
+          git diff --exit-code -- public/robots.txt public/robots-global.txt public/sitemap.xml public/sitemap-global.xml
           node scripts/testar-robots-google.mjs
 
   paridade-head:
