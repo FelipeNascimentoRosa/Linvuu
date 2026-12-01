@@ -181,7 +181,10 @@ try {
     if (host === 'linvuu.com.br') assert.ok(nativos.length === 6 && nativos.every(Boolean), `${host}: seis nomes nativos preenchidos (achou ${JSON.stringify(nativos)})`);
     assert.ok(!/(Passo|Step) \d de? ?\d/.test(home), `${host}: o pré-render não grava passo do diagnóstico`);
     assert.ok(!/90-second check|Diagnóstico rápido ·/.test(home), `${host}: o diálogo fechado não entra no HTML`);
-    assert.ok(!home.includes('href="/russo-online"'), `${host}: sem link de aulas de russo ao vivo na home de outro idioma`);
+    // O link das aulas de russo ao vivo fica só na linha do card de russo (contexto certo), não na seção do comparativo.
+    const russo = [...home.matchAll(/href="\/russo-online"/g)].map((m) => m.index ?? 0);
+    assert.equal(russo.length, 1, `${host}: um único link para /russo-online na home`);
+    assert.ok(home.slice(Math.max(0, russo[0] - 300), russo[0]).includes('catalogo-livro'), `${host}: o link de russo ao vivo está na linha do card de russo`);
   }
   console.log(JSON.stringify({ paginasHttp: verificados, redirecionados, aliases: 2, schemaPorDominio: contagem, resultado: 'conforme' }));
 } finally {

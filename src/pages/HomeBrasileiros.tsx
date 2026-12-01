@@ -136,7 +136,7 @@ export default function HomeBrasileiros() {
           <p>{ehCom ? '2 full lessons free in every language.' : 'As 2 primeiras aulas são grátis em qualquer idioma.'}</p>
         </div>
         <div className="site-publico site-catalogo">
-          <div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} /><LivroDoCurso curso={c} /></div>)}</div>
+          <div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} /><LivroDoCurso curso={c} />{c.id === 'ru' && <div className="catalogo-livro catalogo-livro-extra"><span>{ehCom ? 'Live classes' : 'Aulas ao vivo'}</span><Link to="/russo-online">{ehCom ? 'Live Russian lessons with a teacher' : 'Aulas de russo ao vivo, com professor'} <span aria-hidden="true">↗</span></Link></div>}</div>)}</div>
         </div>
       </section>
     </div>
