@@ -1,4 +1,5 @@
 import { perguntasHome } from './perguntasHome.ts';
+import { perguntasComerciais } from './perguntasComerciais.ts';
 import { homeText } from '../i18n/home.ts';
 import { gerarPerguntasCurso } from './perguntasCurso.ts';
 import type { Article, Graph, ItemList, Offer, Thing, WithContext, Person, MerchantReturnPolicy } from 'schema-dts';
@@ -247,7 +248,7 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
   const ORG_ID = orgId(SITE);
   const tx = TX[loc.codigo];
   const ex = loc.explicacao;
-  if (p === '/') return { status: 200, caminho: '/', semMarca: true, ...HOME[loc.codigo], jsonld: [organizacao(SITE), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Linvuu', url: SITE, inLanguage: loc.codigo }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: perguntasHome.map(([pergunta, resposta]) => ({ '@type': 'Question', name: homeText(pergunta, loc.codigo), acceptedAnswer: { '@type': 'Answer', text: homeText(resposta, loc.codigo) } })) }] };
+  if (p === '/') return { status: 200, caminho: '/', semMarca: true, ...HOME[loc.codigo], jsonld: [organizacao(SITE), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Linvuu', url: SITE, inLanguage: loc.codigo }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [...perguntasHome.map(([pergunta, resposta]) => [homeText(pergunta, loc.codigo), homeText(resposta, loc.codigo)]), ...perguntasComerciais(loc.codigo)].map(([pergunta, resposta]) => ({ '@type': 'Question', name: pergunta, acceptedAnswer: { '@type': 'Answer', text: resposta } })) }] };
   // Livros: só em português (nos outros idiomas a página existe, mas não entra na busca).
   // /sobre existe nos dois idiomas desde 09/11/2026 — texto em src/lib/sobre.ts, indexável em pt-BR e em inglês.
   const livroBase = { em: ['pt-BR'] as Locale['codigo'][], semIndice: loc.codigo !== 'pt-BR' ? true : undefined };

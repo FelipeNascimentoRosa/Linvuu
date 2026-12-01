@@ -1,4 +1,5 @@
 import { perguntasHome as perguntas } from '../lib/perguntasHome';
+import { perguntasComerciais } from '../lib/perguntasComerciais';
 import { HomeCourseLink } from '../components/HomeCourseLink';
 import { CursoCard, LivroDoCurso } from '../components/CursoCard';
 import { homeText as h } from '../i18n/home';
@@ -167,7 +168,7 @@ export default function HomeBrasileiros() {
           <h2>{h("Uma dúvida")}<br />{h("antes do primeiro passo?")}</h2>
           <Link to="/contato" className="br-text-link">{h("Fale com a Linvuu")}</Link>
         </div>
-        <div>{perguntas.map(([p,r]) => <details key={p}><summary>{h(p)}</summary><p>{h(r)}</p></details>)}</div>
+        <div>{[...perguntas.map(([p, r]) => [h(p), h(r)]), ...perguntasComerciais(LOCALE.codigo)].map(([p, r]) => <details key={p}><summary>{p}</summary><p>{r}</p></details>)}</div>
       </section>
     </div>
   </div>;
