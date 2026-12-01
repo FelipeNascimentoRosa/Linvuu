@@ -8,12 +8,12 @@ const SAUDACAO: Record<string, string> = { en: 'Hello', es: 'Hola', ru: 'При�
 
 /** `nivel`: nível do título do cartão (3 dentro de uma seção com h2; 2 numa página em que o h1 é o título). */
 const DESCRICOES_CATALOGO: Record<string, string> = {
-  en: 'Pronúncia das vogais curtas e longas, a ordem da frase com Do/Does e os erros típicos de brasileiros: inglês para quem fala português, com áudio em cada frase.',
-  es: 'Falsos amigos e «portunhol» desde a primeira aula: curso de espanhol para quem fala português, com gramática dos erros de brasileiros e áudio em cada frase.',
-  de: 'Gêneros dos substantivos (der, die, das), 72 aulas e simulados em A1, A2 e B1, mais quatro aulas de B2: curso de alemão online para quem fala português.',
-  fr: 'O som vem antes da escrita: vogais nasais, o «u» e a liaison. Francês para quem fala português, com gramática dos erros de brasileiros e áudio em cada frase.',
-  it: 'Som e escrita juntos desde a primeira aula: italiano para quem fala português, com gramática dos erros típicos de brasileiros e áudio em cada frase.',
-  ru: 'Aprenda russo online do zero ao B1, com explicação em português: cirílico em passos pequenos, casos com exemplos, 78 aulas e simulados originais em cada nível.',
+  en: 'Vogais curtas e longas, a ordem da frase com Do/Does e os erros típicos de brasileiros: inglês para quem fala português, com áudio em cada frase. Do A1 ao B1.',
+  es: 'Falsos amigos e «portunhol» desde a primeira aula: espanhol para quem fala português, com os erros típicos de brasileiros e áudio em cada frase. Do A1 ao B1.',
+  fr: 'O som vem antes da escrita: nasais, o «u» e a liaison. Francês para quem fala português, com os erros de brasileiros e áudio em cada frase. Do A1 ao B1.',
+  it: 'Som e escrita juntos desde a primeira aula: italiano para quem fala português, com os erros típicos de brasileiros e áudio em cada frase. Do A1 ao B1.',
+  de: 'Gêneros (der, die, das), 72 aulas e simulados em A1, A2 e B1, mais quatro aulas de B2: curso de alemão online para quem fala português.',
+  ru: 'Aprenda russo online do zero ao B1, com explicação em português: cirílico em passos pequenos, casos com exemplos, 78 aulas e simulados por nível.',
 };
 
 export function CursoCard({ curso, nivel = 3, catalogoRascunho = false }: { curso: Curso; nivel?: 2 | 3; catalogoRascunho?: boolean }) {

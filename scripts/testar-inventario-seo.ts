@@ -80,7 +80,7 @@ for (const [perfil, loc] of LOCALES_POR_PERFIL) comPerfil(perfil, () => {
     for (const m of materiaisDoCurso(id, id, comLivro.has(id))) assert.ok(noSitemap.has(m.para), `${m.para} (curso ${id}) esta no sitemap`);
   }
 }
-// Descricoes dos seis cards de idioma (content/cursos.json): ate 180 caracteres, aberturas diferentes, gancho proprio de cada idioma.
+// Descricoes dos seis cards de idioma (content/cursos.json), usadas tambem como meta description: de 120 a 160 caracteres, aberturas diferentes, gancho proprio de cada idioma.
 {
   const cursos = JSON.parse(fs.readFileSync('content/cursos.json', 'utf8'));
   const lista: { id: string; descricao: string }[] = (cursos.cursos ?? cursos).filter((c: { id: string }) => c.id !== 'br');
@@ -88,7 +88,7 @@ for (const [perfil, loc] of LOCALES_POR_PERFIL) comPerfil(perfil, () => {
   assert.equal(lista.length, 6, 'seis cursos de idioma');
   const aberturas = new Set<string>();
   for (const c of lista) {
-    assert.ok(c.descricao.length <= 180, `${c.id}: descricao com ${c.descricao.length} caracteres (maximo 180)`);
+    assert.ok(c.descricao.length >= 120 && c.descricao.length <= 160, `${c.id}: descricao com ${c.descricao.length} caracteres (faixa 120–160, como a meta description)`);
     assert.match(c.descricao, ganchos[c.id], `${c.id}: gancho do idioma presente`);
     aberturas.add(c.descricao.split(/[\s:,]+/).slice(0, 2).join(' ').toLowerCase());
   }
