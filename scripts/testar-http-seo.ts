@@ -162,6 +162,17 @@ try {
     }
     assert.ok(contagem[perfil].Product >= 2 && contagem[perfil].Article >= 8 && contagem[perfil].ItemList >= 3, `${host}: Product/Article/ItemList presentes`);
   }
+  // FAQ da home com as condições comerciais: de 8 a 10 perguntas, todas também no FAQPage do JSON-LD, com os valores do domínio.
+  for (const [host, minimo, esperado] of [['linvuu.com.br', 10, ['R$ 598,80', 'R$ 49,90', 'R$ 500', 'R$ 59,90', 'R$ 179', 'FUNDADORES', 'R$ 29,95', '7 dias']], ['linvuu.com', 9, ['US$149.00', 'US$19.99', '7 days']]] as const) {
+    const home = await (await get(host, '/')).text();
+    const faq = home.slice(home.indexOf('id="faq"'));
+    const detalhes = (faq.match(/<details/g) ?? []).length;
+    assert.ok(detalhes >= 8 && detalhes <= minimo, `${host}: FAQ com ${detalhes} perguntas (esperado 8 a ${minimo})`);
+    for (const v of esperado) assert.ok(faq.includes(v), `${host}: o FAQ cita ${v}`);
+    const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).flat();
+    const perguntas = ld.find((n) => n['@type'] === 'FAQPage')?.mainEntity ?? [];
+    assert.equal(perguntas.length, detalhes, `${host}: FAQPage com a mesma contagem do FAQ visível`);
+  }
   console.log(JSON.stringify({ paginasHttp: verificados, redirecionados, aliases: 2, schemaPorDominio: contagem, resultado: 'conforme' }));
 } finally {
   child.kill();
