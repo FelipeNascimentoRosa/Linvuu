@@ -119,7 +119,7 @@ export default function HomeBrasileiros() {
         <div className="br-why-acao">
           <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}`} className="br-why-cta">{h("Fazer a primeira aula de")} {ehCom ? h(idioma.nome) : idioma.nome.toLowerCase()} <span aria-hidden="true">→</span></HomeCourseLink>
           <span>{h("Grátis, sem cartão, no seu ritmo.")}</span>
-          <Link className="br-text-link" to="/russo-online">{h("Ver aulas ao vivo")}</Link>
+          {idioma.id === 'ru' && <Link className="br-text-link" to="/russo-online">{h("Ver aulas ao vivo")}</Link>}
         </div>
       </section>
     </div>
