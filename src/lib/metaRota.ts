@@ -541,7 +541,7 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
     else if (base === CAMINHO_MATERIAIS) corpo = cabeca(m.titulo ?? '', m.descricao) + li(ALFABETOS.map((a) => `<a href="${caminhoAlfabeto(a.slug)}">${esc(a.titulo)}</a>`));
     else if (ma && alfabetoPorSlug(ma[1])) {
       const a = alfabetoPorSlug(ma[1])!;
-      corpo = cabeca(a.h1, a.lead) + alfabetoParaHtml(a) + `<p><a href="/curso/${a.id}">Conhecer o curso de ${esc(a.idioma)}</a> · <a href="/livros/${a.id}/capitulo/1">Ler o capítulo 1 do livro</a> · <a href="${CAMINHO_MATERIAIS}">Todos os materiais gratuitos</a></p>`;
+      corpo = cabeca(a.h1, a.lead) + alfabetoParaHtml(a) + `<p><a href="/curso/${a.id}">Conhecer o curso de ${esc(a.idioma)}</a> · <a href="/livros/${a.id}/capitulo/1">Ler o capítulo 1 do livro</a> · <a href="/curso/${a.id}/dia/1">Fazer a Aula 1 grátis</a> · <a href="${CAMINHO_MATERIAIS}">Todos os materiais gratuitos</a></p>`;
     }
     const md = base.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/);
     if (md && duvidaPor(md[1], md[2])) corpo = cabeca(m.h1 ?? m.titulo ?? '', undefined) + duvidaParaHtml(duvidaPor(md[1], md[2])!);

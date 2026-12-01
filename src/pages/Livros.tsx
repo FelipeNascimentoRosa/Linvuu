@@ -1,4 +1,4 @@
-import { ALFABETO_DO_CURSO, caminhoAlfabeto } from '../lib/materiaisRelacionados';
+import { ALFABETO_DO_CURSO, DUVIDA_DO_CURSO, caminhoAlfabeto } from '../lib/materiaisRelacionados';
 import { Autoria } from '../components/Autoria';
 import { Fragment, useEffect, useState, type ReactElement } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -39,7 +39,7 @@ const TX = {
     capInfo: (l: string, n: number, nivel: string, min: number, a: string) => `${l}, capítulo ${n}${nivel && ` (${nivel})`}. Leitura de cerca de ${min} minutos, por ${a}.`,
     continue: 'Continue na plataforma',
     continueTx: (n: number, total: number) => `Este é o capítulo ${n}${total ? ` de ${total}` : ''}. Na plataforma Linvuu você tem o livro inteiro, as aulas em sessões de 30 minutos, o áudio em cada frase e os exercícios corrigidos na hora. As 2 primeiras aulas de cada curso são grátis.`,
-    comecar: (n: string) => `Começar o curso de ${n.toLowerCase()}`, proximo: (n: number) => `Próximo: capítulo ${n}`, verPlanos: 'Ver os planos',
+    comecar: (n: string) => `Começar o curso de ${n.toLowerCase()}`, proximo: (n: number) => `Próximo: capítulo ${n}`, anterior: (n: number) => `Anterior: capítulo ${n}`, verPlanos: 'Ver os planos',
     direitos: (a: string) => `© Linvuu. Texto de ${a}. A leitura é livre; copiar, republicar ou distribuir o conteúdo não é permitido sem autorização. As vozes são sintéticas.`,
     neste: 'Neste capítulo',
   },
@@ -64,7 +64,7 @@ const TX = {
     capInfo: (l: string, n: number, nivel: string, min: number, a: string) => `${l}, chapter ${n}${nivel && ` (${nivel})`}. About ${min} minutes of reading, by ${a}.`,
     continue: 'Continue on the platform',
     continueTx: (n: number, total: number) => `This is chapter ${n}${total ? ` of ${total}` : ''}. On the Linvuu platform you get the whole book, lessons in 30-minute sessions, audio in every sentence and exercises corrected on the spot. The first 2 lessons of every course are free.`,
-    comecar: (n: string) => `Start the ${n} course`, proximo: (n: number) => `Next: chapter ${n}`, verPlanos: 'See the plans',
+    comecar: (n: string) => `Start the ${n} course`, proximo: (n: number) => `Next: chapter ${n}`, anterior: (n: number) => `Previous: chapter ${n}`, verPlanos: 'See the plans',
     direitos: (a: string) => `© Linvuu. Text by ${a}. Reading is free; copying, republishing or distributing the content is not allowed without permission. The voices are synthetic.`,
     neste: 'In this chapter',
   },
@@ -146,6 +146,7 @@ export function LivroPagina() {
         </div>
       </header>
       {LOCALE.codigo === 'pt-BR' && ALFABETO_DO_CURSO[m.id] && <p className="lvr-sub">Antes do capítulo 1, vale o <Link to={caminhoAlfabeto(ALFABETO_DO_CURSO[m.id])}>{`guia gratuito do alfabeto de ${m.nome.toLowerCase()}`}</Link>: letras e sons em uma página, com áudio.</p>}
+      {LOCALE.codigo === 'pt-BR' && DUVIDA_DO_CURSO[m.id] && <p className="lvr-sub">{`Uma dúvida comum de quem estuda ${m.nome.toLowerCase()}: `}<Link to={`/gramatica/${m.id}/${DUVIDA_DO_CURSO[m.id].slug}`}>{DUVIDA_DO_CURSO[m.id].titulo}</Link>.</p>}
       {LOCALE.codigo === 'pt-BR' && APRESENTACOES_LIVRO[m.id] && <section aria-labelledby="lvr-apresentacao" className="texto-legal">
         <h2 id="lvr-apresentacao" className="pagina-h2">{APRESENTACOES_LIVRO[m.id].titulo}</h2>
         {APRESENTACOES_LIVRO[m.id].paragrafos.map((p) => <p key={p}>{p}</p>)}
@@ -283,6 +284,7 @@ export function LivroCapitulo() {
             <p>{t.continueTx(cap.n, total)}</p>
             <div className="lv-hero-botoes">
               <Link className="btn btn-primary" to={`/curso/${m.id}`}>{t.comecar(m.nome)}</Link>
+              {num > 1 && <Link className="btn btn-ghost" to={caminhoCapitulo(m.id, num - 1)}>{t.anterior(num - 1)}</Link>}
               {prox ? <Link className="btn btn-ok" to={caminhoCapitulo(m.id, prox)}>{t.proximo(prox)}</Link> : <Link className="btn btn-ok" to="/assinatura">{t.verPlanos}</Link>}
             </div>
             <p className="lvr-direitos">{t.direitos(autoresTexto())}</p>
