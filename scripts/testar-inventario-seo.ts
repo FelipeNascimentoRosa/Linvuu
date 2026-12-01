@@ -80,6 +80,20 @@ for (const [perfil, loc] of LOCALES_POR_PERFIL) comPerfil(perfil, () => {
     for (const m of materiaisDoCurso(id, id, comLivro.has(id))) assert.ok(noSitemap.has(m.para), `${m.para} (curso ${id}) esta no sitemap`);
   }
 }
+// Descricoes dos seis cards de idioma (content/cursos.json), usadas tambem como meta description: de 120 a 160 caracteres, aberturas diferentes, gancho proprio de cada idioma.
+{
+  const cursos = JSON.parse(fs.readFileSync('content/cursos.json', 'utf8'));
+  const lista: { id: string; descricao: string }[] = (cursos.cursos ?? cursos).filter((c: { id: string }) => c.id !== 'br');
+  const ganchos: Record<string, RegExp> = { en: /Do\/Does/, es: /portunhol/, de: /der, die, das/, fr: /liaison/, it: /Som e escrita/, ru: /cirílico/ };
+  assert.equal(lista.length, 6, 'seis cursos de idioma');
+  const aberturas = new Set<string>();
+  for (const c of lista) {
+    assert.ok(c.descricao.length >= 120 && c.descricao.length <= 160, `${c.id}: descricao com ${c.descricao.length} caracteres (faixa 120–160, como a meta description)`);
+    assert.match(c.descricao, ganchos[c.id], `${c.id}: gancho do idioma presente`);
+    aberturas.add(c.descricao.split(/[\s:,]+/).slice(0, 2).join(' ').toLowerCase());
+  }
+  assert.equal(aberturas.size, 6, 'as seis descricoes abrem de forma diferente');
+}
 // Um sitemap por dominio, fora de public/: nenhum sitemap pode virar URL propria e nada alem de br.xml e com.xml existe.
 assert.deepEqual(fs.readdirSync('public').filter((f) => f.startsWith('sitemap')), [], 'public/ nao pode ter sitemap');
 assert.deepEqual(fs.readdirSync('content/sitemaps').sort(), ['br.xml', 'com.xml'], 'content/sitemaps tem so br.xml e com.xml');
