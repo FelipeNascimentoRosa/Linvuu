@@ -30,8 +30,8 @@ html:not([data-plataforma="nativo"]) body{padding-bottom:var(--lv-consent-h,0px)
 .analytics-consent.analytics-consent-bar .analytics-actions{flex:0 0 auto;gap:.5rem;flex-wrap:nowrap;align-items:center}
 .analytics-consent.analytics-consent-bar .analytics-actions .btn{flex:0 0 auto;min-height:44px;padding:0 1.25rem;border-radius:var(--r-pill);font-size:.9375rem;white-space:nowrap}
 .analytics-consent.analytics-consent-bar .analytics-consent-detalhar{text-decoration:underline;padding:0 .5rem}
-@media (max-width:720px){.analytics-consent.analytics-consent-bar{width:100%;gap:.5rem;padding:.625rem .75rem calc(.625rem + env(safe-area-inset-bottom,0px));border-radius:1rem 1rem 0 0}
-.analytics-consent.analytics-consent-bar .analytics-consent-curto{flex:1 1 100%;font-size:.875rem}
+@media (max-width:720px){.analytics-consent.analytics-consent-bar{width:100%;gap:.25rem;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom,0px));border-radius:1rem 1rem 0 0}
+.analytics-consent.analytics-consent-bar .analytics-consent-curto{flex:1 1 100%;font-size:.875rem;line-height:1.3}
 .analytics-consent.analytics-consent-bar .analytics-actions{flex:1 1 100%;flex-wrap:wrap}
 .analytics-consent.analytics-consent-bar .analytics-actions .btn{flex:1 1 6rem}}
 /* Telas largas (19/11/2026, Felipe): a barra fica no centro da base, flutuando, com respiro dos lados; não vai mais de ponta a ponta. */
