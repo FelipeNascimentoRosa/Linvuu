@@ -162,6 +162,16 @@ try {
     }
     assert.ok(contagem[perfil].Product >= 2 && contagem[perfil].Article >= 8 && contagem[perfil].ItemList >= 3, `${host}: Product/Article/ItemList presentes`);
   }
+  // Home no HTML servido (auditoria de 01/12/2026): nomes nativos preenchidos nos seis cards, nenhum passo do diagnóstico gravado
+  // no pré-render e nenhum link de aulas de russo ao vivo na seção do comparativo (o idioma inicial da home não é o russo).
+  for (const host of ['linvuu.com.br', 'linvuu.com']) {
+    const home = await (await get(host, '/')).text();
+    const nativos = [...home.matchAll(/<span class="lv-nativo"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => m[1].replace(/&nbsp;|\u00a0/g, '').trim());
+    if (host === 'linvuu.com.br') assert.ok(nativos.length === 6 && nativos.every(Boolean), `${host}: seis nomes nativos preenchidos (achou ${JSON.stringify(nativos)})`);
+    assert.ok(!/(Passo|Step) \d de? ?\d/.test(home), `${host}: o pré-render não grava passo do diagnóstico`);
+    assert.ok(!/90-second check|Diagnóstico rápido ·/.test(home), `${host}: o diálogo fechado não entra no HTML`);
+    assert.ok(!home.includes('href="/russo-online"'), `${host}: sem link de aulas de russo ao vivo na home de outro idioma`);
+  }
   console.log(JSON.stringify({ paginasHttp: verificados, redirecionados, aliases: 2, schemaPorDominio: contagem, resultado: 'conforme' }));
 } finally {
   child.kill();
