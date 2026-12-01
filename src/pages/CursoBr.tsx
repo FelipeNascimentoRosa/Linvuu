@@ -37,6 +37,15 @@ export default function CursoBr() {
       </header>
       {import.meta.env.VITE_ALVO !== 'apk' && <DiagnosticoNivel idiomaInicial="br" />}
       <section aria-labelledby="course-introduction"><h2 id="course-introduction">{APRESENTACOES_CURSO_EN.br.titulo}</h2>{APRESENTACOES_CURSO_EN.br.paragrafos.map((p) => <p key={p}>{p}</p>)}</section>
+      {import.meta.env.VITE_ALVO !== 'apk' && <section aria-labelledby="br-livro" className="curso-materiais">
+        <h2 id="br-livro" className="pagina-h2">Read the Brazilian Portuguese book free</h2>
+        <p>The Brazilian Portuguese book has two chapters open to read, with no sign-up.</p>
+        <ul className="curso-materiais-lista">
+          <li><Link to="/livros/br">Brazilian Portuguese: the book</Link><span>Full table of contents and the two open chapters.</span></li>
+          <li><Link to="/livros/br/capitulo/1">Chapter 1: Sounds and spelling</Link><span>How to read Portuguese out loud, spell your name and use common polite phrases.</span></li>
+          <li><Link to="/livros/br/capitulo/2">Chapter 2: Ser, pronouns and adjectives</Link><span>Say who you are, where you are from, what you do and how old you are.</span></li>
+        </ul>
+      </section>}
       {cobertura && <p className="nota">{cobertura}</p>}
       {/* Desde 13/11/2026 /portugues redireciona para cá (as duas disputavam a mesma busca): os níveis e as respostas diretas vieram junto. */}
       <section aria-labelledby="br-niveis">
