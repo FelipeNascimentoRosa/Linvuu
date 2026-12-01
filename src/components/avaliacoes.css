@@ -3,7 +3,16 @@
 .av-resumo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 16px}
 /* Estrelas em SVG (antes eram ★ em texto ocre: contraste 3,49:1 e glifo no lugar de ícone — auditoria de 13/11/2026). */
 .av-estrelas{color:var(--ocre-escuro);display:inline-flex;gap:2px;vertical-align:-2px}
-.avaliacoes ul.av-lista{list-style:none;margin:16px 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.avaliacoes ul.av-lista{list-style:none;margin:16px 0;padding:0;display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:640px){.avaliacoes ul.av-lista{grid-template-columns:repeat(2,1fr)}.avaliacoes ul.av-lista>li.av-card:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:1000px){
+  .avaliacoes ul.av-lista{grid-template-columns:repeat(6,1fr)}
+  .avaliacoes ul.av-lista>li.av-card,.avaliacoes ul.av-lista>li.av-card:last-child:nth-child(odd){grid-column:span 2}
+  .avaliacoes ul.av-lista:has(>li:nth-child(5):last-child)>li.av-card:nth-child(n+4){grid-column:span 3}
+  .avaliacoes ul.av-lista:has(>li:nth-child(4):last-child)>li.av-card{grid-column:span 3}
+  .avaliacoes ul.av-lista:has(>li:nth-child(2):last-child)>li.av-card{grid-column:span 3}
+  .avaliacoes ul.av-lista:has(>li:nth-child(1):last-child)>li.av-card{grid-column:1/-1}
+}
 .avaliacoes li.av-card{list-style:none;margin:0;background:var(--papel-claro);border:1px solid var(--papel-borda);border-radius:10px;padding:16px}
 .av-texto{margin:8px 0;line-height:1.55}
 .av-autor{margin:0;font-size:.9rem;color:var(--grafite-65)}
