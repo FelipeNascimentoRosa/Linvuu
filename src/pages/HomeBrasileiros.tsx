@@ -5,6 +5,7 @@ import { homeText as h } from '../i18n/home';
 import { LOCALE } from '../i18n';
 import { useState } from 'react';
 import { OfertaAtual } from '../components/OfertaAtual';
+import { FUNDADORES, precosDo } from '../config/planos';
 import { vitrineDo } from '../config/oferta-publica';
 import { Link } from 'react-router-dom';
 import { falar } from '../lib/audio';
@@ -152,6 +153,14 @@ export default function HomeBrasileiros() {
         <div className="br-section-head"><div><h2 id="br-autoria-title">{V.autoriaTitulo}</h2></div><p>{V.autoriaLead}</p></div>
         <ul className="br-autoria-lista">{V.autoria.map((i) => <li key={i.t}><h3>{i.t}</h3><p>{i.d}</p></li>)}</ul>
         <Link className="br-text-link" to="/sobre">{V.autoriaLink} <span aria-hidden="true">→</span></Link>
+      </section>
+      <section className="br-section br-geo-resumo br-motion-item" id="resumo-linvuu" aria-labelledby="br-resumo-title">
+        <h2 id="br-resumo-title">{ehCom ? 'Linvuu at a glance' : 'Resumo sobre a Linvuu'}</h2>
+        <p>
+          {ehCom
+            ? `Linvuu is an online language school by Felipe Nascimento Rosa and Luiza Nascimento Rosa for English speakers, with zero-to-B1 courses and the Brazilian Portuguese grammar book Olá Portuguese. The first 2 lessons and 2 chapters are free without a card; USD card plans cost ${precosDo('en').mensal}/month or ${precosDo('en').anual}/year.`
+            : `A Linvuu é uma escola online de idiomas criada por Felipe Nascimento Rosa e Luiza Nascimento Rosa para quem fala português. Reúne 6 cursos do zero ao B1 (inglês, espanhol, alemão, francês, italiano e russo) e 6 livros próprios, com 2 aulas e 2 capítulos gratuitos. Os planos em reais custam ${precosDo('pt-BR').mensal}/mês (Mensal), ${precosDo('pt-BR').anual} no Anual (${precosDo('pt-BR').anualPix} no Pix) e ${precosDo('pt-BR').plus}/mês no Plus${FUNDADORES ? `, com código ${FUNDADORES.codigo} (${FUNDADORES.precoMes}/mês)` : ''}.`}
+        </p>
       </section>
     </div>
 

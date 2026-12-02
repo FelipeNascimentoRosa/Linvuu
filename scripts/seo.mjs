@@ -110,20 +110,23 @@ fs.mkdirSync(path.join(raiz, 'content', 'sitemaps'), { recursive: true });
 fs.writeFileSync(path.join(raiz, 'content', 'sitemaps', 'br.xml'), xml(linhasBr));
 fs.writeFileSync(path.join(raiz, 'content', 'sitemaps', 'com.xml'), xml(linhasGlobal));
 // A página de gramática carrega suas amostras abertas desta API; o acesso pago continua protegido no servidor.
-const robots = (site) => {
-  const agents = ['*', 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Google-Extended', 'PerplexityBot'];
-  const regras = 'Allow: /\nDisallow: /conta$\nDisallow: /conta/\nDisallow: /conta?\nAllow: /api/gramatica/\nDisallow: /api/\nDisallow: /admin/';
-  return agents.map((agent) => `User-agent: ${agent}\n${regras}`).join('\n\n') + `\n\nSitemap: ${site}/sitemap.xml\n`;
+const robots = (site, en) => {
+  const cabecalho = en
+    ? `# Linvuu (${site}) — explicit search and AI crawler policy (GEO-10)\n# Public catalog, free sample lessons, free book chapters and /llms.txt are open to search and AI bots; /conta, /api/ (except /api/gramatica/) and /admin/ remain disallowed.`
+    : `# Linvuu (${site}) — politica explicita de bots de busca e IA (GEO-10)\n# Catalogo publico, aulas e capitulos gratuitos e /llms.txt estao liberados para busca e IA; /conta, /api/ (exceto /api/gramatica/) e /admin/ permanecem bloqueados.`;
+  const agents = ['*', 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Google-Extended', 'PerplexityBot', 'Perplexity-User', 'Applebot-Extended'];
+  const regras = 'Allow: /\nAllow: /llms.txt\nAllow: /llms-full.txt\nDisallow: /conta$\nDisallow: /conta/\nDisallow: /conta?\nAllow: /api/gramatica/\nDisallow: /api/\nDisallow: /admin/';
+  return `${cabecalho}\n\n${agents.map((agent) => `User-agent: ${agent}\n${regras}`).join('\n\n')}\n\nSitemap: ${site}/sitemap.xml\n`;
 };
-fs.writeFileSync(path.join(raiz, 'public', 'robots.txt'), robots(SITE_BR));
-fs.writeFileSync(path.join(raiz, 'public', 'robots-global.txt'), robots(SITE_GLOBAL));
+fs.writeFileSync(path.join(raiz, 'public', 'robots.txt'), robots(SITE_BR, false));
+fs.writeFileSync(path.join(raiz, 'public', 'robots-global.txt'), robots(SITE_GLOBAL, true));
 console.log(`sitemap .com.br: ${linhasBr.length} endereços (pt-BR) · sitemap .com: ${linhasGlobal.length} endereços (en)`);
 
-// llms.txt dos dois domínios, gerados aqui das MESMAS listas do sitemap (decisão de 13/11/2026, auditoria externa):
-// o arquivo estático do .com dizia que espanhol e alemão «não são oferecidos» enquanto o sitemap os listava completos,
-// e o do .com.br trazia o e-mail do .com. Preços lidos de src/config/planos.ts (fonte única); links em Markdown,
-// que é o que a regra llms-txt do Lighthouse exige.
+// llms.txt dos dois domínios, gerados aqui das MESMAS listas do sitemap (decisão de 13/11/2026 + Lote 3 GEO):
+// cada domínio mantém sua política estrita de livros (.com só /livros/br; .com.br só os 6 livros em português).
+// Preços lidos exclusivamente de src/config/planos.ts; links em Markdown, como exige a regra llms-txt.
 {
+  const GEO_VERSAO = '2026-12-02 (Lote 3 GEO)';
   const planos = fs.readFileSync(path.join(raiz, 'src', 'config', 'planos.ts'), 'utf8');
   const centavos = (nome) => Object.fromEntries([...planos.match(new RegExp(`export const ${nome} = \\{([^}]*)\\}`))[1].matchAll(/'?([\w-]+)'?:\s*(\d+)/g)].map(([, k, v]) => [k, Number(v)]));
   const BRL = centavos('CENTAVOS'), USD = centavos('CENTAVOS_USD');
@@ -141,9 +144,22 @@ console.log(`sitemap .com.br: ${linhasBr.length} endereços (pt-BR) · sitemap .
     const alcance = c.id === 'de' ? (en ? 'A1 to B1, plus four additional B2 lessons' : 'do A1 ao B1, mais quatro aulas de nível B2') : (en ? 'A1 to B1' : 'do A1 ao B1');
     return `- ${md(en ? `${n} course` : `Curso de ${n.toLowerCase()}`, `${site}/curso/${c.id}`)}${aulas ? (en ? ` (${aulas} lessons, ${alcance})` : ` (${aulas} aulas, ${alcance})`) : ''}: ${md(en ? 'free first lesson' : 'primeira aula grátis', `${site}/curso/${c.id}/dia/1`)}${gram}`;
   });
+  const livrosDe = (loc, site, en) => grupos
+    .map((g) => ({ id: g.p.match(/^\/livros\/([a-z]{2})$/)?.[1], ok: g.em.includes(loc) }))
+    .filter((x) => x.id && x.ok)
+    .map(({ id }) => {
+      const n = nomes[id]?.[en ? 'en' : 'pt'] ?? id;
+      const titulo = id === 'br' && en ? 'Olá Portuguese: Brazilian Portuguese grammar book for English speakers' : (en ? `${n} grammar book` : `Livro de gramática de ${n.toLowerCase()}`);
+      return `- ${md(titulo, `${site}/livros/${id}`)}: ${md(en ? 'chapter 1' : 'capítulo 1', `${site}/livros/${id}/capitulo/1`)} · ${md(en ? 'chapter 2' : 'capítulo 2', `${site}/livros/${id}/capitulo/2`)}`;
+    });
   const br = `# Linvuu (Brasil)
 
 > Cursos de idiomas e livros de gramática explicados em português, do zero ao B1, com áudio em cada frase. Escritos por Felipe Nascimento Rosa e Luiza Nascimento Rosa. As 2 primeiras aulas de cada curso são grátis, sem cartão.
+
+Versão: ${GEO_VERSAO} · Domínio canônico: ${SITE_BR} · Ementas completas: ${md('llms-full.txt', `${SITE_BR}/llms-full.txt`)}
+
+## Resumo citável
+A Linvuu (${SITE_BR}) é uma escola online de idiomas criada por Felipe Nascimento Rosa e Luiza Nascimento Rosa para falantes de português. Oferece 6 cursos explicados em português (inglês, espanhol, alemão, francês, italiano e russo, do zero ao B1) e 6 livros próprios de gramática, com as 2 primeiras aulas e os 2 primeiros capítulos gratuitos. Planos em reais: Mensal ${real(BRL.mensal)}, Anual ${real(BRL.anual)} (ou ${real(BRL['anual-pix'])} no Pix) e Linvuu Plus ${real(BRL.plus)}.
 
 ## Como funciona
 - Cada aula tem 4 sessões de 30 minutos: ouvir e ler, entender a regra comparada com o português, praticar com correção imediata.
@@ -159,8 +175,9 @@ ${cursosDe('pt-BR', SITE_BR, false).join('\n')}
 ## Dúvidas de gramática
 ${DUVIDAS.map((x) => `- ${md(x.titulo, `${SITE_BR}/gramatica/${x.idioma}/${x.slug}`)}`).join('\n')}
 
-## Livros de gramática
+## Livros de gramática (6 livros em português)
 - ${md('Catálogo dos livros', `${SITE_BR}/livros`)}: os capítulos 1 e 2 de cada livro são de leitura gratuita.
+${livrosDe('pt-BR', SITE_BR, false).join('\n')}
 
 ## Materiais gratuitos
 - ${md('Guias de alfabeto e pronúncia', `${SITE_BR}/materiais-gratuitos`)}: russo, alemão, francês, italiano e espanhol, com áudio e teste rápido, sem cadastro.
@@ -189,6 +206,11 @@ ${DUVIDAS.map((x) => `- ${md(x.titulo, `${SITE_BR}/gramatica/${x.idioma}/${x.slu
 
 > Online language courses for English speakers, from zero to B1, explained in English with audio for every sentence. Written by Felipe Nascimento Rosa and Luiza Nascimento Rosa. The first 2 lessons of every course are free, no card required.
 
+Version: ${GEO_VERSAO} · Canonical domain: ${SITE_GLOBAL} · Full syllabus catalog: ${md('llms-full.txt', `${SITE_GLOBAL}/llms-full.txt`)}
+
+## Citable summary
+Linvuu (${SITE_GLOBAL}) is an online language school authored by Felipe Nascimento Rosa and Luiza Nascimento Rosa for English speakers. It provides structured zero-to-B1 courses with sentence audio and comparative grammar alongside the Brazilian Portuguese grammar book Olá Portuguese, offering the first 2 lessons and 2 book chapters free without a credit card. Card plans in USD: Monthly ${dolar(USD.mensal)} or Annual ${dolar(USD.anual)}.
+
 ## How it works
 - Each lesson has 4 sessions of 30 minutes: listen and read, understand the rule compared with English, practise with instant correction.
 - Audio for sentences, words and dialogues.
@@ -201,7 +223,8 @@ ${cursosDe('en', SITE_GLOBAL, true).join('\n')}
 - ${md('Live online Russian lessons with a teacher', `${SITE_GLOBAL}/russo-online`)}
 
 ## Books
-- ${md('Olá Portuguese: the Brazilian Portuguese grammar book for English speakers', `${SITE_GLOBAL}/livros/br`)}: written in English, with audio; chapters 1 and 2 are free to read. Books for the other languages are not published in English yet.
+- ${md('Books catalog', `${SITE_GLOBAL}/livros`)}: only Olá Portuguese (Brazilian Portuguese grammar in English) is published on ${SITE_GLOBAL}; books for the other six languages are published exclusively in Portuguese on linvuu.com.br.
+${livrosDe('en', SITE_GLOBAL, true).join('\n')}
 
 ## Free materials
 - ${md('Free first lessons', `${SITE_GLOBAL}/materiais-gratuitos`)}: the first two lessons of every course are free, with audio and quick exercises, no account needed.
