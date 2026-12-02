@@ -14,7 +14,7 @@ import path from 'node:path';
 const raiz = path.resolve(import.meta.dirname, '..');
 const CURSOS = ['br', 'de', 'en', 'es', 'fr', 'it', 'ru'];
 const textoParaAudio = (t) => t.normalize('NFC').replace(/́/g, '').trim();
-const hashTexto = (t) => {
+export const hashTexto = (t) => {
   let h = 0x811c9dc5;
   for (const c of new TextEncoder().encode(textoParaAudio(t))) { h ^= c; h = Math.imul(h, 0x01000193) >>> 0; }
   return h.toString(16).padStart(8, '0');
@@ -70,7 +70,7 @@ export function auditar() {
   return linhas;
 }
 
-if (import.meta.url === `file://${process.argv[1].replace(/\\/g, '/')}` || process.argv[1]?.endsWith('auditar-audio-aula1.mjs')) {
+if (process.argv[1]?.replaceAll('\\', '/').endsWith('auditar-audio-aula1.mjs')) {
   const linhas = auditar();
   if (process.argv.includes('--json')) console.log(JSON.stringify(linhas, null, 1));
   else {
