@@ -65,4 +65,18 @@ assert.equal(data.get(ANALYTICS_CHOICE),'no');
   assert.equal(ev[6].properties.billing_plan,'plus');
   assert.doesNotMatch(JSON.stringify(ev),/leak@example|raw stack|texto livre/);
 }
+{
+  const wv=criarAnalytics(cfg,store,send);wv.choose('yes');const antes=calls.length;
+  await wv.capture('web_vital',{page:'home',metric:'CLS',value:0.042,cwv_rating:'good',email:'secret@example.com'});
+  await wv.capture('web_vital',{page:'home',metric:'INVENTADO',value:-1,cwv_rating:'invalid'});
+  const ev=calls.slice(antes).map(c=>JSON.parse(String(c.init.body)));
+  assert.deepEqual(ev.map(e=>e.event),['web_vital','web_vital']);
+  assert.equal(ev[0].properties.metric,'CLS');
+  assert.equal(ev[0].properties.value,0.042);
+  assert.equal(ev[0].properties.cwv_rating,'good');
+  assert.equal(ev[1].properties.metric,undefined);
+  assert.equal(ev[1].properties.value,undefined);
+  assert.equal(ev[1].properties.cwv_rating,undefined);
+  assert.doesNotMatch(JSON.stringify(ev),/secret@example/);
+}
 console.log('ok: opt-in próprio, recusa/revogação, ID rotativo, payload mínimo, sem storage/rede bloqueiam sem quebrar o app');

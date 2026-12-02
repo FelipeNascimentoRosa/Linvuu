@@ -43,6 +43,8 @@ jobs:
         run: node --import tsx scripts/testar-dominio.ts
       - name: Testar consentimento e minimização PostHog sem enviar dados
         run: node --import tsx scripts/testar-analytics.ts
+      - name: Testar Core Web Vitals RUM (limiares, opt-in e minimização)
+        run: node --import tsx scripts/testar-web-vitals.ts
       - name: Testar consentimento e eventos do pixel Meta sem enviar dados
         run: node --import tsx scripts/testar-meta-pixel.ts
       - name: Testar consentimento e eventos do pixel TikTok sem enviar dados

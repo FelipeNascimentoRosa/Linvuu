@@ -139,8 +139,17 @@ assert.deepEqual(ac.porCta, [{ cta: 'assinatura_anual', cliques: 6 }, { cta: 'ho
 const marcados = new Set<string>();
 for (const f of readdirSync(new URL('../src/', import.meta.url), { recursive: true, encoding: 'utf8' })) {
   if (!/\.tsx?$/.test(f)) continue;
-  const texto = readFileSync(new URL(`../src/${f.replace(/\\/g, '/')}`, import.meta.url), 'utf8');
-  for (const m of texto.matchAll(/\b(?:data-cta|cta)="([a-zA-Z0-9_-]+)"/g)) marcados.add(m[1]);
+  const rel = f.replace(/\\/g, '/');
+  const texto = readFileSync(new URL(`../src/${rel}`, import.meta.url), 'utf8');
+  for (const m of texto.matchAll(/\b(?:data-cta|cta)\s*=\s*(?:"([a-zA-Z0-9_-]+)"|\{\s*['"]([a-zA-Z0-9_-]+)['"]\s*\})/g)) {
+    marcados.add(m[1] || m[2]!);
+  }
+  if (rel === 'components/Avaliacoes.tsx') {
+    assert.doesNotMatch(texto, /\b(?:review_started|review_rated|review_completed)\b/, 'Avaliacoes.tsx nunca mistura eventos SRS com avaliações de alunos');
+  }
+  if (/^(?:pages\/Revisao\.tsx|components\/(?:CartaoRevisao|RevisaoBloco)|lib\/revisao\/|plataforma\/apk\/(?:RevisaoErros|revisao|reforco))/.test(rel)) {
+    assert.doesNotMatch(texto, /\b(?:testimonial_started|testimonial_rated|testimonial_completed)\b/, `${rel} nunca emite eventos de depoimento`);
+  }
 }
 for (const m of marcados) assert.ok((CTAS as readonly string[]).includes(m), `cta="${m}" não está na lista fechada de src/config/ctas.ts`);
 assert.ok(marcados.size >= 10, `os botões principais estão marcados (${marcados.size})`);

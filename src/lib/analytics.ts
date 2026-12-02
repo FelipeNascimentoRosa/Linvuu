@@ -4,7 +4,7 @@ import { CTAS, type Cta } from '../config/ctas';
 export const EVENTO_CONSENTIMENTO='linvuu:consentimento';
 export const ANALYTICS_CHOICE='linvuu:analytics:v1', ANALYTICS_ID='linvuu:analytics-id:v1';
 export type AnalyticsChoice='yes'|'no'|null;
-export type AnalyticsEvent='page_viewed'|'course_viewed'|'lesson_started'|'practice_completed'|'lesson_completed'|'checkout_started'|'checkout_returned'|'checkout_error'|'view_pricing'|'select_plan'|'signup_completed'|'lead_captured'|'paywall_seen'|'audio_played'|'cta_clicked'|'review_started'|'review_rated'|'review_completed';
+export type AnalyticsEvent='page_viewed'|'course_viewed'|'lesson_started'|'practice_completed'|'lesson_completed'|'checkout_started'|'checkout_returned'|'checkout_error'|'view_pricing'|'select_plan'|'signup_completed'|'lead_captured'|'paywall_seen'|'audio_played'|'cta_clicked'|'review_started'|'review_rated'|'review_completed'|'web_vital';
 type Config={token:string;host:string;platform:'web'|'android';environment:'production'|'test';locale:string;version:string};
 type Store=Pick<Storage,'getItem'|'setItem'|'removeItem'>;
 export function criarAnalytics(config:Config,store:Store,pedir:typeof fetch=fetch){
@@ -14,7 +14,7 @@ export function criarAnalytics(config:Config,store:Store,pedir:typeof fetch=fetc
  const choose=(value:'yes'|'no')=>{try{store.setItem(ANALYTICS_CHOICE,value);if(value==='no'){store.removeItem(ANALYTICS_ID);for(const c of requests)c.abort();requests.clear();}}catch{/* sem persistência, não coletar */}};
  async function capture(event:AnalyticsEvent,props:Record<string,unknown>={}){
   if(!configured()||choice()!=='yes'||count>=120)return false;
-  if(!['page_viewed','course_viewed','lesson_started','practice_completed','lesson_completed','checkout_started','checkout_returned','checkout_error','view_pricing','select_plan','signup_completed','lead_captured','paywall_seen','audio_played','cta_clicked','review_started','review_rated','review_completed'].includes(event))return false;
+  if(!['page_viewed','course_viewed','lesson_started','practice_completed','lesson_completed','checkout_started','checkout_returned','checkout_error','view_pricing','select_plan','signup_completed','lead_captured','paywall_seen','audio_played','cta_clicked','review_started','review_rated','review_completed','web_vital'].includes(event))return false;
   let id:string;try{id=store.getItem(ANALYTICS_ID)??'';if(!/^[a-f0-9-]{36}$/.test(id)){id=crypto.randomUUID();store.setItem(ANALYTICS_ID,id);}}catch{return false;}
   // Nunca aceitar URLs, texto livre, UIDs Firebase, respostas ou mensagens de erro.
   const properties:Record<string,unknown>={platform:config.platform,environment:config.environment,interface_language:typeof document==='undefined'?config.locale:document.documentElement.lang||config.locale,version:config.version,$process_person_profile:false,$geoip_disable:true};
@@ -28,6 +28,9 @@ export function criarAnalytics(config:Config,store:Store,pedir:typeof fetch=fetc
   if(typeof props.origin==='string'&&/^[a-z0-9-]{1,40}$/.test(props.origin))properties.origin=props.origin;
   // Botão clicado: só o identificador da lista fechada (src/config/ctas.ts), nunca o rótulo nem o href.
   if(typeof props.cta==='string'&&(CTAS as readonly string[]).includes(props.cta))properties.cta=props.cta as Cta;
+  if(typeof props.metric==='string'&&['LCP','INP','CLS'].includes(props.metric))properties.metric=props.metric;
+  if(typeof props.cwv_rating==='string'&&['good','needs-improvement','poor'].includes(props.cwv_rating))properties.cwv_rating=props.cwv_rating;
+  if(typeof props.value==='number'&&Number.isFinite(props.value)&&props.value>=0&&props.value<=600000)properties.value=props.value;
   const controller=new AbortController();requests.add(controller);count++;const timeout=setTimeout(()=>controller.abort(),5000);
   try{const r=await pedir(config.host+'/i/v0/e/',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:config.token,distinct_id:id,event,properties,timestamp:new Date().toISOString()}),signal:controller.signal});return r.ok;}catch{return false;}finally{clearTimeout(timeout);requests.delete(controller);}
  }

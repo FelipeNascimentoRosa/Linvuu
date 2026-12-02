@@ -23,8 +23,10 @@ import { LOCALE, localeLembrado, urlEm } from './i18n';
 import { carregarTraducoes } from './lib/content';
 import { ErroGeral } from './components/ErroGeral';
 import { iniciarCapturaDeErros } from './lib/erros';
+import { iniciarWebVitals } from './lib/webVitals';
 
 iniciarCapturaDeErros();
+if (import.meta.env.VITE_ALVO !== 'apk') iniciarWebVitals();
 
 // Quem já escolheu outro idioma na barra do topo volta a ele ao abrir um endereço sem prefixo (ex.: um link compartilhado).
 const lembrado = localeLembrado();
