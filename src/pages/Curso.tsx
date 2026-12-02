@@ -8,6 +8,7 @@ import { LOCALE, LOCALES, useT } from '../i18n';
 import { gratis } from '../config/planos';
 import { PerguntasCurso } from '../components/PerguntasCurso';
 import { CartaoRevisaoSite } from '../components/CartaoRevisaoSite';
+import { CursoRetomar } from '../components/CursoRetomar';
 import { CertificadoNivel } from '../components/CertificadoNivel';
 import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
 import { pontoDeRetomada, useDiasFeitos } from '../lib/retomar';
@@ -51,19 +52,7 @@ export default function Curso() {
   const livro = LIVROS.find((l) => l.capa === `/livros/${curso.id}-a1-a2-v1-600.webp`);
   const website = import.meta.env.VITE_ALVO !== 'apk' && !Capacitor.isNativePlatform();
   const materiais = website && LOCALE.codigo === 'pt-BR' ? materiaisDoCurso(curso.id, curso.nome, !!livroMeta(curso.id)) : [];
-  const retomar = ret && !inicio && (
-        <section className="curso-retomar" aria-label={t.cursoPagina.feitas(feitos.size, ret.total)}>
-          <Link to={destino(curso.id, feitos.size ? ret.dia : 1)} className="btn btn-primary" data-cta={feitos.size ? 'curso_continuar' : 'curso_comecar'}>
-            {feitos.size ? t.cursoPagina.continuar(ret.dia, ret.titulo) : t.cursoPagina.comecar}
-          </Link>
-          {feitos.size > 0 && (
-            <span className="curso-retomar-prog">
-              <span className="curso-retomar-barra" aria-hidden="true"><span style={{ width: `${Math.round((100 * feitos.size) / ret.total)}%` }} /></span>
-              {t.cursoPagina.feitas(feitos.size, ret.total)}
-            </span>
-          )}
-        </section>
-      );
+  const retomar = ret && !inicio && <CursoRetomar ret={ret} feitos={feitos} />;
 
   return (
     <div className={website ? 'pagina site-publico site-curso' : 'pagina'}>
