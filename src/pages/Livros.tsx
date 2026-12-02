@@ -87,7 +87,7 @@ export function LivrosIndice() {
         <p className="lead">{t.indiceLead(autoresTexto())}</p>
         {t.producao && <p>{t.producao}</p>}
       </header>
-      <section aria-labelledby="livros-pergunta"><h2 id="livros-pergunta">{t.paraQuemT}</h2><p>{t.paraQuem}</p><Autoria /></section>
+      {/* Os livros vêm antes da explicação de para quem são: antes, a primeira tela era só texto e os cartões ficavam abaixo da dobra. */}
       <ul className="lvr-grade">
         {livrosDoSite(LOCALE.codigo).map((m) => (
           <li key={m.id}>
@@ -99,6 +99,7 @@ export function LivrosIndice() {
           </li>
         ))}
       </ul>
+      <section aria-labelledby="livros-pergunta"><h2 id="livros-pergunta">{t.paraQuemT}</h2><p>{t.paraQuem}</p><Autoria /></section>
       <p className="lvr-rodape"><Link to="/sobre">{t.quemEscreve}</Link></p>
     </div>
   );
