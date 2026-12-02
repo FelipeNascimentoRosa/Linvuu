@@ -174,7 +174,9 @@ try {
   assert.equal(await english.locator('.br-resume, .br-hero .br-cta-linha, #br-aba-en').count(),0);
   assert.equal(await english.locator('.lv-nav').getByRole('link',{name:'Grammar',exact:true}).count(),0);
   assert.equal(await english.getByRole('link',{name:'Contact us',exact:true}).first().getAttribute('href'),'/contato');
-  assert.match(await english.locator('#avaliacoes .av-fonte').innerText(), /translated here/);
+  await english.locator('#avaliacoes').waitFor();
+  assert.equal(await english.locator('#avaliacoes .av-fonte').count(), 0, 'sem relatos importados da Udemy na vitrine do .com');
+  assert.equal(await english.locator('#avaliacoes a[data-cta="avaliacao_entrar"]').count(), 1, 'CTA próprio para avaliar no .com');
   await english.screenshot({path:'revisao-publica/desktop-global-home.png',fullPage:true});
   await english.goto('https://linvuu.com/cursos');
   await english.getByRole('heading',{name:'Language courses',exact:true}).waitFor();
