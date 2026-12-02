@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { matchPath } from 'react-router-dom';
+import { redirecionamentoDeDominio } from '../server/dominio.ts';
+import { ALFABETOS } from '../src/lib/materiais.ts';
+import { DUVIDAS, caminhoDuvida } from '../src/lib/duvidas.ts';
 import { aplicarMeta, carregarDadosMeta, metaDaRota } from '../src/lib/metaRota.ts';
 import { destinoSessao } from '../src/lib/destinoSessao.ts';
 import { LOCALES_POR_PERFIL, caminhoEm, comPerfil, perfilDoHost, urlAbsolutaEm } from '../src/i18n/locales.ts';
@@ -28,7 +32,10 @@ for (const [perfil, loc] of LOCALES_POR_PERFIL) comPerfil(perfil, () => {
       // Exceção de 13/11/2026: a sessão 1 é indexável exatamente onde o curso inteiro está explicado (e só ali está no sitemap).
       const noSitemap = (loc.codigo === 'en' ? SITEMAP_GLOBAL : SITEMAP_BR).includes(`${urlAbsolutaEm(loc.codigo, p)}</loc>`);
       if (n === 1) assert.equal(!m.semIndice, noSitemap, `sessão 1 indexável ⇔ no sitemap: ${p}`);
-      else assert.ok(m.semIndice, `sessão fora do índice: ${p}`);
+      else {
+        assert.ok(m.semIndice, `sessão fora do índice: ${p}`);
+        assert.ok(!noSitemap, `sessão 2+ fora do sitemap: ${p}`);
+      }
       assert.equal(m.caminho, p);
       assert.ok(!titulos.has(m.titulo!), `título único para cada sessão: ${p}`);
       titulos.add(m.titulo!);
@@ -145,6 +152,53 @@ for (const [perfil, loc] of LOCALES_POR_PERFIL) for (const c of d.cursos) comPer
   }
 });
 assert.ok(indexaveis > 0);
+
+// Expande as famílias concretas do App pelo catálogo, independentemente do XML.
+const padroesWeb = [...fs.readFileSync('src/App.tsx', 'utf8').matchAll(/<Route path="([^"]+)"/g)]
+  .map(([, p]) => p).filter(p => p !== '*' && p !== '/conta'); // fallback e rota exclusiva do APK
+const caminhos = new Set(padroesWeb.filter(p => !p.includes(':')));
+for (const c of d.cursos) {
+  for (const p of [`/curso/${c.id}`, `/curso/${c.id}/revisao`, `/gramatica/${c.id}`]) caminhos.add(p);
+  for (let n = 1; n <= d.indice[c.id].total; n++) caminhos.add(`/curso/${c.id}/dia/${n}`);
+}
+for (const [id, livro] of Object.entries(d.livros)) {
+  caminhos.add(`/livros/${id}`);
+  for (const n of Object.keys(livro.caps)) caminhos.add(`/livros/${id}/capitulo/${n}`);
+}
+for (const a of ALFABETOS) caminhos.add(`/materiais-gratuitos/${a.slug}`);
+for (const x of DUVIDAS) caminhos.add(caminhoDuvida(x));
+for (const p of padroesWeb) assert.ok([...caminhos].some(u => matchPath(p, u)), `família web sem inventário: ${p}`);
+for (const p of caminhos) assert.ok(padroesWeb.some(r => matchPath(r, p)), `caminho sem rota web: ${p}`);
+
+for (const [perfil, loc] of LOCALES_POR_PERFIL) comPerfil(perfil, () => {
+  const raiz = urlAbsolutaEm(loc.codigo, '/');
+  const host = new URL(raiz).hostname;
+  const esperado = [...caminhos].flatMap(p => {
+    if (redirecionamentoDeDominio(host, p, '')) return [];
+    const m = metaDaRota(p, d);
+    return m.status === 200 && !m.semIndice ? [urlAbsolutaEm(loc.codigo, p)] : [];
+  }).sort();
+  const publicado = urls.filter(u => new URL(u).hostname === host).sort();
+  assert.equal(publicado.length, perfil === 'br' ? 57 : 30, `${host}: tamanho do sitemap`);
+  assert.deepEqual(publicado, esperado, `${host}: rotas indexáveis e sitemap nos dois sentidos`);
+});
+console.log(`Inventário web: ${caminhos.size} caminhos por domínio; sitemaps com 57 (.com.br) e 30 (.com).`);
+
+comPerfil('global', () => {
+  const it = d.indice.it;
+  const grupos = it.grupos!;
+  const traducao = it.tr!.en;
+  const metade = Math.ceil(grupos.length / 2);
+  for (const [n, cursoNoindex, gramaticaNoindex] of [
+    [metade - 1, true, true], [metade, true, false], [grupos.length - 1, true, false], [grupos.length, false, false],
+  ] as const) {
+    const indice = { ...d.indice, it: { ...it, tr: { ...it.tr, en: { ...traducao, aulas: grupos.slice(0, n).map(g => g.aula) } } } };
+    const catalogo = { ...d, indice };
+    assert.equal(!!metaDaRota('/curso/it', catalogo).semIndice, cursoNoindex, `hub italiano com ${n} aulas traduzidas`);
+    assert.equal(!!metaDaRota('/gramatica/it', catalogo).semIndice, gramaticaNoindex, `gramática italiana com ${n} aulas traduzidas`);
+    assert.equal(!!metaDaRota('/curso/it/dia/1', catalogo).semIndice, cursoNoindex, `sessão 1 italiana com ${n} aulas traduzidas`);
+  }
+});
 for (const p of ['/curso/en', '/curso/en/dia/1', '/gramatica/en', '/desconhecida']) {
   const m = metaDaRota(p, null);
   assert.equal(m.status, 503, 'falha dos metadados não vira soft 404/200');

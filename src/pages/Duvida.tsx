@@ -1,8 +1,10 @@
+import { Capacitor } from '@capacitor/core';
 import { Link, useParams } from 'react-router-dom';
 import '../materiais.css';
 import { LOCALE } from '../i18n';
 import { usePageTitle } from '../lib/usePageTitle';
-import { duvidaPor, inicial, type TabelaDuvida } from '../lib/duvidas';
+import { acaoDaAulaDeDuvida, duvidaPor, inicial, type TabelaDuvida } from '../lib/duvidas';
+import { useUsuarioOpcional } from '../lib/AuthContext';
 import NaoEncontrada from './NaoEncontrada';
 
 // Página de dúvida (/gramatica/<idioma>/<slug>): uma pergunta, a resposta curta no topo, a regra, as tabelas, três
@@ -24,9 +26,12 @@ function Tabela({ t, lang }: { t: TabelaDuvida; lang: string }) {
 export default function Duvida() {
   const { id = '', slug = '' } = useParams();
   const x = duvidaPor(id, slug);
+  const usuario = useUsuarioOpcional();
   const foraDoIdioma = LOCALE.codigo !== 'pt-BR';
   usePageTitle(x?.titulo, x?.descricao, ['pt-BR'], foraDoIdioma || !x);
   if (!x) return <NaoEncontrada />;
+  const nativo = import.meta.env.VITE_ALVO === 'apk' || Capacitor.isNativePlatform();
+  const acao = acaoDaAulaDeDuvida(x, !!usuario, nativo);
   return (
     <div className="pagina mat">
       <nav className="mat-trilha" aria-label="Você está em">
@@ -81,7 +86,7 @@ export default function Duvida() {
           <p className="mat-p">Este tema é praticado na aula {x.aula.n} do curso de {x.nomeIdioma} («{x.aula.titulo}»), com áudio em cada frase e exercícios com correção. As 2 primeiras aulas do curso são grátis, sem cartão.</p>
           <p className="mat-acoes">
             <Link className="btn btn-ok" to={`/curso/${x.idioma}/dia/1`}>Começar pelas 2 aulas grátis</Link>
-            <Link className="btn btn-ghost" to={`/curso/${x.idioma}/dia/${x.aula.dia}`}>Ir para a aula {x.aula.n}</Link>
+            <Link className="btn btn-ghost" to={acao.caminho}>{acao.rotulo}</Link>
             <Link className="btn btn-ghost" to={`/gramatica/${x.idioma}`}>Gramática do {x.nomeIdioma}</Link>
           </p>
           {x.livro && <p className="mat-p"><Link to={x.livro.caminho}>{x.livro.rotulo}</Link></p>}

@@ -25,6 +25,22 @@ try {
       if (!p.endsWith('/dia/1')) assert.ok(html.includes('href="/assinatura"'), `sessões pagas encaminham para a oferta em ${p}`);
     }
   }
+  const { default: Duvida } = await vite.ssrLoadModule('/src/pages/Duvida.tsx');
+  const { DUVIDAS, caminhoDuvida, duvidaParaHtml, acaoDaAulaDeDuvida } = await vite.ssrLoadModule('/src/lib/duvidas.ts');
+  assert.deepEqual(DUVIDAS.map((x: { aula: { dia: number } }) => x.aula.dia).sort((a: number, b: number) => a - b), [9, 31, 117]);
+  for (const x of DUVIDAS) {
+    const origem = caminhoDuvida(x);
+    const sessao = `/curso/${x.idioma}/dia/${x.aula.dia}`;
+    for (const html of [duvidaParaHtml(x), render(origem, '/gramatica/:id/:slug', Duvida)]) {
+      assert.ok(/<a\b[^>]*\bhref="\/assinatura"[^>]*>Ver planos de assinatura<\/a>/.test(html), origem);
+      assert.ok(!html.includes(`href="${sessao}"`), origem);
+      assert.ok(html.includes(`href="/curso/${x.idioma}/dia/1"`), origem);
+    }
+    for (const [temConta, nativo] of [[true, false], [false, true]]) {
+      assert.deepEqual(acaoDaAulaDeDuvida(x, temConta, nativo), { caminho: sessao, rotulo: `Ir para a aula ${x.aula.n}` });
+    }
+  }
+  console.log('3 dúvidas: fallback e React público sem href pago; conta e APK conservam a sessão.');
   console.log('18 páginas React reais: cursos e trilhas preservam amostras e não expõem hrefs pagos para visitantes.');
 } finally {
   await vite.close();

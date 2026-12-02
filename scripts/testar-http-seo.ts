@@ -2,9 +2,18 @@ import assert from 'node:assert/strict';
 import { redirecionamentoDeDominio } from '../server/dominio.ts';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
-import { carregarDadosMeta, metaDaRota } from '../src/lib/metaRota.ts';
+import { alternativosDe, carregarDadosMeta, metaDaRota } from '../src/lib/metaRota.ts';
 import { indisponivelNoDominio } from '../src/lib/disponibilidadeDominio.ts';
 import { LOCALES_POR_PERFIL, caminhoEm, comPerfil, urlAbsolutaEm, type Perfil } from '../src/i18n/locales.ts';
+
+const entidades: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const decodificar = (text: string) => text.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (_, chave: string) =>
+  chave.startsWith('#') ? String.fromCodePoint(Number(chave.replace(/^#x/i, '0x').replace(/^#/, ''))) : entidades[chave.toLowerCase()]);
+const textoVisivel = (html: string) => decodificar(html.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
+const atributos = (tag: string) => Object.fromEntries(
+  [...tag.matchAll(/\s([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)]
+    .map(([, nome, aspasDuplas, aspasSimples]) => [nome.toLowerCase(), decodificar(aspasDuplas ?? aspasSimples)]),
+);
 
 const HOST: Record<Perfil, string> = { br: 'linvuu.com.br', global: 'linvuu.com' };
 
@@ -79,30 +88,82 @@ try {
     ['linvuu.com', '/en', 'https://linvuu.com/'], ['linvuu.com', '/en/cursos', 'https://linvuu.com/cursos'],
     ['www.linvuu.com', '/curso/ru', 'https://linvuu.com/curso/ru'], ['www.linvuu.com.br', '/cursos', 'https://linvuu.com.br/cursos'],
   ];
+  // Os 26 legados do relatório mais as variantes de assinatura. O destino esperado é explícito.
+  for (const [prefixo, caminhos] of [
+    ['en', ['', '/cadastro', '/curso/br', '/curso/de', '/curso/en', '/curso/es', '/curso/fr', '/curso/it', '/curso/ru', '/portugues', '/privacidade', '/termos', '/assinatura', '/assinatura?plano=anual']],
+    ['es', ['', '/cadastro', '/curso/br', '/curso/de', '/curso/de/dia/1', '/curso/en', '/curso/es', '/curso/fr', '/curso/it', '/curso/ru', '/curso/ru/dia/1', '/portugues', '/privacidade', '/termos']],
+  ] as const) {
+    for (const caminho of caminhos) {
+      const vaiAoCom = caminho === '/portugues' || caminho === '/curso/br' || (prefixo === 'en' && caminho !== '/curso/en');
+      const destino = caminho === '/portugues' ? '/curso/br' : caminho || '/';
+      regras.push(['linvuu.com.br', `/${prefixo}${caminho}`, `https://${vaiAoCom ? HOST.global : HOST.br}${destino}`]);
+    }
+  }
+  regras.push(
+    [HOST.global, '/curso/en', `https://${HOST.br}/curso/en`],
+    [HOST.br, '/en/curso/en?origem=legado', `https://${HOST.br}/curso/en?origem=legado`],
+    [HOST.global, '/livros/ru', `https://${HOST.br}/livros/ru`],
+    [HOST.global, '/materiais-gratuitos/alfabeto-russo', `https://${HOST.br}/materiais-gratuitos/alfabeto-russo`],
+    [HOST.global, '/gramatica/en/present-perfect', `https://${HOST.br}/gramatica/en/present-perfect`],
+  );
   for (const [host, p, destino] of regras) {
     const r = await get(host, p);
     assert.equal(r.status, 301, `${host}${p}`);
     assert.equal(r.headers.get('location'), destino, `${host}${p}`);
-    await r.arrayBuffer(); redirecionados++;
+    await r.arrayBuffer();
+    const url = new URL(destino);
+    const final = await get(url.hostname, url.pathname + url.search);
+    assert.equal(final.status, 200, `${host}${p}: destino final sem novo salto`);
+    await final.arrayBuffer();
+    redirecionados++;
   }
   // Um sitemap por dominio, so em /sitemap.xml: cada Host recebe o proprio e nenhum nome auxiliar existe.
+  const sitemapPorUrl = new Map<string, string[]>();
+  const origensPorUrl = new Map<string, Set<string>>();
   for (const host of ['linvuu.com', 'linvuu.com.br']) {
     const nome = 'sitemap.xml';
     const r = await get(host, `/${nome}`);
     assert.equal(r.status, 200, `${host}/${nome}`);
     assert.match(r.headers.get('content-type') ?? '', /application\/xml/);
     const sm = await r.text();
-    const locs = [...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map((x) => new URL(x[1]).hostname);
-    assert.ok(locs.length >= 10, `${host}: sitemap com ${locs.length} URLs`);
-    assert.ok(locs.every((h) => h === host), `${host}: sitemap so com URLs do proprio dominio`);
-    for (const [, alvo] of sm.matchAll(/<xhtml:link[^>]*href="([^"]+)"/g)) {
+    const mapas = [...sm.matchAll(/<url><loc>(.*?)<\/loc>([\s\S]*?)<\/url>/g)];
+    assert.equal(mapas.length, host === HOST.br ? 57 : 30, `${host}: tamanho do sitemap`);
+    const urls = new Set(mapas.map(([, url]) => url));
+    assert.equal(urls.size, mapas.length, `${host}: sitemap sem duplicatas`);
+    for (const [, alvo, anotacoes] of mapas) {
       const url = new URL(alvo);
-      assert.ok(['linvuu.com', 'linvuu.com.br'].includes(url.hostname));
-      const resposta = await get(url.hostname, url.pathname);
-      assert.equal(resposta.status, 200, `alternativa deve responder 200: ${alvo}`);
+      assert.equal(url.origin, `https://${host}`);
+      const resposta = await get(host, url.pathname);
+      assert.equal(resposta.status, 200, `${alvo}: URL indexável deve responder 200`);
       const html = await resposta.text();
-      assert.ok(!html.includes('name="robots" content="noindex"'), `alternativa indexável: ${alvo}`);
-      assert.ok(html.includes(`rel="canonical" href="${alvo}"`), `canonical da alternativa: ${alvo}`);
+      const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? '';
+      const metas = [...head.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => atributos(tag));
+      const diretrizes = metas.filter(x => /^(robots|googlebot)$/i.test(x.name)).map(x => x.content);
+      diretrizes.push(resposta.headers.get('x-robots-tag') ?? '');
+      assert.ok(diretrizes.every(x => !/\bnoindex\b/i.test(x)), `URL indexável: ${alvo}`);
+      const links = [...head.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => atributos(tag));
+      const canonicas = links.filter(x => x.rel?.toLowerCase().split(/\s+/).includes('canonical')).map(x => x.href);
+      assert.deepEqual(canonicas, [alvo], `${alvo}: canonical absoluto e único`);
+      const xml = [...anotacoes.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map(([, lang, href]) => `${lang}=${href}`).sort();
+      const servido = links.filter(x => x.rel === 'alternate' && 'hreflang' in x)
+        .map(x => `${x.hreflang}=${x.href}`).sort();
+      const perfil = host === HOST.br ? 'br' : 'global';
+      const esperado = comPerfil(perfil, () => alternativosDe(metaDaRota(url.pathname, d), url.origin, d))
+        .map(x => `${x.hreflang}=${x.href}`).sort();
+      assert.deepEqual(servido, esperado, `${alvo}: alternates somente onde há equivalência`);
+      assert.deepEqual(xml, servido, `${alvo}: hreflang XML e HTML`);
+      sitemapPorUrl.set(alvo, xml);
+      for (const [tag] of html.matchAll(/<a\b[^>]*>/gi)) {
+        const href = atributos(tag).href;
+        if (!href) continue;
+        const destino = new URL(href, alvo);
+        destino.hash = '';
+        destino.search = '';
+        if (destino.href === alvo || !urls.has(destino.href)) continue;
+        const origens = origensPorUrl.get(destino.href) ?? new Set<string>();
+        origens.add(alvo);
+        origensPorUrl.set(destino.href, origens);
+      }
     }
     for (const interno of ['/robots-global.txt', '/robots-global.txt.br', '/llms-global.txt', '/llms-global.txt.br', '/llms-full-global.txt', '/llms-full-global.txt.br', '/prerender/br/index.html', '/prerender/global/index.html', '/prerender/%67lobal/index.html', '/%73itemap.xml', '/%72obots.txt', '/%6clms.txt']) {
       assert.equal((await get(host, interno)).status, 404, `${host}: artefato auxiliar bloqueado ${interno}`);
@@ -114,6 +175,32 @@ try {
     const rb = await (await get(host, '/robots.txt')).text();
     const mapasDeclarados = [...rb.matchAll(/^Sitemap:\s*(\S+)/gim)].map((m) => m[1]);
     assert.deepEqual(mapasDeclarados, [`https://${host}/sitemap.xml`], `${host}: robots aponta apenas para o sitemap canônico`);
+  }
+  let exclusivos = 0;
+  let membrosDosPares = 0;
+  for (const [url, alternates] of sitemapPorUrl) {
+    assert.ok((origensPorUrl.get(url)?.size ?? 0) >= 3, `${url}: mínimo de 3 páginas de origem no mesmo domínio`);
+    if (!alternates.length) { exclusivos++; continue; }
+    membrosDosPares++;
+    const cluster = new Map(alternates.map(a => [a.slice(0, a.indexOf('=')), a.slice(a.indexOf('=') + 1)]));
+    assert.equal(alternates.length, 3, `${url}: pt-BR, en e x-default`);
+    assert.equal(cluster.get('x-default'), cluster.get('en'), `${url}: x-default internacional`);
+    for (const idioma of ['pt-BR', 'en']) {
+      const destino = cluster.get(idioma);
+      assert.ok(destino, `${url}: falta ${idioma}`);
+      const host = idioma === 'pt-BR' ? HOST.br : HOST.global;
+      assert.equal(destino, `https://${host}${new URL(url).pathname}`, `${url}: equivalente real em ${idioma}`);
+      assert.deepEqual(sitemapPorUrl.get(destino), alternates, `${url}: cluster recíproco para ${destino}`);
+    }
+  }
+  assert.equal(membrosDosPares, 48, '24 pares reais de hreflang');
+  assert.equal(exclusivos, 39, '39 URLs exclusivas sem alternates');
+  console.log('Sitemaps HTTP: 87 canônicas, 24 pares recíprocos, 39 exclusivas e ≥ 3 origens por URL.');
+  for (const [idioma, slug, dia] of [['de', 'der-die-das', 9], ['es', 'falsos-amigos', 31], ['en', 'present-perfect', 117]] as const) {
+    const p = `/gramatica/${idioma}/${slug}`;
+    const html = await (await get(HOST.br, p)).text();
+    assert.ok(/<a\b[^>]*\bhref="\/assinatura"[^>]*>Ver planos de assinatura<\/a>/.test(html), `${p}: CTA público no HTML servido`);
+    assert.ok(!html.includes(`href="/curso/${idioma}/dia/${dia}"`), `${p}: sem href pago no HTML servido`);
   }
   // llms.txt: cada domínio entrega o seu e só lista URLs do próprio domínio
   for (const [host, outro] of [['linvuu.com', 'linvuu.com.br'], ['linvuu.com.br', 'linvuu.com']]) {
@@ -162,16 +249,21 @@ try {
     }
     assert.ok(contagem[perfil].Product >= 2 && contagem[perfil].Article >= 8 && contagem[perfil].ItemList >= 3, `${host}: Product/Article/ItemList presentes`);
   }
-  // FAQ da home com as condições comerciais: de 8 a 10 perguntas, todas também no FAQPage do JSON-LD, com os valores do domínio.
-  for (const [host, minimo, esperado] of [['linvuu.com.br', 10, ['R$ 598,80', 'R$ 49,90', 'R$ 500', 'R$ 59,90', 'R$ 179', 'FUNDADORES', 'R$ 29,95', '7 dias']], ['linvuu.com', 9, ['US$149.00', 'US$19.99', '7 days']]] as const) {
+  // FAQ da home com as condições comerciais: contagem, texto e ordem idênticos ao FAQPage, com os valores do domínio.
+  for (const [host, total, esperado] of [['linvuu.com.br', 10, ['R$ 598,80', 'R$ 49,90', 'R$ 500', 'R$ 59,90', 'R$ 179', 'FUNDADORES', 'R$ 29,95', '7 dias']], ['linvuu.com', 9, ['US$149.00', 'US$19.99', '7 days']]] as const) {
     const home = await (await get(host, '/')).text();
-    const faq = home.slice(home.indexOf('id="faq"'));
-    const detalhes = (faq.match(/<details/g) ?? []).length;
-    assert.ok(detalhes >= 8 && detalhes <= minimo, `${host}: FAQ com ${detalhes} perguntas (esperado 8 a ${minimo})`);
+    const faq = home.match(/<section\b[^>]*\bid="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+    const visiveis = [...faq.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
+      .map(([, pergunta, resposta]) => [textoVisivel(pergunta), textoVisivel(resposta)]);
+    assert.equal(visiveis.length, total, `${host}: contagem do FAQ visível`);
     for (const v of esperado) assert.ok(faq.includes(v), `${host}: o FAQ cita ${v}`);
     const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).flat();
-    const perguntas = ld.find((n) => n['@type'] === 'FAQPage')?.mainEntity ?? [];
-    assert.equal(perguntas.length, detalhes, `${host}: FAQPage com a mesma contagem do FAQ visível`);
+    const faqs = ld.filter(n => n['@type'] === 'FAQPage');
+    assert.equal(faqs.length, 1, `${host}: um FAQPage na home`);
+    const estruturadas = faqs[0].mainEntity.map((p: { name: string; acceptedAnswer: { text: string } }) =>
+      [textoVisivel(p.name), textoVisivel(p.acceptedAnswer.text)]);
+    assert.deepEqual(estruturadas, visiveis, `${host}: texto e ordem do FAQPage iguais ao FAQ visível`);
+    console.log(`${host}: ${total}/${total} pares de pergunta e resposta na ordem do HTML servido.`);
   }
   // Home no HTML servido (auditoria de 01/12/2026): nomes nativos preenchidos nos seis cards, nenhum passo do diagnóstico gravado
   // no pré-render e nenhum link de aulas de russo ao vivo na seção do comparativo (o idioma inicial da home não é o russo).

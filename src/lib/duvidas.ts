@@ -12,6 +12,8 @@
 // são texto novo, escrito a partir desses tópicos. Este módulo NÃO importa content/gramatica: importar o arquivo
 // levaria a gramática paga inteira para o JavaScript público.
 
+import { destinoSessao } from './destinoSessao';
+
 export type IdiomaDuvida = 'es' | 'en' | 'de';
 
 export interface TabelaDuvida {
@@ -266,6 +268,10 @@ export const DUVIDAS: Duvida[] = [
 export const caminhoDuvida = (x: Pick<Duvida, 'idioma' | 'slug'>) => `/gramatica/${x.idioma}/${x.slug}`;
 export const duvidaPor = (idioma: string, slug: string) => DUVIDAS.find((x) => x.idioma === idioma && x.slug === slug);
 export const duvidasDoIdioma = (idioma: string) => DUVIDAS.filter((x) => x.idioma === idioma);
+export function acaoDaAulaDeDuvida(x: Duvida, temConta = false, nativo = false) {
+  const caminho = destinoSessao(x.idioma, x.aula.dia, temConta, nativo);
+  return { caminho, rotulo: caminho === '/assinatura' ? 'Ver planos de assinatura' : `Ir para a aula ${x.aula.n}` };
+}
 /** Contagem de palavras da resposta curta (a regra do formato: até 60). */
 export const palavras = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 /** Primeira letra maiúscula: os trechos-fonte às vezes começam no meio de uma frase («em português…»). */
@@ -275,6 +281,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 /** HTML simples da página, para o resumo do servidor (quem não executa JavaScript), quando não há pré-renderização. */
 export function duvidaParaHtml(x: Duvida): string {
+  const acao = acaoDaAulaDeDuvida(x);
   const celula = (t: TabelaDuvida, i: number, v: string) => (t.naLingua.includes(i) ? `<td lang="${x.lang}">${esc(v)}</td>` : `<td>${esc(v)}</td>`);
   return `<p><strong>${esc(x.resposta)}</strong></p>`
     + `<h2>A regra</h2>${x.regra.map((r) => `<p>${esc(inicial(r.texto))}</p>`).join('')}`
@@ -282,5 +289,5 @@ export function duvidaParaHtml(x: Duvida): string {
     + `<h2>Exemplos</h2><ul>${x.exemplos.map((e) => `<li><span lang="${x.lang}">${esc(e.alvo)}</span> — ${esc(e.pt)}</li>`).join('')}</ul>`
     + `<h2>O erro típico de quem fala português</h2><ul>${x.erros.map((e) => `<li>✗ <span lang="${x.lang}">${esc(e.errado)}</span> → ✓ <span lang="${x.lang}">${esc(e.certo)}</span>. ${esc(e.motivo)}</li>`).join('')}</ul>`
     + `<h2>Perguntas frequentes</h2>${x.perguntas.map((q) => `<h3>${esc(q.p)}</h3><p>${esc(q.r)}</p>`).join('')}`
-    + `<p><a href="/curso/${x.idioma}/dia/${x.aula.dia}">Praticar na aula ${x.aula.n} do curso de ${esc(x.nomeIdioma)}</a> · <a href="/curso/${x.idioma}/dia/1">Começar pelas 2 aulas grátis</a> · <a href="/gramatica/${x.idioma}">Gramática do ${esc(x.nomeIdioma)}</a>${x.livro ? ` · <a href="${x.livro.caminho}">${esc(x.livro.rotulo)}</a>` : ''}</p>`;
+    + `<p><a href="${acao.caminho}">${esc(acao.rotulo)}</a> · <a href="/curso/${x.idioma}/dia/1">Começar pelas 2 aulas grátis</a> · <a href="/gramatica/${x.idioma}">Gramática do ${esc(x.nomeIdioma)}</a>${x.livro ? ` · <a href="${x.livro.caminho}">${esc(x.livro.rotulo)}</a>` : ''}</p>`;
 }
