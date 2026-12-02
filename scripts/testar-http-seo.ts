@@ -10,6 +10,11 @@ const HOST: Record<Perfil, string> = { br: 'linvuu.com.br', global: 'linvuu.com'
 
 // Servidor local sem credenciais de produção. Somente GET de páginas, nunca pagamento ou gravação.
 const port = '3937';
+const stagingPort = '3938';
+const staging = spawn(process.execPath, ['--import', 'tsx', 'server.ts'], {
+  env: { ...process.env, NODE_ENV: 'production', PORT: stagingPort, VERCEL_TARGET_ENV: 'staging' },
+  stdio: 'ignore',
+});
 const origin = `http://127.0.0.1:${port}`;
 const child = spawn(process.execPath, ['--import', 'tsx', 'server.ts'], {
   env: { ...process.env, NODE_ENV: 'production', PORT: port }, stdio: ['ignore', 'ignore', 'pipe'],
@@ -42,13 +47,42 @@ try {
     }
   });
   // fetch() ignora o cabeçalho Host; http.request o envia de verdade (é ele que escolhe o domínio no servidor).
-  const get = (host: string, p: string) => new Promise<{ status: number; headers: { get: (k: string) => string | null }; text: () => Promise<string>; arrayBuffer: () => Promise<void> }>((resolve, reject) => {
-    http.get({ host: '127.0.0.1', port: Number(port), path: p, headers: { host } }, (res) => {
+  const get = (host: string, p: string, porta = port) => new Promise<{ status: number; headers: { get: (k: string) => string | null }; text: () => Promise<string>; arrayBuffer: () => Promise<void> }>((resolve, reject) => {
+    http.get({ host: '127.0.0.1', port: Number(porta), path: p, headers: { host, 'x-forwarded-proto': 'https' } }, (res) => {
       const partes: Buffer[] = [];
       res.on('data', (b) => partes.push(b));
       res.on('end', () => resolve({ status: res.statusCode ?? 0, headers: { get: (k) => { const v = res.headers[k.toLowerCase()]; return Array.isArray(v) ? v.join(', ') : v ?? null; } }, text: async () => Buffer.concat(partes).toString('utf8'), arrayBuffer: async () => undefined }));
     }).on('error', reject);
   });
+  for (const [host, porta] of [['lote1a-test.vercel.app', port], ['staging.linvuu.example', stagingPort]]) {
+    let disponivel = false;
+    for (let tentativa = 0; tentativa < 100; tentativa++) {
+      try { if ((await get(host, '/healthz', porta)).status === 200) { disponivel = true; break; } } catch { /* servidor iniciando */ }
+      await new Promise(r => setTimeout(r, 100));
+    }
+    assert.ok(disponivel, `preview disponível: ${host}`);
+    for (const [p, status] of [['/', 200], ['/assinatura', 200], ['/nao-existe-auditoria', 404]] as const) {
+      const r = await get(host, p, porta);
+      assert.equal(r.status, status, `${host}${p}`);
+      assert.equal(r.headers.get('x-robots-tag'), 'noindex, nofollow');
+      const html = await r.text();
+      assert.deepEqual([...html.matchAll(/<meta name="robots" content="([^"]+)"/g)].map(m => m[1]), ['noindex, nofollow'], `${host}${p}`);
+    }
+    const api = await get(host, '/api/meta?p=/assinatura', porta);
+    assert.equal(api.status, 200);
+    assert.equal(api.headers.get('x-robots-tag'), 'noindex, nofollow');
+    assert.equal(api.headers.get('cache-control'), 'no-store');
+    const { noindex, nofollow } = JSON.parse(await api.text());
+    assert.deepEqual([noindex, nofollow], [true, true]);
+  }
+  for (const host of Object.values(HOST)) {
+    const assinatura = await get(host, '/assinatura?plano=anual');
+    assert.equal(assinatura.status, 200, host);
+    assert.deepEqual([...((await assinatura.text()).matchAll(/<link rel="canonical" href="([^"]+)"/g))].map(m => m[1]), [`https://${host}/assinatura`]);
+    const ausente = await get(host, '/nao-existe-auditoria');
+    assert.equal(ausente.status, 404, host);
+    assert.match(await ausente.text(), /<main data-prerender><h1>[^<]+<\/h1>/, `${host}: 404 legível sem JavaScript`);
+  }
   let cursor = 0;
   await Promise.all(Array.from({ length: 8 }, async () => {
     while (cursor < alvos.length) {
@@ -77,33 +111,83 @@ try {
   // Estrutura antiga e variantes de host: redirecionamento permanente e sem cadeia
   const regras: [string, string, string][] = [
     ['linvuu.com', '/en', 'https://linvuu.com/'], ['linvuu.com', '/en/cursos', 'https://linvuu.com/cursos'],
+    ['www.linvuu.com.br', '/en/assinatura/?plano=anual', 'https://linvuu.com/assinatura?plano=anual'],
+    ['linvuu.com.br', '/en/curso/en', 'https://linvuu.com.br/curso/en'],
+    ['www.linvuu.com', '/cursos/?utm_source=auditoria', 'https://linvuu.com/cursos?utm_source=auditoria'],
+    ['www.linvuu.com.br', '/cursos/?utm_source=auditoria', 'https://linvuu.com.br/cursos?utm_source=auditoria'],
     ['www.linvuu.com', '/curso/ru', 'https://linvuu.com/curso/ru'], ['www.linvuu.com.br', '/cursos', 'https://linvuu.com.br/cursos'],
   ];
   for (const [host, p, destino] of regras) {
     const r = await get(host, p);
     assert.equal(r.status, 301, `${host}${p}`);
     assert.equal(r.headers.get('location'), destino, `${host}${p}`);
-    await r.arrayBuffer(); redirecionados++;
+    const url = new URL(destino);
+    const final = await get(url.hostname, url.pathname + url.search);
+    assert.equal(final.status, 200, destino);
+    await final.arrayBuffer();
+    redirecionados++;
   }
   // Um sitemap por dominio, so em /sitemap.xml: cada Host recebe o proprio e nenhum nome auxiliar existe.
+  const clusters = new Map<string, Map<string, string>>();
   for (const host of ['linvuu.com', 'linvuu.com.br']) {
     const nome = 'sitemap.xml';
     const r = await get(host, `/${nome}`);
     assert.equal(r.status, 200, `${host}/${nome}`);
     assert.match(r.headers.get('content-type') ?? '', /application\/xml/);
     const sm = await r.text();
-    const locs = [...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map((x) => new URL(x[1]).hostname);
-    assert.ok(locs.length >= 10, `${host}: sitemap com ${locs.length} URLs`);
-    assert.ok(locs.every((h) => h === host), `${host}: sitemap so com URLs do proprio dominio`);
-    for (const [, alvo] of sm.matchAll(/<xhtml:link[^>]*href="([^"]+)"/g)) {
-      const url = new URL(alvo);
-      assert.ok(['linvuu.com', 'linvuu.com.br'].includes(url.hostname));
-      const resposta = await get(url.hostname, url.pathname);
-      assert.equal(resposta.status, 200, `alternativa deve responder 200: ${alvo}`);
+    const urls = new Map<string, Map<string, string>>();
+    const entradas = new Map<string, Set<string>>();
+    const links = new Map<string, Set<string>>();
+    for (const [, bloco] of sm.matchAll(/<url>(.*?)<\/url>/gs)) {
+      const loc = bloco.match(/<loc>([^<]+)<\/loc>/)?.[1];
+      assert.ok(loc, host);
+      const url = new URL(loc);
+      assert.equal(url.origin, `https://${host}`);
+      assert.ok(!urls.has(loc), `URL duplicada: ${loc}`);
+      const xml = new Map([...bloco.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(m => [m[1], m[2]]));
+      urls.set(loc, xml);
+      const resposta = await get(host, url.pathname);
+      assert.equal(resposta.status, 200, `sitemap deve responder 200 direto: ${loc}`);
+      assert.match(resposta.headers.get('strict-transport-security') ?? '', /max-age=31536000/i, loc);
+      assert.doesNotMatch(resposta.headers.get('x-robots-tag') ?? '', /noindex/i, loc);
       const html = await resposta.text();
-      assert.ok(!html.includes('name="robots" content="noindex"'), `alternativa indexável: ${alvo}`);
-      assert.ok(html.includes(`rel="canonical" href="${alvo}"`), `canonical da alternativa: ${alvo}`);
+      assert.doesNotMatch(html, /<meta name="robots"[^>]*noindex/i, loc);
+      assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m => m[1]), [loc]);
+      const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
+      assert.equal(alternates.length, xml.size, loc);
+      assert.deepEqual(new Map(alternates.map(m => [m[1], m[2]])), xml, loc);
+      assert.doesNotMatch(html, /\b(?:src|srcset|poster)=["']http:\/\/|<link\b[^>]*rel=["'](?:stylesheet|preload|modulepreload)["'][^>]*href=["']http:\/\//i, loc);
+      links.set(loc, new Set([...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => {
+        const destino = URL.parse(m[1], loc);
+        return destino ? destino.origin + destino.pathname : '';
+      })));
+      entradas.set(loc, new Set());
     }
+    assert.equal(urls.size, host.endsWith('.br') ? 57 : 30, host);
+    let pares = 0;
+    for (const [loc, xml] of urls) {
+      if (xml.size) {
+        pares++;
+        const idioma = host.endsWith('.br') ? 'pt-BR' : 'en';
+        const outro = xml.get(idioma === 'en' ? 'pt-BR' : 'en');
+        assert.equal(xml.size, 3, loc);
+        assert.equal(xml.get(idioma), loc, loc);
+        assert.equal(xml.get('x-default'), xml.get('en'), loc);
+        assert.ok(outro, loc);
+        const url = new URL(outro);
+        assert.equal(url.origin, host.endsWith('.br') ? 'https://linvuu.com' : 'https://linvuu.com.br', loc);
+        clusters.set(loc, xml);
+      }
+      for (const destino of links.get(loc)!) {
+        if (destino !== loc) entradas.get(destino)?.add(loc);
+      }
+    }
+    assert.equal(pares, 24, host);
+    const alvosEntrada = host.endsWith('.br') ? ['/russo-online'] : ['/russo-online', '/livros/br/capitulo/2'];
+    for (const alvo of alvosEntrada) {
+      assert.ok((entradas.get(`https://${host}${alvo}`)?.size ?? 0) >= 3, `${host}${alvo}: três origens distintas no sitemap`);
+    }
+    console.log(`${host}: ${urls.size} URLs 200 diretas com canonical e HSTS, ${pares} equivalentes, ${urls.size - pares} exclusivas; links de entrada verificados`);
     for (const interno of ['/robots-global.txt', '/robots-global.txt.br', '/llms-global.txt', '/llms-global.txt.br', '/llms-full-global.txt', '/llms-full-global.txt.br', '/prerender/br/index.html', '/prerender/global/index.html', '/prerender/%67lobal/index.html', '/%73itemap.xml', '/%72obots.txt', '/%6clms.txt']) {
       assert.equal((await get(host, interno)).status, 404, `${host}: artefato auxiliar bloqueado ${interno}`);
     }
@@ -115,14 +199,21 @@ try {
     for (const rota of ['/entrar', '/cadastro']) {
       assert.ok(!rb.split(/\r?\n/).includes(`Disallow: ${rota}`), `${host}: Googlebot pode ler o noindex de ${rota}`);
       assert.ok(!sm.includes(`<loc>https://${host}${rota}`), `${host}: autenticação fora do sitemap`);
-      for (const sufixo of ['', '?proximo=/gramatica/fr']) {
+      for (const sufixo of ['', ...['/gramatica/fr', '/gramatica/es', '/livros'].map(alvo => '?proximo=' + encodeURIComponent(alvo))]) {
         const resposta = await get(host, rota + sufixo);
         assert.equal(resposta.status, 200, `${host}${rota}${sufixo}: autenticação disponível`);
-        assert.match(await resposta.text(), /<meta name="robots" content="noindex"/, `${host}${rota}${sufixo}: noindex no HTML servido`);
+        const html = await resposta.text();
+        assert.ok(html.includes(`rel="canonical" href="https://${host}${rota}"`), `${host}${rota}${sufixo}: canonical local sem parâmetro`);
+        assert.match(html, /<meta name="robots" content="noindex"/, `${host}${rota}${sufixo}: noindex no HTML servido`);
       }
     }
     const mapasDeclarados = [...rb.matchAll(/^Sitemap:\s*(\S+)/gim)].map((m) => m[1]);
     assert.deepEqual(mapasDeclarados, [`https://${host}/sitemap.xml`], `${host}: robots aponta apenas para o sitemap canônico`);
+  }
+  for (const [loc, cluster] of clusters) {
+    for (const destino of new Set(cluster.values())) {
+      assert.deepEqual(clusters.get(destino), cluster, `${loc}: cluster completo e recíproco em ${destino}`);
+    }
   }
   // llms.txt: cada domínio entrega o seu e só lista URLs do próprio domínio
   for (const [host, outro] of [['linvuu.com', 'linvuu.com.br'], ['linvuu.com.br', 'linvuu.com']]) {
@@ -198,4 +289,5 @@ try {
   console.log(JSON.stringify({ paginasHttp: verificados, redirecionados, aliases: 2, schemaPorDominio: contagem, resultado: 'conforme' }));
 } finally {
   child.kill();
+  staging.kill();
 }

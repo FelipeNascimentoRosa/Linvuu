@@ -1,3 +1,4 @@
+import { NOME_LEGAL_LINVUU } from '../config/site';
 import { BotaoPreferencias } from './AnalyticsConsent';
 import { Link } from 'react-router-dom';
 import { CURSOS_ATIVOS, cursoComExplicacaoNoSite } from '../lib/content';
@@ -52,7 +53,7 @@ export function Footer({ semNovidades = false }: { semNovidades?: boolean }) {
         <span className="lv-foot-legal"><Link to="/termos">{t.rodape.termos}</Link><Link to="/privacidade">{t.rodape.privacidade}</Link><Link to="/excluir-conta">{({'pt-BR':'Excluir conta',en:'Delete account'} as const)[LOCALE.codigo]}</Link><BotaoPreferencias /></span>
         <a href={`mailto:${emailOficial()}`}>{emailOficial()}</a>
         {/* Identificação legal da empresa (nome registado e CNPJ): factual, não se traduz. */}
-        <span className="lv-foot-cnpj">Linvuu · Felipe Nascimento Rosa · CNPJ 38.800.654/0001-72 · São José dos Campos/SP</span>
+        <span className="lv-foot-cnpj">Linvuu · {NOME_LEGAL_LINVUU} · CNPJ 38.800.654/0001-72 · São José dos Campos/SP</span>
       </div>
     </footer>
   );

@@ -1,13 +1,11 @@
-import { perguntasHome } from './perguntasHome.ts';
-import { perguntasComerciais } from './perguntasComerciais.ts';
-import { homeText } from '../i18n/home.ts';
+import { perguntasDaHome } from './perguntasHome.ts';
+import { perguntasDaAssinatura } from './perguntasAssinatura.ts';
 import { gerarPerguntasCurso } from './perguntasCurso.ts';
-import type { Article, Graph, ItemList, Offer, Thing, WithContext, Person, MerchantReturnPolicy } from 'schema-dts';
+import type { Article, FAQPage, Graph, ItemList, Offer, Product, PropertyValue, Thing, WithContext, Person, MerchantReturnPolicy } from 'schema-dts';
 import { AUTHOR_ID, ORGANIZATION_ID, grafoInstitucional } from './seo/schema-graph.ts';
 // Título, descrição e endereço de cada rota, para o servidor entregar o HTML já com as metatags certas
 // (o WhatsApp, o Facebook e outros robôs não executam JavaScript; sem isto, todo link mostraria o texto da página inicial).
 // Vale para os dois idiomas do site: português (.com.br) e inglês (.com).
-import { aprovadasPorDominio, trechoSchema } from '../config/avaliacoes.ts';
 import { REDES } from '../config/social.ts';
 import { COMECAR } from './comecar.ts';
 import { HOME_BR, HOME_EN, vitrineDo, type Vitrine } from '../config/oferta-publica.ts';
@@ -248,7 +246,7 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
   const ORG_ID = orgId(SITE);
   const tx = TX[loc.codigo];
   const ex = loc.explicacao;
-  if (p === '/') return { status: 200, caminho: '/', semMarca: true, ...HOME[loc.codigo], jsonld: [organizacao(SITE), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Linvuu', url: SITE, inLanguage: loc.codigo }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [...perguntasHome.map(([pergunta, resposta]) => [homeText(pergunta, loc.codigo), homeText(resposta, loc.codigo)]), ...perguntasComerciais(loc.codigo)].map(([pergunta, resposta]) => ({ '@type': 'Question', name: pergunta, acceptedAnswer: { '@type': 'Answer', text: resposta } })) }] };
+  if (p === '/') return { status: 200, caminho: '/', semMarca: true, ...HOME[loc.codigo], jsonld: [organizacao(SITE), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Linvuu', url: SITE, inLanguage: loc.codigo }, faqSchema(perguntasDaHome(loc.codigo))] };
   // Livros: só em português (nos outros idiomas a página existe, mas não entra na busca).
   // /sobre existe nos dois idiomas desde 09/11/2026 — texto em src/lib/sobre.ts, indexável em pt-BR e em inglês.
   const livroBase = { em: ['pt-BR'] as Locale['codigo'][], semIndice: loc.codigo !== 'pt-BR' ? true : undefined };
@@ -301,9 +299,9 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
     const url = `${SITE}/livros/${l.id}`;
     const caps = Object.values(d?.livros[l.id]?.caps ?? {}).sort((a, b) => a.n - b.n);
     return { status: 200, caminho: p, titulo: tituloLivro(l), descricao: l.descricao, ...livroDominio, jsonld: [
-      { '@context': 'https://schema.org', '@type': 'Book', '@id': `${url}#livro`, name: tituloLivro(l), url, inLanguage: loc.codigo, about: l.nome, image: `${SITE}/livros/${l.id}-a1-a2-v1-900.webp`, educationalLevel: 'A1–A2 (CEFR)', author: AUTORES.map((a) => ({ '@type': 'Person', '@id': a.id === 'felipe' ? AUTHOR_ID : `${SITE}/sobre#${a.id}`, name: a.nome, url: `${SITE}/sobre#${a.id}` })), publisher: { '@id': ORG_ID }, description: l.descricao, hasPart: caps.map((c) => ({ '@type': 'Chapter', name: `${ls.cap} ${c.n}: ${c.titulo}`, position: c.n, url: `${url}/capitulo/${c.n}`, isAccessibleForFree: true })) },
+      { '@context': 'https://schema.org', '@type': 'Book', '@id': `${url}#livro`, name: tituloLivro(l), url, inLanguage: loc.codigo, bookFormat: 'https://schema.org/EBook', about: l.nome, image: `${SITE}/livros/${l.id}-a1-a2-v1-900.webp`, educationalLevel: 'A1–A2 (CEFR)', author: AUTORES.map((a) => ({ '@type': 'Person', '@id': a.id === 'felipe' ? AUTHOR_ID : `${SITE}/sobre#${a.id}`, name: a.nome, url: `${SITE}/sobre#${a.id}` })), publisher: { '@id': ORG_ID }, description: l.descricao, hasPart: caps.map((c) => ({ '@type': 'Chapter', name: `${ls.cap} ${c.n}: ${c.titulo}`, position: c.n, url: `${url}/capitulo/${c.n}`, isAccessibleForFree: true })) },
       // Product: o livro completo vem com o plano pago (os capítulos 1 e 2 são grátis, já no Book/Chapter). Ofertas = as do plano, na moeda do domínio.
-      { '@context': 'https://schema.org', '@type': 'Product', '@id': `${url}#produto`, name: tituloLivro(l), description: l.descricao, url, image: `${SITE}/livros/${l.id}-a1-a2-v1-900.webp`, brand: { '@type': 'Brand', name: 'Linvuu' }, category: loc.codigo === 'en' ? 'Language learning book' : 'Livro de idiomas', offers: ofertasAssinatura(loc.codigo === 'en', SITE) },
+      { '@context': 'https://schema.org', '@type': 'Product', '@id': `${url}#produto`, name: tituloLivro(l), description: l.descricao, url, image: `${SITE}/livros/${l.id}-a1-a2-v1-900.webp`, brand: { '@type': 'Brand', name: 'Linvuu' }, category: loc.codigo === 'en' ? 'Language learning book' : 'Livro de idiomas', additionalProperty: acessoDigital(loc.codigo === 'en'), offers: ofertasAssinatura(loc.codigo === 'en', SITE) } satisfies WithContext<Product>,
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: ls.livros, item: `${SITE}/livros` }, { '@type': 'ListItem', position: 2, name: l.nome, item: url }] },
     ] };
   }
@@ -345,10 +343,8 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
     if (p === '/assinatura') {
       const en = loc.codigo === 'en';
       jsonld.push(
-        { '@context': 'https://schema.org', '@type': 'Product', name: en ? 'Linvuu Subscription' : 'Assinatura Linvuu', description: fixas[p].descricao, image: `${SITE}/brand/linvuu-logo.png`, brand: { '@type': 'Brand', name: 'Linvuu' }, ...trechoSchema(aprovadasPorDominio[en ? 'global' : 'br']), offers: ofertasAssinatura(en, SITE) },
-        { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: en
-          ? [{ '@type': 'Question', name: 'Can I try it without a card?', acceptedAnswer: { '@type': 'Answer', text: 'The first two lessons of every course are free, with no card required.' } }, { '@type': 'Question', name: 'What currency are the prices in?', acceptedAnswer: { '@type': 'Answer', text: 'US dollars: US$19.99 a month or US$149 for 12 months, paid by card.' } }]
-          : [{ '@type': 'Question', name: 'Posso experimentar sem cartão?', acceptedAnswer: { '@type': 'Answer', text: 'As duas primeiras aulas de cada curso são gratuitas, sem cartão.' } }, { '@type': 'Question', name: 'Como funcionam o Pix e o parcelamento?', acceptedAnswer: { '@type': 'Answer', text: `Você pode pagar o plano anual em até 12× de ${PRECO_ANUAL_MES} (${PRECO_ANUAL}) no cartão ou à vista no Pix por ${PRECO_ANUAL_PIX}.` } }] },
+        { '@context': 'https://schema.org', '@type': 'Product', '@id': `${SITE}/assinatura#produto`, name: en ? 'Linvuu Subscription' : 'Assinatura Linvuu', description: fixas[p].descricao, url: `${SITE}/assinatura`, image: `${SITE}/brand/linvuu-logo.png`, brand: { '@type': 'Brand', name: 'Linvuu' }, additionalProperty: acessoDigital(en), offers: ofertasAssinatura(en, SITE) } satisfies WithContext<Product>,
+        faqSchema(perguntasDaAssinatura(loc.codigo).itens.map(({ pergunta, resposta, comEmail }) => [pergunta, comEmail ? `${resposta} ${emailOficial()}.` : resposta])),
       );
     }
     if (p === '/russo-online') {
@@ -385,7 +381,7 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
           teaches: c.id === 'br' ? 'Brazilian Portuguese' : c.nome, educationalLevel: 'A1–B1 (CEFR)', isAccessibleForFree: false,
           ...(aulas ? { coursePrerequisites: 'None', timeRequired: `PT${aulas * 2}H` } : {}),
           provider: { '@type': 'EducationalOrganization', '@id': ORG_ID, name: 'Linvuu', url: SITE, logo: `${SITE}/brand/linvuu-logo.png` },
-          offers: [{ '@type': 'Offer', category: 'Subscription', price: (loc.codigo === 'en' ? CENTAVOS_USD.mensal : CENTAVOS.mensal) / 100, priceCurrency: loc.codigo === 'en' ? 'USD' : 'BRL', availability: 'https://schema.org/InStock', url: `${urlAbsolutaEm(loc.codigo, '/assinatura')}` }],
+          offers: [{ '@type': 'Offer', category: 'Subscription', price: (loc.codigo === 'en' ? CENTAVOS_USD.mensal : CENTAVOS.mensal) / 100, priceCurrency: PRECOS[loc.codigo].moeda, availability: 'https://schema.org/InStock', url: `${urlAbsolutaEm(loc.codigo, '/assinatura')}` }],
           hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT30M', courseSchedule: { '@type': 'Schedule', repeatFrequency: 'Daily', repeatCount: aulas * 4 } }],
         },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: tx.inicio, item: `${urlAbsolutaEm(loc.codigo, '/')}` }, { '@type': 'ListItem', position: 2, name: loc.codigo === 'pt-BR' ? 'Livros' : tx.cursos, item: `${urlAbsolutaEm(loc.codigo, loc.codigo === 'pt-BR' ? '/livros' : '/cursos')}` }, { '@type': 'ListItem', position: 3, name: c.nome, item: url }] },
@@ -507,8 +503,12 @@ function menuPreRender(loc: Locale): string {
  * título, descrição e links reais. O React substitui tudo isto ao carregar, então o visitante não vê diferença.
  */
 export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): string {
-  if (m.status !== 200 || m.semIndice) return '';
   const tx = TX[loc.codigo];
+  if (m.status === 404) {
+    const msg = loc.codigo === 'en' ? 'This page does not exist.' : 'Esta página não existe.';
+    return `<main data-prerender><h1>${esc(tx.nao)}</h1><p>${msg}</p><p><a href="/">${esc(tx.inicio)}</a> · <a href="/cursos">${esc(tx.cursos)}</a></p></main>`;
+  }
+  if (m.status !== 200 || m.semIndice) return '';
   // /livros só existe no .com.br: no .com o link vai direto para lá (sem o 301 entre domínios).
   const a = (href: string, texto: string) => `<a href="${esc(href === '/livros' && loc.codigo === 'en' ? `${SITE_BR}/livros` : caminhoEm(loc.codigo, href))}">${esc(texto)}</a>`;
   const li = (itens: string[]) => (itens.length ? `<ul>${itens.map((i) => `<li>${i}</li>`).join('')}</ul>` : '');
@@ -573,8 +573,8 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
       corpo = cabeca(m.h1 ?? m.titulo, m.descricao);
     }
   }
-  if (base === '/assinatura' && loc.codigo === 'pt-BR') corpo = cabeca(m.h1 ?? m.titulo ?? '', m.descricao) + `<h2 id="oferta-atual">Assinatura Linvuu</h2><p>Acesso a todos os cursos de idiomas.</p><ul><li>Mensal: ${esc(PRECO_MENSAL)}, com renovação automática.</li><li>12 meses: ${esc(PRECO_ANUAL)} (até 12× de ${esc(PRECO_ANUAL_MES)} no cartão) ou ${esc(PRECO_ANUAL_PIX)} no Pix, pagamento único.</li><li>Linvuu Plus: ${esc(PRECO_PLUS)} por mês.</li></ul><h2>${esc(HOME_BR.planosTitulo)}</h2><p>${esc(HOME_BR.planosLead)}</p>${planosNotasHtml(HOME_BR)}<h2>Posso experimentar sem cartão?</h2><p>As duas primeiras aulas de cada curso são gratuitas, sem cartão.</p><h2>Como funcionam o Pix e o parcelamento?</h2><p>Você pode pagar o anual em até 12× de ${esc(PRECO_ANUAL_MES)} (${esc(PRECO_ANUAL)}) no cartão ou à vista no Pix por ${esc(PRECO_ANUAL_PIX)}.</p><p>${a('/cursos', 'Testar 2 aulas grátis, sem cartão')} · ${a('/cadastro', 'Criar conta')} · ${a('/termos', 'Consultar termos e condições')}</p>`;
-  if (base === '/assinatura' && loc.codigo === 'en') corpo = cabeca(m.h1 ?? m.titulo ?? '', m.descricao) + `<h2 id="oferta-atual">Linvuu Subscription</h2><p>Access to every Linvuu course, with explanations in English.</p><ul><li>Monthly: ${esc(PRECOS.en.mensal)}, with automatic renewal.</li><li>12 months: ${esc(PRECOS.en.anual)}, one-time payment by card.</li></ul><h2>Can I try it without a card?</h2><p>The first two lessons of every course are free, with no card required.</p><h2>What currency are the prices in?</h2><p>Prices are in US dollars, paid by card (Apple Pay and Google Pay where your device supports them). Full refund within 7 days.</p><p>${a('/cursos', 'Try 2 free lessons, no card')} · ${a('/cadastro', 'Create account')} · ${a('/termos', 'Read the terms')}</p>`;
+  if (base === '/assinatura' && loc.codigo === 'pt-BR') corpo = cabeca(m.h1 ?? m.titulo ?? '', m.descricao) + `<h2 id="oferta-atual">Assinatura Linvuu</h2><p>Acesso a todos os cursos de idiomas.</p><ul><li>Mensal: ${esc(PRECO_MENSAL)}, com renovação automática.</li><li>12 meses: ${esc(PRECO_ANUAL)} (até 12× de ${esc(PRECO_ANUAL_MES)} no cartão) ou ${esc(PRECO_ANUAL_PIX)} no Pix, pagamento único.</li><li>Linvuu Plus: ${esc(PRECO_PLUS)} por mês.</li></ul><h2>${esc(HOME_BR.planosTitulo)}</h2><p>${esc(HOME_BR.planosLead)}</p>${planosNotasHtml(HOME_BR)}${faqAssinaturaHtml(loc.codigo)}<p>${a('/cursos', 'Testar 2 aulas grátis, sem cartão')} · ${a('/cadastro', 'Criar conta')} · ${a('/termos', 'Consultar termos e condições')}</p>`;
+  if (base === '/assinatura' && loc.codigo === 'en') corpo = cabeca(m.h1 ?? m.titulo ?? '', m.descricao) + `<h2 id="oferta-atual">Linvuu Subscription</h2><p>Access to every Linvuu course, with explanations in English.</p><ul><li>Monthly: ${esc(PRECOS.en.mensal)}, with automatic renewal.</li><li>12 months: ${esc(PRECOS.en.anual)}, one-time payment by card.</li></ul>${faqAssinaturaHtml(loc.codigo)}<p>${a('/cursos', 'Try 2 free lessons, no card')} · ${a('/cadastro', 'Create account')} · ${a('/termos', 'Read the terms')}</p>`;
   if (base === '/excluir-conta') {
     // Sem JavaScript a página continua útil: texto completo e o endereço para o pedido.
     const x = EXCLUSAO[loc.codigo];
@@ -612,6 +612,9 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
   if (base === '/contato') { const c = CONTATO[loc.codigo]; corpo = cabeca(c.titulo, c.descricao) + `<p>${esc(c.lead)}</p>` + li(contatos(loc.codigo).filter((x) => x.id !== 'linkedin').map((x) => `<a href="${esc(x.href)}">${esc(x.nome)}: ${esc(x.rotulo)}</a>`)) + `<h2 id="linkedin">LinkedIn</h2><p>${esc(c.autoresNota)}</p>` + li(AUTORES.map((x) => `<a href="${esc(x.links[0])}" rel="me">${esc(x.nome)}</a>`)); }
   if (base === '/ex-alunos-udemy') corpo = cabeca(EX_ALUNOS.titulo, EX_ALUNOS.descricao) + `<p>${esc(EX_ALUNOS.lead)}</p><h2>O que você encontra na Linvuu</h2>` + li(EX_ALUNOS.beneficios.map((x) => esc(x))) + `<h2>Como pedir sua condição especial</h2><ol>${EX_ALUNOS.passos.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p>${esc(EX_ALUNOS.aviso)}</p>` + `<h2>Perguntas frequentes</h2>` + EX_ALUNOS.perguntas.map((q) => `<h3>${esc(q.p)}</h3><p>${esc(q.r)}</p>`).join('');
   const menu = menuPreRender(loc);
+  if (base === '/') {
+    corpo += `<section id="faq"><h2>${loc.codigo === 'en' ? 'Frequently asked questions' : 'Perguntas frequentes'}</h2>${perguntasDaHome(loc.codigo).map(([p, r]) => `<details><summary>${esc(p)}</summary><p>${esc(r)}</p></details>`).join('')}</section>`;
+  }
   return corpo ? `<main data-prerender>${menu}${corpo}</main>` : '';
 }
 
@@ -638,12 +641,41 @@ function gramaticaGratisParaHtml(d: DadosMeta | null, idioma: string, sufixo: st
 }
 
 const SITE_BR = 'https://linvuu.com.br';
-// Política real do site (paywall e termos): reembolso integral em até 7 dias.
-// Reembolso de 7 dias: vale para quem compra em cada domínio. No .com (USD) a política não é do Brasil — até 13/11/2026
-// o JSON-LD do .com declarava applicableCountry «BR». returnPolicyCountry é obrigatório desde março/2025.
-// Produto digital: sem devolução física, por isso returnMethod fica de fora (e shippingDetails não se aplica).
+function faqSchema(perguntas: readonly (readonly [string, string])[]): WithContext<FAQPage> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: perguntas.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+  };
+}
+
+function faqAssinaturaHtml(codigo: Locale['codigo']): string {
+  const { titulo, itens } = perguntasDaAssinatura(codigo);
+  const email = esc(emailOficial());
+  return `<section aria-labelledby="faq-assinatura"><h2 id="faq-assinatura">${esc(titulo)}</h2>${itens.map(({ pergunta, resposta, comEmail }) => `<h3>${esc(pergunta)}</h3><p>${esc(resposta)}${comEmail ? ` <a href="mailto:${email}">${email}</a>.` : ''}</p>`).join('')}</section>`;
+}
+
+function acessoDigital(en: boolean): PropertyValue {
+  return {
+    '@type': 'PropertyValue',
+    name: en ? 'Delivery' : 'Entrega',
+    value: en ? 'Online access through your Linvuu account after payment confirmation.' : 'Acesso online pela conta Linvuu após a confirmação do pagamento.',
+  };
+}
+
+// Reembolso digital: por e-mail, sem envio ou devolução física. O reembolso integral revoga o acesso.
 const PAISES_GLOBAL = ['US', 'GB', 'CA', 'AU', 'IE', 'NZ'];
-const politicaReembolso = (en: boolean): MerchantReturnPolicy => ({ '@type': 'MerchantReturnPolicy', applicableCountry: en ? PAISES_GLOBAL : 'BR', returnPolicyCountry: en ? PAISES_GLOBAL : 'BR', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 7, returnFees: 'https://schema.org/FreeReturn' });
+const politicaReembolso = (en: boolean, site: string): MerchantReturnPolicy => ({
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: en ? PAISES_GLOBAL : 'BR',
+  returnPolicyCountry: en ? PAISES_GLOBAL : 'BR',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 7,
+  refundType: 'https://schema.org/FullRefund',
+  returnFees: 'https://schema.org/FreeReturn',
+  merchantReturnLink: `${site}/termos`,
+});
+
 /** Ofertas do plano pago no domínio da página: moeda e preços do próprio domínio (BRL no .com.br, USD no .com), lidos de planos.ts.
  *  A mesma lista serve ao Product de /assinatura e ao Product de cada livro (o livro inteiro vem com o plano). */
 const ofertasAssinatura = (en: boolean, site: string): Offer[] => (en
@@ -654,7 +686,7 @@ const ofertasAssinatura = (en: boolean, site: string): Offer[] => (en
       ['Anual Pix', precoSchema(CENTAVOS['anual-pix'])],
       ['Linvuu Plus', precoSchema(CENTAVOS.plus)],
     ]
-).map(([name, price]) => ({ '@type': 'Offer' as const, name, price, priceCurrency: en ? 'USD' : 'BRL', availability: 'https://schema.org/InStock', url: `${site}/assinatura`, hasMerchantReturnPolicy: politicaReembolso(en) }));
+).map(([name, price]) => ({ '@type': 'Offer' as const, name, price, priceCurrency: PRECOS[en ? 'en' : 'pt-BR'].moeda, availability: 'https://schema.org/InStock', url: `${site}/assinatura`, hasMerchantReturnPolicy: politicaReembolso(en, site) }));
 /** Article das páginas editoriais (gramática, capítulo de livro, guia de alfabeto, "por que estudar"). `dateModified` só com data
  *  verificável (content/lastmod.json, gerado do git): sem data no manifesto, o campo some, nunca é inventado. */
 const artigo = (o: { url: string; titulo: string; descricao: string; codigo: string; modificado?: string }): WithContext<Article> => ({

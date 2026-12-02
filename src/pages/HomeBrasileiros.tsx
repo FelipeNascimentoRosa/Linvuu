@@ -1,11 +1,11 @@
-import { perguntasHome as perguntas } from '../lib/perguntasHome';
-import { perguntasComerciais } from '../lib/perguntasComerciais';
+import { perguntasDaHome } from '../lib/perguntasHome';
 import { HomeCourseLink } from '../components/HomeCourseLink';
 import { CursoCard } from '../components/CursoCard';
 import { homeText as h } from '../i18n/home';
 import { LOCALE } from '../i18n';
 import { useState } from 'react';
 import { OfertaAtual } from '../components/OfertaAtual';
+import { FUNDADORES, precosDo } from '../config/planos';
 import { vitrineDo } from '../config/oferta-publica';
 import { Link } from 'react-router-dom';
 import { falar } from '../lib/audio';
@@ -162,6 +162,14 @@ export default function HomeBrasileiros() {
         <ul className="br-autoria-lista">{V.autoria.map((i) => <li key={i.t}><h3>{i.t}</h3><p>{i.d}</p></li>)}</ul>
         <Link className="br-text-link" to="/sobre">{V.autoriaLink} <span aria-hidden="true">→</span></Link>
       </section>
+      <section className="br-section br-geo-resumo br-motion-item" id="resumo-linvuu" aria-labelledby="br-resumo-title">
+        <h2 id="br-resumo-title">{ehCom ? 'Linvuu at a glance' : 'Resumo sobre a Linvuu'}</h2>
+        <p>
+          {ehCom
+            ? `Linvuu is an online language school by Felipe Nascimento Rosa and Luiza Nascimento Rosa for English speakers, with zero-to-B1 courses and the Brazilian Portuguese grammar book Olá Portuguese. The first 2 lessons and 2 chapters are free without a card; USD card plans cost ${precosDo('en').mensal}/month or ${precosDo('en').anual}/year.`
+            : `A Linvuu é uma escola online de idiomas criada por Felipe Nascimento Rosa e Luiza Nascimento Rosa para quem fala português. Reúne 6 cursos do zero ao B1 (inglês, espanhol, alemão, francês, italiano e russo) e 6 livros próprios, com 2 aulas e 2 capítulos gratuitos. Os planos em reais custam ${precosDo('pt-BR').mensal}/mês (Mensal), ${precosDo('pt-BR').anual} no Anual (${precosDo('pt-BR').anualPix} no Pix) e ${precosDo('pt-BR').plus}/mês no Plus${FUNDADORES ? `, com código ${FUNDADORES.codigo} (${FUNDADORES.precoMes}/mês)` : ''}.`}
+        </p>
+      </section>
     </div>
 
     <OfertaAtual />
@@ -176,7 +184,7 @@ export default function HomeBrasileiros() {
           <h2>{h("Uma dúvida")}<br />{h("antes do primeiro passo?")}</h2>
           <Link to="/contato" className="br-text-link">{h("Fale com a Linvuu")}</Link>
         </div>
-        <div>{[...perguntas.map(([p, r]) => [h(p), h(r)]), ...perguntasComerciais(LOCALE.codigo)].map(([p, r]) => <details key={p}><summary>{p}</summary><p>{r}</p></details>)}</div>
+        <div>{perguntasDaHome(LOCALE.codigo).map(([p, r]) => <details key={p}><summary>{p}</summary><p>{r}</p></details>)}</div>
       </section>
     </div>
   </div>;
