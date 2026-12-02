@@ -97,3 +97,4 @@ export function definirVelocidadeAudio(v:VelocidadeAudio):void{try{if(typeof loc
 export async function repetirTrecho(){const t=ultima[posicao];if(t)await executar([t]);}
 export async function tentarNovamente(){recuperarRedeAudio();if(ultima.length)await executar(ultima);}
 export async function temVoz(idioma:string){try{return(await indiceAudio(idioma)).size>0;}catch{return false;}}
+export async function temMp3Publico(texto:string,idioma:string):Promise<boolean>{try{const h=hashTexto(texto);return(await indiceAudioV2(idioma)).has(h)||(await indiceAudio(idioma)).has(h);}catch{return false;}}

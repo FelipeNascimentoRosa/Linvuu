@@ -11,7 +11,7 @@ import type { Exercicio, Palavra, SessaoAula } from '../../lib/aulas';
 import { LOCALE } from '../../i18n';
 import { CAPITULOS_GRATIS, caminhoLivro, livroDoSite } from '../../lib/livros';
 import { chaveSessao, lerSessao, salvarSessao } from '../../lib/progresso';
-import { EVENTO_VELOCIDADE_AUDIO, definirVelocidadeAudio, lerVelocidadeAudio, parar, temVoz, type VelocidadeAudio } from '../../lib/audio';
+import { EVENTO_VELOCIDADE_AUDIO, definirVelocidadeAudio, lerVelocidadeAudio, parar, temMp3Publico, temVoz, type VelocidadeAudio } from '../../lib/audio';
 import { carregarAula } from '../../lib/content';
 import { useAuth } from '../../lib/AuthContext';
 import { textos } from '../../lib/textos';
@@ -112,6 +112,16 @@ function Aquecimento({ idioma }: { idioma: string }) {
       <p><Link to="/revisao" className="link" data-cta="revisao_web">{C.aquecimentoRev}</Link></p>
     </section>
   );
+}
+
+/** Bloco `producao` como fala autoavaliada. O botão de áudio do exemplo só aparece se existir MP3 para ele (sem MP3, sem botão). */
+function FalaDoBloco({ etapa, idioma }: { etapa: Extract<Etapa, { tipo: 'fala' }>; idioma: string }) {
+  const modelo = etapa.bloco.exemplo ?? '';
+  const [mp3, setMp3] = useState<boolean | null>(modelo ? null : false);
+  useEffect(() => { if (modelo) void temMp3Publico(modelo, idioma).then(setMp3, () => setMp3(false)); }, [modelo, idioma]);
+  if (mp3 === null) return null;
+  const ex: Exercicio = { id: `fala-${etapa.indiceBloco}`, tipo: 'repeat', enunciado: etapa.bloco.enunciado, ...(mp3 ? { audio: modelo } : {}), respostaEsperada: modelo };
+  return <Exercicios itens={[ex]} idioma={idioma} autoavaliar />;
 }
 
 function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resultados, completa, aoConcluir, msgFim }: {
@@ -291,10 +301,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
           <button type="button" className="btn btn-primary" onClick={() => setIdx(idx + 1)}>{C.seguirSerie}</button>
         </div>
       );
-      case 'fala': {
-        const ex: Exercicio = { id: `fala-${etapa.indiceBloco}`, tipo: 'repeat', enunciado: etapa.bloco.enunciado, audio: etapa.bloco.exemplo, respostaEsperada: etapa.bloco.exemplo ?? '' };
-        return <><p className={css.texto}>{C.falaSub}</p><Exercicios key={idx} itens={[ex]} idioma={idioma} autoavaliar /></>;
-      }
+      case 'fala': return <><p className={css.texto}>{C.falaSub}</p><FalaDoBloco key={idx} etapa={etapa} idioma={idioma} /></>;
       case 'bloco': return <Conteudo b={etapa.bloco} idioma={idioma} explicacao={explicacao} />;
       case 'fechamento': return (
         <>
