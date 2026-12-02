@@ -42,6 +42,82 @@
         ]
       },
       {
+        "tipo": "palavras",
+        "min": 2,
+        "itens": [
+          {
+            "ru": "фото",
+            "translit": "FOH-tah",
+            "pt": "photo",
+            "en": "photo",
+            "audio": "фото"
+          },
+          {
+            "ru": "школа",
+            "translit": "SHKOH-lah",
+            "pt": "school",
+            "en": "school",
+            "audio": "школа"
+          },
+          {
+            "ru": "театр",
+            "translit": "tee-AHTR",
+            "pt": "theatre",
+            "en": "theater",
+            "audio": "театр"
+          },
+          {
+            "ru": "музей",
+            "translit": "moo-ZEY",
+            "pt": "museum",
+            "en": "museum",
+            "audio": "музей"
+          },
+          {
+            "ru": "кино",
+            "translit": "kee-NOH",
+            "pt": "cinema",
+            "en": "cinema",
+            "audio": "кино"
+          },
+          {
+            "ru": "мама",
+            "translit": "MAH-mah",
+            "pt": "mom",
+            "en": "mom",
+            "audio": "мама"
+          },
+          {
+            "ru": "папа",
+            "translit": "PAH-pah",
+            "pt": "dad",
+            "en": "dad",
+            "audio": "папа"
+          },
+          {
+            "ru": "брат",
+            "translit": "braht",
+            "pt": "brother",
+            "en": "brother",
+            "audio": "брат"
+          },
+          {
+            "ru": "сестра",
+            "translit": "sees-TRAH",
+            "pt": "sister",
+            "en": "sister",
+            "audio": "сестра"
+          },
+          {
+            "ru": "дом",
+            "translit": "dohm",
+            "pt": "house",
+            "en": "house",
+            "audio": "дом"
+          }
+        ]
+      },
+      {
         "tipo": "gramatica",
         "min": 5,
         "titulo": "Pronouns and the missing verb «to be»",
@@ -209,7 +285,7 @@
       },
       {
         "tipo": "exercicios",
-        "min": 10,
+        "min": 8,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -222,6 +298,8 @@
             ],
             "gabarito": "Это брат.",
             "explicacao": "The last word has one syllable and ends in t: «брат». «друг» ends in k.",
+            "passo": 8,
+            "dica": "The last word has one syllable and ends in t.",
             "id": "ru-002-e50"
           },
           {
@@ -235,6 +313,8 @@
             ],
             "gabarito": "Она студентка.",
             "explicacao": "It starts with «Она» (ah-NAH) and ends with «студентка», with the final «ка» that marks a woman.",
+            "passo": 4,
+            "dica": "Listen to the end of the word: is there a «ка» or not?",
             "id": "ru-002-e51"
           },
           {
@@ -248,6 +328,8 @@
             ],
             "gabarito": "Мы тут.",
             "explicacao": "The pronoun is «Мы» (mih), we, and the final word is «тут», here.",
+            "passo": 4,
+            "dica": "Listen to the pronoun at the start and the word at the end.",
             "id": "ru-002-e52"
           },
           {
@@ -261,6 +343,7 @@
             ],
             "gabarito": "Кто это?",
             "explicacao": "From lesson 1: the question starts with «Кто» (who). The other two start with «Как» (how).",
+            "dica": "The question opens with «who».",
             "id": "ru-002-e53"
           },
           {
@@ -269,6 +352,8 @@
             "audio": "Я студент.",
             "respostaEsperada": "Я студент.",
             "explicacao": "Two words and no verb: «Я» and «студент». The speaker is a man.",
+            "passo": 3,
+            "dica": "Two words and no verb. The speaker is a man.",
             "id": "ru-002-e54"
           },
           {
@@ -277,8 +362,9 @@
             "audio": "Привет! Я Антон. А ты?",
             "respostaEsperada": "Привет! Я Антон. А ты?",
             "explicacao": "Hi! I am Anton. And you?",
-            "id": "ru-002-r01",
-            "complemento": true
+            "complemento": true,
+            "passo": 1,
+            "id": "ru-002-r01"
           },
           {
             "tipo": "audio-recognition",
@@ -286,6 +372,8 @@
             "audio": "Она студентка.",
             "respostaEsperada": "Она студентка.",
             "explicacao": "No «is»: «Она» and then «студентка». The ending «-ка» shows that she is a woman.",
+            "passo": 4,
+            "dica": "No «is»: the pronoun, then the word with the feminine ending.",
             "id": "ru-002-e55"
           },
           {
@@ -294,6 +382,8 @@
             "audio": "Это папа.",
             "respostaEsperada": "Это папа.",
             "explicacao": "With «Это», no verb. Write «папа» with two «п» and two «а», as in «мама».",
+            "passo": 11,
+            "dica": "With «Это», no verb. «папа» repeats the pair «па».",
             "id": "ru-002-e56"
           },
           {
@@ -306,6 +396,8 @@
             ],
             "gabarito": "feminine",
             "explicacao": "It ends in «а», and words in «а» are feminine.",
+            "passo": 9,
+            "dica": "Look at the last letter: «а».",
             "id": "ru-002-e57"
           },
           {
@@ -318,6 +410,8 @@
             ],
             "gabarito": "neuter",
             "explicacao": "It ends in «о», and words in «о» are neuter. The pronoun is «оно».",
+            "passo": 10,
+            "dica": "Look at the last letter: «о».",
             "id": "ru-002-e58"
           },
           {
@@ -326,8 +420,9 @@
             "audio": "Отлично! Ты студентка?",
             "respostaEsperada": "Отлично! Ты студентка?",
             "explicacao": "Great! Are you a student?",
-            "id": "ru-002-r02",
-            "complemento": true
+            "complemento": true,
+            "passo": 1,
+            "id": "ru-002-r02"
           },
           {
             "tipo": "multiple-choice",
@@ -339,6 +434,8 @@
             ],
             "gabarito": "masculine",
             "explicacao": "It ends in a consonant («д»), and that is the typical masculine ending.",
+            "passo": 8,
+            "dica": "Look at the last letter: it is a consonant.",
             "id": "ru-002-e59"
           },
           {
@@ -351,6 +448,8 @@
             ],
             "gabarito": "masculine",
             "explicacao": "It ends in «а», but he is a man. It is an important exception: the pronoun is «он».",
+            "passo": 11,
+            "dica": "It ends in «а», but he is a man.",
             "id": "ru-002-e60"
           },
           {
@@ -363,6 +462,8 @@
             ],
             "gabarito": "она",
             "explicacao": "«сестра» ends in «а», it is feminine, and the feminine pronoun is «она».",
+            "passo": 12,
+            "dica": "Look at the last letter of «сестра» and the gender it signals.",
             "id": "ru-002-e61"
           },
           {
@@ -375,6 +476,8 @@
             ],
             "gabarito": "Я студентка",
             "explicacao": "There is no «есть» in the present tense, and the word for a woman is «студентка».",
+            "passo": 6,
+            "dica": "There is no «есть» in the present; the word shows the speaker's gender.",
             "id": "ru-002-e62"
           },
           {
@@ -387,6 +490,8 @@
             ],
             "gabarito": "мы",
             "explicacao": "«мы» is we. «они» is they and «вы» is formal you or you plural.",
+            "passo": 2,
+            "dica": "You and someone else, together.",
             "id": "ru-002-e63"
           },
           {
@@ -408,6 +513,8 @@
             ],
             "gabarito": "Он",
             "explicacao": "«брат» is masculine, so the pronoun is «Он».",
+            "passo": 12,
+            "dica": "What gender is «брат»?",
             "id": "ru-002-e64"
           },
           {
@@ -420,6 +527,8 @@
             ],
             "gabarito": "Она",
             "explicacao": "«сестра» is feminine, so the pronoun is «Она».",
+            "passo": 12,
+            "dica": "What gender is «сестра»?",
             "id": "ru-002-e65"
           },
           {
@@ -432,6 +541,8 @@
             ],
             "gabarito": "Оно",
             "explicacao": "«кино» is neuter, and the neuter pronoun is «оно».",
+            "passo": 12,
+            "dica": "What gender is «кино»?",
             "id": "ru-002-e66"
           },
           {
@@ -444,6 +555,8 @@
             ],
             "gabarito": "я",
             "explicacao": "The person answering is talking about themselves, so they use «я» (I).",
+            "passo": 1,
+            "dica": "The person answering is talking about themselves.",
             "id": "ru-002-e67"
           },
           {
@@ -452,8 +565,9 @@
             "audio": "Отлично, спасибо. А вы?",
             "respostaEsperada": "Отлично, спасибо. А вы?",
             "explicacao": "Great, thank you. And you? (formal)",
-            "id": "ru-002-r04",
-            "complemento": true
+            "complemento": true,
+            "passo": 1,
+            "id": "ru-002-r04"
           },
           {
             "tipo": "fill-gap",
@@ -465,6 +579,7 @@
             ],
             "gabarito": "мама",
             "explicacao": "From lesson 1: the question «Кто это?» asks for a person, and «мама» is the answer.",
+            "dica": "The question asks for a person. Which option is a person?",
             "id": "ru-002-e68"
           },
           {
@@ -476,6 +591,8 @@
             ],
             "gabarito": "Я студент.",
             "explicacao": "No verb: the pronoun «Я» comes first and then the occupation.",
+            "passo": 3,
+            "dica": "No verb: the pronoun first, then the occupation.",
             "id": "ru-002-e69"
           },
           {
@@ -487,12 +604,15 @@
             ],
             "gabarito": "Мы там.",
             "explicacao": "The pronoun comes first and then the place. There is no verb «to be».",
+            "passo": 4,
+            "dica": "The pronoun first, then the place.",
             "id": "ru-002-e70"
           },
           {
             "tipo": "producao",
             "enunciado": "Write in Russian: «Hi! My name is ... I am a student.» Use your own name.",
             "respostaEsperada": "Привет! Меня зовут Лена. Я студентка.",
+            "passo": 6,
             "id": "ru-002-e71"
           },
           {
@@ -500,6 +620,86 @@
             "enunciado": "Write in Cyrillic: «Good morning! What is your name?» (formal)",
             "respostaEsperada": "Доброе утро! Как вас зовут?",
             "id": "ru-002-e72"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Write in Cyrillic the pronoun for «they».",
+            "respostaEsperada": "они",
+            "explicacao": "«они» means they.",
+            "passo": 2,
+            "dica": "Three letters: it starts with «о» and ends with «и».",
+            "id": "ru-002-u01"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "What is the dash in «Антон — студент» for?",
+            "opcoes": [
+              "it takes the place of «is», with a short pause when speaking",
+              "it marks a question",
+              "it separates two sentences"
+            ],
+            "gabarito": "it takes the place of «is», with a short pause when speaking",
+            "explicacao": "In writing, a dash can take the place of «is» between two nouns. When speaking, make a small pause.",
+            "passo": 5,
+            "dica": "Think of the verb «to be», which Russian leaves out in the present.",
+            "id": "ru-002-u02"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order, with the dash: «Anton is a student.»",
+            "opcoes": [
+              "студент",
+              "Антон",
+              "—"
+            ],
+            "gabarito": "Антон — студент.",
+            "explicacao": "The dash takes the place of «is»: «Антон — студент».",
+            "passo": 5,
+            "dica": "The name opens the sentence, the dash takes the place of «is», and the word for a male student closes it.",
+            "id": "ru-002-u03"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How do you find the gender of a Russian noun?",
+            "opcoes": [
+              "by looking at its last letter",
+              "by asking whether it is a person or a thing, as English does with «he» and «it»",
+              "by looking at its first letter"
+            ],
+            "gabarito": "by looking at its last letter",
+            "explicacao": "Without articles, the last letter of the noun shows its gender.",
+            "passo": 7,
+            "dica": "Russian has no articles, and things can be «he» or «she».",
+            "id": "ru-002-u04"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Write in English the third gender of Russian, besides masculine and feminine.",
+            "respostaEsperada": "neuter",
+            "explicacao": "Russian has masculine, feminine and neuter.",
+            "passo": 7,
+            "dica": "It is the gender English uses for «it».",
+            "id": "ru-002-u05"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write in Cyrillic.",
+            "audio": "школа",
+            "respostaEsperada": "школа",
+            "explicacao": "It is spelled ш-к-о-л-а. It ends in «а»: feminine, pronoun «она».",
+            "passo": 9,
+            "dica": "Five letters; the last one makes the word feminine.",
+            "id": "ru-002-u06"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write in Cyrillic.",
+            "audio": "кино",
+            "respostaEsperada": "кино",
+            "explicacao": "It is spelled к-и-н-о. It ends in «о»: neuter, pronoun «оно».",
+            "passo": 10,
+            "dica": "Four letters; the last one makes the word neuter.",
+            "id": "ru-002-u07"
           }
         ]
       },
@@ -512,7 +712,7 @@
       {
         "tipo": "revisao",
         "min": 2,
-        "enunciado": "Write in Cyrillic: thank you, please, good morning, bye, goodbye."
+        "enunciado": "Write in Cyrillic, from memory: «thank you», «please», «good morning», «bye» and «goodbye»."
       }
     ]
   },

@@ -1,0 +1,281 @@
+{
+  "sessaoIdx": 0,
+  "parte": "1.3",
+  "nome": "producao",
+  "blocos": [
+    {
+      "tipo": "exercicios",
+      "min": 8,
+      "itens": [
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escolha.",
+          "audio": "мама",
+          "opcoes": [
+            "мама",
+            "кто",
+            "как"
+          ],
+          "gabarito": "мама",
+          "explicacao": "Você ouviu duas sílabas iguais, «ma-ma». «кто» e «как» têm uma sílaba só.",
+          "passo": 2,
+          "dica": "Conte as sílabas que você ouve: aqui são duas, iguais.",
+          "id": "ru-001-e01"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escolha.",
+          "audio": "кот",
+          "opcoes": [
+            "кот",
+            "кто",
+            "тот"
+          ],
+          "gabarito": "кот",
+          "explicacao": "O som do meio é «o»: k-o-t. Em «кто» o «т» vem antes do «о», e «тот» começa com «т».",
+          "dica": "Escute o som do meio: é uma vogal entre dois sons de consoante.",
+          "id": "ru-001-e02"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escolha.",
+          "audio": "как",
+          "opcoes": [
+            "как",
+            "так",
+            "кот"
+          ],
+          "gabarito": "как",
+          "explicacao": "A palavra começa com o som k (letra «к»). «так» começa com t.",
+          "dica": "Descubra o primeiro som: é um k, não um t.",
+          "id": "ru-001-e03"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escolha.",
+          "audio": "тот",
+          "opcoes": [
+            "тот",
+            "кот",
+            "так"
+          ],
+          "gabarito": "тот",
+          "explicacao": "Começa e termina com t: tot. «кот» começa com k e «так» termina com k.",
+          "dica": "Compare o primeiro e o último som: aqui eles são iguais.",
+          "id": "ru-001-e04"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Leia a palavra «кот». O que ela quer dizer?",
+          "opcoes": [
+            "gato",
+            "mãe",
+            "como"
+          ],
+          "gabarito": "gato",
+          "explicacao": "Leia letra por letra: «к» (k), «о» (o), «т» (t). Juntas: kot, gato. «мама» é mãe e «как» é como.",
+          "dica": "Leia letra por letra, к, о, т, e junte os três sons.",
+          "id": "ru-001-e05"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Qual letra faz o som «m», como em «mãe»?",
+          "opcoes": [
+            "М",
+            "Т",
+            "К"
+          ],
+          "gabarito": "М",
+          "explicacao": "«М» é a letra de «мама». O «Т» faz o som t e o «К» faz o som k.",
+          "dica": "Pense na primeira letra de «мама»: o som m abre a palavra.",
+          "id": "ru-001-e06"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Qual destas palavras quer dizer «quem»?",
+          "opcoes": [
+            "кто",
+            "как",
+            "тот"
+          ],
+          "gabarito": "кто",
+          "explicacao": "«кто» (kto) é «quem». «как» é «como» e «тот» é «aquele».",
+          "dica": "Lembre da pergunta sobre uma pessoa: «___ это?».",
+          "id": "ru-001-e07"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "— ___ это? — Это мама. (Quem é esta?)",
+          "opcoes": [
+            "Кто",
+            "Как",
+            "Тот"
+          ],
+          "gabarito": "Кто",
+          "explicacao": "A resposta fala de uma pessoa, a mãe. Então a pergunta é «quem»: «Кто».",
+          "dica": "A resposta fala da mãe, uma pessoa. Que palavra pergunta por pessoas?",
+          "id": "ru-001-e08"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "— Кто это? — Это ___.",
+          "opcoes": [
+            "мама",
+            "как",
+            "кто"
+          ],
+          "gabarito": "мама",
+          "explicacao": "A pergunta pede uma pessoa. «мама» responde; «как» e «кто» são palavras de pergunta.",
+          "dica": "A pergunta quer uma pessoa. Qual das opções é uma pessoa?",
+          "id": "ru-001-e09"
+        },
+        {
+          "tipo": "sentence-ordering",
+          "enunciado": "Ordene: «Quem é este?»",
+          "opcoes": [
+            "это",
+            "Кто"
+          ],
+          "gabarito": "Кто это?",
+          "explicacao": "Como em português, a palavra de pergunta vem primeiro: «Кто» (quem), depois «это» (este).",
+          "dica": "A palavra de pergunta vem primeiro, como em português.",
+          "id": "ru-001-e10"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escreva em cirílico.",
+          "audio": "мама",
+          "respostaEsperada": "мама",
+          "explicacao": "Escreva letra por letra: м, а, м, а. A palavra repete o par «ма».",
+          "passo": 2,
+          "dica": "São quatro letras e duas sílabas iguais.",
+          "id": "ru-001-e11"
+        },
+        {
+          "tipo": "producao",
+          "enunciado": "Leia em voz alta «тот кот» e escreva em português o que significa.",
+          "respostaEsperada": "Aquele gato",
+          "passo": 4,
+          "id": "ru-001-e12"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Numa palavra russa de duas sílabas, quantas sílabas levam a força (o acento tônico)?",
+          "opcoes": [
+            "uma",
+            "duas",
+            "nenhuma"
+          ],
+          "gabarito": "uma",
+          "explicacao": "Toda palavra com duas sílabas ou mais tem uma só sílaba tônica: a mais longa, mais alta e mais clara.",
+          "passo": 1,
+          "dica": "Em português também é assim: em «sabiá», uma parte soa mais forte que as outras.",
+          "id": "ru-001-p01"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Ouça «мама» e repita batendo palma na sílaba mais forte. Depois mostre a resposta.",
+          "audio": "мама",
+          "respostaEsperada": "ма́ма",
+          "explicacao": "Mãe. A força cai no primeiro «ма».",
+          "passo": 1,
+          "id": "ru-001-p02"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Ouça «она». Em qual sílaba está a força?",
+          "audio": "она",
+          "opcoes": [
+            "na última: «на»",
+            "na primeira: «о»"
+          ],
+          "gabarito": "na última: «на»",
+          "explicacao": "Lê-se aná, com a força no «ná». A primeira sílaba, sem força, fica fraca e curta.",
+          "passo": 3,
+          "dica": "Qual das duas sílabas é mais longa e mais alta?",
+          "id": "ru-001-p03"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escreva em cirílico.",
+          "audio": "она",
+          "respostaEsperada": "она",
+          "explicacao": "Escreve-se «она» e diz-se aná, com a força no final.",
+          "passo": 3,
+          "dica": "São três letras e duas sílabas. Escreva como se escreve, não como soa.",
+          "id": "ru-001-p04"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Quantas sílabas tem «кот»?",
+          "opcoes": [
+            "uma",
+            "duas",
+            "três"
+          ],
+          "gabarito": "uma",
+          "explicacao": "«кот» tem uma só vogal, o «о». Então é uma sílaba só e ela é forte por inteiro.",
+          "passo": 4,
+          "dica": "Conte as vogais da palavra: cada vogal é uma sílaba.",
+          "id": "ru-001-p05"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "Escreva em cirílico a palavra «gato» (uma sílaba só).",
+          "respostaEsperada": "кот",
+          "explicacao": "«кот» se escreve com «к», «о» e «т».",
+          "passo": 4,
+          "dica": "Pense nos sons k-o-t e escreva uma letra para cada som.",
+          "id": "ru-001-p06"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Você aprende uma palavra russa nova. Como guardar onde fica a força?",
+          "opcoes": [
+            "ouvindo o áudio e repetindo",
+            "olhando o tracinho, que sempre vem escrito",
+            "supondo que é sempre a primeira sílaba"
+          ],
+          "gabarito": "ouvindo o áudio e repetindo",
+          "explicacao": "O lugar da força muda de palavra para palavra e quase não aparece na escrita. Por isso, ouça o áudio e guarde onde ela está.",
+          "passo": 5,
+          "dica": "O acento russo não tem lugar fixo e quase nunca vem escrito.",
+          "id": "ru-001-p07"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Ouça «это» e repita com a força no «э». Depois mostre a resposta.",
+          "audio": "это",
+          "respostaEsperada": "э́то",
+          "explicacao": "Isto é. A força está no primeiro «э».",
+          "passo": 5,
+          "id": "ru-001-p08"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Ouça «она» e repita com a força no final. Depois mostre a resposta.",
+          "audio": "она",
+          "respostaEsperada": "она́",
+          "explicacao": "Ela. A força está no «на».",
+          "passo": 3,
+          "id": "ru-001-p09"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Ouça «кот» e repita: uma sílaba só, forte por inteiro. Depois mostre a resposta.",
+          "audio": "кот",
+          "respostaEsperada": "кот",
+          "explicacao": "Gato. Uma sílaba só.",
+          "passo": 4,
+          "id": "ru-001-p10"
+        }
+      ]
+    },
+    {
+      "tipo": "producao",
+      "min": 4,
+      "enunciado": "Ouça cada palavra e repita 3 vezes, com a força no lugar certo: «мама, как, кто, это, тот, кот». Depois cubra a transliteração e leia em voz alta só o cirílico. Por fim, aponte para uma foto de família e pergunte «Кто это?».",
+      "exemplo": "Кто это? Это мама."
+    }
+  ]
+}

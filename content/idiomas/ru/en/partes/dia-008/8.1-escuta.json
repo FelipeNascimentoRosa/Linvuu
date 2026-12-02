@@ -1,0 +1,104 @@
+{
+  "sessaoIdx": 0,
+  "parte": "8.1",
+  "nome": "escuta",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "min": 5,
+      "titulo": "Лена и фото / Lena and the photo",
+      "ru": "Привет! Меня зовут Лена. Я студентка. Вот фото. Это Москва: вот школа, вот театр, вот музей, а там кино. Это мама, а это папа. Это брат Антон. Он студент. Это сестра Вера. Она тоже студентка. Вот дом. Я тоже тут! Пока!",
+      "pt": "Hi! My name is Lena. I am a student. Here is a photo. This is Moscow: here the school, here the theatre, here the museum, and over there the cinema. This is the mother, and this is the father. This is the brother, Anton. He is a student. This is the sister, Vera. She is a student too. Here is the house. I am here too! Bye!",
+      "perguntas": [
+        {
+          "pergunta": "What is the girl's name? Answer in Russian.",
+          "resposta": "Меня зовут Лена."
+        },
+        {
+          "pergunta": "Who is Anton? Answer in Russian.",
+          "resposta": "Это брат. Он студент."
+        },
+        {
+          "pergunta": "Who is Vera? Answer in Russian.",
+          "resposta": "Это сестра. Она тоже студентка."
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 2,
+      "itens": [
+        {
+          "ru": "фото",
+          "translit": "FOH-tah",
+          "pt": "photo",
+          "en": "photo",
+          "audio": "фото"
+        },
+        {
+          "ru": "школа",
+          "translit": "SHKOH-lah",
+          "pt": "school",
+          "en": "school",
+          "audio": "школа"
+        },
+        {
+          "ru": "театр",
+          "translit": "tee-AHTR",
+          "pt": "theatre",
+          "en": "theater",
+          "audio": "театр"
+        },
+        {
+          "ru": "музей",
+          "translit": "moo-ZEY",
+          "pt": "museum",
+          "en": "museum",
+          "audio": "музей"
+        },
+        {
+          "ru": "кино",
+          "translit": "kee-NOH",
+          "pt": "cinema",
+          "en": "cinema",
+          "audio": "кино"
+        },
+        {
+          "ru": "мама",
+          "translit": "MAH-mah",
+          "pt": "mom",
+          "en": "mom",
+          "audio": "мама"
+        },
+        {
+          "ru": "папа",
+          "translit": "PAH-pah",
+          "pt": "dad",
+          "en": "dad",
+          "audio": "папа"
+        },
+        {
+          "ru": "брат",
+          "translit": "braht",
+          "pt": "brother",
+          "en": "brother",
+          "audio": "брат"
+        },
+        {
+          "ru": "сестра",
+          "translit": "sees-TRAH",
+          "pt": "sister",
+          "en": "sister",
+          "audio": "сестра"
+        },
+        {
+          "ru": "дом",
+          "translit": "dohm",
+          "pt": "house",
+          "en": "house",
+          "audio": "дом"
+        }
+      ]
+    }
+  ]
+}

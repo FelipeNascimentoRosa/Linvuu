@@ -1,0 +1,75 @@
+{
+  "sessaoIdx": 0,
+  "parte": "4.2",
+  "nome": "teoria-e-pratica",
+  "blocos": [
+    {
+      "tipo": "gramatica",
+      "min": 6,
+      "titulo": "No «is» in the present: «Это мама»",
+      "explicacao": "STEP 1: In English you need the verb «to be»: «this is the mother». In Russian, in the present tense, that verb does not appear. STEP 2: To point something out, use «это» (EH-tah), which means «this» or «this is». Then say just the name of the thing: «Это мама» (EH-tah MAH-mah), literally «this mom». STEP 3: With «он» (ohn) and «она» (ah-NAH) it is the same: «Он Антон» (ohn ahn-TOHN), «Она мама» (ah-NAH MAH-mah). There is no word between the subject and the rest. STEP 4: To negate, put «не» (nyeh) before the word: «Это не торт» (EH-tah nyeh tort), this is not a cake. The word «нет» is kept for the short answer: «Нет». STEP 5: To ask a question, keep the same sentence and raise your voice on the word you are asking about: «Это торт?». The word order does not change. STEP 6: There is a word «есть» (yest), which the dictionary translates as «to be». In everyday speech it does not go in these sentences. Do not say «Это есть мама».",
+      "comparacao": "English requires «is» in «She is the mother». In Russian, the present-tense copula is usually omitted in ordinary equative sentences: «Она мама». The form «есть» exists and is used in other contexts, including existence and possession.",
+      "exemplos": [
+        {
+          "ru": "Это мама.",
+          "pt": "This is the mother."
+        },
+        {
+          "ru": "Он Антон.",
+          "pt": "He is Anton."
+        },
+        {
+          "ru": "Она мама.",
+          "pt": "She is the mother."
+        },
+        {
+          "ru": "Это не торт.",
+          "pt": "This is not a cake."
+        },
+        {
+          "ru": "Это торт?",
+          "pt": "Is this a cake?"
+        },
+        {
+          "ru": "Кто это?",
+          "pt": "Who is this?"
+        }
+      ],
+      "tabela": [
+        {
+          "english": "This is the mother.",
+          "russo": "Это мама.",
+          "word_for_word": "this mom"
+        },
+        {
+          "english": "She is the mother.",
+          "russo": "Она мама.",
+          "word_for_word": "she mom"
+        },
+        {
+          "english": "This is not a cake.",
+          "russo": "Это не торт.",
+          "word_for_word": "this not cake"
+        },
+        {
+          "english": "Is this a cake?",
+          "russo": "Это торт?",
+          "word_for_word": "this cake?"
+        }
+      ],
+      "erros": [
+        {
+          "errado": "Это есть мама",
+          "certo": "Это мама",
+          "motivo": "In the present tense «есть» is not used in place of «is». The sentence has only «Это» and the name."
+        },
+        {
+          "errado": "Это нет торт",
+          "certo": "Это не торт",
+          "motivo": "Inside a sentence, the negation is «не» and it comes before the word. «нет» is the «no» of the short answer."
+        }
+      ],
+      "tag": "Basic sentence"
+    }
+  ]
+}

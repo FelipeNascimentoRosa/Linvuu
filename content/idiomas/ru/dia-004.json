@@ -41,6 +41,82 @@
         ]
       },
       {
+        "tipo": "palavras",
+        "min": 2,
+        "itens": [
+          {
+            "ru": "Москва",
+            "translit": "maskvá",
+            "pt": "Moscou",
+            "en": "Moscow",
+            "audio": "Москва"
+          },
+          {
+            "ru": "метро",
+            "translit": "mitró",
+            "pt": "metrô",
+            "en": "metro",
+            "audio": "метро"
+          },
+          {
+            "ru": "театр",
+            "translit": "tiátr",
+            "pt": "teatro",
+            "en": "theater",
+            "audio": "театр"
+          },
+          {
+            "ru": "ресторан",
+            "translit": "ristarán",
+            "pt": "restaurante",
+            "en": "restaurant",
+            "audio": "ресторан"
+          },
+          {
+            "ru": "тут",
+            "translit": "tut",
+            "pt": "aqui",
+            "en": "here",
+            "audio": "тут"
+          },
+          {
+            "ru": "там",
+            "translit": "tam",
+            "pt": "lá",
+            "en": "there",
+            "audio": "там"
+          },
+          {
+            "ru": "не",
+            "translit": "nie",
+            "pt": "não (antes de uma palavra)",
+            "en": "not",
+            "audio": "не"
+          },
+          {
+            "ru": "торт",
+            "translit": "tort",
+            "pt": "bolo, torta",
+            "en": "cake",
+            "audio": "торт"
+          },
+          {
+            "ru": "кекс",
+            "translit": "kieks",
+            "pt": "bolinho",
+            "en": "cupcake",
+            "audio": "кекс"
+          },
+          {
+            "ru": "сок",
+            "translit": "sok",
+            "pt": "suco",
+            "en": "juice",
+            "audio": "сок"
+          }
+        ]
+      },
+      {
         "tipo": "gramatica",
         "min": 6,
         "titulo": "Sem «é» no presente: «Это мама»",
@@ -110,7 +186,7 @@
       },
       {
         "tipo": "exercicios",
-        "min": 12,
+        "min": 10,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -123,6 +199,7 @@
             ],
             "gabarito": "Это Москва.",
             "explicacao": "A última palavra é «Москва» (maskvá), com «к» e «в» juntos no meio.",
+            "dica": "A última palavra tem «к» e «в» juntos no meio.",
             "id": "ru-001-e40"
           },
           {
@@ -136,6 +213,7 @@
             ],
             "gabarito": "Там театр.",
             "explicacao": "Começa com «там» (lá), não «тут» (aqui). A última palavra é «театр».",
+            "dica": "Ouça a primeira palavra: ela diz se é aqui ou lá.",
             "id": "ru-001-e41"
           },
           {
@@ -149,6 +227,7 @@
             ],
             "gabarito": "Вот ресторан.",
             "explicacao": "A palavra final tem três sílabas e termina em n: «ресторан» (ristarán).",
+            "dica": "A última palavra é longa: tem três sílabas.",
             "id": "ru-001-e42"
           },
           {
@@ -162,6 +241,7 @@
             ],
             "gabarito": "Антон там.",
             "explicacao": "O nome é «Антон» (antón) e a palavra final é «там» (lá).",
+            "dica": "Compare o nome no começo e a palavra no fim.",
             "id": "ru-001-e43"
           },
           {
@@ -179,6 +259,7 @@
             "audio": "Вот метро.",
             "respostaEsperada": "Вот метро.",
             "explicacao": "Duas palavras: «Вот» e «метро». A segunda se escreve com «е», embora se diga mitró.",
+            "dica": "Duas palavras. Na segunda, a vogal que você ouve como «i» se escreve «е».",
             "id": "ru-001-e44"
           },
           {
@@ -187,6 +268,8 @@
             "audio": "Это не торт.",
             "respostaEsperada": "Это не торт.",
             "explicacao": "A negação «не» vem antes de «торт». Escreva as três palavras separadas.",
+            "passo": 4,
+            "dica": "Três palavras. A de negação vem antes da coisa negada.",
             "id": "ru-001-e45"
           },
           {
@@ -195,6 +278,8 @@
             "audio": "Там Антон.",
             "respostaEsperada": "Там Антон.",
             "explicacao": "Para dizer onde alguém está, basta «Там» e o nome. Não há verbo «estar».",
+            "passo": 1,
+            "dica": "Só duas palavras: onde e quem. Não há verbo.",
             "id": "ru-001-e46"
           },
           {
@@ -207,6 +292,8 @@
             ],
             "gabarito": "Это мама",
             "explicacao": "No presente o russo não usa «é». «Это мама» já quer dizer «esta é a mãe».",
+            "passo": 2,
+            "dica": "No presente o russo não usa o verbo «ser».",
             "id": "ru-001-e47"
           },
           {
@@ -228,6 +315,8 @@
             ],
             "gabarito": "nenhuma: o verbo é omitido",
             "explicacao": "O russo não tem «ser» no presente. A frase é só «ela mãe», e isso basta.",
+            "passo": 1,
+            "dica": "Lembre: não existe «ser» no presente.",
             "id": "ru-001-e48"
           },
           {
@@ -240,6 +329,8 @@
             ],
             "gabarito": "ela",
             "explicacao": "«Она» é «ela». «Он» é «ele» e «мама» é «mãe». Ouça a diferença: aná e on.",
+            "passo": 3,
+            "dica": "Ouça a diferença entre aná e on.",
             "id": "ru-001-e49"
           },
           {
@@ -252,6 +343,8 @@
             ],
             "gabarito": "Это не торт",
             "explicacao": "A negação «не» vem logo antes da palavra negada. «нет» é só para a resposta curta.",
+            "passo": 4,
+            "dica": "A negação vem logo antes da palavra negada.",
             "id": "ru-001-e50"
           },
           {
@@ -264,6 +357,8 @@
             ],
             "gabarito": "кекс",
             "explicacao": "A frase contrasta duas coisas: não é torta, é bolinho. «как» é «como» e «тут» é «aqui».",
+            "passo": 4,
+            "dica": "A frase contrasta duas coisas: o que não é e o que é.",
             "id": "ru-001-e51"
           },
           {
@@ -276,6 +371,8 @@
             ],
             "gabarito": "Это",
             "explicacao": "Para apresentar alguém, diz-se «Это» e o nome. «Как» é «como» e «Нет» é «não».",
+            "passo": 2,
+            "dica": "Para apresentar alguém, que palavra vem antes do nome?",
             "id": "ru-001-e52"
           },
           {
@@ -297,6 +394,7 @@
             ],
             "gabarito": "там",
             "explicacao": "O sentido é «lá», longe de quem fala: «там». «тут» é «aqui».",
+            "dica": "O teatro está longe de quem fala.",
             "id": "ru-001-e53"
           },
           {
@@ -309,6 +407,7 @@
             ],
             "gabarito": "тут",
             "explicacao": "Aqui é «тут», lá é «там». A frase contrasta os dois lugares.",
+            "dica": "A frase contrasta dois lugares: aqui e lá.",
             "id": "ru-001-e54"
           },
           {
@@ -320,6 +419,8 @@
             ],
             "gabarito": "Она мама.",
             "explicacao": "Sem «é»: o sujeito «Она» vem primeiro, depois «мама».",
+            "passo": 3,
+            "dica": "Sem «é»: o sujeito abre a frase.",
             "id": "ru-001-e55"
           },
           {
@@ -332,6 +433,8 @@
             ],
             "gabarito": "Это не торт.",
             "explicacao": "«не» vem imediatamente antes da palavra negada: «Это не торт».",
+            "passo": 4,
+            "dica": "A negação vem imediatamente antes da palavra negada.",
             "id": "ru-001-e56"
           },
           {
@@ -340,8 +443,9 @@
             "audio": "А это кто?",
             "respostaEsperada": "А это кто?",
             "explicacao": "E esta, quem é?",
-            "id": "ru-001-r04",
-            "complemento": true
+            "complemento": true,
+            "passo": 5,
+            "id": "ru-001-r04"
           },
           {
             "tipo": "sentence-ordering",
@@ -352,18 +456,22 @@
             ],
             "gabarito": "Там театр.",
             "explicacao": "«Там» (lá) abre a frase e depois vem a coisa. Não há verbo «estar».",
+            "passo": 1,
+            "dica": "Comece pela palavra que diz onde, depois a coisa.",
             "id": "ru-001-e57"
           },
           {
             "tipo": "producao",
             "enunciado": "Escreva em russo: «Esta é Anna. Ela é a mãe.»",
             "respostaEsperada": "Это Анна. Она мама.",
+            "passo": 3,
             "id": "ru-001-e58"
           },
           {
             "tipo": "producao",
             "enunciado": "Escreva em russo, em cirílico, duas frases com «Это» sobre coisas que você aprendeu hoje.",
             "respostaEsperada": "Это сок. Это торт.",
+            "passo": 2,
             "id": "ru-001-e59"
           },
           {
@@ -371,6 +479,56 @@
             "enunciado": "Leia em voz alta e escreva em português: «Кто там? Там Вера, она сестра.»",
             "respostaEsperada": "Quem está lá? Lá está Vera, ela é a irmã.",
             "id": "ru-001-e60"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como transformar a frase «Это торт.» em pergunta?",
+            "opcoes": [
+              "subindo a voz em «торт»: «Это торт?»",
+              "acrescentando «есть»",
+              "trocando a ordem: «Торт это?»"
+            ],
+            "gabarito": "subindo a voz em «торт»: «Это торт?»",
+            "explicacao": "A pergunta usa a mesma frase, com a voz subindo na palavra sobre a qual você pergunta.",
+            "passo": 5,
+            "dica": "Em russo a ordem das palavras não muda; muda a voz.",
+            "id": "ru-001-u01"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «Isto é suco?»",
+            "opcoes": [
+              "сок",
+              "Это"
+            ],
+            "gabarito": "Это сок?",
+            "explicacao": "A ordem das palavras não muda: «Это сок?». O que muda é a entonação.",
+            "passo": 5,
+            "dica": "A ordem é a da afirmação; só a voz muda.",
+            "id": "ru-001-u02"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Por que não se diz «Это есть мама»?",
+            "opcoes": [
+              "porque «есть» não entra nestas frases do dia a dia",
+              "porque «есть» quer dizer «não»",
+              "porque falta um pronome"
+            ],
+            "gabarito": "porque «есть» não entra nestas frases do dia a dia",
+            "explicacao": "Nestas frases do dia a dia, sem verbo, o russo não usa «есть».",
+            "passo": 6,
+            "dica": "O dicionário traduz «есть» por «ser», mas essa palavra não entra aqui.",
+            "id": "ru-001-u03"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Corrija e escreva certo, sem «есть»: «Она есть сестра.»",
+            "respostaEsperada": "Она сестра.",
+            "explicacao": "Sem «есть»: «Она сестра.»",
+            "passo": 6,
+            "dica": "Tire a palavra que não entra no presente.",
+            "id": "ru-001-u04"
           }
         ]
       },

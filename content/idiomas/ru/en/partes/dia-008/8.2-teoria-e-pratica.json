@@ -1,0 +1,173 @@
+{
+  "sessaoIdx": 0,
+  "parte": "8.2",
+  "nome": "teoria-e-pratica",
+  "blocos": [
+    {
+      "tipo": "gramatica",
+      "min": 5,
+      "titulo": "Pronouns and the missing verb «to be»",
+      "explicacao": "STEP 1: Pronouns are short words, and you have already used three: «я» (yah), I; «ты» (tih), you (informal); and «вы» (vih), you (formal or plural). STEP 2: The others are «он» (ohn), he; «она» (ah-NAH), she; «оно» (ah-NOH), it, for neuter things; «мы» (mih), we; and «они» (ah-NEE), they. STEP 3: Russian has no verb «to be» in the present tense. To say «I am a student», say only «Я студент» (yah stoo-DYENT). Literally: «I student». STEP 4: This applies to all pronouns: «Он студент», «Она студентка», «Мы тут», «Они там». No verb in the middle. STEP 5: In writing, between two nouns, a dash is sometimes put in place of the «is»: «Антон — студент». When speaking, make a small pause where the dash is. STEP 6: A man says «студент» and a woman says «студентка». With «Я», the next word shows the gender of the speaker.",
+      "comparacao": "in English the verb changes with the person: «I am», «he is», «we are». In Russian, in the present tense, nothing changes and nothing appears: only the pronoun and the rest of the sentence.",
+      "exemplos": [
+        {
+          "ru": "Я студент.",
+          "pt": "I am a student. A man is speaking."
+        },
+        {
+          "ru": "Ты студентка?",
+          "pt": "Are you a student? To a friend."
+        },
+        {
+          "ru": "Вы студент?",
+          "pt": "Are you a student? (formal)"
+        },
+        {
+          "ru": "Он брат.",
+          "pt": "He is the brother."
+        },
+        {
+          "ru": "Она сестра.",
+          "pt": "She is the sister."
+        },
+        {
+          "ru": "Мы тут.",
+          "pt": "We are here."
+        },
+        {
+          "ru": "Они там.",
+          "pt": "They are over there."
+        }
+      ],
+      "tabela": [
+        {
+          "pronome": "я",
+          "pronounced": "iá",
+          "significa": "eu",
+          "exemplo": "Я студентка."
+        },
+        {
+          "pronome": "ты",
+          "pronounced": "tih",
+          "significa": "you (a friend, informal)",
+          "exemplo": "Ты студент?"
+        },
+        {
+          "pronome": "вы",
+          "pronounced": "vih",
+          "significa": "you (formal, or plural)",
+          "exemplo": "Вы студент?"
+        },
+        {
+          "pronome": "он",
+          "pronounced": "on",
+          "significa": "he",
+          "exemplo": "Он брат."
+        },
+        {
+          "pronome": "она",
+          "pronounced": "ah-NAH",
+          "significa": "she",
+          "exemplo": "Она сестра."
+        },
+        {
+          "pronome": "оно",
+          "pronounced": "ah-NOH",
+          "significa": "it (neuter thing)",
+          "exemplo": "Это кино. Оно там."
+        },
+        {
+          "pronome": "мы",
+          "pronounced": "mih",
+          "significa": "we",
+          "exemplo": "Мы тут."
+        },
+        {
+          "pronome": "они",
+          "pronounced": "ah-NEE",
+          "significa": "they",
+          "exemplo": "Они там."
+        }
+      ],
+      "erros": [
+        {
+          "errado": "Я есть студент",
+          "certo": "Я студент",
+          "motivo": "In the present tense «есть» is not used in place of «is». The pronoun and the word are enough."
+        },
+        {
+          "errado": "Она студент",
+          "certo": "Она студентка",
+          "motivo": "For a woman, the word changes: «студентка»."
+        }
+      ],
+      "tag": "Pronouns"
+    },
+    {
+      "tipo": "gramatica",
+      "min": 5,
+      "titulo": "The gender of nouns: masculine, feminine and neuter",
+      "explicacao": "STEP 1: Every Russian noun has a gender: masculine, feminine or neuter. You find the gender by looking at the last letter. STEP 2: Ends in a consonant, or in «й»: masculine. Examples: «брат» (braht), «дом» (dohm), «город» (GOH-raht) and «музей» (moo-ZEY). STEP 3: Ends in «а»: feminine. Examples: «мама» (MAH-mah), «сестра» (sees-TRAH), «школа» (SHKOH-lah) and «жена» (zhee-NAH). STEP 4: Ends in «о»: neuter. Examples: «кино» (kee-NOH), «метро» (mee-TROH) and «фото» (FOH-tah). STEP 5: Careful: in English only people and some animals have a gender (he and she), while things are «it». In Russian every noun has one, so a thing can be «he» or «she»: «брат» is «он», «сестра» is «она», and «кино» is «оно». «Игра», game, is feminine in Russian. And «папа» is masculine, although it ends in «а», because he is a man. STEP 6: The gender chooses the pronoun: masculine is «он», feminine is «она» and neuter is «оно». That is why «брат» is «он», «сестра» is «она» and «кино» is «оно». You will see other endings in lessons 4 and 5.",
+      "comparacao": "English has no articles that show gender, so you never had to think about it. Russian has no articles either: the ending of the word is what shows the gender.",
+      "exemplos": [
+        {
+          "ru": "Это брат. Он студент.",
+          "pt": "This is the brother. He is a student."
+        },
+        {
+          "ru": "Это сестра. Она студентка.",
+          "pt": "This is the sister. She is a student."
+        },
+        {
+          "ru": "Это дом. Он там.",
+          "pt": "This is the house. It is over there."
+        },
+        {
+          "ru": "Это школа. Она там.",
+          "pt": "This is the school. It is over there."
+        },
+        {
+          "ru": "Это кино. Оно там.",
+          "pt": "This is the cinema. It is over there."
+        },
+        {
+          "ru": "Это фото. Оно тут.",
+          "pt": "This is the photo. It is here."
+        }
+      ],
+      "tabela": [
+        {
+          "termina_em": "consonant or «й»",
+          "gender": "masculine",
+          "pronome": "он",
+          "exemplos": "брат, дом, город, музей"
+        },
+        {
+          "termina_em": "«а»",
+          "gender": "feminine",
+          "pronome": "она",
+          "exemplos": "мама, сестра, школа, жена, игра"
+        },
+        {
+          "termina_em": "«о»",
+          "gender": "neuter",
+          "pronome": "оно",
+          "exemplos": "кино, метро, фото"
+        }
+      ],
+      "erros": [
+        {
+          "errado": "Папа она",
+          "certo": "Папа он",
+          "motivo": "«Папа» ends in «а», but he is a man. That is why it is masculine and the pronoun is «он»."
+        },
+        {
+          "errado": "Кино она",
+          "certo": "Кино оно",
+          "motivo": "Words ending in «о» are neuter. The pronoun is «оно», not «она»."
+        }
+      ],
+      "tag": "Nouns"
+    }
+  ]
+}

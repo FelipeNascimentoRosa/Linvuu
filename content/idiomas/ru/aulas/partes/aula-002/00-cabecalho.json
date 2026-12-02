@@ -1,0 +1,43 @@
+{
+  "formato": {
+    "eol": "\n"
+  },
+  "base": {
+    "idioma": "ru",
+    "aula": 2,
+    "modulo": 1,
+    "ciclo": 1,
+    "nivel": "zero",
+    "status": "publicada",
+    "titulo": "Olá, mundo!",
+    "objetivo": "Cumprimentar em qualquer situação, reconhecer 13 letras novas, dizer como você se chama e distinguir formal de informal.",
+    "duracaoTotalMin": 120,
+    "sessoes": [
+      {
+        "sessao": "S1",
+        "titulo": "Alfabeto grupo 3, parte 1",
+        "duracaoMin": 30,
+        "blocos": "@partes"
+      },
+      {
+        "sessao": "S2",
+        "titulo": "Alfabeto grupo 3, parte 2 e cumprimentos",
+        "duracaoMin": 30,
+        "blocos": "@partes"
+      },
+      {
+        "sessao": "S3",
+        "titulo": "Diálogos informal e formal",
+        "duracaoMin": 30,
+        "blocos": "@partes"
+      },
+      {
+        "sessao": "S4",
+        "titulo": "Pronomes, «ser» e gênero",
+        "duracaoMin": 30,
+        "blocos": "@partes"
+      }
+    ],
+    "notasParaOAluno": "Você já cumprimenta, diz o seu nome, escolhe entre «ты» e «вы» e apresenta a família. Próxima aula: as últimas letras do alfabeto e a apresentação completa."
+  }
+}

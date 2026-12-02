@@ -1,0 +1,132 @@
+{
+  "sessaoIdx": 0,
+  "parte": "1.1",
+  "nome": "escuta",
+  "blocos": [
+    {
+      "tipo": "intro",
+      "min": 2,
+      "texto": "Você não precisa decorar. Ouça, repita, siga. Hoje o russo vai soar estranho por alguns minutos e familiar no fim. Primeiro você ouve os sons, depois vê as letras. Ao final desta sessão você lê as primeiras palavras em russo, como «мама» (máma) e «кот» (kot)."
+    },
+    {
+      "tipo": "alfabeto",
+      "min": 5,
+      "grupos": [
+        {
+          "nome": "Grupo 1 — Aliadas",
+          "letras": [
+            {
+              "maiuscula": "А",
+              "minuscula": "а",
+              "som": "como o «a» de «casa»",
+              "ipa": "[a]",
+              "exemplo": "мама",
+              "exemploPt": "mãe"
+            },
+            {
+              "maiuscula": "К",
+              "minuscula": "к",
+              "som": "como em «kilo»",
+              "ipa": "[k]",
+              "exemplo": "как",
+              "exemploPt": "como"
+            },
+            {
+              "maiuscula": "М",
+              "minuscula": "м",
+              "som": "como em «mãe»",
+              "ipa": "[m]",
+              "exemplo": "мама",
+              "exemploPt": "mãe"
+            },
+            {
+              "maiuscula": "О",
+              "minuscula": "о",
+              "som": "como o «o» de «bola» (quando tem acento)",
+              "ipa": "[o]",
+              "exemplo": "кот",
+              "exemploPt": "gato"
+            },
+            {
+              "maiuscula": "Т",
+              "minuscula": "т",
+              "som": "como em «teto»",
+              "ipa": "[t]",
+              "exemplo": "тот",
+              "exemploPt": "aquele"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 5,
+      "itens": [
+        {
+          "ru": "мама",
+          "translit": "máma",
+          "pt": "mãe",
+          "en": "mom",
+          "audio": "мама"
+        },
+        {
+          "ru": "как",
+          "translit": "kak",
+          "pt": "como",
+          "en": "how",
+          "audio": "как"
+        },
+        {
+          "ru": "кто",
+          "translit": "kto",
+          "pt": "quem",
+          "en": "who",
+          "audio": "кто"
+        },
+        {
+          "ru": "это",
+          "translit": "éta",
+          "pt": "isto é, este é",
+          "en": "this is",
+          "audio": "это"
+        },
+        {
+          "ru": "тот",
+          "translit": "tot",
+          "pt": "aquele",
+          "en": "that one",
+          "audio": "тот"
+        },
+        {
+          "ru": "кот",
+          "translit": "kot",
+          "pt": "gato",
+          "en": "cat",
+          "audio": "кот"
+        },
+        {
+          "ru": "так",
+          "translit": "tak",
+          "pt": "assim",
+          "en": "like this",
+          "audio": "так"
+        },
+        {
+          "ru": "он",
+          "translit": "on",
+          "pt": "ele",
+          "en": "he",
+          "audio": "он"
+        },
+        {
+          "ru": "она",
+          "translit": "aná",
+          "pt": "ela",
+          "en": "she",
+          "audio": "она"
+        }
+      ]
+    }
+  ]
+}

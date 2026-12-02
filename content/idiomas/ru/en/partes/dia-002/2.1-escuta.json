@@ -1,0 +1,148 @@
+{
+  "sessaoIdx": 0,
+  "parte": "2.1",
+  "nome": "escuta",
+  "blocos": [
+    {
+      "tipo": "intro",
+      "min": 2,
+      "texto": "Today the seven trickiest letters arrive: the false friends. They look like letters of the English alphabet, but they have a different sound. «В» looks like a B, but sounds like V. «Н» looks like an H, but sounds like N. «Р» looks like a P, but sounds like R. «С» looks like a C, but sounds like S. «У» looks like a Y, but sounds like «oo». «Х» looks like an X, but it is a rough «kh» from the throat, like «ch» in Scottish «loch». And «Е» sounds like «ye». Golden rule: if a letter looks Latin, be suspicious and listen."
+    },
+    {
+      "tipo": "alfabeto",
+      "min": 4,
+      "grupos": [
+        {
+          "nome": "Group 2 — False friends",
+          "letras": [
+            {
+              "maiuscula": "В",
+              "minuscula": "в",
+              "som": "like the «v» in «van»",
+              "ipa": "[v]",
+              "exemplo": "вот",
+              "exemploPt": "here it is"
+            },
+            {
+              "maiuscula": "Е",
+              "minuscula": "е",
+              "som": "like «ye» in «yes»",
+              "ipa": "[je]",
+              "exemplo": "нет",
+              "exemploPt": "no"
+            },
+            {
+              "maiuscula": "Н",
+              "minuscula": "н",
+              "som": "like the «n» in «no»",
+              "ipa": "[n]",
+              "exemplo": "он",
+              "exemploPt": "he"
+            },
+            {
+              "maiuscula": "Р",
+              "minuscula": "р",
+              "som": "a tapped «r», like the «tt» in American «butter» (one quick tap of the tongue)",
+              "ipa": "[r]",
+              "exemplo": "сор",
+              "exemploPt": "trash"
+            },
+            {
+              "maiuscula": "С",
+              "minuscula": "с",
+              "som": "like the «s» in «sun»",
+              "ipa": "[s]",
+              "exemplo": "сок",
+              "exemploPt": "juice"
+            },
+            {
+              "maiuscula": "У",
+              "minuscula": "у",
+              "som": "like the «oo» in «moon»",
+              "ipa": "[u]",
+              "exemplo": "утка",
+              "exemploPt": "duck"
+            },
+            {
+              "maiuscula": "Х",
+              "minuscula": "х",
+              "som": "like «ch» in Scottish «loch» (a rough sound from the throat)",
+              "ipa": "[x]",
+              "exemplo": "хор",
+              "exemploPt": "choir"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 2,
+      "itens": [
+        {
+          "ru": "вот",
+          "translit": "voht",
+          "pt": "here it is",
+          "en": "here is",
+          "audio": "вот"
+        },
+        {
+          "ru": "нет",
+          "translit": "nyet",
+          "pt": "no (answer)",
+          "en": "no",
+          "audio": "нет"
+        },
+        {
+          "ru": "не",
+          "translit": "nyeh",
+          "pt": "not (before a word)",
+          "en": "not",
+          "audio": "не"
+        },
+        {
+          "ru": "а",
+          "translit": "ah",
+          "pt": "and, but",
+          "en": "and, but",
+          "audio": "а"
+        },
+        {
+          "ru": "там",
+          "translit": "tahm",
+          "pt": "there",
+          "en": "there",
+          "audio": "там"
+        },
+        {
+          "ru": "тут",
+          "translit": "toot",
+          "pt": "here",
+          "en": "here",
+          "audio": "тут"
+        },
+        {
+          "ru": "сок",
+          "translit": "sohk",
+          "pt": "juice",
+          "en": "juice",
+          "audio": "сок"
+        },
+        {
+          "ru": "сор",
+          "translit": "sohr",
+          "pt": "trash",
+          "en": "trash",
+          "audio": "сор"
+        },
+        {
+          "ru": "хор",
+          "translit": "khohr",
+          "pt": "choir",
+          "en": "choir",
+          "audio": "хор"
+        }
+      ]
+    }
+  ]
+}

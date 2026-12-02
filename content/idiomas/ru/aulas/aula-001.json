@@ -187,6 +187,8 @@
               ],
               "gabarito": "мама",
               "explicacao": "Você ouviu duas sílabas iguais, «ma-ma». «кто» e «как» têm uma sílaba só.",
+              "passo": 2,
+              "dica": "Conte as sílabas que você ouve: aqui são duas, iguais.",
               "id": "ru-001-e01"
             },
             {
@@ -200,6 +202,7 @@
               ],
               "gabarito": "кот",
               "explicacao": "O som do meio é «o»: k-o-t. Em «кто» o «т» vem antes do «о», e «тот» começa com «т».",
+              "dica": "Escute o som do meio: é uma vogal entre dois sons de consoante.",
               "id": "ru-001-e02"
             },
             {
@@ -213,6 +216,7 @@
               ],
               "gabarito": "как",
               "explicacao": "A palavra começa com o som k (letra «к»). «так» começa com t.",
+              "dica": "Descubra o primeiro som: é um k, não um t.",
               "id": "ru-001-e03"
             },
             {
@@ -226,6 +230,7 @@
               ],
               "gabarito": "тот",
               "explicacao": "Começa e termina com t: tot. «кот» começa com k e «так» termina com k.",
+              "dica": "Compare o primeiro e o último som: aqui eles são iguais.",
               "id": "ru-001-e04"
             },
             {
@@ -238,6 +243,7 @@
               ],
               "gabarito": "gato",
               "explicacao": "Leia letra por letra: «к» (k), «о» (o), «т» (t). Juntas: kot, gato. «мама» é mãe e «как» é como.",
+              "dica": "Leia letra por letra, к, о, т, e junte os três sons.",
               "id": "ru-001-e05"
             },
             {
@@ -250,6 +256,7 @@
               ],
               "gabarito": "М",
               "explicacao": "«М» é a letra de «мама». O «Т» faz o som t e o «К» faz o som k.",
+              "dica": "Pense na primeira letra de «мама»: o som m abre a palavra.",
               "id": "ru-001-e06"
             },
             {
@@ -262,6 +269,7 @@
               ],
               "gabarito": "кто",
               "explicacao": "«кто» (kto) é «quem». «как» é «como» e «тот» é «aquele».",
+              "dica": "Lembre da pergunta sobre uma pessoa: «___ это?».",
               "id": "ru-001-e07"
             },
             {
@@ -274,6 +282,7 @@
               ],
               "gabarito": "Кто",
               "explicacao": "A resposta fala de uma pessoa, a mãe. Então a pergunta é «quem»: «Кто».",
+              "dica": "A resposta fala da mãe, uma pessoa. Que palavra pergunta por pessoas?",
               "id": "ru-001-e08"
             },
             {
@@ -286,6 +295,7 @@
               ],
               "gabarito": "мама",
               "explicacao": "A pergunta pede uma pessoa. «мама» responde; «как» e «кто» são palavras de pergunta.",
+              "dica": "A pergunta quer uma pessoa. Qual das opções é uma pessoa?",
               "id": "ru-001-e09"
             },
             {
@@ -297,6 +307,7 @@
               ],
               "gabarito": "Кто это?",
               "explicacao": "Como em português, a palavra de pergunta vem primeiro: «Кто» (quem), depois «это» (este).",
+              "dica": "A palavra de pergunta vem primeiro, como em português.",
               "id": "ru-001-e10"
             },
             {
@@ -305,13 +316,127 @@
               "audio": "мама",
               "respostaEsperada": "мама",
               "explicacao": "Escreva letra por letra: м, а, м, а. A palavra repete o par «ма».",
+              "passo": 2,
+              "dica": "São quatro letras e duas sílabas iguais.",
               "id": "ru-001-e11"
             },
             {
               "tipo": "producao",
               "enunciado": "Leia em voz alta «тот кот» e escreva em português o que significa.",
               "respostaEsperada": "Aquele gato",
+              "passo": 4,
               "id": "ru-001-e12"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Numa palavra russa de duas sílabas, quantas sílabas levam a força (o acento tônico)?",
+              "opcoes": [
+                "uma",
+                "duas",
+                "nenhuma"
+              ],
+              "gabarito": "uma",
+              "explicacao": "Toda palavra com duas sílabas ou mais tem uma só sílaba tônica: a mais longa, mais alta e mais clara.",
+              "passo": 1,
+              "dica": "Em português também é assim: em «sabiá», uma parte soa mais forte que as outras.",
+              "id": "ru-001-p01"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça «мама» e repita batendo palma na sílaba mais forte. Depois mostre a resposta.",
+              "audio": "мама",
+              "respostaEsperada": "ма́ма",
+              "explicacao": "Mãe. A força cai no primeiro «ма».",
+              "passo": 1,
+              "id": "ru-001-p02"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Ouça «она». Em qual sílaba está a força?",
+              "audio": "она",
+              "opcoes": [
+                "na última: «на»",
+                "na primeira: «о»"
+              ],
+              "gabarito": "na última: «на»",
+              "explicacao": "Lê-se aná, com a força no «ná». A primeira sílaba, sem força, fica fraca e curta.",
+              "passo": 3,
+              "dica": "Qual das duas sílabas é mais longa e mais alta?",
+              "id": "ru-001-p03"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "она",
+              "respostaEsperada": "она",
+              "explicacao": "Escreve-se «она» e diz-se aná, com a força no final.",
+              "passo": 3,
+              "dica": "São três letras e duas sílabas. Escreva como se escreve, não como soa.",
+              "id": "ru-001-p04"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Quantas sílabas tem «кот»?",
+              "opcoes": [
+                "uma",
+                "duas",
+                "três"
+              ],
+              "gabarito": "uma",
+              "explicacao": "«кот» tem uma só vogal, o «о». Então é uma sílaba só e ela é forte por inteiro.",
+              "passo": 4,
+              "dica": "Conte as vogais da palavra: cada vogal é uma sílaba.",
+              "id": "ru-001-p05"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Escreva em cirílico a palavra «gato» (uma sílaba só).",
+              "respostaEsperada": "кот",
+              "explicacao": "«кот» se escreve com «к», «о» e «т».",
+              "passo": 4,
+              "dica": "Pense nos sons k-o-t e escreva uma letra para cada som.",
+              "id": "ru-001-p06"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Você aprende uma palavra russa nova. Como guardar onde fica a força?",
+              "opcoes": [
+                "ouvindo o áudio e repetindo",
+                "olhando o tracinho, que sempre vem escrito",
+                "supondo que é sempre a primeira sílaba"
+              ],
+              "gabarito": "ouvindo o áudio e repetindo",
+              "explicacao": "O lugar da força muda de palavra para palavra e quase não aparece na escrita. Por isso, ouça o áudio e guarde onde ela está.",
+              "passo": 5,
+              "dica": "O acento russo não tem lugar fixo e quase nunca vem escrito.",
+              "id": "ru-001-p07"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça «это» e repita com a força no «э». Depois mostre a resposta.",
+              "audio": "это",
+              "respostaEsperada": "э́то",
+              "explicacao": "Isto é. A força está no primeiro «э».",
+              "passo": 5,
+              "id": "ru-001-p08"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça «она» e repita com a força no final. Depois mostre a resposta.",
+              "audio": "она",
+              "respostaEsperada": "она́",
+              "explicacao": "Ela. A força está no «на».",
+              "passo": 3,
+              "id": "ru-001-p09"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça «кот» e repita: uma sílaba só, forte por inteiro. Depois mostre a resposta.",
+              "audio": "кот",
+              "respostaEsperada": "кот",
+              "explicacao": "Gato. Uma sílaba só.",
+              "passo": 4,
+              "id": "ru-001-p10"
             }
           ]
         },
@@ -407,7 +532,7 @@
         },
         {
           "tipo": "palavras",
-          "min": 4,
+          "min": 2,
           "itens": [
             {
               "ru": "вот",
@@ -471,7 +596,13 @@
               "pt": "coro",
               "en": "choir",
               "audio": "хор"
-            },
+            }
+          ]
+        },
+        {
+          "tipo": "palavras",
+          "min": 2,
+          "itens": [
             {
               "ru": "нос",
               "translit": "nos",
@@ -656,6 +787,7 @@
               ],
               "gabarito": "нет",
               "explicacao": "O som inicial é n (letra «н»). «вот» começa com v e «нос» termina com s.",
+              "dica": "Descubra o primeiro som: é um n.",
               "id": "ru-001-e13"
             },
             {
@@ -669,6 +801,7 @@
               ],
               "gabarito": "вот",
               "explicacao": "O som inicial é v (letra «в»). «тот» começa com t.",
+              "dica": "O primeiro som é v, e a letra se parece com um B.",
               "id": "ru-001-e14"
             },
             {
@@ -682,6 +815,7 @@
               ],
               "gabarito": "сок",
               "explicacao": "Decida pela última letra: «к» (k) em «сок», «р» em «сор», «н» em «сон».",
+              "dica": "As três palavras começam igual: ouça o último som.",
               "id": "ru-001-e15"
             },
             {
@@ -695,6 +829,7 @@
               ],
               "gabarito": "нос",
               "explicacao": "A ordem dos sons é n-o-s. «сон» é o contrário: s-o-n.",
+              "dica": "Ouça a ordem dos sons: n, o, s.",
               "id": "ru-001-e16"
             },
             {
@@ -708,6 +843,7 @@
               ],
               "gabarito": "Не за что.",
               "explicacao": "É a resposta educada a um «obrigado». «Как дела?» é uma pergunta e «Спасибо» é o próprio agradecimento.",
+              "dica": "É o que se responde quando alguém agradece.",
               "id": "ru-001-e17"
             },
             {
@@ -720,6 +856,7 @@
               ],
               "gabarito": "В",
               "explicacao": "O «В» russo é o nosso «v», como em «вот». É uma falsa amiga: parece B, soa V.",
+              "dica": "A letra que parece um B abre a palavra «вот».",
               "id": "ru-001-e18"
             },
             {
@@ -732,6 +869,7 @@
               ],
               "gabarito": "Н",
               "explicacao": "O «Н» é o nosso «n», como em «нет». O «Х» é outra letra, de som forte de garganta.",
+              "dica": "Ela abre a palavra «нет».",
               "id": "ru-001-e19"
             },
             {
@@ -744,6 +882,7 @@
               ],
               "gabarito": "Р",
               "explicacao": "O «Р» russo é o nosso «r», como em «сор». O som do P é outra letra, que você vê amanhã.",
+              "dica": "Ela está no meio de «сор».",
               "id": "ru-001-e20"
             },
             {
@@ -756,6 +895,7 @@
               ],
               "gabarito": "lixo",
               "explicacao": "«сор» é lixo. Suco é «сок» (termina em «к») e sono é «сон» (termina em «н»).",
+              "dica": "Leia letra por letra, с-о-р, e compare a última letra com a de «сок» e a de «сон».",
               "id": "ru-001-e21"
             },
             {
@@ -768,6 +908,7 @@
               ],
               "gabarito": "С",
               "explicacao": "O «С» russo é sempre «s», como em «сок». Nunca soa «k» nem «ts».",
+              "dica": "Ela abre a palavra «сок».",
               "id": "ru-001-e22"
             },
             {
@@ -780,6 +921,7 @@
               ],
               "gabarito": "Нет",
               "explicacao": "A resposta é negativa: o que vem depois é a correção, «é bolinho». Por isso começa com «Нет» (não).",
+              "dica": "A segunda parte corrige a pergunta. Que palavra abre uma correção?",
               "id": "ru-001-e23"
             },
             {
@@ -792,6 +934,7 @@
               ],
               "gabarito": "Хорошо",
               "explicacao": "«Хорошо, спасибо» quer dizer «bem, obrigado». «Нет» e «Кто» não respondem a «как дела».",
+              "dica": "Que palavra responde a «Como vai?» sem negar nada?",
               "id": "ru-001-e24"
             },
             {
@@ -804,6 +947,7 @@
               ],
               "gabarito": "Нет, там сок.",
               "explicacao": "A resposta começa com «Нет»; depois vem o lugar («там») e a coisa («сок»). Não há verbo «estar» no meio.",
+              "dica": "Comece pela resposta curta e depois diga onde está o suco.",
               "id": "ru-001-e25"
             },
             {
@@ -812,6 +956,7 @@
               "audio": "сок",
               "respostaEsperada": "сок",
               "explicacao": "Escreva s, o, k: «сок». O «с» russo não é o «c» de casa: é sempre o som s.",
+              "dica": "Três letras: o som s, depois o, depois k.",
               "id": "ru-001-e26"
             },
             {
@@ -824,7 +969,88 @@
               ],
               "gabarito": "tudo bem, normal",
               "explicacao": "«Нормально» é «tudo bem, ok». Não é «anormal»: é uma falsa amiga do português.",
+              "dica": "Parece uma palavra do português. Não confie só na aparência.",
               "id": "ru-001-e27"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "нет",
+              "respostaEsperada": "нет",
+              "explicacao": "Escreve-se н-е-т: «нет». O «н» parece um H, mas faz o som n.",
+              "dica": "O primeiro som é n, que se escreve com a falsa amiga do H.",
+              "id": "ru-001-q01"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "нос",
+              "respostaEsperada": "нос",
+              "explicacao": "«нос»: н (n), о (o), с (s). O «с» russo é sempre s.",
+              "dica": "A falsa amiga do C aparece no final.",
+              "id": "ru-001-q02"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "торт",
+              "respostaEsperada": "торт",
+              "explicacao": "«торт»: т, о, р, т. O «р» é a falsa amiga do P e faz o som r.",
+              "dica": "Quatro letras: t, o, r, t. Atenção à letra que parece um P.",
+              "id": "ru-001-q03"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Escreva em russo: «Aqui está o suco.»",
+              "respostaEsperada": "Вот сок.",
+              "explicacao": "«Вот» mostra algo e «сок» é a coisa. Não há verbo no meio.",
+              "dica": "Duas palavras: a que mostra («aqui está») e a coisa mostrada.",
+              "id": "ru-001-q04"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene: «Isto é um bolinho?»",
+              "opcoes": [
+                "кекс",
+                "Это"
+              ],
+              "gabarito": "Это кекс?",
+              "explicacao": "A ordem é a mesma da afirmação: «Это кекс?». Só a entonação muda.",
+              "dica": "A ordem é a da afirmação: o que muda a frase em pergunta é a entonação.",
+              "id": "ru-001-q05"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+              "audio": "Спасибо!",
+              "respostaEsperada": "Спасибо!",
+              "explicacao": "Obrigado!",
+              "id": "ru-001-q06"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+              "audio": "Не за что.",
+              "respostaEsperada": "Не за что.",
+              "explicacao": "De nada.",
+              "id": "ru-001-q07"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "— Спасибо! — ___ ___ ___. (de nada)",
+              "respostaEsperada": "Не за что",
+              "explicacao": "A resposta educada a «Спасибо» é «Не за что»: de nada.",
+              "dica": "São três palavras. A primeira é a de negação que vem antes de uma palavra.",
+              "id": "ru-001-q08"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "Нормально, спасибо.",
+              "respostaEsperada": "Нормально, спасибо.",
+              "explicacao": "«Нормально, спасибо» é «tudo bem, obrigado». Escreva as duas palavras com a vírgula.",
+              "dica": "Duas palavras separadas por vírgula. A primeira se parece com «normal».",
+              "id": "ru-001-q09"
             }
           ]
         },
@@ -954,6 +1180,20 @@
               "pt": "sabor, gosto",
               "en": "taste",
               "audio": "вкус"
+            },
+            {
+              "ru": "сестра",
+              "translit": "sistrá",
+              "pt": "irmã",
+              "en": "sister",
+              "audio": "сестра"
+            },
+            {
+              "ru": "Антон",
+              "translit": "antón",
+              "pt": "Antón (nome de homem)",
+              "en": "Anton (man's name)",
+              "audio": "Антон"
             }
           ]
         },
@@ -1100,6 +1340,7 @@
               ],
               "gabarito": "Кто это?",
               "explicacao": "A frase começa com «Кто» (quem). «Как дела?» começa com «как» e «Это мама» não é pergunta.",
+              "dica": "A frase começa com a palavra de pergunta «quem».",
               "id": "ru-001-e28"
             },
             {
@@ -1113,6 +1354,7 @@
               ],
               "gabarito": "Это сестра.",
               "explicacao": "A última palavra é «сестра» (sistrá), com o «с» do início e o «р» no meio.",
+              "dica": "As três frases começam igual: compare só a última palavra.",
               "id": "ru-001-e29"
             },
             {
@@ -1126,6 +1368,7 @@
               ],
               "gabarito": "Вот сок.",
               "explicacao": "A última palavra tem uma sílaba só e termina em k: «сок».",
+              "dica": "Ouça a última palavra: ela tem uma sílaba só.",
               "id": "ru-001-e30"
             },
             {
@@ -1138,6 +1381,8 @@
               ],
               "gabarito": "na última sílaba, «на»",
               "explicacao": "Lê-se aná, com força no «ná». Por isso o «о» da primeira sílaba, sem acento, soa «а».",
+              "passo": 2,
+              "dica": "Diga devagar, aná. Qual sílaba é mais forte?",
               "id": "ru-001-e31"
             },
             {
@@ -1150,6 +1395,8 @@
               ],
               "gabarito": "mitró",
               "explicacao": "O «е» sem acento soa quase «и» e a força cai no «ро»: mitró.",
+              "passo": 4,
+              "dica": "A força cai na última sílaba. As vogais antes dela ficam fracas.",
               "id": "ru-001-e32"
             },
             {
@@ -1162,6 +1409,8 @@
               ],
               "gabarito": "maskvá",
               "explicacao": "O «о» sem acento soa «а» e a força cai no «ква»: maskvá.",
+              "passo": 2,
+              "dica": "O primeiro «о» está longe da força.",
               "id": "ru-001-e33"
             },
             {
@@ -1174,6 +1423,8 @@
               ],
               "gabarito": "como «f»",
               "explicacao": "No fim da palavra, a sonora «в» perde a vibração e vira a surda «ф»: ramánaf.",
+              "passo": 8,
+              "dica": "Lembre da regra do final: a sonora perde a vibração.",
               "id": "ru-001-e34"
             },
             {
@@ -1186,6 +1437,7 @@
               ],
               "gabarito": "сестра",
               "explicacao": "A pergunta «Кто это?» pede uma pessoa. «сестра» é uma pessoa; «как» e «нет» não respondem a «quem».",
+              "dica": "A pergunta pede uma pessoa. Qual opção é uma pessoa?",
               "id": "ru-001-e35"
             },
             {
@@ -1198,6 +1450,7 @@
               ],
               "gabarito": "Как",
               "explicacao": "«Как дела?» é a pergunta fixa para «como vai?». Com «Кто» a frase quereria dizer «quem vai».",
+              "dica": "É a pergunta fixa para saber se a pessoa está bem.",
               "id": "ru-001-e36"
             },
             {
@@ -1210,6 +1463,7 @@
               ],
               "gabarito": "Это",
               "explicacao": "Para apresentar alguém, diz-se «Это» e o nome, sem verbo no meio.",
+              "dica": "Para apresentar alguém, que palavra vem antes do nome?",
               "id": "ru-001-e37"
             },
             {
@@ -1218,6 +1472,7 @@
               "audio": "Это Антон.",
               "respostaEsperada": "Это Антон.",
               "explicacao": "Quatro letras em «Это» e depois o nome. O nome é lido como se escreve, com o «о» tônico: antón.",
+              "dica": "Uma palavra curta de quatro letras e depois um nome, lido como se escreve.",
               "id": "ru-001-e38"
             },
             {
@@ -1229,7 +1484,199 @@
               ],
               "gabarito": "Вот ресторан.",
               "explicacao": "Para mostrar algo, diz-se «Вот» primeiro e depois a coisa. Não há «está» em russo.",
+              "dica": "Mostre primeiro com «Вот» e depois diga a coisa.",
               "id": "ru-001-e39"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Como soa uma vogal russa sem acento?",
+              "opcoes": [
+                "fraca e curta, e pode mudar de som",
+                "igual à vogal com acento",
+                "mais longa do que a tônica"
+              ],
+              "gabarito": "fraca e curta, e pode mudar de som",
+              "explicacao": "A vogal sem acento fica fraca e curta, e às vezes muda de som. Isso se chama redução.",
+              "passo": 1,
+              "dica": "A vogal com a força é clara e longa. E a que está longe da força?",
+              "id": "ru-001-t01"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça «она» e repita deixando a primeira vogal fraca e curta. Depois mostre a resposta.",
+              "audio": "она",
+              "respostaEsperada": "она́",
+              "explicacao": "Ela. A vogal inicial, sem força, fica fraca e curta.",
+              "passo": 1,
+              "id": "ru-001-t02"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça «Москва» e repita dizendo maskvá, e não móskva. Depois mostre a resposta.",
+              "audio": "Москва",
+              "respostaEsperada": "Москва́",
+              "explicacao": "Moscou: lê-se maskvá, com a força no «ква».",
+              "passo": 2,
+              "id": "ru-001-t03"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Ouça «кот». O «о» tem a força: como ele soa?",
+              "audio": "кот",
+              "opcoes": [
+                "como «о»",
+                "como «а»"
+              ],
+              "gabarito": "como «о»",
+              "explicacao": "O «о» com acento continua «о»: kot. O «о» vira «а» só quando não tem a força.",
+              "passo": 3,
+              "dica": "Com o acento, a vogal é clara. Ela só muda quando perde a força.",
+              "id": "ru-001-t04"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça «метро» e repita com a força no «ро»: mitró. Depois mostre a resposta.",
+              "audio": "метро",
+              "respostaEsperada": "метро́",
+              "explicacao": "Metrô: lê-se mitró, e o «о» final, com a força, continua «о».",
+              "passo": 3,
+              "id": "ru-001-t05"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "сестра",
+              "respostaEsperada": "сестра",
+              "explicacao": "Escreve-se «сестра» e diz-se sistrá. O «е» sem força soa quase «и», mas se escreve «е».",
+              "passo": 4,
+              "dica": "Você ouve «si» no começo, mas escreve a vogal «е».",
+              "id": "ru-001-t06"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Quando a transliteração difere da escrita, em que você confia?",
+              "opcoes": [
+                "na transliteração e no áudio",
+                "na escrita russa",
+                "em nenhum dos dois"
+              ],
+              "gabarito": "na transliteração e no áudio",
+              "explicacao": "A transliteração ao lado de cada palavra já mostra a pronúncia real. Quando ela difere da escrita, confie nela e no áudio.",
+              "passo": 5,
+              "dica": "A transliteração do curso mostra como a palavra soa de verdade.",
+              "id": "ru-001-t07"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça «ресторан» e repita como no áudio, ristarán. Depois mostre a resposta.",
+              "audio": "ресторан",
+              "respostaEsperada": "рестора́н",
+              "explicacao": "Restaurante: lê-se ristarán.",
+              "passo": 5,
+              "id": "ru-001-t08"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Com a mão no pescoço, qual destas consoantes faz a garganta vibrar?",
+              "opcoes": [
+                "«в» (v)",
+                "«ф» (f)",
+                "as duas igualmente"
+              ],
+              "gabarito": "«в» (v)",
+              "explicacao": "A sonora vibra: o «в» (v). Sua parceira surda, o «ф» (f), não vibra.",
+              "passo": 6,
+              "dica": "Diga «vê» e depois «fê» com a mão no pescoço.",
+              "id": "ru-001-t09"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Com a mão no pescoço, diga «vê» e depois «fê». Escreva em português o que você sentiu em cada um.",
+              "respostaEsperada": "No «v» a garganta vibra; no «f» não vibra.",
+              "explicacao": "",
+              "passo": 6,
+              "id": "ru-001-t10"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Qual destes pares junta uma consoante sonora e a sua parceira surda?",
+              "opcoes": [
+                "«д» e «т»",
+                "«к» e «т»",
+                "«а» e «о»"
+              ],
+              "gabarito": "«д» e «т»",
+              "explicacao": "«д» (sonora) e «т» (surda) formam um par. «к» e «т» são as duas surdas; «а» e «о» são vogais.",
+              "passo": 7,
+              "dica": "Os pares são в/ф, б/п, д/т, г/к, з/с e ж/ш.",
+              "id": "ru-001-t11"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Complete o par: a sonora «з» e a surda «___».",
+              "respostaEsperada": "с",
+              "explicacao": "O par de «з» é «с»: sonora e surda.",
+              "passo": 7,
+              "dica": "Procure «з» na lista de pares: в/ф, б/п, д/т, г/к, з/с, ж/ш.",
+              "id": "ru-001-t12"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "Романов",
+              "respostaEsperada": "Романов",
+              "explicacao": "Diz-se ramánaf, mas se escreve «Романов», com «в»: a escrita não muda.",
+              "passo": 8,
+              "dica": "Você ouve um f no fim, mas a escrita mantém a sonora.",
+              "id": "ru-001-t13"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Como soa o «в» no começo de «вкус»?",
+              "opcoes": [
+                "como «f»",
+                "como «v»",
+                "não se ouve"
+              ],
+              "gabarito": "como «f»",
+              "explicacao": "Antes de uma surda, a sonora também vira surda: fkus.",
+              "passo": 9,
+              "dica": "O «в» vem antes de «к», que é uma consoante surda.",
+              "id": "ru-001-t14"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "вкус",
+              "respostaEsperada": "вкус",
+              "explicacao": "Diz-se fkus, mas se escreve «вкус».",
+              "passo": 9,
+              "dica": "Quatro letras. O primeiro som parece f, mas a letra é a sonora.",
+              "id": "ru-001-t15"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Como se escreve a palavra que soa «fkus»?",
+              "opcoes": [
+                "вкус",
+                "фкус",
+                "вкуз"
+              ],
+              "gabarito": "вкус",
+              "explicacao": "A escrita não muda, só o som: escreve-se «вкус» e diz-se fkus.",
+              "passo": 10,
+              "dica": "A escrita não acompanha o som: escreve-se a palavra como ela é.",
+              "id": "ru-001-t16"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "Макаров",
+              "respostaEsperada": "Макаров",
+              "explicacao": "Diz-se makáraf, mas se escreve «Макаров».",
+              "passo": 10,
+              "dica": "No final ouve-se f, mas escreve-se a sonora.",
+              "id": "ru-001-t17"
             }
           ]
         },
@@ -1269,6 +1716,82 @@
             {
               "pergunta": "Isto é «торт» ou «кекс»? Responda em russo.",
               "resposta": "Это не торт, это кекс."
+            }
+          ]
+        },
+        {
+          "tipo": "palavras",
+          "min": 2,
+          "itens": [
+            {
+              "ru": "Москва",
+              "translit": "maskvá",
+              "pt": "Moscou",
+              "en": "Moscow",
+              "audio": "Москва"
+            },
+            {
+              "ru": "метро",
+              "translit": "mitró",
+              "pt": "metrô",
+              "en": "metro",
+              "audio": "метро"
+            },
+            {
+              "ru": "театр",
+              "translit": "tiátr",
+              "pt": "teatro",
+              "en": "theater",
+              "audio": "театр"
+            },
+            {
+              "ru": "ресторан",
+              "translit": "ristarán",
+              "pt": "restaurante",
+              "en": "restaurant",
+              "audio": "ресторан"
+            },
+            {
+              "ru": "тут",
+              "translit": "tut",
+              "pt": "aqui",
+              "en": "here",
+              "audio": "тут"
+            },
+            {
+              "ru": "там",
+              "translit": "tam",
+              "pt": "lá",
+              "en": "there",
+              "audio": "там"
+            },
+            {
+              "ru": "не",
+              "translit": "nie",
+              "pt": "não (antes de uma palavra)",
+              "en": "not",
+              "audio": "не"
+            },
+            {
+              "ru": "торт",
+              "translit": "tort",
+              "pt": "bolo, torta",
+              "en": "cake",
+              "audio": "торт"
+            },
+            {
+              "ru": "кекс",
+              "translit": "kieks",
+              "pt": "bolinho",
+              "en": "cupcake",
+              "audio": "кекс"
+            },
+            {
+              "ru": "сок",
+              "translit": "sok",
+              "pt": "suco",
+              "en": "juice",
+              "audio": "сок"
             }
           ]
         },
@@ -1342,7 +1865,7 @@
         },
         {
           "tipo": "exercicios",
-          "min": 12,
+          "min": 10,
           "itens": [
             {
               "tipo": "audio-recognition",
@@ -1355,6 +1878,7 @@
               ],
               "gabarito": "Это Москва.",
               "explicacao": "A última palavra é «Москва» (maskvá), com «к» e «в» juntos no meio.",
+              "dica": "A última palavra tem «к» e «в» juntos no meio.",
               "id": "ru-001-e40"
             },
             {
@@ -1368,6 +1892,7 @@
               ],
               "gabarito": "Там театр.",
               "explicacao": "Começa com «там» (lá), não «тут» (aqui). A última palavra é «театр».",
+              "dica": "Ouça a primeira palavra: ela diz se é aqui ou lá.",
               "id": "ru-001-e41"
             },
             {
@@ -1381,6 +1906,7 @@
               ],
               "gabarito": "Вот ресторан.",
               "explicacao": "A palavra final tem três sílabas e termina em n: «ресторан» (ristarán).",
+              "dica": "A última palavra é longa: tem três sílabas.",
               "id": "ru-001-e42"
             },
             {
@@ -1394,6 +1920,7 @@
               ],
               "gabarito": "Антон там.",
               "explicacao": "O nome é «Антон» (antón) e a palavra final é «там» (lá).",
+              "dica": "Compare o nome no começo e a palavra no fim.",
               "id": "ru-001-e43"
             },
             {
@@ -1411,6 +1938,7 @@
               "audio": "Вот метро.",
               "respostaEsperada": "Вот метро.",
               "explicacao": "Duas palavras: «Вот» e «метро». A segunda se escreve com «е», embora se diga mitró.",
+              "dica": "Duas palavras. Na segunda, a vogal que você ouve como «i» se escreve «е».",
               "id": "ru-001-e44"
             },
             {
@@ -1419,6 +1947,8 @@
               "audio": "Это не торт.",
               "respostaEsperada": "Это не торт.",
               "explicacao": "A negação «не» vem antes de «торт». Escreva as três palavras separadas.",
+              "passo": 4,
+              "dica": "Três palavras. A de negação vem antes da coisa negada.",
               "id": "ru-001-e45"
             },
             {
@@ -1427,6 +1957,8 @@
               "audio": "Там Антон.",
               "respostaEsperada": "Там Антон.",
               "explicacao": "Para dizer onde alguém está, basta «Там» e o nome. Não há verbo «estar».",
+              "passo": 1,
+              "dica": "Só duas palavras: onde e quem. Não há verbo.",
               "id": "ru-001-e46"
             },
             {
@@ -1439,6 +1971,8 @@
               ],
               "gabarito": "Это мама",
               "explicacao": "No presente o russo não usa «é». «Это мама» já quer dizer «esta é a mãe».",
+              "passo": 2,
+              "dica": "No presente o russo não usa o verbo «ser».",
               "id": "ru-001-e47"
             },
             {
@@ -1460,6 +1994,8 @@
               ],
               "gabarito": "nenhuma: o verbo é omitido",
               "explicacao": "O russo não tem «ser» no presente. A frase é só «ela mãe», e isso basta.",
+              "passo": 1,
+              "dica": "Lembre: não existe «ser» no presente.",
               "id": "ru-001-e48"
             },
             {
@@ -1472,6 +2008,8 @@
               ],
               "gabarito": "ela",
               "explicacao": "«Она» é «ela». «Он» é «ele» e «мама» é «mãe». Ouça a diferença: aná e on.",
+              "passo": 3,
+              "dica": "Ouça a diferença entre aná e on.",
               "id": "ru-001-e49"
             },
             {
@@ -1484,6 +2022,8 @@
               ],
               "gabarito": "Это не торт",
               "explicacao": "A negação «не» vem logo antes da palavra negada. «нет» é só para a resposta curta.",
+              "passo": 4,
+              "dica": "A negação vem logo antes da palavra negada.",
               "id": "ru-001-e50"
             },
             {
@@ -1496,6 +2036,8 @@
               ],
               "gabarito": "кекс",
               "explicacao": "A frase contrasta duas coisas: não é torta, é bolinho. «как» é «como» e «тут» é «aqui».",
+              "passo": 4,
+              "dica": "A frase contrasta duas coisas: o que não é e o que é.",
               "id": "ru-001-e51"
             },
             {
@@ -1508,6 +2050,8 @@
               ],
               "gabarito": "Это",
               "explicacao": "Para apresentar alguém, diz-se «Это» e o nome. «Как» é «como» e «Нет» é «não».",
+              "passo": 2,
+              "dica": "Para apresentar alguém, que palavra vem antes do nome?",
               "id": "ru-001-e52"
             },
             {
@@ -1529,6 +2073,7 @@
               ],
               "gabarito": "там",
               "explicacao": "O sentido é «lá», longe de quem fala: «там». «тут» é «aqui».",
+              "dica": "O teatro está longe de quem fala.",
               "id": "ru-001-e53"
             },
             {
@@ -1541,6 +2086,7 @@
               ],
               "gabarito": "тут",
               "explicacao": "Aqui é «тут», lá é «там». A frase contrasta os dois lugares.",
+              "dica": "A frase contrasta dois lugares: aqui e lá.",
               "id": "ru-001-e54"
             },
             {
@@ -1552,6 +2098,8 @@
               ],
               "gabarito": "Она мама.",
               "explicacao": "Sem «é»: o sujeito «Она» vem primeiro, depois «мама».",
+              "passo": 3,
+              "dica": "Sem «é»: o sujeito abre a frase.",
               "id": "ru-001-e55"
             },
             {
@@ -1564,6 +2112,8 @@
               ],
               "gabarito": "Это не торт.",
               "explicacao": "«не» vem imediatamente antes da palavra negada: «Это не торт».",
+              "passo": 4,
+              "dica": "A negação vem imediatamente antes da palavra negada.",
               "id": "ru-001-e56"
             },
             {
@@ -1572,8 +2122,9 @@
               "audio": "А это кто?",
               "respostaEsperada": "А это кто?",
               "explicacao": "E esta, quem é?",
-              "id": "ru-001-r04",
-              "complemento": true
+              "complemento": true,
+              "passo": 5,
+              "id": "ru-001-r04"
             },
             {
               "tipo": "sentence-ordering",
@@ -1584,18 +2135,22 @@
               ],
               "gabarito": "Там театр.",
               "explicacao": "«Там» (lá) abre a frase e depois vem a coisa. Não há verbo «estar».",
+              "passo": 1,
+              "dica": "Comece pela palavra que diz onde, depois a coisa.",
               "id": "ru-001-e57"
             },
             {
               "tipo": "producao",
               "enunciado": "Escreva em russo: «Esta é Anna. Ela é a mãe.»",
               "respostaEsperada": "Это Анна. Она мама.",
+              "passo": 3,
               "id": "ru-001-e58"
             },
             {
               "tipo": "producao",
               "enunciado": "Escreva em russo, em cirílico, duas frases com «Это» sobre coisas que você aprendeu hoje.",
               "respostaEsperada": "Это сок. Это торт.",
+              "passo": 2,
               "id": "ru-001-e59"
             },
             {
@@ -1603,6 +2158,56 @@
               "enunciado": "Leia em voz alta e escreva em português: «Кто там? Там Вера, она сестра.»",
               "respostaEsperada": "Quem está lá? Lá está Vera, ela é a irmã.",
               "id": "ru-001-e60"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Como transformar a frase «Это торт.» em pergunta?",
+              "opcoes": [
+                "subindo a voz em «торт»: «Это торт?»",
+                "acrescentando «есть»",
+                "trocando a ordem: «Торт это?»"
+              ],
+              "gabarito": "subindo a voz em «торт»: «Это торт?»",
+              "explicacao": "A pergunta usa a mesma frase, com a voz subindo na palavra sobre a qual você pergunta.",
+              "passo": 5,
+              "dica": "Em russo a ordem das palavras não muda; muda a voz.",
+              "id": "ru-001-u01"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene: «Isto é suco?»",
+              "opcoes": [
+                "сок",
+                "Это"
+              ],
+              "gabarito": "Это сок?",
+              "explicacao": "A ordem das palavras não muda: «Это сок?». O que muda é a entonação.",
+              "passo": 5,
+              "dica": "A ordem é a da afirmação; só a voz muda.",
+              "id": "ru-001-u02"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Por que não se diz «Это есть мама»?",
+              "opcoes": [
+                "porque «есть» não entra nestas frases do dia a dia",
+                "porque «есть» quer dizer «não»",
+                "porque falta um pronome"
+              ],
+              "gabarito": "porque «есть» não entra nestas frases do dia a dia",
+              "explicacao": "Nestas frases do dia a dia, sem verbo, o russo não usa «есть».",
+              "passo": 6,
+              "dica": "O dicionário traduz «есть» por «ser», mas essa palavra não entra aqui.",
+              "id": "ru-001-u03"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Corrija e escreva certo, sem «есть»: «Она есть сестра.»",
+              "respostaEsperada": "Она сестра.",
+              "explicacao": "Sem «есть»: «Она сестра.»",
+              "passo": 6,
+              "dica": "Tire a palavra que não entra no presente.",
+              "id": "ru-001-u04"
             }
           ]
         },

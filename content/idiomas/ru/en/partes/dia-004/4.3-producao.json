@@ -1,0 +1,361 @@
+{
+  "sessaoIdx": 0,
+  "parte": "4.3",
+  "nome": "producao",
+  "blocos": [
+    {
+      "tipo": "exercicios",
+      "min": 10,
+      "itens": [
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and choose.",
+          "audio": "Это Москва.",
+          "opcoes": [
+            "Это Москва.",
+            "Это метро.",
+            "Это театр."
+          ],
+          "gabarito": "Это Москва.",
+          "explicacao": "The last word is «Москва» (mahsk-VAH), with «к» and «в» together in the middle.",
+          "dica": "The last word has «к» and «в» together in the middle.",
+          "id": "ru-001-e40"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and choose.",
+          "audio": "Там театр.",
+          "opcoes": [
+            "Там театр.",
+            "Тут театр.",
+            "Там метро."
+          ],
+          "gabarito": "Там театр.",
+          "explicacao": "It starts with «там» (over there), not «тут» (here). The last word is «театр».",
+          "dica": "Listen to the first word: it says whether it is here or over there.",
+          "id": "ru-001-e41"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and choose.",
+          "audio": "Вот ресторан.",
+          "opcoes": [
+            "Вот ресторан.",
+            "Вот метро.",
+            "Вот Москва."
+          ],
+          "gabarito": "Вот ресторан.",
+          "explicacao": "The final word has three syllables and ends in n: «ресторан» (rees-tah-RAHN).",
+          "dica": "The last word is long: three syllables.",
+          "id": "ru-001-e42"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and choose.",
+          "audio": "Антон там.",
+          "opcoes": [
+            "Антон там.",
+            "Антон тут.",
+            "Анна там."
+          ],
+          "gabarito": "Антон там.",
+          "explicacao": "The name is «Антон» (ahn-TOHN) and the final word is «там» (over there).",
+          "dica": "Compare the name at the start with the word at the end.",
+          "id": "ru-001-e43"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Listen, repeat aloud and then show the answer.",
+          "audio": "Не за что.",
+          "respostaEsperada": "Не за что.",
+          "explicacao": "You're welcome.",
+          "id": "ru-001-r01",
+          "complemento": true
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and write in Cyrillic.",
+          "audio": "Вот метро.",
+          "respostaEsperada": "Вот метро.",
+          "explicacao": "Two words: «Вот» and «метро». The second is written with «е», although it is said mee-TROH.",
+          "dica": "Two words. In the second one, the vowel you hear as «ee» is written «е».",
+          "id": "ru-001-e44"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and write in Cyrillic.",
+          "audio": "Это не торт.",
+          "respostaEsperada": "Это не торт.",
+          "explicacao": "The negation «не» comes before «торт». Write the three words separately.",
+          "passo": 4,
+          "dica": "Three words. The negation comes before the thing being negated.",
+          "id": "ru-001-e45"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and write in Cyrillic.",
+          "audio": "Там Антон.",
+          "respostaEsperada": "Там Антон.",
+          "explicacao": "To say where someone is, «Там» and the name are enough. There is no verb «to be».",
+          "passo": 1,
+          "dica": "Just two words: where and who. There is no verb.",
+          "id": "ru-001-e46"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Which sentence means «This is the mother»?",
+          "opcoes": [
+            "Это мама",
+            "Это есть мама",
+            "Мама есть это"
+          ],
+          "gabarito": "Это мама",
+          "explicacao": "In the present tense Russian does not use «is». «Это мама» already means «this is the mother».",
+          "passo": 2,
+          "dica": "In the present tense Russian does not use «is».",
+          "id": "ru-001-e47"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Listen, repeat aloud and then show the answer.",
+          "audio": "Нет, это кекс.",
+          "respostaEsperada": "Нет, это кекс.",
+          "explicacao": "No, it is a cupcake.",
+          "id": "ru-001-r02",
+          "complemento": true
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "In «Она мама», which word corresponds to the English «is»?",
+          "opcoes": [
+            "none: the verb is left out",
+            "она",
+            "мама"
+          ],
+          "gabarito": "none: the verb is left out",
+          "explicacao": "Russian has no «to be» in the present tense. The sentence is just «she mother», and that is enough.",
+          "passo": 1,
+          "dica": "Remember: there is no «is» in the present tense.",
+          "id": "ru-001-e48"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "«Она» means:",
+          "opcoes": [
+            "she",
+            "he",
+            "mom"
+          ],
+          "gabarito": "she",
+          "explicacao": "«Она» is «she». «Он» is «he» and «мама» is «mom». Listen to the difference: ah-NAH and ohn.",
+          "passo": 3,
+          "dica": "Listen to the difference between ah-NAH and ohn.",
+          "id": "ru-001-e49"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "How do you say «This is not a cake»?",
+          "opcoes": [
+            "Это не торт",
+            "Это нет торт",
+            "Не это торт"
+          ],
+          "gabarito": "Это не торт",
+          "explicacao": "The negation «не» comes right before the negated word. «нет» is only for the short answer.",
+          "passo": 4,
+          "dica": "The negation goes right before the word it negates.",
+          "id": "ru-001-e50"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "Это не торт, это ___.",
+          "opcoes": [
+            "кекс",
+            "как",
+            "тут"
+          ],
+          "gabarito": "кекс",
+          "explicacao": "The sentence contrasts two things: it is not a cake, it is a cupcake. «как» is «how» and «тут» is «here».",
+          "passo": 4,
+          "dica": "The sentence contrasts two things: what it is not and what it is.",
+          "id": "ru-001-e51"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "— Кто это? — ___ Вера.",
+          "opcoes": [
+            "Это",
+            "Как",
+            "Нет"
+          ],
+          "gabarito": "Это",
+          "explicacao": "To introduce someone, you say «Это» and the name. «Как» is «how» and «Нет» is «no».",
+          "passo": 2,
+          "dica": "To introduce someone, which word comes before the name?",
+          "id": "ru-001-e52"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Listen, repeat aloud and then show the answer.",
+          "audio": "Вера, как дела?",
+          "respostaEsperada": "Вера, как дела?",
+          "explicacao": "Vera, how are you?",
+          "id": "ru-001-r03",
+          "complemento": true
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "Вот метро, а ___ театр. (over there)",
+          "opcoes": [
+            "там",
+            "тут",
+            "нет"
+          ],
+          "gabarito": "там",
+          "explicacao": "The meaning is «over there», far from the speaker: «там». «тут» is «here».",
+          "dica": "The theatre is far from the speaker.",
+          "id": "ru-001-e53"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "Антон ___, а Анна там. (here)",
+          "opcoes": [
+            "тут",
+            "как",
+            "нет"
+          ],
+          "gabarito": "тут",
+          "explicacao": "Here is «тут», over there is «там». The sentence contrasts the two places.",
+          "dica": "The sentence contrasts two places: here and over there.",
+          "id": "ru-001-e54"
+        },
+        {
+          "tipo": "sentence-ordering",
+          "enunciado": "Put in order: «She is the mother.»",
+          "opcoes": [
+            "мама",
+            "Она"
+          ],
+          "gabarito": "Она мама.",
+          "explicacao": "No «is»: the subject «Она» comes first, then «мама».",
+          "passo": 3,
+          "dica": "No «is»: the subject opens the sentence.",
+          "id": "ru-001-e55"
+        },
+        {
+          "tipo": "sentence-ordering",
+          "enunciado": "Put in order: «This is not a cake.»",
+          "opcoes": [
+            "не",
+            "Это",
+            "торт"
+          ],
+          "gabarito": "Это не торт.",
+          "explicacao": "«не» comes immediately before the negated word: «Это не торт».",
+          "passo": 4,
+          "dica": "The negation goes immediately before the negated word.",
+          "id": "ru-001-e56"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Listen, repeat aloud and then show the answer.",
+          "audio": "А это кто?",
+          "respostaEsperada": "А это кто?",
+          "explicacao": "And this one, who is she?",
+          "complemento": true,
+          "passo": 5,
+          "id": "ru-001-r04"
+        },
+        {
+          "tipo": "sentence-ordering",
+          "enunciado": "Put in order: «There is the theatre.»",
+          "opcoes": [
+            "театр",
+            "Там"
+          ],
+          "gabarito": "Там театр.",
+          "explicacao": "«Там» (over there) opens the sentence and then comes the thing. There is no verb «to be».",
+          "passo": 1,
+          "dica": "Start with the word that says where, then the thing.",
+          "id": "ru-001-e57"
+        },
+        {
+          "tipo": "producao",
+          "enunciado": "Write in Russian: «This is Anna. She is the mother.»",
+          "respostaEsperada": "Это Анна. Она мама.",
+          "passo": 3,
+          "id": "ru-001-e58"
+        },
+        {
+          "tipo": "producao",
+          "enunciado": "Write in Russian, in Cyrillic, two sentences with «Это» about things you learned today.",
+          "respostaEsperada": "Это сок. Это торт.",
+          "passo": 2,
+          "id": "ru-001-e59"
+        },
+        {
+          "tipo": "producao",
+          "enunciado": "Read aloud and write in English: «Кто там? Там Вера, она сестра.»",
+          "respostaEsperada": "Who is over there? Vera is over there, she is the sister.",
+          "id": "ru-001-e60"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "How do you turn «Это торт.» into a question?",
+          "opcoes": [
+            "raise your voice on «торт»: «Это торт?»",
+            "add «есть»",
+            "swap the order: «Торт это?»"
+          ],
+          "gabarito": "raise your voice on «торт»: «Это торт?»",
+          "explicacao": "A question uses the same sentence, with your voice rising on the word you are asking about. There is no «do» or «is» to add.",
+          "passo": 5,
+          "dica": "In Russian the word order stays the same; your voice changes.",
+          "id": "ru-001-u01"
+        },
+        {
+          "tipo": "sentence-ordering",
+          "enunciado": "Put in order: «Is this juice?»",
+          "opcoes": [
+            "сок",
+            "Это"
+          ],
+          "gabarito": "Это сок?",
+          "explicacao": "The word order stays the same: «Это сок?». Only the intonation changes, and nothing moves as «is» does in English.",
+          "passo": 5,
+          "dica": "The order is the statement order; only the voice changes.",
+          "id": "ru-001-u02"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Why do we not say «Это есть мама»?",
+          "opcoes": [
+            "«есть» does not appear in these everyday sentences",
+            "«есть» means «not»",
+            "a pronoun is missing"
+          ],
+          "gabarito": "«есть» does not appear in these everyday sentences",
+          "explicacao": "In these everyday sentences, with no verb, Russian does not use «есть».",
+          "passo": 6,
+          "dica": "A dictionary gives «есть» as «to be», but it does not belong here.",
+          "id": "ru-001-u03"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "Fix it and write it correctly, without «есть»: «Она есть сестра.»",
+          "respostaEsperada": "Она сестра.",
+          "explicacao": "Without «есть»: «Она сестра.»",
+          "passo": 6,
+          "dica": "Remove the word that does not belong in the present tense.",
+          "id": "ru-001-u04"
+        }
+      ]
+    },
+    {
+      "tipo": "producao",
+      "min": 5,
+      "enunciado": "Record yourself for 30 seconds: point to four things or photos around you and say «Это …» for each one, using «сок, торт, кекс, мама, сестра». Then say «Это не торт, это кекс.» and finish with «Спасибо!».",
+      "exemplo": "Кто это? Это мама. Она мама. Спасибо!"
+    }
+  ]
+}

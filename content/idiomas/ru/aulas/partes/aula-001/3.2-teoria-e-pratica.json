@@ -1,0 +1,135 @@
+{
+  "sessaoIdx": 2,
+  "parte": "3.2",
+  "nome": "teoria-e-pratica",
+  "blocos": [
+    {
+      "tipo": "gramatica",
+      "min": 5,
+      "titulo": "Vogais sem acento: o «о» soa «а» e o «е» soa «и»",
+      "explicacao": "PASSO 1: A vogal com acento é clara e longa. A vogal sem acento fica fraca e curta, e muda de som. Isso se chama redução. PASSO 2: O «о» sem acento soa como «а». Em «она» (aná), a primeira letra é «о», mas você diz «a». Em «Москва» (maskvá), você diz «ma», e não «mo». PASSO 3: O «о» com acento continua «о». Em «кот» (kot) e em «метро» (mitró), o «о» tem a força e soa «о». PASSO 4: O «е» sem acento soa quase como «и», um «i» rápido. Em «метро», a primeira sílaba soa «mi». Em «сестра» (sistrá), soa «si». Em «ресторан» (ristarán), soa «ri». PASSO 5: A transliteração ao lado de cada palavra, neste curso, já mostra a pronúncia real. Quando ela diferir da escrita, confie na transliteração e no áudio.",
+      "comparacao": "você já faz isso em português sem perceber: o «o» final de «gato» soa «u» (gatu). No russo, o mesmo acontece com o «о» e o «е» que estão longe do acento.",
+      "exemplos": [
+        {
+          "ru": "она́",
+          "pt": "ela: o «о» sem acento soa «а»"
+        },
+        {
+          "ru": "Москва́",
+          "pt": "Moscou: lê-se maskvá"
+        },
+        {
+          "ru": "метро́",
+          "pt": "metrô: o «е» soa «и», lê-se mitró"
+        },
+        {
+          "ru": "сестра́",
+          "pt": "irmã: lê-se sistrá"
+        },
+        {
+          "ru": "рестора́н",
+          "pt": "restaurante: lê-se ristarán"
+        },
+        {
+          "ru": "теа́тр",
+          "pt": "teatro: lê-se tiátr"
+        }
+      ],
+      "tabela": [
+        {
+          "escrito": "она",
+          "se fala": "aná",
+          "o que acontece": "«о» sem acento soa «а»"
+        },
+        {
+          "escrito": "Москва",
+          "se fala": "maskvá",
+          "o que acontece": "«о» sem acento soa «а»"
+        },
+        {
+          "escrito": "метро",
+          "se fala": "mitró",
+          "o que acontece": "«е» sem acento soa «и»; o «о» com acento continua «о»"
+        },
+        {
+          "escrito": "сестра",
+          "se fala": "sistrá",
+          "o que acontece": "«е» sem acento soa «и»"
+        },
+        {
+          "escrito": "ресторан",
+          "se fala": "ristarán",
+          "o que acontece": "«е» soa «и» e o «о» do meio soa «а»"
+        }
+      ],
+      "erros": [
+        {
+          "errado": "Москва, dita «móskva»",
+          "certo": "Москва́",
+          "motivo": "O «о» sem acento soa «а»: maskvá."
+        },
+        {
+          "errado": "метро, dito «métro»",
+          "certo": "метро́",
+          "motivo": "Sem acento, o «е» soa «и» e a força cai no «ро»: mitró."
+        }
+      ],
+      "tag": "Pronúncia"
+    },
+    {
+      "tipo": "gramatica",
+      "min": 5,
+      "titulo": "Consoantes sonoras e surdas: o final da palavra muda",
+      "explicacao": "PASSO 1: Consoante sonora é aquela em que a garganta vibra. Ponha a mão no pescoço e diga «v» (vê): você sente vibrar. Agora diga «f» (fê): não vibra. A «f» é a surda, parceira da «v». PASSO 2: O russo tem pares assim: «в» e «ф», «б» e «п», «д» e «т», «г» e «к», «з» e «с», «ж» e «ш». A primeira de cada par é a sonora. Hoje você já conhece a sonora «в» e as surdas «к», «т» e «с». As outras chegam na próxima aula. PASSO 3: A regra do final: no fim da palavra, a sonora perde a vibração e vira a surda parceira. Por isso «Романов» (ramánaf) termina com som de «f», embora se escreva com «в». PASSO 4: A regra do vizinho: a sonora também vira surda antes de uma surda. Em «вкус» (fkus), que quer dizer «sabor», o «в» soa como «f» porque vem antes do «к». PASSO 5: A escrita não muda, só o som. Escreva sempre como a palavra se escreve, e fale como o áudio fala.",
+      "comparacao": "em português a diferença entre «v» e «f» muda a palavra: «vaca» e «faca». Em russo também. Mas, no fim da palavra, essa diferença desaparece e só a surda é pronunciada.",
+      "exemplos": [
+        {
+          "ru": "Романов",
+          "pt": "sobrenome: lê-se ramánaf, com «f» no fim"
+        },
+        {
+          "ru": "Макаров",
+          "pt": "sobrenome: lê-se makáraf"
+        },
+        {
+          "ru": "вкус",
+          "pt": "sabor: lê-se fkus"
+        },
+        {
+          "ru": "Антонов",
+          "pt": "sobrenome: lê-se antónaf"
+        }
+      ],
+      "tabela": [
+        {
+          "escrito": "Романов",
+          "se fala": "ramánaf",
+          "por quê": "«в» no fim da palavra soa «ф»"
+        },
+        {
+          "escrito": "Макаров",
+          "se fala": "makáraf",
+          "por quê": "«в» no fim da palavra soa «ф»"
+        },
+        {
+          "escrito": "вкус",
+          "se fala": "fkus",
+          "por quê": "«в» antes da surda «к» soa «ф»"
+        }
+      ],
+      "erros": [
+        {
+          "errado": "Романов, dito «románov»",
+          "certo": "Романов",
+          "motivo": "O «в» do fim perde a vibração: ramánaf."
+        },
+        {
+          "errado": "вкус, dito «vkus»",
+          "certo": "вкус",
+          "motivo": "Antes do «к», o «в» soa «ф»: fkus."
+        }
+      ],
+      "tag": "Pronúncia"
+    }
+  ]
+}

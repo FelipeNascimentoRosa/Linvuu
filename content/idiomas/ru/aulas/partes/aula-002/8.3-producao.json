@@ -1,0 +1,433 @@
+{
+  "sessaoIdx": 3,
+  "parte": "8.3",
+  "nome": "producao",
+  "blocos": [
+    {
+      "tipo": "exercicios",
+      "min": 8,
+      "itens": [
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escolha.",
+          "audio": "Это брат.",
+          "opcoes": [
+            "Это брат.",
+            "Это сестра.",
+            "Это друг."
+          ],
+          "gabarito": "Это брат.",
+          "explicacao": "A última palavra tem uma sílaba só e termina em t: «брат». «друг» termina em k.",
+          "passo": 8,
+          "dica": "A última palavra tem uma sílaba só e termina em t.",
+          "id": "ru-002-e50"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escolha.",
+          "audio": "Она студентка.",
+          "opcoes": [
+            "Она студентка.",
+            "Он студент.",
+            "Она школа."
+          ],
+          "gabarito": "Она студентка.",
+          "explicacao": "Começa com «Она» (aná) e termina com «студентка», com o «ка» final que marca a mulher.",
+          "passo": 4,
+          "dica": "Ouça o final da palavra: tem «ка» ou não?",
+          "id": "ru-002-e51"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escolha.",
+          "audio": "Мы тут.",
+          "opcoes": [
+            "Мы тут.",
+            "Они там.",
+            "Мы там."
+          ],
+          "gabarito": "Мы тут.",
+          "explicacao": "O pronome é «Мы» (my), nós, e a palavra final é «тут», aqui.",
+          "passo": 4,
+          "dica": "Ouça o pronome do começo e a palavra do fim.",
+          "id": "ru-002-e52"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escolha.",
+          "audio": "Кто это?",
+          "opcoes": [
+            "Кто это?",
+            "Как дела?",
+            "Как вас зовут?"
+          ],
+          "gabarito": "Кто это?",
+          "explicacao": "Da aula 1: a pergunta começa com «Кто» (quem). As outras duas começam com «Как» (como).",
+          "dica": "A pergunta abre com «quem».",
+          "id": "ru-002-e53"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escreva em cirílico.",
+          "audio": "Я студент.",
+          "respostaEsperada": "Я студент.",
+          "explicacao": "Duas palavras e nenhum verbo: «Я» e «студент». Quem fala é um homem.",
+          "passo": 3,
+          "dica": "Duas palavras e nenhum verbo. Quem fala é um homem.",
+          "id": "ru-002-e54"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+          "audio": "Привет! Я Антон. А ты?",
+          "respostaEsperada": "Привет! Я Антон. А ты?",
+          "explicacao": "Oi! Eu sou o Antón. E você?",
+          "complemento": true,
+          "passo": 1,
+          "id": "ru-002-r01"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escreva em cirílico.",
+          "audio": "Она студентка.",
+          "respostaEsperada": "Она студентка.",
+          "explicacao": "Sem «é»: «Она» e depois «студентка». A terminação «-ка» mostra que é uma mulher.",
+          "passo": 4,
+          "dica": "Sem «é»: o pronome e depois a palavra com final feminino.",
+          "id": "ru-002-e55"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escreva em cirílico.",
+          "audio": "Это папа.",
+          "respostaEsperada": "Это папа.",
+          "explicacao": "Com «Это», sem verbo. Escreva «папа» com dois «п» e dois «а», como em «мама».",
+          "passo": 11,
+          "dica": "Com «Это», sem verbo. «папа» repete o par «па».",
+          "id": "ru-002-e56"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Qual é o gênero de «школа»?",
+          "opcoes": [
+            "feminino",
+            "masculino",
+            "neutro"
+          ],
+          "gabarito": "feminino",
+          "explicacao": "Termina em «а», e palavras em «а» são femininas.",
+          "passo": 9,
+          "dica": "Olhe a última letra: «а».",
+          "id": "ru-002-e57"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Qual é o gênero de «кино»?",
+          "opcoes": [
+            "neutro",
+            "feminino",
+            "masculino"
+          ],
+          "gabarito": "neutro",
+          "explicacao": "Termina em «о», e palavras em «о» são neutras. O pronome é «оно».",
+          "passo": 10,
+          "dica": "Olhe a última letra: «о».",
+          "id": "ru-002-e58"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+          "audio": "Отлично! Ты студентка?",
+          "respostaEsperada": "Отлично! Ты студентка?",
+          "explicacao": "Ótimo! Você é estudante?",
+          "complemento": true,
+          "passo": 1,
+          "id": "ru-002-r02"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Qual é o gênero de «город»?",
+          "opcoes": [
+            "masculino",
+            "feminino",
+            "neutro"
+          ],
+          "gabarito": "masculino",
+          "explicacao": "Termina em consoante («д»), e esse é o final típico do masculino.",
+          "passo": 8,
+          "dica": "Olhe a última letra: é uma consoante.",
+          "id": "ru-002-e59"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "«Папа» é masculino ou feminino?",
+          "opcoes": [
+            "masculino",
+            "feminino",
+            "neutro"
+          ],
+          "gabarito": "masculino",
+          "explicacao": "Termina em «а», mas é um homem. É uma exceção importante: o pronome é «он».",
+          "passo": 11,
+          "dica": "Termina em «а», mas é um homem.",
+          "id": "ru-002-e60"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Qual pronome substitui «сестра»?",
+          "opcoes": [
+            "она",
+            "он",
+            "оно"
+          ],
+          "gabarito": "она",
+          "explicacao": "«сестра» termina em «а», é feminino, e o pronome do feminino é «она».",
+          "passo": 12,
+          "dica": "Veja a última letra de «сестра» e o gênero que ela indica.",
+          "id": "ru-002-e61"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Como uma mulher diz «Eu sou estudante»?",
+          "opcoes": [
+            "Я студентка",
+            "Я есть студентка",
+            "Я студент"
+          ],
+          "gabarito": "Я студентка",
+          "explicacao": "Não há «есть» no presente, e a palavra para mulher é «студентка».",
+          "passo": 6,
+          "dica": "Não há «есть» no presente; a palavra mostra o gênero de quem fala.",
+          "id": "ru-002-e62"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Qual pronome você usa para falar de você e de um amigo juntos?",
+          "opcoes": [
+            "мы",
+            "они",
+            "вы"
+          ],
+          "gabarito": "мы",
+          "explicacao": "«мы» é nós. «они» é eles e «вы» é você formal ou vocês.",
+          "passo": 2,
+          "dica": "Você e mais alguém, juntos.",
+          "id": "ru-002-e63"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+          "audio": "Здравствуйте! Как вас зовут?",
+          "respostaEsperada": "Здравствуйте! Как вас зовут?",
+          "explicacao": "Olá! Como a senhora se chama?",
+          "id": "ru-002-r03",
+          "complemento": true
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "Это брат. ___ студент.",
+          "opcoes": [
+            "Он",
+            "Она",
+            "Оно"
+          ],
+          "gabarito": "Он",
+          "explicacao": "«брат» é masculino, então o pronome é «Он».",
+          "passo": 12,
+          "dica": "Que gênero tem «брат»?",
+          "id": "ru-002-e64"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "Это сестра. ___ студентка.",
+          "opcoes": [
+            "Она",
+            "Он",
+            "Оно"
+          ],
+          "gabarito": "Она",
+          "explicacao": "«сестра» é feminino, então o pronome é «Она».",
+          "passo": 12,
+          "dica": "Que gênero tem «сестра»?",
+          "id": "ru-002-e65"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "Это кино. ___ там.",
+          "opcoes": [
+            "Оно",
+            "Он",
+            "Она"
+          ],
+          "gabarito": "Оно",
+          "explicacao": "«кино» é neutro, e o pronome do neutro é «оно».",
+          "passo": 12,
+          "dica": "Que gênero tem «кино»?",
+          "id": "ru-002-e66"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "— Ты студентка? — Да, ___ студентка.",
+          "opcoes": [
+            "я",
+            "ты",
+            "он"
+          ],
+          "gabarito": "я",
+          "explicacao": "Quem responde fala de si mesmo, então usa «я» (eu).",
+          "passo": 1,
+          "dica": "Quem responde fala de si mesmo.",
+          "id": "ru-002-e67"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Ouça, repita em voz alta e depois mostre a resposta.",
+          "audio": "Отлично, спасибо. А вы?",
+          "respostaEsperada": "Отлично, спасибо. А вы?",
+          "explicacao": "Ótimo, obrigado. E a senhora?",
+          "complemento": true,
+          "passo": 1,
+          "id": "ru-002-r04"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "— Кто это? — Это ___. (a mãe)",
+          "opcoes": [
+            "мама",
+            "как",
+            "кто"
+          ],
+          "gabarito": "мама",
+          "explicacao": "Da aula 1: a pergunta «Кто это?» pede uma pessoa, e «мама» é a resposta.",
+          "dica": "A pergunta pede uma pessoa. Qual opção é uma pessoa?",
+          "id": "ru-002-e68"
+        },
+        {
+          "tipo": "sentence-ordering",
+          "enunciado": "Ordene: «Eu sou estudante.» (um homem fala)",
+          "opcoes": [
+            "студент",
+            "Я"
+          ],
+          "gabarito": "Я студент.",
+          "explicacao": "Sem verbo: o pronome «Я» vem primeiro e a profissão depois.",
+          "passo": 3,
+          "dica": "Sem verbo: o pronome e depois a profissão.",
+          "id": "ru-002-e69"
+        },
+        {
+          "tipo": "sentence-ordering",
+          "enunciado": "Ordene: «Nós estamos lá.»",
+          "opcoes": [
+            "там",
+            "Мы"
+          ],
+          "gabarito": "Мы там.",
+          "explicacao": "O pronome vem primeiro e o lugar depois. Não há verbo «estar».",
+          "passo": 4,
+          "dica": "O pronome primeiro e o lugar depois.",
+          "id": "ru-002-e70"
+        },
+        {
+          "tipo": "producao",
+          "enunciado": "Escreva em russo: «Oi! Eu me chamo ... Eu sou estudante.» Use o seu nome.",
+          "respostaEsperada": "Привет! Меня зовут Лена. Я студентка.",
+          "passo": 6,
+          "id": "ru-002-e71"
+        },
+        {
+          "tipo": "producao",
+          "enunciado": "Escreva em cirílico: «Bom dia! Como o senhor se chama?»",
+          "respostaEsperada": "Доброе утро! Как вас зовут?",
+          "id": "ru-002-e72"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "Escreva em cirílico o pronome para «eles».",
+          "respostaEsperada": "они",
+          "explicacao": "«они» quer dizer eles ou elas.",
+          "passo": 2,
+          "dica": "Três letras: começa com «о» e termina com «и».",
+          "id": "ru-002-u01"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Para que serve o traço em «Антон — студент»?",
+          "opcoes": [
+            "ocupa o lugar do «é» e pede uma pausa curta",
+            "indica uma pergunta",
+            "separa duas frases"
+          ],
+          "gabarito": "ocupa o lugar do «é» e pede uma pausa curta",
+          "explicacao": "Na escrita, o traço pode ocupar o lugar do «é» entre dois substantivos. Ao falar, faça uma pequena pausa.",
+          "passo": 5,
+          "dica": "Pense no verbo «ser», que o russo não diz no presente.",
+          "id": "ru-002-u02"
+        },
+        {
+          "tipo": "sentence-ordering",
+          "enunciado": "Ordene, com o traço: «Antón é estudante.»",
+          "opcoes": [
+            "студент",
+            "Антон",
+            "—"
+          ],
+          "gabarito": "Антон — студент.",
+          "explicacao": "O traço ocupa o lugar do «é»: «Антон — студент».",
+          "passo": 5,
+          "dica": "O nome abre a frase, o traço ocupa o lugar do «é» e a palavra para estudante homem fecha.",
+          "id": "ru-002-u03"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Como descobrir o gênero de um substantivo russo?",
+          "opcoes": [
+            "olhando a última letra",
+            "olhando a primeira letra",
+            "pelo artigo, como em português"
+          ],
+          "gabarito": "olhando a última letra",
+          "explicacao": "Sem artigo, quem mostra o gênero é a última letra do substantivo.",
+          "passo": 7,
+          "dica": "O russo não tem artigo.",
+          "id": "ru-002-u04"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "Escreva em português o terceiro gênero do russo, além do masculino e do feminino.",
+          "respostaEsperada": "neutro",
+          "explicacao": "O russo tem masculino, feminino e neutro.",
+          "passo": 7,
+          "dica": "É o gênero que o português não tem.",
+          "id": "ru-002-u05"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escreva em cirílico.",
+          "audio": "школа",
+          "respostaEsperada": "школа",
+          "explicacao": "Escreve-se ш-к-о-л-а. Termina em «а»: feminino, pronome «она».",
+          "passo": 9,
+          "dica": "Cinco letras; a última torna a palavra feminina.",
+          "id": "ru-002-u06"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Ouça e escreva em cirílico.",
+          "audio": "кино",
+          "respostaEsperada": "кино",
+          "explicacao": "Escreve-se к-и-н-о. Termina em «о»: neutro, pronome «оно».",
+          "passo": 10,
+          "dica": "Quatro letras; a última torna a palavra neutra.",
+          "id": "ru-002-u07"
+        }
+      ]
+    },
+    {
+      "tipo": "producao",
+      "min": 3,
+      "enunciado": "Grave-se por 30 segundos: cumprimente, diga «Меня зовут …», diga se é estudante («Я студент» ou «Я студентка»), apresente duas pessoas ou fotos («Это … Он … / Она …») e despeça-se.",
+      "exemplo": "Здравствуйте! Меня зовут Лена. Я студентка. Это брат. Он студент. Пока!"
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "sessaoIdx": 0,
+  "parte": "3.3",
+  "nome": "producao",
+  "blocos": [
+    {
+      "tipo": "exercicios",
+      "min": 7,
+      "itens": [
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and choose.",
+          "audio": "Кто это?",
+          "opcoes": [
+            "Кто это?",
+            "Как дела?",
+            "Это мама."
+          ],
+          "gabarito": "Кто это?",
+          "explicacao": "The sentence starts with «Кто» (who). «Как дела?» starts with «как» and «Это мама» is not a question.",
+          "dica": "The sentence starts with the question word «who».",
+          "id": "ru-001-e28"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and choose.",
+          "audio": "Это сестра.",
+          "opcoes": [
+            "Это сестра.",
+            "Это мама.",
+            "Это Макс."
+          ],
+          "gabarito": "Это сестра.",
+          "explicacao": "The last word is «сестра» (sees-TRAH), with the «с» at the start and the «р» in the middle.",
+          "dica": "All three sentences start the same: compare only the last word.",
+          "id": "ru-001-e29"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and choose.",
+          "audio": "Вот сок.",
+          "opcoes": [
+            "Вот сок.",
+            "Вот торт.",
+            "Вот кекс."
+          ],
+          "gabarito": "Вот сок.",
+          "explicacao": "The last word has one syllable and ends in k: «сок».",
+          "dica": "Listen to the last word: it has one syllable only.",
+          "id": "ru-001-e30"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "In «она» (ah-NAH), where is the stress?",
+          "opcoes": [
+            "on the last syllable, «на»",
+            "on the first syllable, «о»",
+            "on both, equally"
+          ],
+          "gabarito": "on the last syllable, «на»",
+          "explicacao": "It is read ah-NAH, with the stress on «NAH». That is why the «о» of the first syllable, unstressed, sounds like «а».",
+          "passo": 2,
+          "dica": "Say it slowly, ah-NAH. Which syllable is louder?",
+          "id": "ru-001-e31"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "How do you read «метро»?",
+          "opcoes": [
+            "mee-TROH",
+            "MEH-troh",
+            "meh-TROH"
+          ],
+          "gabarito": "mee-TROH",
+          "explicacao": "The unstressed «е» sounds almost like «и» and the stress falls on «ро»: mee-TROH.",
+          "passo": 4,
+          "dica": "The stress falls on the last syllable. The vowels before it are weak.",
+          "id": "ru-001-e32"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "How do you read «Москва»?",
+          "opcoes": [
+            "mahsk-VAH",
+            "MOHSK-vah",
+            "mohsk-VAH"
+          ],
+          "gabarito": "mahsk-VAH",
+          "explicacao": "The unstressed «о» sounds like «а» and the stress falls on «ква»: mahsk-VAH.",
+          "passo": 2,
+          "dica": "The first «о» is far from the stress.",
+          "id": "ru-001-e33"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "How does the «в» sound at the end of «Романов»?",
+          "opcoes": [
+            "like «f»",
+            "like «v»",
+            "it is not heard"
+          ],
+          "gabarito": "like «f»",
+          "explicacao": "At the end of a word, the voiced «в» loses its vibration and becomes the voiceless «ф»: rah-MAH-nahf.",
+          "passo": 8,
+          "dica": "Remember the end-of-word rule: a voiced consonant loses its vibration.",
+          "id": "ru-001-e34"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "— Кто это? — Это ___.",
+          "opcoes": [
+            "сестра",
+            "как",
+            "нет"
+          ],
+          "gabarito": "сестра",
+          "explicacao": "The question «Кто это?» asks for a person. «сестра» is a person; «как» and «нет» do not answer «who».",
+          "dica": "The question asks for a person. Which option is a person?",
+          "id": "ru-001-e35"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "— ___ дела? — Нормально, спасибо.",
+          "opcoes": [
+            "Как",
+            "Кто",
+            "Нет"
+          ],
+          "gabarito": "Как",
+          "explicacao": "«Как дела?» is the fixed question for «how are you?». With «Кто» the sentence would mean «who goes».",
+          "dica": "It is the fixed question for asking how someone is.",
+          "id": "ru-001-e36"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "— Кто это? — ___ Антон.",
+          "opcoes": [
+            "Это",
+            "Как",
+            "Нет"
+          ],
+          "gabarito": "Это",
+          "explicacao": "To introduce someone, you say «Это» and the name, with no verb in the middle.",
+          "dica": "To introduce someone, which word comes before the name?",
+          "id": "ru-001-e37"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and write in Cyrillic.",
+          "audio": "Это Антон.",
+          "respostaEsperada": "Это Антон.",
+          "explicacao": "Four letters in «Это» and then the name. The name is read as it is written, with the stressed «о»: ahn-TOHN.",
+          "dica": "A short four-letter word, then a name read the way it is written.",
+          "id": "ru-001-e38"
+        },
+        {
+          "tipo": "sentence-ordering",
+          "enunciado": "Put in order: «Here is the restaurant.»",
+          "opcoes": [
+            "ресторан",
+            "Вот"
+          ],
+          "gabarito": "Вот ресторан.",
+          "explicacao": "To point something out, you say «Вот» first and then the thing. Russian has no «is» here.",
+          "dica": "Point first with «Вот», then name the thing.",
+          "id": "ru-001-e39"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "How does an unstressed Russian vowel sound?",
+          "opcoes": [
+            "weak and short, and it can change its sound",
+            "the same as a stressed vowel",
+            "longer than the stressed one"
+          ],
+          "gabarito": "weak and short, and it can change its sound",
+          "explicacao": "An unstressed vowel is weak and short, and sometimes it changes its sound. This is called vowel reduction, like the weak «uh» in English «about».",
+          "passo": 1,
+          "dica": "The stressed vowel is clear and long. What happens to the ones far from the stress?",
+          "id": "ru-001-t01"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Listen to «она» and repeat it, keeping the first vowel weak and short. Then show the answer.",
+          "audio": "она",
+          "respostaEsperada": "она́",
+          "explicacao": "She. The first vowel, unstressed, is weak and short.",
+          "passo": 1,
+          "id": "ru-001-t02"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Listen to «Москва» and repeat it as mahsk-VAH, not MOHSK-vah. Then show the answer.",
+          "audio": "Москва",
+          "respostaEsperada": "Москва́",
+          "explicacao": "Moscow: read mahsk-VAH, with the stress on «ква».",
+          "passo": 2,
+          "id": "ru-001-t03"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Listen to «кот». The «о» carries the stress: how does it sound?",
+          "audio": "кот",
+          "opcoes": [
+            "like «о»",
+            "like «а»"
+          ],
+          "gabarito": "like «о»",
+          "explicacao": "A stressed «о» stays «о»: koht. It turns into «а» only when it has no stress.",
+          "passo": 3,
+          "dica": "With the stress, the vowel stays clear. It changes only when it loses the stress.",
+          "id": "ru-001-t04"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Listen to «метро» and repeat it with the stress on «ро»: mee-TROH. Then show the answer.",
+          "audio": "метро",
+          "respostaEsperada": "метро́",
+          "explicacao": "Metro: read mee-TROH. The last «о» has the stress, so it stays «о».",
+          "passo": 3,
+          "id": "ru-001-t05"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and write in Cyrillic.",
+          "audio": "сестра",
+          "respostaEsperada": "сестра",
+          "explicacao": "It is spelled «сестра» and said sees-TRAH. The unstressed «е» sounds almost like «и», but it is written «е».",
+          "passo": 4,
+          "dica": "You hear «sees» at the start, but you write the vowel «е».",
+          "id": "ru-001-t06"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "When the respelling differs from the spelling, what do you trust?",
+          "opcoes": [
+            "the respelling and the audio",
+            "the Russian spelling",
+            "neither one"
+          ],
+          "gabarito": "the respelling and the audio",
+          "explicacao": "The respelling next to each word already shows the real pronunciation. When it differs from the spelling, trust it and the audio.",
+          "passo": 5,
+          "dica": "The respelling in this course shows how the word really sounds.",
+          "id": "ru-001-t07"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Listen to «ресторан» and repeat it as in the audio, rees-tah-RAHN. Then show the answer.",
+          "audio": "ресторан",
+          "respostaEsperada": "рестора́н",
+          "explicacao": "Restaurant: read rees-tah-RAHN.",
+          "passo": 5,
+          "id": "ru-001-t08"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "With a hand on your throat, which of these consonants makes it vibrate?",
+          "opcoes": [
+            "«в» (v)",
+            "«ф» (f)",
+            "both the same"
+          ],
+          "gabarito": "«в» (v)",
+          "explicacao": "The voiced one vibrates: «в» (v). Its voiceless partner, «ф» (f), does not.",
+          "passo": 6,
+          "dica": "Say «van» and then «fan» with a hand on your throat.",
+          "id": "ru-001-t09"
+        },
+        {
+          "tipo": "producao",
+          "enunciado": "With a hand on your throat, say «van» and then «fan». Write what you felt in each one.",
+          "respostaEsperada": "In «v» the throat vibrates; in «f» it does not.",
+          "explicacao": "",
+          "passo": 6,
+          "id": "ru-001-t10"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Which of these pairs joins a voiced consonant and its voiceless partner?",
+          "opcoes": [
+            "«д» and «т»",
+            "«к» and «т»",
+            "«а» and «о»"
+          ],
+          "gabarito": "«д» and «т»",
+          "explicacao": "«д» (voiced) and «т» (voiceless) form a pair. «к» and «т» are both voiceless; «а» and «о» are vowels.",
+          "passo": 7,
+          "dica": "The pairs are в/ф, б/п, д/т, г/к, з/с and ж/ш.",
+          "id": "ru-001-t11"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "Complete the pair: voiced «з» and voiceless «___».",
+          "respostaEsperada": "с",
+          "explicacao": "The partner of «з» is «с»: voiced and voiceless.",
+          "passo": 7,
+          "dica": "Find «з» in the list of pairs: в/ф, б/п, д/т, г/к, з/с, ж/ш.",
+          "id": "ru-001-t12"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and write in Cyrillic.",
+          "audio": "Романов",
+          "respostaEsperada": "Романов",
+          "explicacao": "It is said rah-MAH-nahf but written «Романов», with «в»: the spelling does not change.",
+          "passo": 8,
+          "dica": "You hear an f at the end, but the spelling keeps the voiced letter.",
+          "id": "ru-001-t13"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "How does the «в» at the start of «вкус» sound?",
+          "opcoes": [
+            "like «f»",
+            "like «v»",
+            "it is not heard"
+          ],
+          "gabarito": "like «f»",
+          "explicacao": "Before a voiceless consonant, a voiced one also turns voiceless: fkoos.",
+          "passo": 9,
+          "dica": "The «в» comes before «к», which is a voiceless consonant.",
+          "id": "ru-001-t14"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and write in Cyrillic.",
+          "audio": "вкус",
+          "respostaEsperada": "вкус",
+          "explicacao": "It is said fkoos, but written «вкус».",
+          "passo": 9,
+          "dica": "Four letters. The first sound seems like f, but the letter is the voiced one.",
+          "id": "ru-001-t15"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "How do you write the word that sounds like «fkoos»?",
+          "opcoes": [
+            "вкус",
+            "фкус",
+            "вкуз"
+          ],
+          "gabarito": "вкус",
+          "explicacao": "The spelling does not change, only the sound: it is written «вкус» and said fkoos.",
+          "passo": 10,
+          "dica": "The spelling does not follow the sound: write the word as it is spelled.",
+          "id": "ru-001-t16"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and write in Cyrillic.",
+          "audio": "Макаров",
+          "respostaEsperada": "Макаров",
+          "explicacao": "It is said mah-KAH-rahf, but written «Макаров».",
+          "passo": 10,
+          "dica": "At the end you hear f, but you write the voiced letter.",
+          "id": "ru-001-t17"
+        }
+      ]
+    },
+    {
+      "tipo": "producao",
+      "min": 3,
+      "enunciado": "Point to a photo (or imagine one) and ask «Кто это?». Answer with «Это мама.», «Это сестра.» and «Это Антон.». Also say «Романов» the way it is pronounced: rah-MAH-nahf.",
+      "exemplo": "Кто это? Это мама. Это сестра. Это Антон."
+    }
+  ]
+}

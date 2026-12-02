@@ -1,0 +1,190 @@
+{
+  "sessaoIdx": 0,
+  "parte": "5.1",
+  "nome": "escuta",
+  "blocos": [
+    {
+      "tipo": "intro",
+      "min": 2,
+      "texto": "Ontem você leu as primeiras 12 letras. Hoje chegam sete letras novas na forma, mas com sons que você já conhece: «б» (b), «г» (g), «д» (d), «ж» (j), «з» (z), «и» (i) e «й» (um i curto). Ouça cada som antes de olhar a letra. No fim da sessão você lê palavras como «брат» (brat), «город» (górat) e «друг» (druk)."
+    },
+    {
+      "tipo": "alfabeto",
+      "min": 5,
+      "grupos": [
+        {
+          "nome": "Grupo 3a — Novas formas, sons familiares",
+          "letras": [
+            {
+              "maiuscula": "Б",
+              "minuscula": "б",
+              "som": "como em «bola»",
+              "ipa": "[b]",
+              "exemplo": "брат",
+              "exemploPt": "irmão"
+            },
+            {
+              "maiuscula": "Г",
+              "minuscula": "г",
+              "som": "como em «gato», sempre duro",
+              "ipa": "[g]",
+              "exemplo": "город",
+              "exemploPt": "cidade"
+            },
+            {
+              "maiuscula": "Д",
+              "minuscula": "д",
+              "som": "como em «dado»",
+              "ipa": "[d]",
+              "exemplo": "дом",
+              "exemploPt": "casa"
+            },
+            {
+              "maiuscula": "Ж",
+              "minuscula": "ж",
+              "som": "como o «j» de «jogo»",
+              "ipa": "[ʒ]",
+              "exemplo": "жена",
+              "exemploPt": "esposa"
+            },
+            {
+              "maiuscula": "З",
+              "minuscula": "з",
+              "som": "como em «zebra»",
+              "ipa": "[z]",
+              "exemplo": "зонт",
+              "exemploPt": "guarda-chuva"
+            },
+            {
+              "maiuscula": "И",
+              "minuscula": "и",
+              "som": "como o «i» de «vida»",
+              "ipa": "[i]",
+              "exemplo": "игра",
+              "exemploPt": "jogo"
+            },
+            {
+              "maiuscula": "Й",
+              "minuscula": "й",
+              "som": "um «i» curto e fraco, como o final de «pai»",
+              "ipa": "[j]",
+              "exemplo": "музей",
+              "exemploPt": "museu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 6,
+      "itens": [
+        {
+          "ru": "да",
+          "translit": "da",
+          "pt": "sim",
+          "en": "yes",
+          "audio": "да"
+        },
+        {
+          "ru": "и",
+          "translit": "i",
+          "pt": "e",
+          "en": "and",
+          "audio": "и"
+        },
+        {
+          "ru": "брат",
+          "translit": "brat",
+          "pt": "irmão",
+          "en": "brother",
+          "audio": "брат"
+        },
+        {
+          "ru": "город",
+          "translit": "górat",
+          "pt": "cidade",
+          "en": "city",
+          "audio": "город"
+        },
+        {
+          "ru": "дом",
+          "translit": "dom",
+          "pt": "casa",
+          "en": "house",
+          "audio": "дом"
+        },
+        {
+          "ru": "друг",
+          "translit": "druk",
+          "pt": "amigo",
+          "en": "friend",
+          "audio": "друг"
+        },
+        {
+          "ru": "муж",
+          "translit": "mush",
+          "pt": "marido",
+          "en": "husband",
+          "audio": "муж"
+        },
+        {
+          "ru": "жена",
+          "translit": "zhená",
+          "pt": "esposa",
+          "en": "wife",
+          "audio": "жена"
+        },
+        {
+          "ru": "игра",
+          "translit": "igrá",
+          "pt": "jogo",
+          "en": "game",
+          "audio": "игра"
+        },
+        {
+          "ru": "музей",
+          "translit": "muzéi",
+          "pt": "museu",
+          "en": "museum",
+          "audio": "музей"
+        },
+        {
+          "ru": "кино",
+          "translit": "kinó",
+          "pt": "cinema",
+          "en": "cinema",
+          "audio": "кино"
+        },
+        {
+          "ru": "студент",
+          "translit": "studiént",
+          "pt": "estudante (homem)",
+          "en": "student (m)",
+          "audio": "студент"
+        },
+        {
+          "ru": "студентка",
+          "translit": "studiéntka",
+          "pt": "estudante (mulher)",
+          "en": "student (f)",
+          "audio": "студентка"
+        },
+        {
+          "ru": "имя",
+          "translit": "ímia",
+          "pt": "nome (próprio)",
+          "en": "first name",
+          "audio": "имя"
+        },
+        {
+          "ru": "жизнь",
+          "translit": "zhizn",
+          "pt": "vida",
+          "en": "life",
+          "audio": "жизнь"
+        }
+      ]
+    }
+  ]
+}

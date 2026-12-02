@@ -1,0 +1,75 @@
+{
+  "sessaoIdx": 3,
+  "parte": "4.2",
+  "nome": "teoria-e-pratica",
+  "blocos": [
+    {
+      "tipo": "gramatica",
+      "min": 6,
+      "titulo": "Sem «é» no presente: «Это мама»",
+      "explicacao": "PASSO 1: Em português você precisa do verbo «ser»: «esta é a mãe». Em russo, no presente, esse verbo não aparece. PASSO 2: Para apontar algo, use «это» (éta), que quer dizer «isto» ou «este é». Depois diga só o nome da coisa: «Это мама» (éta máma), literalmente «isto mãe». PASSO 3: Com «он» (on) e «она» (aná) é igual: «Он Антон» (on antón), «Она мама» (aná máma). Não existe nenhuma palavra entre o sujeito e o resto. PASSO 4: Para negar, ponha «не» (nie) antes da palavra: «Это не торт» (éta nie tort), isto não é bolo. A palavra «нет» fica para a resposta curta: «Нет». PASSO 5: Para perguntar, mantenha a mesma frase e suba a voz na palavra sobre a qual você pergunta: «Это торт?». A ordem das palavras não muda. PASSO 6: Existe uma palavra «есть» (iest), que o dicionário traduz por «ser». No dia a dia ela não entra nestas frases. Não diga «Это есть мама».",
+      "comparacao": "em português «Ela é a mãe» tem três palavras, e o «é» é obrigatório. Em russo basta «Она мама», duas palavras. O verbo «ser» no presente simplesmente não existe.",
+      "exemplos": [
+        {
+          "ru": "Это мама.",
+          "pt": "Esta é a mãe."
+        },
+        {
+          "ru": "Он Антон.",
+          "pt": "Ele é Antón."
+        },
+        {
+          "ru": "Она мама.",
+          "pt": "Ela é a mãe."
+        },
+        {
+          "ru": "Это не торт.",
+          "pt": "Isto não é bolo."
+        },
+        {
+          "ru": "Это торт?",
+          "pt": "Isto é bolo?"
+        },
+        {
+          "ru": "Кто это?",
+          "pt": "Quem é este?"
+        }
+      ],
+      "tabela": [
+        {
+          "português": "Esta é a mãe.",
+          "russo": "Это мама.",
+          "palavra a palavra": "isto mãe"
+        },
+        {
+          "português": "Ela é a mãe.",
+          "russo": "Она мама.",
+          "palavra a palavra": "ela mãe"
+        },
+        {
+          "português": "Isto não é bolo.",
+          "russo": "Это не торт.",
+          "palavra a palavra": "isto não bolo"
+        },
+        {
+          "português": "Isto é bolo?",
+          "russo": "Это торт?",
+          "palavra a palavra": "isto bolo?"
+        }
+      ],
+      "erros": [
+        {
+          "errado": "Это есть мама",
+          "certo": "Это мама",
+          "motivo": "No presente não se usa «есть» no lugar de «é». A frase fica só com «Это» e o nome."
+        },
+        {
+          "errado": "Это нет торт",
+          "certo": "Это не торт",
+          "motivo": "Dentro da frase, a negação é «не» e vem antes da palavra. «нет» é o «não» da resposta curta."
+        }
+      ],
+      "tag": "Frase básica"
+    }
+  ]
+}

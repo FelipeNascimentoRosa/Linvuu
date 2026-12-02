@@ -1,0 +1,201 @@
+{
+  "sessaoIdx": 0,
+  "parte": "7.1",
+  "nome": "escuta",
+  "blocos": [
+    {
+      "tipo": "dialogo",
+      "min": 5,
+      "titulo": "Привет! / Informal",
+      "contexto": "Two university classmates meet in the corridor.",
+      "linhas": [
+        {
+          "personagem": "Антон",
+          "ru": "— Привет! Я Антон. А ты?",
+          "pt": "— Hi! I am Anton. And you?",
+          "audio": "Привет! Я Антон. А ты?"
+        },
+        {
+          "personagem": "Лена",
+          "ru": "— Привет! Меня зовут Лена.",
+          "pt": "— Hi! My name is Lena.",
+          "audio": "Привет! Меня зовут Лена."
+        },
+        {
+          "personagem": "Антон",
+          "ru": "— Очень приятно! Как дела?",
+          "pt": "— Nice to meet you! How are you?",
+          "audio": "Очень приятно! Как дела?"
+        },
+        {
+          "personagem": "Лена",
+          "ru": "— Хорошо, спасибо. А ты?",
+          "pt": "— Fine, thank you. And you?",
+          "audio": "Хорошо, спасибо. А ты?"
+        },
+        {
+          "personagem": "Антон",
+          "ru": "— Отлично! Ты студентка?",
+          "pt": "— Great! Are you a student?",
+          "audio": "Отлично! Ты студентка?"
+        },
+        {
+          "personagem": "Лена",
+          "ru": "— Да, я студентка. А ты?",
+          "pt": "— Yes, I am a student. And you?",
+          "audio": "Да, я студентка. А ты?"
+        },
+        {
+          "personagem": "Антон",
+          "ru": "— Я тоже студент.",
+          "pt": "— I am a student too.",
+          "audio": "Я тоже студент."
+        },
+        {
+          "personagem": "Лена",
+          "ru": "— Мне тоже очень приятно. Пока!",
+          "pt": "— Nice to meet you too. Bye!",
+          "audio": "Мне тоже очень приятно. Пока!"
+        },
+        {
+          "personagem": "Антон",
+          "ru": "— Пока, Лена!",
+          "pt": "— Bye, Lena!",
+          "audio": "Пока, Лена!"
+        }
+      ]
+    },
+    {
+      "tipo": "dialogo",
+      "min": 5,
+      "titulo": "Здравствуйте! / Formal",
+      "contexto": "In the office, Сергей meets the director, Ирина Петровна, for the first time.",
+      "linhas": [
+        {
+          "personagem": "Сергей",
+          "ru": "— Здравствуйте! Как вас зовут?",
+          "pt": "— Hello! What is your name, madam?",
+          "audio": "Здравствуйте! Как вас зовут?"
+        },
+        {
+          "personagem": "Ирина",
+          "ru": "— Здравствуйте! Меня зовут Ирина Петровна. А вас?",
+          "pt": "— Hello! My name is Irina Petrovna. And yours, sir?",
+          "audio": "Здравствуйте! Меня зовут Ирина Петровна. А вас?"
+        },
+        {
+          "personagem": "Сергей",
+          "ru": "— Меня зовут Сергей. Очень приятно.",
+          "pt": "— My name is Sergey. Nice to meet you.",
+          "audio": "Меня зовут Сергей. Очень приятно."
+        },
+        {
+          "personagem": "Ирина",
+          "ru": "— Мне тоже приятно. Как дела?",
+          "pt": "— The pleasure is mine. How are you?",
+          "audio": "Мне тоже приятно. Как дела?"
+        },
+        {
+          "personagem": "Сергей",
+          "ru": "— Отлично, спасибо. А вы?",
+          "pt": "— Great, thank you. And you, madam?",
+          "audio": "Отлично, спасибо. А вы?"
+        },
+        {
+          "personagem": "Ирина",
+          "ru": "— Тоже хорошо. Спасибо!",
+          "pt": "— Also well. Thank you!",
+          "audio": "Тоже хорошо. Спасибо!"
+        },
+        {
+          "personagem": "Сергей",
+          "ru": "— Пожалуйста. До свидания!",
+          "pt": "— You're welcome. Goodbye!",
+          "audio": "Пожалуйста. До свидания!"
+        },
+        {
+          "personagem": "Ирина",
+          "ru": "— До свидания, Сергей!",
+          "pt": "— Goodbye, Sergey!",
+          "audio": "До свидания, Сергей!"
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 2,
+      "itens": [
+        {
+          "ru": "Привет!",
+          "translit": "pree-VYET",
+          "pt": "hi! (informal)",
+          "en": "hi",
+          "audio": "Привет!"
+        },
+        {
+          "ru": "Здравствуйте!",
+          "translit": "ZDRAH-stvooy-tyeh",
+          "pt": "hello! (formal)",
+          "en": "hello (formal)",
+          "audio": "Здравствуйте!"
+        },
+        {
+          "ru": "Как тебя зовут?",
+          "translit": "kahk tee-BYAH zah-VOOT",
+          "pt": "what is your name? (informal)",
+          "en": "what's your name?",
+          "audio": "Как тебя зовут?"
+        },
+        {
+          "ru": "Как вас зовут?",
+          "translit": "kahk vahs zah-VOOT",
+          "pt": "what is your name? (formal)",
+          "en": "what's your name? (formal)",
+          "audio": "Как вас зовут?"
+        },
+        {
+          "ru": "Меня зовут Лена",
+          "translit": "mee-NYAH zah-VOOT LYEH-nah",
+          "pt": "my name is Lena",
+          "en": "my name is Lena",
+          "audio": "Меня зовут Лена"
+        },
+        {
+          "ru": "Очень приятно",
+          "translit": "OH-cheen pree-YAHT-nah",
+          "pt": "nice to meet you",
+          "en": "nice to meet you",
+          "audio": "Очень приятно"
+        },
+        {
+          "ru": "Мне тоже",
+          "translit": "mnyeh TOH-zheh",
+          "pt": "me too, likewise",
+          "en": "me too",
+          "audio": "Мне тоже"
+        },
+        {
+          "ru": "студент",
+          "translit": "stoo-DYENT",
+          "pt": "student (male)",
+          "en": "student (m)",
+          "audio": "студент"
+        },
+        {
+          "ru": "студентка",
+          "translit": "stoo-DYENT-kah",
+          "pt": "student (female)",
+          "en": "student (f)",
+          "audio": "студентка"
+        },
+        {
+          "ru": "Пока!",
+          "translit": "pah-KAH",
+          "pt": "bye! (informal)",
+          "en": "bye",
+          "audio": "Пока!"
+        }
+      ]
+    }
+  ]
+}

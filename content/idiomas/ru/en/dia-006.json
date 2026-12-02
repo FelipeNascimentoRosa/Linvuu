@@ -232,7 +232,7 @@
           {
             "ru": "я",
             "translit": "yah",
-            "pt": "eu",
+            "pt": "I",
             "en": "I",
             "audio": "я",
             "ainda": [
@@ -409,6 +409,8 @@
             ],
             "gabarito": "Привет!",
             "explicacao": "It starts with «пр» and ends in t: pree-VYET, the informal hi. «Пока» is bye and «Здравствуйте» is much longer.",
+            "passo": 2,
+            "dica": "The word is short and ends in t.",
             "id": "ru-002-e17"
           },
           {
@@ -422,6 +424,8 @@
             ],
             "gabarito": "Здравствуйте!",
             "explicacao": "The long word, with many consonants together, is the formal greeting: ZDRAH-stvooy-tyeh.",
+            "passo": 3,
+            "dica": "It is the long word, full of consonants together.",
             "id": "ru-002-e18"
           },
           {
@@ -435,6 +439,7 @@
             ],
             "gabarito": "Доброе утро!",
             "explicacao": "«утро» (OO-trah) means morning. You heard «OO-trah» at the end.",
+            "dica": "Listen to the end: it is the part of the day when you wake up.",
             "id": "ru-002-e19"
           },
           {
@@ -448,6 +453,7 @@
             ],
             "gabarito": "Добрый вечер!",
             "explicacao": "At the end of the greeting, «вечер» (VYEH-cher) means evening, the time when the day is ending.",
+            "dica": "Listen to the end: it is the close of the day.",
             "id": "ru-002-e20"
           },
           {
@@ -461,6 +467,8 @@
             ],
             "gabarito": "До свидания!",
             "explicacao": "«До свидания» is the formal goodbye, in two words, with a «ya» at the end. «Пока» has only two syllables.",
+            "passo": 3,
+            "dica": "It is the goodbye in two words.",
             "id": "ru-002-e21"
           },
           {
@@ -473,6 +481,8 @@
             ],
             "gabarito": "Привет",
             "explicacao": "«Привет» is informal. «Здравствуйте» and «До свидания» are formal.",
+            "passo": 2,
+            "dica": "For a friend, pick the form without ceremony.",
             "id": "ru-002-e22"
           },
           {
@@ -485,6 +495,8 @@
             ],
             "gabarito": "Доброе утро",
             "explicacao": "It is morning and the boss deserves respect: «Доброе утро» (good morning) fits. «Привет» is intimate and «Пока» is a goodbye.",
+            "passo": 3,
+            "dica": "The boss deserves respect, and it is morning.",
             "id": "ru-002-e23"
           },
           {
@@ -497,6 +509,7 @@
             ],
             "gabarito": "час",
             "explicacao": "«час» (chahs) is hour. «чай» is tea and «центр» is center.",
+            "dica": "It is not the drink: it is a unit of time.",
             "id": "ru-002-e24"
           },
           {
@@ -509,6 +522,7 @@
             ],
             "gabarito": "Ч",
             "explicacao": "«Ч» is the ch of «час». «Ш» sounds like sh in «shop» and «Ц» sounds like ts.",
+            "dica": "Think of «час»: the ch sound opens the word.",
             "id": "ru-002-e25"
           },
           {
@@ -521,6 +535,7 @@
             ],
             "gabarito": "Ш",
             "explicacao": "«Ш» is the sh of «школа». «Ч» sounds like ch and «Ц» sounds like ts.",
+            "dica": "Think of «школа»: the sh sound opens the word.",
             "id": "ru-002-e26"
           },
           {
@@ -533,6 +548,8 @@
             ],
             "gabarito": "Привет",
             "explicacao": "To a friend who says «Привет», you answer the same way. «До свидания» is a formal goodbye.",
+            "passo": 2,
+            "dica": "A friend says «Привет». What do you say back?",
             "id": "ru-002-e27"
           },
           {
@@ -545,6 +562,7 @@
             ],
             "gabarito": "Пожалуйста",
             "explicacao": "The polite answer to thanks is «Пожалуйста» (you're welcome), like «Не за что».",
+            "dica": "It is the polite answer to thanks.",
             "id": "ru-002-e28"
           },
           {
@@ -557,6 +575,7 @@
             ],
             "gabarito": "Отлично",
             "explicacao": "«Отлично, спасибо» means «great, thank you». «Привет» and «Пока» do not answer «Как дела?».",
+            "dica": "Which word answers «How are you?» with something positive?",
             "id": "ru-002-e29"
           },
           {
@@ -568,6 +587,7 @@
             ],
             "gabarito": "Доброе утро!",
             "explicacao": "The fixed greeting starts with «Доброе» (good) and ends with «утро» (morning).",
+            "dica": "The fixed greeting starts with the word for «good».",
             "id": "ru-002-e30"
           },
           {
@@ -576,6 +596,8 @@
             "audio": "Привет",
             "respostaEsperada": "Привет",
             "explicacao": "Write p, r, i, v, e, t. The «п» opens the word and the «т» closes it.",
+            "passo": 2,
+            "dica": "Six letters. The first one is the letter of «папа».",
             "id": "ru-002-e31"
           },
           {
@@ -584,7 +606,147 @@
             "audio": "Пока",
             "respostaEsperada": "Пока",
             "explicacao": "Write «п», «о», «к», «а». The stress is on «ка»: pah-KAH, and that is why the first «о» sounds like «а».",
+            "passo": 2,
+            "dica": "Four letters. The first «о» sounds almost like «а».",
             "id": "ru-002-e32"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Why does Russian have two words for «you»?",
+            "opcoes": [
+              "choosing the right one shows respect",
+              "one is for men and the other for women",
+              "one is for the past and one for the present"
+            ],
+            "gabarito": "choosing the right one shows respect",
+            "explicacao": "«ты» and «вы» are two ways of saying «you». Choosing the right one shows respect for the other person.",
+            "passo": 1,
+            "dica": "Think of «hey» for a friend and «sir» for someone you respect.",
+            "id": "ru-002-q01"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Write in Cyrillic the pronoun you use with a friend.",
+            "respostaEsperada": "ты",
+            "explicacao": "«ты» is the pronoun for friends, family and children.",
+            "passo": 1,
+            "dica": "It is the pronoun of friendship: two letters, and it starts with the t sound.",
+            "id": "ru-002-q02"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Listen to the greeting for a friend and repeat it aloud. Then show the answer.",
+            "audio": "Привет!",
+            "respostaEsperada": "Привет!",
+            "explicacao": "Hi! The informal greeting, for a friend.",
+            "passo": 2,
+            "id": "ru-002-q03"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Write in Cyrillic the goodbye you say to a friend.",
+            "respostaEsperada": "Пока",
+            "explicacao": "«Пока» is the informal goodbye, for friends.",
+            "passo": 2,
+            "dica": "Four letters, two syllables. It starts with the letter of «папа».",
+            "id": "ru-002-q04"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write in Cyrillic.",
+            "audio": "Здравствуйте!",
+            "respostaEsperada": "Здравствуйте!",
+            "explicacao": "It is spelled з-д-р-а-в-с-т-в-у-й-т-е. The first «в» appears in the spelling, not in the pronunciation.",
+            "passo": 3,
+            "dica": "It is long. The first «в» is written but not pronounced.",
+            "id": "ru-002-q05"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write in Cyrillic.",
+            "audio": "Доброе утро!",
+            "respostaEsperada": "Доброе утро!",
+            "explicacao": "It is spelled «Доброе утро!»: the fixed morning greeting, fine for your boss.",
+            "passo": 3,
+            "dica": "Two words: the first means «good» and the second «morning».",
+            "id": "ru-002-q06"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "You speak to two friends at once. Which pronoun do you use?",
+            "opcoes": [
+              "вы",
+              "ты",
+              "мы"
+            ],
+            "gabarito": "вы",
+            "explicacao": "«вы» is also the plural: with two or more people, even friends, you say «вы».",
+            "passo": 4,
+            "dica": "With more than one person the form changes, even among friends.",
+            "id": "ru-002-q07"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Complete: to speak to two friends, you say «___», not «ты».",
+            "respostaEsperada": "вы",
+            "explicacao": "«вы» serves formal address and the plural.",
+            "passo": 4,
+            "dica": "It is the same pronoun used for formal address.",
+            "id": "ru-002-q08"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "You are not sure whether you may use «ты» with someone. What do you pick?",
+            "opcoes": [
+              "«вы»",
+              "«ты»",
+              "no pronoun"
+            ],
+            "gabarito": "«вы»",
+            "explicacao": "When in doubt, use «вы». The other person can suggest «ты».",
+            "passo": 5,
+            "dica": "Too much respect offends no one; too much familiarity might.",
+            "id": "ru-002-q09"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Listen to the formal greeting and repeat it aloud: it is the safe choice when in doubt. Then show the answer.",
+            "audio": "Здравствуйте!",
+            "respostaEsperada": "Здравствуйте!",
+            "explicacao": "Hello! The formal greeting is the safe choice.",
+            "passo": 5,
+            "id": "ru-002-q10"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Write in Russian a safe greeting for someone you have just met.",
+            "respostaEsperada": "Здравствуйте!",
+            "explicacao": "",
+            "passo": 5,
+            "id": "ru-002-q11"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How is an older boss usually addressed in Russian?",
+            "opcoes": [
+              "by first name and patronymic",
+              "by nickname only",
+              "with «ты» and a first name"
+            ],
+            "gabarito": "by first name and patronymic",
+            "explicacao": "Bosses and older people are usually addressed by first name and patronymic, like «Ирина Петровна».",
+            "passo": 6,
+            "dica": "Think of «Ирина Петровна».",
+            "id": "ru-002-q12"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Write in Russian the formal greeting for «Ирина Петровна», using her name.",
+            "respostaEsperada": "Здравствуйте, Ирина Петровна!",
+            "explicacao": "To a boss: «Здравствуйте, Ирина Петровна!».",
+            "passo": 6,
+            "dica": "Formal greeting, comma, first name and patronymic.",
+            "id": "ru-002-q13"
           }
         ]
       },

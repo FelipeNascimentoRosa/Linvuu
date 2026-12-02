@@ -1,0 +1,104 @@
+{
+  "sessaoIdx": 3,
+  "parte": "4.1",
+  "nome": "escuta",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "min": 5,
+      "titulo": "Москва / Moscou",
+      "ru": "Это Москва. Вот метро, а там театр. Вот ресторан. Тут Анна, Макс, Вера. Антон там. Он не тут. Кто это? Это Вера. Она мама. Вот сок, вот торт, вот кекс. Это торт? Нет, это не торт, это кекс. Отлично! Спасибо, мама!",
+      "pt": "Esta é Moscou. Aqui está o metrô, e lá o teatro. Aqui está o restaurante. Aqui estão Anna, Max e Vera. Antón está lá. Ele não está aqui. Quem é esta? Esta é Vera. Ela é a mãe. Aqui o suco, aqui a torta, aqui o bolinho. Isto é um bolo? Não, isto não é um bolo, é um bolinho. Ótimo! Obrigado, mãe!",
+      "perguntas": [
+        {
+          "pergunta": "Quem é Vera? Responda em russo, com «Она …».",
+          "resposta": "Она мама."
+        },
+        {
+          "pergunta": "Antón está «тут» ou «там»? Responda em russo.",
+          "resposta": "Он там. (Антон там.)"
+        },
+        {
+          "pergunta": "Isto é «торт» ou «кекс»? Responda em russo.",
+          "resposta": "Это не торт, это кекс."
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 2,
+      "itens": [
+        {
+          "ru": "Москва",
+          "translit": "maskvá",
+          "pt": "Moscou",
+          "en": "Moscow",
+          "audio": "Москва"
+        },
+        {
+          "ru": "метро",
+          "translit": "mitró",
+          "pt": "metrô",
+          "en": "metro",
+          "audio": "метро"
+        },
+        {
+          "ru": "театр",
+          "translit": "tiátr",
+          "pt": "teatro",
+          "en": "theater",
+          "audio": "театр"
+        },
+        {
+          "ru": "ресторан",
+          "translit": "ristarán",
+          "pt": "restaurante",
+          "en": "restaurant",
+          "audio": "ресторан"
+        },
+        {
+          "ru": "тут",
+          "translit": "tut",
+          "pt": "aqui",
+          "en": "here",
+          "audio": "тут"
+        },
+        {
+          "ru": "там",
+          "translit": "tam",
+          "pt": "lá",
+          "en": "there",
+          "audio": "там"
+        },
+        {
+          "ru": "не",
+          "translit": "nie",
+          "pt": "não (antes de uma palavra)",
+          "en": "not",
+          "audio": "не"
+        },
+        {
+          "ru": "торт",
+          "translit": "tort",
+          "pt": "bolo, torta",
+          "en": "cake",
+          "audio": "торт"
+        },
+        {
+          "ru": "кекс",
+          "translit": "kieks",
+          "pt": "bolinho",
+          "en": "cupcake",
+          "audio": "кекс"
+        },
+        {
+          "ru": "сок",
+          "translit": "sok",
+          "pt": "suco",
+          "en": "juice",
+          "audio": "сок"
+        }
+      ]
+    }
+  ]
+}

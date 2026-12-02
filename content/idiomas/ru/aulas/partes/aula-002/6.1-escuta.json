@@ -1,0 +1,126 @@
+{
+  "sessaoIdx": 1,
+  "parte": "6.1",
+  "nome": "escuta",
+  "blocos": [
+    {
+      "tipo": "intro",
+      "min": 2,
+      "texto": "Hoje você aprende a cumprimentar em russo. Primeiro, ouça: «Привет!» (privét) é para um amigo, e «Здравствуйте!» (zdrástvuitie) é para um desconhecido ou para o chefe. Depois chegam as seis últimas letras desta aula: «л», «п» e «ф» soam como no português. Já «ц» (ts), «ч» (tch) e «ш» (x de xícara) são sons que pedem atenção."
+    },
+    {
+      "tipo": "alfabeto",
+      "min": 4,
+      "grupos": [
+        {
+          "nome": "Grupo 3b — Novas formas, sons familiares",
+          "letras": [
+            {
+              "maiuscula": "Л",
+              "minuscula": "л",
+              "som": "como em «lua»",
+              "ipa": "[l]",
+              "exemplo": "лампа",
+              "exemploPt": "lâmpada"
+            },
+            {
+              "maiuscula": "П",
+              "minuscula": "п",
+              "som": "como em «pato»",
+              "ipa": "[p]",
+              "exemplo": "папа",
+              "exemploPt": "papai"
+            },
+            {
+              "maiuscula": "Ф",
+              "minuscula": "ф",
+              "som": "como em «faca»",
+              "ipa": "[f]",
+              "exemplo": "фото",
+              "exemploPt": "foto"
+            },
+            {
+              "maiuscula": "Ц",
+              "minuscula": "ц",
+              "som": "como o «ts» de «tsunami»",
+              "ipa": "[ts]",
+              "exemplo": "центр",
+              "exemploPt": "centro"
+            },
+            {
+              "maiuscula": "Ч",
+              "minuscula": "ч",
+              "som": "como o «tch» de «tchau»",
+              "ipa": "[tɕ]",
+              "exemplo": "час",
+              "exemploPt": "hora"
+            },
+            {
+              "maiuscula": "Ш",
+              "minuscula": "ш",
+              "som": "como o «x» de «xícara»",
+              "ipa": "[ʂ]",
+              "exemplo": "школа",
+              "exemploPt": "escola"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 3,
+      "itens": [
+        {
+          "ru": "папа",
+          "translit": "pápa",
+          "pt": "papai",
+          "en": "dad",
+          "audio": "папа"
+        },
+        {
+          "ru": "лампа",
+          "translit": "lámpa",
+          "pt": "lâmpada",
+          "en": "lamp",
+          "audio": "лампа"
+        },
+        {
+          "ru": "фото",
+          "translit": "fóta",
+          "pt": "foto",
+          "en": "photo",
+          "audio": "фото"
+        },
+        {
+          "ru": "центр",
+          "translit": "tsentr",
+          "pt": "centro",
+          "en": "center",
+          "audio": "центр"
+        },
+        {
+          "ru": "час",
+          "translit": "chas",
+          "pt": "hora",
+          "en": "hour",
+          "audio": "час"
+        },
+        {
+          "ru": "школа",
+          "translit": "shkóla",
+          "pt": "escola",
+          "en": "school",
+          "audio": "школа"
+        },
+        {
+          "ru": "чай",
+          "translit": "chai",
+          "pt": "chá",
+          "en": "tea",
+          "audio": "чай"
+        }
+      ]
+    }
+  ]
+}
