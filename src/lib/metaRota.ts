@@ -507,8 +507,12 @@ function menuPreRender(loc: Locale): string {
  * título, descrição e links reais. O React substitui tudo isto ao carregar, então o visitante não vê diferença.
  */
 export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): string {
-  if (m.status !== 200 || m.semIndice) return '';
   const tx = TX[loc.codigo];
+  if (m.status === 404) {
+    const msg = loc.codigo === 'en' ? 'This page does not exist.' : 'Esta página não existe.';
+    return `<main data-prerender><h1>${esc(tx.nao)}</h1><p>${msg}</p><p><a href="/">${esc(tx.inicio)}</a> · <a href="/cursos">${esc(tx.cursos)}</a></p></main>`;
+  }
+  if (m.status !== 200 || m.semIndice) return '';
   // /livros só existe no .com.br: no .com o link vai direto para lá (sem o 301 entre domínios).
   const a = (href: string, texto: string) => `<a href="${esc(href === '/livros' && loc.codigo === 'en' ? `${SITE_BR}/livros` : caminhoEm(loc.codigo, href))}">${esc(texto)}</a>`;
   const li = (itens: string[]) => (itens.length ? `<ul>${itens.map((i) => `<li>${i}</li>`).join('')}</ul>` : '');

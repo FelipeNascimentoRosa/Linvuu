@@ -34,6 +34,13 @@ import { indisponivelNoDominio } from '../src/lib/disponibilidadeDominio.ts';
 import { baseDaRequisicao, noPerfilDe, perfilDaRequisicao, registrarDominio } from './dominio';
 import { raizDoProjeto } from './caminhos';
 
+const ROBOTS_PREVIEW = 'noindex, nofollow';
+
+function ehPreview(req: Request): boolean {
+  const alvo = process.env.VERCEL_TARGET_ENV || process.env.VERCEL_ENV;
+  return (!!alvo && alvo !== 'production') || (req.hostname || '').toLowerCase().endsWith('.vercel.app');
+}
+
 /** Cria o app Express completo, pronto a servir (ou a ser exportado como handler). */
 export function criarApp(): Express {
   const app = express();
@@ -45,6 +52,10 @@ export function criarApp(): Express {
   const producao = process.env.NODE_ENV === 'production';
   if (producao && !credencialConfigurada()) console.error('[Linvuu] ATENÇÃO: Firebase Admin sem credencial. Login no servidor, progresso e áreas pagas ficam indisponíveis até definir FIREBASE_SERVICE_ACCOUNT_JSON.');
   registrarSeguranca(app, producao);
+  app.use((req, res, next) => {
+    if (ehPreview(req)) res.set('X-Robots-Tag', ROBOTS_PREVIEW);
+    next();
+  });
   // Domínios: www → apex, .com.br/en|es → .com, .com/en → raiz (antes de qualquer rota de página).
   registrarDominio(app);
   app.use((req, res, next) => {
@@ -88,7 +99,11 @@ export function criarApp(): Express {
   app.get('/api/meta', (req: Request, res: Response) => {
     const p = String(req.query.p ?? '');
     if (!p.startsWith('/') || p.length > 300 || p.startsWith('//')) { res.status(400).json({ error: 'Caminho inválido.' }); return; }
-    res.set('Cache-Control', 'public, max-age=300').set('Vary', 'Host').set('X-Robots-Tag', 'noindex').json(noPerfilDe(req, () => metaParaNavegador(metaDaRota(p, dadosMeta), SITE_URL, dadosMeta)));
+    const preview = ehPreview(req);
+    const meta = noPerfilDe(req, () => metaParaNavegador(metaDaRota(p, dadosMeta), SITE_URL, dadosMeta));
+    res.set('Cache-Control', preview ? 'no-store' : 'public, max-age=300').set('Vary', 'Host')
+      .set('X-Robots-Tag', preview ? ROBOTS_PREVIEW : 'noindex')
+      .json(preview ? { ...meta, noindex: true, nofollow: true } : meta);
   });
   fecharApi(app);
 
@@ -293,7 +308,10 @@ export function criarApp(): Express {
       const baseDaPagina = real ? base.replace('<div id="root"></div>', () => `<div id="root">${real}</div>`) : base;
       const { m, html } = noPerfilDe(req, () => { const m = metaDaRota(req.path, dadosMeta); return { m, html: comPreloadDaRota(aplicarMeta(m.status === 200 ? baseDaPagina : base, m, SITE_URL, dadosMeta), req.path) }; });
       if (m.semSeguimento) res.set('X-Robots-Tag', 'noindex, nofollow');
-      res.status(m.status).type('html').send(html);
+      const servido = ehPreview(req)
+        ? html.replace(/<meta name="robots"[^>]*>/g, '').replace('</head>', `<meta name="robots" content="${ROBOTS_PREVIEW}" />\n</head>`)
+        : html;
+      res.status(m.status).type('html').send(servido);
     });
   }
 
