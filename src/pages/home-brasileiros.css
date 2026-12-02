@@ -193,7 +193,7 @@
 .br-band-sand{background:var(--sc-sand);color:var(--grafite)}
 .br-band-cedar{background:var(--sc-cedar);color:var(--sc-cream-soft)}
 .br-band-cedar .avaliacoes{border-top:0;margin:0;padding-top:0}
-.br-band-cedar :is(h2,.av-resumo,.av-fonte){color:var(--papel-claro)}
+.br-band-cedar .avaliacoes>h2,.br-band-cedar :is(.av-resumo,.av-fonte){color:var(--papel-claro)}
 .br-band-cedar .av-kicker{color:var(--ocre-claro)}
 .br-band-cedar .av-estrelas{color:var(--sc-gold)}
 .br-band-cedar .avaliacoes li.av-card{background:var(--sc-card);color:var(--grafite);border-color:var(--papel-borda)}

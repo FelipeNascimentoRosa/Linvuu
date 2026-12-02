@@ -79,4 +79,20 @@ assert.equal(data.get(ANALYTICS_CHOICE),'no');
   assert.equal(ev[1].properties.cwv_rating,undefined);
   assert.doesNotMatch(JSON.stringify(ev),/secret@example/);
 }
+{
+  // Depoimentos de alunos: nunca misturar com review_* do SRS nem aceitar texto livre.
+  const dep=criarAnalytics(cfg,store,send);dep.choose('yes');const antes=calls.length;
+  await dep.capture('testimonial_started',{page:'home',texto:'texto secreto livre'});
+  await dep.capture('testimonial_rated',{page:'home',stars:5,rating:'good'});
+  await dep.capture('testimonial_rated',{page:'plans',stars:9});
+  await dep.capture('testimonial_completed',{page:'home',stars:5,email:'leak@example.com'});
+  const ev=calls.slice(antes).map(c=>JSON.parse(String(c.init.body)));
+  assert.deepEqual(ev.map(e=>e.event),['testimonial_started','testimonial_rated','testimonial_rated','testimonial_completed']);
+  assert.equal(ev[0].properties.page,'home');
+  assert.equal(ev[1].properties.stars,5);
+  assert.equal(ev[1].properties.rating,'good'); // se props.rating vier por acidente continua validado estritamente, mas Avaliacoes nunca passa rating
+  assert.equal(ev[2].properties.stars,undefined,'estrelas fora de 1..5 são descartadas');
+  assert.equal(ev[3].properties.stars,5);
+  assert.doesNotMatch(JSON.stringify(ev),/texto secreto livre|leak@example/);
+}
 console.log('ok: opt-in próprio, recusa/revogação, ID rotativo, payload mínimo, sem storage/rede bloqueiam sem quebrar o app');

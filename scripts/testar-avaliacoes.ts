@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { aprovadasPorDominio, fotoPermitida, MIN_PARA_NOTA_AGREGADA, resumo, trechoSchema, validarAvaliacao, type AvaliacaoPublica } from '../src/config/avaliacoes';
 
 const base = { nota: 5, texto: 'Aulas claras, expliquei o alfabeto russo em uma tarde.', nome: ' Maria  S. ', relacao: 'nenhuma', aceite: true };
@@ -31,4 +32,15 @@ assert.equal((muitas.review as { author: { name: string } }[]).some((r) => r.aut
 assert.deepEqual(resumo([av(5), av(3), av(4, 'conhece-professor')]), { total: 3, contadas: 2, media: 4 });
 assert.equal(resumo([]).media, null);
 assert.deepEqual(aprovadasPorDominio, { br: [], global: [] }, 'cache começa vazio (build estático sem avaliações)');
-console.log('ok: avaliações (validação, conhecido fora da nota, mínimo para nota agregada, schema)');
+
+// Lote 4: vitrine própria sem relatos importados da Udemy, com CTAs fechados e eventos testimonial_* isolados do SRS.
+const componente = fs.readFileSync(new URL('../src/components/Avaliacoes.tsx', import.meta.url), 'utf8');
+assert.doesNotMatch(componente, /aulas-russo|AULAS_RUSSO/, 'Avaliacoes não importa mais relatos da Udemy');
+assert.match(componente, /data-cta="avaliacao_entrar"/);
+assert.match(componente, /data-cta="avaliacao_enviar"/);
+assert.match(componente, /testimonial_started/);
+assert.match(componente, /testimonial_rated/);
+assert.match(componente, /testimonial_completed/);
+assert.doesNotMatch(componente, /\breview_(?:started|rated|completed)\b/, 'Avaliacoes não emite eventos do SRS');
+
+console.log('ok: avaliações (validação, conhecido fora da nota, mínimo para nota agregada, schema, vitrine própria)');

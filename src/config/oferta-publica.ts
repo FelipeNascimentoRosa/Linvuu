@@ -41,7 +41,7 @@ export const HOME_BR: Vitrine = {
   autoria: [
     { t: 'Olimpíada de São Petersburgo', d: 'Diploma de 1º grau na III Olimpíada Internacional da SPbGU (2022) e palestra oficial de preparo TRKI/TORFL.' },
     { t: 'Tradução em transmissão', d: 'Atuação como tradutor de russo na cobertura da TV Globo em 2022 e ensino contínuo desde 2018.' },
-    { t: 'Avaliação pública', d: 'Média 4,7/5 em 72 avaliações verificáveis de alunos na Udemy, com condição dedicada para ex-alunos.' },
+    { t: 'Avaliações na plataforma', d: 'Só alunos que concluem as aulas gratuitas avaliam a Linvuu — notas e relatos próprios, sem terceiros.' },
   ],
   autoriaLink: 'História dos autores',
   planosTitulo: 'Um único acesso para todos os idiomas.',
@@ -79,7 +79,7 @@ export const HOME_EN: Vitrine = {
   autoria: [
     { t: 'St. Petersburg Olympiad', d: 'First-degree diploma at SPbGU’s III International Olympiad (2022) and invited speaker at TRKI/TORFL prep.' },
     { t: 'Broadcast translation', d: 'Russian translator for TV Globo’s 2022 coverage and active language teaching since 2018.' },
-    { t: 'Public student record', d: '4.7/5 average across 72 public Udemy reviews before launching Linvuu independently.' },
+    { t: 'Verified platform reviews', d: 'Only learners who complete the free lessons can review Linvuu — first-party ratings, no borrowed scores.' },
   ],
   autoriaLink: 'Meet the authors',
   planosTitulo: 'One membership, every language.',
