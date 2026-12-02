@@ -145,12 +145,14 @@ try {
       assert.ok(!/(?:R\$\s*\d|FUNDADORES|no Pix|Linvuu Plus)/i.test(llmsFull.corpo), 'linvuu.com/llms-full.txt não vaza BRL, no Pix, Plus nem FUNDADORES');
     }
 
-    // GEO-13 / GEO-22: bloco citável no HTML servido + consenso de preços no HTML e JSON-LD (/ e /assinatura).
+    // GEO-13 / GEO-22: autoria e resumo institucional em /sobre + consenso de preços no HTML e JSON-LD (/ e /assinatura).
     const home = await get(host, '/');
     const assinatura = await get(host, '/assinatura');
+    const sobre = await get(host, '/sobre');
     assert.equal(home.status, 200, `${host}/`);
     assert.equal(assinatura.status, 200, `${host}/assinatura`);
-    assert.ok(home.corpo.includes('id="resumo-linvuu"'), `${host}/ contém bloco citável #resumo-linvuu no HTML servido`);
+    assert.equal(sobre.status, 200, `${host}/sobre`);
+    assert.ok(sobre.corpo.includes('Felipe Nascimento Rosa') && sobre.corpo.includes('Luiza Nascimento Rosa'), `${host}/sobre apresenta autoria completa`);
 
     for (const [rota, pagina] of [['/', home.corpo], ['/assinatura', assinatura.corpo]] as const) {
       for (const padraoLegado of PRECOS_LEGADOS) {

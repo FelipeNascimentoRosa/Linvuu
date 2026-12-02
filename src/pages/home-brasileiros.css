@@ -226,14 +226,10 @@
 .br-home-leve #idiomas .br-section-head{align-items:center;margin-bottom:0}
 .br-home-leve #idiomas .br-section-head>p{max-width:40ch;margin:0}
 .br-home-leve #idiomas .site-catalogo .curso-grid{margin-top:20px}
-.br-autoria .br-section-head p{max-width:52ch}
 .br-autoria-lista{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 36px}
 .br-autoria-lista li{border-top:2px solid var(--verde-floresta);padding-top:16px;display:flex;flex-direction:column;gap:8px}
 .br-autoria-lista h3{font-size:21px;line-height:1.25;color:var(--verde-floresta)}
 .br-autoria-lista p{font-size:15px;line-height:1.55;color:var(--grafite-80)}
-.br-home-leve .br-geo-resumo{padding-top:0}
-.br-geo-resumo h2{margin:0 0 12px;font-size:clamp(22px,2.2vw,28px);color:var(--verde-floresta)}
-.br-geo-resumo p{max-width:68ch;margin:0;font-size:17px;line-height:1.65;color:var(--grafite-80)}
 .br-plan-notas{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:8px;max-width:760px;font-size:14px;line-height:1.6;color:var(--site-texto-inverso)}
 
 @media(max-width:700px){
