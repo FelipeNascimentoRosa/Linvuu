@@ -19,7 +19,7 @@
 | Livros (`/livros`) | existem (em português) | não existem: `/livros` → 301 para o .com.br |
 | `/ex-alunos-udemy` | existe | 301 para o .com.br |
 | `/portugues`, `/curso/br`, `/gramatica/br` | 301 para o .com | existem (português para estrangeiros) |
-| URLs no sitemap | **57** (`public/sitemap.xml` / `sitemap-brasil.xml`) | **30** (`public/sitemap-global.xml` / `sitemap-internacional.xml`) |
+| URLs no sitemap | **57** (`content/sitemaps/br.xml`) | **30** (`content/sitemaps/com.xml`) |
 | Páginas com o HTML real (prerender) | **57 de 57** | **30 de 30** |
 | E-mail exibido | `contato@linvuu.com.br` | `contato@linvuu.com` |
 

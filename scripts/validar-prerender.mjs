@@ -5,14 +5,14 @@ import path from 'node:path';
 if (process.env.VITE_ALVO === 'apk') { console.log('[validar-prerender] APK: validacao do HTML web nao se aplica.'); process.exit(0); }
 const raiz = process.cwd();
 const configs = [
-  { site: 'linvuu.com.br', perfil: 'br', sitemap: 'sitemap-brasil.xml' },
-  { site: 'linvuu.com', perfil: 'global', sitemap: 'sitemap-internacional.xml' },
+  { site: 'linvuu.com.br', perfil: 'br', sitemap: 'br.xml' },
+  { site: 'linvuu.com', perfil: 'global', sitemap: 'com.xml' },
 ];
 const falhas = [];
 const resultados = [];
 for (const { site, perfil, sitemap } of configs) {
-  const arquivo = path.join(raiz, 'dist', sitemap);
-  if (!fs.existsSync(arquivo)) { falhas.push(site + ': sitemap nao existe em dist (' + sitemap + ')'); continue; }
+  const arquivo = path.join(raiz, 'content', 'sitemaps', sitemap);
+  if (!fs.existsSync(arquivo)) { falhas.push(site + ': sitemap nao existe em content/sitemaps (' + sitemap + ')'); continue; }
   const xml = fs.readFileSync(arquivo, 'utf8');
   const urlsSitemap = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
   if (!urlsSitemap.length) falhas.push(site + ': nenhum loc no sitemap');

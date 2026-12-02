@@ -347,7 +347,7 @@ a.livro:focus-visible{outline:2px solid var(--ocre);outline-offset:6px}
 /* ===== Newsletter e rodapé ===== */
 .news-linha{display:flex;gap:10px}
 .news-linha input{flex:1;min-width:0;padding:13px 18px;border-radius:var(--r-pill);border:1.5px solid var(--linha-sobre-marca);background:var(--papel-claro);font-size:15px}
-.news-aceite{margin-top:10px;color:var(--fg-sobre-marca-2);font-size:13px}
+.news-aceite{margin-top:10px;color:var(--fg-sobre-marca-2);font-size:14px}
 .news-aceite a{text-decoration:underline;color:var(--papel-claro);display:inline-block;min-height:24px;line-height:24px}
 .check.news-aceite input[type=checkbox]{width:24px;min-width:24px;height:24px;margin:0;flex-shrink:0}
 .news-ok{padding:14px 18px;border-radius:var(--r-sm);background:var(--ok-bg);color:var(--ok);font-weight:600}
@@ -522,3 +522,5 @@ html:not([data-plataforma="nativo"]) :is(a, button, input, select, textarea, sum
 .sessao-vel-btn[aria-pressed="true"]{background:var(--sem-acao,var(--acao));border-color:var(--sem-acao,var(--acao));color:var(--sem-acao-texto,var(--acao-fg))}
 .sessao-vel-btn:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
 .ex-audio kbd{padding:2px 6px;border-radius:var(--r-1);border:1px solid var(--sem-borda,var(--linha-forte));background:var(--sem-superficie,var(--bg-elevado));color:var(--sem-texto,var(--fg-1));font-family:inherit;font-size:12px;font-weight:700}
+
+.dia-titulo-idioma{white-space:nowrap;font-size:.5em;font-weight:600;letter-spacing:.02em;color:var(--grafite-80)}

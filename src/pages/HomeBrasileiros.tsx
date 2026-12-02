@@ -1,4 +1,5 @@
 import { perguntasHome as perguntas } from '../lib/perguntasHome';
+import { perguntasComerciais } from '../lib/perguntasComerciais';
 import { HomeCourseLink } from '../components/HomeCourseLink';
 import { CursoCard, LivroDoCurso } from '../components/CursoCard';
 import { homeText as h } from '../i18n/home';
@@ -7,6 +8,8 @@ import { useState } from 'react';
 import { OfertaAtual } from '../components/OfertaAtual';
 import { vitrineDo } from '../config/oferta-publica';
 import { Link } from 'react-router-dom';
+import { falar } from '../lib/audio';
+import { analytics } from '../lib/analytics';
 import { usePageTitle } from '../lib/usePageTitle';
 import { CURSOS_ATIVOS, cursoComExplicacaoNoSite, coberturaNoSite } from '../lib/content';
 
@@ -14,7 +17,7 @@ import { CURSOS_ATIVOS, cursoComExplicacaoNoSite, coberturaNoSite } from '../lib
 const CATALOGO = { 'pt-BR': ['en', 'es', 'de', 'fr', 'it', 'ru'], en: ['br', 'es', 'de', 'fr', 'ru'] } as const;
 import './home-brasileiros.css';
 import { Avaliacoes } from '../components/Avaliacoes';
-import { BrochuraHome } from '../components/BrochuraHome';
+import { ComparadorFraseViva } from '../components/ComparadorFraseViva';
 import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
 
 const TODOS = [
@@ -38,25 +41,71 @@ export default function HomeBrasileiros() {
   const V = vitrineDo(LOCALE.codigo);
   usePageTitle(V.tituloSeo, V.descricao, ['pt-BR', 'en'], false, true);
   const [idioma, setIdioma] = useState(principais[0] ?? idiomas[0]);
-  const escolher = (id: string) => { const i = idiomas.find((x) => x.id === id); if (i) setIdioma(i); };
+  const [tocando, setTocando] = useState(false);
+  const [erro, setErro] = useState('');
+  const escolher = (id: string) => { const i = idiomas.find((x) => x.id === id); if (i && !tocando) { setIdioma(i); setErro(''); } };
   const teclaAba = (e: React.KeyboardEvent) => {
     const n = principais.findIndex((i) => i.id === idioma.id); let alvo = -1;
     if (e.key === 'ArrowRight') alvo = (n + 1) % principais.length; else if (e.key === 'ArrowLeft') alvo = (n - 1 + principais.length) % principais.length;
     else if (e.key === 'Home') alvo = 0; else if (e.key === 'End') alvo = principais.length - 1;
-    if (alvo < 0 || principais.length === 0) return; e.preventDefault(); escolher(principais[alvo].id); document.getElementById(`br-aba-${principais[alvo].id}`)?.focus();
+    if (alvo < 0 || tocando || principais.length === 0) return; e.preventDefault(); escolher(principais[alvo].id); document.getElementById(`br-aba-${principais[alvo].id}`)?.focus();
   };
+  const ouvir = async () => {
+    setErro(''); setTocando(true);
+    try {
+      await falar(idioma.frase, idioma.lang);
+      void analytics.capture('audio_played', { page: 'home', study_language: idioma.id });
+    }
+    catch { setErro(h('Não foi possível tocar o áudio. Tente novamente.')); }
+    finally { setTocando(false); }
+  };
+
+  const pilaresHero = ehCom
+    ? ['Immersion where it counts', 'Repetition timed to memory', 'Grammar as you need it']
+    : ['Imersão na medida certa', 'Repetição no tempo da memória', 'Gramática quando faz diferença'];
+
   return <div className="br-home br-home-leve">
     <div className="br-scroll-progresso" aria-hidden="true" />
-    <div id="experimente">
-      <BrochuraHome idioma={idioma.id} oi={idioma.oi} ehCom={ehCom} titulo={V.titulo} abas={
-        <div className="br-abas" role="tablist" aria-label={h("Qual idioma você quer aprender?")} onKeyDown={teclaAba}>
-          {principais.map((i) => <button key={i.id} type="button" role="tab" id={`br-aba-${i.id}`} aria-selected={i.id === idioma.id} tabIndex={i.id === idioma.id ? 0 : -1} onClick={() => escolher(i.id)}>{h(i.nome)}</button>)}
-        </div>} />
-    </div>
+    <div className="br-scroll-progresso" aria-hidden="true" />
+    <section className="br-hero" aria-labelledby="br-h1">
+      <div className="br-hero-in">
+        <div className="br-hero-topo br-hero-topo-simples">
+          <h1 id="br-h1">{V.titulo}</h1>
+          <ul className="br-manifesto" aria-label={ehCom ? 'Linvuu pillars' : 'Pilares Linvuu'}>
+            {pilaresHero.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+          <div className="br-hero-acoes">
+            <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}`} className="br-hero-cta">{V.cta} <span aria-hidden="true">→</span></HomeCourseLink>
+            <a className="br-hero-link" href="#idiomas">{h("Ver todos os cursos")}</a>
+          </div>
+          <p className="br-hero-fino">{V.ctaFino}</p>
+        </div>
+        <div className="br-palco" id="experimente">
+          <p className="br-pick" id="br-pick-title">{h("Qual idioma você quer aprender?")}</p>
+          <div className="br-abas" role="tablist" aria-labelledby="br-pick-title" onKeyDown={teclaAba}>
+            {principais.map((i) => <button key={i.id} type="button" role="tab" id={`br-aba-${i.id}`} aria-selected={i.id === idioma.id} aria-controls="br-frase" tabIndex={i.id === idioma.id ? 0 : -1} onClick={() => escolher(i.id)}>{h(i.nome)}</button>)}
+          </div>
+          <div className="br-frase-painel" id="br-frase" role="tabpanel" aria-labelledby={`br-aba-${idioma.id}`}>
+            <p className="br-frase" lang={idioma.lang} key={idioma.id}>{idioma.frase}</p>
+            <p className="br-nota">{h("Olá. Um café, por favor.")}</p>
+            <div className="br-som">
+              <button className="br-ouvir" type="button" onClick={ouvir} disabled={tocando} aria-label={tocando ? undefined : `${h("Ouça aqui e repita em")} ${h(idioma.nome)}`}><span aria-hidden="true">▶</span> {tocando ? h("Ouvindo…") : h("Ouça aqui e repita")}</button>
+            </div>
+            <p role="status" className="br-error">{erro}</p>
+            <p className="br-palco-prox">
+              <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}/dia/1`} className="br-text-link">
+                {ehCom ? 'Start Lesson 1 free' : 'Ir direto para a Aula 1 grátis'} <span aria-hidden="true">→</span>
+              </HomeCourseLink>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div className="br-band br-band-mist">
       <section className="br-section br-why br-motion-item" id="por-que-online" aria-labelledby="br-why-title">
         <div className="br-section-head"><div><h2 id="br-why-title">{V.contrasteTitulo}</h2></div></div>
+        <ComparadorFraseViva idioma={idioma.id} />
         <details className="br-comp-details">
           <summary className="br-comp-summary">{V.comparacaoTitulo}</summary>
           <div className="br-comp-wrap" role="region" tabIndex={0} aria-labelledby="br-comp-title">
@@ -71,7 +120,7 @@ export default function HomeBrasileiros() {
         <div className="br-why-acao">
           <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}`} className="br-why-cta">{h("Fazer a primeira aula de")} {ehCom ? h(idioma.nome) : idioma.nome.toLowerCase()} <span aria-hidden="true">→</span></HomeCourseLink>
           <span>{h("Grátis, sem cartão, no seu ritmo.")}</span>
-          <Link className="br-text-link" to="/russo-online">{h("Ver aulas ao vivo")}</Link>
+          {idioma.id === 'ru' && <Link className="br-text-link" to="/russo-online">{h("Ver aulas ao vivo")}</Link>}
         </div>
       </section>
     </div>
@@ -87,7 +136,7 @@ export default function HomeBrasileiros() {
           <p>{ehCom ? '2 full lessons free in every language.' : 'As 2 primeiras aulas são grátis em qualquer idioma.'}</p>
         </div>
         <div className="site-publico site-catalogo">
-          <div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} /><LivroDoCurso curso={c} /></div>)}</div>
+          <div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} /><LivroDoCurso curso={c} />{c.id === 'ru' && <div className="catalogo-livro catalogo-livro-extra"><span>{ehCom ? 'Live classes' : 'Aulas ao vivo'}</span><Link to="/russo-online">{ehCom ? 'Live Russian lessons with a teacher' : 'Aulas de russo ao vivo, com professor'} <span aria-hidden="true">↗</span></Link></div>}</div>)}</div>
         </div>
       </section>
     </div>
@@ -119,7 +168,7 @@ export default function HomeBrasileiros() {
           <h2>{h("Uma dúvida")}<br />{h("antes do primeiro passo?")}</h2>
           <Link to="/contato" className="br-text-link">{h("Fale com a Linvuu")}</Link>
         </div>
-        <div>{perguntas.map(([p,r]) => <details key={p}><summary>{h(p)}</summary><p>{h(r)}</p></details>)}</div>
+        <div>{[...perguntas.map(([p, r]) => [h(p), h(r)]), ...perguntasComerciais(LOCALE.codigo)].map(([p, r]) => <details key={p}><summary>{p}</summary><p>{r}</p></details>)}</div>
       </section>
     </div>
   </div>;

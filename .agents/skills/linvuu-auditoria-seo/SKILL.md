@@ -9,8 +9,8 @@ Leia `AGENTS.md`, `docs/DOMINIOS.md`, `docs/DECISAO-SITE-INTERNACIONAL.md` e `do
 
 ## Etapas obrigatórias
 1. Identificar SHA da `main`, PRs abertos e SHA implantado. Não confundir versão local, branch, deploy, Search Console e índice do Google.
-2. Ler `scripts/seo.mjs`, `src/lib/metaRota.ts`, `server/dominio.ts`, `scripts/testar-inventario-seo.ts` e os arquivos `public/{sitemap.xml,sitemap-global.xml,robots.txt,robots-global.txt}`. Gerar os artefatos em ambiente isolado e comparar a saída com o Git.
-3. Consultar via GET (sem credenciais) em **ambos os domínios** `/robots.txt`, `/sitemap.xml`, `/sitemap-global.xml`, `/`, `/gramatica`, páginas de curso e amostras do sitemap. Registrar HTTP, content-type, host efetivo, redirecionamento e hash do conteúdo. Falha de rede = **não verificado**, nunca `200` presumido.
+2. Ler `scripts/seo.mjs`, `src/lib/metaRota.ts`, `server/dominio.ts`, `scripts/testar-inventario-seo.ts` e os arquivos `content/sitemaps/{br.xml,com.xml}` e `public/{robots.txt,robots-global.txt}`. Gerar os artefatos em ambiente isolado e comparar a saída com o Git.
+3. Consultar via GET (sem credenciais) em **ambos os domínios** `/robots.txt`, `/sitemap.xml`, `/`, `/gramatica`, páginas de curso e amostras do sitemap. Registrar HTTP, content-type, host efetivo, redirecionamento e hash do conteúdo. Falha de rede = **não verificado**, nunca `200` presumido.
 4. XML: validar parse, namespace `urlset` e `xhtml`, URLs absolutas HTTPS, unicidade, `lastmod` válido e não futuro, host de cada `loc` e correspondência entre `Sitemap:` no robots e sitemap servido.
 5. Para cada `loc`: verificar resposta final 200, não redirecionada, canonical próprio, ausência de `noindex` (HTTP e meta), ausência de bloqueio por robots, título/H1/descrição e HTML renderizado. Identificar conteúdo duplicado, soft-404, páginas vazias e links internos.
 6. Para cada par pt-BR/en: confirmar se há conteúdo de fato nos dois idiomas, `hreflang` recíproco no HTML e XML, `x-default` consistente, sem apontar para páginas `noindex`, tradução incompleta ou redirecionamento. Não retirar um `noindex` legítimo apenas para aumentar o número de URLs.

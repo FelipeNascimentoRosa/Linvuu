@@ -26,7 +26,7 @@ Igual ao build do Render, com duas diferenças:
 
 Porquê: a Vercel serve tudo o que está em `dist/` pelo CDN **antes** de qualquer rewrite.
 Se esses ficheiros ficassem em `dist/`, o `.com` receberia o sitemap BR, os ficheiros
-internos (`sitemap-global.xml`, `robots-global.txt`, `prerender/*`) ficariam públicos e
+internos (`robots-global.txt`, `prerender/*`) ficariam públicos e
 o `/index.html` responderia 200 em vez de 301. Fora de `dist/`, os pedidos chegam à
 função e o comportamento actual (variante por Host + guarda 404) mantém-se — crítico
 com o problema do Googlebot em curso. A função lê-os de `server-files/` via
@@ -74,7 +74,7 @@ A URL do webhook do Stripe **não muda**.
 - Home, `/cursos`, `/russo-online`, `/sobre`, `/assinatura`, `/gramatica` — 200, com
   title/canonical/hreflang correctos e HTML pré-renderizado (não o resumo antigo).
 - `/sitemap.xml`, `/robots.txt`, `/llms.txt` — 200, variante BR.
-- `/prerender/…`, `/sitemap-global.xml`, `/robots-global.txt`, `/llms-global.txt` — **404**.
+- `/prerender/…`, `/robots-global.txt`, `/llms-global.txt` — **404**.
 - `/index.html` — 301 para `/`.
 - `/api/meta`, `/healthz`, `/readyz` — 200.
 - `/api/audio/:idioma/:hash.mp3` — 401 sem login, 403 sem assinatura, 302 para o R2 com assinatura.

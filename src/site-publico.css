@@ -41,3 +41,8 @@
 .curso-dif-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .curso-dif-grid h3{font-size:17px;color:var(--verde-floresta);margin:0 0 6px}
 .curso-dif-grid p{margin:0;font-size:15px;line-height:1.55;color:var(--fg-2)}
+
+.curso-materiais-lista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.curso-materiais-lista li{display:grid;gap:2px}
+.curso-materiais-lista a{font-weight:600}
+.curso-materiais-lista span{color:var(--site-texto-secundario);font-size:15px}

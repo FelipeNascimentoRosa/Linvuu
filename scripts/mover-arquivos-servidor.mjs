@@ -5,9 +5,9 @@
 //
 // Porquê: a Vercel serve tudo o que está em dist/ pelo CDN ANTES de qualquer rewrite —
 // um ficheiro estático existente ganha à função. Isso quebraria três comportamentos:
-//   1. /sitemap.xml e /robots.txt variam por Host (.com.br vs .com); se dist/sitemap.xml
+//   1. /robots.txt varia por Host (.com.br vs .com); se dist/robots.txt
 //      ficasse no output, o .com passaria a receber o sitemap BR.
-//   2. Ficheiros internos ficariam públicos: sitemap-global.xml, robots-global.txt,
+//   2. Ficheiros internos ficariam públicos: robots-global.txt,
 //      llms-global.txt, llms-full-global.txt e dist/prerender/* (fragmentos de HTML).
 //   3. /index.html passaria a responder 200 em vez do 301 para /.
 // Com os ficheiros fora de dist/, esses pedidos chegam à função e o comportamento actual
@@ -25,10 +25,9 @@ const dist = path.join(raiz, 'dist');
 const destino = path.join(raiz, 'server-files');
 
 // Obrigatórios: sem eles o site não arranca direito — o build falha.
-const obrigatorios = ['index.html', path.join('.vite', 'manifest.json'), 'sitemap.xml', 'robots.txt'];
+const obrigatorios = ['index.html', path.join('.vite', 'manifest.json'), 'robots.txt'];
 // Opcionais: o seo.mjs gera-os sempre, mas o pré-render pode falhar sem derrubar o build.
 const opcionais = [
-  'sitemap-brasil.xml', 'sitemap-internacional.xml', 'sitemap-global.xml',
   'robots-global.txt', 'llms.txt', 'llms-global.txt', 'llms-full.txt', 'llms-full-global.txt',
   'prerender',
 ];

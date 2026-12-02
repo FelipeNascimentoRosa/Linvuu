@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Instalar Semgrep Community Edition
@@ -178,7 +178,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Instalar LinkChecker em ambiente isolado
@@ -194,8 +194,8 @@ jobs:
           from pathlib import Path
           import re
           urls=[]
-          for nome in ['sitemap-brasil.xml','sitemap-internacional.xml']:
-              s=Path('public',nome).read_text()
+          for nome in ['br.xml','com.xml']:
+              s=Path('content/sitemaps',nome).read_text()
               urls.extend(re.findall(r'<loc>(.*?)</loc>',s))
           print('\n'.join(sorted(set(urls))))
           PY
