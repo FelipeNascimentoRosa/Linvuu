@@ -16,7 +16,7 @@ export function grafoInstitucional(): Graph {
     founder: [{ '@id': AUTHOR_ID }, { '@id': 'https://linvuu.com.br/sobre#luiza' }],
   };
   const author: Person = {
-    '@type': 'Person', '@id': AUTHOR_ID, name: NOME_LEGAL_LINVUU,
+    '@type': 'Person', '@id': AUTHOR_ID, name: 'Felipe Nascimento Rosa',
     jobTitle: 'Professor de idiomas e autor de material didático',
     affiliation: { '@id': ORGANIZATION_ID },
   };

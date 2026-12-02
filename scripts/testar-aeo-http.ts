@@ -30,6 +30,8 @@ function nos(valor: unknown, contexto: string): No[] {
 }
 
 const hosts = [SITE_URL, SITE_GLOBAL_URL];
+const livrosNacionais = ['de', 'en', 'es', 'fr', 'it', 'ru'].map(id => '/livros/' + id);
+const livroInternacional = '/livros/br';
 const orgId = 'https://linvuu.com.br/#organization';
 const evidencia: Record<string, unknown> = {};
 const totais: Record<string, { paginas: number; faqs: number; produtos: number; ofertas: number }> = {};
@@ -72,6 +74,8 @@ try {
     assert.equal(sitemap.status, 200, dominio);
     const urls = [...sitemap.corpo.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]));
     assert.ok(urls.length, dominio);
+    const livrosNoSitemap = urls.map(url => url.pathname).filter(rota => /^\/livros\/[a-z]{2}$/.test(rota));
+    assert.deepEqual(livrosNoSitemap.sort(), en ? [livroInternacional] : livrosNacionais, dominio);
     const stats = { paginas: 0, faqs: 0, produtos: 0, ofertas: 0 };
     totais[host] = stats;
     for (const url of urls) {
@@ -190,13 +194,22 @@ try {
       }
       stats.paginas++;
     }
-    assert.ok(stats.produtos >= 2 && stats.faqs >= 2 && stats.ofertas >= stats.produtos, dominio);
+    assert.equal(stats.produtos, livrosNoSitemap.length + 1, dominio); // livros locais e assinatura.
+    assert.ok(stats.faqs >= 2 && stats.ofertas >= stats.produtos, dominio);
   }
-  const livroBr = await get(new URL(SITE_URL).hostname, '/livros/br');
+  const redirecionamentosDeLivros: Record<string, { status: number; location: string }> = {};
+  for (const rota of livrosNacionais) {
+    const resposta = await get(new URL(SITE_GLOBAL_URL).hostname, rota);
+    assert.equal(resposta.status, 301, rota);
+    assert.equal(resposta.destino, SITE_URL + rota, rota);
+    redirecionamentosDeLivros[SITE_GLOBAL_URL + rota] = { status: resposta.status, location: resposta.destino };
+  }
+  const livroBr = await get(new URL(SITE_URL).hostname, livroInternacional);
   assert.equal(livroBr.status, 301);
   assert.equal(livroBr.destino, SITE_GLOBAL_URL + '/livros/br');
   assert.ok(evidencia[livroBr.destino], 'livro publicado no .com');
-  evidencia[SITE_URL + '/livros/br'] = { status: livroBr.status, location: livroBr.destino };
+  redirecionamentosDeLivros[SITE_URL + livroInternacional] = { status: livroBr.status, location: livroBr.destino };
+  Object.assign(evidencia, redirecionamentosDeLivros);
   if (process.env.AEO_EVIDENCIA) await writeFile(process.env.AEO_EVIDENCIA, JSON.stringify(evidencia, null, 2) + '\n');
   console.log(JSON.stringify({ totais, resultado: 'JSON-LD e FAQ conferidos no HTML servido' }, null, 2));
 } finally {
