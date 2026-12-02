@@ -55,3 +55,17 @@ Leia antes de mexer em rota, redirect, sitemap, robots, canonical, hreflang, met
 - GSC: validação de "Página com redirecionamento" concluída (8 no .br, 3 no .com) e 0 erros de cobertura nas URLs do sitemap.
 - Sitemap `.com.br` 57 e `.com` 30 URLs, todas 200, canonical autorreferente, hreflang com volta (`npm run audit:rotas-dominios` verde).
 - `testar-paridade-meta.mjs` verde nos dois perfis.
+
+
+## Dados estruturados do Lote 2 (AEO-01, AEO-02, AEO-03 e AEO-06)
+
+O grafo institucional usa a identificação legal publicada no rodapé e um único ID para os dois domínios. A home e a assinatura compartilham as próprias perguntas entre React e JSON-LD. O CI confere o texto e a ordem das perguntas no HTML HTTP produzido pelo build web, além de validar as ofertas em BRL e USD contra `src/config/planos.ts`.
+
+A assinatura dá acesso online após a confirmação do pagamento. Os livros são eletrônicos. Os termos documentam reembolso integral de sete dias solicitado por e-mail. O schema publica essa política e o link dos termos do domínio. O reembolso integral encerra o acesso daquele pagamento.
+
+O Search Console pode manter os avisos opcionais de `returnMethod` e `shippingDetails`. Os métodos aceitos pelo Google descrevem devolução física, e o schema de frete pede tarifa, destino e prazo de entrega. A oferta digital é descrita por `additionalProperty` no `Product`. O Google aceita `offers` como requisito de produto quando não há avaliações de produto publicadas. `review` e `aggregateRating` ficam reservados ao lote de avaliações, quando houver dados próprios e visíveis para a mesma oferta.
+
+- [Google Search Central — Merchant listing](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)
+- [Google Search Central — Product snippets](https://developers.google.com/search/docs/appearance/structured-data/product-snippet)
+
+Validação: `npm run lint`, `npm run build:website` e `node --import tsx scripts/testar-aeo-http.ts`.

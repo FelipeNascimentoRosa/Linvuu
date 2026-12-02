@@ -1,8 +1,9 @@
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { perguntasDaAssinatura } from '../lib/perguntasAssinatura';
 import { Autoria } from '../components/Autoria';
 import { vitrineDo } from '../config/oferta-publica';
 import { LIVROS_EM_PRODUCAO } from '../lib/livros';
 import { homeText } from '../i18n/home';
-import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import type { Plano } from '../lib/assinatura';
 import { Navegacao } from '../components/Navegacao';
@@ -20,6 +21,8 @@ export default function Assinatura() {
   const t = useT();
   const s = t.assinatura;
   const V = vitrineDo(LOCALE.codigo);
+  const faq = perguntasDaAssinatura(LOCALE.codigo);
+  const email = emailOficial();
   const P = precosDo(LOCALE.codigo); // reais no .com.br (3 blocos); dólares no .com (2 blocos)
   usePageTitle(
     LOCALE.codigo === 'pt-BR' ? 'Planos e preços' : 'Linvuu pricing',
@@ -177,19 +180,17 @@ export default function Assinatura() {
               <ul className="lv-notas-planos">{[...V.planosNotas, ...(pt ? [homeText(LIVROS_EM_PRODUCAO)] : [])].map((n) => <li key={n}>{n}</li>)}</ul>
             </>
           )}
-          {!a.ativa && (pt
-            ? <section aria-labelledby="faq-assinatura" className="lv-faq-assinatura"><h2 id="faq-assinatura" className="pagina-h2">Dúvidas sobre a assinatura</h2>
-                <h3>É seguro pagar?</h3><p>O pagamento é processado pela Stripe, que também cuida do cartão. A Linvuu não vê nem guarda o número do seu cartão.</p>
-                <h3>E se eu não gostar?</h3><p>Você tem reembolso integral em até 7 dias. É só escrever para <a href={`mailto:${emailOficial()}`}>{emailOficial()}</a>.</p>
-                <h3>Como cancelo?</h3><p>Nos planos Mensal e Plus, pelo botão de gerenciar nesta página ou em /conta, quando quiser. O plano Anual de 12 meses é pagamento único: não renova sozinho.</p>
-                <h3>Posso experimentar sem cartão?</h3><p>As {AULAS_GRATIS} primeiras aulas de cada curso são gratuitas, sem cartão.</p>
-                <h3>Como funcionam o Pix e o parcelamento?</h3><p>Você pode parcelar o plano anual em até 12× de {P.anualMes} ({P.anual}) no cartão ou pagar à vista no Pix por {P.anualPix}.</p></section>
-            : <section aria-labelledby="faq-assinatura" className="lv-faq-assinatura"><h2 id="faq-assinatura" className="pagina-h2">Questions about the subscription</h2>
-                <h3>Can I try it without a card?</h3><p>The first {AULAS_GRATIS} lessons of every course are free, with no card required.</p>
-                <h3>What currency are the prices in?</h3><p>US dollars: {P.mensal} a month or {P.anual} for 12 months, paid by card.</p>
-                <h3>Is paying safe?</h3><p>Payment is processed by Stripe. Linvuu never sees or stores your card number.</p>
-                <h3>What if I do not like it?</h3><p>You get a full refund within 7 days. Write to <a href={`mailto:${emailOficial()}`}>{emailOficial()}</a>.</p>
-                <h3>How do I cancel?</h3><p>The monthly plan can be cancelled any time with the manage button on this page. The 12-month plan is a one-time payment and does not renew.</p></section>)}
+          {!a.ativa && (
+            <section aria-labelledby="faq-assinatura" className="lv-faq-assinatura">
+              <h2 id="faq-assinatura" className="pagina-h2">{faq.titulo}</h2>
+              {faq.itens.map(({ pergunta, resposta, comEmail }) => (
+                <Fragment key={pergunta}>
+                  <h3>{pergunta}</h3>
+                  <p>{resposta}{comEmail && <> <a href={`mailto:${email}`}>{email}</a>.</>}</p>
+                </Fragment>
+              ))}
+            </section>
+          )}
           {erro && <p className="erro" role="alert">{erro}</p>}
           <Avaliacoes />
           <p><Link to="/termos">{s.termos}</Link></p>
