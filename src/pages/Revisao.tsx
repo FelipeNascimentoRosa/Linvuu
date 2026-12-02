@@ -62,7 +62,7 @@ export default function Revisao() {
       if (!registro?.revisao || !itensBloco || registro.pratica.assinatura !== assinaturaExercicios(itensBloco)) { setAberto({ estado: 'mudou' }); return; }
       const origem = registro.revisao.origem;
       // Erros pendentes: continua de onde parou. Volta espaçada: uma rodada nova sobre as mesmas questões.
-      const inicial = item.tipo === 'erros' && revisaoCompativel(registro.revisao, itensBloco, origem) ? registro.revisao : iniciarRevisao(itensBloco, origem);
+      const inicial = item.tipo === 'erros' && revisaoCompativel(registro.revisao, itensBloco, origem, true) ? registro.revisao : iniciarRevisao(itensBloco, origem);
       setAberto({ estado: 'ok', itens: itensBloco, registro, inicial });
     }).catch(() => { if (!cancelado) setAberto({ estado: 'erro' }); });
     return () => { cancelado = true; };

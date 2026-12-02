@@ -19,8 +19,9 @@ export function validarRevisao(v:unknown):v is Revisao {
 export function iniciarRevisao(itens:Exercicio[],origem:number[]):Revisao {
  return {tipo:'revisao-erros',versao:1,assinatura:assinaturaExercicios(itens),origem:[...origem],fila:[...origem],indice:0,rodada:1,respostas:{},escolha:null,ordem:[],texto:'',resultado:null,fim:false,em:new Date().toISOString()};
 }
-export function revisaoCompativel(v:unknown,itens:Exercicio[],origem:number[]):v is Revisao {
- if(!validarRevisao(v)||v.assinatura!==assinaturaExercicios(itens)||JSON.stringify(v.origem)!==JSON.stringify(origem)||v.origem.some(n=>!itens[n]))return false;
+/** `permitirFala`: o Web reabre fala e vocabulário (autoavaliação); o APK não, e continua recusando `repeat`/`producao` na origem. */
+export function revisaoCompativel(v:unknown,itens:Exercicio[],origem:number[],permitirFala=false):v is Revisao {
+ if(!validarRevisao(v)||v.assinatura!==assinaturaExercicios(itens)||JSON.stringify(v.origem)!==JSON.stringify(origem)||v.origem.some(n=>!itens[n]||(!permitirFala&&['repeat','producao'].includes(itens[n].tipo))))return false;
  const ex=itens[v.fila[v.indice]];
  if(v.escolha!==null&&!ex.opcoes?.includes(v.escolha)||v.ordem.some(n=>n>=(ex.opcoes?.length??0)))return false;
  if(v.fila.slice(0,v.indice).some(n=>typeof v.respostas[n]!=='boolean'))return false;

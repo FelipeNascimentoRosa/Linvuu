@@ -130,10 +130,11 @@ ok('vocabulário: sem repetição, na mesma ordem dos itens de revisão');
   assert.equal(semFala.pratica.total, 2, 'fala sem autoavaliação não conta');
   const perfeito = registroDaPratica(ponto, itens, { 0: true, 1: true, 2: true }, AGORA)!;
   assert.equal(perfeito.pratica.total, 3, 'fala autoavaliada conta');
-  assert.ok(validarRegistroBloco(perfeito) && revisaoCompativel(perfeito.revisao, itens, perfeito.revisao!.origem), 'perfeito é aceito pelo servidor e pela revisão');
+  assert.ok(validarRegistroBloco(perfeito) && revisaoCompativel(perfeito.revisao, itens, perfeito.revisao!.origem, true), 'perfeito é aceito pelo servidor e pela revisão');
   const comFalaErrada = registroDaPratica(ponto, itens, { 0: true, 1: true, 2: false }, AGORA)!;
   assert.deepEqual(comFalaErrada.revisao!.origem, [2], '«Preciso revisar» na fala volta para a revisão');
-  assert.ok(validarRegistroBloco(comFalaErrada) && revisaoCompativel(comFalaErrada.revisao, itens, [2]), 'revisão aceita item de fala');
+  assert.ok(validarRegistroBloco(comFalaErrada) && revisaoCompativel(comFalaErrada.revisao, itens, [2], true), 'revisão aceita item de fala');
+  assert.equal(revisaoCompativel(comFalaErrada.revisao, itens, [2]), false, 'o APK segue recusando fala na origem');
   // vocabulário
   const voc = palavrasComoExercicios([{ ru: 'мама', translit: 'MAH-mah', pt: 'mom', audio: 'мама' }, { ru: 'кот', translit: 'koht', pt: 'cat' }]);
   assert.equal(voc[0].tipo, 'repeat'); assert.equal(voc[0].audio, 'мама'); assert.equal(voc[1].respostaEsperada, 'cat');
