@@ -32,7 +32,7 @@ const rotuloColuna = (c: string, explicacao: string) => (explicacao === 'pt' ? R
 
 type EstadoSom = 'parado' | 'carregando' | 'tocando' | 'erro';
 /** Botão de áudio de uma frase. Estados visíveis e anunciados: carregando (aria-busy), tocando (aria-pressed) e erro (aviso em role=status). */
-function Audio({ texto, idioma, rotulo }: { texto: string; idioma: string; rotulo?: string }) {
+export function Audio({ texto, idioma, rotulo }: { texto: string; idioma: string; rotulo?: string }) {
   const T = textos(idioma);
   rotulo = rotulo ?? T.ouvir;
   const [estado, setEstado] = useState<EstadoSom>('parado');
@@ -115,7 +115,9 @@ async function guardarNaRevisao(ponto: PontoDoBloco, itens: Exercicio[], acertos
     if (sessao && registrarPratica(armazemRevisao, { ...ponto, sessao }, itens, acertos)) void sincronizarRevisao(ponto.idioma);
   } catch { /* sem armazenamento ou rede: o aluno continua a aula normalmente */ }
 }
-function Exercicios({ itens, idioma, ponto }: { itens: Exercicio[]; idioma: string; ponto?: PontoDoBloco }) {
+/** `autoavaliar`: fala e vocabulário (`repeat`/`producao`) mostram a resposta-modelo e pedem «Acertei» / «Preciso revisar» (vira acerto ou erro no mapa).
+ *  `aoFinalizar`: chamado uma vez, com as respostas por posição, quando o último item é concluído (o roteiro em ciclos registra tudo no fim). */
+export function Exercicios({ itens, idioma, ponto, autoavaliar = false, aoFinalizar }: { itens: Exercicio[]; idioma: string; ponto?: PontoDoBloco; autoavaliar?: boolean; aoFinalizar?: (respostas: Record<number, boolean>) => void }) {
   const T = textos(idioma);
   const [i, setI] = useState(0);
   const [escolha, setEscolha] = useState<string | null>(null);
@@ -138,15 +140,22 @@ function Exercicios({ itens, idioma, ponto }: { itens: Exercicio[]; idioma: stri
     errosSeguidos.current = ok ? 0 : errosSeguidos.current + 1;
     if (!ok) somErro(errosSeguidos.current);
   };
-  const avancar = () => {
+  /** Autoavaliação da fala: o aluno se compara à resposta-modelo e diz como foi; alimenta a revisão espaçada. */
+  const autoavaliarAgora = (ok: boolean) => {
+    setAcertos((a) => ({ ...a, [i]: ok }));
+    registrar({ t: 'ex', idioma, ex: ex.id, tp: ex.tipo, ok: ok ? 1 : 0 });
+    avancar(ok);
+  };
+  const avancar = (autoOk?: boolean) => {
     setEscolha(null); setOrdem([]); setTexto(''); setRes(null);
     if (i + 1 >= itens.length) {
       const aula = Number(/^[a-z]{2,3}-(\d{3})-/.exec(itens[0]?.id ?? '')?.[1] ?? 0);
-      const final = { ...acertos };
+      const final = { ...acertos, ...(typeof autoOk === 'boolean' ? { [i]: autoOk } : {}) };
       const resumo = resumirExercicios(itens, final);
       registrar({ t: 'fim', idioma, aula, ac: resumo.acertos, tot: resumo.total });
       // Bloco com erro entra na revisão espaçada (neste navegador e, com login, na conta). A primeira tentativa de cada versão vale.
       if (ponto) void guardarNaRevisao(ponto, itens, final);
+      aoFinalizar?.(final);
       setFim(true);
     } else setI(i + 1);
   };
@@ -167,7 +176,7 @@ function Exercicios({ itens, idioma, ponto }: { itens: Exercicio[]; idioma: stri
         if (tag === 'TEXTAREA' || tag === 'SELECT') return;
         if ((tag === 'BUTTON' || tag === 'A') && navTeclado.current) return; // navegando com Tab: o botão em foco faz a sua própria ação
         e.preventDefault();
-        if (res === null) { if (pode) verificar(); } else avancar();
+        if (res === null) { if (pode) verificar(); } else if (!(autoavaliar && res === 'livre')) avancar();
         return;
       }
       if ((e.key === 'r' || e.key === 'R') && ex.audio) {
@@ -236,7 +245,12 @@ function Exercicios({ itens, idioma, ponto }: { itens: Exercicio[]; idioma: stri
       )}
       <div className="ex-acoes ex-acoes-fixas">
         {res === null ? <button type="button" className="btn btn-primary" disabled={!pode} onClick={verificar}>{ex.tipo === 'producao' ? T.verExemplo : ex.tipo === 'repeat' ? T.mostrarResposta : T.verificar}</button>
-          : <button type="button" className="btn btn-primary" onClick={avancar}>{i + 1 >= itens.length ? T.verResultado : T.proximo}</button>}
+          : autoavaliar && res === 'livre'
+            ? <div className="ex-autoavaliar" role="group" aria-label={T.comoFoi}>
+                <button type="button" className="btn btn-primary" onClick={() => autoavaliarAgora(true)}>{T.acertei}</button>
+                <button type="button" className="btn btn-ghost" onClick={() => autoavaliarAgora(false)}>{T.precisoRevisar}</button>
+              </div>
+            : <button type="button" className="btn btn-primary" onClick={() => avancar()}>{i + 1 >= itens.length ? T.verResultado : T.proximo}</button>}
       </div>
       {ex.tipo === 'repeat' && <GravadorVoz key={ex.id} idioma={idioma} />}
       {res && (
@@ -270,7 +284,7 @@ function Explicacao({ texto }: { texto: string }) {
 
 
 /** «Ouvir explicação»: a narradora lê o texto em português e a voz do idioma estudado lê o que está entre «aspas». Só quando o texto está em português. */
-function Narrar({ itens, idioma, explicacao }: { itens: string[]; idioma: string; explicacao?: string }) {
+export function Narrar({ itens, idioma, explicacao }: { itens: string[]; idioma: string; explicacao?: string }) {
   const T = textos(idioma);
   const [lendo, setLendo] = useState(false);
   useEffect(() => () => parar(), []);
@@ -286,16 +300,17 @@ function Narrar({ itens, idioma, explicacao }: { itens: string[]; idioma: string
 }
 
 /** `explicacao`: língua em que o bloco está escrito (quando a sessão ainda não foi traduzida, o rótulo acompanha o texto). */
-export function Gramatica({ b, idioma, explicacao }: { b: Extract<Bloco, { tipo: 'gramatica' }>; idioma: string; explicacao?: string }) {
+/** `parte="apoio"`: só exemplos, tabelas e erros comuns (a explicação e o contraste já passaram, um passo por vez, no roteiro em ciclos). */
+export function Gramatica({ b, idioma, explicacao, parte = 'tudo' }: { b: Extract<Bloco, { tipo: 'gramatica' }>; idioma: string; explicacao?: string; parte?: 'tudo' | 'apoio' }) {
   const T = textos(idioma);
   const lingua = explicacao ?? explicacaoDoCurso(idioma);
   const rotuloComparacao = dicionario(lingua === 'pt' ? 'pt-BR' : lingua as 'en').player.emPortugues;
   return (
     <section className="gramatica">
       <h3 className="bloco-sub">{b.titulo}</h3>
-      <Narrar itens={[b.explicacao, ...(b.comparacao ? [`Em português: ${b.comparacao}`] : [])]} idioma={idioma} explicacao={explicacao} />
-      <Explicacao texto={b.explicacao} />
-      {b.comparacao && (
+      {parte === 'tudo' && <Narrar itens={[b.explicacao, ...(b.comparacao ? [`Em português: ${b.comparacao}`] : [])]} idioma={idioma} explicacao={explicacao} />}
+      {parte === 'tudo' && <Explicacao texto={b.explicacao} />}
+      {parte === 'tudo' && b.comparacao && (
         <aside className="callout comparacao" aria-label={rotuloComparacao}>
           <span className="comp-selo">{lingua === 'en' ? 'What other apps skip — why it works this way' : 'O que outros cursos pulam — entenda o porquê'}</span>
           <p><strong>{rotuloComparacao}</strong> {b.comparacao}</p>
@@ -314,7 +329,7 @@ export function Gramatica({ b, idioma, explicacao }: { b: Extract<Bloco, { tipo:
   );
 }
 
-function Conteudo({ b, idioma, explicacao, ponto }: { b: Bloco; idioma: string; explicacao?: string; ponto?: PontoDoBloco }) {
+export function Conteudo({ b, idioma, explicacao, ponto }: { b: Bloco; idioma: string; explicacao?: string; ponto?: PontoDoBloco }) {
   const T = textos(idioma);
   const [trad, setTrad] = useState(false);
   const [exemplo, setExemplo] = useState(false);

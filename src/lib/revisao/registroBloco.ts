@@ -1,7 +1,7 @@
 /** Registro de revisão de UM bloco de prática, o que o Web e o servidor trocam (modelo puro, sem DOM).
  *
- *  Um bloco só entra aqui quando tem algo a rever: houve erro na prática (`acertos < total`). Bloco perfeito não gera
- *  registro, então o volume por aluno fica limitado ao que realmente volta para revisão.
+ *  Todo bloco praticado entra aqui: com erro (`acertos < total`, a revisão dos erros vem primeiro) ou perfeito (`acertos === total`,
+ *  nasce com a revisão concluída e a primeira volta agendada). O volume por aluno fica limitado a um registro por bloco.
  *
  *  Regra de conflito (a mesma no navegador e no servidor, para os dois sempre escolherem o mesmo vencedor):
  *  1. vence o registro com a marca mais recente, a maior entre `espacado.fsrs.last_review`, `espacado.em`, `revisao.em` e `pratica.em`;
@@ -10,7 +10,7 @@
  *  Um cache antigo, portanto, nunca sobrescreve progresso mais novo. */
 import type { Pratica } from './estudoModelo';
 import { validarPratica } from './estudoModelo';
-import { validarRevisao, type Revisao } from './revisaoModelo';
+import { pendentesRevisao, validarRevisao, type Revisao } from './revisaoModelo';
 import { validarEspacado, type Espacado } from './espacadoModelo';
 import { validarFsrs } from './fsrsAdaptador';
 
@@ -57,8 +57,10 @@ export function vence(a: RegistroBloco, b: RegistroBloco): boolean {
 export function validarRegistroBloco(v: unknown): v is RegistroBloco {
   if (!objeto(v) || Object.keys(v).some((k) => !CHAVES.includes(k))) return false;
   if (typeof v.idioma !== 'string' || !IDIOMA.test(v.idioma) || !faixa(v.aula, 1, 999) || !faixa(v.sessao, 1, 99) || !faixa(v.bloco, 1, 99)) return false;
-  if (!validarPratica(v.pratica) || v.pratica.acertos >= v.pratica.total) return false;
+  if (!validarPratica(v.pratica)) return false;
   if (v.revisao !== undefined && !validarRevisao(v.revisao)) return false;
+  // Bloco perfeito (acertou tudo) também entra na revisão espaçada, mas só com a revisão já concluída (`fim`): é ela que ancora a primeira volta.
+  if (v.pratica.acertos >= v.pratica.total && !(v.revisao && v.revisao.fim && pendentesRevisao(v.revisao).length === 0)) return false;
   if (v.espacado !== undefined) {
     if (!validarEspacado(v.espacado) || (v.espacado.fsrs !== undefined && !validarFsrs(v.espacado.fsrs))) return false;
     // Voltar a agendar só faz sentido depois de a revisão de erros terminar.

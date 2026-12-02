@@ -1,3 +1,4 @@
+import { itensRevisaveis } from '../lib/aula/itensRevisaveis';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Aula, carregarAula, explicacaoDoCurso, getCurso } from '../lib/content';
@@ -57,11 +58,12 @@ export default function Revisao() {
       if (cancelado) return;
       const registro = achar(cursoId, item);
       const bloco = a.sessao?.blocos[item.bloco - 1];
-      if (!registro?.revisao || !bloco || bloco.tipo !== 'exercicios' || registro.pratica.assinatura !== assinaturaExercicios(bloco.itens)) { setAberto({ estado: 'mudou' }); return; }
+      const itensBloco = itensRevisaveis(bloco);
+      if (!registro?.revisao || !itensBloco || registro.pratica.assinatura !== assinaturaExercicios(itensBloco)) { setAberto({ estado: 'mudou' }); return; }
       const origem = registro.revisao.origem;
       // Erros pendentes: continua de onde parou. Volta espaçada: uma rodada nova sobre as mesmas questões.
-      const inicial = item.tipo === 'erros' && revisaoCompativel(registro.revisao, bloco.itens, origem) ? registro.revisao : iniciarRevisao(bloco.itens, origem);
-      setAberto({ estado: 'ok', itens: bloco.itens, registro, inicial });
+      const inicial = item.tipo === 'erros' && revisaoCompativel(registro.revisao, itensBloco, origem, true) ? registro.revisao : iniciarRevisao(itensBloco, origem);
+      setAberto({ estado: 'ok', itens: itensBloco, registro, inicial });
     }).catch(() => { if (!cancelado) setAberto({ estado: 'erro' }); });
     return () => { cancelado = true; };
   }, [item, valido, cursoId, tentativa]);

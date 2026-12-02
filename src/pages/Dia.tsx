@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Aula, FASES, NIVEL_LABEL, STATUS_AULA, carregarAula, getCurso, statusDoCurso, aulaTraduzida, fonteDoCurso, explicacaoDoCurso } from '../lib/content';
 import { Navegacao } from '../components/Navegacao';
 import Carregando from '../components/Carregando';
-import { Sessao } from '../components/Sessao';
+import { Sessao } from '../components/aula/SessaoDaAula';
 import { AreaAluno, MarcarDia } from '../components/AreaAluno';
 import { usePageTitle } from '../lib/usePageTitle';
 import { Paywall } from '@plataforma/Bloqueio';
@@ -126,7 +126,7 @@ export default function Dia() {
             {dia === 1 && (() => { const g = GUIA_SESSAO[LOCALE.codigo] ?? GUIA_SESSAO['pt-BR']; return (
               <details className="guia-sessao" open={(import.meta.env.VITE_ALVO === 'apk' || Capacitor.isNativePlatform()) && telaLarga()}><summary>{g.titulo}</summary><ol>{g.passos.map((x) => <li key={x}>{x}</li>)}</ol></details>
             ); })()}
-            <Sessao key={`${curso!.id}:${dia}`} nomeIdioma={LOCALE.codigo === 'en' ? curso!.nome : curso!.nome.toLowerCase()} explicacao={aula.idiomas.explicacaoEfetiva} sessao={aula.sessao} idioma={curso!.id} aula={aula.aula?.numero ?? dia} dia={dia} proximo={dia < total ? destino(curso!.id, dia + 1) : undefined} />
+            <Sessao key={`${curso!.id}:${dia}`} nomeIdioma={LOCALE.codigo === 'en' ? curso!.nome : curso!.nome.toLowerCase()} explicacao={aula.idiomas.explicacaoEfetiva} sessao={aula.sessao} idioma={curso!.id} aula={aula.aula?.numero ?? dia} sessoesDaAula={aula.aula?.sessoes} dia={dia} proximo={dia < total ? destino(curso!.id, dia + 1) : undefined} />
             </>
           ) : (
             <div className="camadas">

@@ -29,7 +29,8 @@ const ruins: Array<[string, unknown]> = [
   ['aula decimal', { ...ok, aula: 1.5 }],
   ['sessão 100', { ...ok, sessao: 100 }],
   ['bloco zero', { ...ok, bloco: 0 }],
-  ['bloco perfeito não tem o que rever', { ...ok, pratica: { ...ok.pratica, acertos: 5 } }],
+  ['bloco perfeito sem revisão concluída', { ...base(1, 5, T0), pratica: { ...base(1, 5, T0).pratica, acertos: 5 } }],
+  ['bloco perfeito com revisão ainda aberta', { ...ok, pratica: { ...ok.pratica, acertos: 5 }, revisao: { ...ok.revisao, fim: false, resultado: null } }],
   ['sem prática', { ...ok, pratica: undefined }],
   ['espaçado sem revisão', { ...base(1, 3, T0), espacado: ok.espacado }],
   ['espaçado com revisão ainda aberta', { ...ok, revisao: { ...ok.revisao, fim: false, resultado: null } }],
@@ -38,6 +39,7 @@ const ruins: Array<[string, unknown]> = [
   ['não é objeto', 'texto'], ['array', []], ['nulo', null],
 ];
 for (const [nome, v] of ruins) assert.equal(validarRegistroBloco(v), false, nome);
+assert.ok(validarRegistroBloco({ ...ok, pratica: { ...ok.pratica, acertos: 5 } }), 'bloco perfeito entra, desde que a revisão esteja concluída');
 // tamanho: texto + escolha no limite e as listas cheias estouram o teto de bytes do registro
 const cheio = Array.from({ length: 500 }, (_, i) => i);
 const gordo: RegistroBloco = { ...base(1, 4, T0), revisao: revisao(T0, { origem: cheio, fila: cheio, ordem: cheio, respostas: Object.fromEntries(cheio.map((i) => [i, false])), escolha: 'x'.repeat(8000), texto: 'y'.repeat(8000), resultado: null, fim: false }) };

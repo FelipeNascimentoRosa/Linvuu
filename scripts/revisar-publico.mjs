@@ -83,9 +83,9 @@ try {
     await page.goto(base+'/curso/en/dia/1');
     await page.locator('.sessao').waitFor();
     await page.getByRole('button',{name:'Continuar',exact:true}).click();
-    await page.locator('.bloco h2').filter({hasText:'Diálogo'}).waitFor();
+    await page.locator('.bloco h2, #etapa-titulo').filter({hasText:'Diálogo'}).waitFor();
     await page.reload();
-    await page.locator('.bloco h2').filter({hasText:'Diálogo'}).waitFor();
+    await page.locator('.bloco h2, #etapa-titulo').filter({hasText:'Diálogo'}).waitFor();
     await page.getByRole('button',{name:'Marcar como concluída',exact:true}).click();
     await page.getByRole('button',{name:'✓ Concluída',exact:true}).waitFor();
     await page.reload();

@@ -104,6 +104,8 @@ jobs:
         run: npm run testar:revisao
       - name: Testar a rota da revisão no emulador do Firestore e do Auth (validação, conflito, isolamento entre contas, limites)
         run: npm run testar:revisao:rota
+      - name: Testar o roteiro em ciclos da Aula 1 (invariantes no conteúdo real, registro espaçado de bloco perfeito/fala/vocabulário) e o áudio da sessão 1
+        run: npm run testar:aula-ciclos
       - name: Testar as regras do Firestore no emulador (duas contas fictícias e visitante)
         run: npm run testar:regras
       - run: npm run build:website

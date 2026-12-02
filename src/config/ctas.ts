@@ -28,6 +28,9 @@ export const CTAS = [
   'assinatura_gerenciar',
   'sessao_ver_planos',
   'revisao_web',
+  'fim_sessao_proxima',
+  'fim_aula_proxima',
+  'fim_aula_livro',
   'avaliacao_entrar',
   'avaliacao_enviar',
 ] as const;

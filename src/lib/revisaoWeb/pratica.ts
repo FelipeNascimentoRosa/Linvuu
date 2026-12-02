@@ -1,6 +1,8 @@
 /** Da prática de um bloco de exercícios ao registro de revisão (modelo puro, sem DOM).
  *
- *  Só blocos com erro geram registro (acertou tudo: nada a rever). A PRIMEIRA tentativa de cada versão do bloco é a que vale:
+ *  Todo bloco praticado gera registro. Com erro: a revisão dos erros vem primeiro e o FSRS agenda depois. Sem erro: o registro nasce
+ *  com a revisão já concluída e a primeira volta agendada (acertar não dispensa a lembrança espaçada). Itens de fala (`repeat`,
+ *  `producao`) só contam quando o aluno se autoavaliou (resposta booleana no mapa). A PRIMEIRA tentativa de cada versão do bloco é a que vale:
  *  refazer o bloco não reinicia a revisão nem a agenda do FSRS. Se o conteúdo do bloco mudou (assinatura diferente), a
  *  prática antiga deixa de valer e a nova a substitui. */
 import type { Exercicio } from '../aulas';
@@ -11,21 +13,23 @@ import type { criarArmazem } from './armazem';
 
 export interface PontoDoBloco { idioma: string; aula: number; /** "S3" → 3 */ sessao: number; /** posição do bloco na sessão, a partir de 1 */ bloco: number }
 export const corrigivel = (e: Exercicio) => e.tipo !== 'repeat' && e.tipo !== 'producao';
+/** Conta para o registro: o que a máquina corrige, mais a fala que o aluno se autoavaliou («Acertei» / «Preciso revisar»). */
+export const contaNoRegistro = (e: Exercicio, resposta: boolean | undefined) => corrigivel(e) || typeof resposta === 'boolean';
 /** "S3" → 3; qualquer outro formato → null. */
 export const numeroDaSessao = (s: string): number | null => { const m = /^S(\d{1,2})$/.exec(s); return m ? Number(m[1]) : null; };
 
 /** Registro de um bloco recém-terminado, ou `null` se o aluno acertou tudo. `acertos`: índice do exercício → acertou. */
 export function registroDaPratica(ponto: PontoDoBloco, itens: Exercicio[], acertos: Record<number, boolean>, agora = new Date()): RegistroBloco | null {
-  const corrigiveis = itens.map((e, i) => (corrigivel(e) ? i : -1)).filter((i) => i >= 0);
+  const corrigiveis = itens.map((e, i) => (contaNoRegistro(e, acertos[i]) ? i : -1)).filter((i) => i >= 0);
   if (!corrigiveis.length || corrigiveis.some((i) => typeof acertos[i] !== 'boolean')) return null;
-  const origem = corrigiveis.filter((i) => acertos[i] === false);
-  if (!origem.length) return null;
+  const erradas = corrigiveis.filter((i) => acertos[i] === false);
   const em = agora.toISOString();
-  return {
-    ...ponto,
-    pratica: { acertos: corrigiveis.length - origem.length, total: corrigiveis.length, em, versao: 2, assinatura: assinaturaExercicios(itens) },
-    revisao: { ...iniciarRevisao(itens, origem), em },
-  };
+  const pratica = { acertos: corrigiveis.length - erradas.length, total: corrigiveis.length, em, versao: 2 as const, assinatura: assinaturaExercicios(itens) };
+  if (erradas.length) return { ...ponto, pratica, revisao: { ...iniciarRevisao(itens, erradas), em } };
+  // Perfeito: revisão concluída (todas certas), a primeira volta conta a partir de agora.
+  const base = iniciarRevisao(itens, corrigiveis);
+  const respostas = Object.fromEntries(corrigiveis.map((i) => [i, true]));
+  return { ...ponto, pratica, revisao: { ...base, indice: base.fila.length - 1, respostas, fim: true, em } };
 }
 
 /** Guarda a prática do bloco no armazém, respeitando "a primeira tentativa de cada versão vale". Devolve o registro gravado, ou `null`. */

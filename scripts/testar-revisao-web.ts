@@ -23,17 +23,25 @@ const comErro = (p: PontoDoBloco, itens: Exercicio[], quando = AGORA): RegistroB
 /** Registro com a revisão dos erros terminada em `fimEm`: a primeira volta vence 1 dia depois. */
 const concluido = (r: RegistroBloco, fimEm: number): RegistroBloco => ({ ...r, revisao: { ...r.revisao!, fim: true, respostas: { 0: true }, em: new Date(fimEm).toISOString() } });
 
-// 1. bloco perfeito não gera registro; bloco com erro gera registro válido, com a assinatura e a origem certas
+// 1. bloco perfeito gera registro já revisado (volta em 1 dia); bloco com erro gera registro válido, com a assinatura e a origem certas
 {
   const itens = itensDe('a');
-  assert.equal(registroDaPratica(ponto(), itens, { 0: true, 1: true, 2: true, 3: true }), null);
+  const perfeito = registroDaPratica(ponto(), itens, { 0: true, 1: true, 2: true, 3: true }, new Date(AGORA))!;
+  assert.ok(perfeito && validarRegistroBloco(perfeito), 'bloco perfeito vira registro válido que o servidor aceita');
+  assert.equal(perfeito.pratica.acertos, perfeito.pratica.total);
+  assert.equal(perfeito.revisao!.fim, true, 'nasce com a revisão concluída');
+  assert.deepEqual(perfeito.revisao!.origem, [0, 1, 2, 3], 'a volta reabre todos os itens');
+  assert.equal(agendaDeRegistros([perfeito], () => 1, AGORA).itens.length, 0, 'não vence na hora');
+  const amanha = agendaDeRegistros([perfeito], () => 1, AGORA + MS_DIA + 60_000);
+  assert.equal(amanha.itens.length, 1, 'vence depois do primeiro intervalo');
+  assert.equal(amanha.itens[0].tipo, 'espacado');
   assert.equal(registroDaPratica(ponto(), itens, { 0: true, 1: true }), null, 'prática incompleta não vira registro');
   const r = comErro(ponto(), itens);
   assert.ok(validarRegistroBloco(r));
   assert.deepEqual(r.revisao!.origem, [0]);
   assert.equal(r.pratica.acertos, 3); assert.equal(r.pratica.total, 4);
   assert.deepEqual(validarLote({ registros: [r] }), [r]);
-  ok('bloco perfeito não gera registro; bloco com erro gera registro válido que o servidor aceita');
+  ok('bloco perfeito entra na revisão espaçada; bloco com erro gera registro válido que o servidor aceita');
 }
 // 2. exercício de produção/repetição não entra na conta nem na origem
 {
