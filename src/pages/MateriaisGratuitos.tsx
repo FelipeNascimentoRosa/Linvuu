@@ -1,3 +1,4 @@
+import { DUVIDA_DO_CURSO } from '../lib/materiaisRelacionados';
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import '../materiais.css';
@@ -260,6 +261,8 @@ export function AlfabetoPagina() {
           <p className="mat-acoes">
             <Link className="btn btn-ok" to={`/curso/${a.id}`}>Conhecer o curso de {a.idioma}</Link>
             <Link className="btn btn-ghost" to={`/livros/${a.id}/capitulo/1`}>Ler o capítulo 1 do livro</Link>
+            <Link className="btn btn-ghost" to={`/curso/${a.id}/dia/1`}>Fazer a Aula 1 grátis</Link>
+            {DUVIDA_DO_CURSO[a.id] && <Link className="btn btn-ghost" to={`/gramatica/${a.id}/${DUVIDA_DO_CURSO[a.id].slug}`}>{DUVIDA_DO_CURSO[a.id].titulo}</Link>}
           </p>
         </section>
       </article>

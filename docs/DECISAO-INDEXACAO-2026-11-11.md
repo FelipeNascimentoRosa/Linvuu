@@ -53,7 +53,7 @@ sem cartão»), e os links do hub para os dias 1–8 continuam no HTML. Só não
 | `scripts/seo.mjs` | saem do sitemap as 8 sessões por curso; `temAula` removida com o laço |
 | `scripts/testar-inventario-seo.ts` | a regra testada passa a ser «toda sessão é `noindex`» e «o sitemap não pode conter `/curso/*/dia/*`» |
 | `public/sitemap.xml` | 87 → **39** URLs |
-| `public/sitemap-global.xml` | 51 → **15** URLs |
+| `content/sitemaps/com.xml` | 51 → **15** URLs |
 
 Verificação local (11/11/2026): `npm run lint` exit 0 · `npm run build` exit 0 ·
 `node --import tsx scripts/testar-inventario-seo.ts` → `{"sessoes":3680,"pagas":3568,"gratuitas":112,"sitemap":54,"resultado":"conforme"}` ·

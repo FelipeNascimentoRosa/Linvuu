@@ -114,20 +114,22 @@ export function criarApp(): Express {
       if (!fs.existsSync(arq)) { res.status(404).type('text/plain; charset=utf-8').send('Not found'); return; }
       res.set({ 'Content-Type': tipo, 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' }).send(fs.readFileSync(arq));
     };
-    // Dois sitemaps com nomes EXCLUSIVOS: os arquivos internos nunca ficam acessiveis por URL direta.
-    const sitemapBr = arquivoEstatico('sitemap-brasil.xml', 'application/xml; charset=utf-8');
-    const sitemapGlobal = arquivoEstatico('sitemap-internacional.xml', 'application/xml; charset=utf-8');
+    // Um sitemap por dominio (content/sitemaps/br.xml e com.xml, fora de public/), entregue so em /sitemap.xml conforme o Host.
+    const sitemapDe = (nome: string) => (_req: Request, res: Response) => {
+      const arq = path.resolve(raiz, 'content', 'sitemaps', nome);
+      if (!fs.existsSync(arq)) { res.status(404).type('text/plain; charset=utf-8').send('Not found'); return; }
+      res.set({ 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' }).send(fs.readFileSync(arq));
+    };
+    const sitemapBr = sitemapDe('br.xml');
+    const sitemapGlobal = sitemapDe('com.xml');
     const robotsBr = arquivoEstatico('robots.txt', 'text/plain; charset=utf-8');
     const robotsGlobal = arquivoEstatico('robots-global.txt', 'text/plain; charset=utf-8');
     const eGlobal = (req: Request) => perfilDaRequisicao(req) === 'global';
-    app.get('/sitemap-brasil.xml', (req: Request, res: Response) => { res.vary('Host'); if (eGlobal(req)) return res.sendStatus(404); sitemapBr(req, res); });
-    app.get('/sitemap-internacional.xml', (req: Request, res: Response) => { res.vary('Host'); if (!eGlobal(req)) return res.sendStatus(404); sitemapGlobal(req, res); });
-    // URL historica ja cadastrada no Search Console continua 200 com XML do proprio Host.
-    // O robots anuncia apenas o novo nome. Evita depender de redirect na leitura do sitemap antigo.
+    // Unico endereco publico de sitemap: /sitemap.xml, com o XML do proprio Host (e o que o Search Console tem enviado nos dois dominios).
     app.get('/sitemap.xml', (req: Request, res: Response) => { res.vary('Host'); (eGlobal(req) ? sitemapGlobal : sitemapBr)(req, res); });
     // Arquivos auxiliares internos e sidecars .br nao sao paginas publicas.
     // Sem esta guarda, o middleware Brotli/express.static abaixo expoe a mesma
-    // lista internacional atraves de /sitemap-global.xml.br no dominio brasileiro.
+    // lista internacional atraves de um .br no dominio brasileiro.
     // /prerender contem FRAGMENTOS por idioma, nao paginas HTML independentes.
     app.use((req: Request, res: Response, next) => {
       // Express.static decodifica %XX ao procurar no filesystem: a guarda deve
@@ -135,11 +137,9 @@ export function criarApp(): Express {
       let p: string;
       try { p = decodeURIComponent(req.path).toLowerCase(); }
       catch { res.status(400).type('text/plain').send('Invalid path'); return; }
-      const publicas = new Set(['/sitemap.xml', '/sitemap-brasil.xml', '/sitemap-internacional.xml', '/robots.txt', '/llms.txt', '/llms-full.txt']);
+      const publicas = new Set(['/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt']);
       if ((publicas.has(p) && req.path.toLowerCase() !== p)
-        || (p === '/sitemap-brasil.xml' && eGlobal(req))
-        || (p === '/sitemap-internacional.xml' && !eGlobal(req))
-        || p === '/sitemap-global.xml' || p === '/robots-global.txt' || p === '/llms-global.txt' || p === '/llms-full-global.txt'
+        || p === '/robots-global.txt' || p === '/llms-global.txt' || p === '/llms-full-global.txt'
         || p === '/prerender' || p.startsWith('/prerender/')
         || /\.(?:xml|txt)\.br$/.test(p)) {
         res.status(404).type('text/plain').send('Not found');

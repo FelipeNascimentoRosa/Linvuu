@@ -49,8 +49,8 @@
 .site-camadas .site-catalogo .lv-saud{padding-right:100px;min-height:116px;margin-bottom:18px;font-size:42px;max-width:100%;overflow-wrap:anywhere}
 .curso-card-capa{position:absolute;right:24px;top:24px;width:84px;height:auto;max-height:116px;object-fit:contain;border-radius:2px;box-shadow:var(--sombra-papel)}
 .site-camadas .site-catalogo .lv-card-t{font-family:var(--font-display);font-size:32px;font-weight:500;letter-spacing:-.025em}
-.site-camadas .site-catalogo .lv-nativo{font-size:13px;margin:4px 0 12px;color:var(--site-texto-contexto)}
-.site-camadas .site-catalogo .lv-card-meta{margin-top:auto;padding-top:22px;line-height:1.6;border-top:1px solid var(--site-borda-cartao);width:100%;font-size:12px}
+.site-camadas .site-catalogo .lv-nativo{font-size:14px;margin:4px 0 12px;color:var(--site-texto-contexto)}
+.site-camadas .site-catalogo .lv-card-meta{margin-top:auto;padding-top:22px;line-height:1.6;border-top:1px solid var(--site-borda-cartao);width:100%;font-size:14px}
 .site-camadas .site-catalogo .catalogo-idioma{display:flex;flex-direction:column;min-width:0;border:1px solid var(--site-borda-idioma);border-radius:var(--site-r-card);background:var(--papel-claro);overflow:hidden}
 .site-camadas .site-catalogo .catalogo-idioma .lv-card{flex:1;background:transparent;border:0;border-radius:0;box-shadow:none}
 .site-camadas .site-catalogo .catalogo-idioma .lv-card:hover{transform:none;box-shadow:none}
@@ -58,6 +58,7 @@
 .catalogo-livro{display:grid;gap:4px;margin:0 30px;padding:16px 0 20px;border-top:1px solid var(--site-borda-cartao);font-size:14px;color:var(--site-texto-idioma)}
 .catalogo-livro a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--verde-floresta);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .catalogo-livro a:focus-visible{outline:3px solid var(--site-ocre-texto);outline-offset:4px}
+.catalogo-livro-extra{border-top:0;padding-top:0}
 /* Busca: só o campo, sem caixa em volta (era um contêiner gigante com o campo em 1/3 da largura — D14). */
 .site-camadas .site-catalogo .filtros{padding:0;background:none;border:0;margin-top:32px}
 .site-camadas .site-catalogo .filtro-busca{width:min(520px,100%)}
@@ -209,7 +210,7 @@ main.site-camadas{min-height:100vh}
 .pq-quadros{grid-template-columns:repeat(4,1fr)}
 .pq-motivos{grid-template-columns:repeat(3,1fr)}
 .pq-quadro{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:170px;padding:20px;border-radius:var(--r-card);background:var(--mat-verde);color:var(--papel-luz)}
-.pq-quadro:nth-child(3n+1){background:var(--mat-ocre);color:var(--grafite)}
+.pq-quadro:nth-child(3n+1){background:var(--mat-ocre);color:var(--papel-luz)}
 .pq-quadro:nth-child(3n+3){background:var(--mat-vermelho)}
 .pq-quadro h3{margin:0;font-family:var(--font-display);font-weight:500;font-size:clamp(22px,2vw,26px);line-height:1.1;color:inherit}
 .pq-quadro p{margin:0;font-size:15px;line-height:1.45;color:inherit}
@@ -223,8 +224,8 @@ main.site-camadas{min-height:100vh}
 .pq-fim h2{margin:0;font-family:var(--font-display);font-weight:500;font-size:clamp(24px,2.4vw,30px);color:var(--papel-luz)}
 .pq-fim p{margin:0;font-size:15px;color:var(--papel-escuro)}
 .pq-fim p a{color:var(--papel-luz);text-decoration:underline;text-decoration-color:var(--mat-ocre);text-underline-offset:4px}
-.pq-botao{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r-pill);background:var(--mat-ocre);color:var(--grafite);font-size:17px;font-weight:700;text-decoration:none;transition:background-color .15s,transform .15s}
-.pq-botao:hover{background:var(--ocre-claro)}
+.pq-botao{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r-pill);background:var(--ocre-claro);color:var(--verde-floresta);font-size:17px;font-weight:700;text-decoration:none;transition:background-color .15s,transform .15s}
+.pq-botao:hover{background:var(--papel-claro)}
 .pq-botao:active{transform:scale(.98)}
 .pq-botao:focus-visible{outline:3px solid var(--papel-luz);outline-offset:3px}
 @media(max-width:900px){.pq-quadros{grid-template-columns:repeat(2,1fr)}.pq-motivos{grid-template-columns:repeat(2,1fr)}}

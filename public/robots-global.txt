@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /entrar
-Disallow: /cadastro
 Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
@@ -11,8 +9,6 @@ Disallow: /admin/
 
 User-agent: Googlebot
 Allow: /
-Disallow: /entrar
-Disallow: /cadastro
 Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
@@ -22,8 +18,6 @@ Disallow: /admin/
 
 User-agent: Bingbot
 Allow: /
-Disallow: /entrar
-Disallow: /cadastro
 Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
@@ -33,8 +27,6 @@ Disallow: /admin/
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /entrar
-Disallow: /cadastro
 Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
@@ -44,8 +36,6 @@ Disallow: /admin/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /entrar
-Disallow: /cadastro
 Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
@@ -55,8 +45,6 @@ Disallow: /admin/
 
 User-agent: GPTBot
 Allow: /
-Disallow: /entrar
-Disallow: /cadastro
 Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
@@ -66,8 +54,6 @@ Disallow: /admin/
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /entrar
-Disallow: /cadastro
 Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
@@ -77,8 +63,6 @@ Disallow: /admin/
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /entrar
-Disallow: /cadastro
 Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
@@ -88,8 +72,6 @@ Disallow: /admin/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /entrar
-Disallow: /cadastro
 Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?

@@ -123,6 +123,8 @@ jobs:
         run: npm run audit:rotas-dominios
       - run: npm run build:apk
       - run: npm run testar:plataformas
+      - name: Capas dos livros com variante de 300 px (srcset do card da home)
+        run: npm run testar:capas
       - name: Sistema de design (contraste nos dois temas, só var() nos módulos, CSS dentro do limite)
         run: npm run validar:design
       - name: Dependências sem vulnerabilidade conhecida (produção)

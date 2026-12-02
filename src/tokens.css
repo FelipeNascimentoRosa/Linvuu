@@ -35,7 +35,7 @@
 --ocre-claro:#E8DCC8;
 --mat-ocre:#7A4D33;
 --mat-verde:#173F40;
---mat-vermelho:#8A3B2B;
+--mat-vermelho:#24595A; /* terceiro tom dos cartões de materiais: teal médio do template (o nome é histórico) */
 
 /* Bandas Salt & Cedar exatas para uso nas seções via var() */
 --sc-teal:#173F40;
@@ -232,11 +232,11 @@
 --site-r-control:12px;
 
 /* Sombra macia no site público. O cartão da área do aluno continua sem sombra (--r-card:0). */
---site-sombra-suave:0 2px 0 rgba(17,22,34,.04),0 18px 38px -30px rgba(17,22,34,.45);
---site-sombra-alta:0 26px 48px -30px rgba(17,22,34,.48);
---site-sombra-botao:0 16px 30px -18px rgba(22,46,92,.65);
---site-sombra-controle:0 10px 20px -12px rgba(22,46,92,.45);
---site-sombra-cena:0 30px 72px -36px rgba(17,22,34,.40);
---site-sombra-linha:0 1px 0 rgba(17,22,34,.06);
---site-sombra-barra:0 18px 40px -22px rgba(17,22,34,.40);
+--site-sombra-suave:0 2px 0 rgba(35,48,47,.04),0 18px 38px -30px rgba(35,48,47,.45);
+--site-sombra-alta:0 26px 48px -30px rgba(35,48,47,.48);
+--site-sombra-botao:0 16px 30px -18px rgba(15,46,47,.65);
+--site-sombra-controle:0 10px 20px -12px rgba(15,46,47,.45);
+--site-sombra-cena:0 30px 72px -36px rgba(35,48,47,.40);
+--site-sombra-linha:0 1px 0 rgba(35,48,47,.06);
+--site-sombra-barra:0 18px 40px -22px rgba(35,48,47,.40);
 }
