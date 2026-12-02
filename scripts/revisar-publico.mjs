@@ -134,6 +134,26 @@ try {
     assert.equal(errors.length,0,`${nome}: erros JS: ${errors.join('; ')}`);
     await context.close();
   }
+  // UX-10: verificação dedicada de overflow zero e ausência de erros JS no breakpoint mobile de 360px.
+  {
+    const mobile360 = await semSugestaoIdioma(browser, { viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' });
+    const page360 = await mobile360.newPage();
+    const errs360 = [];
+    page360.on('pageerror', (e) => errs360.push(e.message));
+    for (const rota of ['/', '/cursos', '/curso/en', '/livros', '/assinatura']) {
+      await page360.goto(base + rota);
+      await page360.getByRole('heading', { level: 1 }).waitFor();
+      for (const tipo of ['analytics', 'ads']) {
+        const recusar = page360.locator(`.analytics-consent-${tipo}[open] .analytics-actions button`).last();
+        if (await recusar.isVisible()) await recusar.click();
+      }
+      await page360.evaluate(() => document.fonts.ready);
+      const sizes = await page360.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+      assert.ok(sizes.document <= sizes.viewport + 1, `360px ${rota}: sem rolagem horizontal (${JSON.stringify(sizes)})`);
+    }
+    assert.equal(errs360.length, 0, `360px: erros JS: ${errs360.join('; ')}`);
+    await mobile360.close();
+  }
   const global = await semSugestaoIdioma(browser,{viewport:{width:1440,height:1000},reducedMotion:'reduce'});
   await global.route('**/*', async route => {
     const url = new URL(route.request().url());
