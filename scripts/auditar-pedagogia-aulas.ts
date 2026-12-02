@@ -6,14 +6,19 @@
 //   node --import tsx scripts/auditar-pedagogia-aulas.ts --json=saida.json   grava o relatório completo (todas as aulas)
 //   node --import tsx scripts/auditar-pedagogia-aulas.ts --detalhe=ru/en:3   achados de uma aula
 //   node --import tsx scripts/auditar-pedagogia-aulas.ts --falhar        exit 1 se algum dia auditado reprovar
+//   node --import tsx scripts/auditar-pedagogia-aulas.ts --dias=1-8 --portoes=ru,ru/en   portões A–F por sessão
 //
 // Régua. Cada achado tem gravidade:
 //   CRÍTICO  0 exercícios corrigíveis · mais passos de teoria do que exercícios corrigíveis
 //   REPROVA  passo/explicação > 900 caracteres (parede de texto) · menos de 10 exercícios corrigíveis · menos de 2 exercícios
 //            corrigíveis por bloco de gramática · vocabulário sem tradução · áudio sem MP3 · exercício sem gabarito ·
 //            `producao`/`repeat` sem resposta-modelo
-//   ALERTA   não reprova: passo fora de 350–750 caracteres (ideal) · vocabulário fora de 8–15 (sem vocabulário em dia
-//            que ensina, ou > 20) · bloco `revisao` vazio/genérico
+//   ALERTA   não reprova: passo fora de 350–750 caracteres (ideal) · vocabulário: sem lista em dia que ensina, menos de 8
+//            palavras no total, mais de 15 num mesmo bloco `palavras` (dividir em partes, nunca cortar) ou mais de 30 na sessão ·
+//            bloco `revisao` vazio/genérico
+// Portões A–G de docs/estrategia/PROMPT-aulas-1-e-2.md (`--portoes=ru,ru/en`): A sem reprova e ≤ 1 alerta · B cada passo com ≥ 2
+// exercícios ligados (`passo`) e ≥ 40% de produção · C vocabulário 8–15 por bloco · D `dica` em todo exercício corrigível ·
+// F nenhum passo > 750 caracteres e frase média ≤ 22 palavras. E (a11y) e G (eventos) são medidos por outros testes.
 // Aula REPROVADA = tem ao menos um achado CRÍTICO ou REPROVA. ALERTA entra na tabela, mas não reprova.
 // Exercício «corrigível» = o que a máquina corrige (tudo, menos `repeat` e `producao`, que são autoavaliados).
 import fs from 'node:fs';
@@ -63,9 +68,17 @@ export interface Aula {
   passos: number; blocosGramatica: number; maiorPasso: number; passosCurtos: number; passosLongos: number; paredes: number;
   corrigiveis: number; fala: number; vocabulario: number; botoesAudio: number; audioSemMp3: number;
   achados: Achado[]; reprovada: boolean; pontos: number;
+  /** Dados dos portões B, C, D e F (ver `avaliarPortoes`). */
+  portoes: DadosPortoes;
+}
+export interface DadosPortoes {
+  /** quantos exercícios apontam (`passo`) para cada passo de teoria, na ordem 1…N */
+  exerciciosPorPasso: number[]; semPasso: number;
+  producao: number; totalExercicios: number; corrigiveisSemDica: number; corrigiveisTotal: number;
+  maiorBlocoVocabulario: number; fraseMedia: number; passoInvalido: number;
 }
 
-export const LIMITES = { ideal: [350, 750] as const, parede: 900, minExercicios: 10, porBloco: 2, vocabIdeal: [8, 15] as const, vocabMax: 20 };
+export const LIMITES = { ideal: [350, 750] as const, parede: 900, minExercicios: 10, porBloco: 2, vocabIdeal: [8, 15] as const, vocabMax: 30, producaoMin: 0.4, fraseMax: 22, porPasso: 2 };
 const PESO: Record<Gravidade, number> = { CRÍTICO: 100, REPROVA: 10, ALERTA: 1 };
 
 const lerLista = (f: string) => (fs.existsSync(f) ? new Set<string>(JSON.parse(fs.readFileSync(f, 'utf8'))) : new Set<string>());
@@ -84,6 +97,8 @@ function temMp3(idioma: string, h: string): boolean {
 }
 
 const ehFala = (e: Exercicio) => e.tipo === 'repeat' || e.tipo === 'producao';
+/** Produção: o aluno gera a resposta (monta a frase, completa ou dita de memória, fala ou escreve livre). Reconhecimento: escolhe entre opções. */
+export const ehProducao = (e: Exercicio) => ehFala(e) || e.tipo === 'sentence-ordering' || !(e.opcoes && e.opcoes.length);
 const vazio = (s: unknown) => typeof s !== 'string' || !s.trim();
 
 export function auditarSessao(curso: string, dia: number, arquivo: string, j: { titulo?: string; sessao?: { blocos?: Bloco[] } }): Aula {
@@ -119,9 +134,12 @@ export function auditarSessao(curso: string, dia: number, arquivo: string, j: { 
   const semTraducao = unicas.filter((p) => vazio(p.pt));
   if (semTraducao.length) add('REPROVA', 'vocabulario-sem-traducao', `${semTraducao.length} palavra(s) sem tradução: ${semTraducao.slice(0, 3).map((p) => p.ru).join(', ')}`);
   const consolidacao = blocos.length > 0 && blocos.every((b) => ['exercicios', 'producao', 'revisao', 'intro'].includes(b.tipo));
+  // O excedente se divide em blocos (partes 1.1/1.2), nunca se corta: a conta do excesso é por bloco `palavras`.
+  const maiorBlocoVocabulario = blocos.reduce((m, b) => (b.tipo === 'palavras' ? Math.max(m, new Set(b.itens.map((p) => p.ru)).size) : m), 0);
   if (unicas.length === 0 && !consolidacao) add('ALERTA', 'sem-vocabulario', 'a aula não tem lista de vocabulário');
-  else if (unicas.length > LIMITES.vocabMax) add('ALERTA', 'vocabulario-em-excesso', `${unicas.length} palavras (ideal ${LIMITES.vocabIdeal.join('–')}, máximo ${LIMITES.vocabMax})`);
-  else if (unicas.length > 0 && (unicas.length < LIMITES.vocabIdeal[0] || unicas.length > LIMITES.vocabIdeal[1])) add('ALERTA', 'vocabulario-fora-do-ideal', `${unicas.length} palavras (ideal ${LIMITES.vocabIdeal.join('–')})`);
+  else if (maiorBlocoVocabulario > LIMITES.vocabIdeal[1]) add('ALERTA', 'vocabulario-em-excesso', `um bloco de ${maiorBlocoVocabulario} palavras (máximo ${LIMITES.vocabIdeal[1]} por bloco: divida em partes, sem cortar)`);
+  else if (unicas.length > LIMITES.vocabMax) add('ALERTA', 'vocabulario-em-excesso', `${unicas.length} palavras na sessão (máximo ${LIMITES.vocabMax})`);
+  else if (unicas.length > 0 && unicas.length < LIMITES.vocabIdeal[0]) add('ALERTA', 'vocabulario-fora-do-ideal', `${unicas.length} palavras (mínimo ${LIMITES.vocabIdeal[0]})`);
 
   // 4. áudio: cada botão que o player renderiza precisa de MP3 (disco ou inventário validado)
   const botoes: { origem: string; texto: string }[] = textosDeAudio({ blocos });
@@ -147,12 +165,49 @@ export function auditarSessao(curso: string, dia: number, arquivo: string, j: { 
   }
 
   const pontos = achados.reduce((n, a) => n + PESO[a.gravidade], 0);
+  const textosPassos = gram.flatMap((g) => dividirPassos(g.explicacao ?? '').passos);
+  const frases = textosPassos.flatMap((p) => p.split(/(?<=[.!?])\s+/).filter((s) => s.trim()));
+  const palavrasDeFrase = (s: string) => s.trim().split(/\s+/).length;
+  const exercPorPasso = Array.from({ length: passos }, (_, k) => exercicios.filter((e) => e.passo === k + 1).length);
+  const portoes: DadosPortoes = {
+    exerciciosPorPasso: exercPorPasso, semPasso: exercicios.filter((e) => e.passo === undefined).length,
+    passoInvalido: exercicios.filter((e) => e.passo !== undefined && !(Number.isInteger(e.passo) && e.passo >= 1 && e.passo <= passos)).length,
+    producao: exercicios.filter(ehProducao).length, totalExercicios: exercicios.length,
+    corrigiveisSemDica: corrigiveis.filter((e) => vazio(e.dica)).length, corrigiveisTotal: corrigiveis.length,
+    maiorBlocoVocabulario, fraseMedia: frases.length ? Math.round((frases.reduce((n, s) => n + palavrasDeFrase(s), 0) / frases.length) * 10) / 10 : 0,
+  };
   return {
     curso, dia, arquivo, titulo: j.titulo ?? '', passos, blocosGramatica: gram.length,
     maiorPasso: tamanhos.reduce((m, t) => Math.max(m, t.n), 0), passosCurtos: curtos.length, passosLongos: longos.length, paredes: paredes.length,
     corrigiveis: corrigiveis.length, fala: fala.length, vocabulario: unicas.length, botoesAudio: botoes.length, audioSemMp3: semMp3.size,
-    achados, reprovada: achados.some((a) => a.gravidade !== 'ALERTA'), pontos,
+    achados, reprovada: achados.some((a) => a.gravidade !== 'ALERTA'), pontos, portoes,
   };
+}
+
+export interface ResultadoPortoes { A: boolean; B: boolean; C: boolean; D: boolean; F: boolean; falhas: string[] }
+/** Portões A–F do prompt das Aulas 1 e 2 (E = a11y e G = eventos são medidos fora do conteúdo). */
+export function avaliarPortoes(a: Aula): ResultadoPortoes {
+  const p = a.portoes; const falhas: string[] = [];
+  const alertas = a.achados.filter((x) => x.gravidade === 'ALERTA').length;
+  const A = !a.reprovada && alertas <= 1; if (!A) falhas.push(a.reprovada ? 'A: reprova' : `A: ${alertas} alertas`);
+  const passosFracos = p.exerciciosPorPasso.map((n, k) => (n < LIMITES.porPasso ? k + 1 : 0)).filter(Boolean);
+  const prod = p.totalExercicios ? p.producao / p.totalExercicios : 0;
+  const B = passosFracos.length === 0 && p.passoInvalido === 0 && prod >= LIMITES.producaoMin;
+  if (passosFracos.length) falhas.push(`B: passos com < 2 exercícios ligados: ${passosFracos.join(',')}`);
+  if (p.passoInvalido) falhas.push(`B: ${p.passoInvalido} exercício(s) com passo inválido`);
+  if (prod < LIMITES.producaoMin) falhas.push(`B: produção ${Math.round(prod * 100)}% (mínimo ${LIMITES.producaoMin * 100}%)`);
+  const C = !a.achados.some((x) => x.regra.startsWith('vocabulario') || x.regra === 'sem-vocabulario') && a.audioSemMp3 === 0;
+  if (!C) falhas.push('C: vocabulário/áudio');
+  const D = p.corrigiveisTotal > 0 && p.corrigiveisSemDica === 0; if (!D) falhas.push(`D: ${p.corrigiveisSemDica} de ${p.corrigiveisTotal} sem dica`);
+  const F = a.maiorPasso <= LIMITES.ideal[1] && p.fraseMedia <= LIMITES.fraseMax;
+  if (!F) falhas.push(`F: maior passo ${a.maiorPasso}, frase média ${p.fraseMedia}`);
+  return { A, B, C, D, F, falhas };
+}
+
+export function tabelaPortoes(aulas: Aula[], titulo: string): string {
+  const linhas = aulas.map((a) => { const r = avaliarPortoes(a); const m = (x: boolean) => (x ? 'ok' : '--'); const p = a.portoes;
+    return `${pad(`${a.curso} d${a.dia}`, 10)} ${pad(m(r.A), 3)} ${pad(m(r.B), 3)} ${pad(m(r.C), 3)} ${pad(m(r.D), 3)} ${pad(m(r.F), 3)} passos ${padL(a.passos, 2)} ligados ${padL(p.exerciciosPorPasso.filter((n) => n >= 2).length, 2)}/${pad(a.passos, 2)} prod ${padL(p.totalExercicios ? Math.round((100 * p.producao) / p.totalExercicios) : 0, 3)}% dica ${padL(p.corrigiveisTotal - p.corrigiveisSemDica, 2)}/${pad(p.corrigiveisTotal, 2)} voc ${padL(a.vocabulario, 2)} (bloco máx ${p.maiorBlocoVocabulario}) frase ${p.fraseMedia}${r.falhas.length ? `  <- ${r.falhas.join('; ')}` : ''}`; });
+  return [titulo, `${pad('aula', 10)} ${pad('A', 3)} ${pad('B', 3)} ${pad('C', 3)} ${pad('D', 3)} ${pad('F', 3)}`, ...linhas].join('\n');
 }
 
 /** Pastas de curso publicadas: as 7 com explicação em português/curso base e as 5 com explicação em inglês (<curso>/en). */
@@ -229,6 +284,8 @@ if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]).r
     if (!filtro) console.log(`\n${tabelaResumo(todas.filter((a) => a.dia <= 5), 'Só os dias 1–5 (aulas de entrada e retenção inicial)')}`);
     console.log(`\n${tabelaPiores(filtro ? alvo : todas)}`);
   }
+  const so = arg('portoes');
+  if (so) { const cs = new Set(so.split(',')); console.log(`\n${tabelaPortoes(alvo.filter((a) => cs.has(a.curso)), 'Portões A–F (E = a11y e G = eventos ficam de fora)')}`); }
   const json = arg('json');
   if (json) fs.writeFileSync(json, JSON.stringify({ limites: LIMITES, resumo: resumoPorCurso(todas), aulas: todas }, null, 1));
   if (process.argv.includes('--falhar') && alvo.some((a) => a.reprovada)) process.exit(1);

@@ -42,6 +42,9 @@ export function fatiar(blocos) {
   if (iFim < iEx) iFim = n; // revisão só no começo/meio: não há fechamento
   let iGr = blocos.findIndex((b) => b.tipo === 'gramatica');
   if (iGr < 0 || iGr >= iEx) iGr = iEx;
+  // vocabulário excedente: o segundo bloco `palavras` abre a parte 1.2 (dividir, nunca cortar)
+  const iPal2 = blocos.findIndex((b, i) => b.tipo === 'palavras' && blocos.slice(0, i).some((x) => x.tipo === 'palavras'));
+  if (iPal2 >= 0 && iPal2 < iGr) iGr = iPal2;
   return [blocos.slice(0, iGr), blocos.slice(iGr, iEx), blocos.slice(iEx, iFim), blocos.slice(iFim)];
 }
 

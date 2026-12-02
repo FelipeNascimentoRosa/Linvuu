@@ -21,6 +21,7 @@ Leia antes de tocar aula, gramática, livro, exercício, botão de áudio de fra
 ## 2. Schemas reais
 - **Dia** (`dia-NNN.json`): `idioma, explicacao, dia, fase, nivel, status, titulo, objetivo, aula{numero,titulo,objetivo,sessoes,duracaoTotalMin,nivel}, sessao{sessao,titulo,duracaoMin,blocos[]}, origem, responsavel`.
 - **Bloco** (`tipo`): `intro{min,texto}`, `alfabeto{grupos}`, `palavras{itens}`, `gramatica{titulo,explicacao,comparacao,exemplos,erros,tag}`, `exercicios{itens}`, `producao{enunciado,exemplo}`, `revisao{enunciado}`. Botões de áudio são campos `audio` nos itens.
+- **Exercício** (`exercicios.itens[]`): `id, tipo, enunciado, opcoes?, gabarito?, respostaEsperada?, audio?, explicacao?` e, opcionais, `passo` (nº do passo de teoria que ele treina, contando todos os blocos `gramatica` da sessão) e `dica` (pista curta, 1ª camada do retorno ao errar).
 - **Gramática**: `{idioma, categorias, topicos[]}`; tópico: `id, categoria, aula, aulaTitulo, sessao, dia, titulo, explicacao, comparacao, exemplos, tabela, erros`. No .com todo tópico exige `explicacaoEm: "en"` (o filtro da API passou a exigir; `testar-isolamento-http.mjs` confere).
 - Aulas grátis = sessões 1–8 (`dia <= 8`); paywall na 9.
 
