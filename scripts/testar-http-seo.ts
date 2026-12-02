@@ -112,6 +112,15 @@ try {
     assert.match(legado.headers.get('content-type') ?? '', /application\/xml/);
     assert.equal(await legado.text(), sm, `${host}: sitemap historico e exclusivo identicos`);
     const rb = await (await get(host, '/robots.txt')).text();
+    for (const rota of ['/entrar', '/cadastro']) {
+      assert.ok(!rb.split(/\r?\n/).includes(`Disallow: ${rota}`), `${host}: Googlebot pode ler o noindex de ${rota}`);
+      assert.ok(!sm.includes(`<loc>https://${host}${rota}`), `${host}: autenticação fora do sitemap`);
+      for (const sufixo of ['', '?proximo=/gramatica/fr']) {
+        const resposta = await get(host, rota + sufixo);
+        assert.equal(resposta.status, 200, `${host}${rota}${sufixo}: autenticação disponível`);
+        assert.match(await resposta.text(), /<meta name="robots" content="noindex"/, `${host}${rota}${sufixo}: noindex no HTML servido`);
+      }
+    }
     const mapasDeclarados = [...rb.matchAll(/^Sitemap:\s*(\S+)/gim)].map((m) => m[1]);
     assert.deepEqual(mapasDeclarados, [`https://${host}/sitemap.xml`], `${host}: robots aponta apenas para o sitemap canônico`);
   }

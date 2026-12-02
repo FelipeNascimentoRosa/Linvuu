@@ -27,6 +27,10 @@ for (const { site, robots: arqRobots, sitemap } of dominios) {
     [`${site}/livro/gramatica-ru`, true],
     [`${site}/contato`, true],
     [`${site}/excluir-conta`, true],
+    [`${site}/entrar`, true],
+    [`${site}/entrar?proximo=/gramatica/fr`, true],
+    [`${site}/cadastro`, true],
+    [`${site}/cadastro?proximo=/gramatica/fr`, true],
     [`${site}/conta`, false],
     [`${site}/conta/configuracoes`, false],
     [`${site}/conta?origem=site`, false], // Google precisa ler o noindex.

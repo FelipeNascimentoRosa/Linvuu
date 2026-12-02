@@ -112,7 +112,7 @@ fs.writeFileSync(path.join(raiz, 'content', 'sitemaps', 'com.xml'), xml(linhasGl
 // A página de gramática carrega suas amostras abertas desta API; o acesso pago continua protegido no servidor.
 const robots = (site) => {
   const agents = ['*', 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Google-Extended', 'PerplexityBot'];
-  const regras = 'Allow: /\nDisallow: /entrar\nDisallow: /cadastro\nDisallow: /conta$\nDisallow: /conta/\nDisallow: /conta?\nAllow: /api/gramatica/\nDisallow: /api/\nDisallow: /admin/';
+  const regras = 'Allow: /\nDisallow: /conta$\nDisallow: /conta/\nDisallow: /conta?\nAllow: /api/gramatica/\nDisallow: /api/\nDisallow: /admin/';
   return agents.map((agent) => `User-agent: ${agent}\n${regras}`).join('\n\n') + `\n\nSitemap: ${site}/sitemap.xml\n`;
 };
 fs.writeFileSync(path.join(raiz, 'public', 'robots.txt'), robots(SITE_BR));
