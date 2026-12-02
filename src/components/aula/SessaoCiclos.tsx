@@ -1,0 +1,342 @@
+/** Player da aula em ciclos curtos (Web). Mesmo conteúdo da sessão, organizado em etapas pequenas:
+ *  abertura → escuta ativa → [passo de teoria → exercícios] → séries → fala → fechamento conectado à revisão e ao livro.
+ *
+ *  Acessibilidade desde a construção (WCAG 2.2 AA):
+ *  - tudo opera por teclado (Tab, Enter, Espaço); ao mudar de etapa o foco vai para o título da etapa;
+ *  - revelar o significado usa botão nativo com `aria-expanded`; a resposta aparece numa região `aria-live="polite"`;
+ *  - todo trecho no idioma estudado leva `lang`; alvos de toque com no mínimo 44×44 px; cores só de `tokens.css`. */
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import type { Exercicio, Palavra, SessaoAula } from '../../lib/aulas';
+import { LOCALE } from '../../i18n';
+import { CAPITULOS_GRATIS, caminhoLivro, livroDoSite } from '../../lib/livros';
+import { chaveSessao, lerSessao, salvarSessao } from '../../lib/progresso';
+import { EVENTO_VELOCIDADE_AUDIO, definirVelocidadeAudio, lerVelocidadeAudio, parar, temMp3Publico, temVoz, type VelocidadeAudio } from '../../lib/audio';
+import { carregarAula } from '../../lib/content';
+import { useAuth } from '../../lib/AuthContext';
+import { textos } from '../../lib/textos';
+import { montarRoteiro, objetivoCurto, type Etapa } from '../../lib/aula/roteiro';
+import { palavrasComoExercicios } from '../../lib/aula/itensRevisaveis';
+import { SEM_REGISTRO, registrarSessao, type ResultadosSessao, type ResumoRegistro } from '../../lib/aula/registroFinal';
+import { dataLonga, textosCiclos } from '../../lib/aula/textosCiclos';
+import { concluirDia } from '../AreaAluno';
+import { Audio, Conteudo, Exercicios, Gramatica, Narrar } from '../Sessao';
+import css from './SessaoCiclos.module.css';
+
+export interface PropsSessaoCiclos {
+  sessao: SessaoAula; idioma: string; aula: number; dia?: number; proximo?: string; nomeIdioma?: string; explicacao?: string;
+  /** quantas sessões tem a aula (a última leva à próxima aula) */
+  sessoesDaAula?: number; compacta?: boolean;
+}
+
+const html = (idioma: string) => (idioma === 'br' ? 'pt-BR' : idioma);
+
+/** Resultados e posição ficam no aparelho: recarregar a página não apaga o que o aluno já fez. */
+type Salvo = ResultadosSessao & { pos: number };
+const chaveLocal = (c: string) => `linvuu:ciclos:v1:${c}`;
+function lerSalvo(c: string): Salvo {
+  try {
+    const v = JSON.parse(localStorage.getItem(chaveLocal(c)) ?? 'null');
+    if (v && typeof v === 'object') return { pos: Number.isInteger(v.pos) ? v.pos : 0, ex: v.ex && typeof v.ex === 'object' ? v.ex : {}, voc: v.voc && typeof v.voc === 'object' ? v.voc : {} };
+  } catch { /* sem armazenamento: começa do zero */ }
+  return { pos: 0, ex: {}, voc: {} };
+}
+function gravarSalvo(c: string, v: Salvo) { try { localStorage.setItem(chaveLocal(c), JSON.stringify(v)); } catch { /* cheio ou bloqueado */ } }
+
+/** Marca o trecho «entre aspas» (idioma estudado) com `lang`, para o leitor de tela trocar de voz. */
+function TextoComIdioma({ texto, idioma }: { texto: string; idioma: string }) {
+  return <>{texto.split(/(«[^»]+»)/).map((parte, i) => (parte.startsWith('«') ? <q key={i} lang={html(idioma)} className={css.estrangeiro}>{parte}</q> : <Fragment key={i}>{parte}</Fragment>))}</>;
+}
+
+function CartaoEvocacao({ palavra, idioma, nota, aoNota }: { palavra: Palavra; idioma: string; nota: boolean | undefined; aoNota: (ok: boolean) => void }) {
+  const C = textosCiclos();
+  const id = useId();
+  const [aberto, setAberto] = useState(false);
+  return (
+    <li className={css.cartao}>
+      <div className={css.termoLinha}>
+        <span className={css.palavra} lang={html(idioma)}>{palavra.ru}</span>
+        <Audio texto={palavra.audio ?? palavra.ru} idioma={idioma} />
+        {palavra.translit && <span className={css.translit}>{palavra.translit}</span>}
+      </div>
+      <button type="button" className={css.revelar} aria-expanded={aberto} aria-controls={id} onClick={() => setAberto((a) => !a)}>
+        {aberto ? C.esconder : C.revelar}<span className="sr-only">: {palavra.ru}</span>
+      </button>
+      <div id={id} role="status" aria-live="polite">
+        {aberto && (
+          <>
+            <p className={css.significado}>{palavra.pt}</p>
+            <div className={css.nota} role="group" aria-label={`${C.comoFoi} ${palavra.ru}`}>
+              <button type="button" aria-pressed={nota === true} onClick={() => aoNota(true)}>{C.lembrei}</button>
+              <button type="button" data-rever="" aria-pressed={nota === false} onClick={() => aoNota(false)}>{C.rever}</button>
+            </div>
+          </>
+        )}
+      </div>
+    </li>
+  );
+}
+
+/** Aquecimento: até 3 itens de revisões que já venceram. Treino livre: não mexe na agenda (isso é da tela Revisão). */
+function Aquecimento({ idioma }: { idioma: string }) {
+  const C = textosCiclos();
+  const [pronto, setPronto] = useState<{ itens: Exercicio[] } | null>(null);
+  useEffect(() => {
+    if (import.meta.env.VITE_ALVO === 'apk') return;
+    let vivo = true;
+    (async () => {
+      try {
+        const [{ armazemRevisao }, { agendaDoCurso }, { pendentesRevisao }] = await Promise.all([import('../../lib/revisaoWeb/armazem'), import('../../lib/revisaoWeb/agenda'), import('../../lib/revisao/revisaoModelo')]);
+        const agenda = agendaDoCurso(idioma, armazemRevisao.ler(idioma));
+        for (const item of agenda.itens) {
+          const reg = armazemRevisao.ler(idioma).find((r) => r.aula === item.aula && r.sessao === item.sessao && r.bloco === item.bloco);
+          if (!reg?.revisao || !item.aula) continue;
+          const a = await carregarAula(idioma, item.dia);
+          const bloco = a.sessao?.blocos[item.bloco - 1];
+          const itens = bloco?.tipo === 'exercicios' ? bloco.itens : bloco?.tipo === 'palavras' ? palavrasComoExercicios(bloco.itens) : null;
+          if (!itens) continue;
+          const origem = item.tipo === 'erros' ? pendentesRevisao(reg.revisao) : reg.revisao.origem;
+          const escolhidos = origem.filter((i) => itens[i] && itens[i].tipo !== 'repeat' && itens[i].tipo !== 'producao' && itens[i].tipo !== 'sentence-ordering').slice(0, 3).map((i) => itens[i]);
+          if (escolhidos.length) { if (vivo) setPronto({ itens: escolhidos }); return; }
+        }
+      } catch { /* sem revisão no aparelho: a abertura segue sem aquecimento */ }
+    })();
+    return () => { vivo = false; };
+  }, [idioma]);
+  if (!pronto) return null;
+  return (
+    <section className={css.aquecimento} aria-labelledby="aquec-t">
+      <h3 id="aquec-t">{C.aquecimento}</h3>
+      <p className={css.dica}>{C.aquecimentoSub(pronto.itens.length)}</p>
+      <Exercicios itens={pronto.itens} idioma={idioma} />
+      <p><Link to="/revisao" className="link" data-cta="revisao_web">{C.aquecimentoRev}</Link></p>
+    </section>
+  );
+}
+
+/** Bloco `producao` como fala autoavaliada. O botão de áudio do exemplo só aparece se existir MP3 para ele (sem MP3, sem botão). */
+function FalaDoBloco({ etapa, idioma }: { etapa: Extract<Etapa, { tipo: 'fala' }>; idioma: string }) {
+  const modelo = etapa.bloco.exemplo ?? '';
+  const [mp3, setMp3] = useState<boolean | null>(modelo ? null : false);
+  useEffect(() => { if (modelo) void temMp3Publico(modelo, idioma).then(setMp3, () => setMp3(false)); }, [modelo, idioma]);
+  if (mp3 === null) return null;
+  const ex: Exercicio = { id: `fala-${etapa.indiceBloco}`, tipo: 'repeat', enunciado: etapa.bloco.enunciado, ...(mp3 ? { audio: modelo } : {}), respostaEsperada: modelo };
+  return <Exercicios itens={[ex]} idioma={idioma} autoavaliar />;
+}
+
+function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resultados, completa, aoConcluir, msgFim }: {
+  sessao: SessaoAula; idioma: string; aula: number; dia?: number; proximo?: string; sessoesDaAula?: number; resultados: ResultadosSessao; completa: boolean; aoConcluir: () => void; msgFim: string | null;
+}) {
+  const C = textosCiclos();
+  const [resumo, setResumo] = useState<ResumoRegistro | null>(null);
+  const feito = useRef(false);
+  useEffect(() => {
+    if (feito.current) return;
+    feito.current = true;
+    void registrarSessao(idioma, aula, sessao, resultados).then(setResumo);
+  }, [idioma, aula, sessao, resultados]);
+
+  const palavras = sessao.blocos.flatMap((x) => (x.tipo === 'palavras' ? x.itens.map((i) => i.ru) : [])).slice(0, 8);
+  const regras = sessao.blocos.flatMap((x) => (x.tipo === 'gramatica' ? [x.titulo] : [])).slice(0, 3);
+  const numeroSessao = Number(/^S(\d+)$/.exec(sessao.sessao)?.[1] ?? 0);
+  const ultimaDaAula = !!sessoesDaAula && numeroSessao === sessoesDaAula;
+  const livro = livroDoSite(idioma, LOCALE.codigo);
+  const r = resumo ?? SEM_REGISTRO;
+  return (
+    <div className={css.fecho}>
+      <p className={css.dica}>{C.fechoSub}</p>
+      {(palavras.length > 0 || regras.length > 0) && (
+        <ul className={css.chips} aria-label={C.palavrasRegras}>
+          {palavras.map((p) => <li key={p} lang={html(idioma)}>{p}</li>)}
+          {regras.map((x) => <li key={x} className={css.regra}>{x}</li>)}
+        </ul>
+      )}
+      {r.total > 0 && <p className={css.texto}>{C.acertos(r.acertos, r.total)}</p>}
+      <div role="status" aria-live="polite">
+        {resumo && r.gravado && (
+          <p className={css.revisao}>
+            <strong>{C.proxRev}</strong>
+            {r.pendentes > 0 && r.proxima ? C.revPendente(r.pendentes, dataLonga(r.proxima)) : r.proxima ? C.revData(dataLonga(r.proxima)) : null}
+            {r.pendentes > 0 && <> <Link to="/revisao" className="link" data-cta="revisao_web">{C.irRevisao}</Link></>}
+          </p>
+        )}
+        {resumo && !r.gravado && <p className={css.dica}>{C.revFalha}</p>}
+      </div>
+      {!completa
+        ? <button type="button" className="btn btn-primary" onClick={aoConcluir}>{C.concluir}</button>
+        : (
+          <div className={css.proximos}>
+            <p className={css.feito} role="status">{msgFim ?? C.concluida}</p>
+            {proximo && (
+              <Link to={proximo} className="btn btn-primary" data-cta={ultimaDaAula ? 'fim_aula_proxima' : 'fim_sessao_proxima'}>
+                {ultimaDaAula ? C.aula2 : C.proxSessao(numeroSessao + 1)}
+              </Link>
+            )}
+            {livro && (
+              <Link to={caminhoLivro(livro.id)} className="btn btn-ghost" data-cta="fim_aula_livro" aria-describedby="livro-sub">
+                {C.livro(LOCALE.codigo === 'en' ? livro.curto ?? livro.nome : livro.nome.toLowerCase())}
+                <small id="livro-sub">{C.livroSub} ({CAPITULOS_GRATIS.length})</small>
+              </Link>
+            )}
+          </div>
+        )}
+    </div>
+  );
+}
+
+export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, explicacao, sessoesDaAula }: PropsSessaoCiclos) {
+  const C = textosCiclos();
+  const T = textos(idioma);
+  const { usuario } = useAuth();
+  const roteiro = useMemo(() => montarRoteiro(sessao), [sessao]);
+  const total = roteiro.length;
+  const chave = chaveSessao(idioma, aula, sessao.sessao);
+  const inicial = useMemo(() => lerSalvo(chave), [chave]);
+  const [idx, setIdx] = useState(() => Math.max(0, Math.min(inicial.pos, total - 1)));
+  const [resultados, setResultados] = useState<ResultadosSessao>({ ex: inicial.ex, voc: inicial.voc });
+  const [completa, setCompleta] = useState(() => lerSessao(chave)?.completa ?? false);
+  const [msgFim, setMsgFim] = useState<string | null>(null);
+  const [voz, setVoz] = useState<boolean | null>(null);
+  const [provisorio, setProvisorio] = useState<'ausente' | 'falha' | null>(null);
+  const [vel, setVel] = useState<VelocidadeAudio>(() => lerVelocidadeAudio());
+  const [refazer, setRefazer] = useState<number | null>(null);
+  const tituloRef = useRef<HTMLHeadingElement>(null);
+  const primeira = useRef(true);
+  const etapa = roteiro[idx];
+  const itensBloco: Exercicio[] = useMemo(() => { const b = sessao.blocos.find((x) => x.tipo === 'exercicios'); return b?.tipo === 'exercicios' ? b.itens : []; }, [sessao]);
+
+  useEffect(() => { gravarSalvo(chave, { pos: idx, ...resultados }); }, [chave, idx, resultados]);
+  useEffect(() => { salvarSessao(chave, { bloco: 0, completa }); }, [chave, completa]);
+  useEffect(() => { parar(); if (primeira.current) { primeira.current = false; return; } tituloRef.current?.focus(); window.scrollTo?.({ top: 0 }); }, [idx]);
+  useEffect(() => { temVoz(idioma).then(setVoz); return () => parar(); }, [idioma]);
+  useEffect(() => {
+    const ouvir = (e: Event) => { const f = (e as CustomEvent<string>).detail; setProvisorio(f === 'voz-do-navegador' ? 'ausente' : f === 'voz-por-falha' ? 'falha' : null); };
+    window.addEventListener('linvuu:fonte-audio', ouvir);
+    const aoMudar = (e: Event) => setVel((e as CustomEvent<VelocidadeAudio>).detail === 0.75 ? 0.75 : 1);
+    window.addEventListener(EVENTO_VELOCIDADE_AUDIO, aoMudar);
+    return () => { window.removeEventListener('linvuu:fonte-audio', ouvir); window.removeEventListener(EVENTO_VELOCIDADE_AUDIO, aoMudar); };
+  }, []);
+
+  const guardarPratica = useCallback((indices: number[], respostas: Record<number, boolean>) => {
+    // A primeira tentativa vale: refazer a série não troca o que já foi registrado.
+    setResultados((r) => {
+      const ex = { ...r.ex };
+      indices.forEach((orig, pos) => { if (typeof respostas[pos] === 'boolean' && typeof ex[orig] !== 'boolean') ex[orig] = respostas[pos]; });
+      return { ...r, ex };
+    });
+  }, []);
+  const notaPalavra = (i: number, ok: boolean) => setResultados((r) => ({ ...r, voc: { ...r.voc, [i]: ok } }));
+  const concluir = () => { setCompleta(true); if (dia) setMsgFim(concluirDia(idioma, dia, !!usuario)); };
+
+  const praticaCompleta = (e: Extract<Etapa, { tipo: 'pratica' }>) => e.indices.every((i) => typeof resultados.ex[i] === 'boolean');
+  const bloqueada = etapa.tipo === 'pratica' && !praticaCompleta(etapa);
+
+  const titulo = (() => {
+    switch (etapa.tipo) {
+      case 'abertura': return C.abertura;
+      case 'escuta': return C.escute;
+      case 'passo': return etapa.gramatica.titulo;
+      case 'apoio': return C.apoio;
+      case 'pratica': return etapa.rotulo === 'fala' ? C.fala : C.pratique;
+      case 'respiro': return C.respiro;
+      case 'fala': return C.suaVez;
+      case 'fechamento': return C.fecho;
+      case 'bloco': return T.rotuloBloco[etapa.bloco.tipo];
+    }
+  })();
+  const meta = (() => {
+    switch (etapa.tipo) {
+      case 'abertura': return `${C.hoje} · ${sessao.duracaoMin} min`;
+      case 'escuta': return C.cartoes(etapa.primeiro + 1, etapa.primeiro + etapa.itens.length, etapa.totalPalavras);
+      case 'passo': return C.passo(etapa.n, etapa.de);
+      case 'pratica': return etapa.rotulo === 'ciclo' ? C.ciclo(etapa.n, etapa.de) : etapa.rotulo === 'serie' ? C.serie(etapa.n, etapa.de) : null;
+      default: return null;
+    }
+  })();
+
+  const corpo = (() => {
+    switch (etapa.tipo) {
+      case 'abertura': {
+        const { curto, resto } = etapa.objetivo ? objetivoCurto(etapa.objetivo) : { curto: C.semObjetivo(sessao.duracaoMin), resto: '' };
+        return (
+          <>
+            <p className={css.lead}><TextoComIdioma texto={curto} idioma={idioma} /></p>
+            {resto && <details><summary className={`link ${css.mais}`}>{LOCALE.codigo === 'en' ? 'Keep reading' : 'Continuar lendo'}</summary><p className={css.texto}><TextoComIdioma texto={resto} idioma={idioma} /></p></details>}
+            <Aquecimento idioma={idioma} />
+          </>
+        );
+      }
+      case 'escuta': return (
+        <>
+          <p className={css.texto}>{C.escuteSub}</p>
+          <ul className={css.cartoes}>
+            {etapa.itens.map((p, k) => <CartaoEvocacao key={p.ru} palavra={p} idioma={idioma} nota={resultados.voc[etapa.primeiro + k]} aoNota={(ok) => notaPalavra(etapa.primeiro + k, ok)} />)}
+          </ul>
+        </>
+      );
+      case 'passo': return (
+        <>
+          {etapa.contraste && <aside className={css.contraste} aria-label={C.contraste}><strong>{C.contraste}</strong><p><TextoComIdioma texto={etapa.contraste} idioma={idioma} /></p></aside>}
+          <p className={css.texto}><TextoComIdioma texto={etapa.texto} idioma={idioma} /></p>
+          <Narrar itens={[etapa.texto]} idioma={idioma} explicacao={explicacao} />
+        </>
+      );
+      case 'apoio': return <Gramatica b={etapa.gramatica} idioma={idioma} explicacao={explicacao} parte="apoio" />;
+      case 'pratica': {
+        const itens = etapa.indices.map((i) => itensBloco[i]);
+        const jaFeito = praticaCompleta(etapa) && refazer !== idx;
+        return (
+          <>
+            {etapa.rotulo === 'fala' && <p className={css.texto}>{C.falaSub}</p>}
+            {jaFeito
+              ? <><p className={css.feito} role="status">{C.acertos(etapa.indices.filter((i) => resultados.ex[i] === true).length, etapa.indices.length)}</p><button type="button" className="btn btn-ghost" onClick={() => setRefazer(idx)}>{T.refazer}</button></>
+              : <Exercicios key={`${idx}:${refazer === idx ? 'r' : 'n'}`} itens={itens} idioma={idioma} autoavaliar aoFinalizar={(resp) => guardarPratica(etapa.indices, resp)} />}
+            {bloqueada && <p className={css.dica}>{C.termine}</p>}
+          </>
+        );
+      }
+      case 'respiro': return (
+        <div className={css.respiro}>
+          <p>{C.respiroTexto(etapa.depois, etapa.de)}</p>
+          <button type="button" className="btn btn-primary" onClick={() => setIdx(idx + 1)}>{C.seguirSerie}</button>
+        </div>
+      );
+      case 'fala': return <><p className={css.texto}>{C.falaSub}</p><FalaDoBloco key={idx} etapa={etapa} idioma={idioma} /></>;
+      case 'bloco': return <Conteudo b={etapa.bloco} idioma={idioma} explicacao={explicacao} />;
+      case 'fechamento': return (
+        <>
+          <Fechamento sessao={sessao} idioma={idioma} aula={aula} dia={dia} proximo={proximo} sessoesDaAula={sessoesDaAula} resultados={resultados} completa={completa} aoConcluir={concluir} msgFim={msgFim} />
+          {etapa.tarefa && <p className={css.tarefa}><strong>{C.tarefa}:</strong> {etapa.tarefa}</p>}
+        </>
+      );
+    }
+  })();
+
+  const ultima = idx === total - 1;
+  return (
+    <div className={`sessao ${css.raiz}`}>
+      <div className={css.progresso}>
+        <div className={css.progressoLinha}>
+          <strong>{C.etapa(idx + 1, total)}</strong>
+          <button type="button" className="sessao-vel-btn" aria-pressed={vel === 0.75} onClick={() => { const prox: VelocidadeAudio = vel === 0.75 ? 1 : 0.75; definirVelocidadeAudio(prox); setVel(prox); }}>
+            {LOCALE.codigo === 'pt-BR' ? (vel === 0.75 ? 'Ritmo do áudio: Devagar (0,75×)' : 'Ritmo do áudio: Normal (1×)') : (vel === 0.75 ? 'Audio pace: Slow (0.75×)' : 'Audio pace: Normal (1×)')}
+          </button>
+        </div>
+        <progress className={css.barra} max={total} value={idx + 1} aria-label={C.progressoLabel} />
+      </div>
+      {voz === false && <p className="nota">{T.semVoz(nomeIdioma ?? idioma)}</p>}
+      <div role="status">{provisorio && <p className="nota nota-audio">{provisorio === 'falha' ? T.provisorioFalha : T.provisorio}</p>}</div>
+      <section className={css.etapa} aria-labelledby="etapa-titulo">
+        {meta && <p className={css.meta}>{meta}</p>}
+        <h2 id="etapa-titulo" ref={tituloRef} tabIndex={-1} className={css.titulo}>{titulo}</h2>
+        {corpo}
+      </section>
+      {etapa.tipo !== 'respiro' && (
+        <div className="sessao-nav">
+          <button type="button" className="btn btn-ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>{C.voltar}</button>
+          {!ultima && <button type="button" className="btn btn-primary" disabled={bloqueada} onClick={() => setIdx(idx + 1)}>{etapa.tipo === 'abertura' && roteiro[idx + 1]?.tipo === 'escuta' ? C.comecar : C.continuar}</button>}
+        </div>
+      )}
+    </div>
+  );
+}

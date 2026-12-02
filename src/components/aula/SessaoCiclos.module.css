@@ -1,0 +1,68 @@
+/* Player em ciclos da aula. Só tokens (var), nada de hex; estética de livro impresso: papel, filete fino, título serifado. */
+.raiz{display:grid;gap:var(--s-4)}
+.progresso{display:grid;gap:6px}
+.progressoLinha{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--fg-2)}
+.progressoLinha strong{font-weight:700;color:var(--fg-1)}
+.barra{width:100%;height:6px;border-radius:var(--r-pill);overflow:hidden;appearance:none;-webkit-appearance:none;border:0;background:var(--linha)}
+.barra::-webkit-progress-bar{background:var(--linha);border-radius:var(--r-pill)}
+.barra::-webkit-progress-value{background:var(--verde-floresta);border-radius:var(--r-pill)}
+.barra::-moz-progress-bar{background:var(--verde-floresta);border-radius:var(--r-pill)}
+
+.etapa{display:grid;gap:var(--s-4);padding:var(--s-5);border-radius:var(--site-r-card);background:var(--papel-claro);border:1px solid var(--site-borda-cartao)}
+.titulo{margin:0;font-family:var(--font-display);font-size:clamp(24px,3vw,32px);line-height:1.2;color:var(--verde-floresta)}
+.titulo:focus{outline:none}
+.titulo:focus-visible{outline:2px solid var(--foco);outline-offset:4px}
+.meta{margin:0;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--fg-3)}
+.lead{margin:0;font-size:18px;line-height:1.6;color:var(--fg-1);max-width:62ch}
+.texto{margin:0;font-size:18px;line-height:1.65;color:var(--fg-1);max-width:62ch}
+.texto q,.estrangeiro{font-family:var(--font-display-cirilico);font-weight:600;color:var(--verde-floresta);quotes:none}
+
+/* Contraste com a língua materna: filete lateral, como uma nota de margem de livro. */
+.contraste{margin:0;padding:12px 16px;border-left:3px solid var(--verde-floresta);background:var(--home-marfim-forte);border-radius:0 var(--site-r-control) var(--site-r-control) 0}
+.contraste strong{display:block;margin-bottom:4px;font-size:14px;letter-spacing:.02em;color:var(--fg-2)}
+.contraste p{margin:0;font-size:17px;line-height:1.6;color:var(--fg-1)}
+
+/* «Continuar lendo»: alvo de toque de 44 px */
+.mais{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+
+/* Cartões de evocação */
+.cartoes{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cartao{margin:0;padding:14px 16px;display:grid;gap:10px;border-radius:var(--site-r-control);background:var(--site-cartao);border:1px solid var(--site-borda-cartao)}
+.termoLinha{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.palavra{font-family:var(--font-display-cirilico);font-size:26px;line-height:1.2;color:var(--verde-floresta)}
+.translit{font-size:16px;color:var(--fg-2)}
+.significado{margin:0;font-size:18px;color:var(--fg-1)}
+.revelar{min-height:44px;min-width:44px;padding:8px 16px;justify-self:start;border-radius:var(--r-pill);border:1.5px solid var(--linha-forte);background:var(--site-cartao);color:var(--fg-1);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.revelar:hover{border-color:var(--verde-floresta)}
+.nota{display:flex;flex-wrap:wrap;gap:10px}
+.nota button{min-height:44px;min-width:44px;padding:8px 18px;border-radius:var(--r-pill);border:1.5px solid var(--linha-forte);background:var(--site-cartao);color:var(--fg-1);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.nota button[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.nota button[data-rever][aria-pressed="true"]{border-color:var(--tijolo);background:var(--tijolo-claro);color:var(--tijolo)}
+
+.dica{margin:0;font-size:15px;color:var(--fg-2)}
+.feito{margin:0;padding:12px 16px;border-radius:var(--site-r-control);background:var(--ok-bg);color:var(--ok);font-weight:600}
+
+/* Respiro entre séries */
+.respiro{display:grid;gap:12px;justify-items:start;padding:var(--s-4) 0}
+.respiro p{margin:0;font-size:18px;line-height:1.6;max-width:56ch}
+
+/* Aquecimento */
+.aquecimento{display:grid;gap:12px;padding:var(--s-4);border-radius:var(--site-r-control);background:var(--home-marfim-forte);border:1px solid var(--site-borda-cartao)}
+.aquecimento h3{margin:0;font-family:var(--font-display);font-size:20px;color:var(--verde-floresta)}
+
+/* Fechamento */
+.fecho{display:grid;gap:var(--s-4)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{margin:0;padding:6px 14px;border-radius:var(--r-pill);border:1px solid var(--linha-forte);background:var(--site-cartao);font-size:16px;color:var(--fg-1)}
+.chips li.regra{border-color:var(--verde-floresta);color:var(--verde-floresta)}
+.revisao{margin:0;padding:12px 16px;border-radius:var(--site-r-control);background:var(--home-marfim-forte);border-left:3px solid var(--verde-floresta);font-size:17px;line-height:1.55}
+.revisao strong{display:block;font-size:14px;letter-spacing:.02em;color:var(--fg-2)}
+.proximos{display:grid;gap:12px}
+.proximos a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.proximos small{display:block;margin-top:2px;font-size:15px;color:var(--fg-2)}
+.tarefa{margin:0;font-size:16px;color:var(--fg-2)}
+
+@media (max-width:520px){
+  .etapa{padding:var(--s-4)}
+  .proximos a{width:100%}
+}

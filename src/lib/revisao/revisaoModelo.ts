@@ -19,13 +19,16 @@ export function validarRevisao(v:unknown):v is Revisao {
 export function iniciarRevisao(itens:Exercicio[],origem:number[]):Revisao {
  return {tipo:'revisao-erros',versao:1,assinatura:assinaturaExercicios(itens),origem:[...origem],fila:[...origem],indice:0,rodada:1,respostas:{},escolha:null,ordem:[],texto:'',resultado:null,fim:false,em:new Date().toISOString()};
 }
-export function revisaoCompativel(v:unknown,itens:Exercicio[],origem:number[]):v is Revisao {
- if(!validarRevisao(v)||v.assinatura!==assinaturaExercicios(itens)||JSON.stringify(v.origem)!==JSON.stringify(origem)||v.origem.some(n=>!itens[n]||['repeat','producao'].includes(itens[n].tipo)))return false;
+/** `permitirFala`: o Web reabre fala e vocabulário (autoavaliação); o APK não, e continua recusando `repeat`/`producao` na origem. */
+export function revisaoCompativel(v:unknown,itens:Exercicio[],origem:number[],permitirFala=false):v is Revisao {
+ if(!validarRevisao(v)||v.assinatura!==assinaturaExercicios(itens)||JSON.stringify(v.origem)!==JSON.stringify(origem)||v.origem.some(n=>!itens[n]||(!permitirFala&&['repeat','producao'].includes(itens[n].tipo))))return false;
  const ex=itens[v.fila[v.indice]];
  if(v.escolha!==null&&!ex.opcoes?.includes(v.escolha)||v.ordem.some(n=>n>=(ex.opcoes?.length??0)))return false;
  if(v.fila.slice(0,v.indice).some(n=>typeof v.respostas[n]!=='boolean'))return false;
  if(v.fim)return v.indice===v.fila.length-1&&v.resultado===null&&v.fila.every(n=>typeof v.respostas[n]==='boolean');
  if(v.resultado===null)return true;
+ // Fala e vocabulário se autoavaliam: não há resposta digitada para corrigir, o resultado é a escolha do aluno.
+ if(['repeat','producao'].includes(ex.tipo))return v.respostas[v.fila[v.indice]]===(v.resultado==='ok');
  const respondeu=ex.tipo==='sentence-ordering'?v.ordem.length>0:ex.opcoes&&ex.gabarito!==undefined?v.escolha!==null:v.texto.trim().length>0;
  const ok=corrigirResposta(ex,{escolha:v.escolha,ordem:v.ordem,texto:v.texto});
  return respondeu&&v.respostas[v.fila[v.indice]]===ok&&(v.resultado==='ok')===ok;

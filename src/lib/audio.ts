@@ -40,6 +40,12 @@ const indiceV2 = (idioma: string) => {
   return indicesV2.get(idioma)!;
 };
 
+/** Há MP3 público (gravação) para este texto? Sem MP3 mapeado o conteúdo não deve mostrar botão de áudio (regra de `conteudo-pedagogia`). */
+export async function temMp3Publico(texto: string, idioma: string): Promise<boolean> {
+  const h = hashTexto(texto);
+  return (await indiceV2(idioma)).has(h) || (await indice(idioma)).has(h);
+}
+
 export type VelocidadeAudio = 1 | 0.75;
 export const EVENTO_VELOCIDADE_AUDIO = 'linvuu:vel-audio';
 const CHAVE_VELOCIDADE_AUDIO = 'linvuu:vel-audio';
