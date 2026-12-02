@@ -32,7 +32,9 @@ const TODOS = [
 const idiomasDoSite = TODOS.filter((i) => i.id !== LOCALE.cursoOculto);
 
 export default function HomeBrasileiros() {
-  const idiomas = idiomasDoSite.filter((i) => cursoComExplicacaoNoSite(i.id));
+  // As abas seguem a ordem do catálogo logo abaixo (antes seguiam a lista interna e, no .com, o português ficava em quarto lugar).
+  const ordem: readonly string[] = CATALOGO[LOCALE.codigo];
+  const idiomas = idiomasDoSite.filter((i) => cursoComExplicacaoNoSite(i.id)).sort((a, b) => ordem.indexOf(a.id) - ordem.indexOf(b.id));
   const ehCom = LOCALE.codigo !== 'pt-BR';
   const completo = (id: string) => { const c = coberturaNoSite(id); return c.total > 0 && c.traduzidas >= c.total; };
   const principais = ehCom ? idiomas.filter((i) => completo(i.id)) : idiomas;
@@ -73,7 +75,7 @@ export default function HomeBrasileiros() {
             {pilaresHero.map((item) => <li key={item}>{item}</li>)}
           </ul>
           <div className="br-hero-acoes">
-            <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}`} className="br-hero-cta">{V.cta} <span aria-hidden="true">→</span></HomeCourseLink>
+            <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}/dia/1`} className="br-hero-cta">{V.cta} <span aria-hidden="true">→</span></HomeCourseLink>
             <a className="br-hero-link" href="#idiomas">{h("Ver todos os cursos")}</a>
           </div>
           <p className="br-hero-fino">{V.ctaFino}</p>
@@ -91,14 +93,28 @@ export default function HomeBrasileiros() {
             </div>
             <p role="status" className="br-error">{erro}</p>
             <p className="br-palco-prox">
-              <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}/dia/1`} className="br-text-link">
-                {ehCom ? 'Start Lesson 1 free' : 'Ir direto para a Aula 1 grátis'} <span aria-hidden="true">→</span>
+              <HomeCourseLink to={`/curso/${idioma.id}`} className="br-text-link">
+                {ehCom ? `See the whole ${h(idioma.nome)} course` : `Ver o curso de ${idioma.nome.toLowerCase()}`} <span aria-hidden="true">→</span>
               </HomeCourseLink>
             </p>
           </div>
         </div>
       </div>
     </section>
+
+    {/* O catálogo vem logo depois do topo: quem quer começar escolhe o idioma sem rolar por três seções antes. */}
+    <div className="br-band br-band-paper">
+      <section className="br-section br-motion-item" id="idiomas" aria-labelledby="titulo-livros">
+        <span id="cursos" />
+        <div className="br-section-head">
+          <div><h2 id="titulo-livros">{ehCom ? 'Choose your language.' : 'Escolha seu idioma.'}</h2></div>
+          <p>{ehCom ? '2 full lessons free in every language.' : 'As 2 primeiras aulas são grátis em qualquer idioma.'}</p>
+        </div>
+        <div className="site-publico site-catalogo">
+          <div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} />{c.id === 'ru' && <div className="catalogo-livro catalogo-livro-extra"><span>{ehCom ? 'Live classes' : 'Aulas ao vivo'}</span><Link to="/russo-online">{ehCom ? 'Live Russian lessons with a teacher' : 'Aulas de russo ao vivo, com professor'} <span aria-hidden="true">↗</span></Link></div>}</div>)}</div>
+        </div>
+      </section>
+    </div>
 
     <div className="br-band br-band-mist">
       <section className="br-section br-why br-motion-item" id="por-que-online" aria-labelledby="br-why-title">
@@ -125,7 +141,7 @@ export default function HomeBrasileiros() {
           </div>
         </details>
         <div className="br-why-acao">
-          <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}`} className="br-why-cta">{h("Fazer a primeira aula de")} {ehCom ? h(idioma.nome) : idioma.nome.toLowerCase()} <span aria-hidden="true">→</span></HomeCourseLink>
+          <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}/dia/1`} className="br-why-cta">{h("Fazer a primeira aula de")} {ehCom ? h(idioma.nome) : idioma.nome.toLowerCase()} <span aria-hidden="true">→</span></HomeCourseLink>
           <span>{h("Grátis, sem cartão, no seu ritmo.")}</span>
           {idioma.id === 'ru' && <Link className="br-text-link" to="/russo-online">{h("Ver aulas ao vivo")}</Link>}
         </div>
@@ -136,16 +152,6 @@ export default function HomeBrasileiros() {
       <div className="br-section br-diagnostico-wrap" id="diagnostico">
         {import.meta.env.VITE_ALVO !== 'apk' && <DiagnosticoNivel idiomaInicial={idioma.id} />}
       </div>
-      <section className="br-section br-motion-item" id="idiomas" aria-labelledby="titulo-livros">
-        <span id="cursos" />
-        <div className="br-section-head">
-          <div><h2 id="titulo-livros">{ehCom ? 'Choose your language.' : 'Escolha seu idioma.'}</h2></div>
-          <p>{ehCom ? '2 full lessons free in every language.' : 'As 2 primeiras aulas são grátis em qualquer idioma.'}</p>
-        </div>
-        <div className="site-publico site-catalogo">
-          <div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} />{c.id === 'ru' && <div className="catalogo-livro catalogo-livro-extra"><span>{ehCom ? 'Live classes' : 'Aulas ao vivo'}</span><Link to="/russo-online">{ehCom ? 'Live Russian lessons with a teacher' : 'Aulas de russo ao vivo, com professor'} <span aria-hidden="true">↗</span></Link></div>}</div>)}</div>
-        </div>
-      </section>
     </div>
 
     <div className="br-band br-band-sand">
