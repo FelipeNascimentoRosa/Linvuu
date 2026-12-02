@@ -24,7 +24,7 @@
         "tipo": "gramatica",
         "min": 6,
         "titulo": "Long and short vowels, and vowel pairs",
-        "explicacao": "Some letters together make a sound of their own. The rule always holds. STEP 1: listen to «Tal» and then «Ball». In «Tal» the vowel «a» is long, as if you stretched it: «tahl». In «Ball» it is short. STEP 2: after a vowel, a single consonant usually leaves the vowel long, as in «Name». Two consonants leave it short, as in «Kette». STEP 3: two vowels together make a new sound. The pair «ei» sounds «eye», and «Eis» is read «ice». STEP 4: the pair «ie» is a long «ee», and «Bier» is read «beer». STEP 5: the pairs «eu» and «äu» sound «oy», and «Euro» is read «OY-roh». STEP 6: the pair «au» sounds «ow», as in «house», and «Haus» is read «howss». Be careful not to mix them up: «ei» sounds «eye», but «ie» sounds «ee».",
+        "explicacao": "Some letters together make a sound of their own. The rule always holds. STEP 1: listen to «Tal» and then «Ball». In «Tal» the vowel «a» is long, as if you stretched it: «tahl». In «Ball» it is short. After a vowel, a single consonant usually leaves the vowel long, as in «Name». Two consonants leave it short, as in «Kette». Two vowels together make a new sound. The pair «ei» sounds «eye», and «Eis» is read «ice». The pair «ie» is a long «ee», and «Bier» is read «beer». The pairs «eu» and «äu» sound «oy», and «Euro» is read «OY-roh». The pair «au» sounds «ow», as in «house», and «Haus» is read «howss». Be careful not to mix them up: «ei» sounds «eye», but «ie» sounds «ee».",
         "comparacao": "in English the letters «ei» would be read «ay», as in «eight». In German «ei» sounds «eye», as in «ice». The pair «ie» is not the English «ie» of «pie»: it is a long «ee».",
         "exemplos": [
           {
@@ -115,7 +115,7 @@
         "tipo": "gramatica",
         "min": 6,
         "titulo": "Consonant combinations",
-        "explicacao": "STEP 1: the group «sch» sounds «sh», as in «shoe». The word «Schule» is read «SHOO-leh». STEP 2: at the start of a word, «sp» and «st» sound «shp» and «sht». «Sport» is read «shport» and «Stein» is read «shtine». STEP 3: the group «ch» has two sounds. After «e», «i», «ä», «ö», «ü», «l», «n» and «r» it is soft: a very light stream of air, like a whispered «h» in «hue». «Ich» is read «ikh». STEP 4: after «a», «o», «u» and the pair «au», «ch» is rough: it comes from the back of the throat, as in Scottish «loch». «Buch» is read «bookh». STEP 5: the group «tsch» sounds «ch», as in «church». «Deutsch» is read «doitch». STEP 6: the group «pf» joins «p» and «f» in a single breath: «Apfel». The group «qu» sounds «kv»: «Quelle». The group «ck» is a short «k»: «Jacke». The group «ng» is nasal, with no separate «g» at the end: «singen».",
+        "explicacao": "The group «sch» sounds «sh», as in «shoe». The word «Schule» is read «SHOO-leh». At the start of a word, «sp» and «st» sound «shp» and «sht». «Sport» is read «shport» and «Stein» is read «shtine». The group «ch» has two sounds. After «e», «i», «ä», «ö», «ü», «l», «n» and «r» it is soft: a very light stream of air, like a whispered «h» in «hue». «Ich» is read «ikh». After «a», «o», «u» and the pair «au», «ch» is rough: it comes from the back of the throat, as in Scottish «loch». «Buch» is read «bookh». The group «tsch» sounds «ch», as in «church». «Deutsch» is read «doitch». The group «pf» joins «p» and «f» in a single breath: «Apfel». The group «qu» sounds «kv»: «Quelle». The group «ck» is a short «k»: «Jacke». The group «ng» is nasal, with no separate «g» at the end: «singen».",
         "comparacao": "in English «ch» sounds «tch», as in «chair». In German «ch» is another sound, soft or rough, and the «sh» sound is written «sch».",
         "exemplos": [
           {
@@ -421,7 +421,8 @@
       {
         "tipo": "producao",
         "min": 3,
-        "enunciado": "Read out loud: «ich, Schule, Sport, Eis, Bier, Wein, Euro, Buch, Deutsch, Apfel». Then say the words with «ch» twice, very slowly: first the soft «ch» of «ich», then the rough «ch» of «Buch»."
+        "enunciado": "Read out loud: «ich, Schule, Sport, Eis, Bier, Wein, Euro, Buch, Deutsch, Apfel». Then say the words with «ch» twice, very slowly: first the soft «ch» of «ich», then the rough «ch» of «Buch».",
+        "exemplo": "ich, Schule, Sport, Eis, Bier, Wein, Euro, Buch, Deutsch, Apfel."
       },
       {
         "tipo": "revisao",

@@ -30,7 +30,7 @@ export function dividirPassos(texto: string): { abertura: string; passos: string
 /** Hash FNV-1a (8 hex) do texto NFC sem acento tônico: o nome do MP3. Igual a src/lib/audio.ts e scripts/aulas.mjs. */
 export const hashTexto = (t: string): string => {
   let h = 0x811c9dc5;
-  for (const c of new TextEncoder().encode(t.normalize('NFC').replace(/́/g, '').trim())) { h ^= c; h = Math.imul(h, 0x01000193) >>> 0; }
+  for (const c of new TextEncoder().encode(t.normalize('NFC').replaceAll('́', '').trim())) { h ^= c; h = Math.imul(h, 0x01000193) >>> 0; }
   return h.toString(16).padStart(8, '0');
 };
 

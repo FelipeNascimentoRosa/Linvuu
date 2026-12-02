@@ -398,13 +398,52 @@
               "gabarito": "Heißt du Lea?",
               "explicacao": "Na pergunta de sim ou não, o verbo abre a frase: «Heißt», depois «du», depois o nome.",
               "id": "de-002-e09"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escolha.",
+              "audio": "Woher kommst du?",
+              "opcoes": [
+                "Woher kommst du?",
+                "Wie heißt du?",
+                "Wie geht’s?"
+              ],
+              "gabarito": "Woher kommst du?",
+              "explicacao": "«Woher» pergunta a origem: «de onde». O verbo «kommst» fica na segunda posição.",
+              "id": "de-002-e09b"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Qual é a forma de «heißen» para «ich»?",
+              "opcoes": [
+                "heiße",
+                "heißt",
+                "heißen"
+              ],
+              "gabarito": "heiße",
+              "explicacao": "Com «ich», o verbo termina em «e»: «ich heiße».",
+              "id": "de-002-e09c"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene: «Eu venho do Brasil.»",
+              "opcoes": [
+                "aus",
+                "Ich",
+                "komme",
+                "Brasilien."
+              ],
+              "gabarito": "Ich komme aus Brasilien.",
+              "explicacao": "O verbo conjugado fica em segundo lugar: «Ich» + «komme» + «aus Brasilien».",
+              "id": "de-002-e09d"
             }
           ]
         },
         {
           "tipo": "producao",
           "min": 4,
-          "enunciado": "Diga em voz alta: «Hallo! Ich heiße … Ich komme aus Brasilien. Freut mich!». Depois faça as duas perguntas a uma pessoa de verdade ou imaginária: «Wie heißt du? Woher kommst du?». Se puder, grave-se por 20 segundos e ouça."
+          "enunciado": "Diga em voz alta: «Hallo! Ich heiße … Ich komme aus Brasilien. Freut mich!». Depois faça as duas perguntas a uma pessoa de verdade ou imaginária: «Wie heißt du? Woher kommst du?». Se puder, grave-se por 20 segundos e ouça.",
+          "exemplo": "Hallo! Ich heiße Ana. Ich komme aus Brasilien. Freut mich! Wie heißt du? Woher kommst du?"
         }
       ]
     },

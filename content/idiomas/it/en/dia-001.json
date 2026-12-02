@@ -130,7 +130,7 @@
         "tipo": "gramatica",
         "min": 7,
         "titulo": "Which greeting for which person",
-        "explicacao": "STEP 1: «ciao» is for friends, family and people your own age. It means both «hello» and «goodbye», so Italians use it in both directions. STEP 2: with a stranger, an older person or in a shop, use «buongiorno» (from morning until the afternoon) and «buonasera» (from the afternoon on). English «good afternoon» has no everyday Italian equivalent: «buongiorno» covers most of the day, and «buonasera» takes over in the late afternoon. STEP 3: to say goodbye politely, use «arrivederci». With friends, «ciao» or «a presto» (see you soon). STEP 4: «grazie» is thank you, and the answer is «prego». «Prego» also means «please, go ahead» when you hold a door open, so it covers «you're welcome» and «after you». STEP 5: «per favore» is «please», and «scusi» is «excuse me» or «sorry» to someone you address formally. With a friend, use «scusa». STEP 6: pronunciation: «grazie» has a «ts» sound in the middle: «GRAH-tsyeh», not «gray-zee». And «ciao» is one syllable, «chow», as in the English word «chow».",
+        "explicacao": "STEP 1: «ciao» is for friends, family and people your own age. It means both «hello» and «goodbye», so Italians use it in both directions. With a stranger, an older person or in a shop, use «buongiorno» (from morning until the afternoon) and «buonasera» (from the afternoon on). English «good afternoon» has no everyday Italian equivalent: «buongiorno» covers most of the day, and «buonasera» takes over in the late afternoon. STEP 2: to say goodbye politely, use «arrivederci». With friends, «ciao» or «a presto» (see you soon). «grazie» is thank you, and the answer is «prego». «Prego» also means «please, go ahead» when you hold a door open, so it covers «you're welcome» and «after you». «per favore» is «please», and «scusi» is «excuse me» or «sorry» to someone you address formally. With a friend, use «scusa». Pronunciation: «grazie» has a «ts» sound in the middle: «GRAH-tsyeh», not «gray-zee». And «ciao» is one syllable, «chow», as in the English word «chow».",
         "comparacao": "English speakers already know «ciao» as a casual word, but in Italian it is not for everyone: you would not normally say it to a stranger or to an older person. In English, «hi» and «hello» work with nearly everyone, while Italian splits the choice by relationship and time of day. «Prego» is the other surprise: it is not only «you are welcome», but also «please go ahead».",
         "exemplos": [
           {
@@ -179,7 +179,7 @@
         "tipo": "gramatica",
         "min": 5,
         "titulo": "Italian spelling is almost phonetic",
-        "explicacao": "STEP 1: the Italian alphabet has 21 letters. The letters J, K, W, X and Y appear only in borrowed words such as «jeans», «kiwi», «weekend», «taxi» and «yogurt». STEP 2: unlike English, Italian spelling is a very good guide to sound. Almost every letter is pronounced, and each vowel has one clear sound. STEP 3: the vowels are «a» (ah), «e» (eh), «i» (ee), «o» (oh), «u» (oo). They do not glide: «o» is not «oh-oo», and «e» is not «ay-ee». STEP 4: «h» is silent. It never makes a sound by itself, so «hotel» is «oh-TEHL». STEP 5: «c» and «g» have two sounds each, depending on the next letter. You will practice this in the next session. STEP 6: double letters are doubled in sound too, as you will see in lesson 3 of this unit.",
+        "explicacao": "The Italian alphabet has 21 letters. The letters J, K, W, X and Y appear only in borrowed words such as «jeans», «kiwi», «weekend», «taxi» and «yogurt». Unlike English, Italian spelling is a very good guide to sound. Almost every letter is pronounced, and each vowel has one clear sound. The vowels are «a» (ah), «e» (eh), «i» (ee), «o» (oh), «u» (oo). They do not glide: «o» is not «oh-oo», and «e» is not «ay-ee». «h» is silent. It never makes a sound by itself, so «hotel» is «oh-TEHL». «c» and «g» have two sounds each, depending on the next letter. You will practice this in the next session. Double letters are doubled in sound too, as you will see in lesson 3 of this unit.",
         "comparacao": "English spelling does not follow sound: «though», «through», «tough». Italian does. The price is that you must pronounce every letter and keep vowels pure. The one thing that does carry over from English is the alphabet shape: the same letters, but with the five foreign ones missing.",
         "exemplos": [
           {
@@ -288,6 +288,92 @@
             "gabarito": "Ciao, Marco!",
             "explicacao": "Greeting, then the name.",
             "id": "it-001-e05"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "buonasera",
+            "opcoes": [
+              "buonasera",
+              "buongiorno",
+              "ciao"
+            ],
+            "gabarito": "buonasera",
+            "explicacao": "«Buonasera» is the evening greeting; «buongiorno» is used from morning until the afternoon.",
+            "id": "it-001-e06"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "grazie",
+            "opcoes": [
+              "grazie",
+              "prego",
+              "scusi"
+            ],
+            "gabarito": "grazie",
+            "explicacao": "«Grazie» means thank you. «Prego» is the reply, and «scusi» means excuse me.",
+            "id": "it-001-e07"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which word do you use to say «excuse me» to a stranger?",
+            "opcoes": [
+              "scusi",
+              "scusa",
+              "prego"
+            ],
+            "gabarito": "scusi",
+            "explicacao": "«Scusi» is the formal form for strangers. With a friend you would say «scusa».",
+            "id": "it-001-e08"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which greeting works as both «hello» and «goodbye» between friends?",
+            "opcoes": [
+              "ciao",
+              "buongiorno",
+              "arrivederci"
+            ],
+            "gabarito": "ciao",
+            "explicacao": "Only «ciao» works in both directions, and only with friends, family and people your own age.",
+            "id": "it-001-e09"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How is the «h» in «hotel» pronounced in Italian?",
+            "opcoes": [
+              "It is silent",
+              "A strong puff of air, as in English",
+              "Like «k»"
+            ],
+            "gabarito": "It is silent",
+            "explicacao": "The Italian «h» never makes a sound by itself, so «hotel» is «oh-TEHL».",
+            "id": "it-001-e10"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "___, signora! (good morning, to an older woman)",
+            "opcoes": [
+              "Buongiorno",
+              "Ciao",
+              "Prego"
+            ],
+            "gabarito": "Buongiorno",
+            "explicacao": "With a stranger or an older person use «buongiorno»; «ciao» is for friends.",
+            "id": "it-001-e11"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «A presto, Marco!»",
+            "opcoes": [
+              "Marco!",
+              "A",
+              "presto,"
+            ],
+            "gabarito": "A presto, Marco!",
+            "explicacao": "«A presto» means see you soon, and the name comes last, as in «Ciao, Marco!».",
+            "id": "it-001-e12"
           }
         ]
       },
@@ -554,7 +640,8 @@
       {
         "tipo": "producao",
         "min": 1,
-        "enunciado": "Say the five basic greetings aloud and choose which one you would use for a friend and which for a shopkeeper."
+        "enunciado": "Say the five basic greetings aloud and choose which one you would use for a friend and which for a shopkeeper.",
+        "exemplo": "Ciao, Marco! A presto! Buongiorno, signora! Grazie, arrivederci!"
       },
       {
         "tipo": "revisao",

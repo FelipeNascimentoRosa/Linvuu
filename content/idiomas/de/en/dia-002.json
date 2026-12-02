@@ -314,13 +314,51 @@
             "gabarito": "Z",
             "explicacao": "The «ts» sound is written «z». An «s» would sound «z» before a vowel, and a «c» alone would sound «k».",
             "id": "de-001-e18"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Sonne",
+            "opcoes": [
+              "Sonne",
+              "Zeit",
+              "Straße"
+            ],
+            "gabarito": "Sonne",
+            "explicacao": "«Sonne» starts with a voiced «s», which sounds like English «z»: ZOH-neh.",
+            "id": "de-001-e18b"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which German word starts with the «f» sound?",
+            "opcoes": [
+              "Vater",
+              "Wasser",
+              "Zeit"
+            ],
+            "gabarito": "Vater",
+            "explicacao": "The German «v» sounds like «f» in most words: «Vater» is FAH-ter. It is the «w» that sounds like English «v».",
+            "id": "de-001-e18c"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Stra___e (street; a long «s» sound)",
+            "opcoes": [
+              "ß",
+              "z",
+              "h"
+            ],
+            "gabarito": "ß",
+            "explicacao": "The sound is a long «s», written with «ß» (Eszett): «Straße».",
+            "id": "de-001-e18d"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 4,
-        "enunciado": "Read the 10 words out loud: «Haus, Jahr, rot, Sonne, Vater, Wasser, Zeit, Straße, gut, Hand». Watch the breathed «h», the «w» (v) and the «z» (ts). Then pick three words and say them one at a time, very slowly, splitting off the first sound: «v… VAH-ser»."
+        "enunciado": "Read the 10 words out loud: «Haus, Jahr, rot, Sonne, Vater, Wasser, Zeit, Straße, gut, Hand». Watch the breathed «h», the «w» (v) and the «z» (ts). Then pick three words and say them one at a time, very slowly, splitting off the first sound: «v… VAH-ser».",
+        "exemplo": "Haus, Jahr, rot, Sonne, Vater, Wasser, Zeit, Straße, gut, Hand."
       },
       {
         "tipo": "revisao",

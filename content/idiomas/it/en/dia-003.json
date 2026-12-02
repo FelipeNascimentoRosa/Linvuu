@@ -128,7 +128,7 @@
         "tipo": "gramatica",
         "min": 5,
         "titulo": "Five pure vowels, no glides",
-        "explicacao": "STEP 1: English vowels often glide into a second sound: «go» becomes «goh-oo», «day» becomes «deh-ee». Italian vowels do not. Say each one cleanly and hold it still. STEP 2: «a» is always «ah». «E» is «eh» as in «bed». «I» is «ee» as in «machine». «O» is «oh» as in «more». «U» is «oo» as in «food». STEP 3: the final vowel is always pronounced. «Bene» is not «been»: it is «BEH-neh», with two clear «eh» sounds. STEP 4: do not reduce unstressed vowels. English turns the last «a» of «pasta» into «uh», but Italian keeps «ah»: «PAH-stah». STEP 5: two strong vowels («a», «e», «o») next to each other are pronounced separately, one after the other. «Paolo» is «PAH-oh-loh».",
+        "explicacao": "English vowels often glide into a second sound: «go» becomes «goh-oo», «day» becomes «deh-ee». Italian vowels do not. Say each one cleanly and hold it still. «a» is always «ah». «E» is «eh» as in «bed». «I» is «ee» as in «machine». «O» is «oh» as in «more». «U» is «oo» as in «food». The final vowel is always pronounced. «Bene» is not «been»: it is «BEH-neh», with two clear «eh» sounds. Do not reduce unstressed vowels. English turns the last «a» of «pasta» into «uh», but Italian keeps «ah»: «PAH-stah». Two strong vowels («a», «e», «o») next to each other are pronounced separately, one after the other. «Paolo» is «PAH-oh-loh».",
         "comparacao": "The biggest change for an English speaker is the unstressed vowel. English turns them into a quiet «uh» (the «a» in «banana»). In Italian every vowel is full, whether it is stressed or not. Practice by saying the words slowly and keeping the last vowel strong: «bene», «latte», «otto».",
         "exemplos": [
           {
@@ -172,7 +172,7 @@
         "tipo": "gramatica",
         "min": 5,
         "titulo": "Double consonants and where the stress falls",
-        "explicacao": "STEP 1: a doubled letter is pronounced longer, almost as if you hold the consonant for a beat before you release it. «Palla» (ball) is not «pala» (shovel). «Nonno» (grandfather) is not «nono» (ninth). STEP 2: English does not do this inside a word, but you can feel it if you say «book case» or «night time» slowly: the sound is held between the two words. Italian does it inside one word: «sette» is SEHT-teh, with a short pause on the «t». STEP 3: most Italian words are stressed on the second-to-last syllable: «BEH-neh», «LAHT-teh», «PAH-stah». Saying «lah-TEH» would be wrong. STEP 4: an accent mark on the last vowel shows that the stress is on the final syllable: «città» (cheet-TAH), «perché» (pehr-KEH), «università» (oo-nee-vehr-see-TAH). STEP 5: «caffè» also has an accent: the stress is on the last «è». STEP 6: the accents are part of the spelling, so write them: «perche» without its accent is a misspelling, and «perchè» with the wrong accent is one too.",
+        "explicacao": "STEP 1: a doubled letter is pronounced longer, almost as if you hold the consonant for a beat before you release it. «Palla» (ball) is not «pala» (shovel). «Nonno» (grandfather) is not «nono» (ninth). English does not do this inside a word, but you can feel it if you say «book case» or «night time» slowly: the sound is held between the two words. Italian does it inside one word: «sette» is SEHT-teh, with a short pause on the «t». STEP 2: most Italian words are stressed on the second-to-last syllable: «BEH-neh», «LAHT-teh», «PAH-stah». Saying «lah-TEH» would be wrong. An accent mark on the last vowel shows that the stress is on the final syllable: «città» (cheet-TAH), «perché» (pehr-KEH), «università» (oo-nee-vehr-see-TAH). «caffè» also has an accent: the stress is on the last «è». The accents are part of the spelling, so write them: «perche» without its accent is a misspelling, and «perchè» with the wrong accent is one too.",
         "comparacao": "English stress is unpredictable: «PHOtograph», «phoTOgrapher». Italian stress is much more regular: most often the second-to-last syllable, unless the final vowel has an accent. A few words, like «TAH-voh-loh» (table), are stressed earlier, and you learn them one by one. The long consonants will feel strange, but they change meanings, so practice them with pairs: palla/pala, sette/sete.",
         "exemplos": [
           {
@@ -230,7 +230,7 @@
         "tipo": "gramatica",
         "min": 4,
         "titulo": "«Come stai?» or «Come sta?»",
-        "explicacao": "STEP 1: English «How are you?» has one form. Italian has two, depending on who you are talking to. STEP 2: with a friend, a child or a person your age, say «Come stai?» (informal). STEP 3: with a stranger or an older person, say «Come sta?» (formal). The word «Lei» is the formal «you»: «E Lei?» means «And you?». STEP 4: the reply is «Sto bene, grazie» for both. For a friend, add «E tu?» (and you?); for a formal speaker, add «E Lei?». STEP 5: repeating «bene, bene» just adds warmth, like English «fine, fine». STEP 6: «piacere» is what you say when you are introduced to someone; it does not answer «Come sta?».",
+        "explicacao": "English «How are you?» has one form. Italian has two, depending on who you are talking to. With a friend, a child or a person your age, say «Come stai?» (informal). With a stranger or an older person, say «Come sta?» (formal). The word «Lei» is the formal «you»: «E Lei?» means «And you?». The reply is «Sto bene, grazie» for both. For a friend, add «E tu?» (and you?); for a formal speaker, add «E Lei?». Repeating «bene, bene» just adds warmth, like English «fine, fine». «piacere» is what you say when you are introduced to someone; it does not answer «Come sta?».",
         "comparacao": "English adjusts the tone but not the grammar: «Hey, how are you?» and «How are you doing?» use the same verb. In Italian the verb changes: «stai» for a friend and «sta» for a formal speaker. Using the wrong one is not a disaster, but «sta» is safer when you are not sure.",
         "exemplos": [
           {
@@ -327,13 +327,109 @@
             "gabarito": "«eh»",
             "explicacao": "Italian vowels are always pronounced and pure.",
             "id": "it-001-e05"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "palla",
+            "opcoes": [
+              "palla",
+              "pala",
+              "balla"
+            ],
+            "gabarito": "palla",
+            "explicacao": "«Palla» has a doubled «l», held a beat longer. «Pala» (shovel) has a single «l».",
+            "id": "it-001-e06"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "nonno",
+            "opcoes": [
+              "nonno",
+              "nono",
+              "palla"
+            ],
+            "gabarito": "nonno",
+            "explicacao": "«Nonno» (grandfather) has the long «n». «Nono» would mean «ninth».",
+            "id": "it-001-e07"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Come sta?",
+            "opcoes": [
+              "Come stai?",
+              "Come sta?",
+              "Piacere"
+            ],
+            "gabarito": "Come sta?",
+            "explicacao": "«Come sta?» is the formal question, for strangers and older people.",
+            "id": "it-001-e08"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "sette",
+            "respostaEsperada": "sette",
+            "explicacao": "The doubled «t» is held a beat: SEHT-teh.",
+            "id": "it-001-e09"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which word means «grandfather»?",
+            "opcoes": [
+              "nonno",
+              "nono",
+              "palla"
+            ],
+            "gabarito": "nonno",
+            "explicacao": "«Nonno» has a double «n». With a single «n», «nono» means «ninth».",
+            "id": "it-001-e10"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Where does the stress fall in «bene»?",
+            "opcoes": [
+              "On the second-to-last syllable: BEH-neh",
+              "On the last syllable: beh-NEH",
+              "On both syllables equally"
+            ],
+            "gabarito": "On the second-to-last syllable: BEH-neh",
+            "explicacao": "Most Italian words are stressed on the second-to-last syllable.",
+            "id": "it-001-e11"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "With an older stranger you ask: Come ___? (formal)",
+            "opcoes": [
+              "sta",
+              "stai",
+              "sto"
+            ],
+            "gabarito": "sta",
+            "explicacao": "«Come sta?» is the formal question; «Come stai?» is for friends.",
+            "id": "it-001-e12"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «Piacere, come sta?»",
+            "opcoes": [
+              "come",
+              "sta?",
+              "Piacere,"
+            ],
+            "gabarito": "Piacere, come sta?",
+            "explicacao": "«Piacere» comes first, when you are introduced, and the question follows.",
+            "id": "it-001-e13"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 2,
-        "enunciado": "Greet a friend and then a shop owner, using «Come stai?» and «Come sta?». Answer each one with «Sto bene, grazie»."
+        "enunciado": "Greet a friend and then a shop owner, using «Come stai?» and «Come sta?». Answer each one with «Sto bene, grazie».",
+        "exemplo": "Ciao, Luca! Come stai? Sto bene, grazie. E tu? Buongiorno, signora Rossi! Come sta? Sto bene, grazie. E Lei?"
       },
       {
         "tipo": "revisao",

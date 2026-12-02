@@ -121,7 +121,7 @@
         "tipo": "gramatica",
         "min": 6,
         "titulo": "Accents and silent letters",
-        "explicacao": "Listen first: «café», «père», «garçon», «petit», «bonjour». STEP 1: the acute accent, «é», gives a closed «ay» sound: «café», «été». STEP 2: the grave accent, «è», and the circumflex, «ê», give an open «eh» sound: «père», «mère», «fête». STEP 3: the circumflex on «â», «î», «ô» and «û» almost always just shows that an old letter has disappeared. It does not change the sound much: «hôtel», «bientôt». STEP 4: the cedilla, «ç», always sounds like «s»: «garçon», «français», «ça». STEP 5: most consonants at the end of a word are silent: «petit», «grand», «vous», «trop», «bon». STEP 6: the consonants «c», «r», «f» and «l» are often pronounced at the end. Remember the English word «careful»: «sac», «bonjour», «chef», «animal».",
+        "explicacao": "Listen first: «café», «père», «garçon», «petit», «bonjour». STEP 1: the acute accent, «é», gives a closed «ay» sound: «café», «été». The grave accent, «è», and the circumflex, «ê», give an open «eh» sound: «père», «mère», «fête». The circumflex on «â», «î», «ô» and «û» almost always just shows that an old letter has disappeared. It does not change the sound much: «hôtel», «bientôt». The cedilla, «ç», always sounds like «s»: «garçon», «français», «ça». Most consonants at the end of a word are silent: «petit», «grand», «vous», «trop», «bon». The consonants «c», «r», «f» and «l» are often pronounced at the end. Remember the English word «careful»: «sac», «bonjour», «chef», «animal».",
         "comparacao": "English spelling is famously irregular, but French has its own system: many letters at the end of words are silent. The first question when you see a French word is: what do I hear? Not: what do I read?",
         "exemplos": [
           {
@@ -197,7 +197,7 @@
         "tipo": "gramatica",
         "min": 6,
         "titulo": "Liaison and elision: words join together",
-        "explicacao": "Listen first: «les amis», «vous avez», «j'aime», «l'ami». STEP 1: «liaison» (linking) happens when the next word begins with a vowel. The final consonant, which was silent, is now pronounced, linked to the vowel. STEP 2: the liaison «s» sounds like «z». «Les amis» sounds like «lay-zah-MEE». «Vous avez» sounds like «voo-zah-VAY». STEP 3: elision cuts the final vowel of short words before a vowel. In its place we write an apostrophe. «Je» plus «aime» becomes «j'aime». «Le» plus «ami» becomes «l'ami». «Ce» plus «est» becomes «c'est». STEP 4: say the sentence like a continuous wave, with no pauses between words. «J'aime le café» sounds almost like one word.",
+        "explicacao": "Listen first: «les amis», «vous avez», «j'aime», «l'ami». STEP 1: «liaison» (linking) happens when the next word begins with a vowel. The final consonant, which was silent, is now pronounced, linked to the vowel. The liaison «s» sounds like «z». «Les amis» sounds like «lay-zah-MEE». «Vous avez» sounds like «voo-zah-VAY». Elision cuts the final vowel of short words before a vowel. In its place we write an apostrophe. «Je» plus «aime» becomes «j'aime». «Le» plus «ami» becomes «l'ami». «Ce» plus «est» becomes «c'est». Say the sentence like a continuous wave, with no pauses between words. «J'aime le café» sounds almost like one word.",
         "comparacao": "English also runs words together: «give it up» sounds like «gi-vi-TUP». In French this is a mandatory rule: elision even shows up in writing, with the apostrophe.",
         "exemplos": [
           {
@@ -336,7 +336,7 @@
           },
           {
             "tipo": "fill-gap",
-            "enunciado": "___ café, s'il vous plaît. (um)",
+            "enunciado": "___ café, s'il vous plaît. (a)",
             "opcoes": [
               "Un",
               "Au",
@@ -359,13 +359,63 @@
             "gabarito": "Un café, s'il vous plaît.",
             "explicacao": "It is the standard order in any café in France.",
             "id": "fr-001-e08"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "voilà",
+            "opcoes": [
+              "voilà",
+              "garçon",
+              "café"
+            ],
+            "gabarito": "voilà",
+            "explicacao": "«Voilà» means «here you are»: voi-LAH, with the stress on the last syllable.",
+            "id": "fr-001-e09"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How is the «ç» of «garçon» pronounced?",
+            "opcoes": [
+              "Like «s»",
+              "Like «k»",
+              "Like «sh»"
+            ],
+            "gabarito": "Like «s»",
+            "explicacao": "The cedilla always turns «c» into an «s» sound, even before «a», «o» and «u».",
+            "id": "fr-001-e10"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which accent gives the open «eh» sound, as in «père»?",
+            "opcoes": [
+              "è",
+              "é",
+              "ç"
+            ],
+            "gabarito": "è",
+            "explicacao": "The grave accent «è» is the open «eh». The acute «é» is the closed «ay».",
+            "id": "fr-001-e11"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "___ aime le café. (I like coffee)",
+            "opcoes": [
+              "J'",
+              "Je",
+              "Ce"
+            ],
+            "gabarito": "J'",
+            "explicacao": "Before a vowel, «je» loses its «e» and becomes «j'»: «j'aime».",
+            "id": "fr-001-e12"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 3,
-        "enunciado": "Act out the dialogue «Au café» aloud, playing both voices. Watch out: «un café» (an ka-FAY), «s'il vous plaît» and «c'est très bon» linked, with no pauses."
+        "enunciado": "Act out the dialogue «Au café» aloud, playing both voices. Watch out: «un café» (an ka-FAY), «s'il vous plaît» and «c'est très bon» linked, with no pauses.",
+        "exemplo": "Bonjour, monsieur ! Ça va bien, merci. Un café, s'il vous plaît. Merci ! Un café, c'est bon ? Merci, monsieur. Au revoir !"
       },
       {
         "tipo": "revisao",

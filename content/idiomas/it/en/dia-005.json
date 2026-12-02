@@ -142,7 +142,7 @@
         "tipo": "gramatica",
         "min": 9,
         "titulo": "«Essere» and the subject pronouns",
-        "explicacao": "STEP 1: «essere» is Italian «to be». It is irregular, like English «am, are, is», so learn the six forms as one block: «io sono», «tu sei», «lui è» (or «lei è»), «noi siamo», «voi siete», «loro sono». STEP 2: English has one «you», but Italian has three: «tu» is one friend, «voi» is more than one person, and «Lei» is one person you address formally. «Lei» takes the same verb form as «lui» and «lei»: «Lei è stanca?». STEP 3: unlike English, the subject pronoun is usually dropped, because the verb ending shows the person. «Sono felice» means «I am happy», with no «io». Use the pronoun only to contrast or stress: «Io sono Marco, lui è Luca». STEP 4: «sono» is the same for «io» and «loro». Context tells you which: «Sono felice» is «I», «Sono amici» is «they». STEP 5: the third person is «è» for «he», «she» and formal «you», so Italian needs no separate «it». The thing you would call «it» in English has no pronoun: «È bella» (it is beautiful). STEP 6: one verb covers both who you are and how you are: «Sono Marco», «Sono stanco». But asking how someone is doing takes «stare»: «Come stai? Sto bene», so do not use «sono» there. Feelings such as tired or happy still take «essere»: «Sono stanco». STEP 7: the accent on «è» (is) separates it from «e» (and): «Marco è qui e Luca è là».",
+        "explicacao": "STEP 1: «essere» is Italian «to be». It is irregular, like English «am, are, is», so learn the six forms as one block: «io sono», «tu sei», «lui è» (or «lei è»), «noi siamo», «voi siete», «loro sono». English has one «you», but Italian has three: «tu» is one friend, «voi» is more than one person, and «Lei» is one person you address formally. «Lei» takes the same verb form as «lui» and «lei»: «Lei è stanca?». STEP 2: unlike English, the subject pronoun is usually dropped, because the verb ending shows the person. «Sono felice» means «I am happy», with no «io». Use the pronoun only to contrast or stress: «Io sono Marco, lui è Luca». «sono» is the same for «io» and «loro». Context tells you which: «Sono felice» is «I», «Sono amici» is «they». The third person is «è» for «he», «she» and formal «you», so Italian needs no separate «it». The thing you would call «it» in English has no pronoun: «È bella» (it is beautiful). STEP 3: one verb covers both who you are and how you are: «Sono Marco», «Sono stanco». But asking how someone is doing takes «stare»: «Come stai? Sto bene», so do not use «sono» there. Feelings such as tired or happy still take «essere»: «Sono stanco». The accent on «è» (is) separates it from «e» (and): «Marco è qui e Luca è là».",
         "comparacao": "English «to be» changes in the same irregular way, so this is a familiar idea. The differences are three: (1) English needs the subject word «I», «you», «they», while Italian usually leaves it out; (2) Italian has three «you» pronouns; (3) Italian normally has no subject word for «it»: you just say «È bella».",
         "exemplos": [
           {
@@ -229,7 +229,7 @@
         "tipo": "gramatica",
         "min": 5,
         "titulo": "Questions and short answers with «essere»",
-        "explicacao": "STEP 1: English makes a question by swapping the verb and the subject: «You are tired» becomes «Are you tired?». Italian does not normally swap. It keeps the same order and changes the intonation: «Sei stanco?». STEP 2: the question mark is the only visual signal, so listen to the rising voice at the end. STEP 3: the answer repeats the verb: «Sei stanco?» «Sì, sono stanco». You can also drop «sì» and just answer with the verb: «Sono stanco». STEP 4: «Lei è stanca?» is the formal version: it asks a woman «Are you tired?». STEP 5: for a group, ask «Siete stanchi?». STEP 6: «sei» can also mean «six». The meaning comes from the context and from the pronoun («tu sei» or «sei persone»).",
+        "explicacao": "English makes a question by swapping the verb and the subject: «You are tired» becomes «Are you tired?». Italian does not normally swap. It keeps the same order and changes the intonation: «Sei stanco?». The question mark is the only visual signal, so listen to the rising voice at the end. The answer repeats the verb: «Sei stanco?» «Sì, sono stanco». You can also drop «sì» and just answer with the verb: «Sono stanco». «Lei è stanca?» is the formal version: it asks a woman «Are you tired?». For a group, ask «Siete stanchi?». «sei» can also mean «six». The meaning comes from the context and from the pronoun («tu sei» or «sei persone»).",
         "comparacao": "English asks a question with a different word order, and Italian does it with your voice. That makes Italian questions easy to produce: say the statement, then raise your pitch at the end. Be careful with «sei»: the same letters mean «you are» and «six», and only context tells them apart.",
         "exemplos": [
           {
@@ -350,13 +350,101 @@
             "gabarito": "è",
             "explicacao": "«Lei» takes the third-person form: «è».",
             "id": "it-002-e06"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Noi siamo contenti.",
+            "opcoes": [
+              "Noi siamo contenti.",
+              "Voi siete felici.",
+              "Loro sono amici."
+            ],
+            "gabarito": "Noi siamo contenti.",
+            "explicacao": "«Noi siamo» means «we are»: «siamo» ends with a clear «o».",
+            "id": "it-002-e07"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Lui è gentile.",
+            "opcoes": [
+              "Lui è gentile.",
+              "Tu sei simpatico.",
+              "Loro sono amici."
+            ],
+            "gabarito": "Lui è gentile.",
+            "explicacao": "«Lui è» means «he is». The accent on «è» marks the verb «is».",
+            "id": "it-002-e08"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Lei è stanca?",
+            "opcoes": [
+              "Lei è stanca?",
+              "Sei stanco?",
+              "Siete stanchi?"
+            ],
+            "gabarito": "Lei è stanca?",
+            "explicacao": "The formal «Lei è stanca?» asks a woman, politely, if she is tired. The voice rises at the end.",
+            "id": "it-002-e09"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which form of «essere» goes with «voi»?",
+            "opcoes": [
+              "siete",
+              "siamo",
+              "sono"
+            ],
+            "gabarito": "siete",
+            "explicacao": "«Voi» (you, plural) takes «siete». «Siamo» goes with «noi».",
+            "id": "it-002-e10"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How do you ask a friend «Are you tired?»",
+            "opcoes": [
+              "Sei stanco?",
+              "Sei tu stanco?",
+              "Tu stanco sei?"
+            ],
+            "gabarito": "Sei stanco?",
+            "explicacao": "Italian keeps the statement order and raises the voice at the end; it does not swap verb and subject.",
+            "id": "it-002-e11"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Tu ___ simpatico. (you are)",
+            "opcoes": [
+              "sei",
+              "sono",
+              "siete"
+            ],
+            "gabarito": "sei",
+            "explicacao": "«Tu» takes «sei».",
+            "id": "it-002-e12"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «They are friends.»",
+            "opcoes": [
+              "Loro",
+              "sono",
+              "amici."
+            ],
+            "gabarito": "Loro sono amici.",
+            "explicacao": "Subject, verb, complement: «loro sono amici».",
+            "id": "it-002-e13"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 2,
-        "enunciado": "Describe aloud how you feel, with «Sono…», and then ask a friend «Sei…?» with three different adjectives from the list."
+        "enunciado": "Describe aloud how you feel, with «Sono…», and then ask a friend «Sei…?» with three different adjectives from the list.",
+        "exemplo": "Sono contento. Sei stanco? Sei felice? Sei pronto?"
       },
       {
         "tipo": "revisao",
