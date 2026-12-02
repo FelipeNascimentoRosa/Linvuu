@@ -285,7 +285,7 @@ export function MarcarDia({ idioma, dia }: { idioma: string; dia: number }) {
 
   return (
     <div className="aa-marcar-bloco">
-      <button type="button" className={`btn ${feito ? 'btn-ok' : 'btn-primary'} aa-marcar`} aria-pressed={feito} onClick={clicar}>
+      <button type="button" className={`btn ${feito ? 'btn-ok' : 'btn-ghost'} aa-marcar`} aria-pressed={feito} onClick={clicar}>
         {feito ? `✓ ${T.concluidoDia}` : T.marcarConcluido}
       </button>
       {aviso && <p className="aa-aviso" role="status">{aviso}</p>}
