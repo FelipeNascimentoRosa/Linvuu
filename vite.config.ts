@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react';
-import {defineConfig, loadEnv} from 'vite';
+import {defineConfig, loadEnv, normalizePath} from 'vite';
 import path from 'node:path';
 import fs from 'node:fs';
 
@@ -94,11 +94,12 @@ export default defineConfig(({ mode }) => {
       if(arq===path.resolve('src/main.tsx')) return { code: `import { prepararArmazenamento } from './plataforma/apk/armazenamento';\nawait prepararArmazenamento();\n${code}`, map:null };
     },
     resolveId(source, importer) {
+      const vemDoApp = !!importer && normalizePath(importer.split('?')[0]) === normalizePath(path.resolve('src/App.tsx'));
       // Telas compartilhadas que têm versão própria no app (só no build APK).
-      if (importer && source === './pages/Gramatica' && importer.split('?')[0] === path.resolve('src/App.tsx')) return path.resolve('src/plataforma/apk/Gramatica.tsx');
+      if (vemDoApp && source === './pages/Gramatica') return path.resolve('src/plataforma/apk/Gramatica.tsx');
       if (importer && source.startsWith('.') && path.resolve(path.dirname(importer.split('?')[0]), source).replace(/\.ts$/, '') === path.resolve('src/lib/audio')) return path.resolve('src/plataforma/apk/audio.ts');
       // Páginas só do site: no APK viram um componente vazio (as rotas já redirecionam no app).
-      if (importer && ['./pages/Portugues', './pages/Sobre', './pages/AulasRusso', './pages/PorQue', './pages/Contato', './pages/ExAlunosUdemy', './pages/ExcluirConta', './pages/MateriaisGratuitos', './pages/Duvida', './pages/Revisao'].includes(source) && importer.split('?')[0] === path.resolve('src/App.tsx')) return path.resolve('src/plataforma/apk/sem-site/Vazia.tsx');
+      if (vemDoApp && ['./pages/Portugues', './pages/Sobre', './pages/AulasRusso', './pages/PorQue', './pages/Contato', './pages/ExAlunosUdemy', './pages/ExcluirConta', './pages/MateriaisGratuitos', './pages/Duvida', './pages/Revisao'].includes(source)) return path.resolve('src/plataforma/apk/sem-site/Vazia.tsx');
       // v1 sem compras: troca os módulos de cobrança por versões vazias; paywall, preços e SDK de loja não entram no pacote.
       if (!cobrancaNoApk && importer && source.startsWith('.')) {
         const alvoImport = path.resolve(path.dirname(importer.split('?')[0]), source).replace(/\.tsx?$/, '');
@@ -122,7 +123,7 @@ export default defineConfig(({ mode }) => {
       if (env.VITE_APK_BUILD_ID) fs.writeFileSync(path.join('dist-apk','linvuu-build.json'),JSON.stringify({build:env.VITE_APK_BUILD_ID,source:env.LINVUU_SOURCE_SHA || null,versionCode:env.ANDROID_VERSION_CODE || null,versionName:env.ANDROID_VERSION_NAME || null}));
       // Mantém imagens e fontes locais; áudios são carregados sob demanda pelo servidor.
       for (const nome of fs.readdirSync('public')) {
-        if (['audio', 'fotos', 'sitemap.xml', 'robots.txt'].includes(nome) || /^(llms.*\.txt|robots-.*\.txt|sitemap-.*\.xml)$/.test(nome)) continue; // arquivos de busca do site não servem dentro do app
+        if (['audio', 'fotos', 'robots.txt'].includes(nome) || /^(llms.*\.txt|robots-.*\.txt)$/.test(nome)) continue; // arquivos de busca do site não servem dentro do app
         fs.cpSync(path.join('public', nome), path.join('dist-apk', nome), { recursive: true });
       }
       // Capas: o app usa só a de 600 px; a de 900 px fica apenas no site.

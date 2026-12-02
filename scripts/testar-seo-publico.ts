@@ -33,8 +33,7 @@ const rpt = html('/russo-online'), ren = html('/en/russo-online');
 assert.ok(rpt.includes('<h1>Aulas de russo online, ao vivo com professor</h1>') && rpt.includes('Olimpíada') && rpt.includes('O que alunos dizem') && rpt.includes('Perguntas frequentes') && !/Valeeva|Instituto|IVR/.test(rpt + html('/en/russo-online')) && !html('/en/russo-online').includes('O que alunos dizem'));
 assert.ok(ren.includes('<h1>Russian classes online, live with a teacher</h1>') && ren.includes('"@type":"Service"') && ren.includes('"@type":"FAQPage"') && ren.includes('What do I study between classes?'));
 assert.ok(!/noindex/.test(rpt) && !/noindex/.test(ren), 'pt e en indexáveis');
-const sitemapGerado = fs.existsSync('server-files/sitemap.xml') ? 'server-files/sitemap.xml' : 'dist/sitemap.xml';
-assert.ok(fs.readFileSync(sitemapGerado, 'utf8').includes('/russo-online'));
+assert.ok(fs.readFileSync('content/sitemaps/br.xml', 'utf8').includes('/russo-online'));
 assert.ok(html('/en').includes('anguage courses for English speakers'));
 assert.ok(!html('/en').includes('Brazilian learners'));
 assert.ok(html('/en').includes('Spanish, German, French, Russian and Brazilian Portuguese, fully explained in English'));
@@ -70,7 +69,7 @@ for (const curso of ['en', 'ru']) {
   assert.deepEqual(links, [1, 2, 3, 4, 5, 6, 7, 8], 'todas as oito amostras possuem links estaticos, sem sessoes pagas');
 }
 assert.ok(!/href="\/en\/curso\/it\/dia\//.test(html('/en/curso/it')), 'curso sem aulas traduzidas nao anuncia sessoes inexistentes');
-const sitemap = fs.readFileSync('public/sitemap.xml', 'utf8');
+const sitemap = fs.readFileSync('content/sitemaps/br.xml', 'utf8');
 for (const match of sitemap.matchAll(/<loc>https:\/\/linvuu\.com\.br\/livros\/[a-z]{2}\/capitulo\/(\d+)<\/loc>/g)) {
   assert.ok(CAPITULOS_GRATIS.some(n => n === Number(match[1])), 'sitemap inclui somente capítulos gratuitos');
 }

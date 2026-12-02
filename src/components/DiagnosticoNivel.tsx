@@ -242,7 +242,7 @@ export function DiagnosticoNivel({ idiomaInicial }: { idiomaInicial?: string }) 
       </button>
 
       <dialog ref={dialogRef} className={s.modal} onClose={() => setAberto(false)} aria-labelledby="diag-modal-title">
-        <div className={s.corpo}>
+        {aberto && <div className={s.corpo}>
           <div className={s.topo}>
             <div>
               <h2 id="diag-modal-title">{ehCom ? `90-second check · ${roteiro.rotulo}` : `Diagnóstico rápido · ${roteiro.rotulo}`}</h2>
@@ -367,7 +367,7 @@ export function DiagnosticoNivel({ idiomaInicial }: { idiomaInicial?: string }) 
               </div>
             </div>
           )}
-        </div>
+        </div>}
       </dialog>
     </section>
   );

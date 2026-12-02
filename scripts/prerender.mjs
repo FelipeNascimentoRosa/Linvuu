@@ -25,8 +25,8 @@ const obrigatorio = process.env.PRERENDER_OBRIGATORIO === '1';
 const falhar = (msg) => { console.error(`[prerender] ${msg}`); process.exit(obrigatorio ? 1 : 0); };
 
 const PERFIS = [
-  { perfil: 'br', host: 'linvuu.com.br', sitemap: 'sitemap-brasil.xml' },
-  { perfil: 'global', host: 'linvuu.com', sitemap: 'sitemap-internacional.xml' },
+  { perfil: 'br', host: 'linvuu.com.br', sitemap: 'br.xml' },
+  { perfil: 'global', host: 'linvuu.com', sitemap: 'com.xml' },
 ];
 
 let chromium;
@@ -35,7 +35,7 @@ catch { falhar('Playwright indisponível: páginas ficam com o resumo do servido
 
 const urls = [];
 for (const p of PERFIS) {
-  const arq = [path.join(dist, p.sitemap), path.join(raiz, 'public', p.sitemap)].find((f) => fs.existsSync(f));
+  const arq = [path.join(raiz, 'content', 'sitemaps', p.sitemap)].find((f) => fs.existsSync(f));
   if (!arq) continue;
   for (const [, loc] of fs.readFileSync(arq, 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)) {
     const u = new URL(loc);

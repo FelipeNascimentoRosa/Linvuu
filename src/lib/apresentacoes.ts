@@ -54,6 +54,34 @@ export const APRESENTACOES_CURSO_EN: Record<string, { titulo: string; paragrafos
 };
 
 export const APRESENTACOES_LIVRO: Record<string, { titulo: string; paragrafos: string[] }> = {
+  en: {
+    titulo: 'O que você encontra nos primeiros capítulos',
+    paragrafos: [
+      'O capítulo 1 começa num check-in em um coworking em Toronto e ensina a se apresentar com o verbo to be e as contrações faladas (I’m, you’re). O capítulo 2 vai a um café em Nova York e treina pedidos educados com Can I get…?, I’ll have… e I’d like…, além de demonstrativos e plurais.',
+      'Os dois capítulos seguem a mesma ordem: a armadilha do português, um treino em quatro degraus, o erro típico, um glossário e a chave comentada. Estão disponíveis para leitura gratuita, com recursos de áudio.',
+    ],
+  },
+  fr: {
+    titulo: 'O que você encontra nos primeiros capítulos',
+    paragrafos: [
+      'O capítulo 1 trata de sons e ortografia a partir de uma cena na recepção de um albergue: ler em voz alta uma palavra francesa nova sem pronunciar as letras finais mudas e distinguir u de ou e as vogais nasais. O capítulo 2 aborda pronomes, être e avoir em um primeiro jantar, com a escolha entre tu e vous, entre c’est e il est e o uso de il y a.',
+      'Cada capítulo traz a armadilha do português, um treino em quatro degraus, o erro típico, glossário e chave comentada. Os dois estão disponíveis para leitura gratuita, com recursos de áudio.',
+    ],
+  },
+  it: {
+    titulo: 'O que você encontra nos primeiros capítulos',
+    paragrafos: [
+      'O capítulo 1 trata de sons e ortografia em uma cena em um albergue de Bolonha: ler em voz alta uma palavra italiana nova, acertar c, g, ch, gh, gn, gli e sc e fazer as consoantes dobradas soarem. O capítulo 2 aborda pronomes, essere e avere em um albergue de Roma, com a escolha entre tu e Lei conforme a situação.',
+      'Cada capítulo traz a armadilha do português, um treino em quatro degraus, o erro típico, glossário e chave comentada. Os dois estão disponíveis para leitura gratuita, com recursos de áudio.',
+    ],
+  },
+  ru: {
+    titulo: 'O que você encontra nos primeiros capítulos',
+    paragrafos: [
+      'O capítulo 1 apresenta o alfabeto russo em três grupos: as letras idênticas ao português, as «falsas amigas» e as letras novas, para que você leia placas e palavras sem decorar 33 símbolos de uma vez. O capítulo 2 explica o gênero dos substantivos: o russo não tem artigos, a terminação indica o gênero, e há um protocolo de três segundos para decidir, com a armadilha do sinal brando (ь).',
+      'Os dois capítulos estão disponíveis para leitura gratuita, com recursos de áudio, e levam ao curso de russo para quem quiser continuar.',
+    ],
+  },
   de: {
     titulo: 'O que você encontra nos primeiros capítulos',
     paragrafos: [

@@ -8,6 +8,7 @@ import { LOCALE, LOCALES, useT } from '../i18n';
 import { gratis } from '../config/planos';
 import { PerguntasCurso } from '../components/PerguntasCurso';
 import { CartaoRevisaoSite } from '../components/CartaoRevisaoSite';
+import { CertificadoNivel } from '../components/CertificadoNivel';
 import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
 import { pontoDeRetomada, useDiasFeitos } from '../lib/retomar';
 import NaoEncontrada from './NaoEncontrada';
@@ -17,6 +18,8 @@ import { LIVROS } from '../config/livros';
 import { Capacitor } from '@capacitor/core';
 import { APRESENTACOES_CURSO, APRESENTACOES_CURSO_EN } from '../lib/apresentacoes';
 import { DESC_SEO_CURSO } from '../config/seoCurso';
+import { materiaisDoCurso } from '../lib/materiaisRelacionados';
+import { livroMeta } from '../lib/livros';
 
 export default function Curso() {
   const destino = useDestinoSessao();
@@ -47,6 +50,7 @@ export default function Curso() {
   const aulasPorNivel = grupos.reduce<Record<string, number>>((acc, g) => { const k = g.nivel ?? ''; acc[k] = (acc[k] ?? 0) + 1; return acc; }, {});
   const livro = LIVROS.find((l) => l.capa === `/livros/${curso.id}-a1-a2-v1-600.webp`);
   const website = import.meta.env.VITE_ALVO !== 'apk' && !Capacitor.isNativePlatform();
+  const materiais = website && LOCALE.codigo === 'pt-BR' ? materiaisDoCurso(curso.id, curso.nome, !!livroMeta(curso.id)) : [];
   const retomar = ret && !inicio && (
         <section className="curso-retomar" aria-label={t.cursoPagina.feitas(feitos.size, ret.total)}>
           <Link to={destino(curso.id, feitos.size ? ret.dia : 1)} className="btn btn-primary" data-cta={feitos.size ? 'curso_continuar' : 'curso_comecar'}>
@@ -113,6 +117,11 @@ export default function Curso() {
       {website && LOCALE.codigo === 'pt-BR' && APRESENTACOES_CURSO[curso.id] && <section aria-labelledby="curso-apresentacao" className="texto-legal">
         <h2 id="curso-apresentacao" className="pagina-h2">{APRESENTACOES_CURSO[curso.id].titulo}</h2>
         {APRESENTACOES_CURSO[curso.id].paragrafos.map((p) => <p key={p}>{p}</p>)}
+      </section>}
+      {materiais.length > 1 && <section aria-labelledby="curso-materiais" className="texto-legal curso-materiais">
+        <h2 id="curso-materiais" className="pagina-h2">{`Materiais grátis de ${curso.nome.toLowerCase()}`}</h2>
+        <p>Conheça o método antes de assinar. Tudo abaixo abre sem cadastro.</p>
+        <ul className="curso-materiais-lista">{materiais.map((m) => <li key={m.para}><Link to={m.para}>{m.rotulo}</Link><span>{m.nota}</span></li>)}</ul>
       </section>}
       {website && LOCALE.codigo === 'en' && APRESENTACOES_CURSO_EN[curso.id] && <section aria-labelledby="course-introduction" className="texto-legal">
         <h2 id="course-introduction" className="pagina-h2">{APRESENTACOES_CURSO_EN[curso.id].titulo}</h2>
@@ -197,6 +206,7 @@ export default function Curso() {
           </ol>
         </details>
       ))}
+      <CertificadoNivel cursoId={curso.id} idiomaNome={curso.nome} grupos={grupos} feitos={feitos} />
     </div>
   );
 }

@@ -8,8 +8,8 @@ import { SESSOES_GRATIS } from '../src/config/planos.ts';
 const d = carregarDadosMeta(process.cwd());
 assert.ok(d, 'metadados carregados');
 const base = fs.readFileSync('index.html', 'utf8');
-const SITEMAP_BR = fs.readFileSync('public/sitemap.xml', 'utf8');
-const SITEMAP_GLOBAL = fs.readFileSync('public/sitemap-global.xml', 'utf8');
+const SITEMAP_BR = fs.readFileSync('content/sitemaps/br.xml', 'utf8');
+const SITEMAP_GLOBAL = fs.readFileSync('content/sitemaps/com.xml', 'utf8');
 let sessoes = 0, pagas = 0, gratuitas = 0;
 const inventario: { url: string; status: number; noindex: boolean; tipo: string }[] = [];
 for (const [perfil, loc] of LOCALES_POR_PERFIL) comPerfil(perfil, () => {
@@ -62,8 +62,43 @@ for (const [perfil, loc] of LOCALES_POR_PERFIL) comPerfil(perfil, () => {
 });
 
 // Dois sitemaps: .com.br (português) e .com (inglês e espanhol). Cada URL é verificada no perfil do seu próprio domínio.
-const sitemapBr = fs.readFileSync('public/sitemap-brasil.xml', 'utf8');
-const sitemapEn = fs.readFileSync('public/sitemap-internacional.xml', 'utf8');
+// Links internos dos materiais gratuitos de cada curso (src/lib/materiaisRelacionados.ts): cada destino precisa existir de verdade,
+// e toda pagina profunda do sitemap do .com.br precisa receber ao menos 3 links internos (curso, livro ou guia, e o indice).
+{
+  const { ALFABETO_DO_CURSO, DUVIDA_DO_CURSO, materiaisDoCurso } = await import('../src/lib/materiaisRelacionados.ts');
+  const { ALFABETOS } = await import('../src/lib/materiais.ts');
+  const { DUVIDAS } = await import('../src/lib/duvidas.ts');
+  const { LIVROS_META } = await import('../src/lib/livros.ts');
+  for (const [id, slug] of Object.entries(ALFABETO_DO_CURSO)) assert.ok(ALFABETOS.some((a) => a.id === id && a.slug === slug), `alfabeto ${id}/${slug} existe`);
+  for (const a of ALFABETOS) assert.equal(ALFABETO_DO_CURSO[a.id], a.slug, `curso ${a.id} aponta para o seu alfabeto`);
+  for (const [id, d] of Object.entries(DUVIDA_DO_CURSO)) assert.ok(DUVIDAS.some((x) => x.idioma === id && x.slug === d.slug && x.titulo === d.titulo), `duvida ${id}/${d.slug} existe com o mesmo titulo`);
+  for (const d of DUVIDAS) assert.equal(DUVIDA_DO_CURSO[d.idioma]?.slug, d.slug, `curso ${d.idioma} aponta para a duvida ${d.slug}`);
+  const comLivro = new Set(LIVROS_META.map((l) => l.id));
+  const sitemapBrXml = fs.readFileSync('content/sitemaps/br.xml', 'utf8');
+  const noSitemap = new Set([...sitemapBrXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname));
+  for (const id of ['en', 'es', 'de', 'fr', 'it', 'ru']) {
+    for (const m of materiaisDoCurso(id, id, comLivro.has(id))) assert.ok(noSitemap.has(m.para), `${m.para} (curso ${id}) esta no sitemap`);
+  }
+}
+// Descricoes dos seis cards de idioma (content/cursos.json), usadas tambem como meta description: de 120 a 160 caracteres, aberturas diferentes, gancho proprio de cada idioma.
+{
+  const cursos = JSON.parse(fs.readFileSync('content/cursos.json', 'utf8'));
+  const lista: { id: string; descricao: string }[] = (cursos.cursos ?? cursos).filter((c: { id: string }) => c.id !== 'br');
+  const ganchos: Record<string, RegExp> = { en: /Do\/Does/, es: /portunhol/, de: /der, die, das/, fr: /liaison/, it: /Som e escrita/, ru: /cirílico/ };
+  assert.equal(lista.length, 6, 'seis cursos de idioma');
+  const aberturas = new Set<string>();
+  for (const c of lista) {
+    assert.ok(c.descricao.length >= 120 && c.descricao.length <= 160, `${c.id}: descricao com ${c.descricao.length} caracteres (faixa 120–160, como a meta description)`);
+    assert.match(c.descricao, ganchos[c.id], `${c.id}: gancho do idioma presente`);
+    aberturas.add(c.descricao.split(/[\s:,]+/).slice(0, 2).join(' ').toLowerCase());
+  }
+  assert.equal(aberturas.size, 6, 'as seis descricoes abrem de forma diferente');
+}
+// Um sitemap por dominio, fora de public/: nenhum sitemap pode virar URL propria e nada alem de br.xml e com.xml existe.
+assert.deepEqual(fs.readdirSync('public').filter((f) => f.startsWith('sitemap')), [], 'public/ nao pode ter sitemap');
+assert.deepEqual(fs.readdirSync('content/sitemaps').sort(), ['br.xml', 'com.xml'], 'content/sitemaps tem so br.xml e com.xml');
+const sitemapBr = SITEMAP_BR;
+const sitemapEn = SITEMAP_GLOBAL;
 assert.ok([...sitemapBr.matchAll(/<loc>(.*?)<\/loc>/g)].every((m) => new URL(m[1]).hostname === 'linvuu.com.br'));
 assert.ok([...sitemapEn.matchAll(/<loc>(.*?)<\/loc>/g)].every((m) => new URL(m[1]).hostname === 'linvuu.com'));
 const sitemap = sitemapBr + sitemapEn;

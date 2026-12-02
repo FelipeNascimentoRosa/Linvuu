@@ -1,0 +1,44 @@
+/* Estilos de emissão de certificado por nível (somente var(), zero hex literal). */
+.secao{margin:36px 0 28px;padding:28px 0 0;border-top:1px solid var(--site-divisor);display:grid;gap:16px}
+.cabecalho{display:grid;gap:6px}
+.cabecalho h2{margin:0;color:var(--verde-floresta)}
+.subtitulo{margin:0;max-width:66ch;font-size:15px;line-height:1.55;color:var(--site-texto-secundario)}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cartao{padding:18px;border:1px solid var(--site-borda-cartao);border-radius:var(--site-r-control);background:var(--site-cartao);display:grid;gap:10px;align-content:space-between}
+.cartaoPronto{border-color:var(--verde-floresta);border-width:2px}
+.topoCartao{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nivelTitulo{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--verde-floresta)}
+.seloPendente,.seloPronto{display:inline-flex;align-items:center;padding:4px 10px;border-radius:var(--r-pill);font-size:13px;font-weight:700}
+.seloPendente{background:var(--papel-escuro);color:var(--site-texto-secundario)}
+.seloPronto{background:var(--home-azul-claro);color:var(--home-azul-texto)}
+.meta{margin:0;font-size:14px;line-height:1.45;color:var(--site-texto-secundario)}
+.barra{width:100%;height:8px;border:0;border-radius:var(--r-pill);accent-color:var(--progresso);background:var(--papel-escuro)}
+.emitirBtn{min-height:46px;padding:0 18px;border:1px solid var(--verde-floresta);border-radius:var(--r-pill);background:var(--verde-floresta);color:var(--papel-luz);font-size:15px;font-weight:700;cursor:pointer;transition:background-color var(--dur-1) var(--ease)}
+.emitirBtn:hover{background:var(--site-acao-hover)}
+.emitirBtn:focus-visible,.fechar:focus-visible,.acaoSecundaria:focus-visible,.campo input:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.nota{margin:0;font-size:13px;line-height:1.5;color:var(--site-texto-secundario)}
+
+.modal{margin:auto;padding:0;width:min(880px,calc(100vw - 24px));max-height:92vh;border:1px solid var(--site-borda-cartao);border-radius:var(--site-r-card);background:var(--site-cartao);color:var(--grafite);box-shadow:var(--sombra-flutuante)}
+.modal::backdrop{background:var(--linha-forte)}
+.corpoModal{padding:24px;display:grid;gap:16px}
+.topoModal{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--site-divisor);padding-bottom:12px}
+.topoModal h3{margin:0;font-family:var(--font-display);font-size:24px;color:var(--verde-floresta)}
+.fechar{min-width:44px;min-height:44px;padding:0 12px;border-radius:var(--r-pill);border:1px solid var(--site-borda-controle);background:var(--home-marfim-forte);color:var(--grafite);font-size:16px;font-weight:700;cursor:pointer}
+.fechar:hover{background:var(--papel-escuro)}
+.campo{display:grid;gap:6px;max-width:460px}
+.campo label{font-size:14px;font-weight:700;color:var(--grafite)}
+.campo input{min-height:44px;padding:8px 12px;border:1px solid var(--site-borda-controle);border-radius:var(--site-r-control);background:var(--site-cartao);color:var(--grafite);font:inherit}
+.erro{margin:0;font-size:13px;font-weight:600;color:var(--erro)}
+.previa{border:1px solid var(--site-borda-cartao);border-radius:var(--site-r-control);overflow:hidden;background:var(--papel)}
+.previaImg{display:block;width:100%;height:auto}
+.acoesModal{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.acaoSecundaria{min-height:46px;padding:0 18px;border:1px solid var(--site-borda-controle);border-radius:var(--r-pill);background:var(--home-azul-claro);color:var(--home-azul-texto);font-size:15px;font-weight:700;cursor:pointer}
+.acaoSecundaria:hover{background:var(--home-azul-hover)}
+
+@media print{
+  .secao>*:not(.modal){display:none!important}
+  .topoModal,.campo,.erro,.acoesModal,.nota{display:none!important}
+  .modal{position:static;width:100%;max-height:none;border:0;box-shadow:none}
+  .corpoModal{padding:0}
+  .previa{border:0}
+}

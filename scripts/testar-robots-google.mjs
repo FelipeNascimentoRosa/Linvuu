@@ -8,8 +8,8 @@ const bin = process.env.GOOGLE_ROBOTS_BIN;
 assert(bin, 'Defina GOOGLE_ROBOTS_BIN com o caminho do executável oficial compilado.');
 // Os dois domínios: cada um com o seu robots.txt e o seu sitemap.
 const dominios = [
-  { site: 'https://linvuu.com.br', robots: 'public/robots.txt', sitemap: 'public/sitemap-brasil.xml' },
-  { site: 'https://linvuu.com', robots: 'public/robots-global.txt', sitemap: 'public/sitemap-internacional.xml' },
+  { site: 'https://linvuu.com.br', robots: 'public/robots.txt', sitemap: 'content/sitemaps/br.xml' },
+  { site: 'https://linvuu.com', robots: 'public/robots-global.txt', sitemap: 'content/sitemaps/com.xml' },
 ];
 let total = 0;
 for (const { site, robots: arqRobots, sitemap } of dominios) {
@@ -27,6 +27,10 @@ for (const { site, robots: arqRobots, sitemap } of dominios) {
     [`${site}/livro/gramatica-ru`, true],
     [`${site}/contato`, true],
     [`${site}/excluir-conta`, true],
+    [`${site}/entrar`, true],
+    [`${site}/entrar?proximo=/gramatica/fr`, true],
+    [`${site}/cadastro`, true],
+    [`${site}/cadastro?proximo=/gramatica/fr`, true],
     [`${site}/conta`, false],
     [`${site}/conta/configuracoes`, false],
     [`${site}/conta?origem=site`, false], // Google precisa ler o noindex.

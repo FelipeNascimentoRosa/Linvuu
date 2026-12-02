@@ -42,7 +42,7 @@ const lerDom = (page) => page.evaluate(() => ({
   hreflang: [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map((l) => `${l.hreflang}=${l.getAttribute('href')}`).sort().join(' '),
 }));
 
-const sitemap = global ? fs.readFileSync('public/sitemap-global.xml', 'utf8') : await (await fetch(`${base}/sitemap.xml`)).text();
+const sitemap = global ? fs.readFileSync('content/sitemaps/com.xml', 'utf8') : await (await fetch(`${base}/sitemap.xml`)).text();
 const doSitemap = [...new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname))];
 const urls = [...new Set(doSitemap.concat(extras))];
 // Em 11/11/2026 a sessão de aula saiu do sitemap (docs/DECISAO-INDEXACAO-2026-11-11.md):
