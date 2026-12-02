@@ -37,12 +37,12 @@ export const POR_QUE: Record<'pt-BR' | 'en', TextoPorQue> = {
     descricao: 'Curso de idiomas online sem firula: você estuda o necessário, com áudio em cada frase, exercícios corrigidos na hora, sessões de 30 minutos e as 2 primeiras aulas grátis.',
     gancho: 'Promessa de marketing não ensina idioma. Estudar o que você precisa, na hora em que precisa, ensina.',
     lead: 'Diferentemente de outros aplicativos e de sites que vendem só marketing, a Linvuu não tem firula: é o que você precisa para construir uma base sólida e avançar com segurança no idioma.',
-    necessarioTitulo: 'Aqui você estuda o necessário',
+    necessarioTitulo: 'Curso de idiomas online: cada coisa na hora certa',
     necessario: [
-      { id: 'imersao', titulo: 'Imersão', texto: 'Se for necessário, iremos imergir.' },
-      { id: 'gramatica', titulo: 'Gramática', texto: 'Quando for necessário, iremos estudar.' },
-      { id: 'exercicios', titulo: 'Exercícios', texto: 'Quando for necessário, iremos fazer.' },
-      { id: 'conversa', titulo: 'Conversa', texto: 'Um grupo descontraído, também.' },
+      { id: 'imersao', titulo: 'Imersão', texto: 'Textos e diálogos curtos com áudio em cada frase e tradução só quando você pedir.' },
+      { id: 'gramatica', titulo: 'Gramática', texto: 'A regra explicada em português, com tabelas, exemplos e os erros comuns de quem fala português.' },
+      { id: 'exercicios', titulo: 'Exercícios', texto: 'Prática com correção na hora e revisão espaçada para fixar o que você já viu.' },
+      { id: 'conversa', titulo: 'Conversa', texto: 'Aula ao vivo e conversa em um grupo descontraído, se você quiser.' },
     ],
     motivosRotulo: 'Motivos para estudar na Linvuu',
     motivos: [
