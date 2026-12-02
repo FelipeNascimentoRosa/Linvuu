@@ -100,7 +100,7 @@
         "tipo": "gramatica",
         "min": 9,
         "titulo": "«C» and «g»: hard before a, o, u and soft before e, i",
-        "explicacao": "STEP 1: the letters «c» and «g» each have two sounds in Italian, and the next letter decides. STEP 2: before «a», «o», «u» or a consonant, «c» is hard, like English «k»: «casa» (KAH-zah). Before «e» or «i», it is soft, like English «ch»: «cena» (CHEH-nah), «amici» (ah-MEE-chee). STEP 3: the same applies to «g». Before «a», «o», «u», it is hard, as in «go»: «gatto» (GAHT-toh). Before «e» or «i», it is soft, like English «j»: «gelato» (jeh-LAH-toh), «gente» (JEHN-teh). STEP 4: English works the same way in «cat» and «city», «go» and «gem», but Italian is more regular, so you can trust the rule every time. STEP 5: to keep the hard sound before «e» or «i», Italian writes «ch» and «gh»: «chi» (kee, who), «spaghetti» (spah-GHEHT-tee). The «h» is silent, and only tells you to keep the hard sound. STEP 6: a silent «i» can soften the sound before «a», «o» or «u»: «ciao» (chow), «giorno» (JOR-noh). The «i» is not pronounced separately: you hear «ch» + «ow», not «chee-ow».",
+        "explicacao": "STEP 1: the letters «c» and «g» each have two sounds in Italian, and the next letter decides. Before «a», «o», «u» or a consonant, «c» is hard, like English «k»: «casa» (KAH-zah). Before «e» or «i», it is soft, like English «ch»: «cena» (CHEH-nah), «amici» (ah-MEE-chee). The same applies to «g». Before «a», «o», «u», it is hard, as in «go»: «gatto» (GAHT-toh). Before «e» or «i», it is soft, like English «j»: «gelato» (jeh-LAH-toh), «gente» (JEHN-teh). STEP 2: English works the same way in «cat» and «city», «go» and «gem», but Italian is more regular, so you can trust the rule every time. To keep the hard sound before «e» or «i», Italian writes «ch» and «gh»: «chi» (kee, who), «spaghetti» (spah-GHEHT-tee). The «h» is silent, and only tells you to keep the hard sound. A silent «i» can soften the sound before «a», «o» or «u»: «ciao» (chow), «giorno» (JOR-noh). The «i» is not pronounced separately: you hear «ch» + «ow», not «chee-ow».",
         "comparacao": "English has the same hard-soft split in «cat» and «city», but it is less reliable: «gift», «get» and «girl» are hard before «i» or «e», where Italian would make them soft. In Italian the rule has no exceptions at this level. The spelling «gh» in «spaghetti» is the same as in English, which helps. The Italian «ch» in «chi» is not English «ch»: it is a «k».",
         "exemplos": [
           {
@@ -165,7 +165,7 @@
         "tipo": "gramatica",
         "min": 8,
         "titulo": "«Sc», «gn» and «gli»: three sounds with no English letter",
-        "explicacao": "STEP 1: «sc» follows the same rule as «c». Before «a», «o», «u», it is «sk»: «scuola» (SKWOH-lah). Before «e», «i», it is «sh»: «pesce» (PEH-sheh), «scena». STEP 2: to keep «sk» before «e» or «i», write «sch»: «schema». STEP 3: «gn» is a single sound, like «ny» in «canyon»: «gnocchi» (NYOHK-kee), «Spagna». STEP 4: «gli» is a single sound too, like «lli» in «million»: «figlio» (FEE-lyoh), «famiglia» (fah-MEE-lyah). STEP 5: the «g» of «gli» is not a separate sound: you do not say «gee-lee». STEP 6: the exception is a few words where «gli» is pronounced «g-l-i», such as «glicine», but you will not need them yet.",
+        "explicacao": "«sc» follows the same rule as «c». Before «a», «o», «u», it is «sk»: «scuola» (SKWOH-lah). Before «e», «i», it is «sh»: «pesce» (PEH-sheh), «scena». To keep «sk» before «e» or «i», write «sch»: «schema». «gn» is a single sound, like «ny» in «canyon»: «gnocchi» (NYOHK-kee), «Spagna». «gli» is a single sound too, like «lli» in «million»: «figlio» (FEE-lyoh), «famiglia» (fah-MEE-lyah). The «g» of «gli» is not a separate sound: you do not say «gee-lee». The exception is a few words where «gli» is pronounced «g-l-i», such as «glicine», but you will not need them yet.",
         "comparacao": "English has «sh» in «ship», but it spells it with «sh», not «sc». Italian reserves «sc» for it, so do not read «pesce» as «PESS-keh». «Gnocchi» is already on English menus, but many English speakers say it «NYOH-kee» or «NOH-kee»; the Italian word has a long «k» sound: «NYOHK-kee». And «famiglia» has no «g» sound at all.",
         "exemplos": [
           {
@@ -284,13 +284,96 @@
             "gabarito": "like «lli» in million",
             "explicacao": "Listen: fah-MEE-lyah.",
             "id": "it-001-e05"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "gelato",
+            "opcoes": [
+              "gelato",
+              "gatto",
+              "cena"
+            ],
+            "gabarito": "gelato",
+            "explicacao": "The «ge» of «gelato» is soft, like English «j»: jeh-LAH-toh. «Gatto» has the hard «g».",
+            "id": "it-001-e06"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "scuola",
+            "opcoes": [
+              "scuola",
+              "pesce",
+              "chi"
+            ],
+            "gabarito": "scuola",
+            "explicacao": "Before «u», «sc» is «sk»: SKWOH-lah. Before «e» or «i» it would be «sh», as in «pesce».",
+            "id": "it-001-e07"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How is «ch» pronounced in «chi»?",
+            "opcoes": [
+              "Like «k»",
+              "Like English «ch»",
+              "Like «sh»"
+            ],
+            "gabarito": "Like «k»",
+            "explicacao": "Before «e» and «i», the letters «ch» keep the hard sound: «chi» is «kee».",
+            "id": "it-001-e08"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which word has the soft «g», like English «j»?",
+            "opcoes": [
+              "gelato",
+              "gatto",
+              "spaghetti"
+            ],
+            "gabarito": "gelato",
+            "explicacao": "«Ge» and «gi» are soft. «Gatto» and «spaghetti» keep the hard «g».",
+            "id": "it-001-e09"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Spa___etti (keeps the hard «g» sound)",
+            "opcoes": [
+              "gh",
+              "g",
+              "gi"
+            ],
+            "gabarito": "gh",
+            "explicacao": "The silent «h» keeps «g» hard before «e» or «i»: spaghetti.",
+            "id": "it-001-e10"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Fi___o (son: it sounds like «ly»)",
+            "opcoes": [
+              "gli",
+              "gn",
+              "gi"
+            ],
+            "gabarito": "gli",
+            "explicacao": "«Gli» is a single sound, like the «lli» of «million»: figlio.",
+            "id": "it-001-e11"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "spaghetti",
+            "respostaEsperada": "spaghetti",
+            "explicacao": "Remember the silent «h» that keeps the «g» hard: spa-GHET-tee.",
+            "id": "it-001-e12"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 2,
-        "enunciado": "Say these words aloud twice: «cena, chi, gatto, gelato, scuola, pesce». For each one, say which rule you used."
+        "enunciado": "Say these words aloud twice: «cena, chi, gatto, gelato, scuola, pesce». For each one, say which rule you used.",
+        "exemplo": "cena, chi, gatto, gelato, scuola, pesce."
       },
       {
         "tipo": "revisao",

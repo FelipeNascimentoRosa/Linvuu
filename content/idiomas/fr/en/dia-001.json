@@ -226,7 +226,8 @@
           },
           {
             "errado": "Bonne nuit ! (on entering a shop in the evening)",
-            "certo": "Bonsoir !", "audio": "bonsoir",
+            "certo": "Bonsoir !",
+            "audio": "bonsoir",
             "motivo": "«Bonsoir» can be used when arriving or leaving in the evening; «au revoir» is also suitable when leaving."
           },
           {
@@ -340,6 +341,55 @@
             "gabarito": "Merci, au revoir.",
             "explicacao": "Start with «Merci,» and finish with «au revoir.» when stepping out of a French shop.",
             "id": "fr-en-001-e08"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "merci",
+            "opcoes": [
+              "merci",
+              "pardon",
+              "salut"
+            ],
+            "gabarito": "merci",
+            "explicacao": "«Merci» is thank you. «Pardon» is sorry, and «salut» is the informal hi or bye.",
+            "id": "fr-en-001-e09"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Someone says «Merci !» to you. What is the polite reply?",
+            "opcoes": [
+              "De rien.",
+              "Pardon.",
+              "Salut."
+            ],
+            "gabarito": "De rien.",
+            "explicacao": "«De rien» is the standard reply to thanks: you are welcome.",
+            "id": "fr-en-001-e10"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which expression means «please» when you ask for something in a shop?",
+            "opcoes": [
+              "s'il vous plaît",
+              "pardon",
+              "madame"
+            ],
+            "gabarito": "s'il vous plaît",
+            "explicacao": "«S'il vous plaît» is the polite «please» you add to every request.",
+            "id": "fr-en-001-e11"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Bonjour, ___ ! (to a woman you do not know)",
+            "opcoes": [
+              "madame",
+              "monsieur",
+              "merci"
+            ],
+            "gabarito": "madame",
+            "explicacao": "«Madame» is for a woman and «monsieur» for a man; both follow «bonjour» in shops.",
+            "id": "fr-en-001-e12"
           }
         ]
       },

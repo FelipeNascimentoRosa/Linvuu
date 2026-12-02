@@ -272,9 +272,160 @@
         ]
       },
       {
+        "tipo": "exercicios",
+        "min": 8,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "rue",
+            "opcoes": [
+              "rue",
+              "tu",
+              "vin"
+            ],
+            "gabarito": "rue",
+            "explicacao": "«Rue» starts with the throaty «r» and has the French «ew» vowel: rew.",
+            "id": "fr-001-e13"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "deux",
+            "opcoes": [
+              "deux",
+              "peu",
+              "bon"
+            ],
+            "gabarito": "deux",
+            "explicacao": "«Deux» has the rounded «uh» vowel (duh). «Peu» has the same vowel, but starts with «p».",
+            "id": "fr-001-e14"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "pain",
+            "opcoes": [
+              "pain",
+              "bon",
+              "vin"
+            ],
+            "gabarito": "pain",
+            "explicacao": "«Pain» ends with the nasal vowel «an», with no real «n» sound: pan.",
+            "id": "fr-001-e15"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "bon",
+            "opcoes": [
+              "bon",
+              "pain",
+              "rue"
+            ],
+            "gabarito": "bon",
+            "explicacao": "«Bon» ends with the nasal vowel «ohn», with no real «n» sound.",
+            "id": "fr-001-e16"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which word contains the French «ew» sound (lips rounded, tongue as for «ee»)?",
+            "opcoes": [
+              "rue",
+              "bon",
+              "deux"
+            ],
+            "gabarito": "rue",
+            "explicacao": "The «u» of «rue» is the French «ew». «Bon» is nasal, and «deux» has the «uh» vowel.",
+            "id": "fr-001-e17"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "How should an English speaker handle the final «n» of «bon»?",
+            "opcoes": [
+              "Let the air flow through the nose, with no real «n» sound",
+              "Close the tongue on the roof of the mouth for a clear «n»",
+              "Add a short «uh» after it"
+            ],
+            "gabarito": "Let the air flow through the nose, with no real «n» sound",
+            "explicacao": "The vowel is nasal and the «n» is not pronounced as a consonant: say «bohn», not «bon-uh».",
+            "id": "fr-001-e18"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "What happens to the «h» in «hôtel»?",
+            "opcoes": [
+              "It is silent",
+              "It is a strong puff of air, as in English «hot»",
+              "It sounds like «k»"
+            ],
+            "gabarito": "It is silent",
+            "explicacao": "The French «h» is never pronounced: «hôtel» sounds like «oh-TEHL».",
+            "id": "fr-001-e19"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which sound do «deux» and «peu» share?",
+            "opcoes": [
+              "The «eu» sound, written «uh»: say «ay» with rounded lips",
+              "The «ew» sound of «tu»",
+              "The nasal vowel of «pain»"
+            ],
+            "gabarito": "The «eu» sound, written «uh»: say «ay» with rounded lips",
+            "explicacao": "«Deux» (duh) and «peu» (puh) both use the rounded «eu» vowel.",
+            "id": "fr-001-e20"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "To make the French «u» of «tu», say «ee» and then round your ___.",
+            "opcoes": [
+              "lips",
+              "tongue",
+              "nose"
+            ],
+            "gabarito": "lips",
+            "explicacao": "The tongue stays where it is for «ee»; only the lips change, as if you were about to whistle.",
+            "id": "fr-001-e21"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "«Pain» and «vin» both end with the nasal vowel «an», as in «ant», with no ___.",
+            "opcoes": [
+              "«n» sound",
+              "vowel",
+              "stress"
+            ],
+            "gabarito": "«n» sound",
+            "explicacao": "The nasal vowel keeps the air in the nose, so no separate «n» is pronounced.",
+            "id": "fr-001-e22"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write.",
+            "audio": "merci",
+            "respostaEsperada": "merci",
+            "explicacao": "Listen for the soft «s», the «ehr» in the middle and the stress at the end: mehr-SEE.",
+            "id": "fr-001-e23"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «Un bon pain.»",
+            "opcoes": [
+              "pain.",
+              "Un",
+              "bon"
+            ],
+            "gabarito": "Un bon pain.",
+            "explicacao": "The article comes first, then the adjective «bon», and the noun «pain» closes the phrase.",
+            "id": "fr-001-e24"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
         "min": 3,
-        "enunciado": "Say five times, slowly and then faster: «Un bon pain. Deux rues. Tu as du pain.» Then repeat, like Lucas: «Bonjour, madame ! Un pain, s'il vous plaît. Merci. Au revoir !»"
+        "enunciado": "Say five times, slowly and then faster: «Un bon pain. Deux rues. Tu as du pain.» Then repeat, like Lucas: «Bonjour, madame ! Un pain, s'il vous plaît. Merci. Au revoir !»",
+        "exemplo": "Un bon pain. Deux rues. Tu as du pain. Bonjour, madame ! Un pain, s'il vous plaît. Merci. Au revoir !"
       },
       {
         "tipo": "revisao",

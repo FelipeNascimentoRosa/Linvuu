@@ -282,6 +282,159 @@
         ]
       },
       {
+        "tipo": "exercicios",
+        "min": 8,
+        "itens": [
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Je suis Hugo.",
+            "opcoes": [
+              "Je suis Hugo.",
+              "Tu es fatigué.",
+              "Nous sommes amis."
+            ],
+            "gabarito": "Je suis Hugo.",
+            "explicacao": "«Je suis» means «I am». The «e» of «je» is weak, and «suis» sounds like «swee».",
+            "id": "fr-002-e01"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Nous sommes amis.",
+            "opcoes": [
+              "Nous sommes amis.",
+              "Ils sont ici.",
+              "Vous êtes madame Martin."
+            ],
+            "gabarito": "Nous sommes amis.",
+            "explicacao": "«Nous sommes» means «we are»: «sommes» sounds like «som».",
+            "id": "fr-002-e02"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Ils sont ici.",
+            "opcoes": [
+              "Ils sont ici.",
+              "Elle est contente.",
+              "Je suis Hugo."
+            ],
+            "gabarito": "Ils sont ici.",
+            "explicacao": "«Ils sont» means «they are»: «sont» sounds like «sohn».",
+            "id": "fr-002-e03"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which form of «être» goes with «tu»?",
+            "opcoes": [
+              "es",
+              "suis",
+              "êtes"
+            ],
+            "gabarito": "es",
+            "explicacao": "«Tu es» («tew eh»): the form «es» belongs to «tu». «Êtes» goes with «vous».",
+            "id": "fr-002-e04"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which sentence includes the subject that French requires?",
+            "opcoes": [
+              "Je suis brésilien.",
+              "Suis brésilien.",
+              "Brésilien suis."
+            ],
+            "gabarito": "Je suis brésilien.",
+            "explicacao": "As in English, French needs the subject word: you cannot drop «je».",
+            "id": "fr-002-e05"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which form of «être» goes with «on» (we, in everyday speech)?",
+            "opcoes": [
+              "est",
+              "sommes",
+              "sont"
+            ],
+            "gabarito": "est",
+            "explicacao": "«On» takes the same form as «il»: «on est contents».",
+            "id": "fr-002-e06"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "When do you use «vous» with just one person?",
+            "opcoes": [
+              "With a stranger, a teacher or a boss",
+              "Only with close friends",
+              "Only with children"
+            ],
+            "gabarito": "With a stranger, a teacher or a boss",
+            "explicacao": "«Vous» is the formal «you». «Tu» is for friends, family and children.",
+            "id": "fr-002-e07"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Je ___ content. (I am happy)",
+            "opcoes": [
+              "suis",
+              "es",
+              "est"
+            ],
+            "gabarito": "suis",
+            "explicacao": "«Je» always takes «suis».",
+            "id": "fr-002-e08"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Vous ___ madame Martin. (you are)",
+            "opcoes": [
+              "êtes",
+              "es",
+              "sont"
+            ],
+            "gabarito": "êtes",
+            "explicacao": "«Vous» takes «êtes» (zeht).",
+            "id": "fr-002-e09"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Elle ___ ici. (she is here)",
+            "opcoes": [
+              "est",
+              "es",
+              "suis"
+            ],
+            "gabarito": "est",
+            "explicacao": "«Elle», «il» and «on» all take «est».",
+            "id": "fr-002-e10"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «We are friends.»",
+            "opcoes": [
+              "Nous",
+              "sommes",
+              "amis."
+            ],
+            "gabarito": "Nous sommes amis.",
+            "explicacao": "Subject first, then the verb «sommes», then the complement «amis».",
+            "id": "fr-002-e11"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Hugo asks «Tu es française ?» Emma is Brazilian. What does she answer?",
+            "opcoes": [
+              "Non, je suis brésilienne !",
+              "Non, tu es brésilienne !",
+              "Non, il est brésilien !"
+            ],
+            "gabarito": "Non, je suis brésilienne !",
+            "explicacao": "Emma talks about herself, so she uses «je suis». In the dialogue she says exactly this.",
+            "id": "fr-002-e12"
+          }
+        ]
+      },
+      {
         "tipo": "producao",
         "min": 4,
         "enunciado": "Introduce yourself aloud: «Bonjour ! Je suis…» (your name). Then say how you are («Je suis… » with «content» or «fatigué»). Finally, introduce yourself and a friend: «Nous sommes…»",

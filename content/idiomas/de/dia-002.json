@@ -313,13 +313,51 @@
             "gabarito": "Z",
             "explicacao": "O som «ts» se escreve com «z». O «s» soaria «z» antes de vogal e o «c» sozinho soaria «k».",
             "id": "de-001-e18"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Sonne",
+            "opcoes": [
+              "Sonne",
+              "Zeit",
+              "Straße"
+            ],
+            "gabarito": "Sonne",
+            "explicacao": "«Sonne» começa com o «s» sonoro, que soa como «z»: «zó-ne».",
+            "id": "de-001-e18b"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual palavra alemã começa com o som «f»?",
+            "opcoes": [
+              "Vater",
+              "Wasser",
+              "Zeit"
+            ],
+            "gabarito": "Vater",
+            "explicacao": "O «v» alemão soa como «f» na maioria das palavras: «Vater» é «fá-ter». É o «w» que soa como «v».",
+            "id": "de-001-e18c"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Stra___e (rua; um «s» longo)",
+            "opcoes": [
+              "ß",
+              "z",
+              "h"
+            ],
+            "gabarito": "ß",
+            "explicacao": "O som é um «s» longo, escrito com «ß» (Eszett): «Straße».",
+            "id": "de-001-e18d"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 4,
-        "enunciado": "Leia as 10 palavras em voz alta: «Haus, Jahr, rot, Sonne, Vater, Wasser, Zeit, Straße, gut, Hand». Cuidado com o «h» aspirado, o «w» (v) e o «z» (ts). Depois escolha três palavras e diga uma de cada vez, bem devagar, separando o som inicial: «v… vásser»."
+        "enunciado": "Leia as 10 palavras em voz alta: «Haus, Jahr, rot, Sonne, Vater, Wasser, Zeit, Straße, gut, Hand». Cuidado com o «h» aspirado, o «w» (v) e o «z» (ts). Depois escolha três palavras e diga uma de cada vez, bem devagar, separando o som inicial: «v… vásser».",
+        "exemplo": "Haus, Jahr, rot, Sonne, Vater, Wasser, Zeit, Straße, gut, Hand."
       },
       {
         "tipo": "revisao",

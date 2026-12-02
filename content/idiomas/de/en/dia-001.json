@@ -353,13 +353,51 @@
             "gabarito": "ü",
             "explicacao": "To get the «oo» sound with the tongue in the «ee» position, the right letter is «ü». With a plain «u» the word would sound like «tour».",
             "id": "de-001-e09"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and choose.",
+            "audio": "Name",
+            "opcoes": [
+              "Name",
+              "Mama",
+              "Papa"
+            ],
+            "gabarito": "Name",
+            "explicacao": "«Name» starts with «n» and ends with a clear «e» that is not swallowed: NAH-meh.",
+            "id": "de-001-e09b"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Which German word means «cinema»?",
+            "opcoes": [
+              "Kino",
+              "Film",
+              "Lampe"
+            ],
+            "gabarito": "Kino",
+            "explicacao": "«Kino» is the cinema. «Film» is a movie, and «Lampe» is a lamp.",
+            "id": "de-001-e09c"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "___l (oil; lips as for «o», tongue saying «e»)",
+            "opcoes": [
+              "Ö",
+              "O",
+              "E"
+            ],
+            "gabarito": "Ö",
+            "explicacao": "The «ö» is an «e» said with rounded lips, as if you were about to say «o»: «Öl».",
+            "id": "de-001-e09d"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 4,
-        "enunciado": "Say out loud: «Papa, Mama, Tee, Taxi, Film, Kino, Lampe, Name». Repeat each word twice: first slowly, then at normal speed. Practise «ü» and «ö»: lips for «oo» (or «oh») and the tongue saying «ee» (or «ay»). If you can, record yourself and compare with the audio."
+        "enunciado": "Say out loud: «Papa, Mama, Tee, Taxi, Film, Kino, Lampe, Name». Repeat each word twice: first slowly, then at normal speed. Practise «ü» and «ö»: lips for «oo» (or «oh») and the tongue saying «ee» (or «ay»). If you can, record yourself and compare with the audio.",
+        "exemplo": "Papa, Mama, Tee, Taxi, Film, Kino, Lampe, Name."
       }
     ]
   },

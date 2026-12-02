@@ -23,7 +23,7 @@
         "tipo": "gramatica",
         "min": 6,
         "titulo": "Vogais longas, curtas e em pares",
-        "explicacao": "Algumas letras juntas formam um som próprio. A regra vale sempre. PASSO 1: ouça «Tal» e depois «Ball». Em «Tal» a vogal «a» é longa, como se você esticasse: «taal». Em «Ball» ela é curta. PASSO 2: depois de uma vogal, uma só consoante costuma deixar a vogal longa, como em «Name». Duas consoantes iguais deixam a vogal curta, como em «Kette». PASSO 3: duas vogais juntas formam um som novo. O par «ei» soa «ai», e «Eis» lê-se «ais». PASSO 4: o par «ie» é um «i» longo, e «Bier» lê-se «bir». PASSO 5: os pares «eu» e «äu» soam «ói», e «Euro» lê-se «ói-ro». PASSO 6: o par «au» soa «au», como em português, e «Haus» lê-se «haus». Cuidado para não confundir: «ei» soa «ai», mas «ie» soa «i».",
+        "explicacao": "Algumas letras juntas formam um som próprio. A regra vale sempre. PASSO 1: ouça «Tal» e depois «Ball». Em «Tal» a vogal «a» é longa, como se você esticasse: «taal». Em «Ball» ela é curta. Depois de uma vogal, uma só consoante costuma deixar a vogal longa, como em «Name». Duas consoantes iguais deixam a vogal curta, como em «Kette». Duas vogais juntas formam um som novo. O par «ei» soa «ai», e «Eis» lê-se «ais». O par «ie» é um «i» longo, e «Bier» lê-se «bir». Os pares «eu» e «äu» soam «ói», e «Euro» lê-se «ói-ro». O par «au» soa «au», como em português, e «Haus» lê-se «haus». Cuidado para não confundir: «ei» soa «ai», mas «ie» soa «i».",
         "comparacao": "em português o «ei» soa «êi», como em «lei». No alemão o «ei» soa «ai», como em «pai». O par «ie» não existe em português: é um «i» comprido.",
         "exemplos": [
           {
@@ -114,7 +114,7 @@
         "tipo": "gramatica",
         "min": 6,
         "titulo": "Combinações de consoantes",
-        "explicacao": "PASSO 1: o grupo «sch» soa «x», como em «xícara». A palavra «Schule» lê-se «xúle». PASSO 2: no começo de uma palavra, «sp» e «st» soam «xp» e «xt». «Sport» lê-se «xport» e «Stein» lê-se «xtain». PASSO 3: o grupo «ch» tem dois sons. Depois de «e», «i», «ä», «ö», «ü», «l», «n» e «r», ele é suave: um sopro de ar bem fraco, como um «x» sussurrado. «Ich» lê-se «iç». PASSO 4: depois de «a», «o», «u» e do par «au», o «ch» é áspero: sai do fundo da garganta, como o «rr» carioca de «carro». «Buch» lê-se «burr». PASSO 5: o grupo «tsch» soa «tch», como em «tchau». «Deutsch» lê-se «dóitx». PASSO 6: o grupo «pf» junta o «p» e o «f» numa só emissão: «Apfel». O grupo «qu» soa «kv»: «Quelle». O grupo «ck» soa «k» curto: «Jacke». O grupo «ng» é nasal, sem «g» solto no fim: «singen».",
+        "explicacao": "O grupo «sch» soa «x», como em «xícara». A palavra «Schule» lê-se «xúle». No começo de uma palavra, «sp» e «st» soam «xp» e «xt». «Sport» lê-se «xport» e «Stein» lê-se «xtain». O grupo «ch» tem dois sons. Depois de «e», «i», «ä», «ö», «ü», «l», «n» e «r», ele é suave: um sopro de ar bem fraco, como um «x» sussurrado. «Ich» lê-se «iç». Depois de «a», «o», «u» e do par «au», o «ch» é áspero: sai do fundo da garganta, como o «rr» carioca de «carro». «Buch» lê-se «burr». O grupo «tsch» soa «tch», como em «tchau». «Deutsch» lê-se «dóitx». O grupo «pf» junta o «p» e o «f» numa só emissão: «Apfel». O grupo «qu» soa «kv»: «Quelle». O grupo «ck» soa «k» curto: «Jacke». O grupo «ng» é nasal, sem «g» solto no fim: «singen».",
         "comparacao": "em português o «ch» soa «x», como em «chá». No alemão o «ch» é outro som, suave ou áspero, e quem faz o som de «x» é o grupo «sch».",
         "exemplos": [
           {
@@ -420,7 +420,8 @@
       {
         "tipo": "producao",
         "min": 3,
-        "enunciado": "Leia em voz alta: «ich, Schule, Sport, Eis, Bier, Wein, Euro, Buch, Deutsch, Apfel». Depois diga duas vezes, bem devagar, as palavras com o «ch»: primeiro o «ch» suave de «ich» e depois o «ch» áspero de «Buch»."
+        "enunciado": "Leia em voz alta: «ich, Schule, Sport, Eis, Bier, Wein, Euro, Buch, Deutsch, Apfel». Depois diga duas vezes, bem devagar, as palavras com o «ch»: primeiro o «ch» suave de «ich» e depois o «ch» áspero de «Buch».",
+        "exemplo": "ich, Schule, Sport, Eis, Bier, Wein, Euro, Buch, Deutsch, Apfel."
       },
       {
         "tipo": "revisao",

@@ -352,13 +352,51 @@
             "gabarito": "ü",
             "explicacao": "Para ter o som de «u» com a língua de «i», a letra certa é «ü». Com «u» simples a palavra soaria «tur».",
             "id": "de-001-e09"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escolha.",
+            "audio": "Name",
+            "opcoes": [
+              "Name",
+              "Mama",
+              "Papa"
+            ],
+            "gabarito": "Name",
+            "explicacao": "«Name» começa com «n» e termina com o «e» pronunciado, sem engolir a vogal: «ná-me».",
+            "id": "de-001-e09b"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual palavra alemã significa «cinema»?",
+            "opcoes": [
+              "Kino",
+              "Film",
+              "Lampe"
+            ],
+            "gabarito": "Kino",
+            "explicacao": "«Kino» é cinema. «Film» é filme, e «Lampe» é lâmpada.",
+            "id": "de-001-e09c"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "___l (óleo; lábios de «o» e língua dizendo «e»)",
+            "opcoes": [
+              "Ö",
+              "O",
+              "E"
+            ],
+            "gabarito": "Ö",
+            "explicacao": "O «ö» é um «e» dito com os lábios arredondados, como para dizer «o»: «Öl».",
+            "id": "de-001-e09d"
           }
         ]
       },
       {
         "tipo": "producao",
         "min": 4,
-        "enunciado": "Diga em voz alta: «Papa, Mama, Tee, Taxi, Film, Kino, Lampe, Name». Repita cada palavra duas vezes: primeiro devagar, depois no ritmo normal. Treine o «ü» e o «ö»: lábios em «u» (ou «o») e a língua dizendo «i» (ou «e»). Se puder, grave-se e compare com o áudio."
+        "enunciado": "Diga em voz alta: «Papa, Mama, Tee, Taxi, Film, Kino, Lampe, Name». Repita cada palavra duas vezes: primeiro devagar, depois no ritmo normal. Treine o «ü» e o «ö»: lábios em «u» (ou «o») e a língua dizendo «i» (ou «e»). Se puder, grave-se e compare com o áudio.",
+        "exemplo": "Papa, Mama, Tee, Taxi, Film, Kino, Lampe, Name."
       }
     ]
   },
