@@ -46,6 +46,7 @@
     "testar:revisao": "node --import tsx scripts/testar-fsrs-dominio.ts && node --import tsx scripts/testar-registro-bloco.ts && node --import tsx scripts/testar-revisao-web.ts && node scripts/testar-isolamento-revisao.mjs",
     "testar:aula-ciclos": "node --import tsx scripts/testar-roteiro-aula.ts && node scripts/auditar-audio-aula1.mjs",
     "testar:aula-ciclos:e2e": "node scripts/testar-aula-ciclos-e2e.mjs",
+    "testar:compor-aulas": "node scripts/testar-compor-aulas.mjs",
     "testar:revisao:rota": "npx --yes firebase-tools@15.34.1 emulators:exec --only firestore,auth --project demo-linvuu-revisao \"node --import tsx scripts/testar-revisao-rota.ts\"",
     "testar:newsletter:rota": "npx --yes firebase-tools@15.34.1 emulators:exec --only firestore --project demo-linvuu-newsletter \"node --import tsx scripts/testar-newsletter-rota.ts\"",
     "midia:carrossel": "node scripts/midia/gerar-carrossel.mjs",
