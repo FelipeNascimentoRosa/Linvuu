@@ -8,6 +8,7 @@ import { LOCALE, LOCALES, useT } from '../i18n';
 import { gratis } from '../config/planos';
 import { PerguntasCurso } from '../components/PerguntasCurso';
 import { CartaoRevisaoSite } from '../components/CartaoRevisaoSite';
+import { CertificadoNivel } from '../components/CertificadoNivel';
 import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
 import { pontoDeRetomada, useDiasFeitos } from '../lib/retomar';
 import NaoEncontrada from './NaoEncontrada';
@@ -205,6 +206,7 @@ export default function Curso() {
           </ol>
         </details>
       ))}
+      <CertificadoNivel cursoId={curso.id} idiomaNome={curso.nome} grupos={grupos} feitos={feitos} />
     </div>
   );
 }
