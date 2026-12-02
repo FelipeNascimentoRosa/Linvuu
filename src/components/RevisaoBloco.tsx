@@ -28,12 +28,15 @@ export function RevisaoBloco({ idioma, itens, inicial, modo, espacado, revisaoEm
   const [falhou, setFalhou] = useState(false);
   const [feito, setFeito] = useState<{ nota: Nota; rotulo: string } | null>(null);
   const [aviso, setAviso] = useState('');
+  const [mostrada, setMostrada] = useState('');
   const regiao = useRef<HTMLElement>(null), titulo = useRef<HTMLHeadingElement>(null), pergunta = useRef<HTMLParagraphElement>(null), concluido = useRef(false), seguirBtn = useRef<HTMLButtonElement>(null);
   const agora = useMemo(() => Date.now(), []);
   const atual = v.fila[v.indice], ex = itens[atual];
   const pend = pendentesRevisao(v), certas = v.origem.length - pend.length;
   const opcoes = !!ex.opcoes && ex.gabarito !== undefined && ex.tipo !== 'sentence-ordering';
-  const pode = ex.tipo === 'sentence-ordering' ? v.ordem.length > 0 : opcoes ? v.escolha !== null : v.texto.trim().length > 0;
+  // Fala e vocabulário (repeat/producao): sem resposta digitada; o aluno confere a resposta-modelo e se autoavalia.
+  const fala = ex.tipo === 'repeat' || ex.tipo === 'producao';
+  const pode = fala ? false : ex.tipo === 'sentence-ordering' ? v.ordem.length > 0 : opcoes ? v.escolha !== null : v.texto.trim().length > 0;
   const acertouDePrimeira = v.rodada === 1 && pend.length === 0;
   const liberadas = notasPermitidas(acertouDePrimeira);
   const previsoes = useMemo(() => (modo === 'espacado' ? previsoesDaVolta(espacado, revisaoEm, agora) : null), [modo, espacado, revisaoEm, agora]);
@@ -46,6 +49,13 @@ export function RevisaoBloco({ idioma, itens, inicial, modo, espacado, revisaoEm
     const ok = corrigirResposta(ex, { escolha: v.escolha, ordem: v.ordem, texto: v.texto });
     editar({ resultado: ok ? 'ok' : 'erro', respostas: { ...v.respostas, [atual]: ok } });
     setAviso(ok ? R.correta : `${R.incorreta}. ${R.resposta} ${ex.gabarito ?? ex.respostaEsperada ?? ''}`);
+  };
+  const chaveItem = `${v.rodada}:${v.indice}`;
+  const modeloVisivel = mostrada === chaveItem;
+  const avaliarFala = (ok: boolean) => {
+    if (v.resultado !== null) return;
+    editar({ resultado: ok ? 'ok' : 'erro', respostas: { ...v.respostas, [atual]: ok } });
+    setAviso(ok ? R.correta : `${R.incorreta}. ${R.voltaDepois}`);
   };
   const seguir = () => { parar(); setAviso(''); mudar(avancarRevisao(v)); };
   const escolher = (nota: Nota) => {
@@ -89,8 +99,20 @@ export function RevisaoBloco({ idioma, itens, inicial, modo, espacado, revisaoEm
           <div className="ex-barra" role="progressbar" aria-label={`${R.questao} ${v.indice + 1} ${R.de} ${v.fila.length}`} aria-valuemin={0} aria-valuemax={v.fila.length} aria-valuenow={v.indice + (v.resultado ? 1 : 0)}>
             <span style={{ width: `${(100 * (v.indice + (v.resultado ? 1 : 0))) / v.fila.length}%` }} />
           </div>
-          <p className="ex-enunciado" id="revisao-pergunta" ref={pergunta} tabIndex={-1}>{ex.enunciado}</p>
+          <p className="ex-enunciado" id="revisao-pergunta" ref={pergunta} tabIndex={-1} lang={ex.id.startsWith('vocab-') ? lingua : undefined}>{ex.enunciado}</p>
           {ex.audio && <div className="ex-audio"><button type="button" className="btn btn-ghost" aria-label={`${R.ouvir}: ${ex.audio}`} onClick={() => void falar(ex.audio!, idioma)}>{R.ouvir}</button><small>{R.repetirAudio}</small></div>}
+          {fala && (
+            <div className="ex-fala">
+              {v.resultado === null && !modeloVisivel && <button type="button" className="btn btn-ghost" aria-expanded={false} aria-controls="revisao-modelo" onClick={() => setMostrada(chaveItem)}>{R.mostrarModelo}</button>}
+              <div id="revisao-modelo" role="status" aria-live="polite">{(modeloVisivel || v.resultado !== null) && <p className="ex-feedback livre"><span>{R.modelo}</span> <strong lang={ex.id.startsWith('vocab-') ? undefined : lingua}>{ex.respostaEsperada}</strong>{ex.explicacao && <small> {ex.explicacao}</small>}</p>}</div>
+              {modeloVisivel && v.resultado === null && (
+                <div className="ex-autoavaliar" role="group" aria-label={R.comoFoi}>
+                  <button type="button" className="btn btn-primary" onClick={() => avaliarFala(true)}>{R.acertei}</button>
+                  <button type="button" className="btn btn-ghost" onClick={() => avaliarFala(false)}>{R.precisoRevisar}</button>
+                </div>
+              )}
+            </div>
+          )}
           {opcoes && (
             <div className="ex-opcoes" role="radiogroup" aria-labelledby="revisao-pergunta" onKeyDown={(e) => {
               if (v.resultado || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
@@ -115,13 +137,13 @@ export function RevisaoBloco({ idioma, itens, inicial, modo, espacado, revisaoEm
               </div>
             </>
           )}
-          {!opcoes && ex.tipo !== 'sentence-ordering' && (
+          {!fala && !opcoes && ex.tipo !== 'sentence-ordering' && (
             <input className="ex-texto" aria-labelledby="revisao-pergunta" lang={lingua} maxLength={8000} autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder={R.escreva} value={v.texto} disabled={v.resultado !== null}
               onChange={(e) => editar({ texto: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && pode && !v.resultado) { e.preventDefault(); verificar(); } }} />
           )}
           <div className="ex-acoes ex-acoes-fixas">
             {v.resultado === null
-              ? <button type="button" className="btn btn-primary" disabled={!pode} onClick={verificar}>{R.confirmar}</button>
+              ? (fala ? null : <button type="button" className="btn btn-primary" disabled={!pode} onClick={verificar}>{R.confirmar}</button>)
               : <button type="button" ref={seguirBtn} className="btn btn-primary" onClick={seguir}>{v.indice === v.fila.length - 1 ? R.terminar : R.seguir}</button>}
           </div>
           <div role="status" aria-live="polite" className={v.resultado ? `ex-feedback ${v.resultado}` : 'sr-only'}>

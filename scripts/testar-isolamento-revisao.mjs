@@ -4,8 +4,9 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const RAIZ = resolve(new URL('..', import.meta.url).pathname);
+const RAIZ = resolve(fileURLToPath(new URL('..', import.meta.url))); // fileURLToPath: no Windows, `.pathname` vira "/C:/…" e quebra o resolve
 const arquivos = (dir, acc = []) => {
   for (const n of readdirSync(dir)) {
     const p = join(dir, n);
@@ -17,7 +18,7 @@ const importsDe = (p) => {
   const t = readFileSync(p, 'utf8');
   return [...t.matchAll(/(?:import|export)\s+(?:type\s+)?(?:[^'";]*?\s+from\s+)?['"]([^'"]+)['"]/g)].map((m) => m[1]);
 };
-const alvo = (de, spec) => (spec.startsWith('.') ? relative(RAIZ, resolve(dirname(de), spec)) : spec);
+const alvo = (de, spec) => (spec.startsWith('.') ? relative(RAIZ, resolve(dirname(de), spec)).replaceAll('\\', '/') : spec); // barras normais: no Windows `relative` devolve barra invertida
 const falhas = [];
 const falha = (m) => falhas.push(m);
 
