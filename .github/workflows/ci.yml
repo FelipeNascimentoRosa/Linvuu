@@ -114,6 +114,8 @@ jobs:
         run: node --import tsx scripts/testar-seo-publico.ts
       - name: Validar dados estruturados e FAQ no HTML servido nos dois domínios
         run: node --import tsx scripts/testar-aeo-http.ts
+      - name: Validar GEO fundacional (bots de IA, llms.txt por domínio e consenso de preços)
+        run: node --import tsx scripts/testar-geo-consenso.ts
       - name: Verificar todas as sessoes e idiomas, canonical e destinos publicos
         run: |
           node --import tsx scripts/testar-inventario-seo.ts
