@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CURSOS_ATIVOS as CURSOS, cursoComExplicacaoNoSite } from '../lib/content';
-import { CursoCard, LivroDoCurso } from '../components/CursoCard';
+import { CursoCard } from '../components/CursoCard';
 import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
 import { usePageTitle } from '../lib/usePageTitle';
 import { LOCALE, useT } from '../i18n';
@@ -44,7 +44,6 @@ export default function Cursos() {
         ? <div className="curso-grid">{lista.map((c) => (
           <div className="catalogo-idioma" key={c.id}>
             <CursoCard curso={c} nivel={2} catalogoRascunho />
-            <LivroDoCurso curso={c} />
           </div>
         ))}</div>
         : <p className="vazio">{t.cursosPagina.vazio(q)} <button type="button" className="link" onClick={() => setParams({}, { replace: true })}>{t.cursosPagina.limpar}</button>.</p>}

@@ -1,274 +1,221 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { HomeCourseLink } from './HomeCourseLink';
 import { LOCALE } from '../i18n';
 import { falar } from '../lib/audio';
 import { analytics } from '../lib/analytics';
 
-type ExemploBrochura = {
+type ExemploMetodo = {
+  id: string;
+  nome: string;
   lang: string;
-  imersaoFrase: string;
-  imersaoNota: string;
-  repeticaoNota: string;
-  gramaticaRegra: string;
+  frase: string;
+  traducao: string;
+  regra: string;
 };
 
-const EXEMPLOS_BR: Record<string, ExemploBrochura> = {
-  en: {
+const EXEMPLOS_BR: readonly ExemploMetodo[] = [
+  {
+    id: 'en',
+    nome: 'Inglês',
     lang: 'en',
-    imersaoFrase: 'Do you want coffee or tea?',
-    imersaoNota: 'Áudio nítido em cada frase para treinar vogais curtas e longas antes da fala rápida.',
-    repeticaoNota: 'O FSRS agenda revisões só do que você errou, no momento exato antes de esquecer — zero vidas perdidas.',
-    gramaticaRegra: 'Em inglês, perguntas no presente não mudam só a entonação: o auxiliar «Do» abre a frase antes do sujeito.',
+    frase: 'Do you want coffee or tea?',
+    traducao: 'Você quer café ou chá?',
+    regra: 'Em inglês, perguntas no presente não mudam só a entonação: o auxiliar «Do» abre a frase antes do sujeito.',
   },
-  es: {
+  {
+    id: 'es',
+    nome: 'Espanhol',
     lang: 'es',
-    imersaoFrase: 'Me gusta mucho este café.',
-    imersaoNota: 'Áudio claro para distinguir «j», «ll/y» e o ritmo real do espanhol sem pressa artificial.',
-    repeticaoNota: 'A revisão espaçada devolve apenas os falsos amigos e estruturas que ainda falham na sua memória.',
-    gramaticaRegra: 'Em espanhol, quem provoca o gosto vai como sujeito no fim («me gusta» = agrada a mim), nunca «yo gusto».',
+    frase: 'Me gusta mucho este café.',
+    traducao: 'Eu gosto muito deste café.',
+    regra: 'Em espanhol, quem provoca o gosto vai como sujeito no fim («me gusta» = agrada a mim), nunca «yo gusto».',
   },
-  de: {
+  {
+    id: 'de',
+    nome: 'Alemão',
     lang: 'de',
-    imersaoFrase: 'Heute trinke ich Kaffee.',
-    imersaoNota: 'Pronúncia de cada exemplo para treinar «ei/ie», tremas e consoantes fortes sem adivinhar.',
-    repeticaoNota: 'Sem reiniciar fases: cada erro gera revisão programada pela curva real de esquecimento (FSRS).',
-    gramaticaRegra: 'Na frase principal em alemão, o verbo conjugado fica sempre na 2ª posição — se o tempo vem antes, o verbo cola nele.',
+    frase: 'Heute trinke ich Kaffee.',
+    traducao: 'Hoje eu tomo café.',
+    regra: 'Na frase principal em alemão, o verbo conjugado fica sempre na 2ª posição — se o tempo vem antes, o verbo cola nele.',
   },
-  fr: {
+  {
+    id: 'fr',
+    nome: 'Francês',
     lang: 'fr',
-    imersaoFrase: 'Je voudrais un café, s’il vous plaît.',
-    imersaoNota: 'Ouça o ritmo natural para perceber consoantes finais mudas e ligações sonoras reais.',
-    repeticaoNota: 'O treino retorna somente nos sons e formas em que o ouvido brasileiro costuma hesitar.',
-    gramaticaRegra: 'No francês, «s», «t», «d» e «x» finais somem na fala; o acento em «café» mantém a vogal aberta.',
+    frase: 'Je voudrais un café, s’il vous plaît.',
+    traducao: 'Eu gostaria de um café, por favor.',
+    regra: 'No francês, «s», «t», «d» e «x» finais somem na fala; o acento em «café» mantém a vogal aberta.',
   },
-  it: {
+  {
+    id: 'it',
+    nome: 'Italiano',
     lang: 'it',
-    imersaoFrase: 'Vorrei due caffè, per favore.',
-    imersaoNota: 'Áudio em velocidade didática para distinguir duplas consoantes e sílabas tônicas reais.',
-    repeticaoNota: 'Sem pontos artificiais: o sistema fixa cada padrão gramatical na memória de longo prazo.',
-    gramaticaRegra: 'Em italiano, «c» e «g» soam suaves antes de «e/i» («ciao»); entra um «h» para manter o som duro («spaghetti»).',
+    frase: 'Vorrei due caffè, per favore.',
+    traducao: 'Eu gostaria de dois cafés, por favor.',
+    regra: 'Em italiano, «c» e «g» soam suaves antes de «e/i» («ciao»); entra um «h» para manter o som duro («spaghetti»).',
   },
-  ru: {
+  {
+    id: 'ru',
+    nome: 'Russo',
     lang: 'ru',
-    imersaoFrase: 'Мне, пожалуйста, один кофе.',
-    imersaoNota: 'Cirílico ligado direto ao som de cada frase, sem decorar letras isoladas no escuro.',
-    repeticaoNota: 'Cada terminação de caso volta no intervalo certo do FSRS até sair sem esforço.',
-    gramaticaRegra: 'O russo dispensa verbos extras no pedido: a forma do pronome («мне», a mim) já carrega o sentido.',
+    frase: 'Мне, пожалуйста, один кофе.',
+    traducao: 'Para mim, por favor, um café.',
+    regra: 'O russo dispensa verbos extras no pedido: a forma do pronome («мне», a mim) já carrega o sentido.',
   },
-};
+];
 
-const EXEMPLOS_EN: Record<string, ExemploBrochura> = {
-  br: {
+const EXEMPLOS_EN: readonly ExemploMetodo[] = [
+  {
+    id: 'br',
+    nome: 'Brazilian Portuguese',
     lang: 'pt-BR',
-    imersaoFrase: 'Oi, tudo bem? Um café, por favor.',
-    imersaoNota: 'Natural Brazilian rhythm and nasal cues («ão», «ém») on every sentence from lesson 1.',
-    repeticaoNota: 'FSRS schedules only the patterns you missed right before recall fades — zero hearts or streaks.',
-    gramaticaRegra: 'Spoken Brazil keeps «estou/tô» clean and favors «para mim» with clear word order instead of stiff European forms.',
+    frase: 'Oi, tudo bem? Um café, por favor.',
+    traducao: 'Hi, how are you? A coffee, please.',
+    regra: 'Spoken Brazilian Portuguese keeps «tô/estou» natural and uses clear word order with nasal vowel cues from day 1.',
   },
-  es: {
+  {
+    id: 'es',
+    nome: 'Spanish',
     lang: 'es',
-    imersaoFrase: 'Me gusta mucho este café.',
-    imersaoNota: 'Clear audio on every phrase so you hear Spanish phrasing cleanly instead of guessing clips.',
-    repeticaoNota: 'Spaced repetition brings back «ser/estar» and tricky endings only when memory weakens.',
-    gramaticaRegra: 'Spanish flips «gustar» around the thing liked: «me gusta» literally means “it pleases me”, never «yo gusto».',
+    frase: 'Me gusta mucho este café.',
+    traducao: 'I really like this coffee.',
+    regra: 'Spanish flips «gustar» around the thing liked: «me gusta» literally means “it pleases me”, never «yo gusto».',
   },
-  de: {
+  {
+    id: 'de',
+    nome: 'German',
     lang: 'de',
-    imersaoFrase: 'Heute trinke ich Kaffee.',
-    imersaoNota: 'Sentence-level audio highlights vowel length, umlauts, and stress right alongside text.',
-    repeticaoNota: 'FSRS targets weak word-order habits automatically without forcing mindless daily streaks.',
-    gramaticaRegra: 'In German main clauses, the conjugated verb stays locked in position 2 when time or place opens the sentence.',
+    frase: 'Heute trinke ich Kaffee.',
+    traducao: 'Today I drink coffee.',
+    regra: 'In German main clauses, the conjugated verb stays locked in position 2 when time or place opens the sentence.',
   },
-  fr: {
+  {
+    id: 'fr',
+    nome: 'French',
     lang: 'fr',
-    imersaoFrase: 'Je voudrais un café, s’il vous plaît.',
-    imersaoNota: 'Hear how spoken French drops silent endings and links words smoothly in natural speech.',
-    repeticaoNota: 'Reviews focus strictly on sound and agreement traps you actually missed.',
-    gramaticaRegra: 'French usually drops final «s» and «t» unless linked; stressed final vowels anchor the phrase rhythm.',
+    frase: 'Je voudrais un café, s’il vous plaît.',
+    traducao: 'I would like a coffee, please.',
+    regra: 'French usually drops final «s» and «t» unless linked; stressed final vowels anchor the phrase rhythm.',
   },
-  ru: {
+  {
+    id: 'ru',
+    nome: 'Russian',
     lang: 'ru',
-    imersaoFrase: 'Мне, пожалуйста, один кофе.',
-    imersaoNota: 'Cyrillic reading paired directly with steady spoken audio from your very first session.',
-    repeticaoNota: 'Case endings return via FSRS only at the optimal recall boundary.',
-    gramaticaRegra: 'Russian encodes “to me” directly in case endings («мне»), keeping everyday polite requests concise.',
+    frase: 'Мне, пожалуйста, один кофе.',
+    traducao: 'One coffee for me, please.',
+    regra: 'Russian encodes “to me” directly in case endings («мне»), keeping everyday polite requests concise.',
   },
-};
+];
 
-const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-
-export function ComparadorFraseViva({ idioma }: { idioma: string }) {
+export function ComparadorFraseViva({
+  idioma,
+  onEscolherIdioma,
+}: {
+  idioma: string;
+  onEscolherIdioma: (id: string) => void;
+}) {
   const ehCom = LOCALE.codigo !== 'pt-BR';
-  const mapa = ehCom ? EXEMPLOS_EN : EXEMPLOS_BR;
-  const ex = mapa[idioma] ?? (ehCom ? EXEMPLOS_EN.br : EXEMPLOS_BR.en);
-
-  const trackRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const [etapa, setEtapa] = useState<0 | 1 | 2>(0);
+  const lista = ehCom ? EXEMPLOS_EN : EXEMPLOS_BR;
+  const ex = lista.find((item) => item.id === idioma) ?? lista[0];
   const [ouvindo, setOuvindo] = useState(false);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    const stage = stageRef.current;
-    if (!track || !stage || typeof window === 'undefined') return;
-
-    const reduzir = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const aplicarVars = (p: number) => {
-      const n = clamp01(p);
-      const t = 1 - easeInOut(clamp01(n / 0.34));
-      const pA = easeInOut(clamp01((n - 0.04) / 0.36));
-      const pC = easeInOut(clamp01((n - 0.44) / 0.38));
-      const aDeg = (1 - pA) * 58;
-      const cDeg = -(1 - pC) * 58;
-      const sA = (Math.sin(Math.PI * pA) * 0.28).toFixed(3);
-      const sC = (Math.sin(Math.PI * pC) * 0.28).toFixed(3);
-      stage.style.setProperty('--t', t.toFixed(3));
-      stage.style.setProperty('--a', `${aDeg.toFixed(2)}deg`);
-      stage.style.setProperty('--c', `${cDeg.toFixed(2)}deg`);
-      stage.style.setProperty('--sa', sA);
-      stage.style.setProperty('--sc', sC);
-      setEtapa(n < 0.32 ? 0 : n < 0.68 ? 1 : 2);
-    };
-
-    if (reduzir || window.innerWidth < 900) {
-      stage.style.setProperty('--t', '0');
-      stage.style.setProperty('--a', '0deg');
-      stage.style.setProperty('--c', '0deg');
-      stage.style.setProperty('--sa', '0');
-      stage.style.setProperty('--sc', '0');
-      setEtapa(2);
-      return;
-    }
-
-    let cur = 0;
-    let goal = 0;
-    let raf = 0;
-
-    const calcularGoal = () => {
-      const r = track.getBoundingClientRect();
-      const disp = track.offsetHeight - window.innerHeight;
-      if (disp <= 0) return 1;
-      return clamp01(-r.top / disp);
-    };
-
-    const tick = () => {
-      goal = calcularGoal();
-      cur += (goal - cur) * 0.2;
-      if (Math.abs(goal - cur) < 0.002) cur = goal;
-      aplicarVars(cur);
-      if (Math.abs(goal - cur) >= 0.002) raf = requestAnimationFrame(tick);
-      else raf = 0;
-    };
-
-    const agendar = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-
-    goal = calcularGoal();
-    cur = goal;
-    aplicarVars(cur);
-
-    window.addEventListener('scroll', agendar, { passive: true });
-    window.addEventListener('resize', agendar, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', agendar);
-      window.removeEventListener('resize', agendar);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  const irPara = (alvo: 0 | 1 | 2) => {
-    setEtapa(alvo);
-    const track = trackRef.current;
-    if (!track || typeof window === 'undefined') return;
-    if (window.innerWidth < 900 || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const disp = track.offsetHeight - window.innerHeight;
-    if (disp <= 0) return;
-    const frac = alvo === 0 ? 0.16 : alvo === 1 ? 0.50 : 0.92;
-    const topo = window.scrollY + track.getBoundingClientRect().top + disp * frac;
-    window.scrollTo({ top: topo, behavior: 'smooth' });
-  };
 
   const tocar = async () => {
     setOuvindo(true);
     try {
-      await falar(ex.imersaoFrase, ex.lang);
-      void analytics.capture('audio_played', { page: 'home', study_language: idioma });
+      await falar(ex.frase, ex.lang);
+      void analytics.capture('audio_played', { page: 'home', study_language: ex.id });
     } catch { /* fallback silencioso */ }
     finally { setOuvindo(false); }
   };
 
-  const pilares = ehCom
-    ? ['Immersion', 'Repetition', 'Grammar']
-    : ['Imersão', 'Repetição', 'Gramática'];
-
   return (
-    <div ref={trackRef} className="br-unfold-track" aria-labelledby="br-eng-title">
-      <div ref={stageRef} className="br-unfold-stage">
-        <div className="br-unfold-topo">
-          <div>
-            <p className="br-unfold-eyebrow">
-              {ehCom ? 'Three pieces, unfolded on scroll' : 'Três peças abertas na ordem certa'}
-            </p>
-            <h3 id="br-eng-title" className="br-unfold-titulo">
-              {ehCom ? 'Each pillar opens when it helps.' : 'Cada peça entra na hora certa.'}
-            </h3>
-          </div>
-          <div className="br-unfold-controles" role="tablist" aria-label={ehCom ? 'Method stages' : 'Etapas da brochura'}>
-            {pilares.map((nome, idx) => {
-              const i = idx as 0 | 1 | 2;
-              return (
-                <button
-                  key={nome}
-                  type="button"
-                  role="tab"
-                  aria-selected={etapa === i}
-                  className="br-unfold-pill"
-                  onClick={() => irPara(i)}
-                >
-                  {nome}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+    <div className="br-metodo">
+      <div
+        className="br-metodo-tabs"
+        role="group"
+        aria-label={ehCom ? 'Language for live example' : 'Idioma da demonstração do método'}
+      >
+        {lista.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={item.id === ex.id}
+            className="br-metodo-tab"
+            onClick={() => onEscolherIdioma(item.id)}
+          >
+            {item.nome}
+          </button>
+        ))}
+      </div>
 
-        <div className="br-unfold-desk">
-          <div className="br-unfold-spread">
-            <article className="br-unfold-panel br-unfold-a">
-              <div className="br-unfold-shade br-unfold-shade-a" aria-hidden="true" />
-              <span className="br-panel-tag">{ehCom ? 'IMMERSION' : 'IMERSÃO'}</span>
-              <h4>{ehCom ? 'Listen and repeat calmly' : 'Ouça sem adivinhar'}</h4>
-              <p className="br-panel-frase" lang={ex.lang}>{ex.imersaoFrase}</p>
-              <button type="button" className="br-eng-ouvir" onClick={tocar} disabled={ouvindo}>
-                <span aria-hidden="true">▶</span> {ouvindo ? (ehCom ? 'Playing…' : 'Ouvindo…') : (ehCom ? 'Hear phrase' : 'Ouvir frase')}
-              </button>
-              <p className="br-panel-copy">{ex.imersaoNota}</p>
-            </article>
+      <div className="br-metodo-grid">
+        <article className="br-metodo-col">
+          <span className="br-metodo-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            </svg>
+          </span>
+          <h3>{ehCom ? 'You hear and understand the whole sentence' : 'Você ouve e entende a frase inteira'}</h3>
+          <p className="br-metodo-copy">
+            {ehCom
+              ? 'Instead of translating isolated words, every lesson gives you crisp audio on every sentence from day 1.'
+              : 'Em vez de traduzir palavras soltas, cada aula traz áudio nítido em todas as frases para treinar o ouvido desde o dia 1.'}
+          </p>
+          <p className="br-panel-frase" lang={ex.lang}>{ex.frase}</p>
+          <p className="br-metodo-trad">{ex.traducao}</p>
+          <button
+            type="button"
+            className="br-eng-ouvir"
+            onClick={tocar}
+            disabled={ouvindo}
+            aria-label={ouvindo ? undefined : (ehCom ? `Hear phrase in selected language (${ex.nome})` : `Ouvir frase no idioma escolhido (${ex.nome})`)}
+          >
+            <span aria-hidden="true">▶</span>{' '}
+            {ouvindo
+              ? (ehCom ? 'Playing…' : 'Ouvindo…')
+              : (ehCom ? 'Hear phrase in selected language' : 'Ouvir frase no idioma escolhido')}
+          </button>
+        </article>
 
-            <article className="br-unfold-panel br-unfold-b">
-              <span className="br-panel-tag">{ehCom ? 'REPETITION' : 'REPETIÇÃO'}</span>
-              <h4>{ehCom ? 'Memory timed by FSRS' : 'Revisão no tempo da memória'}</h4>
-              <p className="br-panel-copy">{ex.repeticaoNota}</p>
-              <p className="br-panel-meta">
-                {ehCom
-                  ? 'Zero hearts · zero fake streaks · 30-minute sessions'
-                  : 'Sem vidas · sem streak artificial · sessões de 30 min'}
-              </p>
-            </article>
+        <article className="br-metodo-col">
+          <span className="br-metodo-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+              <line x1="16" x2="16" y1="2" y2="6" />
+              <line x1="8" x2="8" y1="2" y2="6" />
+              <line x1="3" x2="21" y1="10" y2="10" />
+            </svg>
+          </span>
+          <h3>{ehCom ? 'You keep what you studied yesterday' : 'Você não esquece o que estudou ontem'}</h3>
+          <p className="br-metodo-copy">
+            {ehCom
+              ? 'The system pinpoints where you hesitated and brings the review back right before memory fades — zero lost lives or games.'
+              : 'O sistema identifica exatamente onde você errou e traz a revisão de volta pouco antes de a memória falhar — sem vidas perdidas nem joguinhos.'}
+          </p>
+          <p className="br-panel-meta">
+            {ehCom ? 'Smart spaced repetition · 30 min/day' : 'Repetição espaçada inteligente · 30 min/dia'}
+          </p>
+        </article>
 
-            <article className="br-unfold-panel br-unfold-c">
-              <div className="br-unfold-shade br-unfold-shade-c" aria-hidden="true" />
-              <span className="br-panel-tag br-panel-tag-c">{ehCom ? 'GRAMMAR' : 'GRAMÁTICA'}</span>
-              <h4>{ehCom ? 'Contrastive rules, not charts' : 'A regra direto com o português'}</h4>
-              <p className="br-panel-copy">{ex.gramaticaRegra}</p>
-              <HomeCourseLink cta="home_comecar" to={`/curso/${idioma}/dia/1`} className="br-unfold-cta">
-                {ehCom ? 'Start Lesson 1 free' : 'Começar Aula 1 grátis'} <span aria-hidden="true">→</span>
-              </HomeCourseLink>
-            </article>
-          </div>
-        </div>
+        <article className="br-metodo-col">
+          <span className="br-metodo-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+          </span>
+          <h3>{ehCom ? 'Grammar explained from English' : 'Gramática explicada a partir do português'}</h3>
+          <p className="br-metodo-copy">
+            {ehCom
+              ? 'We explain why the language behaves differently from English, eliminating common traps in focused 30-minute sessions.'
+              : 'Explicamos por que o idioma funciona diferente do português, cortando os erros mais comuns de brasileiros em sessões de 30 minutos.'}
+          </p>
+          <p className="br-metodo-regra">{ex.regra}</p>
+          <HomeCourseLink cta="home_comecar" to={`/curso/${ex.id}/dia/1`} className="br-unfold-cta">
+            {ehCom ? 'Start Lesson 1 free' : 'Fazer Aula 1 grátis'} <span aria-hidden="true">→</span>
+          </HomeCourseLink>
+        </article>
       </div>
     </div>
   );

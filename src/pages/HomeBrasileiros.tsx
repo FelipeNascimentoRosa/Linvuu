@@ -1,7 +1,7 @@
 import { perguntasHome as perguntas } from '../lib/perguntasHome';
 import { perguntasComerciais } from '../lib/perguntasComerciais';
 import { HomeCourseLink } from '../components/HomeCourseLink';
-import { CursoCard, LivroDoCurso } from '../components/CursoCard';
+import { CursoCard } from '../components/CursoCard';
 import { homeText as h } from '../i18n/home';
 import { LOCALE } from '../i18n';
 import { useState } from 'react';
@@ -61,11 +61,10 @@ export default function HomeBrasileiros() {
   };
 
   const pilaresHero = ehCom
-    ? ['Immersion where it counts', 'Repetition timed to memory', 'Grammar as you need it']
-    : ['Imersão na medida certa', 'Repetição no tempo da memória', 'Gramática quando faz diferença'];
+    ? ['Real sentences with audio', 'Review before you forget', 'Grammar explained from English']
+    : ['Frases reais com áudio', 'Revisão antes de esquecer', 'Gramática a partir do português'];
 
   return <div className="br-home br-home-leve">
-    <div className="br-scroll-progresso" aria-hidden="true" />
     <div className="br-scroll-progresso" aria-hidden="true" />
     <section className="br-hero" aria-labelledby="br-h1">
       <div className="br-hero-in">
@@ -104,8 +103,17 @@ export default function HomeBrasileiros() {
 
     <div className="br-band br-band-mist">
       <section className="br-section br-why br-motion-item" id="por-que-online" aria-labelledby="br-why-title">
-        <div className="br-section-head"><div><h2 id="br-why-title">{V.contrasteTitulo}</h2></div></div>
-        <ComparadorFraseViva idioma={idioma.id} />
+        <div className="br-section-head">
+          <div>
+            <h2 id="br-why-title">{V.contrasteTitulo}</h2>
+            <p className="br-why-lead">
+              {ehCom
+                ? 'Online courses in Brazilian Portuguese, Spanish, German, French and Russian built for English speakers. No guessing games: you hear real sentences, understand the rule, and review before you forget.'
+                : 'Cursos online de inglês, espanhol, alemão, francês, italiano e russo pensados para falantes de português. Sem joguinhos de adivinhação: você ouve frases reais, entende a lógica da regra e revisa antes de esquecer.'}
+            </p>
+          </div>
+        </div>
+        <ComparadorFraseViva idioma={idioma.id} onEscolherIdioma={escolher} />
         <details className="br-comp-details">
           <summary className="br-comp-summary">{V.comparacaoTitulo}</summary>
           <div className="br-comp-wrap" role="region" tabIndex={0} aria-labelledby="br-comp-title">
@@ -136,7 +144,7 @@ export default function HomeBrasileiros() {
           <p>{ehCom ? '2 full lessons free in every language.' : 'As 2 primeiras aulas são grátis em qualquer idioma.'}</p>
         </div>
         <div className="site-publico site-catalogo">
-          <div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} /><LivroDoCurso curso={c} />{c.id === 'ru' && <div className="catalogo-livro catalogo-livro-extra"><span>{ehCom ? 'Live classes' : 'Aulas ao vivo'}</span><Link to="/russo-online">{ehCom ? 'Live Russian lessons with a teacher' : 'Aulas de russo ao vivo, com professor'} <span aria-hidden="true">↗</span></Link></div>}</div>)}</div>
+          <div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} />{c.id === 'ru' && <div className="catalogo-livro catalogo-livro-extra"><span>{ehCom ? 'Live classes' : 'Aulas ao vivo'}</span><Link to="/russo-online">{ehCom ? 'Live Russian lessons with a teacher' : 'Aulas de russo ao vivo, com professor'} <span aria-hidden="true">↗</span></Link></div>}</div>)}</div>
         </div>
       </section>
     </div>
