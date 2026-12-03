@@ -12,6 +12,7 @@ import { carregarAuth } from '../lib/firebase';
 import { useAuth } from '../lib/AuthContext';
 import { caminhoDuvida, duvidasDoIdioma } from '../lib/duvidas';
 import { GuiasDoIdioma } from '../components/GuiasDoIdioma';
+import { HubGramatica } from '../components/HubGramatica';
 import { APK } from '../plataforma';
 import { PraticaGramatica } from '../components/PraticaGramatica';
 
@@ -69,15 +70,7 @@ export default function Gramatica() {
     return (
       <div className="pagina">
         <Navegacao pai="/" trilha={[{ rotulo: t.geral.inicio, para: '/' }, { rotulo: t.nav.gramatica }]} />
-        <h1 className="pagina-h1">{x.h1}</h1>
-        <p className="lead">{x.lead}</p>
-        <ul className="gram-hub">
-          {IDIOMAS.map((k) => { const c = getCurso(k); if (!c) return null; return (
-            <li key={k}>{linkGram(k, <><strong>{g.titulo(c.nome)}</strong><span>{x.item(c.nome)}</span></>)}</li>
-          ); })}
-        </ul>
-        <h2 className="pagina-h2">{x.comoT}</h2>
-        <ul className="pt-pontos">{x.como.map((c) => <li key={c}><span>{c}</span></li>)}</ul>
+        <HubGramatica codigo={LOCALE.codigo === 'pt-BR' ? 'pt-BR' : 'en'} idiomas={IDIOMAS} h1={x.h1} lead={x.lead} />
       </div>
     );
   }
