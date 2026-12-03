@@ -32,7 +32,7 @@ function Secao({ s, lang, legenda }: { s: SecaoGuia; lang: string; legenda: stri
     <div>
       {s.titulo && <h3 className="mat-h3">{s.titulo}</h3>}
       {s.paragrafos.map((p, i) => <p key={i} className="mat-p">{p}</p>)}
-      {(s.tabelas ?? []).map((t, i) => <Tabela key={i} t={t} lang={lang} titulo={s.titulo ?? legenda} />)}
+      {(s.tabelas ?? []).map((t, i) => <Tabela key={i} t={t} lang={lang} titulo={s.titulo ?? s.legenda ?? legenda} />)}
     </div>
   );
 }

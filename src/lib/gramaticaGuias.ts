@@ -4,7 +4,7 @@
 // Este módulo é puro (sem fs, sem DOM): tipos, textos e caminhos usados nos dois lados.
 
 export interface TabelaGuia { cabecalho: string[]; linhas: string[][] }
-export interface SecaoGuia { titulo?: string; paragrafos: string[]; tabelas?: TabelaGuia[] }
+export interface SecaoGuia { titulo?: string; paragrafos: string[]; tabelas?: TabelaGuia[]; /** Continuação de uma seção (sem título próprio): nome da seção, só para a legenda das tabelas. */ legenda?: string }
 export interface Guia {
   idioma: string; slug: string; num: number; nivel: string;
   /** <title> sem « · Linvuu». */

@@ -17,7 +17,7 @@ Escada (2.1): PLANEJADO → IMPLEMENTADO → TESTADO → MERGEADO → EM PRODUÇ
 | **R6** método + hábito | PLANEJADO | — | G1 (nome) |
 | **R7** PWA + TWA | PLANEJADO | — | G5 |
 | **R8** tutor IA | PLANEJADO | — | G2 (provedor e custo): a rodada não abre sem isso |
-| **R9** a11y + CWV + comparativos | PLANEJADO. Diagnóstico da LCP medido na R0 (`LCP-DIAGNOSTICO.md`) | — | Corrigir a LCP, medir antes/depois |
+| **R9** a11y + CWV + comparativos | PLANEJADO. LCP medida em produção (EVIDENCIAS #57–#60): simulada 3,5 s, observada 0,45–0,68 s; bloquear fontes, chunk da página ou JS a leva ao FCP; a cadeia do Firebase Auth foi **refutada** como causa; causa não fechada | — | Provar se o React recria o `<h1>` prerenderizado (trace com DOM) antes de trocar `createRoot` por `hydrateRoot`; medir antes/depois |
 | **R10** APK | PLANEJADO. Só abre com G11 | — | Aguarda G11 (ordem + `ANDROID_VERSION_CODE` + notas) |
 
 ## Trabalho anterior ao lote (não é rodada; entra na régua daqui em diante)
@@ -26,7 +26,9 @@ Escada (2.1): PLANEJADO → IMPLEMENTADO → TESTADO → MERGEADO → EM PRODUÇ
 |---|---|---|---|
 | Fluxo home → Aula 1 → paywall | MERGEADO (`b0dd65cb`, #728) | `feat/site-fluxo-design` | Produção não medida por mim |
 | Aulas 1 e 2 em russo | MERGEADO (`5305c241`, #727; CI 15/15) | #727 `feat/aulas-1-2-comprar` | Produção não medida por mim. Revisão de falante nativo do russo novo **continua pendente** |
-| 110 guias de gramática + baralho de 744 frases | **EM PRODUÇÃO** (`1456c319`, #729; 110/110 URLs com 200 e LinkChecker pós-deploy 0 erros, `EVIDENCIAS.md` #45–#53) | #729 `feat/gramatica-127-topicos` | Revisão linguística humana dos guias **pendente** |
+| 110 guias de gramática + baralho de 744 frases | **EM PRODUÇÃO** (o russo entra no item abaixo) (`1456c319`, #729; 110/110 URLs com 200 e LinkChecker pós-deploy 0 erros, `EVIDENCIAS.md` #45–#53) | #729 `feat/gramatica-127-topicos` | Revisão linguística humana dos guias **pendente** |
+| `ci.yml` válido de novo + baralho sem fuzz | MERGEADO (`84f176ba`, #733; CI 15/15) | #733 | Pushes na `main` voltaram a ter jobs (EVIDENCIAS #55–#56) |
+| 15 guias de russo do livro do repositório + baralho de russo (106 frases) | TESTADO (EVIDENCIAS #61–#67) | `lote-mestre/aplicar-pacote` | Revisão de falante nativo pendente |
 | `websocket-driver` 0.8.1 → 0.8.3 | MERGEADO (`a2223420`, #730; `npm audit` 0) | #730 `fix/deps-websocket-driver-ghsa` | A falha de auditoria existia na própria `main` |
 
 ## Decisões do Felipe em 03/12/2026 (resposta ao relatório do #729)

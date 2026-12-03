@@ -14,7 +14,7 @@ const DIA = 86_400_000;
 const T0 = new Date(2026, 11, 3, 10, 0).getTime();   // 03/12/2026 10:00 local
 
 // 1. Baralho real, montado dos guias publicados
-const esperado: Record<string, boolean> = { en: false, es: false, fr: false, it: false, de: false };
+const esperado: Record<string, boolean> = { en: false, es: false, fr: false, it: false, de: false, ru: false };
 let total = 0;
 const ids = new Set<string>();
 for (const [idioma, emIngles] of Object.entries(esperado)) {
@@ -39,7 +39,7 @@ const doIndice = (JSON.parse(fs.readFileSync(path.join(raiz, 'content', 'gramati
 assert.ok(total <= doIndice && doIndice - total <= 10, `o baralho tem uma carta por frase de ouro publicada, menos as repetidas entre capítulos (${doIndice} publicadas, ${total} cartas)`);
 assert.ok(total >= 700, `${total} frases`);
 assert.equal(baralhoDoIdioma(raiz, 'br'), null, 'curso br: os guias ainda não têm frases de ouro alinhadas (pendência registrada em docs/GRAMATICA-PAGINAS.md)');
-assert.equal(baralhoDoIdioma(raiz, 'ru'), null, 'russo: sem guias, sem baralho');
+assert.ok(baralhoDoIdioma(raiz, 'ru')!.cartoes.every((c) => /[Ѐ-ӿ]/.test(c.alvo) && !/[Ѐ-ӿ]/.test(c.pt)), 'russo: frente em cirílico e verso em português (tabelas RUSSO | TRADUÇÃO do livro)');
 assert.equal(baralhoDoIdioma(raiz, '../x'), null, 'idioma inválido');
 assert.equal(hashFrase('Ça va ?'), hashFrase('Ça va ?'.normalize('NFD')), 'NFC e NFD dão o mesmo hash');
 assert.notEqual(idFrase('a', 'x'), idFrase('b', 'x'));
@@ -142,4 +142,4 @@ assert.equal(normalizarEstado(JSON.parse(JSON.stringify(cheio))).registro.length
 const bloqueado = criarArmazemFrases({ getItem: () => null, setItem: () => { throw new Error('cota'); }, removeItem: () => {} }, () => 'visitante');
 assert.equal(bloqueado.gravar('en', estadoVazio()), false);
 
-console.log(`OK: ${total} frases em 5 baralhos, fila/cota/intercalação, FSRS em dias (1d·2d·3d·8d na estreia), armazém e fusão visitante→conta.`);
+console.log(`OK: ${total} frases em 6 baralhos, fila/cota/intercalação, FSRS em dias (1d·2d·3d·8d na estreia), armazém e fusão visitante→conta.`);

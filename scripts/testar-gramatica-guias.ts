@@ -1,7 +1,8 @@
 // Guias de gramática (um por capítulo dos livros): conteúdo, domínio, sitemap e links.
 // node --import tsx scripts/testar-gramatica-guias.ts
-//   1. índice e arquivos batem; contagem por idioma; russo e capítulos vazios NÃO são publicados;
-//   2. cada guia: slug curado, título e descrição nas faixas do Google, conteúdo mínimo, nada do treino pago, sem acento solto (defeito do PDF do russo);
+//   1. índice e arquivos batem; contagem por idioma; capítulos vazios NÃO são publicados;
+//   2. cada guia: slug curado, título e descrição nas faixas do Google, conteúdo mínimo, nada do treino pago, sem acento solto nem emoji;
+//      russo: vem do livro do repositório (content/livros-privado/ru), cada parágrafo idêntico à fonte corrigida;
 //   3. português só no .com.br e inglês (curso `br`) só no .com, sem hreflang;
 //   4. sitemap e llms-full listam cada guia no domínio certo e só nele; todo guia recebe links dos irmãos e do hub;
 //   5. o código do navegador não importa content/ (os JSON saem por /api/gramatica/<idioma>/<slug>).
@@ -21,15 +22,22 @@ assert.ok(d, 'dados de meta carregados');
 const indice = JSON.parse(fs.readFileSync(path.join(dir, 'indice.json'), 'utf8')) as ItemIndiceGuia[];
 
 // 1. Índice × arquivos
-const ESPERADO: Record<string, number> = { en: 28, es: 14, fr: 14, it: 14, de: 26, br: 14 };
+const ESPERADO: Record<string, number> = { en: 28, es: 14, fr: 14, it: 14, de: 26, ru: 15, br: 14 };
 const contagem: Record<string, number> = {};
 for (const x of indice) contagem[x.idioma] = (contagem[x.idioma] ?? 0) + 1;
 assert.deepEqual(contagem, ESPERADO, `guias por idioma: ${JSON.stringify(contagem)}`);
 const emDisco = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).flatMap((e) => fs.readdirSync(path.join(dir, e.name)).map((f) => `${e.name}/${f.replace(/\.json$/, '')}`)).sort();
 assert.deepEqual(emDisco, indice.map((x) => `${x.idioma}/${x.slug}`).sort(), 'arquivos em disco = índice');
-assert.ok(!fs.existsSync(path.join(dir, 'ru')), 'russo não é publicado: as 15 páginas saíram do PDF com acentos soltos e serão refeitas do livro original');
 const excluidos = JSON.parse(fs.readFileSync(path.join(dir, 'excluidos.json'), 'utf8')) as { chave: string; motivo: string }[];
-assert.ok(excluidos.length >= 17 && excluidos.every((e) => e.motivo), 'os excluídos têm motivo registrado');
+assert.deepEqual(excluidos.map((e) => e.chave), ['de/12', 'de/20'], 'só os dois capítulos vazios do pacote ficam fora');
+assert.ok(excluidos.every((e) => e.motivo), 'os excluídos têm motivo registrado');
+// Russo: cada texto publicado existe, igual, no livro do repositório (depois das correções de extração de gramatica-ru-livro.mjs).
+const { corrigeRu } = await import('./gramatica-ru-livro.mjs') as { corrigeRu: (s: string) => string };
+const fonteRu = new Set<string>();
+for (const f of fs.readdirSync(path.join(raiz, 'content', 'livros-privado', 'ru')).filter((x) => /^cap-\d+\.json$/.test(x))) {
+  const blocos = (JSON.parse(fs.readFileSync(path.join(raiz, 'content', 'livros-privado', 'ru', f), 'utf8')) as { blocos: { t: string; texto?: string; cabecalho?: string[]; linhas?: string[][] }[] }).blocos;
+  for (const b of blocos) for (const t of b.t === 'tabela' ? [...(b.cabecalho ?? []), ...(b.linhas ?? []).flat()] : [b.texto ?? '']) { const c = corrigeRu(t); fonteRu.add(c); fonteRu.add(c.replace(/^\d+\.\s+/, '')); }
+}
 
 // 2. Cada guia
 const duvidas = new Set(DUVIDAS.map((x) => `${x.idioma}/${x.slug}`));
@@ -55,11 +63,20 @@ for (const it of indice) {
   for (const proibido of ['pratica', 'chave', 'glossario', 'retorno', 'treinoItens']) assert.ok(!(proibido in g), `${k}: «${proibido}» é conteúdo pago e não pode estar no guia público`);
   assert.deepEqual(Object.keys(g.treino).sort(), ['glossario', 'itens'], `${k}: treino só com contagens`);
   const tudo = JSON.stringify([g.secoes, g.porDentro, g.erro, g.frases, g.em30, g.resumo, g.cena]);
-  assert.ok(!/́\s\p{L}/u.test(tudo) && !/[ѓќ]/.test(tudo) && !/\ś/.test(tudo), `${k}: acento solto (defeito de extração do PDF)`);
+  // Acento agudo combinante só vale sobre vogal (a tônica russa, «меня́ есть»); fora dela é sinal solto do PDF.
+  assert.ok(!/(?<![аеёиоуыэюяАЕЁИОУЫЭЮЯaeiouyAEIOUY])\u0301/u.test(tudo) && !/[\u0453\u045C\u015B]/u.test(tudo), `${k}: acento solto (defeito de extração do PDF)`);
+  if (it.idioma !== 'ru') assert.ok(!/\u0301\s\p{L}/u.test(tudo), `${k}: acento solto antes de espaço`);
+  assert.ok(!/[\u274C\u2705\u2714\u26A0\u{1F300}-\u{1FAFF}]/u.test(tudo), `${k}: emoji na página (o site não usa)`);
   const paragrafos = [...Object.values(g.secoes).flatMap((s) => s?.paragrafos ?? []), ...g.porDentro.flatMap((s) => s.paragrafos), ...(g.erro?.paragrafos ?? [])];
-  const baixos = paragrafos.filter((p) => /^\p{Ll}/u.test(p)).length;
-  assert.ok(baixos <= 3, `${k}: ${baixos} parágrafos começando em minúscula (frase cortada pelo PDF)`);
-  minusculas += baixos;
+  if (it.idioma === 'ru') {
+    // Fonte limpa (listas de palavras começam em minúscula de propósito): a prova é a fidelidade ao livro, texto a texto.
+    const fora = [...paragrafos, ...g.resumo, ...g.frases.flatMap((f) => [f.alvo, f.pt]), ...g.porDentro.flatMap((s) => (s.tabelas ?? []).flatMap((t) => [...t.cabecalho, ...t.linhas.flat()]))].filter((t) => !fonteRu.has(t));
+    assert.deepEqual(fora.slice(0, 3), [], `${k}: ${fora.length} textos que não estão no livro`);
+  } else {
+    const baixos = paragrafos.filter((p) => /^\p{Ll}/u.test(p)).length;
+    assert.ok(baixos <= 3, `${k}: ${baixos} parágrafos começando em minúscula (frase cortada pelo PDF)`);
+    minusculas += baixos;
+  }
   for (const f of g.frases) assert.ok(f.alvo.trim() && f.pt.trim() && !/^[·•]/.test(f.alvo.trim()) && !/gramática prática/i.test(`${f.alvo} ${f.pt}`) && !/^\d+$/.test(f.pt.trim()), `${k}: «frase de ouro» é rodapé ou resto de página do PDF: ${f.alvo.slice(0, 50)}`);
   if (g.erro?.tabela) for (const l of g.erro.tabela.linhas) assert.equal(l.length, g.erro.tabela.cabecalho.length, `${k}: linha do erro típico com número de colunas diferente do cabeçalho`);
   if (!g.emIngles) assert.ok(!/\b(the|and|which)\b.{0,40}\b(is|are|you)\b/i.test(g.descricao), `${k}: descrição em português sem resíduo de inglês`);

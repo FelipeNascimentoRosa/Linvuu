@@ -4,7 +4,7 @@ Versão 1, 03/12/2026. Estado: **implementado e testado em PR Draft; não mergea
 
 ## O que entra no ar (se o PR for mergeado)
 
-110 páginas novas em `/gramatica/<idioma>/<slug>`, a mesma família de rota das 3 páginas de dúvida:
+125 páginas novas (110 em 03/12 + 15 de russo no mesmo dia) em `/gramatica/<idioma>/<slug>`, a mesma família de rota das 3 páginas de dúvida:
 
 | Idioma | Guias | Domínio | Idioma da página |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Sitemap: `br.xml` 57 → 153 endereços; `com.xml` 30 → 44. `llms-full.txt` e 
 
 | Fora | Motivo | O que fazer |
 |---|---|---|
-| Russo, 15 capítulos | O PDF solta o acento agudo das letras em ~10% das palavras (`музе́ й`, `друѓ а`). Medido: 0 ocorrências nos outros seis idiomas. | Refazer a partir do livro original em `content/livros-privado/ru` (Markdown), não do PDF. |
+| Russo, 15 capítulos | **Resolvido em 03/12/2026.** O PDF do pacote solta o acento agudo (`музе́ й`, `друѓ а`: 3.707 ocorrências). Os capítulos vêm agora do livro já extraído e revisado no repositório (`content/livros-privado/ru`, #239/#240) por `scripts/gramatica-ru-livro.mjs`: 0 letras `ѓ`/`ќ`, 55 acentos devolvidos à vogal por regra (51 depois de pontuação, parêntese ou hífen; 4 dentro do parêntese do imperativo), 8 acentos soltos sobre consoante removidos, 2 palavras em maiúscula refeitas (`КОТО́РЫЙ`, `ЧТО́БЫ`), `Дав й / Дав йте` → `Дава́й / Дава́йте` (a forma certa está na tabela da mesma seção), 223 sinais ❌/✅/✔/⚠ trocados por texto (contagem: `scripts/gramatica-ru-livro.mjs` aplicado aos capítulos 1–15). O teste exige que cada texto publicado exista igual na fonte corrigida. | Revisão de falante nativo continua pendente, como nos outros idiomas |
 | Alemão 12 e 20 | O compilador falhou: as duas saíram **vazias** (0 palavras). | Refazer a partir de `content/livros-privado/de/cap-12` e `cap-20`. |
 
 `content/gramatica-paginas/excluidos.json` lista os 17 com o motivo. O teste falha se algum voltar sem conteúdo.
@@ -48,7 +48,7 @@ O pacote dizia "~95% de fidelidade". O que foi medido:
 
 ## Baralho de frases de ouro (revisão espaçada)
 
-As frases de ouro dos guias viram um baralho de revisão espaçada em **`/curso/<idioma>/frases`** (rota privada: `noindex, nofollow`, fora dos sitemaps, só no `.com.br`). Cartões: **744** (en 232, es 112, fr 111, it 109, de 180; soma 744), as 749 frases publicadas menos 5 repetidas entre capítulos. O curso `br` e o russo ficam sem baralho (veja pendências).
+As frases de ouro dos guias viram um baralho de revisão espaçada em **`/curso/<idioma>/frases`** (rota privada: `noindex, nofollow`, fora dos sitemaps, só no `.com.br`). Cartões: **850** (en 232, es 112, fr 111, it 109, de 180, ru 106; soma 850), as 855 frases publicadas menos 5 repetidas entre capítulos. As frases do russo são as tabelas «RUSSO | TRADUÇÃO» das seções «Frases» do livro (capítulos 5 a 11). O curso `br` fica sem baralho (veja pendências).
 
 - **Motor:** o mesmo `ts-fsrs` do resto do app, pelo adaptador `src/lib/revisao/fsrsAdaptador.ts`, em uma segunda instância sem passos em minutos (`criarMotorEmDias`: retenção 0,9, fuzz, teto de 365 dias, dia civil local). Toda nota já agenda em dias e o cartão vence à meia-noite local.
 - **Intervalos medidos** (não os do rascunho de 03/12): cartão novo → De novo 1 d · Difícil 2 d · **Bom 3 d** · Fácil 8 d (sem fuzz; com fuzz variava de 6 a 10 d conforme o instante e o fuso); em seguida Bom ≈ 15 d, ≈ 59 d, ≈ 7 meses. De novo volta em 1 dia (não em 4). Não há fuzz neste baralho: o rótulo do botão é sempre o vencimento gravado.
@@ -86,12 +86,12 @@ O importador apaga e recria `content/gramatica-paginas`; reexecutar com o mesmo 
 
 ## Trava do Search Console
 
-São 110 URLs novas e o sitemap do `.com.br` passa de 57 para 153 endereços. A trava do Search Console exige ordem do Felipe para criar URL: a resposta "Publicar tudo" (03/12/2026) foi tomada como essa ordem, mas **confirme no merge** que a janela do GSC permite a mudança. Nenhum redirect, `robots` nem `vercel.json` foi tocado.
+São 125 URLs novas e o sitemap do `.com.br` passa de 57 para 168 endereços (153 com os 110 primeiros guias, +15 do russo). A trava do Search Console exige ordem do Felipe para criar URL: a resposta "Publicar tudo" (03/12/2026) foi tomada como essa ordem, mas **confirme no merge** que a janela do GSC permite a mudança. Nenhum redirect, `robots` nem `vercel.json` foi tocado.
 
 ## Pendências
 
 0. Frases de ouro do curso `br`: os 14 guias em inglês não têm a tabela de frases alinhada (a cena traz a tradução num bloco só), então o baralho do `.com` não existe. Extrair do livro original.
-1. Refazer russo (15) e alemão 12 e 20 a partir de `content/livros-privado/`.
+1. Refazer alemão 12 e 20 a partir de `content/livros-privado/de` (o russo foi refeito em 03/12).
 2. Revisão linguística por amostra (alemão e `br` primeiro).
 3. Canibalização: os guias `present-perfect-ever-never-already-yet` e `present-perfect-for-since-how-long` tratam o mesmo tema da página de dúvida curada `present-perfect`. Conferir no Search Console depois de 30 dias qual das três ranqueia.
 4. Slugs são permanentes: não renomear depois de indexado.
