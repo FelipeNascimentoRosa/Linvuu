@@ -310,12 +310,47 @@
  ],
  "erro": {
   "paragrafos": [
-   "O erro mais comum em lojas e restaurantes é misturar singular e plural nos demonstrativos (dizendo this shoes em vez de these shoes) e esquecer que people, women, men e children já são plurais (dizendo peoples ou womans).",
-   "I want a coffee. / Can I get a coffee, “I want” e “Give me” soam como ordens rudes Give me a tea. no balcão. please? / I’d like a tea.",
-   "I will want the I’ll have the steak, Para escolher do cardápio, o natural é I’ll have steak. please. (ou I’ll go with).",
-   "This shoes are These shoes are nice. Shoes é plural, exigindo o plural these (perto) nice. ou those (longe)."
+   "O erro mais comum em lojas e restaurantes é misturar singular e plural nos demonstrativos (dizendo this shoes em vez de these shoes) e esquecer que people, women, men e children já são plurais (dizendo peoples ou womans)."
   ],
-  "tabela": null
+  "tabela": {
+   "cabecalho": [
+    "ERRADO",
+    "CERTO",
+    "POR QUÊ"
+   ],
+   "linhas": [
+    [
+     "I want a coffee. / Give me a tea.",
+     "Can I get a coffee, please? / I’d like a tea.",
+     "“I want” e “Give me” soam como ordens rudes no balcão."
+    ],
+    [
+     "I will want the steak.",
+     "I’ll have the steak, please.",
+     "Para escolher do cardápio, o natural é I’ll have (ou I’ll go with)."
+    ],
+    [
+     "This shoes are nice.",
+     "These shoes are nice.",
+     "Shoes é plural, exigindo o plural these (perto) ou those (longe)."
+    ],
+    [
+     "Three womans and two childs.",
+     "Three women and two children.",
+     "Plurais irregulares nunca recebem -s."
+    ],
+    [
+     "Water with gas.",
+     "Sparkling water.",
+     "Gas nos EUA significa gasolina; água com gás é sparkling water."
+    ],
+    [
+     "— I passed the test! — This is great!",
+     "— That’s great!",
+     "Ao reagir ao que o outro acabou de dizer, usamos That; This soa como se você falasse de algo seu."
+    ]
+   ]
+  }
  },
  "resumo": [
   "Pedidos educados:Can I get [item], please? (balcão), I’ll have [item], please (mesa/cardápio) e I’d like [item], please.",

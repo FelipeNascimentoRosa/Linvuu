@@ -33,6 +33,7 @@ assert.deepEqual(excluidos.map((e) => e.chave), ['de/12', 'de/20'], 'só os dois
 assert.ok(excluidos.every((e) => e.motivo), 'os excluídos têm motivo registrado');
 // Russo: cada texto publicado existe, igual, no livro do repositório (depois das correções de extração de gramatica-ru-livro.mjs).
 const { corrigeRu } = await import('./gramatica-ru-livro.mjs') as { corrigeRu: (s: string) => string };
+const { erroDoLivro } = await import('./gramatica-erros-livro.mjs') as { erroDoLivro: (md: string) => { paragrafos: string[]; linhas: string[][] } | null };
 const fonteRu = new Set<string>();
 for (const f of fs.readdirSync(path.join(raiz, 'content', 'livros-privado', 'ru')).filter((x) => /^cap-\d+\.json$/.test(x))) {
   const blocos = (JSON.parse(fs.readFileSync(path.join(raiz, 'content', 'livros-privado', 'ru', f), 'utf8')) as { blocos: { t: string; texto?: string; cabecalho?: string[]; linhas?: string[][] }[] }).blocos;
@@ -76,6 +77,13 @@ for (const it of indice) {
     const baixos = paragrafos.filter((p) => /^\p{Ll}/u.test(p)).length;
     assert.ok(baixos <= 3, `${k}: ${baixos} parágrafos começando em minúscula (frase cortada pelo PDF)`);
     minusculas += baixos;
+  }
+  if (it.idioma === 'en') {
+    // Erro típico do inglês: cópia do livro (gramatica-erros-livro.mjs), tabela íntegra com as três colunas preenchidas.
+    const e = erroDoLivro(fs.readFileSync(path.join(raiz, 'content', 'livros-privado', 'en', `cap-${String(g.num).padStart(2, '0')}.md`), 'utf8'));
+    assert.ok(e, `${k}: o livro não tem a tabela de erro típico`);
+    assert.deepEqual(g.erro, { paragrafos: e.paragrafos, tabela: { cabecalho: ['ERRADO', 'CERTO', 'POR QUÊ'], linhas: e.linhas } }, `${k}: erro típico diferente do livro`);
+    assert.ok(e.linhas.length >= 3 && e.linhas.every((l) => l.length === 3 && l.every((c) => c.trim())), `${k}: tabela de erro com célula vazia`);
   }
   for (const f of g.frases) assert.ok(f.alvo.trim() && f.pt.trim() && !/^[·•]/.test(f.alvo.trim()) && !/gramática prática/i.test(`${f.alvo} ${f.pt}`) && !/^\d+$/.test(f.pt.trim()), `${k}: «frase de ouro» é rodapé ou resto de página do PDF: ${f.alvo.slice(0, 50)}`);
   if (g.erro?.tabela?.linhas.length) { const l0 = g.erro.tabela.linhas[0]; const marca = `${l0[0]} ${l0[1] ?? ''}`.trim(); assert.ok(!g.erro.paragrafos.some((p) => p.includes(marca)), `${k}: a 1ª linha da tabela de erros está colada na introdução`); }

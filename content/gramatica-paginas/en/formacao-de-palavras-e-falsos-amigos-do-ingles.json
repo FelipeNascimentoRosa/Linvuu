@@ -509,12 +509,52 @@
  ],
  "erro": {
   "paragrafos": [
-   "O erro mais caro deste capítulo é traduzir uma palavra pelo som (actually = atualmente, pretend = pretender, parents = parentes) e inverter a ordem das compostas (a stop of bus, a coffees cup).",
-   "Actually I live in Currently I live in Actually significa “na verdade”, e Salvador. Salvador. não “atualmente”.",
-   "I pretend to study I intend to study abroad. Pretend é “fingir”; “pretender” é abroad. intend.",
-   "She works at the library, She works at a bookstore, Library é biblioteca; livraria é selling new books. selling new books. bookstore."
+   "O erro mais caro deste capítulo é traduzir uma palavra pelo som (actually = atualmente, pretend = pretender, parents = parentes) e inverter a ordem das compostas (a stop of bus, a coffees cup)."
   ],
-  "tabela": null
+  "tabela": {
+   "cabecalho": [
+    "ERRADO",
+    "CERTO",
+    "POR QUÊ"
+   ],
+   "linhas": [
+    [
+     "Actually I live in Salvador.",
+     "Currently I live in Salvador.",
+     "Actually significa “na verdade”, e não “atualmente”."
+    ],
+    [
+     "I pretend to study abroad.",
+     "I intend to study abroad.",
+     "Pretend é “fingir”; “pretender” é intend."
+    ],
+    [
+     "She works at the library, selling new books.",
+     "She works at a bookstore, selling new books.",
+     "Library é biblioteca; livraria é bookstore."
+    ],
+    [
+     "We realized the meeting yesterday.",
+     "We held the meeting yesterday.",
+     "Realize é “perceber”; para “realizar” uma reunião, use hold."
+    ],
+    [
+     "I’ll invite all my parents.",
+     "I’ll invite all my relatives.",
+     "Parents são só pai e mãe; parentes em geral são relatives."
+    ],
+    [
+     "My mother watches a novel every night.",
+     "My mother watches a soap opera every night.",
+     "Novel é um romance (livro); novela de TV é soap opera."
+    ],
+    [
+     "a ten-minutes walk / a stop of bus",
+     "a ten-minute walk / a bus stop",
+     "Medida como adjetivo fica no singular; a composta vai direto, sem of."
+    ]
+   ]
+  }
  },
  "resumo": [
   "Compostas: tipo + coisa (a bus stop, a coffee cup), com plural só na última palavra (two bus stops).",

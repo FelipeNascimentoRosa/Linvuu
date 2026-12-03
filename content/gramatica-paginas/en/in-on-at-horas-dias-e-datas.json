@@ -240,10 +240,47 @@
  ],
  "erro": {
   "paragrafos": [
-   "O erro mais frequente de brasileiros ao agendar reuniões é usar in antes de dias da semana e datas (dizendo in Monday ou in May 5th) e colocar on / in antes de next, last, this (dizendo on next week ou in this afternoon). Grave a regra: se tem Dia na jogada (seja o nome do dia como Monday, seja o número do dia como May 5th), a preposição é sempre on! in Monday / in on Monday / on Qualquer expressão que contenha o dia da semana Friday morning Friday morning exige on. in May 10 / in May on May 10th Mês sozinho usa in (in May), mas quando entra o ten (tenth) dia vira data e exige on + ordinal. in the night at night Dizemos in the morning / afternoon / evening, mas “à noite” (madrugada/dormir) é at night. on next week / in next week / this Nunca se usa preposição antes de this, next, last, this afternoon afternoon every, today, tomorrow. fourty (40) forty Four (4) e fourteen (14) têm u, mas forty (40) perde o u!",
-   "$1.500,50 (padrão $1,500.50 Em inglês, a vírgula separa os milhares e o ponto BR) separa os centavos."
+   "O erro mais frequente de brasileiros ao agendar reuniões é usar in antes de dias da semana e datas (dizendo in Monday ou in May 5th) e colocar on / in antes de next, last, this (dizendo on next week ou in this afternoon). Grave a regra: se tem Dia na jogada (seja o nome do dia como Monday, seja o número do dia como May 5th), a preposição é sempre on!"
   ],
-  "tabela": null
+  "tabela": {
+   "cabecalho": [
+    "ERRADO",
+    "CERTO",
+    "POR QUÊ"
+   ],
+   "linhas": [
+    [
+     "in Monday / in Friday morning",
+     "on Monday / on Friday morning",
+     "Qualquer expressão que contenha o dia da semana exige on."
+    ],
+    [
+     "in May 10 / in May ten",
+     "on May 10th (tenth)",
+     "Mês sozinho usa in (in May), mas quando entra o dia vira data e exige on + ordinal."
+    ],
+    [
+     "in the night",
+     "at night",
+     "Dizemos in the morning / afternoon / evening, mas “à noite” (madrugada/dormir) é at night."
+    ],
+    [
+     "on next week / in this afternoon",
+     "next week / this afternoon",
+     "Nunca se usa preposição antes de this, next, last, every, today, tomorrow."
+    ],
+    [
+     "fourty (40)",
+     "forty",
+     "Four (4) e fourteen (14) têm u, mas forty (40) perde o u!"
+    ],
+    [
+     "$1.500,50 (padrão BR)",
+     "$1,500.50",
+     "Em inglês, a vírgula separa os milhares e o ponto separa os centavos."
+    ]
+   ]
+  }
  },
  "resumo": [
   "Funil de Tempo (IN / ON / AT):",
