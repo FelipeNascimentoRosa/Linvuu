@@ -1,0 +1,80 @@
+# Lote-mestre — Plano de execução
+
+Mantido pelo executor (Claude). Primeiro arquivo a ler em sessão nova (prompt-mestre 2.11). Régua do lote: `linvuu-prompt-mestre (1).md` de 03/12/2026. Estado = medição; cada linha de prova está em [`EVIDENCIAS.md`](EVIDENCIAS.md).
+
+Escada (2.1): PLANEJADO → IMPLEMENTADO → TESTADO → MERGEADO → EM PRODUÇÃO.
+
+## Rodadas
+
+| Rodada | Degrau mais alto hoje | Branch / PR | Próxima ação |
+|---|---|---|---|
+| **R0** mesa de trabalho + inventário + LCP | TESTADO (local; CI do PR ainda não lido) | `lote-mestre/r0-mesa` | Felipe revisar e ordenar o merge (G6); depois curl no domínio para chegar a EM PRODUÇÃO |
+| **R1** gramática em escala (2.932 páginas) | PLANEJADO. Primeiro item: plano de coexistência com os 110 guias do #729 | — | Apresentar as opções (seção «Coexistência» abaixo) e esperar a decisão antes de gerar qualquer página |
+| **R2** blog AEO | PLANEJADO | — | Aguarda R1 |
+| **R3** SRS/FSRS web nos dois perfis | PLANEJADO. Existe um baralho de frases dos guias dentro do #729 (não é a R3) | — | Inventário de gap antes de codar (3.1 do prompt) |
+| **R4** Modo Fone | PLANEJADO | — | Aguarda R3 |
+| **R5** podcast | PLANEJADO | — | G5 (contas) |
+| **R6** método + hábito | PLANEJADO | — | G1 (nome) |
+| **R7** PWA + TWA | PLANEJADO | — | G5 |
+| **R8** tutor IA | PLANEJADO | — | G2 (provedor e custo): a rodada não abre sem isso |
+| **R9** a11y + CWV + comparativos | PLANEJADO. Diagnóstico da LCP medido na R0 (`LCP-DIAGNOSTICO.md`) | — | Corrigir a LCP, medir antes/depois |
+| **R10** APK | PLANEJADO. Só abre com G11 | — | Aguarda G11 (ordem + `ANDROID_VERSION_CODE` + notas) |
+
+## Trabalho anterior ao lote (não é rodada; entra na régua daqui em diante)
+
+| Item | Degrau mais alto hoje | Branch / PR | Observação |
+|---|---|---|---|
+| Fluxo home → Aula 1 → paywall | MERGEADO (`b0dd65cb`, #728) | `feat/site-fluxo-design` | Produção não medida por mim |
+| Aulas 1 e 2 em russo | TESTADO (CI 15/15 verde em 02/12) | #727 `feat/aulas-1-2-comprar` | Draft; aguarda a ordem de merge |
+| 110 guias de gramática + baralho de 744 frases | TESTADO local; CI do último push em andamento | #729 `feat/gramatica-127-topicos` | Draft. Ver «Coexistência» e as decisões de 03/12 |
+| `websocket-driver` 0.8.1 → 0.8.3 | TESTADO local (`npm audit` 0) | #730 `fix/deps-websocket-driver-ghsa` | Draft. A falha de auditoria existe na própria `main` |
+
+## Decisões do Felipe em 03/12/2026 (resposta ao relatório do #729)
+
+| # | Decisão | Efeito |
+|---|---|---|
+| a | Grátis/pago nos guias novos: padrão do prompt — aulas 1–2 (sessões 1–8) públicas; o resto, preview indexável com CTA | Vale para a R1. Os 110 guias do #729 são capítulos dos livros e hoje publicam quase o capítulo inteiro: ver «Coexistência» |
+| b | GSC: commit de sitemap/llms **separado**, marcado `AGUARDA-FELIPE` | Vale para todo PR que mexa em sitemap. O #729 ainda mistura (pendente de separar) |
+| c | `/gramatica/br/<slug>` no `.com`: manter (adição, par en→pt) | Regra de domínio do #729 aceita |
+| d | `testar-http-seo.ts` (57/30 → 153/44) e passos novos no CI do #729: atualização de número, não afrouxamento | Exceção datada em `REGISTRO-LIBERACAO.md` |
+
+## Gates abertos (nenhum foi decidido pelo executor)
+
+| Gate | Estado |
+|---|---|
+| G1 nome do método | Aberto (R6) |
+| G2 LLM do tutor | Aberto (R8) |
+| G3 mais capítulos dos livros além dos 2 grátis | Aberto. Conecta com a «Coexistência» da R1 |
+| G4 agenda do blog | Aberto (R2) |
+| G5 contas externas | Aberto |
+| G6 merge/deploy | Sem ordem para nenhum PR do lote |
+| G7 URL/redirect/robots/vercel/DNS/R2/teste de CI | Congelado, salvo a liberação aditiva e as exceções de `REGISTRO-LIBERACAO.md` |
+| G8 slugs EN no `.com` | Default mantido: compartilhado (`/gramatica/...`) |
+| **G9** `/curso/<id>/dia/2` no sitemap | **Aberto. Não implementado.** Os dois lados abaixo |
+| G10 lift total da trava SEO | Aberto |
+| G11 abrir a R10 | Aberto |
+
+### G9 — `/dia/2` no sitemap: os dois lados
+
+- **A favor (hipótese, sem medição):** páginas de sessão de amostra têm texto próprio (~409 palavras na sessão 1, segundo `DECISAO-INDEXACAO-2026-11-11.md` §1) e poderiam captar busca de cauda longa.
+- **Contra (medido em 11/11/2026, mesmo documento §1):** 0 URLs indexadas dos sitemaps (`.com.br` 87 enviadas, `.com` 35); as ~96 sessões de amostra somaram ~25 impressões em 27 dias; as sessões repetem ~90% do texto entre si; a decisão de tornar `noindex` toda `/dia/N` (exceto a sessão 1 com `explicacaoCompleta`) foi aprovada por você e é rastreada sem `Disallow` para o Google ler a marca.
+- **Custo de mudar:** reabre uma decisão aprovada e volta a submeter páginas de baixa demanda enquanto a validação do Search Console ainda está pendente (trava de 25/11).
+- **Executor:** não implementa sem ordem expressa.
+
+## Coexistência dos 110 guias do #729 com a R1 (primeiro item da R1; nenhuma página será gerada antes da sua decisão)
+
+Fatos medidos (comandos em `EVIDENCIAS.md`):
+- Família de rota igual: `/gramatica/<id>/<slug>`. Hoje há 3 pilotos de dúvida (es, en, de) + 110 guias do #729 (en 28, es 14, fr 14, it 14, de 26, br 14).
+- R1 pede páginas **por tópico** (1.515 PT + 1.417 EN), com aulas 1–2 públicas e o resto em preview. Os 110 guias são **por capítulo de livro** e publicam cena, regra, tabelas, frases e erro típico quase inteiros (só treino, chave, glossário e retorno ficam pagos).
+- Tema repetido entre as duas famílias: um tópico como «present perfect» existe como tópico (R1), como piloto de dúvida e como capítulo do livro (#729).
+
+Opções (para você escolher; custo/benefício, sem recomendação como decisão):
+
+| Opção | O que faz | Benefício | Custo/risco |
+|---|---|---|---|
+| **A. Coexistir, slugs distintos** | Guias ficam em `/gramatica/<id>/<slug-do-capítulo>`; tópicos da R1 em `/gramatica/<id>/<slug-do-tópico>` | Nada do #729 muda; sem redirect | Dois textos sobre o mesmo assunto competem no Google (canibalização) e o hub fica com 2 listas |
+| **B. Guias viram hub de tópicos** | Cada guia aponta (links internos) para os tópicos da R1 que cobre; guia continua como visão do capítulo | Reforço de link interno; estrutura clara | Exige mapa capítulo→tópicos (curadoria sua ou de script verificável) |
+| **C. Guias saem, R1 substitui** | Retirar os 110 guias do #729 antes do merge | Zero sobreposição; política grátis/pago única (decisão a) | Perde o trabalho do #729 e o baralho de frases (que depende dos guias) |
+| **D. Guias passam ao padrão preview** | Guias seguem a decisão (a): sessões 1–8 públicas, resto preview | Política única | Reescreve o #729; menos texto indexável |
+
+Restrição fixa: slug indexado não se renomeia sem redirect (G7).

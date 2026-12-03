@@ -1,0 +1,66 @@
+# Ledger de evidências do lote-mestre
+
+Uma linha por afirmação relevante (prompt-mestre 2.7). Estado segue a escada 2.1. Saídas coladas são trechos reais; `…` marca corte. Se a afirmação não está aqui, ela não existe.
+
+Convenção de origem: «prod» = domínio público medido com `curl` em 03/12/2026; «main» = worktree em `b0dd65cb`.
+
+## R0 — Inventário vivo (Seção 6 do prompt reconfirmada)
+
+| # | data | afirmação | estado | comando executado | trecho da saída |
+|---|---|---|---|---|---|
+| 1 | 03/12 | Sitemap do `.com.br` tem 57 URLs | EM PRODUÇÃO | `curl -s https://linvuu.com.br/sitemap.xml \| grep -o '<loc>' \| wc -l` | `sitemap linvuu.com.br: 57` |
+| 2 | 03/12 | Sitemap do `.com` tem 30 URLs | EM PRODUÇÃO | `curl -s https://linvuu.com/sitemap.xml \| grep -o '<loc>' \| wc -l` | `sitemap linvuu.com: 30` |
+| 3 | 03/12 | `llms.txt` do `.com` está na versão `2026-12-02 (Lote 3 GEO)` | EM PRODUÇÃO | `curl -s https://linvuu.com/llms.txt \| grep -n -i 'version'` | `5:Version: 2026-12-02 (Lote 3 GEO) · Canonical domain: https://linvuu.com …` |
+| 4 | 03/12 | Preço no `.com`: US$ 19,99/mês e US$ 149,00/ano, só em `planos.ts` | MERGEADO | `grep -n "19.99\|149" src/config/planos.ts` | `25:export const CENTAVOS_USD = { mensal: 1999, anual: 14900 } as const;` |
+| 5 | 03/12 | Região da função na Vercel é `gru1` | MERGEADO | `grep -n gru1 vercel.json` | `9:        "gru1"` |
+| 6 | 03/12 | O nome do bucket R2 é `linvuu-audio` (padrão no código) | MERGEADO | `grep -rn 'linvuu-audio' server/` | `server/audio-r2.ts:30:  const bucket = (env.R2_BUCKET ?? '').trim() \|\| 'linvuu-audio';` |
+| 7 | 03/12 | **NÃO VERIFICADO:** 11.033 MP3 no R2 | PLANEJADO | — | Sem credencial do R2 nesta sessão: **NÃO EXECUTÁVEL AQUI**. O número do prompt fica sem confirmação |
+| 8 | 03/12 | Gramática EN (`.com`): 1.417 tópicos = 1.225 (`<id>.en.json`, 5 idiomas) + 192 (`br.json`) | MERGEADO | script Node somando `content/gramatica/*.en.json` e `br.json` | `.com = 5 idiomas .en.json 1225 + br 192 = 1417` |
+| 9 | 03/12 | 3.942 erros comuns documentados no `.com` | MERGEADO | mesmo script, somando `erros[]` | `erros 3214 + 728 = 3942` |
+| 10 | 03/12 | 88 dos 215 tópicos de italiano EN têm `explicacaoEm != "en"` | MERGEADO | mesmo script, `it.en.json` | `it .en.json com explicacaoEm!=en: 88 de 215` |
+| 11 | 03/12 | Gramática PT (`.com.br`): 1.515 tópicos nos 6 idiomas sem o `br` | MERGEADO | script Node somando `content/gramatica/<id>.json` (de, en, es, fr, it, ru) | `.com.br = 6 idiomas .json sem br: 1515` |
+| 12 | 03/12 | Aulas no `.com` (llms-full): es 62, ru 78, de 72 + 4 B2, fr 62, br 62 | EM PRODUÇÃO | `curl -s https://linvuu.com/llms-full.txt \| grep -n -i "lessons"` | `…Russian course (78 lessons, A1 to B1)… German course (72 lessons … plus four additional B2 lessons)…` (it **não** conferido) |
+| 13 | 03/12 | 3 páginas de dúvida piloto no `.com.br` | EM PRODUÇÃO | `curl -s https://linvuu.com.br/sitemap.xml \| grep -o '…/gramatica/[a-z]*/[a-z-]*'` | `…/gramatica/es/falsos-amigos …/gramatica/en/present-perfect …/gramatica/de/der-die-das` |
+| 14 | 03/12 | Capítulos de livro no sitemap: 12 no `.com.br` (6 idiomas × 2) e 2 no `.com` | EM PRODUÇÃO | `curl … \| grep -o '/livros/[a-z]*/capitulo/[0-9]*' \| wc -l` | `12 URLs de capítulo; .com: 2` |
+| 15 | 03/12 | **Fato do prompt desatualizado (2.10.3):** «800 frases dos 7 livros» | — | contagem sobre `content/gramatica-paginas/**` no #729 (soma de `frases` por guia) | 800 linhas na tabela de frases do pacote, das quais **51 eram rodapé de PDF/prosa fora de lugar**; restam 749 reais e 744 únicas por idioma. O repo `Linvuu-Livros-em-PDF` é privado e **não foi acessado**: o 800 do prompt só se confirma como contagem do pacote bruto |
+| 16 | 03/12 | Adaptador FSRS: ts-fsrs 5.4.2, retenção 0,9, teto 365, fuzz ligado | MERGEADO | `grep -n "request_retention" src/lib/revisao/fsrsAdaptador.ts` ; `grep '"ts-fsrs"' package.json` | `11:export const PARAMETROS = generatorParameters({ request_retention: 0.9, maximum_interval: 365, enable_fuzz: true });` ; `"ts-fsrs": "5.4.2",` |
+| 17 | 03/12 | `src/lib/revisaoWeb/` tem 7 arquivos | MERGEADO | `ls src/lib/revisaoWeb` | `agenda.ts armazem.ts atalhos.ts pratica.ts resumo.ts textos.ts useRevisaoWeb.ts` |
+| 18 | 03/12 | Existem narração, TTS, compiladores, SEO/prerender e o pipeline APK citados em 6.3 | MERGEADO | `ls` dos 13 caminhos | todos retornaram `ok` (`src/lib/narracao.ts`, `scripts/narracao-csv.ts`, `scripts/gerar-audios*.{mjs,py}`, `scripts/compilar-aulas.mjs`, `scripts/seo.mjs`, `scripts/prerender.mjs`, `scripts/validar-prerender.mjs`, `scripts/auditar-rotas-dominios.mjs`, `capacitor.config.ts`, `scripts/app-android.mjs`, `tsconfig.apk.json`) |
+| 19 | 03/12 | **Fato do prompt desatualizado (2.10.3):** `/ex-alunos-udemy` e `/livro/gramatica-ru` servem português no `.com` | EM PRODUÇÃO | `curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}' https://linvuu.com/ex-alunos-udemy` (e `/livro/gramatica-ru`) | `301 -> https://linvuu.com.br/ex-alunos-udemy` ; `301 -> https://linvuu.com.br/livro/gramatica-ru`. O `lang="pt-BR"` medido no prompt era o do `.com.br` depois do redirecionamento. A dívida «PT no `.com`» desses dois endereços **não existe** hoje |
+| 20 | 03/12 | `/contato` no `.com` já está em inglês | EM PRODUÇÃO | `curl -s -L https://linvuu.com/contato \| grep -o '<html[^>]*>'` | `<html lang="en">` ; `<title>Contact Linvuu: e-mail, WhatsApp and LinkedIn · Linvuu` |
+
+## R0 — Verificações do branch
+
+| # | data | afirmação | estado | comando executado | trecho da saída |
+|---|---|---|---|---|---|
+| 21 | 03/12 | `main` (b0dd65cb) constrói inteira, com prerender de 89 páginas | TESTADO | `npm run -s build:website` | `[prerender] 89 de 89 páginas com o HTML real` ; `exit 0` |
+| 22 | 03/12 | `tsc --noEmit` limpo no branch da R0 | TESTADO | `npx tsc --noEmit -p .` | sem saída; `exit=0` |
+| 23 | 03/12 | Matriz de rotas e domínios continua conforme | TESTADO | `npm run -s audit:rotas-dominios` | `OK: sitemaps, canonical, hreflang (paridade e reciprocidade), órfãs e idioma sem problemas nos dois domínios.` |
+| 24 | 03/12 | SEO público, inventário e títulos continuam verdes | TESTADO | `node --import tsx scripts/testar-seo-publico.ts` ; `…testar-inventario-seo.ts` ; `…testar-titulos.ts` | `SEO público: proposta consistente…` ; `{"sessoes":3680,"pagas":3568,"gratuitas":112,"sitemap":87,"resultado":"conforme"}` ; `OK: 69 descrições indexáveis entre 120 e 160 caracteres nos dois domínios.` |
+| 25 | 03/12 | Conteúdo e travas EN íntegros | TESTADO | `node scripts/conteudo.mjs --check` ; `node scripts/travas-en.mjs` | `ok: catálogo completo validado — 460 aulas · 1840 dias-fonte …` ; `travas-en: ok — 1473 arquivos em inglês intactos` |
+| 26 | 03/12 | `llms` regenerado só muda a linha de versão; sitemaps não mudam | TESTADO | `node scripts/seo.mjs` ; `git diff --stat` | `sitemap .com.br: 57 endereços (pt-BR) · sitemap .com: 30 endereços (en)` ; 5 arquivos, `5 insertions(+), 5 deletions(-)`; `git diff --stat -- content/sitemaps` vazio |
+
+## Dependência (item 5 da ordem de 03/12)
+
+| # | data | afirmação | estado | comando executado | trecho da saída |
+|---|---|---|---|---|---|
+| 27 | 03/12 | A falha de auditoria de dependências existe na própria `main`, não no #729 | TESTADO | `npm audit --audit-level=moderate` em `b0dd65cb` | `websocket-driver  <0.8.2 … Severity: high … GHSA-j7r2-xppq-m353 … 1 high severity vulnerability` |
+| 28 | 03/12 | O override de #715 fixava a versão vulnerável | MERGEADO | `git log --oneline -S'"websocket-driver": "0.8.1"' -- package.json` | `741993f6 fix(deps): overrides mínimos para websocket-driver, fast-xml-parser e tar (#715)` |
+| 29 | 03/12 | `websocket-driver` 0.8.3 existe e é Apache-2.0 | — | `npm view websocket-driver versions` ; `npm view websocket-driver@latest license` | `…"0.8.1","0.8.2","0.8.3"]` ; `Apache-2.0` |
+| 30 | 03/12 | Com o override em 0.8.3 a auditoria zera | TESTADO | `node` trocando 1 linha ; `npm install --package-lock-only --ignore-scripts` ; `npm audit --audit-level=moderate` | `found 0 vulnerabilities` ; diff: `package.json` 1/1, `package-lock.json` 3/3. PR #730 (Draft). **Não testado em runtime**: o caminho de WebSocket do Firebase Admin não é exercitado pelos testes locais |
+
+## LCP (R0, item 5)
+
+| # | data | afirmação | estado | comando executado | trecho da saída |
+|---|---|---|---|---|---|
+| 31 | 03/12 | LCP simulado de `/gramatica/ru`: 4.886 ms nas 3 execuções | TESTADO | `lighthouse http://127.0.0.1:4398/gramatica/ru --only-categories=performance` ×3 | `ru-1 perf 79 LCP 4886 ms …` ; `ru-2 perf 81 LCP 4886` ; `ru-3 perf 81 LCP 4886` |
+| 32 | 03/12 | LCP simulado de `/por-que-linvuu`: 3.855 / 3.708 / 912 ms | TESTADO | idem na outra URL | `pq-1 perf 88 LCP 3855` ; `pq-2 perf 89 LCP 3708` ; `pq-3 perf 100 LCP 912` |
+| 33 | 03/12 | O elemento da LCP é texto (`p.lead`) nas duas páginas e o TTFB é baixo | TESTADO | leitura de `lcp-breakdown-insight` nos JSON | `"selector":"div#root > main#conteudo-principal > div.pagina > p.lead"` ; `timeToFirstByte 20.1 ms`, `elementRenderDelay 543 ms` (ru-1) ; `5.2 ms` / `456 ms` (pq-1) |
+| 34 | 03/12 | Detalhes e limites do diagnóstico | — | — | `docs/lote-mestre/LCP-DIAGNOSTICO.md` |
+
+## Regras de processo
+
+| # | data | afirmação | estado | comando executado | trecho da saída |
+|---|---|---|---|---|---|
+| 35 | 03/12 | Fila de PRs respeita «3 abertos + 3 rascunhos» | — | `gh pr list --state open --json …` | `abertos(não-draft): 0 rascunhos: 3` (#730, #729, #727) antes do PR da R0 |
+| 36 | 03/12 | Exceções aceitas por Felipe (E1–E3) | — | — | `docs/lote-mestre/REGISTRO-LIBERACAO.md` §2 |
