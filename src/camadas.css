@@ -313,3 +313,87 @@ main.site-camadas{min-height:100vh}
 .rv-acoes{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:6px 0 0}
 .rv-acoes .btn{min-height:48px}
 .rv-acoes a:not(.btn){color:var(--link);text-decoration:underline;text-underline-offset:3px;min-height:48px;display:inline-flex;align-items:center}
+/* Guia de gramática (/gramatica/<idioma>/<slug>): desenho dos livros — seções com ícone, caixas por função, tabelas legíveis */
+.gg-artigo{max-width:46rem}
+.gg-topo{margin:0 0 2.2rem}
+.gg-sobre{margin:0 0 .5rem;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--site-ocre-texto)}
+.gg-meta{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;margin:.7rem 0 1.1rem;font-size:14px;color:var(--fg-3)}
+.gg-nivel{display:inline-flex;align-items:center;min-height:26px;padding:0 .65rem;border-radius:var(--r-pill);background:var(--site-cartao);border:1px solid var(--site-borda-cartao);color:var(--mat-verde);font-weight:700;font-size:13px}
+.gg-lead{margin:0;padding:.9rem 1.1rem;border-left:3px solid var(--sc-gold);background:var(--site-cartao);border-radius:0 12px 12px 0}
+.gg-h2{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:500;font-size:1.55rem;line-height:1.2;margin:2.6rem 0 1rem;color:var(--fg-1)}
+.gg-icone{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--bg-marca);color:var(--fg-sobre-marca)}
+.gg-h3{font-family:var(--font-display);font-weight:500;font-size:1.2rem;line-height:1.3;margin:1.8rem 0 .6rem;color:var(--fg-1)}
+.gg-p{margin:0 0 .9rem;line-height:1.65;color:var(--fg-2);max-width:66ch}
+.gg-suave{color:var(--fg-3)}
+.gg-bloco{min-width:0}
+.gg-cartao{background:var(--site-cartao);border:1px solid var(--site-borda-cartao);border-radius:14px}
+.gg-caixa{border-radius:14px;padding:1rem 1.2rem}
+.gg-caixa .gg-bloco>:first-child{margin-top:0}
+.gg-ocre{background:var(--site-superficie-ocre)}
+.gg-verde{background:var(--site-superficie-verde)}
+.gg-cena{padding:1rem 1.2rem;max-width:40rem}
+.gg-fala{display:grid;gap:.15rem;margin:0 0 .8rem;line-height:1.55;color:var(--fg-1)}
+.gg-quem{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mat-verde)}
+.gg-traducao{border-top:1px solid var(--linha);padding-top:.6rem}
+.gg-traducao summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mat-verde)}
+.gg-em30{background:var(--bg-marca);color:var(--fg-sobre-marca);border-radius:14px;padding:1.1rem 1.3rem}
+.gg-em30-sub{margin:0 0 .8rem;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-sobre-marca-2)}
+.gg-em30 ol{list-style:decimal;margin:0;padding-left:1.6rem;display:grid;gap:.7rem;line-height:1.6}
+.gg-em30 li::marker{color:var(--sc-gold);font-family:var(--font-display);font-weight:700}
+.gg-em30 strong{color:var(--fg-sobre-marca)}
+.gg-tabela-caixa{max-width:100%}
+.gg-tabela{font-size:15px}
+.gg-tabela caption{font-size:13px;color:var(--fg-3);font-weight:600}
+.gg-tabela th{background:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);border-bottom:2px solid var(--linha)}
+.gg-tabela tbody tr:nth-child(even){background:var(--site-cartao)}
+.gg-tabela td:first-child{color:var(--fg-1);font-weight:600}
+.gg-frases{list-style:none;margin:0 0 1rem;padding:0}
+.gg-frases li{display:grid;gap:.2rem .9rem;padding:.75rem 1.1rem;border-top:1px solid var(--linha)}
+.gg-frases li:first-child{border-top:0}
+.gg-alvo{font-family:var(--font-display);font-size:1.08rem;color:var(--fg-1)}
+.gg-trad{color:var(--fg-3);font-size:15px}
+@media (min-width:640px){.gg-frases li{grid-template-columns:1fr 1fr}.gg-trad{border-left:1px solid var(--linha);padding-left:.9rem}}
+.gg-treinar{display:grid;gap:.4rem;justify-items:start}
+.gg-treinar .btn{min-height:48px}
+.gg-treinar a:not(.btn),.gg-navegacao>p a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.gg-erros-lista{list-style:none;margin:0 0 1rem;padding:0}
+.gg-erros-lista li{padding:.75rem 1.1rem;border-top:1px solid var(--linha);line-height:1.55;color:var(--fg-1)}
+.gg-erros-lista li:first-child{border-top:0}
+.gg-erros{list-style:none;margin:0 0 .9rem;padding:0;display:grid;gap:.6rem}
+.gg-erro{display:grid;gap:.5rem;background:var(--site-cartao);border:1px solid var(--site-borda-cartao);border-radius:12px;padding:.8rem 1rem}
+@media (min-width:720px){.gg-erro:has(.gg-erro-porque){grid-template-columns:1fr 1fr 1.4fr}}
+.gg-erro p{margin:0;display:grid;gap:.15rem;line-height:1.5}
+.gg-rotulo{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);display:inline-flex;align-items:center;gap:.2rem}
+.gg-erro-errado span:last-child{color:var(--erro);text-decoration:line-through;text-decoration-thickness:1px}
+.gg-erro-errado .gg-rotulo{color:var(--erro)}
+.gg-erro-certo span:last-child{color:var(--fg-1);font-weight:600}
+.gg-erro-certo .gg-rotulo{color:var(--mat-verde)}
+.gg-erro-porque{color:var(--fg-2)}
+.gg-resumo{margin:0;padding-left:2.4rem;display:grid;gap:.45rem;line-height:1.6;color:var(--fg-1)}
+.gg-pratica{margin-top:3rem;border:1.5px dashed var(--site-borda-cartao);border-radius:16px;padding:1.3rem 1.4rem;background:var(--site-cartao)}
+.gg-h2-simples{margin-top:0;font-size:1.3rem}
+.gg-cadeado{display:inline-grid;color:var(--mat-verde)}
+.gg-navegacao{margin-top:2.6rem;border-top:1px solid var(--linha);padding-top:1.4rem}
+.gg-vizinhos{display:grid;gap:.6rem;margin:0 0 1.2rem}
+@media (min-width:640px){.gg-vizinhos{grid-template-columns:1fr 1fr}}
+.gg-vizinho{display:grid;gap:.2rem;min-height:48px;padding:.75rem 1rem;border:1px solid var(--site-borda-cartao);border-radius:12px;background:var(--site-cartao);color:var(--fg-1);text-decoration:none;font-weight:600;line-height:1.35}
+.gg-vizinho:hover{border-color:var(--mat-verde)}
+.gg-vizinho-prox{text-align:right;justify-items:end}
+.gg-outros{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.1rem}
+.gg-outros a{display:flex;gap:.7rem;align-items:center;min-height:44px;padding:.35rem .5rem;border-radius:10px;color:var(--fg-1);text-decoration:none}
+.gg-outros a:hover{background:var(--site-cartao);color:var(--mat-verde)}
+.gg-num{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--site-cartao);border:1px solid var(--site-borda-cartao);color:var(--mat-verde);font-family:var(--font-display);font-weight:700;font-size:13px}
+/* Hub do idioma: capítulos por nível, número em círculo, título e uma linha de descrição */
+.gh-nivel{margin:1.4rem 0 0}
+.gh-nivel-t{display:flex;align-items:center;gap:.7rem;font-family:var(--font-display);font-weight:500;font-size:1.15rem;margin:0 0 .4rem;color:var(--fg-1)}
+.gh-nivel-t::after{content:'';flex:1;height:1px;background:var(--linha)}
+.gh-nivel-t span{font-family:var(--font-body);font-size:13px;color:var(--fg-3);font-weight:400}
+.gh-lista{list-style:none;margin:0;padding:0}
+.gh-lista li{border-top:1px solid var(--linha)}
+.gh-lista li:first-child{border-top:0}
+.gh-lista a{display:flex;gap:.8rem;align-items:flex-start;min-height:48px;padding:.7rem .5rem;border-radius:10px;color:var(--fg-1);text-decoration:none}
+.gh-lista a:hover{background:var(--site-cartao)}
+.gh-texto{display:grid;gap:.15rem;min-width:0}
+.gh-titulo{font-family:var(--font-display);font-size:1.05rem;line-height:1.35}
+.gh-lista a:hover .gh-titulo{color:var(--mat-verde)}
+.gh-desc{font-size:14px;color:var(--fg-3);line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}

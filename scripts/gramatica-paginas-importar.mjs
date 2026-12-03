@@ -80,6 +80,14 @@ const limpaFrases = (fs_) => fs_.filter((f) => !ehLixoDeFrase(f));
 const espacaRotulo = (t) => t.replace(/^([^:]{3,90}[\p{L}\p{N})!?]):(?=[\p{L}(])/u, '$1: ');
 // O PDF corta frases na quebra de página/coluna: a continuação chega como parágrafo novo, em minúscula. Junta ao anterior.
 const repara = (ps) => { const out = []; for (const t of (ps ?? [])) { const x = String(t).replace(/\s+/g, ' ').trim(); if (!x) continue; if (out.length && /^\p{Ll}/u.test(x)) out[out.length - 1] += ' ' + x; else out.push(x); } return out; };
+// O reparo acima junta à introdução do «erro típico» as linhas achatadas da tabela (começam em minúscula: «… salgo. yo quero yo quiero A vogal …»).
+// A tabela já é publicada inteira: a introdução termina onde começa a 1ª linha dela (só quando o texto seguinte é mesmo essa linha).
+const semTabelaColada = (ps, tabela) => {
+  const l0 = tabela?.linhas?.[0];
+  if (!l0 || l0.length < 2) return ps;
+  const marca = `${String(l0[0]).trim()} ${String(l0[1]).trim()}`;
+  return ps.map((p) => { const k = p.indexOf(marca); return k > 40 ? p.slice(0, k).trim() : p; });
+};
 const lista = [];
 const excluidos = [];
 let n = 0;
@@ -123,7 +131,7 @@ for (const pasta of Object.keys(IDIOMA)) {
       secoes: Array.isArray(j.secoes) ? {} : Object.fromEntries(Object.entries(j.secoes ?? {}).map(([k, v]) => [k, RS(v)])),
       em30: R(j.em30).map(espacaRotulo), porDentro: (j.porDentro ?? []).map(RS), frases: limpaFrases(j.frases ?? []),
       // «Erro típico»: quando a tabela Errado/Certo/Por quê foi lida, os parágrafos depois da introdução são as próprias linhas dela, achatadas.
-      erro: j.erro ? { ...j.erro, paragrafos: (j.erro.tabela?.linhas?.length ?? 0) >= 3 ? R(j.erro.paragrafos).slice(0, 1) : R(j.erro.paragrafos) } : null,
+      erro: j.erro ? { ...j.erro, paragrafos: (j.erro.tabela?.linhas?.length ?? 0) >= 3 ? semTabelaColada(R(j.erro.paragrafos).slice(0, 1), j.erro.tabela) : R(j.erro.paragrafos) } : null,
       resumo: R(j.resumo),
       // O treino (4 degraus), a chave, o glossário e o retorno espaçado NÃO são publicados: ficam no livro e no curso.
       treino: { itens: j.pratica?.treino?.nItens ?? 0, glossario: j.pratica?.glossario?.total ?? 0 },

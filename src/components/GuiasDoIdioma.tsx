@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
-import { caminhoGuia, TEXTOS_GUIA, type ItemIndiceGuia } from '../lib/gramaticaGuias';
+import { caminhoGuia, TEXTOS_GUIA, tituloCurto, type ItemIndiceGuia } from '../lib/gramaticaGuias';
 import { caminhoFrases } from '../lib/gramaticaBaralho';
 import { TEXTOS_FRASES as X } from '../lib/frases/textosFrases';
 
@@ -30,7 +30,24 @@ export function GuiasDoIdioma({ idioma, nome }: { idioma: string; nome: string }
           <br /><small>{X.hubTreinarAjuda}</small>
         </p>
       )}
-      <ul>{lista.map((x) => <li key={x.slug}><Link to={caminhoGuia(x.idioma, x.slug)}>{x.titulo}</Link></li>)}</ul>
+      {[...new Set(lista.map((x) => x.nivel))].map((nivel) => {
+        const doNivel = lista.filter((x) => x.nivel === nivel);
+        return (
+          <section key={nivel} className="gh-nivel" aria-labelledby={`gh-${nivel}`}>
+            <h3 id={`gh-${nivel}`} className="gh-nivel-t">{T.nivel} {nivel}<span>{doNivel.length}</span></h3>
+            <ul className="gh-lista">
+              {doNivel.map((x) => (
+                <li key={x.slug}>
+                  <Link to={caminhoGuia(x.idioma, x.slug)}>
+                    <span className="gg-num" aria-hidden="true">{x.num}</span>
+                    <span className="gh-texto"><span className="gh-titulo">{tituloCurto(x.titulo)}</span><span className="gh-desc">{x.descricao}</span></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </nav>
   );
 }

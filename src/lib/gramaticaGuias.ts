@@ -3,6 +3,8 @@
 // (src/lib/gramaticaGuiasServidor.ts) e entregue ao navegador por /api/gramatica/<idioma>/<slug>: nada disto entra no bundle.
 // Este módulo é puro (sem fs, sem DOM): tipos, textos e caminhos usados nos dois lados.
 
+/** Título sem o sufixo de SEO («: gramática do espanhol», «— alemão», «— Portuguese»): dentro do hub do idioma ele só repete o nome. */
+export const tituloCurto = (t: string) => t.replace(/(?::\s+gramática d[oa]\s+\p{L}+|\s+—\s+\p{L}+)$/u, '');
 export interface TabelaGuia { cabecalho: string[]; linhas: string[][] }
 export interface SecaoGuia { titulo?: string; paragrafos: string[]; tabelas?: TabelaGuia[]; /** Continuação de uma seção (sem título próprio): nome da seção, só para a legenda das tabelas. */ legenda?: string }
 export interface Guia {
@@ -38,6 +40,9 @@ export const TEXTOS_GUIA = {
     nivel: 'Nível', cena: 'A cena', verTraducao: 'Ver a tradução da cena', armadilha: 'A armadilha do português', descubra: 'Descubra a regra',
     em30: 'Em 30 segundos', porDentro: 'Por dentro da regra', frases: 'Frases de ouro', colFrase: 'Frase', colPt: 'Em português',
     erro: 'O erro típico de quem fala português', resumo: 'Resumo', depois: 'Para praticar',
+    capitulo: (n: number, nome: string) => `Capítulo ${n} · ${nome.toLowerCase()} explicado em português`, em30Sub: 'A regra que já funciona na conversa',
+    frasesSub: 'Frases prontas para usar e adaptar: a gramática do capítulo já está dentro delas.', errado: 'Errado', certo: 'Correto', porque: 'Por quê',
+    praticaT: 'A parte que fixa: o treino guiado',
     depoisTexto: (nome: string, itens: number) => `O capítulo de ${nome} no livro ainda traz um treino em quatro degraus${itens ? ` (${itens} itens)` : ''}, a chave comentada, o glossário e o retorno espaçado. A prática e a correção ficam no livro e no curso, com áudio em cada frase. As 2 primeiras aulas do curso são grátis, sem cartão.`,
     cursoGratis: 'Começar pelas 2 aulas grátis', livro: (nome: string) => `Livro de ${nome}`, hub: (nome: string) => `Gramática do ${nome}`,
     outros: (nome: string) => `Outros guias de gramática do ${nome}`, anterior: 'Anterior', proximo: 'Próximo', carregando: 'Carregando o guia…', indisponivel: 'Não foi possível abrir este guia agora. Tente de novo em instantes.',
@@ -48,6 +53,9 @@ export const TEXTOS_GUIA = {
     nivel: 'Level', cena: 'The scene', verTraducao: 'Show the translation of the scene', armadilha: 'The trap', descubra: 'Discover the rule',
     em30: 'In 30 seconds', porDentro: 'Inside the rule', frases: 'Golden phrases', colFrase: 'Phrase', colPt: 'In English',
     erro: 'The typical mistake', resumo: 'Summary', depois: 'Keep practising',
+    capitulo: (n: number) => `Chapter ${n} · Portuguese explained in English`, em30Sub: 'The rule that already works in conversation',
+    frasesSub: 'Ready-made phrases to use and adapt: the chapter grammar is already built in.', errado: 'Wrong', certo: 'Right', porque: 'Why',
+    praticaT: 'The part that makes it stick: guided practice',
     depoisTexto: (nome: string, itens: number) => `The ${nome} book chapter also has a four-step drill${itens ? ` (${itens} items)` : ''}, an answer key with comments, a glossary and spaced review. Practice and correction live in the book and the course, with audio for every phrase. The first 2 lessons of the course are free, no card needed.`,
     cursoGratis: 'Start with the 2 free lessons', livro: (nome: string) => `${nome} book`, hub: (nome: string) => `${nome} grammar`,
     outros: (nome: string) => `More ${nome} grammar guides`, anterior: 'Previous', proximo: 'Next', carregando: 'Loading the guide…', indisponivel: 'We could not open this guide right now. Please try again in a moment.',

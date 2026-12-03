@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import '../materiais.css';
 import { usePageTitle } from '../lib/usePageTitle';
 import { api } from '../lib/api';
-import { caminhoGuia, inicialMaiuscula, sinal, TEXTOS_GUIA, type Guia, type ItemIndiceGuia, type SecaoGuia, type TabelaGuia } from '../lib/gramaticaGuias';
+import { caminhoGuia, inicialMaiuscula, sinal, TEXTOS_GUIA, tituloCurto, type Guia, type ItemIndiceGuia, type SecaoGuia, type TabelaGuia } from '../lib/gramaticaGuias';
 import { caminhoFrases } from '../lib/gramaticaBaralho';
 import { TEXTOS_FRASES as X } from '../lib/frases/textosFrases';
+import { Chevron, IconeAlerta, IconeCadeado, IconeCamadas, IconeCena, IconeErro, IconeFrase, IconeLista, IconeRaio } from '../components/Icones';
 import NaoEncontrada from './NaoEncontrada';
 
 // Guia de gramática (/gramatica/<idioma>/<slug>): um capítulo do livro, em página aberta e sem cadastro: cena, regra, tabelas, frases de ouro
@@ -14,11 +15,12 @@ import NaoEncontrada from './NaoEncontrada';
 // Português só no .com.br; o guia em inglês (curso `br`) só no .com — o servidor responde 404 no domínio errado.
 
 interface Resposta { guia: Guia; anterior?: ItemIndiceGuia; proximo?: ItemIndiceGuia; outros: ItemIndiceGuia[] }
+type Textos = (typeof TEXTOS_GUIA)[keyof typeof TEXTOS_GUIA];
 
 function Tabela({ t, lang, titulo }: { t: TabelaGuia; lang: string; titulo: string }) {
   return (
-    <div className="mat-tabela-caixa" role="region" aria-label={titulo} tabIndex={0}>
-      <table className="mat-tabela">
+    <div className="mat-tabela-caixa gg-tabela-caixa" role="region" aria-label={titulo} tabIndex={0}>
+      <table className="mat-tabela gg-tabela">
         <caption>{titulo}</caption>
         <thead><tr>{t.cabecalho.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead>
         <tbody>{t.linhas.map((l, i) => <tr key={i}>{l.map((v, j) => <td key={j} lang={lang}>{v}</td>)}</tr>)}</tbody>
@@ -29,11 +31,53 @@ function Tabela({ t, lang, titulo }: { t: TabelaGuia; lang: string; titulo: stri
 
 function Secao({ s, lang, legenda }: { s: SecaoGuia; lang: string; legenda: string }) {
   return (
-    <div>
-      {s.titulo && <h3 className="mat-h3">{s.titulo}</h3>}
-      {s.paragrafos.map((p, i) => <p key={i} className="mat-p">{p}</p>)}
+    <div className="gg-bloco">
+      {s.titulo && <h3 className="gg-h3">{s.titulo}</h3>}
+      {s.paragrafos.map((p, i) => <p key={i} className="gg-p">{p}</p>)}
       {(s.tabelas ?? []).map((t, i) => <Tabela key={i} t={t} lang={lang} titulo={s.titulo ?? s.legenda ?? legenda} />)}
     </div>
+  );
+}
+
+/** Título de seção com o ícone em quadrado verde, como no desenho dos livros. */
+function Titulo({ id, icone, children }: { id: string; icone: ReactNode; children: ReactNode }) {
+  return <h2 id={id} className="gg-h2"><span className="gg-icone" aria-hidden="true">{icone}</span>{children}</h2>;
+}
+
+/** «Em 30 segundos»: a primeira frase de cada item em destaque, o resto em seguida. */
+function ItemEm30({ texto }: { texto: string }) {
+  const limpo = sinal(texto).replace(/^\d+\.\s*/, '');
+  const m = /^(.{3,140}?[.:])\s+(.+)$/s.exec(limpo);
+  return m ? <><strong>{m[1]}</strong> {m[2]}</> : <>{limpo}</>;
+}
+
+/** Erro típico em cartões. Tabela Errado/Certo/Por quê vira um cartão por linha; no russo, a linha «Errado: … · Correto: …» também. */
+function Erro({ g, T, lang }: { g: Guia; T: Textos; lang: string }) {
+  const e = g.erro!;
+  const t = e.tabela;
+  const cols = (t?.cabecalho ?? []).map((c) => c.toLowerCase());
+  const col = (re: RegExp, padrao: number) => { const i = cols.findIndex((c) => re.test(c)); return i >= 0 ? i : padrao; };
+  const iE = col(/errad|wrong/, 0), iC = col(/cert|corret|right/, 1), iP = col(/qu[eê]|why/, 2);
+  const cartao = (errado: string, certo: string, porque: string | undefined, k: number) => (
+    <li key={k} className="gg-erro">
+      <p className="gg-erro-errado"><span className="gg-rotulo">{T.errado}</span><span lang={lang}>{errado}</span></p>
+      <p className="gg-erro-certo"><span className="gg-rotulo">{T.certo}</span><span lang={lang}>{certo}</span></p>
+      {porque && <p className="gg-erro-porque"><span className="gg-rotulo">{T.porque}</span>{porque}</p>}
+    </li>
+  );
+  const linhaRu = /^Errado:\s*(.+?)\s*·\s*Correto:\s*(.+)$/;
+  // Tabela íntegra (cada linha com errado e certo em células próprias) vira cartões rotulados. Nas tabelas do pacote em que a
+  // extração juntou a linha inteira numa célula, os rótulos mentiriam: cada linha aparece como um item, sem cabeçalho.
+  const integra = !!t && t.linhas.length > 0 && t.linhas.every((l) => l.filter((c) => String(c).trim()).length >= 2);
+  return (
+    <>
+      {e.paragrafos.map((p, i) => {
+        const m = linhaRu.exec(p);
+        return m ? <ul key={i} className="gg-erros">{cartao(m[1], m[2], undefined, i)}</ul> : <p key={i} className="gg-p">{p}</p>;
+      })}
+      {t && integra && <ul className="gg-erros">{t.linhas.map((l, i) => cartao(l[iE] ?? '', l[iC] ?? '', l[iP], i))}</ul>}
+      {t && !integra && <ul className="gg-cartao gg-erros-lista">{t.linhas.map((l, i) => <li key={i}>{l.filter((c) => String(c).trim()).join(' ')}</li>)}</ul>}
+    </>
   );
 }
 
@@ -68,65 +112,72 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
   const nome = inicialMaiuscula(g.nomeIdioma);
   const outros = dados.outros.filter((o) => o.slug !== g.slug);
   return (
-    <div className="pagina mat">
+    <div className="pagina mat gg">
       <nav className="mat-trilha" aria-label={T.trilha}>
         <Link to="/gramatica">{T.gramatica}</Link><span aria-hidden="true"> › </span>
         <Link to={`/gramatica/${g.idioma}`}>{nome}</Link><span aria-hidden="true"> › </span>
         <span aria-current="page">{g.h1}</span>
       </nav>
-      <article className="mat-aula">
-        <header className="mat-topo">
+      <article className="mat-aula gg-artigo">
+        <header className="gg-topo">
+          <p className="gg-sobre">{T.capitulo(g.num, g.nomeIdioma)}</p>
           <h1 className="pagina-h1">{g.h1}</h1>
-          <p className="lead">{g.meta || g.descricao}</p>
-          <p className="mat-meta">{T.autoria} · {T.nivel} {g.nivel}</p>
+          <p className="gg-meta"><span className="gg-nivel">{T.nivel} {g.nivel}</span><span>{T.autoria}</span></p>
+          <p className="lead gg-lead">{g.meta || g.descricao}</p>
         </header>
 
         {g.cena && g.cena.falas.length > 0 && (
           <section aria-labelledby="guia-cena">
-            <h2 id="guia-cena" className="mat-h2">{T.cena}</h2>
-            <p className="mat-p">{g.cena.contexto}</p>
-            <ul className="mat-lista">
-              {g.cena.falas.map((f, i) => <li key={i}><strong>{f.quem}:</strong> <span lang={lang}>{f.fala}</span></li>)}
-            </ul>
-            {g.cena.traducao && <details><summary>{T.verTraducao}</summary><p className="mat-p">{g.cena.traducao}</p></details>}
+            <Titulo id="guia-cena" icone={<IconeCena />}>{T.cena}</Titulo>
+            {g.cena.contexto && <p className="gg-p gg-suave">{g.cena.contexto}</p>}
+            <div className="gg-cartao gg-cena">
+              {g.cena.falas.map((f, i) => <p key={i} className="gg-fala"><span className="gg-quem">{f.quem}</span><span lang={lang}>{f.fala}</span></p>)}
+              {g.cena.traducao && <details className="gg-traducao"><summary>{T.verTraducao}</summary><p className="gg-p">{g.cena.traducao}</p></details>}
+            </div>
           </section>
         )}
 
         {g.secoes.armadilha && (
           <section aria-labelledby="guia-armadilha">
-            <h2 id="guia-armadilha" className="mat-h2">{T.armadilha}</h2>
-            <Secao s={g.secoes.armadilha} lang={lang} legenda={T.armadilha} />
+            <Titulo id="guia-armadilha" icone={<IconeAlerta />}>{T.armadilha}</Titulo>
+            <div className="gg-caixa gg-ocre"><Secao s={g.secoes.armadilha} lang={lang} legenda={T.armadilha} /></div>
           </section>
         )}
         {g.secoes.descubra && (
           <section aria-labelledby="guia-descubra">
-            <h2 id="guia-descubra" className="mat-h2">{T.descubra}</h2>
+            <Titulo id="guia-descubra" icone={<IconeCamadas />}>{T.descubra}</Titulo>
             <Secao s={g.secoes.descubra} lang={lang} legenda={T.descubra} />
           </section>
         )}
 
         {g.em30.length > 0 && (
           <section aria-labelledby="guia-em30">
-            <h2 id="guia-em30" className="mat-h2">{T.em30}</h2>
-            <ol className="mat-lista">{g.em30.map((x, i) => <li key={i}>{sinal(x)}</li>)}</ol>
+            <Titulo id="guia-em30" icone={<IconeRaio />}>{T.em30}</Titulo>
+            <div className="gg-em30">
+              <p className="gg-em30-sub">{T.em30Sub}</p>
+              <ol>{g.em30.map((x, i) => <li key={i}><ItemEm30 texto={x} /></li>)}</ol>
+            </div>
           </section>
         )}
 
         {g.porDentro.length > 0 && (
           <section aria-labelledby="guia-por-dentro">
-            <h2 id="guia-por-dentro" className="mat-h2">{T.porDentro}</h2>
+            <Titulo id="guia-por-dentro" icone={<IconeCamadas />}>{T.porDentro}</Titulo>
             {g.porDentro.map((s, i) => <Secao key={i} s={s} lang={lang} legenda={T.porDentro} />)}
           </section>
         )}
 
         {g.frases.length > 0 && (
           <section aria-labelledby="guia-frases">
-            <h2 id="guia-frases" className="mat-h2">{T.frases}</h2>
-            <ul className="mat-lista">{g.frases.map((f, i) => <li key={i}><strong lang={lang}>{f.alvo}</strong> — {f.pt}</li>)}</ul>
+            <Titulo id="guia-frases" icone={<IconeFrase />}>{T.frases}</Titulo>
+            <p className="gg-p gg-suave">{T.frasesSub}</p>
+            <ul className="gg-cartao gg-frases">
+              {g.frases.map((f, i) => <li key={i}><span className="gg-alvo" lang={lang}>{f.alvo}</span><span className="gg-trad">{f.pt}</span></li>)}
+            </ul>
             {!g.emIngles && (
-              <p className="mat-p">
-                <Link className="btn btn-ghost" to={`${caminhoFrases(g.idioma)}?unidade=${g.slug}`} data-cta="guia_frases">{X.guiaTreinar}</Link>
-                <br /><small>{X.guiaTreinarAjuda(g.frases.length)} <Link to="/revisao">{X.comoFunciona}</Link></small>
+              <p className="gg-p gg-treinar">
+                <Link className="btn btn-primary" to={`${caminhoFrases(g.idioma)}?unidade=${g.slug}`} data-cta="guia_frases">{X.guiaTreinar}</Link>
+                <small>{X.guiaTreinarAjuda(g.frases.length)} <Link to="/revisao">{X.comoFunciona}</Link></small>
               </p>
             )}
           </section>
@@ -134,38 +185,45 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
 
         {g.erro && (
           <section aria-labelledby="guia-erro">
-            <h2 id="guia-erro" className="mat-h2">{T.erro}</h2>
-            {g.erro.paragrafos.map((p, i) => <p key={i} className="mat-p">{p}</p>)}
-            {g.erro.tabela && <Tabela t={g.erro.tabela} lang={lang} titulo={T.erro} />}
+            <Titulo id="guia-erro" icone={<IconeErro />}>{T.erro}</Titulo>
+            <Erro g={g} T={T} lang={lang} />
           </section>
         )}
 
         {g.resumo.length > 0 && (
           <section aria-labelledby="guia-resumo">
-            <h2 id="guia-resumo" className="mat-h2">{T.resumo}</h2>
-            <ul className="mat-lista">{g.resumo.map((x, i) => <li key={i}>{x}</li>)}</ul>
+            <Titulo id="guia-resumo" icone={<IconeLista />}>{T.resumo}</Titulo>
+            <ul className="gg-caixa gg-verde gg-resumo">{g.resumo.map((x, i) => <li key={i}>{x}</li>)}</ul>
           </section>
         )}
 
-        <section aria-labelledby="guia-depois" className="mat-depois">
-          <h2 id="guia-depois" className="mat-h2">{T.depois}</h2>
-          <p className="mat-p">{T.depoisTexto(g.nomeIdioma, g.treino.itens)}</p>
+        <section aria-labelledby="guia-depois" className="gg-pratica">
+          <h2 id="guia-depois" className="gg-h2 gg-h2-simples"><span className="gg-cadeado" aria-hidden="true"><IconeCadeado /></span>{T.praticaT}</h2>
+          <p className="gg-p">{T.depoisTexto(g.nomeIdioma, g.treino.itens)}</p>
           <p className="mat-acoes">
-            <Link className="btn btn-ok" to={`/curso/${g.idioma}/dia/1`}>{T.cursoGratis}</Link>
+            <Link className="btn btn-primary" to={`/curso/${g.idioma}/dia/1`}>{T.cursoGratis}</Link>
             <Link className="btn btn-ghost" to={`/livros/${g.idioma}`}>{T.livro(g.nomeIdioma)}</Link>
-            <Link className="btn btn-ghost" to={`/gramatica/${g.idioma}`}>{T.hub(nome)}</Link>
           </p>
         </section>
 
-        <nav aria-labelledby="guia-outros" className="mat-depois">
-          <h2 id="guia-outros" className="mat-h2">{T.outros(g.nomeIdioma)}</h2>
+        <nav aria-labelledby="guia-outros" className="gg-navegacao">
+          <h2 id="guia-outros" className="gg-h2 gg-h2-simples">{T.outros(g.nomeIdioma)}</h2>
           {(dados.anterior || dados.proximo) && (
-            <p className="mat-acoes">
-              {dados.anterior && <Link className="btn btn-ghost" to={caminhoGuia(dados.anterior.idioma, dados.anterior.slug)} rel="prev">← {T.anterior}: {dados.anterior.titulo}</Link>}
-              {dados.proximo && <Link className="btn btn-ghost" to={caminhoGuia(dados.proximo.idioma, dados.proximo.slug)} rel="next">{T.proximo}: {dados.proximo.titulo} →</Link>}
-            </p>
+            <div className="gg-vizinhos">
+              {dados.anterior ? (
+                <Link className="gg-vizinho" to={caminhoGuia(dados.anterior.idioma, dados.anterior.slug)} rel="prev">
+                  <span className="gg-rotulo"><Chevron dir="left" /> {T.anterior}</span><span>{tituloCurto(dados.anterior.titulo)}</span>
+                </Link>
+              ) : <span />}
+              {dados.proximo && (
+                <Link className="gg-vizinho gg-vizinho-prox" to={caminhoGuia(dados.proximo.idioma, dados.proximo.slug)} rel="next">
+                  <span className="gg-rotulo">{T.proximo} <Chevron dir="right" /></span><span>{tituloCurto(dados.proximo.titulo)}</span>
+                </Link>
+              )}
+            </div>
           )}
-          <ul className="mat-lista">{outros.map((o) => <li key={o.slug}><Link to={caminhoGuia(o.idioma, o.slug)}>{o.titulo}</Link></li>)}</ul>
+          <ul className="gg-outros">{outros.map((o) => <li key={o.slug}><Link to={caminhoGuia(o.idioma, o.slug)}><span className="gg-num" aria-hidden="true">{o.num}</span>{tituloCurto(o.titulo)}</Link></li>)}</ul>
+          <p className="gg-p"><Link to={`/gramatica/${g.idioma}`}>{T.hub(nome)}</Link></p>
         </nav>
       </article>
     </div>
