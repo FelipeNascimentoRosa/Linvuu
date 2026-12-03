@@ -228,6 +228,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/materiais-gratuitos/alfabeto-russo` | sim | — | — |
 | `/por-que-linvuu` | sim | sim | en ↔ pt-BR |
 | `/privacidade` | sim | sim | en ↔ pt-BR |
+| `/revisao` | sim | — | — |
 | `/russo-online` | sim | sim | en ↔ pt-BR |
 | `/sobre` | sim | sim | en ↔ pt-BR |
 | `/termos` | sim | sim | en ↔ pt-BR |

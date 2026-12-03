@@ -92,3 +92,11 @@ export function baralhoDoIdioma(raiz: string | undefined, idioma: string): Baral
   baralhos.set(k, b);
   return b;
 }
+
+export interface ResumoBaralho { idioma: string; nome: string; cartoes: number; unidades: number }
+/** Os baralhos em português (página /revisao do .com.br), na ordem do índice: contagens tiradas dos próprios baralhos. */
+export function resumoDosBaralhos(raiz: string | undefined): ResumoBaralho[] {
+  const idiomas = [...new Set(indiceDosGuias(raiz).map((x) => x.idioma))];
+  return idiomas.map((id) => baralhoDoIdioma(raiz, id)).filter((b): b is Baralho => !!b && !b.emIngles)
+    .map((b) => ({ idioma: b.idioma, nome: b.nome, cartoes: b.cartoes.length, unidades: b.unidades.length }));
+}

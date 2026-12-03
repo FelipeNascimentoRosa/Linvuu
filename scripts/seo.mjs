@@ -36,7 +36,7 @@ const alvoPadrao = (g) => {
 // sem noindex desde a correção de integridade hreflang), por isso entra com <loc> próprio em todas.
 grupos.push({ p: '/', em: todos() }, { p: '/cursos', em: todos(), anot: todos() }, { p: '/assinatura', em: todos(), anot: todos() });
 // Sobre, Por que Linvuu e Contato: em todas as línguas (texto próprio em cada uma — Contato passou a existir em inglês em 09/11/2026). Ex-alunos: só em português. /livros: nas duas (cada domínio lista os seus livros). Cada capítulo de amostra publicado (content/livros/<idioma>/cap-NN.json) entra no sitemap.
-grupos.push({ p: '/russo-online', em: ['pt-BR', 'en'], anot: ['pt-BR', 'en'] }, { p: '/sobre', em: todos(), anot: todos() }, { p: '/por-que-linvuu', em: todos(), anot: todos() }, { p: '/contato', em: todos(), anot: todos() }, { p: '/ex-alunos-udemy', em: ['pt-BR'] }, { p: '/livros', em: todos(), anot: todos() });
+grupos.push({ p: '/russo-online', em: ['pt-BR', 'en'], anot: ['pt-BR', 'en'] }, { p: '/sobre', em: todos(), anot: todos() }, { p: '/por-que-linvuu', em: todos(), anot: todos() }, { p: '/contato', em: todos(), anot: todos() }, { p: '/ex-alunos-udemy', em: ['pt-BR'] }, { p: '/revisao', em: ['pt-BR'] }, { p: '/livros', em: todos(), anot: todos() });
 // Materiais gratuitos (guias de alfabeto: russo, alemão, francês, italiano, espanhol), em português: só no .com.br.
 // Os slugs vêm de src/lib/alfabeto/<id>.ts (slug: "alfabeto-...").
 // Desde 19/11/2026 o hub também existe no .com, em inglês (os guias continuam só em português, no .com.br).
@@ -178,6 +178,9 @@ ${cursosDe('pt-BR', SITE_BR, false).join('\n')}
 
 ## Dúvidas de gramática
 ${DUVIDAS.map((x) => `- ${md(x.titulo, `${SITE_BR}/gramatica/${x.idioma}/${x.slug}`)}`).join('\n')}
+
+## Revisão espaçada
+- ${md('Revisão espaçada das frases de ouro', `${SITE_BR}/revisao`)}: as frases prontas dos guias de gramática voltam no dia em que a chance prevista de lembrar cai para 90%. Agendamento pelo FSRS (algoritmo aberto de repetição espaçada, biblioteca ts-fsrs, licença MIT), intervalo máximo de um ano, até 3 frases novas por dia. O progresso fica no navegador do aluno, sem cadastro.
 
 ## Livros de gramática (6 livros em português)
 - ${md('Catálogo dos livros', `${SITE_BR}/livros`)}: os capítulos 1 e 2 de cada livro são de leitura gratuita.

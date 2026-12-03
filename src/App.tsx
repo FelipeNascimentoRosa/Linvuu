@@ -12,6 +12,7 @@ const Conta = lazy(() => import('./pages/Conta'));
 // Revisão espaçada do Web: só no site (no APK a rota redireciona e o módulo vira vazio, ver vite.config).
 const Revisao = lazy(() => import('./pages/Revisao'));
 const Frases = lazy(() => import('./pages/Frases'));
+const RevisaoPublica = lazy(() => import('./pages/RevisaoPublica'));
 const Assinatura = lazy(() => import('@plataforma/Assinatura'));
 const Legal = lazy(() => import('@plataforma/Legal').then((m) => ({ default: m.Legal })));
 const Gramatica = lazy(() => import('./pages/Gramatica'));
@@ -95,6 +96,7 @@ export default function App() {
           <Route path="/sobre" element={NATIVO ? <Navigate to="/" replace /> : <Sobre />} />
           <Route path="/por-que-linvuu" element={NATIVO ? <Navigate to="/" replace /> : <PorQue />} />
           <Route path="/contato" element={NATIVO ? <Navigate to="/" replace /> : <Contato />} />
+          <Route path="/revisao" element={NATIVO ? <Navigate to="/" replace /> : <RevisaoPublica />} />
           <Route path="/ex-alunos-udemy" element={NATIVO ? <Navigate to="/" replace /> : <ExAlunosUdemy />} />
           <Route path="/assinatura" element={NATIVO ? <Navigate to="/conta" replace /> : <Assinatura />} />
           {NATIVO && <Route path="/conta" element={<Assinatura />} />}

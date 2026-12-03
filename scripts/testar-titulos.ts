@@ -24,7 +24,7 @@ let total = 0;
 for (const perfil of ['br', 'global'] as const) {
   comPerfil(perfil, () => {
     const codigo = perfil === 'br' ? 'pt-BR' : 'en';
-    const caminhos: string[] = ['/', '/cursos', '/assinatura', '/termos', '/privacidade', '/portugues', '/russo-online', '/sobre', '/por-que-linvuu', '/contato', '/ex-alunos-udemy', '/livros', '/gramatica', '/excluir-conta', ...livrosIndexaveis(), ...DUVIDAS.map(caminhoDuvida)];
+    const caminhos: string[] = ['/', '/cursos', '/assinatura', '/termos', '/privacidade', '/portugues', '/russo-online', '/sobre', '/por-que-linvuu', '/contato', '/ex-alunos-udemy', '/revisao', '/livros', '/gramatica', '/excluir-conta', ...livrosIndexaveis(), ...DUVIDAS.map(caminhoDuvida)];
     for (const c of d.cursos) {
       caminhos.push('/curso/' + c.id, '/gramatica/' + c.id);
       for (const g of d.indice[c.id]?.grupos ?? []) for (let n = g.dias[0]; n <= Math.min(g.dias[1], SESSOES_GRATIS); n++) caminhos.push(`/curso/${c.id}/dia/${n}`);
@@ -52,7 +52,7 @@ let totalDesc = 0;
 for (const perfil of ['br', 'global'] as const) {
   comPerfil(perfil, () => {
     const codigo = perfil === 'br' ? 'pt-BR' : 'en';
-    const paginas = ['/', '/cursos', '/assinatura', '/termos', '/privacidade', '/portugues', '/russo-online', '/sobre', '/por-que-linvuu', '/contato', '/ex-alunos-udemy', '/livros', '/gramatica', '/excluir-conta', ...livrosIndexaveis(), ...DUVIDAS.map(caminhoDuvida)];
+    const paginas = ['/', '/cursos', '/assinatura', '/termos', '/privacidade', '/portugues', '/russo-online', '/sobre', '/por-que-linvuu', '/contato', '/ex-alunos-udemy', '/revisao', '/livros', '/gramatica', '/excluir-conta', ...livrosIndexaveis(), ...DUVIDAS.map(caminhoDuvida)];
     for (const c of d!.cursos) paginas.push('/curso/' + c.id, '/gramatica/' + c.id);
     for (const p of paginas) {
       const m = metaDaRota(p, d);

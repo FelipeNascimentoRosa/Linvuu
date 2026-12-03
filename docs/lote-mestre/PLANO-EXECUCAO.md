@@ -11,7 +11,7 @@ Escada (2.1): PLANEJADO → IMPLEMENTADO → TESTADO → MERGEADO → EM PRODUÇ
 | **R0** mesa de trabalho + inventário + LCP | MERGEADO (`dd21768f`, #731); EM PRODUÇÃO só no que é medível por curl: `llms` na versão `2026-12-03 (Lote Mestre R0)` nos dois domínios | `lote-mestre/r0-mesa` (#731) | Concluída. Os docs deste plano seguem atualizados em PRs próprios |
 | **R1** gramática em escala (2.932 páginas) | PLANEJADO. Primeiro item: plano de coexistência com os 110 guias do #729 | — | Apresentar as opções (seção «Coexistência» abaixo) e esperar a decisão antes de gerar qualquer página |
 | **R2** blog AEO | PLANEJADO | — | Aguarda R1 |
-| **R3** SRS/FSRS web nos dois perfis | PLANEJADO. Existe um baralho de frases dos guias dentro do #729 (não é a R3) | — | Inventário de gap antes de codar (3.1 do prompt) |
+| **R3** SRS/FSRS web nos dois perfis | TESTADO no .com.br: baralho (850 frases, 6 idiomas) + página pública `/revisao` + fuzz ligado com rótulo = vencimento (EVIDENCIAS #69–#72). O .com não tem baralho: os guias do curso `br` não têm frases de ouro | `lote-mestre/r3-revisao-publica` | Merge e medição em produção |
 | **R4** Modo Fone | PLANEJADO | — | Aguarda R3 |
 | **R5** podcast | PLANEJADO | — | G5 (contas) |
 | **R6** método + hábito | PLANEJADO | — | G1 (nome) |
@@ -28,7 +28,7 @@ Escada (2.1): PLANEJADO → IMPLEMENTADO → TESTADO → MERGEADO → EM PRODUÇ
 | Aulas 1 e 2 em russo | MERGEADO (`5305c241`, #727; CI 15/15) | #727 `feat/aulas-1-2-comprar` | Produção não medida por mim. Revisão de falante nativo do russo novo **continua pendente** |
 | 110 guias de gramática + baralho de 744 frases | **EM PRODUÇÃO** (o russo entra no item abaixo) (`1456c319`, #729; 110/110 URLs com 200 e LinkChecker pós-deploy 0 erros, `EVIDENCIAS.md` #45–#53) | #729 `feat/gramatica-127-topicos` | Revisão linguística humana dos guias **pendente** |
 | `ci.yml` válido de novo + baralho sem fuzz | MERGEADO (`84f176ba`, #733; CI 15/15) | #733 | Pushes na `main` voltaram a ter jobs (EVIDENCIAS #55–#56) |
-| 15 guias de russo do livro do repositório + baralho de russo (106 frases) | TESTADO (EVIDENCIAS #61–#67) | `lote-mestre/aplicar-pacote` | Revisão de falante nativo pendente |
+| 15 guias de russo do livro do repositório + baralho de russo (106 frases) | **EM PRODUÇÃO** (`063e34e1`, #734; EVIDENCIAS #68) | #734 | Revisão de falante nativo pendente |
 | `websocket-driver` 0.8.1 → 0.8.3 | MERGEADO (`a2223420`, #730; `npm audit` 0) | #730 `fix/deps-websocket-driver-ghsa` | A falha de auditoria existia na própria `main` |
 
 ## Decisões do Felipe em 03/12/2026 (resposta ao relatório do #729)

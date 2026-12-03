@@ -4,5 +4,5 @@ export function indisponivelNoDominio(perfil: 'br' | 'global', caminho: string):
   if (/\.[a-z0-9]{2,5}$/i.test(p)) return false;
   if (/^\/es(?:\/|$)/.test(p) || (perfil === 'br' && /^\/en(?:\/|$)/.test(p))) return true;
   if (perfil === 'br') return /^\/(?:curso\/br|gramatica\/br|livros\/br)(?:\/|$)/.test(p) || p === '/portugues' || p === '/brazilian-portuguese';
-  return /^\/(?:livros\/(?!br(?:\/|$))[^/]+|materiais-gratuitos\/.+|gramatica\/(?!br\/)[a-z]{2}\/[a-z0-9-]+|ex-alunos-udemy|livro\/gramatica-ru|(?:curso|gramatica)\/en)(?:\/|$)/.test(p);
+  return /^\/(?:livros\/(?!br(?:\/|$))[^/]+|materiais-gratuitos\/.+|gramatica\/(?!br\/)[a-z]{2}\/[a-z0-9-]+|ex-alunos-udemy|revisao|livro\/gramatica-ru|(?:curso|gramatica)\/en)(?:\/|$)/.test(p);
 }

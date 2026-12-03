@@ -126,7 +126,7 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
             {!g.emIngles && (
               <p className="mat-p">
                 <Link className="btn btn-ghost" to={`${caminhoFrases(g.idioma)}?unidade=${g.slug}`} data-cta="guia_frases">{X.guiaTreinar}</Link>
-                <br /><small>{X.guiaTreinarAjuda(g.frases.length)}</small>
+                <br /><small>{X.guiaTreinarAjuda(g.frases.length)} <Link to="/revisao">{X.comoFunciona}</Link></small>
               </p>
             )}
           </section>

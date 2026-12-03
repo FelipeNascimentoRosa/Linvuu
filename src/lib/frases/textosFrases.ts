@@ -7,6 +7,7 @@ export const TEXTOS_FRASES = {
   descricao: 'As frases mais úteis de cada capítulo do livro, revistas em intervalos que se ajustam ao quanto você lembra. Tudo fica neste aparelho.',
   lead: (n: number, nome: string) => `${n} frases de ${nome.toLowerCase()}, tiradas dos guias de gramática. A cada dia entram poucas novas e voltam as que você já está esquecendo.`,
   privacidade: 'Seu progresso fica só neste aparelho: nada é enviado a nenhum servidor. Se entrar na conta, o que você fez antes do login é somado ao da conta.',
+  comoFunciona: 'Como funciona a revisão espaçada',
   voltar: 'Voltar ao curso', voltarBaralho: 'Voltar ao baralho', verGuias: 'Ver os guias de gramática',
   hoje: 'Para rever hoje', novasHoje: 'Novas hoje', emEstudo: 'Em estudo', dominadas: 'Firmes (21+ dias)', total: 'No baralho',
   semana: 'Próximos 7 dias', hojeCurto: 'Hoje', amanhaCurto: 'Amanhã',

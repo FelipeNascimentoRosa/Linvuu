@@ -20,7 +20,9 @@ export function intervaloFalado(rotulo: string, cod: Cod): string {
   if (!m) return rotulo;
   const n = Number(m[1]);
   const u = UNIDADE[cod][m[2]];
-  return cod === 'pt-BR' && m[2] === 'mo' && n === 1 ? '1 mês' : cod === 'en' && n === 1 ? `1 ${u.replace(/s$/, '')}` : `${n} ${u}`;
+  if (n !== 1) return `${n} ${u}`;
+  // Singular: «1 dia», «1 hora», «1 mês» (o leitor de tela dizia «1 dias»).
+  return cod === 'pt-BR' ? `1 ${({ m: 'minuto', h: 'hora', d: 'dia', mo: 'mês' } as Record<string, string>)[m[2]]}` : `1 ${u.replace(/s$/, '')}`;
 }
 
 const PT = {

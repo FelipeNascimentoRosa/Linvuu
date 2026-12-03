@@ -24,7 +24,8 @@ import { APRESENTACOES_CURSO, APRESENTACOES_CURSO_EN, APRESENTACOES_LIVRO } from
 import { AULAS_RUSSO } from '../config/aulas-russo';
 import { DESC_SEO_CURSO } from '../config/seoCurso.ts';
 import { duvidaPor, duvidaParaHtml, duvidasDoIdioma, caminhoDuvida } from './duvidas.ts';
-import { guiaPor, guiaParaHtml, guiasDoIdioma, vizinhosDoGuia } from './gramaticaGuiasServidor.ts';
+import { guiaPor, guiaParaHtml, guiasDoIdioma, resumoDosBaralhos, vizinhosDoGuia } from './gramaticaGuiasServidor.ts';
+import { REVISAO_PUBLICA } from './revisaoPublica.ts';
 import { caminhoGuia, guiaNoIdioma, inicialMaiuscula, TEXTOS_GUIA } from './gramaticaGuias.ts';
 import { ALFABETOS, MATERIAIS_EN, CAMINHO_HUB as CAMINHO_MATERIAIS, DESCRICAO_HUB as DESCRICAO_MATERIAIS, TITULO_HUB as TITULO_MATERIAIS, alfabetoPorSlug, alfabetoParaHtml, caminhoAlfabeto, caminhoAulaGratis, HUB_EN } from './materiais.ts';
 // Data da última mudança do conteúdo (a mesma do <lastmod> do sitemap, gerada por scripts/gerar-lastmod.mjs).
@@ -258,6 +259,8 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
   // /contato existe nos dois idiomas desde 09/11/2026: texto em src/lib/institucional.ts (CONTATO).
   // Era a última página de confiança em português no domínio inglês (F1 do EN_AUDIT.md).
   if (p === '/contato') { const c = CONTATO[loc.codigo]; return { status: 200, caminho: p, titulo: c.seoTitulo, descricao: c.seoDescricao, em: ['pt-BR', 'en'], jsonld: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: c.titulo, url: `${SITE}/contato`, inLanguage: loc.codigo, about: { '@id': ORG_ID } }, organizacao(SITE)] }; }
+  // Revisão espaçada (página de produto): só em português, como o baralho. Texto em src/lib/revisaoPublica.ts.
+  if (p === REVISAO_PUBLICA.caminho) return { status: 200, caminho: p, titulo: REVISAO_PUBLICA.seoTitulo, descricao: REVISAO_PUBLICA.descricao, ...livroBase, jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: REVISAO_PUBLICA.titulo, url: `${SITE}${REVISAO_PUBLICA.caminho}`, inLanguage: 'pt-BR', description: REVISAO_PUBLICA.descricao, about: { '@id': ORG_ID } }, organizacao(SITE)] };
   if (p === '/ex-alunos-udemy') return { status: 200, caminho: p, titulo: EX_ALUNOS.titulo, descricao: EX_ALUNOS.descricao, ...livroBase, jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: EX_ALUNOS.titulo, url: `${SITE}/ex-alunos-udemy`, inLanguage: 'pt-BR', about: { '@id': ORG_ID } }, organizacao(SITE)] };
   // Livros: cada domínio tem a sua coleção (.com.br em português; .com em inglês, hoje só o livro de português).
   const ls = LIVROS_SEO[loc.codigo];
@@ -636,6 +639,11 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
       + x.ctaSegmentos.map((s) => (s.link ? a(s.link, s.texto) : esc(s.texto))).join('') + '</p>';
   }
   if (base === '/contato') { const c = CONTATO[loc.codigo]; corpo = cabeca(c.titulo, c.descricao) + `<p>${esc(c.lead)}</p>` + li(contatos(loc.codigo).filter((x) => x.id !== 'linkedin').map((x) => `<a href="${esc(x.href)}">${esc(x.nome)}: ${esc(x.rotulo)}</a>`)) + `<h2 id="linkedin">LinkedIn</h2><p>${esc(c.autoresNota)}</p>` + li(AUTORES.map((x) => `<a href="${esc(x.links[0])}" rel="me">${esc(x.nome)}</a>`)); }
+  if (base === REVISAO_PUBLICA.caminho) {
+    const R = REVISAO_PUBLICA; const bs = resumoDosBaralhos(d?.raiz);
+    corpo = cabeca(R.titulo, R.descricao) + `<p>${esc(R.lead)}</p><h2>${esc(R.idiomasTitulo)}</h2>` + li(bs.map((b) => `<a href="/curso/${b.idioma}/frases">${esc(b.nome.charAt(0).toLocaleUpperCase('pt-BR') + b.nome.slice(1))}</a>: ${esc(R.idiomaLinha(b.cartoes, b.unidades))} · <a href="/gramatica/${b.idioma}">${esc(R.guias)}</a>`))
+      + `<p>${esc(R.semJs)}</p><h2>Como funciona</h2><ol>${R.passos.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p>${esc(R.cota(R.novasPorDia))}</p><h2>O método</h2>${R.metodo.map((x) => `<p>${esc(x)}</p>`).join('')}<h2>Privacidade</h2>${R.privacidade.map((x) => `<p>${esc(x)}</p>`).join('')}`;
+  }
   if (base === '/ex-alunos-udemy') corpo = cabeca(EX_ALUNOS.titulo, EX_ALUNOS.descricao) + `<p>${esc(EX_ALUNOS.lead)}</p><h2>O que você encontra na Linvuu</h2>` + li(EX_ALUNOS.beneficios.map((x) => esc(x))) + `<h2>Como pedir sua condição especial</h2><ol>${EX_ALUNOS.passos.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p>${esc(EX_ALUNOS.aviso)}</p>` + `<h2>Perguntas frequentes</h2>` + EX_ALUNOS.perguntas.map((q) => `<h3>${esc(q.p)}</h3><p>${esc(q.r)}</p>`).join('');
   const menu = menuPreRender(loc);
   if (base === '/') {
