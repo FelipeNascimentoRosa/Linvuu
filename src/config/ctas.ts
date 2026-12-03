@@ -33,6 +33,7 @@ export const CTAS = [
   'guia_frases',
   'hub_frases',
   'revisao_publica',
+  'hub_gramatica_gratis',
   'hub_gramatica_comecar',
   'fim_sessao_proxima',
   'fim_aula_proxima',

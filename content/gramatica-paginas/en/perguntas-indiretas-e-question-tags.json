@@ -382,12 +382,57 @@
  ],
  "erro": {
   "paragrafos": [
-   "O erro mais comum de estudantes intermediários em viagens e reuniões é manter a inversão da pergunta direta dentro de uma pergunta indireta (Do you know where is the station?, Could you tell me what time does it start?) e usar “isn’t it?” como tag para tudo.",
-   "Do you know where Do you know where the Em perguntas indiretas, a ordem volta a is the bank? ser afirmativa (sujeito + verbo). bank is?",
-   "Tell me what time Tell me what time it Perguntas indiretas não levam o auxiliar does it start. do/does/did. starts.",
-   "Who did break the Who broke the window? Quando Who ou What é o sujeito da window? ação, não se usa do/does/did."
+   "O erro mais comum de estudantes intermediários em viagens e reuniões é manter a inversão da pergunta direta dentro de uma pergunta indireta (Do you know where is the station?, Could you tell me what time does it start?) e usar “isn’t it?” como tag para tudo."
   ],
-  "tabela": null
+  "tabela": {
+   "cabecalho": [
+    "ERRADO",
+    "CERTO",
+    "POR QUÊ"
+   ],
+   "linhas": [
+    [
+     "Do you know where is the bank?",
+     "Do you know where the bank is?",
+     "Em perguntas indiretas, a ordem volta a ser afirmativa (sujeito + verbo)."
+    ],
+    [
+     "Tell me what time does it start.",
+     "Tell me what time it starts.",
+     "Perguntas indiretas não levam o auxiliar do/does/did."
+    ],
+    [
+     "Who did break the window?",
+     "Who broke the window?",
+     "Quando Who ou What é o sujeito da ação, não se usa do/does/did."
+    ],
+    [
+     "You like coffee, isn’t it?",
+     "You like coffee, don’t you?",
+     "A tag repete o auxiliar do verbo da frase (like → don’t you)."
+    ],
+    [
+     "She doesn’t work here, doesn’t she?",
+     "She doesn’t work here, does she?",
+     "Frase negativa pede tag positiva."
+    ],
+    [
+     "— I can’t swim. — Me too!",
+     "— Me neither! / Neither can I!",
+     "Para concordar com uma frase negativa, use Me neither ou Neither + aux + I."
+    ],
+    [
+     "Who are you waiting?",
+     "Who are you waiting for?",
+     "Wait for exige a preposição for no fim da pergunta."
+    ],
+    [
+     "What are you talking? / Who did you go?",
+     "What are you talking about? / Who did you go with?",
+     "A preposição do verbo não pode sumir no fim da pergunta."
+    ]
+   ]
+  }
  },
  "resumo": [
   "Preposição no fim da pergunta:Where are you from? / Who are you talking to? / What are you looking for? / Which company do you work for?",

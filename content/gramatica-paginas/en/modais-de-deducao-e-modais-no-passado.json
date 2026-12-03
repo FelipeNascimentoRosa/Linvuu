@@ -261,12 +261,42 @@
  ],
  "erro": {
   "paragrafos": [
-   "Os três erros mais comuns com os modais de dedução e de passado são: usar mustn’t be para dedução negativa (o certo para “não pode ser verdade” é can’t be), esquecer o have ou colocar a 2ª coluna depois do modal no passado (I should went / He must forgot em vez de I should have gone / He must have forgotten) e escrever should of em vez de should have / should’ve.",
-   "That mustn’t be That can’t be true! Na dedução lógica negativa (“é impossível que true! seja”), usa-se can’t be.",
-   "I should called you I should have called Modais não aceitam verbo no passado direto yesterday. you yesterday. depois deles; exigem have + 3ª coluna.",
-   "He must forgot the He must have Dedução sobre o passado exige must have + address. forgotten the 3ª coluna (forgotten). address."
+   "Os três erros mais comuns com os modais de dedução e de passado são: usar mustn’t be para dedução negativa (o certo para “não pode ser verdade” é can’t be), esquecer o have ou colocar a 2ª coluna depois do modal no passado (I should went / He must forgot em vez de I should have gone / He must have forgotten) e escrever should of em vez de should have / should’ve."
   ],
-  "tabela": null
+  "tabela": {
+   "cabecalho": [
+    "ERRADO",
+    "CERTO",
+    "POR QUÊ"
+   ],
+   "linhas": [
+    [
+     "That mustn’t be true!",
+     "That can’t be true!",
+     "Na dedução lógica negativa (“é impossível que seja”), usa-se can’t be."
+    ],
+    [
+     "I should called you yesterday.",
+     "I should have called you yesterday.",
+     "Modais não aceitam verbo no passado direto depois deles; exigem have + 3ª coluna."
+    ],
+    [
+     "He must forgot the address.",
+     "He must have forgotten the address.",
+     "Dedução sobre o passado exige must have + 3ª coluna (forgotten)."
+    ],
+    [
+     "I shouldn’t have eat that.",
+     "I shouldn’t have eaten that.",
+     "Após have, o verbo vai obrigatoriamente para a 3ª coluna (eaten)."
+    ],
+    [
+     "You could of told me!",
+     "You could have (could’ve) told me!",
+     "O som 've (ãv) é a contração do verbo have, e não da preposição of."
+    ]
+   ]
+  }
  },
  "resumo": [
   "Deduções sobre o presente (modal + verbo base / be -ing): must be = quase certeza de que SIM (“deve ser/estar”). might / may / could be = possibilidade (“pode ser que seja/esteja”). can’t be = quase certeza de que NÃO (“não pode ser / é impossível”; nunca mustn’t be).",

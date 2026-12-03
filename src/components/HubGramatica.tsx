@@ -3,18 +3,34 @@ import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import { getCurso } from '../lib/content';
 import { caminhoGuia, tituloCurto, type ItemIndiceGuia } from '../lib/gramaticaGuias';
+import { vitrineDo } from '../config/oferta-publica';
 import { IconeCamadas, IconeCena, IconeFrase, IconeRaio, Chevron } from './Icones';
 
-// Hub /gramatica no desenho do pacote de referência (referencia-nextjs/page.tsx, «Home»): abertura com os números
-// tirados do índice publicado, cartões por idioma, os quatro passos de cada guia e um primeiro capítulo por idioma.
-// Sem fotos no topo: a referência usa recortes das capas, que viram o maior elemento da primeira tela (LCP).
+// Hub /gramatica no desenho do pacote de referência (referencia-nextjs/page.tsx, «Home»): abertura com foto e os números
+// tirados do índice publicado, cartões por idioma com foto e saudação, o tripé imersão · gramática · repetição, os quatro
+// passos de cada guia, um primeiro capítulo por idioma e a lista completa dos guias (links rastreáveis no HTML do prerender).
+// Fotos e saudações vêm do pacote (public/idiomas, gramatica.ts → LANGS). A foto do topo é decorativa (alt vazio) e tem
+// largura e altura declaradas; as dos cartões carregam com loading="lazy" (ficam abaixo da primeira tela no celular).
+
+/** Saudação de cada idioma, copiada de referencia-nextjs/gramatica.ts (LANGS). */
+const SAUDACAO: Record<string, string> = { en: 'Hello', es: 'Hola', fr: 'Bonjour', it: 'Ciao', de: 'Hallo', ru: 'Привет', br: 'Olá' };
+const LANG_SAUDACAO: Record<string, string> = { br: 'pt-BR' };
 
 const TX = {
   'pt-BR': {
     olho: 'Os livros Linvuu, capítulo por capítulo',
     guias: 'guias de gramática', frases: 'frases de ouro com tradução', idiomas: 'idiomas',
     comecar: 'Começar pela gramática de inglês', comecarPara: '/gramatica/en', revisar: 'Revisar as frases de ouro', revisarPara: '/revisao',
+    gratisPara: '/curso/en/dia/1',
     escolha: 'Escolha o idioma', card: (n: number, niv: string) => `${n} guias · ${niv}`, cardSem: 'Tópicos do curso, do A1 ao B1',
+    cardRodape: 'Gramática explicada em português',
+    pilaresT: 'Imersão, gramática e repetição',
+    pilaresLead: 'Cada guia junta as três coisas que fazem uma regra virar fala: ver a língua em uso, entender a regra a partir do português e rever as frases até elas voltarem sozinhas.',
+    pilares: [
+      ['Imersão', 'Cada guia abre com uma cena do dia a dia na língua que você estuda, com a tradução ao lado. Você vê a regra funcionando antes de ler qualquer termo técnico.', '', ''],
+      ['Gramática', 'A regra em 30 segundos e depois por dentro, explicada em português e a partir do erro que o português provoca, com tabelas e o erro típico corrigido.', '', ''],
+      ['Repetição', 'As frases de ouro de cada guia viram cartões de revisão espaçada (FSRS) que voltam no dia certo. O progresso fica só no seu aparelho.', '/revisao', 'Abrir a revisão'],
+    ],
     comoT: 'Como cada guia funciona', comoLead: 'A ordem é a dos livros: primeiro o problema que o português cria, depois a regra que já resolve, e só então os detalhes.',
     passos: [
       ['A cena', 'Um diálogo do dia a dia em que o ponto do capítulo já aparece, antes de qualquer termo técnico.'],
@@ -23,12 +39,17 @@ const TX = {
       ['Frases de ouro', 'Frases prontas com tradução, e o erro típico de quem fala português corrigido.'],
     ],
     inicioT: 'Por onde começar', capitulo: (n: number) => `Capítulo ${n}`,
+    todosT: 'Todos os guias', todosLead: 'A lista completa, na ordem dos livros. Abra um idioma para ver os capítulos.',
+    todosIdioma: (nome: string, n: number) => `${nome}: ${n} guias`, nivel: (n: string) => `Nível ${n}`,
   },
   en: {
     olho: 'The Linvuu books, chapter by chapter',
     guias: 'grammar guides', frases: 'golden phrases with translation', idiomas: 'languages',
     comecar: 'Start with Portuguese grammar', comecarPara: '/gramatica/br', revisar: '', revisarPara: '',
+    gratisPara: '/curso/br/dia/1',
     escolha: 'Choose a language', card: (n: number, niv: string) => `${n} guides · ${niv}`, cardSem: 'Course topics, A1 to B1',
+    cardRodape: 'Grammar explained in English',
+    pilaresT: '', pilaresLead: '', pilares: [] as unknown as readonly (readonly [string, string, string, string])[],
     comoT: 'How each guide works', comoLead: 'The order follows the books: first the problem your own language creates, then the rule that already solves it, and only then the details.',
     passos: [
       ['The scene', 'An everyday dialogue where the chapter point already shows up, before any technical term.'],
@@ -37,12 +58,16 @@ const TX = {
       ['Golden phrases', 'Ready-made phrases with a translation, and the typical mistake corrected.'],
     ],
     inicioT: 'Where to start', capitulo: (n: number) => `Chapter ${n}`,
+    todosT: 'All guides', todosLead: 'The full list, in the order of the books.',
+    todosIdioma: (nome: string, n: number) => `${nome}: ${n} guides`, nivel: (n: string) => `Level ${n}`,
   },
 } as const;
 const ICONES = [IconeCena, IconeRaio, IconeCamadas, IconeFrase];
+const ICONES_PILAR = [IconeCena, IconeCamadas, IconeFrase];
 
 export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 'en'; idiomas: string[]; h1: string; lead: string }) {
   const x = TX[codigo];
+  const v = vitrineDo(codigo);
   const [guias, setGuias] = useState<ItemIndiceGuia[]>([]);
   useEffect(() => {
     let viva = true;
@@ -56,25 +81,28 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
   const frases = guias.reduce((n, g) => n + g.frases, 0);
   const comGuias = new Set(guias.map((g) => g.idioma)).size;
   const primeiros = idiomas.map((id) => doIdioma(id)[0]).filter((g): g is ItemIndiceGuia => !!g);
-  const niveis = (l: ItemIndiceGuia[]) => [...new Set(l.map((g) => g.nivel))].join(' · ');
+  const niveis = (l: ItemIndiceGuia[]) => [...new Set(l.map((g) => g.nivel))];
 
   return (
     <>
-      <section className="hg-abertura" aria-labelledby="hg-h1">
-        <p className="hg-olho">{x.olho}</p>
-        <h1 id="hg-h1" className="pagina-h1">{h1}</h1>
-        <p className="lead">{lead}</p>
-        {guias.length > 0 && (
-          <dl className="hg-numeros">
-            <div><dt>{x.guias}</dt><dd>{guias.length}</dd></div>
-            {frases > 0 && <div><dt>{x.frases}</dt><dd>{frases}</dd></div>}
-            {comGuias > 1 && <div><dt>{x.idiomas}</dt><dd>{comGuias}</dd></div>}
-          </dl>
-        )}
-        <p className="hg-acoes">
-          <Link className="btn btn-primary" to={x.comecarPara} data-cta="hub_gramatica_comecar">{x.comecar}</Link>
-          {x.revisar && <Link className="hg-link" to={x.revisarPara}>{x.revisar}</Link>}
-        </p>
+      <section className="hg-abertura hg-com-foto" aria-labelledby="hg-h1">
+        <img className="hg-foto" src="/idiomas/uk-towerbridge.jpg" alt="" width={1200} height={520} decoding="async" />
+        <div className="hg-abertura-texto">
+          <p className="hg-olho">{x.olho}</p>
+          <h1 id="hg-h1" className="pagina-h1">{h1}</h1>
+          <p className="lead">{lead}</p>
+          {guias.length > 0 && (
+            <dl className="hg-numeros">
+              <div><dt>{x.guias}</dt><dd>{guias.length}</dd></div>
+              {frases > 0 && <div><dt>{x.frases}</dt><dd>{frases}</dd></div>}
+              {comGuias > 1 && <div><dt>{x.idiomas}</dt><dd>{comGuias}</dd></div>}
+            </dl>
+          )}
+          <p className="hg-acoes">
+            <Link className="btn btn-primary" to={x.comecarPara} data-cta="hub_gramatica_comecar">{x.comecar}</Link>
+            <Link className="hg-link" to={x.gratisPara} data-cta="hub_gramatica_gratis">{v.cta}</Link>
+          </p>
+        </div>
       </section>
 
       <section aria-labelledby="hg-idiomas">
@@ -86,18 +114,38 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
             return (
               <li key={id}>
                 <Link to={`/gramatica/${id}`}>
-                  <span className="hg-faixa" aria-hidden="true">{id.toUpperCase()}</span>
-                  <span className="hg-corpo">
-                    <strong>{c.nome}</strong>
-                    <span>{l.length ? x.card(l.length, niveis(l)) : x.cardSem}</span>
+                  <span className="hg-capa">
+                    <img src={`/idiomas/${id}.jpg`} alt="" width={640} height={400} loading="lazy" decoding="async" />
+                    <span className="hg-capa-texto">
+                      <strong>{c.nome}</strong>
+                      <span>{l.length ? x.card(l.length, niveis(l).join(' · ')) : x.cardSem}</span>
+                    </span>
+                    {SAUDACAO[id] && <span className="hg-saudacao" lang={LANG_SAUDACAO[id] ?? id}>{SAUDACAO[id]}</span>}
                   </span>
-                  <Chevron />
+                  <span className="hg-capa-rodape"><span>{x.cardRodape}</span><Chevron /></span>
                 </Link>
               </li>
             );
           })}
         </ul>
       </section>
+
+      {x.pilares.length > 0 && (
+        <section className="hg-pilares" aria-labelledby="hg-pilares">
+          <h2 id="hg-pilares" className="pagina-h2">{x.pilaresT}</h2>
+          <p className="hg-pilares-lead">{x.pilaresLead}</p>
+          <ol>
+            {x.pilares.map(([t, d, para, rotulo], i) => { const I = ICONES_PILAR[i]; return (
+              <li key={t}>
+                <span className="hg-icone" aria-hidden="true"><I /></span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+                {para && <Link className="hg-link" to={para}>{rotulo}</Link>}
+              </li>
+            ); })}
+          </ol>
+        </section>
+      )}
 
       <section className="hg-como" aria-labelledby="hg-como">
         <h2 id="hg-como" className="pagina-h2">{x.comoT}</h2>
@@ -123,6 +171,32 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {guias.length > 0 && (
+        <section className="hg-todos" aria-labelledby="hg-todos">
+          <h2 id="hg-todos" className="pagina-h2">{x.todosT}</h2>
+          <p className="hg-pilares-lead">{x.todosLead}</p>
+          {idiomas.map((id) => {
+            const l = doIdioma(id); const c = getCurso(id);
+            if (!l.length || !c) return null;
+            return (
+              <details key={id}>
+                <summary>{x.todosIdioma(c.nome, l.length)}</summary>
+                {niveis(l).map((n) => (
+                  <div key={n}>
+                    <h3>{x.nivel(n)}</h3>
+                    <ul>
+                      {l.filter((g) => g.nivel === n).map((g) => (
+                        <li key={g.slug}><Link to={caminhoGuia(g.idioma, g.slug)}><span className="hg-num">{g.num}</span>{tituloCurto(g.titulo)}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </details>
+            );
+          })}
         </section>
       )}
     </>

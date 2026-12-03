@@ -241,12 +241,47 @@
  ],
  "erro": {
   "paragrafos": [
-   "Os três erros mais comuns neste capítulo são: trocar say e tell ou colocar to depois de tell (She said me / He told that / He told to me), esquecer de recuar o verbo para o passado quando a frase começa com said / told (He said he will go em vez de He said he would go) e manter a ordem de pergunta direta depois de asked (He asked where was the bank em vez de He asked where the bank was).",
-   "She said me that... / She told me that... / Tell exige pessoa direta sem to (told me); He told to me...",
-   "He said (that)... say não leva pessoa direta (said that).",
-   "He told that he was He said (that) he was Told pede uma pessoa antes de that: é late. late. / He told us... preciso dizer a quem foi dito."
+   "Os três erros mais comuns neste capítulo são: trocar say e tell ou colocar to depois de tell (She said me / He told that / He told to me), esquecer de recuar o verbo para o passado quando a frase começa com said / told (He said he will go em vez de He said he would go) e manter a ordem de pergunta direta depois de asked (He asked where was the bank em vez de He asked where the bank was)."
   ],
-  "tabela": null
+  "tabela": {
+   "cabecalho": [
+    "ERRADO",
+    "CERTO",
+    "POR QUÊ"
+   ],
+   "linhas": [
+    [
+     "She said me that… / He told to me…",
+     "She told me that… / He said (that)…",
+     "Tell exige pessoa direta sem to (told me); say não leva pessoa direta (said that)."
+    ],
+    [
+     "He told that he was late.",
+     "He said (that) he was late. / He told us…",
+     "Told pede uma pessoa antes de that: é preciso dizer a quem foi dito."
+    ],
+    [
+     "She said she will call me.",
+     "She said she would call me.",
+     "Após said / told no passado, will recua para would e can recua para could."
+    ],
+    [
+     "He asked me where did I work.",
+     "He asked me where I worked.",
+     "Perguntas relatadas têm ordem afirmativa (Sujeito + Verbo no passado, sem did)."
+    ],
+    [
+     "She asked me that I wait.",
+     "She asked me to wait.",
+     "Pedidos relatados usam asked/told + pessoa + to + verbo, e não that."
+    ],
+    [
+     "He told me to don’t worry.",
+     "He told me not to worry.",
+     "Na negativa com infinitivo, a ordem padrão é not to + verbo."
+    ]
+   ]
+  }
  },
  "resumo": [
   "Say × tell: said (that)... = sem pessoa logo depois (He said he was busy). told + pessoa (that)... = com pessoa obrigatória e sem to (He told me he was busy).",

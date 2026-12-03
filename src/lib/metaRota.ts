@@ -181,8 +181,9 @@ const SEO_BR = {
    * para quando houver página de hub (ver docs/linvuu-10-de-10/06-operacao-pendencias.md). A descrição nomeia as seis gramáticas que existem em
    * português (content/gramatica/<id>.json); ao publicar outra, atualize a frase aqui.
    */
-  gramaticaT: 'Gramática de idiomas explicada em português',
-  gramaticaD: 'Tópicos de gramática de inglês, espanhol, alemão, francês, italiano e russo explicados em português, com tabelas, exemplos e os erros comuns de cada idioma.',
+  // 03/12/2026: o hub passa a nomear o tripé do método (pedido do Felipe): imersão (a cena), gramática e repetição (o baralho).
+  gramaticaT: 'Imersão, gramática e repetição em 6 idiomas',
+  gramaticaD: 'Gramática de inglês, espanhol, francês, italiano, alemão e russo explicada em português: cena para imersão, regra a partir do erro e revisão espaçada.',
   /** Nome de cada língua no feminino/masculino certo: «Gramática do russo», «do alemão», «do inglês». */
   gramT: (n: string) => `Gramática do ${n.toLowerCase()} explicada em português`,
   gramD: (n: string, lingua: string) => `Gramática de ${n.toLowerCase()} explicada em ${lingua}, tópico por tópico: tabelas, exemplos, erros comuns de brasileiros e a aula onde cada tema se pratica.`,
