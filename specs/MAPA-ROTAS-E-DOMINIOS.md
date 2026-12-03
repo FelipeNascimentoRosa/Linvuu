@@ -183,6 +183,21 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/it/sons-e-ortografia-do-italiano` | sim | — | — |
 | `/gramatica/it/verbos-modais-e-reflexivos` | sim | — | — |
 | `/gramatica/ru` | sim | sim | en ↔ pt-BR |
+| `/gramatica/ru/alfabeto-russo` | sim | — | — |
+| `/gramatica/ru/aspecto-verbal-e-reflexivos` | sim | — | — |
+| `/gramatica/ru/caso-acusativo` | sim | — | — |
+| `/gramatica/ru/caso-dativo` | sim | — | — |
+| `/gramatica/ru/caso-instrumental` | sim | — | — |
+| `/gramatica/ru/caso-prepositivo` | sim | — | — |
+| `/gramatica/ru/genero-dos-adjetivos` | sim | — | — |
+| `/gramatica/ru/genero-dos-substantivos` | sim | — | — |
+| `/gramatica/ru/genitivo-o-de-e-a-negacao` | sim | — | — |
+| `/gramatica/ru/genitivo-plural-numeros-e-preposicoes` | sim | — | — |
+| `/gramatica/ru/horas-idade-comparativos-e-conectores` | sim | — | — |
+| `/gramatica/ru/passado-e-futuro` | sim | — | — |
+| `/gramatica/ru/plural-possessivos-e-adjetivos-nos-6-casos` | sim | — | — |
+| `/gramatica/ru/verbos-de-movimento-e-prefixos` | sim | — | — |
+| `/gramatica/ru/verbos-no-presente` | sim | — | — |
 | `/livros` | sim | sim | en ↔ pt-BR |
 | `/livros/br` | — | sim | — |
 | `/livros/br/capitulo/1` | — | sim | — |

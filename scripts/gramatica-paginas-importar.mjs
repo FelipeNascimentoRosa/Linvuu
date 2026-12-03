@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { capituloRuDoLivro } from './gramatica-ru-livro.mjs';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origem = process.argv[2];
@@ -58,11 +59,12 @@ const SLUGS = {
 // Títulos que o compilador não acertou: trechos de prosa (de 12, de 20), CAIXA ALTA (russo) e um título cortado (ru 13).
 const TITULOS = {
   'de/12': 'Comparativo e superlativo', 'de/20': 'Verbo + preposição + caso',
-  'ru/01': 'O alfabeto russo', 'ru/02': 'O gênero dos substantivos', 'ru/03': 'O gênero dos adjetivos', 'ru/04': 'Os verbos no presente',
+  'ru/01': 'O alfabeto russo: as 33 letras do cirílico', 'ru/02': 'O gênero dos substantivos', 'ru/03': 'O gênero dos adjetivos', 'ru/04': 'Os verbos no presente',
   'ru/05': 'O passado e o futuro', 'ru/06': 'O caso acusativo', 'ru/07': 'O caso prepositivo', 'ru/08': 'O caso dativo', 'ru/09': 'O caso instrumental',
   'ru/10': 'Genitivo I: o «de» e a negação', 'ru/11': 'Genitivo II: plural, números e preposições',
   'ru/12': 'O plural, os possessivos e os adjetivos nos 6 casos', 'ru/13': 'O aspecto verbal e os reflexivos (-ся)', 'ru/14': 'Os verbos de movimento e seus prefixos',
   'ru/15': 'Horas, idade, comparativos, conectores e o quadro geral dos 6 casos',
+  'it/04': 'Presente: -are, -ere, -ire', // o pacote traz «- ere», com espaço
 };
 
 const palavraCorte = (s, max) => { if (s.length <= max) return s; const c = s.slice(0, max - 1); return c.slice(0, c.lastIndexOf(' ')).replace(/[\s,;:–—-]+$/, '') + '…'; };
@@ -78,7 +80,6 @@ const limpaFrases = (fs_) => fs_.filter((f) => !ehLixoDeFrase(f));
 const espacaRotulo = (t) => t.replace(/^([^:]{3,90}[\p{L}\p{N})!?]):(?=[\p{L}(])/u, '$1: ');
 // O PDF corta frases na quebra de página/coluna: a continuação chega como parágrafo novo, em minúscula. Junta ao anterior.
 const repara = (ps) => { const out = []; for (const t of (ps ?? [])) { const x = String(t).replace(/\s+/g, ' ').trim(); if (!x) continue; if (out.length && /^\p{Ll}/u.test(x)) out[out.length - 1] += ' ' + x; else out.push(x); } return out; };
-const reparaSecao = (s) => (s ? { ...s, paragrafos: repara(s.paragrafos) } : s);
 const lista = [];
 const excluidos = [];
 let n = 0;
@@ -88,12 +89,14 @@ for (const pasta of Object.keys(IDIOMA)) {
   const arquivos = fs.readdirSync(path.join(origem, pasta)).filter((f) => f.endsWith('.json')).sort();
   fs.mkdirSync(path.join(destino, id), { recursive: true });
   for (const f of arquivos) {
-    const j = JSON.parse(fs.readFileSync(path.join(origem, pasta, f), 'utf8'));
     const nn = f.slice(0, 2); const chave = `${pasta}/${nn}`; const slug = SLUGS[chave];
     if (!slug) throw new Error(`sem slug curado para ${chave}`);
-    // Russo: o PDF solta o acento agudo das letras (`музе́ й`, `друѓ а`) em ~10% das palavras: as 15 páginas ficam fora até serem refeitas
-    // a partir do livro original (content/livros-privado/ru). Os outros seis idiomas não têm nenhuma ocorrência (medido).
-    if (id === 'ru') { excluidos.push({ chave, motivo: 'acentos soltos na extração do PDF (refazer a partir de content/livros-privado/ru)', titulo: base0(j, chave) }); continue; }
+    // Russo: o PDF do pacote solta o acento agudo das letras (`музе́ й`, `друѓ а`) em ~10% das palavras. O capítulo vem do livro
+    // já extraído e revisado no repositório (content/livros-privado/ru, ver scripts/gramatica-ru-livro.mjs); o pacote só dá a lista.
+    const j = id === 'ru' ? capituloRuDoLivro(raiz, Number(nn)) : JSON.parse(fs.readFileSync(path.join(origem, pasta, f), 'utf8'));
+    // A fonte do livro já vem em parágrafos inteiros (listas de palavras começam em minúscula): o reparo do PDF não se aplica.
+    const R = j.fonteLimpa ? (ps) => (ps ?? []).map((t) => String(t).replace(/\s+/g, ' ').trim()).filter(Boolean) : repara;
+    const RS = (s) => (s ? { ...s, paragrafos: R(s.paragrafos) } : s);
     // Capítulo que o compilador não conseguiu ler (conteúdo vazio) não vira URL: página vazia prejudica quem entra e o SEO.
     if (!(j.stats?.palavrasPublicas > 0) || !(j.porDentro ?? []).length) { excluidos.push({ chave, motivo: 'conteúdo vazio no pacote', titulo: base0(j, chave) }); continue; }
     const base = base0(j, chave);
@@ -107,7 +110,8 @@ for (const pasta of Object.keys(IDIOMA)) {
     const emDash = `${base} — ${nome}`;
     const i2 = base.indexOf(': '); const partes = i2 > 0 ? [base.slice(i2 + 2), base.slice(0, i2)] : [];
     const limpa = partes.find((x) => x.length >= 18 && x.length + 3 + nome.length <= 51); // cauda ou cabeça inteira, sem cortar palavra
-    const titulo = cap(fala ? curto(base, 51) : comNome.length <= 51 ? comNome : emDash.length <= 51 ? emDash : limpa ? `${limpa} — ${nome}` : curto(base, 51));
+    // Tema que já tem dois-pontos («Genitivo I: o «de» e a negação») não ganha um segundo: vai com travessão.
+    const titulo = cap(fala ? curto(base, 51) : comNome.length <= 51 && !base.includes(': ') ? comNome : emDash.length <= 51 ? emDash : limpa ? `${limpa} — ${nome}` : curto(base, 51));
     let desc = (j.meta ?? '').replace(/\s+/g, ' ').trim() || `${base}.`;
     if (desc.length < 120) desc = (desc + SUFIXO[ingles ? 'en' : 'pt']).trim();
     const descricao = palavraCorte(desc, 160);
@@ -116,11 +120,11 @@ for (const pasta of Object.keys(IDIOMA)) {
       nomeIdioma: nome, lang: id === 'br' ? 'pt-BR' : id, emIngles: ingles,
       meta: j.meta ?? '',
       cena: j.cena ?? null, // diálogo + tradução
-      secoes: Array.isArray(j.secoes) ? {} : Object.fromEntries(Object.entries(j.secoes ?? {}).map(([k, v]) => [k, reparaSecao(v)])),
-      em30: repara(j.em30).map(espacaRotulo), porDentro: (j.porDentro ?? []).map(reparaSecao), frases: limpaFrases(j.frases ?? []),
+      secoes: Array.isArray(j.secoes) ? {} : Object.fromEntries(Object.entries(j.secoes ?? {}).map(([k, v]) => [k, RS(v)])),
+      em30: R(j.em30).map(espacaRotulo), porDentro: (j.porDentro ?? []).map(RS), frases: limpaFrases(j.frases ?? []),
       // «Erro típico»: quando a tabela Errado/Certo/Por quê foi lida, os parágrafos depois da introdução são as próprias linhas dela, achatadas.
-      erro: j.erro ? { ...j.erro, paragrafos: (j.erro.tabela?.linhas?.length ?? 0) >= 3 ? repara(j.erro.paragrafos).slice(0, 1) : repara(j.erro.paragrafos) } : null,
-      resumo: repara(j.resumo),
+      erro: j.erro ? { ...j.erro, paragrafos: (j.erro.tabela?.linhas?.length ?? 0) >= 3 ? R(j.erro.paragrafos).slice(0, 1) : R(j.erro.paragrafos) } : null,
+      resumo: R(j.resumo),
       // O treino (4 degraus), a chave, o glossário e o retorno espaçado NÃO são publicados: ficam no livro e no curso.
       treino: { itens: j.pratica?.treino?.nItens ?? 0, glossario: j.pratica?.glossario?.total ?? 0 },
       palavras: j.stats?.palavrasPublicas ?? 0,

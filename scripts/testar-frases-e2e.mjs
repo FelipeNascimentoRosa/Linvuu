@@ -12,10 +12,13 @@ const CHAVE = 'linvuu:frases:v1:visitante:en';
 // 1. API e meta (sem navegador)
 const baralho = await (await fetch(`${local}/api/gramatica/en/baralho`)).json();
 assert.ok(baralho.cartoes.length >= 100 && baralho.unidades.length >= 10, `baralho de inglês: ${baralho.cartoes.length} cartões`);
-assert.equal((await fetch(`${local}/api/gramatica/ru/baralho`)).status, 404, 'russo não tem baralho');
+const russo = await (await fetch(`${local}/api/gramatica/ru/baralho`)).json();
+assert.ok(russo.cartoes.length >= 100 && russo.cartoes.every((c) => /[Ѐ-ӿ]/.test(c.alvo)), `baralho de russo (livro do repositório): ${russo.cartoes.length} cartões`);
+assert.equal((await fetch(`${local}/api/gramatica/br/baralho`)).status, 404, 'curso br: guias sem frases de ouro, sem baralho');
 const html = await (await fetch(`${local}/curso/en/frases`)).text();
 assert.match(html, /<meta name="robots" content="[^"]*noindex/i, 'a rota do baralho é noindex');
-assert.equal((await fetch(`${local}/curso/ru/frases`)).status, 404, 'curso sem guias: 404');
+assert.equal((await fetch(`${local}/curso/br/frases`)).status, 404, 'curso sem frases de ouro: 404');
+assert.equal((await fetch(`${local}/curso/ru/frases`)).status, 200, 'russo: baralho aberto');
 
 const navegador = await chromium.launch();
 for (const [nome, viewport] of [['desktop', { width: 1280, height: 900 }], ['celular', { width: 390, height: 844 }]]) {
