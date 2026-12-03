@@ -126,7 +126,7 @@ console.log(`sitemap .com.br: ${linhasBr.length} endereços (pt-BR) · sitemap .
 // cada domínio mantém sua política estrita de livros (.com só /livros/br; .com.br só os 6 livros em português).
 // Preços lidos exclusivamente de src/config/planos.ts; links em Markdown, como exige a regra llms-txt.
 {
-  const GEO_VERSAO = '2026-12-02 (Lote 3 GEO)';
+  const GEO_VERSAO = '2026-12-03 (Lote Mestre R0)';
   const planos = fs.readFileSync(path.join(raiz, 'src', 'config', 'planos.ts'), 'utf8');
   const centavos = (nome) => Object.fromEntries([...planos.match(new RegExp(`export const ${nome} = \\{([^}]*)\\}`))[1].matchAll(/'?([\w-]+)'?:\s*(\d+)/g)].map(([, k, v]) => [k, Number(v)]));
   const BRL = centavos('CENTAVOS'), USD = centavos('CENTAVOS_USD');
