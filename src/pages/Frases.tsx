@@ -112,7 +112,8 @@ export default function Frases() {
   };
   const avaliar = (nota: Nota) => {
     if (!fila || !atual) return;
-    const t0 = Date.now();
+    // O mesmo instante da previsão mostrada nos botões: com o fuzz do FSRS (semeado pelo instante), o rótulo é o vencimento gravado.
+    const t0 = revelado ? quando : Date.now();
     if (!atual.reforco) {
       const novo = avaliarCartao(estado, atual.id, nota, t0);
       setEstado(novo);

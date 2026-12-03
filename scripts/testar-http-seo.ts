@@ -163,7 +163,7 @@ try {
       })));
       entradas.set(loc, new Set());
     }
-    assert.equal(urls.size, host.endsWith('.br') ? 168 : 44, host); // 57 e 30 antes dos 110 guias de gramática (96 no .com.br, 14 no .com); +15 guias de russo (03/12)
+    assert.equal(urls.size, host.endsWith('.br') ? 169 : 44, host); // 57 e 30 antes dos 110 guias de gramática (96 no .com.br, 14 no .com); +15 guias de russo e /revisao (03/12)
     let pares = 0;
     for (const [loc, xml] of urls) {
       if (xml.size) {

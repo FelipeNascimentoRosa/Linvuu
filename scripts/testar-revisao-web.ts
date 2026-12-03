@@ -231,6 +231,7 @@ const concluido = (r: RegistroBloco, fimEm: number): RegistroBloco => ({ ...r, r
   for (const [r, pt, en] of casos) { assert.equal(intervaloVisivel(r, 'pt-BR'), pt); assert.equal(intervaloVisivel(r, 'en'), en); }
   assert.equal(intervaloFalado('10m', 'pt-BR'), '10 minutos'); assert.equal(intervaloFalado('10m', 'en'), '10 minutes');
   assert.equal(intervaloFalado('1d', 'en'), '1 day'); assert.equal(intervaloFalado('6d', 'pt-BR'), '6 dias');
+  assert.equal(intervaloFalado('1d', 'pt-BR'), '1 dia'); assert.equal(intervaloFalado('1mo', 'pt-BR'), '1 mês'); assert.equal(intervaloFalado('1h', 'pt-BR'), '1 hora'); assert.equal(intervaloFalado('1m', 'pt-BR'), '1 minuto');
   ok('rótulos de intervalo: pt-BR "10 min"/"6 d", en "10m"/"6d", e a fala do leitor de tela nas duas línguas');
 }
 // 13. a regra de fusão é a mesma do servidor: fundir(a,b) e fundir(b,a) escolhem os mesmos vencedores

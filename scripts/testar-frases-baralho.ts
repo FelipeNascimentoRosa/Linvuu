@@ -11,7 +11,8 @@ import { diaCivil } from '../src/lib/revisao/fsrsAdaptador.ts';
 
 const raiz = process.cwd();
 const DIA = 86_400_000;
-const T0 = new Date(2026, 11, 3, 10, 0).getTime();   // 03/12/2026 10:00 local
+// Instante absoluto (10:00 em São Paulo): o fuzz do FSRS é semeado pelo instante, então o resultado é o mesmo em qualquer fuso.
+const T0 = Date.UTC(2026, 11, 3, 13, 0);
 
 // 1. Baralho real, montado dos guias publicados
 const esperado: Record<string, boolean> = { en: false, es: false, fr: false, it: false, de: false, ru: false };
@@ -65,7 +66,12 @@ assert.equal(estreiasHoje(e, T0 + DIA), 0);
 // 3. Intervalos reais do motor em dias (medidos, não os do rascunho: Bom novo = 3 d; De novo = 1 d)
 const id = pequeno.cartoes[0].id;
 const p0 = previsoes(estadoVazio(), id, T0);
-assert.deepEqual(['again', 'hard', 'good', 'easy'].map((n) => p0[n as 'good'].rotulo), ['1d', '2d', '3d', '8d'], 'cartão novo: 1d / 2d / 3d / 8d (sem fuzz: igual em qualquer fuso)');
+assert.deepEqual(['again', 'hard', 'good', 'easy'].map((n) => p0[n as 'good'].rotulo), ['1d', '2d', '3d', '10d'], 'cartão novo: 1d / 2d / 3d / 10d (com fuzz, no instante T0)');
+// O rótulo do botão é o vencimento gravado: previsão e avaliação no mesmo instante dão o mesmo dia, nas 4 notas e em vários instantes.
+for (const t of [T0, T0 + 37_000, T0 + 5 * DIA + 12_345]) for (const n of ['again', 'hard', 'good', 'easy'] as const) {
+  const pr = previsoes(estadoVazio(), id, t)[n];
+  assert.equal(avaliarCartao(estadoVazio(), id, n, t).cartoes[id].due, pr.due, `rótulo «${pr.rotulo}» = vencimento gravado (${n})`);
+}
 const dueBom = new Date(e.cartoes[id].due);
 assert.equal(dueBom.getHours() + dueBom.getMinutes(), 0, 'vence à meia-noite local');
 assert.equal(diaCivil(dueBom.getTime()) - diaCivil(T0), 3, 'Bom na estreia: volta em 3 dias civis');
@@ -142,4 +148,4 @@ assert.equal(normalizarEstado(JSON.parse(JSON.stringify(cheio))).registro.length
 const bloqueado = criarArmazemFrases({ getItem: () => null, setItem: () => { throw new Error('cota'); }, removeItem: () => {} }, () => 'visitante');
 assert.equal(bloqueado.gravar('en', estadoVazio()), false);
 
-console.log(`OK: ${total} frases em 6 baralhos, fila/cota/intercalação, FSRS em dias (1d·2d·3d·8d na estreia), armazém e fusão visitante→conta.`);
+console.log(`OK: ${total} frases em 6 baralhos, fila/cota/intercalação, FSRS em dias (1d·2d·3d·10d na estreia, rótulo = vencimento), armazém e fusão visitante→conta.`);

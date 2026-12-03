@@ -286,7 +286,7 @@ main.site-camadas{min-height:100vh}
 .frases-verso:focus{outline:none}
 .frases-traducao{margin:0;font-size:clamp(1.15rem,3.8vw,1.45rem);color:var(--fg-2);overflow-wrap:anywhere}
 .frases-regra{width:100%;max-width:34rem;text-align:left;border-top:1px solid var(--linha);padding-top:.6rem}
-.frases-regra summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.frases-regra summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
 .frases-regra-t{font-size:1rem;margin:.4rem 0}
 .frases-notas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
 .frases-notas-2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -305,3 +305,11 @@ main.site-camadas{min-height:100vh}
 .revisao-pagina>*{min-width:0}
 .frases-filtro{display:grid;gap:.35rem;justify-items:start}
 .frases-filtro select{width:100%;text-overflow:ellipsis}
+/* /revisao: um cartão por baralho, com o botão de treinar à vista */
+.rv-baralhos{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+.rv-baralho{background:var(--site-cartao);border:1px solid var(--site-borda-cartao);border-radius:var(--site-r-card);padding:16px 18px;display:grid;gap:6px;min-width:0}
+.rv-nome{font-family:var(--font-display);font-weight:500;font-size:1.25rem;line-height:1.2;margin:0;color:var(--fg-1)}
+.rv-conta{margin:0;font-size:15px;color:var(--fg-2)}
+.rv-acoes{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:6px 0 0}
+.rv-acoes .btn{min-height:48px}
+.rv-acoes a:not(.btn){color:var(--link);text-decoration:underline;text-underline-offset:3px;min-height:48px;display:inline-flex;align-items:center}

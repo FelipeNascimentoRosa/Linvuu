@@ -23,7 +23,7 @@ import { arquivoDoAudioPrivado, avisarSeSemAudioPrivado } from './audio-privado'
 import { r2Configurado, urlDoAudioPrivadoR2 } from './audio-r2';
 import { criarRotaAudio } from './audio-rota';
 import { raizDoProjeto } from './caminhos';
-import { baralhoDoIdioma, guiaPor, guiasDoIdioma, vizinhosDoGuia } from '../src/lib/gramaticaGuiasServidor.ts';
+import { baralhoDoIdioma, guiaPor, guiasDoIdioma, resumoDosBaralhos, vizinhosDoGuia } from '../src/lib/gramaticaGuiasServidor.ts';
 import { guiaNoIdioma } from '../src/lib/gramaticaGuias.ts';
 
 const chave = process.env.STRIPE_SECRET_KEY;
@@ -176,6 +176,11 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
     try { res.set('Cache-Control', 'private, no-store').type('json').send(fs.readFileSync(arq, 'utf8')); } catch (e) { console.error('aula/leitura', e); res.status(500).json({ error: 'Não foi possível abrir a aula.' }); }
   });
 
+  // Resumo dos baralhos de frases de ouro (página /revisao): só existe em português. Antes de /:idioma, que capturaria «baralhos».
+  app.get('/api/gramatica/baralhos', (req: Request, res: Response) => {
+    if (linguaDaApi(req) !== 'pt') { res.status(404).json({ error: 'Não encontrado.' }); return; }
+    res.set('Cache-Control', 'public, max-age=300').json(resumoDosBaralhos(raizDoProjeto()));
+  });
   // Gramática por tópico: os tópicos das 2 primeiras aulas (sessões 1 a 8) são abertos; os demais só saem para quem tem assinatura ativa.
   app.get('/api/gramatica/:idioma', async (req: Request, res: Response) => {
     const idioma = String(req.params.idioma);

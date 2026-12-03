@@ -76,10 +76,10 @@ export const avaliar = (f: Fsrs, nota: Nota, agora: number): Fsrs => proximos(f,
 
 /** Segundo motor, com a mesma conta de dia civil, mas sem passos em minutos (`enable_short_term: false`). Serve a quem estuda uma vez por dia
  *  (o baralho de frases de ouro): toda nota já agenda em dias e o cartão volta à meia-noite local. O motor do APK e dos blocos não muda. */
-// Sem fuzz de propósito: o rótulo mostrado no botão ("Fácil · 10d") é calculado ao renderizar e o vencimento é gravado
-// ao clicar, em outro instante. Com o sorteio semeado pelo instante os dois podiam divergir (e o resultado variava por fuso).
+// Fuzz ligado (espalha as revisões para não vencerem todas no mesmo dia). O sorteio é semeado pelo instante: quem mostra o
+// intervalo no botão e quem grava a avaliação usam o MESMO instante (src/pages/Frases.tsx), então o rótulo é o vencimento gravado.
 export function criarMotorEmDias(retencao = 0.9) {
-  const parametros = generatorParameters({ request_retention: retencao, maximum_interval: 365, enable_fuzz: false, enable_short_term: false });
+  const parametros = generatorParameters({ request_retention: retencao, maximum_interval: 365, enable_fuzz: true, enable_short_term: false });
   const m = fsrs(parametros);
   return { parametros, proximos: (f: Fsrs, agora: number) => calcularProximos(m, parametros.maximum_interval, f, agora) };
 }
