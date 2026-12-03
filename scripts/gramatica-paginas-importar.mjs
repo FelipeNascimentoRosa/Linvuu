@@ -70,6 +70,12 @@ const SUFIXO = { pt: ' Explicação completa, tabelas, exemplos e o erro típico
 const mencionaIdioma = (t, nome) => t.toLowerCase().includes(nome.toLowerCase().replace(' ', '')) || /\b(inglês|espanhol|francês|italiano|alemão|russo|russa|portuguese|brazilian)\b/i.test(t);
 
 const base0 = (j, chave) => (TITULOS[`${IDIOMA[chave.split('/')[0]]}/${chave.split('/')[1]}`] ?? j.title).replace(/\s+/g, ' ').trim();
+// O PDF mistura rodapés de página ("· INGLÊS · GRAMÁTICA PRÁTICA A1–A2 | 59", 50 linhas em 800) e, uma vez, prosa em português na coluna
+// da língua estudada. Frase de ouro tem a frase e a tradução, nas duas colunas, sem número de página nem remissão a capítulo.
+const ehLixoDeFrase = (f) => !f || !f.alvo?.trim() || !f.pt?.trim() || /^[·•]/.test(f.alvo.trim()) || /gramática prática/i.test(`${f.alvo} ${f.pt}`) || /^\d+$/.test(f.pt.trim()) || /\((?:capítulo|chapter)\s*\d+/i.test(f.alvo);
+const limpaFrases = (fs_) => fs_.filter((f) => !ehLixoDeFrase(f));
+// «Em 30 segundos»: o rótulo em negrito e o texto chegam colados («presente:am (só com I)»). Só o primeiro dois-pontos de cada item, e só entre letras.
+const espacaRotulo = (t) => t.replace(/^([^:]{3,90}[\p{L}\p{N})!?]):(?=[\p{L}(])/u, '$1: ');
 // O PDF corta frases na quebra de página/coluna: a continuação chega como parágrafo novo, em minúscula. Junta ao anterior.
 const repara = (ps) => { const out = []; for (const t of (ps ?? [])) { const x = String(t).replace(/\s+/g, ' ').trim(); if (!x) continue; if (out.length && /^\p{Ll}/u.test(x)) out[out.length - 1] += ' ' + x; else out.push(x); } return out; };
 const reparaSecao = (s) => (s ? { ...s, paragrafos: repara(s.paragrafos) } : s);
@@ -111,7 +117,7 @@ for (const pasta of Object.keys(IDIOMA)) {
       meta: j.meta ?? '',
       cena: j.cena ?? null, // diálogo + tradução
       secoes: Array.isArray(j.secoes) ? {} : Object.fromEntries(Object.entries(j.secoes ?? {}).map(([k, v]) => [k, reparaSecao(v)])),
-      em30: repara(j.em30), porDentro: (j.porDentro ?? []).map(reparaSecao), frases: j.frases ?? [],
+      em30: repara(j.em30).map(espacaRotulo), porDentro: (j.porDentro ?? []).map(reparaSecao), frases: limpaFrases(j.frases ?? []),
       // «Erro típico»: quando a tabela Errado/Certo/Por quê foi lida, os parágrafos depois da introdução são as próprias linhas dela, achatadas.
       erro: j.erro ? { ...j.erro, paragrafos: (j.erro.tabela?.linhas?.length ?? 0) >= 3 ? repara(j.erro.paragrafos).slice(0, 1) : repara(j.erro.paragrafos) } : null,
       resumo: repara(j.resumo),

@@ -40,9 +40,26 @@ O pacote dizia "~95% de fidelidade". O que foi medido:
 
 - **Parágrafos cortados pelo PDF** (a continuação chegava como parágrafo novo, em minúscula): eram 688 em 6.711. O importador junta ao anterior: sobram 15.
 - **"Erro típico" com a tabela achatada em prosa**: em 48 capítulos os parágrafos depois da introdução eram as linhas da própria tabela Errado/Certo/Por quê. Ficam a introdução e a tabela.
+- **Rodapé de página nas «frases de ouro»**: 50 das 800 linhas eram `· INGLÊS · GRAMÁTICA PRÁTICA A1–A2 | 59` (o cabeçalho do PDF), mais 1 linha do alemão com prosa em português na coluna da língua estudada. O importador descarta as 51 (restam **749** frases publicadas) e o teste dos guias falha se uma voltar.
+- **«Em 30 segundos» com o rótulo colado no texto** (`presente:am (só com I)`): 163 dos 536 itens. O importador põe o espaço depois do primeiro dois-pontos (restam 37, que são dois-pontos legítimos).
 - **Ainda sem reparo:** ~300 parágrafos sem pontuação final (listas, cabeçalhos de tabela, algumas frases cortadas), e 31 guias sem "frases de ouro" (o compilador não achou a tabela). Nenhuma revisão linguística humana foi feita.
 
 **Não é "impecável".** Antes do merge: leitura de uma amostra por idioma por quem assina o livro (Felipe/Luiza), especialmente os guias do alemão e os do curso `br`, que têm menos tabelas.
+
+## Baralho de frases de ouro (revisão espaçada)
+
+As frases de ouro dos guias viram um baralho de revisão espaçada em **`/curso/<idioma>/frases`** (rota privada: `noindex, nofollow`, fora dos sitemaps, só no `.com.br`). Cartões: **744** (en 232, es 112, fr 111, it 109, de 180; soma 744), as 749 frases publicadas menos 5 repetidas entre capítulos. O curso `br` e o russo ficam sem baralho (veja pendências).
+
+- **Motor:** o mesmo `ts-fsrs` do resto do app, pelo adaptador `src/lib/revisao/fsrsAdaptador.ts`, em uma segunda instância sem passos em minutos (`criarMotorEmDias`: retenção 0,9, fuzz, teto de 365 dias, dia civil local). Toda nota já agenda em dias e o cartão vence à meia-noite local.
+- **Intervalos medidos** (não os do rascunho de 03/12): cartão novo → De novo 1 d · Difícil 2 d · **Bom 3 d** · Fácil ~10 d; em seguida Bom ≈ 15 d, ≈ 59 d, ≈ 7 meses. De novo volta em 1 dia (não em 4). O fuzz varia alguns dias de um cartão para outro.
+- **Fila do dia:** vencidas (as mais atrasadas primeiro) + até 3 novas por dia, 1 nova a cada 3 revisões. A cota conta **estreias registradas hoje**, então recarregar a página não a reabre. «Mais 3 frases novas» é opcional, depois da sessão.
+- **De novo** devolve o cartão ao fim da mesma sessão como «Mais uma vez»; essa segunda passada **não** mexe no agendamento (só a primeira avaliação conta).
+- **Verso:** tradução, áudio (a gravação do curso quando existe, senão a voz do navegador; só toca depois do toque em «Mostrar tradução» ou em «Ouvir») e «Ver a regra» (o «Em 30 segundos» do guia, no máximo 3 itens, com o link para o guia).
+- **Teclado:** Espaço ou Enter viram, R repete o áudio, 1 a 4 avaliam (as regras de `src/lib/revisaoWeb/atalhos.ts`, que respeitam WCAG 2.1.4).
+- **Privacidade:** o progresso fica em `localStorage` (`linvuu:frases:v1:<dono>:<idioma>`), nada vai ao servidor. Ao entrar na conta, o que o visitante fez é fundido na conta, cartão a cartão, valendo a revisão mais recente.
+- **Entradas:** botão no guia («Treinar estas frases», só aquela unidade, sem cota), botão no hub `/gramatica/<idioma>`, cartão «N frases de ouro para rever hoje» na página do curso (a contagem é lida do disco, sem rede).
+- **Dados:** `GET /api/gramatica/<idioma>/baralho` (404 no domínio errado e onde não há frases). Só entram as frases que o guia já publica; treino, chave, glossário e retorno continuam fora.
+- **Testes:** `npm run testar:frases` (modelo, armazém, fusão, baralho real) e `npm run testar:frases:e2e` (navegador, desktop e celular).
 
 ## Como funciona
 
@@ -73,6 +90,7 @@ São 110 URLs novas e o sitemap do `.com.br` passa de 57 para 153 endereços. A 
 
 ## Pendências
 
+0. Frases de ouro do curso `br`: os 14 guias em inglês não têm a tabela de frases alinhada (a cena traz a tradução num bloco só), então o baralho do `.com` não existe. Extrair do livro original.
 1. Refazer russo (15) e alemão 12 e 20 a partir de `content/livros-privado/`.
 2. Revisão linguística por amostra (alemão e `br` primeiro).
 3. Canibalização: os guias `present-perfect-ever-never-already-yet` e `present-perfect-for-since-how-long` tratam o mesmo tema da página de dúvida curada `present-perfect`. Conferir no Search Console depois de 30 dias qual das três ranqueia.

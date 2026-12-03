@@ -163,7 +163,7 @@ try {
       })));
       entradas.set(loc, new Set());
     }
-    assert.equal(urls.size, host.endsWith('.br') ? 57 : 30, host);
+    assert.equal(urls.size, host.endsWith('.br') ? 153 : 44, host); // 57 e 30 antes dos 110 guias de gramática (96 no .com.br, 14 no .com)
     let pares = 0;
     for (const [loc, xml] of urls) {
       if (xml.size) {
@@ -185,7 +185,7 @@ try {
     assert.equal(pares, 24, host);
     const alvosEntrada = host.endsWith('.br') ? ['/russo-online'] : ['/russo-online', '/livros/br/capitulo/2'];
     for (const alvo of alvosEntrada) {
-      assert.ok((entradas.get(`https://${host}${alvo}`)?.size ?? 0) >= 3, `${host}${alvo}: três origens distintas no sitemap`);
+      assert.ok((entradas.get(`https://${host}${alvo}`)?.size ?? 0) >= 3, `${host}${alvo}: três origens distintas no sitemap (achou ${[...(entradas.get(`https://${host}${alvo}`) ?? [])].join(", ") || "nenhuma"})`);
     }
     console.log(`${host}: ${urls.size} URLs 200 diretas com canonical e HSTS, ${pares} equivalentes, ${urls.size - pares} exclusivas; links de entrada verificados`);
     for (const interno of ['/robots-global.txt', '/robots-global.txt.br', '/llms-global.txt', '/llms-global.txt.br', '/llms-full-global.txt', '/llms-full-global.txt.br', '/prerender/br/index.html', '/prerender/global/index.html', '/prerender/%67lobal/index.html', '/%73itemap.xml', '/%72obots.txt', '/%6clms.txt']) {

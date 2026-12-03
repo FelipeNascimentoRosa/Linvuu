@@ -23,7 +23,7 @@ import { arquivoDoAudioPrivado, avisarSeSemAudioPrivado } from './audio-privado'
 import { r2Configurado, urlDoAudioPrivadoR2 } from './audio-r2';
 import { criarRotaAudio } from './audio-rota';
 import { raizDoProjeto } from './caminhos';
-import { guiaPor, guiasDoIdioma, vizinhosDoGuia } from '../src/lib/gramaticaGuiasServidor.ts';
+import { baralhoDoIdioma, guiaPor, guiasDoIdioma, vizinhosDoGuia } from '../src/lib/gramaticaGuiasServidor.ts';
 import { guiaNoIdioma } from '../src/lib/gramaticaGuias.ts';
 
 const chave = process.env.STRIPE_SECRET_KEY;
@@ -209,6 +209,14 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
     const l = linguaDaApi(req);
     if (!l || !guiaNoIdioma(idioma === 'br', l === 'en' ? 'en' : 'pt-BR')) { res.status(404).json({ error: 'Não encontrado.' }); return; }
     res.set('Cache-Control', 'public, max-age=300').json(guiasDoIdioma(raizDoProjeto(), idioma));
+  });
+  // Baralho de frases de ouro (revisão espaçada em /curso/<idioma>/frases): as mesmas frases que os guias já publicam, em um só arquivo por idioma.
+  app.get('/api/gramatica/:idioma/baralho', (req: Request, res: Response) => {
+    const idioma = String(req.params.idioma);
+    const l = linguaDaApi(req);
+    const b = baralhoDoIdioma(raizDoProjeto(), idioma);
+    if (!b || !l || !guiaNoIdioma(b.emIngles, l === 'en' ? 'en' : 'pt-BR')) { res.status(404).json({ error: 'Não encontrado.' }); return; }
+    res.set('Cache-Control', 'public, max-age=300').json(b);
   });
   app.get('/api/gramatica/:idioma/:slug', (req: Request, res: Response) => {
     const g = guiaPor(raizDoProjeto(), String(req.params.idioma), String(req.params.slug));

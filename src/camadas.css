@@ -260,3 +260,48 @@ main.site-camadas{min-height:100vh}
 
 /* O aviso «Entre para salvar seu progresso» fica dentro de .dia-nav, e `.dia-nav a` o transformava em pílula: no celular o link quebrava em duas linhas e a borda cortava o texto. Aqui ele volta a ser link de texto sublinhado. */
 .dia-nav .aa-aviso-leve a{display:inline;border:0;border-radius:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* Baralho de frases de ouro (src/pages/Frases.tsx): revisão espaçada das frases dos guias de gramática. */
+.frases-numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem;margin:0}
+.frases-numeros div{display:grid;gap:.1rem;padding:.7rem .9rem;border:1px solid var(--linha);border-radius:var(--r-control);background:var(--bg-elevado)}
+.frases-numeros dt{color:var(--fg-2);font-size:.9rem}
+.frases-numeros dd{margin:0;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.frases-filtro{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center;margin:0}
+.frases-filtro select{min-height:48px;max-width:100%;padding:.4rem .6rem;border:1px solid var(--linha-forte,var(--linha));border-radius:var(--r-control);background:var(--bg-elevado);color:inherit;font:inherit}
+.frases-acoes{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0}
+.frases-acoes .btn,.frases-notas .btn{min-height:48px}
+.frases-grande{padding-inline:1.6rem;font-size:1.05rem}
+.frases-dica{margin:0;color:var(--fg-2);font-size:.92rem;max-width:60ch}
+.frases-topo{display:grid;gap:.4rem}
+.frases-topo .ex-n{margin:0;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.frases-progresso{height:.5rem;border-radius:999px;background:var(--linha);overflow:hidden}
+.frases-progresso span{display:block;height:100%;background:var(--verde-floresta);transition:width .25s ease}
+.frases-cartao{display:grid;gap:1rem;padding:1.5rem 1.25rem;border:1px solid var(--linha);border-radius:var(--r-card);background:var(--bg-elevado);text-align:center;justify-items:center}
+.frases-etiquetas{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:0;min-height:1.6rem}
+.frases-etiqueta{padding:.15rem .6rem;border-radius:999px;background:var(--verde-floresta);color:var(--papel);font-size:.82rem;font-weight:600}
+.frases-etiqueta-reforco{background:#94611A;color:#fff}
+.frases-etiqueta-leve{background:transparent;color:var(--fg-2);border:1px solid var(--linha)}
+.frases-alvo{margin:0;font-family:var(--fonte-serif,Georgia,'Times New Roman',serif);font-size:clamp(1.55rem,5.5vw,2.25rem);line-height:1.3;overflow-wrap:anywhere}
+.frases-verso{display:grid;gap:.75rem;justify-items:center;width:100%}
+.frases-verso:focus{outline:none}
+.frases-traducao{margin:0;font-size:clamp(1.15rem,3.8vw,1.45rem);color:var(--fg-2);overflow-wrap:anywhere}
+.frases-regra{width:100%;max-width:34rem;text-align:left;border-top:1px solid var(--linha);padding-top:.6rem}
+.frases-regra summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.frases-regra-t{font-size:1rem;margin:.4rem 0}
+.frases-notas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.frases-notas-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.frases-notas .btn{display:grid;gap:.1rem;justify-items:center;padding:.5rem .25rem}
+.frases-notas small{font-size:.9rem;font-variant-numeric:tabular-nums}
+@media (max-width:440px){.frases-notas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.frases-semana h2{margin:.25rem 0 .5rem}
+.frases-barras{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin:0;padding:0;height:7.5rem;align-items:end}
+.frases-barras li{display:grid;grid-template-rows:1fr auto auto;justify-items:center;gap:.1rem;height:100%;font-size:.8rem}
+.frases-barras .frases-barra{align-self:end;width:100%;max-width:2.4rem;border-radius:4px 4px 0 0;background:var(--verde-floresta)}
+.frases-barras .frases-barra[data-vazia]{background:var(--linha)}
+.frases-barras b{font-variant-numeric:tabular-nums}
+.frases-barras i{font-style:normal;color:var(--fg-2)}
+.frases-chamada{display:grid;gap:.4rem;justify-items:start;margin:1rem 0}
+@media (prefers-reduced-motion:reduce){.frases-progresso span{transition:none}}
+.revisao-pagina>*{min-width:0}
+.frases-filtro{display:grid;gap:.35rem;justify-items:start}
+.frases-filtro select{width:100%;text-overflow:ellipsis}

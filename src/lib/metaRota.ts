@@ -409,6 +409,13 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
     if (!c || !d.indice[c.id]?.total) return naoEncontrada(p, loc);
     return { status: 200, caminho: p, titulo: `${loc.codigo === 'en' ? 'Spaced review' : 'Revisão espaçada'} · ${c.nome}`, semIndice: true, semSeguimento: true, semMarca: true };
   }
+  // Baralho de frases de ouro (progresso pessoal): mesma regra da revisão. Só existe onde há guias de gramática no idioma do site.
+  m = p.match(/^\/curso\/([^/]+)\/frases$/);
+  if (m) {
+    const c = curso(m[1]);
+    if (!c || loc.codigo !== 'pt-BR' || !guiasDoIdioma(d.raiz, c.id).some((x) => x.frases > 0)) return naoEncontrada(p, loc);
+    return { status: 200, caminho: p, titulo: `Frases de ouro · ${c.nome}`, semIndice: true, semSeguimento: true, semMarca: true };
+  }
   m = p.match(/^\/curso\/([^/]+)\/dia\/(\d+)$/);
   if (m) {
     const c = curso(m[1]);

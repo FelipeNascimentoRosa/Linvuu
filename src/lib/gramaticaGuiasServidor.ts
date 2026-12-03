@@ -1,6 +1,7 @@
 // Leitura dos guias de gramática no servidor (fs). NUNCA importar isto no código do navegador: os JSON ficam fora do bundle.
 import fs from 'node:fs';
 import path from 'node:path';
+import { idFrase, type Baralho, type CartaoFrase, type UnidadeBaralho } from './gramaticaBaralho.ts';
 import { caminhoGuia, inicialMaiuscula, sinal, TEXTOS_GUIA, type Guia, type ItemIndiceGuia, type SecaoGuia, type TabelaGuia } from './gramaticaGuias.ts';
 
 const pasta = (raiz: string) => path.join(raiz, 'content', 'gramatica-paginas');
@@ -59,4 +60,35 @@ export function guiaParaHtml(g: Guia, vizinhos: { anterior?: ItemIndiceGuia; pro
     + (g.resumo.length ? `<h2>${T.resumo}</h2><ul>${g.resumo.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
     + `<p><a href="/curso/${g.idioma}/dia/1">${T.cursoGratis}</a> · <a href="/livros/${g.idioma}">${esc(T.livro(g.nomeIdioma))}</a> · <a href="/gramatica/${g.idioma}">${esc(T.hub(inicialMaiuscula(g.nomeIdioma)))}</a></p>`
     + `<nav aria-label="${esc(T.outros(g.nomeIdioma))}"><ul>${[vizinhos.anterior, vizinhos.proximo].filter(Boolean).map((v) => `<li><a href="${caminhoGuia(v!.idioma, v!.slug)}">${esc(v!.titulo)}</a></li>`).join('')}${outros.map((o) => `<li><a href="${caminhoGuia(o.idioma, o.slug)}">${esc(o.titulo)}</a></li>`).join('')}</ul></nav>`;
+}
+
+// ---- Baralho de frases de ouro (src/lib/gramaticaBaralho.ts) ----
+const baralhos = new Map<string, Baralho | null>();
+/** Frases de ouro dos guias de um idioma, prontas para a revisão espaçada. Repetições (mesma frase em dois capítulos) ficam só no primeiro. */
+export function baralhoDoIdioma(raiz: string | undefined, idioma: string): Baralho | null {
+  const itens = guiasDoIdioma(raiz, idioma);
+  if (!raiz || !itens.length) return null;
+  const k = `${raiz}|${idioma}`;
+  if (baralhos.has(k)) return baralhos.get(k) ?? null;
+  const unidades: UnidadeBaralho[] = [];
+  const cartoes: CartaoFrase[] = [];
+  const vistos = new Set<string>();
+  let base: Guia | null = null;
+  for (const it of [...itens].sort((a, b) => a.num - b.num)) {
+    const g = guiaPor(raiz, idioma, it.slug);
+    if (!g) continue;
+    base ??= g;
+    let temFrase = false;
+    for (const f of g.frases) {
+      const alvo = f.alvo.trim(), pt = f.pt.trim();
+      const chave = alvo.toLocaleLowerCase();
+      if (!alvo || !pt || vistos.has(chave)) continue;
+      vistos.add(chave); temFrase = true;
+      cartoes.push({ id: idFrase(g.slug, alvo), alvo, pt, slug: g.slug });
+    }
+    if (temFrase) unidades.push({ slug: g.slug, num: g.num, titulo: g.titulo, nivel: g.nivel, em30: g.em30.slice(0, 3).map(sinal) });
+  }
+  const b: Baralho | null = base && cartoes.length ? { idioma, lang: base.lang, emIngles: base.emIngles, nome: base.nomeIdioma, unidades, cartoes } : null;
+  baralhos.set(k, b);
+  return b;
 }

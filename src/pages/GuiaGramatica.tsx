@@ -4,6 +4,8 @@ import '../materiais.css';
 import { usePageTitle } from '../lib/usePageTitle';
 import { api } from '../lib/api';
 import { caminhoGuia, inicialMaiuscula, sinal, TEXTOS_GUIA, type Guia, type ItemIndiceGuia, type SecaoGuia, type TabelaGuia } from '../lib/gramaticaGuias';
+import { caminhoFrases } from '../lib/gramaticaBaralho';
+import { TEXTOS_FRASES as X } from '../lib/frases/textosFrases';
 import NaoEncontrada from './NaoEncontrada';
 
 // Guia de gramática (/gramatica/<idioma>/<slug>): um capítulo do livro, em página aberta e sem cadastro: cena, regra, tabelas, frases de ouro
@@ -43,10 +45,11 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
     setEstado('carregando'); setDados(null);
     fetch(api(`/api/gramatica/${idioma}/${slug}`), { credentials: 'omit' })
       .then(async (r) => {
+        const texto = await r.text().catch(() => ''); // lê o corpo em qualquer resposta: pedido sem corpo lido nunca «termina» para o navegador
         if (!viva) return;
         if (r.status === 404) { setEstado('inexistente'); return; }
         if (!r.ok) { setEstado('erro'); return; }
-        setDados(await r.json() as Resposta); setEstado('ok');
+        setDados(JSON.parse(texto) as Resposta); setEstado('ok');
       })
       .catch(() => { if (viva) setEstado('erro'); });
     return () => { viva = false; };
@@ -120,6 +123,12 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
           <section aria-labelledby="guia-frases">
             <h2 id="guia-frases" className="mat-h2">{T.frases}</h2>
             <ul className="mat-lista">{g.frases.map((f, i) => <li key={i}><strong lang={lang}>{f.alvo}</strong> — {f.pt}</li>)}</ul>
+            {!g.emIngles && (
+              <p className="mat-p">
+                <Link className="btn btn-ghost" to={`${caminhoFrases(g.idioma)}?unidade=${g.slug}`} data-cta="guia_frases">{X.guiaTreinar}</Link>
+                <br /><small>{X.guiaTreinarAjuda(g.frases.length)}</small>
+              </p>
+            )}
           </section>
         )}
 

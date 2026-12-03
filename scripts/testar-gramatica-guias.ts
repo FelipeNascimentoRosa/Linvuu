@@ -60,6 +60,7 @@ for (const it of indice) {
   const baixos = paragrafos.filter((p) => /^\p{Ll}/u.test(p)).length;
   assert.ok(baixos <= 3, `${k}: ${baixos} parágrafos começando em minúscula (frase cortada pelo PDF)`);
   minusculas += baixos;
+  for (const f of g.frases) assert.ok(f.alvo.trim() && f.pt.trim() && !/^[·•]/.test(f.alvo.trim()) && !/gramática prática/i.test(`${f.alvo} ${f.pt}`) && !/^\d+$/.test(f.pt.trim()), `${k}: «frase de ouro» é rodapé ou resto de página do PDF: ${f.alvo.slice(0, 50)}`);
   if (g.erro?.tabela) for (const l of g.erro.tabela.linhas) assert.equal(l.length, g.erro.tabela.cabecalho.length, `${k}: linha do erro típico com número de colunas diferente do cabeçalho`);
   if (!g.emIngles) assert.ok(!/\b(the|and|which)\b.{0,40}\b(is|are|you)\b/i.test(g.descricao), `${k}: descrição em português sem resíduo de inglês`);
 }
