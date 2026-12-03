@@ -78,3 +78,7 @@ Opções (para você escolher; custo/benefício, sem recomendação como decisã
 | **D. Guias passam ao padrão preview** | Guias seguem a decisão (a): sessões 1–8 públicas, resto preview | Política única | Reescreve o #729; menos texto indexável |
 
 Restrição fixa: slug indexado não se renomeia sem redirect (G7).
+
+**Decisão do executor (03/12, sob a liberação geral de Felipe): opção A agora, B depois.** Os 110 guias ficam como estão; os tópicos da R1 nascem em slugs próprios (derivados do título do tópico, nunca do capítulo); nenhum slug da R1 pode colidir com um guia ou piloto existente (teste a escrever). A ligação guia→tópicos (opção B) entra quando houver um mapa capítulo→tópicos verificável. A canibalização entre as duas famílias **não foi medida** e só se mede com dados do Search Console depois de indexar. Isto é decisão de execução, reversível antes do merge da R1.
+
+**Bloqueio atual da R1:** nenhuma página foi gerada. O custo do prerender de ~2.900 URLs novas não foi medido (hoje o prerender cobre 89 páginas na `main` e 199 com o #729); medir antes de decidir entre prerender e HTML do servidor.
