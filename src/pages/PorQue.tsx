@@ -3,6 +3,7 @@ import '../livros.css';
 import { LOCALE } from '../i18n';
 import { usePageTitle } from '../lib/usePageTitle';
 import { POR_QUE } from '../lib/porQue';
+import { AcaoDaPagina } from '../components/AcaoDaPagina';
 
 /** "Por que estudar na Linvuu?": gancho, quatro quadrados coloridos (o que se estuda quando é necessário), seis motivos curtos e um CTA. pt-BR no .com.br, EN no .com. */
 export default function PorQue() {
@@ -14,6 +15,7 @@ export default function PorQue() {
         <h1 className="pagina-h1">{x.titulo}</h1>
         <p className="pq-gancho">{x.gancho}</p>
         <p className="lead pq-lead">{x.lead}</p>
+        <AcaoDaPagina />
       </header>
 
       <section className="pq-bloco" aria-labelledby="pq-nec-t">

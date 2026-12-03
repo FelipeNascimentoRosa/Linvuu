@@ -10,11 +10,14 @@ export function Header() {
   const brasileiro = LOCALE.codigo === 'pt-BR';
   // Mesmo menu nos dois domínios (o .com espelha o .com.br desde 19/11/2026); no APK não há livros.
   const apk = import.meta.env.VITE_ALVO === 'apk';
+  // «Cursos» abre o menu nos dois domínios: o curso é o produto e antes só dava para chegar nele pela home (o menu começava em «Livros»).
+  // «Avaliações» saiu do menu (continua na home e no rodapé) para o menu não passar de sete itens.
   const itens = [
-    [apk ? '/cursos' : '/livros', apk ? t.nav.cursos : brasileiro ? 'Livros' : 'Books'],
+    ['/cursos', t.nav.cursos],
+    ...(apk ? [] : [['/livros', brasileiro ? 'Livros' : 'Books']]),
     ['/materiais-gratuitos', brasileiro ? 'Materiais gratuitos' : 'Free materials'],
     ['/por-que-linvuu', t.nav.metodo], ['/#planos', homeText('Planos')],
-    ['/#avaliacoes', t.nav.avaliacoes], ['/#faq', t.nav.duvidas],
+    ['/#faq', t.nav.duvidas],
     ['/contato', brasileiro ? 'Fale conosco' : 'Contact us'],
   ];
   const [menu, setMenu] = useState(false);

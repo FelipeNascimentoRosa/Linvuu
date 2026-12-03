@@ -245,3 +245,18 @@ main.site-camadas{min-height:100vh}
 .pq-botao:focus-visible{outline:3px solid var(--papel-luz);outline-offset:3px}
 @media(max-width:900px){.pq-quadros{grid-template-columns:repeat(2,1fr)}.pq-motivos{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.pq-quadros,.pq-motivos{grid-template-columns:1fr}.pq-quadro{min-height:0}.pq-botao{width:100%;justify-content:center}}
+
+/* Aula no celular: menos moldura antes do primeiro passo. A trilha, o objetivo e o guia continuam a um toque; só encolhem as margens (fluxo, portão ii). */
+@media (max-width:900px){
+ .site-camadas .area-aluno .aa-leitura{padding-top:12px}
+ .site-camadas .area-aluno .aa-topo{padding-top:12px;padding-bottom:8px}
+ .site-camadas .area-aluno .aa-titulo strong{font-size:20px}
+ .site-camadas .area-aluno .navegacao{margin-bottom:6px}
+ .site-camadas .area-aluno .dia-header{padding:0 0 12px;margin-bottom:12px}
+ .site-camadas .area-aluno .dia-header .pagina-h1{font-size:26px}
+ .site-camadas .area-aluno .guia-sessao{margin:12px 0}
+ .site-camadas .area-aluno .guia-sessao summary{padding:6px 0;min-height:44px}
+}
+
+/* O aviso «Entre para salvar seu progresso» fica dentro de .dia-nav, e `.dia-nav a` o transformava em pílula: no celular o link quebrava em duas linhas e a borda cortava o texto. Aqui ele volta a ser link de texto sublinhado. */
+.dia-nav .aa-aviso-leve a{display:inline;border:0;border-radius:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:600}

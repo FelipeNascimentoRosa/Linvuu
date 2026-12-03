@@ -49,6 +49,11 @@ export function Paywall({ curso, indisponivel, idioma }: { curso: string; indisp
         </>
       ) : (
         <>
+          {/* A ação principal vem antes da lista de planos: na primeira tela do celular o botão aparece sem rolar, e quem já tem conta entra por aqui. */}
+          <div className="lv-hero-botoes">
+            <BotaoLink to={`/cadastro?proximo=${encodeURIComponent(pathname)}`} variante="primary" data-cta="paywall_criar">{T.criar}</BotaoLink>
+            <BotaoLink to={`/entrar?proximo=${encodeURIComponent(pathname)}`} variante="ghost" data-cta="paywall_entrar">{T.jaTenho}</BotaoLink>
+          </div>
           <ul className="pw-planos" aria-label={brl ? 'Planos disponíveis' : 'Available plans'}>
             {brl ? (
               <>
@@ -63,10 +68,6 @@ export function Paywall({ curso, indisponivel, idioma }: { curso: string; indisp
               </>
             )}
           </ul>
-          <div className="lv-hero-botoes">
-            <BotaoLink to={`/cadastro?proximo=${encodeURIComponent(pathname)}`} variante="primary" data-cta="paywall_criar">{T.criar}</BotaoLink>
-            <BotaoLink to={`/entrar?proximo=${encodeURIComponent(pathname)}`} variante="ghost" data-cta="paywall_entrar">{T.jaTenho}</BotaoLink>
-          </div>
         </>
       )}
       <ul className={styles.garantias} aria-label={pt ? 'Garantias sem armadilha' : 'No-trap guarantees'}>

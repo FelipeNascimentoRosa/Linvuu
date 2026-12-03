@@ -85,7 +85,6 @@ export default function Dia() {
           (esqueleto de carregamento), nunca o texto solto. */}
       {decidindo && <Carregando />}
       {bloqueado && !decidindo && <Paywall idioma={curso!.id} curso={curso!.nome} indisponivel={ass.indisponivel} />}
-      <ReportarProblema key={`${curso!.id}:${dia}`} idioma={curso!.id} dia={dia} />
       {(semEdicao || indisponivelIdioma) && <p className="nota" role="status">{LOCALE.codigo === 'en' ? 'This lesson is not yet available for English speakers.' : 'Esta aula ainda não está disponível para falantes de português.'}</p>}
       {erro && (
         <div className="vazio">
@@ -148,6 +147,8 @@ export default function Dia() {
           </nav>
         </>
       )}
+      {/* O aviso de problema fica depois da aula: no celular ele empurrava o primeiro passo para baixo da dobra. */}
+      <ReportarProblema key={`${curso!.id}:${dia}`} idioma={curso!.id} dia={dia} />
     </div>
     </AreaAluno>
     </div>

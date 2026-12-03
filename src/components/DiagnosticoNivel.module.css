@@ -3,8 +3,9 @@
 .faixaTexto{display:grid;gap:4px;max-width:62ch}
 .faixaTexto strong{font-family:var(--font-display);font-size:20px;color:var(--verde-floresta)}
 .faixaTexto p{margin:0;font-size:15px;line-height:1.5;color:var(--site-texto-secundario)}
-.abrirBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:var(--r-pill);border:1px solid var(--verde-floresta);background:var(--verde-floresta);color:var(--papel-luz);font-size:15px;font-weight:700;cursor:pointer;transition:background-color var(--dur-1) var(--ease)}
-.abrirBtn:hover{background:var(--site-acao-hover)}
+/* Ação secundária (contorno): a ação principal da página do curso é começar a Aula 1; o teste de nível não pode disputar com ela. */
+.abrirBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:var(--r-pill);border:2px solid var(--verde-floresta);background:transparent;color:var(--verde-floresta);font-size:15px;font-weight:700;cursor:pointer;transition:background-color var(--dur-1) var(--ease)}
+.abrirBtn:hover{background:var(--site-superficie-verde)}
 .abrirBtn:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
 
 .modal{margin:auto;padding:0;width:min(620px,calc(100vw - 24px));max-height:90vh;border:1px solid var(--site-borda-cartao);border-radius:var(--site-r-card);background:var(--site-cartao);color:var(--grafite);box-shadow:var(--sombra-flutuante)}
