@@ -65,7 +65,7 @@ assert.equal(estreiasHoje(e, T0 + DIA), 0);
 // 3. Intervalos reais do motor em dias (medidos, não os do rascunho: Bom novo = 3 d; De novo = 1 d)
 const id = pequeno.cartoes[0].id;
 const p0 = previsoes(estadoVazio(), id, T0);
-assert.deepEqual(['again', 'hard', 'good', 'easy'].map((n) => p0[n as 'good'].rotulo), ['1d', '2d', '3d', '10d'], 'cartão novo: 1d / 2d / 3d / 10d');
+assert.deepEqual(['again', 'hard', 'good', 'easy'].map((n) => p0[n as 'good'].rotulo), ['1d', '2d', '3d', '8d'], 'cartão novo: 1d / 2d / 3d / 8d (sem fuzz: igual em qualquer fuso)');
 const dueBom = new Date(e.cartoes[id].due);
 assert.equal(dueBom.getHours() + dueBom.getMinutes(), 0, 'vence à meia-noite local');
 assert.equal(diaCivil(dueBom.getTime()) - diaCivil(T0), 3, 'Bom na estreia: volta em 3 dias civis');
@@ -142,4 +142,4 @@ assert.equal(normalizarEstado(JSON.parse(JSON.stringify(cheio))).registro.length
 const bloqueado = criarArmazemFrases({ getItem: () => null, setItem: () => { throw new Error('cota'); }, removeItem: () => {} }, () => 'visitante');
 assert.equal(bloqueado.gravar('en', estadoVazio()), false);
 
-console.log(`OK: ${total} frases em 5 baralhos, fila/cota/intercalação, FSRS em dias (1d·2d·3d·10d na estreia), armazém e fusão visitante→conta.`);
+console.log(`OK: ${total} frases em 5 baralhos, fila/cota/intercalação, FSRS em dias (1d·2d·3d·8d na estreia), armazém e fusão visitante→conta.`);
