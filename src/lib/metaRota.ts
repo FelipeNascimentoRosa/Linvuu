@@ -24,6 +24,8 @@ import { APRESENTACOES_CURSO, APRESENTACOES_CURSO_EN, APRESENTACOES_LIVRO } from
 import { AULAS_RUSSO } from '../config/aulas-russo';
 import { DESC_SEO_CURSO } from '../config/seoCurso.ts';
 import { duvidaPor, duvidaParaHtml, duvidasDoIdioma, caminhoDuvida } from './duvidas.ts';
+import { guiaPor, guiaParaHtml, guiasDoIdioma, vizinhosDoGuia } from './gramaticaGuiasServidor.ts';
+import { caminhoGuia, guiaNoIdioma, inicialMaiuscula, TEXTOS_GUIA } from './gramaticaGuias.ts';
 import { ALFABETOS, MATERIAIS_EN, CAMINHO_HUB as CAMINHO_MATERIAIS, DESCRICAO_HUB as DESCRICAO_MATERIAIS, TITULO_HUB as TITULO_MATERIAIS, alfabetoPorSlug, alfabetoParaHtml, caminhoAlfabeto, caminhoAulaGratis, HUB_EN } from './materiais.ts';
 // Data da última mudança do conteúdo (a mesma do <lastmod> do sitemap, gerada por scripts/gerar-lastmod.mjs).
 // Vai como dateModified nos capítulos e gramáticas: os auditores claude-seo/GEO pediram data de atualização (13/11/2026).
@@ -285,7 +287,18 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
   const dm = p.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/);
   if (dm) {
     const x = duvidaPor(dm[1], dm[2]);
-    if (!x) return naoEncontrada(p, loc);
+    if (!x) {
+      // Guias de gramática (um por capítulo dos livros, src/lib/gramaticaGuias.ts): português no .com.br, inglês (curso `br`) no .com.
+      const g = guiaPor(d?.raiz, dm[1], dm[2]);
+      if (!g || !guiaNoIdioma(g.emIngles, loc.codigo)) return naoEncontrada(p, loc);
+      const T = TEXTOS_GUIA[g.emIngles ? 'en' : 'pt-BR'];
+      const url = `${SITE}${p}`;
+      const codigo = g.emIngles ? 'en' : 'pt-BR';
+      return { status: 200, caminho: p, titulo: g.titulo, h1: g.h1, descricao: g.descricao, em: [codigo], jsonld: [
+        { ...artigo({ url, titulo: g.h1, descricao: g.descricao, codigo, modificado: dataPagina(loc, p) }), about: { '@type': 'Thing', name: T.hub(inicialMaiuscula(g.nomeIdioma)) }, isAccessibleForFree: true, educationalLevel: g.nivel, isPartOf: { '@type': 'Book', name: T.livro(g.nomeIdioma), url: `${SITE}/livros/${g.idioma}` } },
+        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: tx.inicio, item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: T.hub(inicialMaiuscula(g.nomeIdioma)), item: `${SITE}/gramatica/${g.idioma}` }, { '@type': 'ListItem', position: 3, name: g.h1, item: url }] },
+      ] };
+    }
     const url = `${SITE}${p}`;
     return { status: 200, caminho: p, titulo: x.titulo, h1: x.h1, descricao: x.descricao, ...livroBase, jsonld: [
       { ...artigo({ url, titulo: x.h1, descricao: x.descricao, codigo: 'pt-BR', modificado: dataDe(p) }), about: { '@type': 'Thing', name: `Gramática do ${x.nomeIdioma}` }, isAccessibleForFree: true },
@@ -395,6 +408,13 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
     const c = curso(m[1]);
     if (!c || !d.indice[c.id]?.total) return naoEncontrada(p, loc);
     return { status: 200, caminho: p, titulo: `${loc.codigo === 'en' ? 'Spaced review' : 'Revisão espaçada'} · ${c.nome}`, semIndice: true, semSeguimento: true, semMarca: true };
+  }
+  // Baralho de frases de ouro (progresso pessoal): mesma regra da revisão. Só existe onde há guias de gramática no idioma do site.
+  m = p.match(/^\/curso\/([^/]+)\/frases$/);
+  if (m) {
+    const c = curso(m[1]);
+    if (!c || loc.codigo !== 'pt-BR' || !guiasDoIdioma(d.raiz, c.id).some((x) => x.frases > 0)) return naoEncontrada(p, loc);
+    return { status: 200, caminho: p, titulo: `Frases de ouro · ${c.nome}`, semIndice: true, semSeguimento: true, semMarca: true };
   }
   m = p.match(/^\/curso\/([^/]+)\/dia\/(\d+)$/);
   if (m) {
@@ -546,6 +566,10 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
     }
     const md = base.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/);
     if (md && duvidaPor(md[1], md[2])) corpo = cabeca(m.h1 ?? m.titulo ?? '', undefined) + duvidaParaHtml(duvidaPor(md[1], md[2])!);
+    else if (md) {
+      const g = guiaPor(d?.raiz, md[1], md[2]);
+      if (g && guiaNoIdioma(g.emIngles, loc.codigo)) corpo = cabeca(g.h1, undefined) + guiaParaHtml(g, vizinhosDoGuia(d?.raiz, g.idioma, g.slug), guiasDoIdioma(d?.raiz, g.idioma).filter((x) => x.slug !== g.slug));
+    }
     const mc = base.match(/^\/curso\/([^/]+)$/);
     const mg = base.match(/^\/gramatica\/([a-z]{2})$/);
     if (corpo) { /* livros */ } else if (mc) {
@@ -568,7 +592,9 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
       // Só chega aqui o que é indexável (o topo da função devolve '' para noindex): a gramática existe na língua da página.
       const suf = (d.indice[mg[1]]?.fonte ?? 'pt') === loc.explicacao ? '' : loc.explicacao;
       const duvidas = loc.codigo === 'pt-BR' ? duvidasDoIdioma(mg[1]) : [];
-      corpo = cabeca(m.h1 ?? m.titulo ?? '', m.descricao) + (duvidas.length ? `<h2>Dúvidas frequentes</h2>${li(duvidas.map((x) => a(caminhoDuvida(x), x.h1)))}` : '') + gramaticaGratisParaHtml(d, mg[1], suf) + `<p>${a(`/curso/${mg[1]}`, visiveis.find((x) => x.id === mg[1])?.nome ?? mg[1])}</p>`;
+      const guias = guiaNoIdioma(mg[1] === 'br', loc.codigo) ? guiasDoIdioma(d.raiz, mg[1]) : [];
+      const TG = TEXTOS_GUIA[loc.codigo === 'en' ? 'en' : 'pt-BR'];
+      corpo = cabeca(m.h1 ?? m.titulo ?? '', m.descricao) + (duvidas.length ? `<h2>Dúvidas frequentes</h2>${li(duvidas.map((x) => a(caminhoDuvida(x), x.h1)))}` : '') + (guias.length ? `<h2>${esc(TG.guiasT)}</h2><p>${esc(TG.guiasTxt(guias.length, visiveis.find((x) => x.id === mg[1])?.nome ?? mg[1]))}</p>${li(guias.map((x) => a(caminhoGuia(x.idioma, x.slug), x.titulo)))}` : '') + gramaticaGratisParaHtml(d, mg[1], suf) + `<p>${a(`/curso/${mg[1]}`, visiveis.find((x) => x.id === mg[1])?.nome ?? mg[1])}</p>`;
     } else if (m.titulo) {
       corpo = cabeca(m.h1 ?? m.titulo, m.descricao);
     }

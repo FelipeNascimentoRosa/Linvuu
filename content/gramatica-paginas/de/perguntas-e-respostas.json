@@ -1,0 +1,327 @@
+{
+ "idioma": "de",
+ "slug": "perguntas-e-respostas",
+ "num": 4,
+ "nivel": "A1–A2",
+ "titulo": "Perguntas e respostas: gramática do alemão",
+ "h1": "Perguntas e respostas: gramática do alemão",
+ "descricao": "Ao final, você faz perguntas de sim ou não e perguntas com wer, was, wo, woher, wohin, wann e wie, e responde com frases completas.",
+ "nomeIdioma": "alemão",
+ "lang": "de",
+ "emIngles": false,
+ "meta": "Ao final, você faz perguntas de sim ou não e perguntas com wer, was, wo, woher, wohin, wann e wie, e responde com frases completas.",
+ "cena": {
+  "titulo": "Camila está na sala de aula. A professora faz a chamada. Ao lado, senta Jonas.",
+  "contexto": "Camila está na sala de aula. A professora faz a chamada. Ao lado, senta Jonas.",
+  "falas": [
+   {
+    "quem": "Lehrerin",
+    "fala": "Guten Morgen! Wer ist Camila?"
+   },
+   {
+    "quem": "Camila",
+    "fala": "Das bin ich."
+   },
+   {
+    "quem": "Lehrerin",
+    "fala": "Woher kommen Sie, Camila?"
+   },
+   {
+    "quem": "Camila",
+    "fala": "Aus Brasilien. Ich wohne jetzt in München."
+   },
+   {
+    "quem": "Lehrerin",
+    "fala": "Sprechen Sie Englisch?"
+   },
+   {
+    "quem": "Camila",
+    "fala": "Ja, ein bisschen."
+   },
+   {
+    "quem": "Jonas",
+    "fala": "Hallo, ich bin Jonas. Wo wohnst du?"
+   },
+   {
+    "quem": "Camila",
+    "fala": "Ich wohne in Schwabing."
+   },
+   {
+    "quem": "Jonas",
+    "fala": "Cool! Ich auch. Trinken wir nachher Kaffee?"
+   },
+   {
+    "quem": "Camila",
+    "fala": "Gern!"
+   }
+  ],
+  "traducao": "Bom dia! Quem é Camila? / Sou eu. / De onde a senhora vem, Camila? / Do Brasil. Agora moro em Munique. / A senhora fala inglês? / Sim, um pouquinho. // Oi, eu sou o Jonas. Onde você mora? / Moro em Schwabing. / Legal! Eu também. Vamos tomar um café depois? / Vamos!"
+ },
+ "secoes": {
+  "armadilha": {
+   "paragrafos": [
+    "Em português, uma pergunta de sim ou não pode ser só uma afirmação com a voz subindo: “Você mora em Munique?” Em alemão, o verbo vai para a primeira posição: Wohnst du in München?",
+    "Há uma segunda armadilha. O português tem “onde” para três ideias. O alemão separa: wo parado, wohin com movimento para lá, woher com movimento de lá."
+   ],
+   "tabelas": [
+    {
+     "cabecalho": [
+      "PORTUGUÊS",
+      "ALEMÃO",
+      "EXEMPLO"
+     ],
+     "linhas": [
+      [
+       "onde (lugar)",
+       "wo",
+       "Wo wohnst du?"
+      ],
+      [
+       "aonde, para onde",
+       "wohin",
+       "Wohin gehst du?"
+      ],
+      [
+       "de onde",
+       "woher",
+       "Woher kommst du?"
+      ],
+      [
+       "PERGUNTA",
+       "RESPOSTA",
+       ""
+      ],
+      [
+       "Wohnst du in Berlin?",
+       "Ja, ich wohne in Berlin.",
+       ""
+      ],
+      [
+       "Wo wohnst du?",
+       "Ich wohne in Berlin.",
+       ""
+      ],
+      [
+       "Kommt Tom aus Irland?",
+       "Ja, er kommt aus Irland.",
+       ""
+      ],
+      [
+       "Woher kommt Tom?",
+       "Er kommt aus Irland.",
+       ""
+      ],
+      [
+       "Lernt ihr Deutsch?",
+       "Nein, wir lernen Englisch.",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  "descubra": {
+   "paragrafos": [
+    "Compare as perguntas e as respostas.",
+    "Perguntas:",
+    "Onde está o verbo nas perguntas sem palavra interrogativa?",
+    "Onde está o verbo nas perguntas com palavra interrogativa? Na resposta, o sujeito pode sumir?",
+    "Se você viu que o verbo abre a pergunta de sim ou não e fica em segundo lugar nas outras, descobriu a regra."
+   ],
+   "tabelas": [
+    {
+     "cabecalho": [
+      "PORTUGUÊS",
+      "ALEMÃO",
+      "EXEMPLO"
+     ],
+     "linhas": [
+      [
+       "onde (lugar)",
+       "wo",
+       "Wo wohnst du?"
+      ],
+      [
+       "aonde, para onde",
+       "wohin",
+       "Wohin gehst du?"
+      ],
+      [
+       "de onde",
+       "woher",
+       "Woher kommst du?"
+      ],
+      [
+       "PERGUNTA",
+       "RESPOSTA",
+       ""
+      ],
+      [
+       "Wohnst du in Berlin?",
+       "Ja, ich wohne in Berlin.",
+       ""
+      ],
+      [
+       "Wo wohnst du?",
+       "Ich wohne in Berlin.",
+       ""
+      ],
+      [
+       "Kommt Tom aus Irland?",
+       "Ja, er kommt aus Irland.",
+       ""
+      ],
+      [
+       "Woher kommt Tom?",
+       "Er kommt aus Irland.",
+       ""
+      ],
+      [
+       "Lernt ihr Deutsch?",
+       "Nein, wir lernen Englisch.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "em30": [
+  "1. Pergunta de sim ou não: verbo na posição 1, sujeito logo depois. A voz sobe no fim. Kommst du aus Brasilien?",
+  "2. Pergunta com palavra interrogativa: palavra interrogativa na posição 1, verbo na posição 2. A voz desce no fim. Woher kommst du?",
+  "3. Palavras interrogativas: wer quem was o que wo onde wohin para onde woher de onde wann quando wie como warum por que",
+  "4. Respostas: Ja ou Nein, mais uma frase completa com o verbo na posição 2. Ja, ich komme aus Brasilien.",
+  "5. O sujeito é obrigatório também na resposta."
+ ],
+ "porDentro": [
+  {
+   "titulo": "",
+   "paragrafos": [
+    "Wer e was.Wer pergunta por pessoas, was por coisas. Wer wohnt hier? (Quem mora aqui?) Was machst du? (O que você faz?) Depois de wer, o verbo fica na forma de er: Wer wohnt hier?, mesmo quando a resposta tem mais de uma pessoa.",
+    "Wie.Wie pergunta o modo e se junta a outras palavras: Wie heißt du? (Como você se chama?), Wie alt bist du? (Quantos anos você tem?), Wie viel kostet das?",
+    "(Quanto custa isso?). Lembre-se: idade usa sein.",
+    "Warum. Para responder a uma pergunta com warum, o alemão usa weil, que manda o verbo para o fim. O capítulo 24 explica isso. Por ora, responda com uma frase simples.",
+    "Pergunta com oder. Para oferecer duas opções, use oder: Kommst du aus Portugal oder aus Brasilien? A resposta escolhe uma: Aus Brasilien.",
+    "O oder? no fim. Uma frase afirmativa com oder? no final pede confirmação, como “não é?”: Du wohnst in Schwabing, oder?",
+    "Du ou Sie. A pergunta muda com o tratamento: Wie heißt du? para amigos, Wie heißen Sie? para desconhecidos.",
+    "Resposta curta. Entre amigos, Ja ou Nein sozinhos servem. Em contexto mais formal, complete a frase."
+   ],
+   "tabelas": [
+    {
+     "cabecalho": [
+      "ALEMÃO",
+      "PORTUGUÊS"
+     ],
+     "linhas": [
+      [
+       "Wie heißt du? / Wie heißen Sie?",
+       "Como você se chama? / Como o senhor se chama?"
+      ],
+      [
+       "Woher kommen Sie?",
+       "De onde o senhor vem?"
+      ],
+      [
+       "Wo wohnst du?",
+       "Onde você mora?"
+      ],
+      [
+       "Was machst du?",
+       "O que você faz?"
+      ],
+      [
+       "Sprechen Sie Englisch?",
+       "O senhor fala inglês?"
+      ],
+      [
+       "Was bedeutet das?",
+       "O que isso significa?"
+      ],
+      [
+       "Wie sagt man … auf Deutsch?",
+       "Como se diz … em alemão?"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "frases": [
+  {
+   "alvo": "ALEMÃO PORTUGUÊS Wie heißt du? / Wie heißen Sie? Como você se",
+   "pt": "chama? / Como o senhor se chama?"
+  },
+  {
+   "alvo": "Woher kommen Sie? De onde o senhor Wo wohnst du? Onde você mora? Was machst du? O que você faz?",
+   "pt": "vem?"
+  },
+  {
+   "alvo": "Sprechen Sie Englisch? O senhor fala Was bedeutet das? O que isso significa?",
+   "pt": "inglês?"
+  },
+  {
+   "alvo": "Wie sagt man … auf Deutsch? Como se diz …",
+   "pt": "em alemão?"
+  }
+ ],
+ "erro": {
+  "paragrafos": [
+   "O erro que mais custa caro é usar wo para tudo (esquecendo que destino pede wohin e origem pede woher) ou deixar o sujeito antes do verbo na pergunta (Wo du wohnst? em vez de Wo wohnst du?)."
+  ],
+  "tabela": {
+   "cabecalho": [
+    "ERRADO CERTO POR QUÊ",
+    ""
+   ],
+   "linhas": [
+    [
+     "Was ist Tom? Wer ist Tom? Para perguntar a identidade de uma pessoa, usa-se wer (pessoa) (“quem”).",
+     ""
+    ],
+    [
+     "ATENÇÃO verbo de movimento pede wohin. Verbo de origem pede woher. Verbo de lugar parado pede wo.",
+     ""
+    ],
+    [
+     "9. Retorno Do capítulo 3. Reordene em frases afirmativas, começando pela primeira palavra: (a) Heute / lernen / wir / Deutsch. (b) Dann / Camila / trinkt / Kaffee. (c) Hier / Tom / wohnt. Do capítulo 2. Escreva a forma certa: du (wohnen), er (kommen), ihr (lernen), Sie (arbeiten). Do capítulo 1. Diga em voz alta: Wo, Woher, Warum, Wer, Wie. Qual é o som do w? E do ie?",
+     ""
+    ],
+    [
+     "QUANDO",
+     "O QUE FAZER"
+    ],
+    [
+     "Dia 1",
+     "Leia a Cena em voz alta."
+    ],
+    [
+     "Dia 3",
+     "Reescreva as perguntas dos Degraus 2 e 3 de cabeça."
+    ],
+    [
+     "Dia 7",
+     "Refaça o Degrau 4 sem olhar a chave."
+    ],
+    [
+     "Dia 14",
+     "Faça cinco perguntas diferentes sobre a vida de um amigo, em voz alta."
+    ]
+   ]
+  }
+ },
+ "resumo": [
+  "Pergunta de sim ou não: verbo primeiro (Posição 1).",
+  "Pergunta com palavra interrogativa: palavra interrogativa na Posição 1, verbo na Posição 2.",
+  "Wo, wohin e woher são três perguntas diferentes para o “onde” do português.",
+  "Resposta completa: Ja/Nein + frase com sujeito e verbo na posição 2.",
+  "Já consigo?",
+  "Pergunto nome, origem, moradia e atividade.",
+  "Escolho entre wo, wohin e woher.",
+  "Transformo afirmações em perguntas de sim ou não."
+ ],
+ "treino": {
+  "itens": 21,
+  "glossario": 25
+ },
+ "palavras": 1102
+}

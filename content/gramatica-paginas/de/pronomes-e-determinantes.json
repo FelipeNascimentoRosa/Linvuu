@@ -1,0 +1,366 @@
+{
+ "idioma": "de",
+ "slug": "pronomes-e-determinantes",
+ "num": 11,
+ "nivel": "A1–A2",
+ "titulo": "Pronomes e determinantes: gramática do alemão",
+ "h1": "Pronomes e determinantes: gramática do alemão",
+ "descricao": "Ao final, você usa mein, dein, sein, ihr, unser, euer, Ihr com o final certo, escolhe entre sein e ihr sem confundir dono e coisa, e usa dieser, welcher…",
+ "nomeIdioma": "alemão",
+ "lang": "de",
+ "emIngles": false,
+ "meta": "Ao final, você usa mein, dein, sein, ihr, unser, euer, Ihr com o final certo, escolhe entre sein e ihr sem confundir dono e coisa, e usa dieser, welcher, jeder, alle e os indefinidos man, jemand, niemand, etwas, nichts, alles.",
+ "cena": {
+  "titulo": "Camila mostra uma foto no celular. Jonas pergunta quem é quem.",
+  "contexto": "Camila mostra uma foto no celular. Jonas pergunta quem é quem.",
+  "falas": [
+   {
+    "quem": "Jonas",
+    "fala": "Wer ist das auf dem Foto?"
+   },
+   {
+    "quem": "Camila",
+    "fala": "Das ist meine Familie. Das ist mein Vater, das ist meine Mutter und das ist mein Bruder Pedro."
+   },
+   {
+    "quem": "Jonas",
+    "fala": "Und diese Frau?"
+   },
+   {
+    "quem": "Camila",
+    "fala": "Das ist meine Tante. Ihr Mann ist Arzt."
+   },
+   {
+    "quem": "Jonas",
+    "fala": "Wo wohnt deine Familie?"
+   },
+   {
+    "quem": "Camila",
+    "fala": "Meine Eltern wohnen in Recife. Mein Bruder studiert in São Paulo."
+   },
+   {
+    "quem": "Jonas",
+    "fala": "Welches Foto gefällt dir am besten?"
+   },
+   {
+    "quem": "Camila",
+    "fala": "Dieses Foto. Hier sind alle zusammen."
+   },
+   {
+    "quem": "Jonas",
+    "fala": "Meine Familie wohnt auch weit weg."
+   }
+  ],
+  "traducao": "Quem é esse na foto? / É a minha família. Este é o meu pai, esta é a minha mãe e este é o meu irmão Pedro. / E essa mulher? / É a minha tia. O marido dela é médico. / Onde mora a sua família? / Os meus pais moram em Recife. O meu irmão estuda em São Paulo. / De qual foto você mais gosta? / Desta foto. Aqui estão todos juntos. / A minha família também mora longe."
+ },
+ "secoes": {
+  "armadilha": {
+   "paragrafos": [
+    "O português diz “seu” e “sua” para tudo: “seu pai” pode ser o pai dele, dela, de você ou deles. O possessivo concorda só com a coisa possuída. O alemão concorda com duas coisas.",
+    "1. A raiz concorda com o dono: sein (dele), ihr (dela, deles), dein (seu, de você informal), Ihr (seu, formal), euer (de vocês).",
+    "2. O final concorda com a coisa possuída: mein Vater, meine Mutter, mein Kind, meine Eltern. o dono escolhe a raiz. A coisa possuída escolhe o final."
+   ],
+   "tabelas": [
+    {
+     "cabecalho": [
+      "PORTUGUÊS",
+      "ALEMÃO",
+      "QUEM É O DONO"
+     ],
+     "linhas": [
+      [
+       "o pai dele",
+       "sein Vater",
+       "Tom"
+      ],
+      [
+       "o pai dela",
+       "ihr Vater",
+       "Lena"
+      ],
+      [
+       "a mãe dele",
+       "seine Mutter",
+       "Tom"
+      ],
+      [
+       "a mãe dela",
+       "ihre Mutter",
+       "Lena"
+      ],
+      [
+       "o seu pai (tu)",
+       "dein Vater",
+       "você, amigo"
+      ],
+      [
+       "o seu pai (formal)",
+       "Ihr Vater",
+       "o senhor"
+      ],
+      [
+       "o pai de vocês",
+       "euer Vater",
+       "vocês"
+      ]
+     ]
+    }
+   ]
+  },
+  "descubra": {
+   "paragrafos": [
+    "Observe os finais de mein.",
+    "Agora observe o dono.",
+    "Tom und seine Mutter. Lena und ihr Vater.",
+    "Camila und ihr Bruder.",
+    "Perguntas:",
+    "Os finais de mein lembram quais palavras que você já conhece?",
+    "O que decide entre sein e ihr?",
+    "O que decide entre seine e sein?",
+    "Se você notou que mein tem os mesmos finais de ein e kein, descobriu a regra."
+   ],
+   "tabelas": [
+    {
+     "cabecalho": [
+      "Nominativo",
+      "Das ist mein Bruder.",
+      "Das ist meine Schwester.",
+      "Das ist mein Kind.",
+      "Das sind meine Eltern."
+     ],
+     "linhas": [
+      [
+       "Acusativo",
+       "Ich sehe meinen Bruder.",
+       "Ich sehe meine Schwester.",
+       "Ich sehe mein Kind.",
+       "Ich sehe meine Eltern."
+      ],
+      [
+       "Dativo",
+       "Ich helfe meinem Bruder.",
+       "Ich helfe meiner Schwester.",
+       "Ich helfe meinem Kind.",
+       "Ich helfe meinen Eltern."
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "em30": [
+  "1. Possessivos: ich mein du dein er, es sein sie (ela) ihr wir unser ihr euer sie (eles) ihr Sie Ihr",
+  "2. Finais iguais aos de ein/kein (capítulos 8 e 9): Nom. mein meine mein meine Akk. meinen meine mein meine Dat. meinem meiner meinem meinen (+n)",
+  "3. Dieser (este), welcher (qual) e jeder (cada) usam os finais do artigo der: Nom. dieser diese dieses diese Akk. diesen diese dieses diese Dat. diesem dieser diesem diesen (+n)",
+  "4. Alle vai com plural (alle Kinder). Jeder vai com singular (jeder Tag).",
+  "5. Indefinidos: man (a gente, se), jemand (alguém), niemand (ninguém), etwas (algo), nichts (nada), alles (tudo)."
+ ],
+ "porDentro": [
+  {
+   "titulo": "",
+   "paragrafos": [
+    "Euer e unser.Euer perde o e quando recebe final: eure Mutter, euren Vater, eurem Kind.Unser fica como está: unsere Mutter, unseren Vater.",
+    "Ihr, ihr e Ihr. Três palavras iguais: ihr (dela), ihr (deles), Ihr (seu, formal). A letra maiúscula e o contexto separam. Na recepção, pergunta-se: Wie ist Ihr Name? A resposta: Mein Name ist …",
+    "Possessivo depois de preposição. O caso vem da preposição (capítulo 10): bei meinen Eltern, mit meinem Bruder, für meine Mutter.",
+    "Welcher. Pergunta por uma coisa entre várias: Welcher Tisch gefällt dir?Welchen Tisch kaufst du?Welches Buch ist neu?",
+    "Jeder e alle em tempo.Jeden Tag lerne ich Deutsch (todo dia). Jede Woche (toda semana). Alle zwei Wochen (a cada duas semanas).",
+    "Man. É impessoal e pede o verbo na forma de er: Man spricht Deutsch. Equivale a “se fala alemão” ou “a gente fala”.",
+    "Jemand e niemand.Ist jemand hier?Niemand ist hier. (Sem nicht, capítulo 6.) Etwas, nichts, alles.Ich brauche etwas. Ich habe nichts. Das ist alles.",
+    "Quando o substantivo some: einer, keins, meiner (Pronomes Substitutos).",
+    "Quando você usa ein, kein ou um possessivo (mein, dein…) sozinho, sem repetir o substantivo (ex.: “— Você tem um carro? — Não, não tenho nenhum” ou “— De quem é a chave? — É a minha!”), as três casas que não tinham terminação antes do substantivo ganham a marca do artigo (der → -er, das → -s):",
+    "Parentes.Die Eltern (pais, plural), die Großeltern (avós), der Onkel (tio), die Tante (tia), der Mann (homem ou marido), die Frau (mulher ou esposa)."
+   ],
+   "tabelas": [
+    {
+     "cabecalho": [
+      "PESSOA",
+      "POSSESSIVO"
+     ],
+     "linhas": [
+      [
+       "ich",
+       "mein"
+      ],
+      [
+       "du",
+       "dein"
+      ],
+      [
+       "er, es",
+       "sein"
+      ],
+      [
+       "sie (ela)",
+       "ihr"
+      ],
+      [
+       "wir",
+       "unser"
+      ],
+      [
+       "ihr",
+       "euer"
+      ],
+      [
+       "sie (eles)",
+       "ihr"
+      ],
+      [
+       "Sie",
+       "Ihr"
+      ]
+     ]
+    },
+    {
+     "cabecalho": [
+      "Nom.",
+      "mein",
+      "meine",
+      "mein",
+      "meine"
+     ],
+     "linhas": [
+      [
+       "Akk.",
+       "meinen",
+       "meine",
+       "mein",
+       "meine"
+      ],
+      [
+       "Dat.",
+       "meinem",
+       "meiner",
+       "meinem",
+       "meinen (+n)"
+      ]
+     ]
+    },
+    {
+     "cabecalho": [
+      "GÊNERO E CASO",
+      "ANTES DO SUBSTANTIVO (ARTIGO)",
+      "SOZINHO, SEM SUBSTANTIVO (PRONOME!)",
+      "EXEMPLO REAL DE DIÁLOGO"
+     ],
+     "linhas": [
+      [
+       "Masculino Nom. (der)",
+       "ein / kein / mein Tisch",
+       "einer / keiner / meiner",
+       "— Ist das dein Stift? — Ja, das ist meiner! (É o meu!)"
+      ],
+      [
+       "Neutro Nom. e Akk. (das)",
+       "ein / kein / mein Auto",
+       "eins / keins / meins",
+       "— Hast du ein Auto? — Nein, ich habe keins! (Não tenho nenhum!)"
+      ],
+      [
+       "Masculino Akk. (den)",
+       "einen / keinen / meinen",
+       "einen / keinen / meinen (igual!)",
+       "— Brauchst du einen Stift? — Ja, ich brauche einen!"
+      ],
+      [
+       "Feminino e Plural (die)",
+       "eine / keine / meine",
+       "eine / keine / meine (igual!)",
+       "— Hast du eine Tasche? — Ja, hier ist meine!"
+      ],
+      [
+       "ALEMÃO",
+       "",
+       "PORTUGUÊS",
+       ""
+      ],
+      [
+       "Das ist mein Bruder.",
+       "",
+       "Este é meu irmão.",
+       ""
+      ],
+      [
+       "Wie ist Ihr Name? / Mein Name ist …",
+       "",
+       "Qual é o seu nome? / Meu nome é …",
+       ""
+      ],
+      [
+       "Meine Eltern wohnen in …",
+       "",
+       "Meus pais moram em …",
+       ""
+      ],
+      [
+       "Welches Buch gefällt dir?",
+       "",
+       "De qual livro você gosta?",
+       ""
+      ],
+      [
+       "Dieses hier, bitte.",
+       "",
+       "Este aqui, por favor.",
+       ""
+      ],
+      [
+       "Jeden Tag lerne ich Deutsch.",
+       "",
+       "Todo dia estudo alemão.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "frases": [
+  {
+   "alvo": "Das ist mein Bruder.",
+   "pt": "Este é meu irmão."
+  },
+  {
+   "alvo": "Wie ist Ihr Name? / Mein Name ist …",
+   "pt": "Qual é o seu nome? / Meu nome é …"
+  },
+  {
+   "alvo": "Meine Eltern wohnen in …",
+   "pt": "Meus pais moram em …"
+  },
+  {
+   "alvo": "Welches Buch gefällt dir?",
+   "pt": "De qual livro você gosta?"
+  },
+  {
+   "alvo": "Dieses hier, bitte.",
+   "pt": "Este aqui, por favor."
+  },
+  {
+   "alvo": "Jeden Tag lerne ich Deutsch.",
+   "pt": "Todo dia estudo alemão."
+  }
+ ],
+ "erro": {
+  "paragrafos": [
+   "O erro que mais custa caro é trocar dono e coisa (Lena und sein Vater em vez de ihr Vater) ou colocar artigo antes do possessivo (der mein Bruder, hábito do português “o meu irmão” que é proibido em alemão).",
+   "Das ist der mein Bruder. Das ist mein Em alemão, nunca se usa artigo antes de Bruder. possessivo.",
+   "Lena und sein Vater. Lena und ihr Vater. A dona é Lena (ela → raiz ihr); Vater é masculino (sem final no Nom.).",
+   "Tom und sein Mutter. Tom und seine O dono é Tom (ele → sein), mas Mutter é Mutter. feminino (-e → seine)."
+  ],
+  "tabela": null
+ },
+ "resumo": [
+  "Possessivo = raiz do dono (mein, dein, sein, ihr, unser, euer, Ihr) + final da coisa possuída (iguais aos de ein/kein).",
+  "Sem substantivo depois, o masculino nominativo ganha -er (einer, keiner, meiner) e o neutro ganha -s (eins, keins, meins).",
+  "Dieser, welcher, jeder usam os finais de der. Man, jemand, niemand, etwas, nichts, alles são os indefinidos básicos.",
+  "Já consigo?",
+  "Apresento minha família com mein/meine e distingo sein (dele) de ihr (dela) pelo dono.",
+  "Pergunto Welcher/Welche/Welches …? e respondo Das ist meiner / keins."
+ ],
+ "treino": {
+  "itens": 25,
+  "glossario": 3
+ },
+ "palavras": 1232
+}

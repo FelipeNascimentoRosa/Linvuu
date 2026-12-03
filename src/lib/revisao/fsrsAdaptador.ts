@@ -49,7 +49,7 @@ const deCartao = (c: Card, due: Date, agora: number): Fsrs => ({
 });
 
 /** Os quatro estados seguintes possíveis, calculados juntos (é o que alimenta o intervalo mostrado em cada botão). */
-export function proximos(f: Fsrs, agoraDoRelogio: number): Record<Nota, Fsrs> {
+function calcularProximos(motor: ReturnType<typeof fsrs>, maximoDias: number, f: Fsrs, agoraDoRelogio: number): Record<Nota, Fsrs> {
   // Relógio do aparelho atrasado (ou acertado para trás) não pode derrubar a tela: o ts-fsrs recusa tempo negativo
   // (FSRSValidationError). A conta parte da última revisão, que é o mais cedo que a próxima pode acontecer.
   const agora = Math.max(agoraDoRelogio, Date.parse(f.last_review));
@@ -63,7 +63,7 @@ export function proximos(f: Fsrs, agoraDoRelogio: number): Record<Nota, Fsrs> {
     // Passo curto (Aprendendo/Reaprendendo): minutos reais a partir de agora.
     // O fuzz do ts-fsrs 5.4.2 pode passar do `maximum_interval` em 1 dia (medido: 366 com estabilidade alta);
     // o teto de 365 dias é garantido aqui, e não só configurado.
-    const dias = Math.min(PARAMETROS.maximum_interval, Math.max(1, c.scheduled_days));
+    const dias = Math.min(maximoDias, Math.max(1, c.scheduled_days));
     const due = c.state === State.Review
       ? meiaNoiteLocal(diaCivil(agora) + dias)
       : new Date(agora + (c.due.getTime() - agoraCalc.getTime()));
@@ -71,7 +71,21 @@ export function proximos(f: Fsrs, agoraDoRelogio: number): Record<Nota, Fsrs> {
   }
   return saida;
 }
+export const proximos = (f: Fsrs, agora: number): Record<Nota, Fsrs> => calcularProximos(motor, PARAMETROS.maximum_interval, f, agora);
 export const avaliar = (f: Fsrs, nota: Nota, agora: number): Fsrs => proximos(f, agora)[nota];
+
+/** Segundo motor, com a mesma conta de dia civil, mas sem passos em minutos (`enable_short_term: false`). Serve a quem estuda uma vez por dia
+ *  (o baralho de frases de ouro): toda nota já agenda em dias e o cartão volta à meia-noite local. O motor do APK e dos blocos não muda. */
+export function criarMotorEmDias(retencao = 0.9) {
+  const parametros = generatorParameters({ request_retention: retencao, maximum_interval: 365, enable_fuzz: true, enable_short_term: false });
+  const m = fsrs(parametros);
+  return { parametros, proximos: (f: Fsrs, agora: number) => calcularProximos(m, parametros.maximum_interval, f, agora) };
+}
+/** Estado de um cartão novo (nunca avaliado). O primeiro `proximos` parte dele. */
+export function cartaoNovo(agora: number): Fsrs {
+  const c = createEmptyCard(new Date(agora));
+  return { due: c.due.toISOString(), stability: c.stability, difficulty: c.difficulty, elapsed_days: 0, scheduled_days: 0, learning_steps: 0, reps: 0, lapses: 0, state: 0, last_review: new Date(agora).toISOString() };
+}
 
 /** Dificuldade inicial que o próprio ts-fsrs dá a uma primeira lembrança "Bom". */
 const DIFICULDADE_INICIAL = motor.next(createEmptyCard(new Date(0)), new Date(0), Rating.Good).card.difficulty;

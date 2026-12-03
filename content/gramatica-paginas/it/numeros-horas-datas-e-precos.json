@@ -1,0 +1,406 @@
+{
+ "idioma": "it",
+ "slug": "numeros-horas-datas-e-precos",
+ "num": 8,
+ "nivel": "A1–A2",
+ "titulo": "Números, horas, datas e preços — italiano",
+ "h1": "Números, horas, datas e preços: gramática do italiano",
+ "descricao": "Ao final, você conta até mil e além, diz que horas são e a que horas algo acontece, dá a data e o dia da semana e entende quanto custa um café ou um bilhete.",
+ "nomeIdioma": "italiano",
+ "lang": "it",
+ "emIngles": false,
+ "meta": "Ao final, você conta até mil e além, diz que horas são e a que horas algo acontece, dá a data e o dia da semana e entende quanto custa um café ou um bilhete.",
+ "cena": {
+  "titulo": "Bruno toma café antes de visitar o museu. Franco é o barista.",
+  "contexto": "Bruno toma café antes de visitar o museu. Franco é o barista.",
+  "falas": [
+   {
+    "quem": "Franco",
+    "fala": "Buongiorno! Mi dica."
+   },
+   {
+    "quem": "Bruno",
+    "fala": "Un cappuccino e una brioche, per favore."
+   },
+   {
+    "quem": "Franco",
+    "fala": "Sono tre euro e dieci. Prima si paga alla cassa."
+   },
+   {
+    "quem": "Bruno",
+    "fala": "Ecco cinque euro."
+   },
+   {
+    "quem": "Franco",
+    "fala": "Il resto è un euro e novanta. Ecco lo scontrino."
+   },
+   {
+    "quem": "Bruno",
+    "fala": "Grazie. Scusi, che ore sono?"
+   },
+   {
+    "quem": "Franco",
+    "fala": "Sono le otto e mezza."
+   },
+   {
+    "quem": "Bruno",
+    "fala": "E a che ora apre il museo?"
+   },
+   {
+    "quem": "Franco",
+    "fala": "Alle dieci. Oggi è martedì, il tredici ottobre. Il martedì chiude alle sei."
+   },
+   {
+    "quem": "Bruno",
+    "fala": "Quanto costa il biglietto?"
+   },
+   {
+    "quem": "Franco",
+    "fala": "Dodici euro, otto per gli studenti."
+   },
+   {
+    "quem": "Bruno",
+    "fala": "Sono studente, quindi pago otto euro. Grazie!"
+   }
+  ],
+  "traducao": "Bom dia! Pois não. / Um cappuccino e um croissant, por favor. / São três euros e dez. Primeiro se paga no caixa. / Aqui estão cinco euros. / O troco é um euro e noventa. Aqui está o recibo. / Obrigado. Desculpe, que horas são? / São oito e meia. / E a que horas abre o museu? / Às dez. Hoje é terça-feira, treze de outubro. Às terças, fecha às seis. / Quanto custa o ingresso? / Doze euros, oito para estudantes. / Sou estudante, então pago oito euros. Obrigado! Repare: le otto e mezza tem o artigo le; il tredici ottobre não tem “de” entre o dia e o mês; tre euro e dieci não tem plural em euro; e il martedì (com artigo) quer dizer “todas as terças”, enquanto martedì sozinho seria “nesta terça” ou “na terça”."
+ },
+ "secoes": {
+  "armadilha": {
+   "paragrafos": [
+    "Os números parecem fáceis porque a base é a mesma do português. Mas o italiano os cola, e a hora, a data e o preço têm pequenas regras que o português não tem. e nem espaço: ventuno, ventidue, ventitré… trentuno, trentadue…",
+    "Antes de uno e otto, a dezena perde a última vogal: ventuno, ventotto, trentuno, trentotto, quarantotto.",
+    "3. Data: sem “de”, e com artigo. O português diz “13 de outubro”; o italiano, il",
+    "4. Quarto é falso amigo. O português tem “quarto de hora” e “quarto de dormir”; o italiano tem un quarto d’ora (15 minutos) e quarto como número ordinal (“quarto, o 4º”). O quarto de dormir é la camera (ou la stanza)."
+   ],
+   "tabelas": [
+    {
+     "cabecalho": [
+      "PORTUGUÊS",
+      "ITALIANO"
+     ],
+     "linhas": [
+      [
+       "vinte e um",
+       "ventuno"
+      ],
+      [
+       "três e meia",
+       "le tre e mezza"
+      ],
+      [
+       "É uma hora",
+       "È l’una"
+      ],
+      [
+       "às oito",
+       "alle otto"
+      ],
+      [
+       "13 de outubro",
+       "il tredici ottobre"
+      ],
+      [
+       "3 euros",
+       "tre euro (sem s)"
+      ],
+      [
+       "NÚMERO",
+       "ITALIANO"
+      ],
+      [
+       "20",
+       "venti"
+      ],
+      [
+       "21",
+       "ventuno"
+      ],
+      [
+       "28",
+       "ventotto"
+      ],
+      [
+       "23",
+       "ventitré"
+      ],
+      [
+       "30",
+       "trenta"
+      ],
+      [
+       "31",
+       "trentuno"
+      ],
+      [
+       "38",
+       "trentotto"
+      ],
+      [
+       "HORA ITALIANO",
+       ""
+      ],
+      [
+       "1:00 È l’una.",
+       ""
+      ],
+      [
+       "3:00 Sono le tre.",
+       ""
+      ],
+      [
+       "3:30 Sono le tre e mezza.",
+       ""
+      ],
+      [
+       "3:15 Sono le tre e un quarto.",
+       ""
+      ],
+      [
+       "2:45 Sono le tre meno un quarto.",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  "descubra": {
+   "paragrafos": [
+    "Observe.",
+    "20 venti 21 ventuno 28 ventotto 23 ventitré 30 trenta 31 trentuno 38 trentotto",
+    "1:00 È l’una.",
+    "3:00 Sono le tre.",
+    "3:30 Sono le tre e mezza.",
+    "3:15 Sono le tre e un quarto.",
+    "2:45 Sono le tre meno un quarto.",
+    "Perguntas:",
+    "O que acontece com a última vogal de venti e trenta diante de uno e otto?",
+    "Como é o verbo na hora: è ou sono? Em que hora aparece cada um?",
+    "Em “2:45”, a hora é a anterior ou a seguinte?",
+    "Se você viu que a dezena perde a vogal diante de uno/otto e que meno conta para trás, tem o essencial."
+   ],
+   "tabelas": []
+  }
+ },
+ "em30": [
+  "1. 0 a 10: zero, uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci.11 a 19:undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove.Dezenas:venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta.100:cento.1.000: mille.",
+  "2. Número composto = junto, sem e: ventuno, trentadue, quarantacinque. Com tre no fim, acento: ventitré.",
+  "3. Horas: Che ore sono? / Che ora è? → Sono le tre. È l’una. Sono le tre e mezza. Sono le tre e un quarto. Sono le tre meno un quarto. Para “a que horas”: a che ora… ? / alle tre / all’una.",
+  "4. Dias: lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica (tudo com minúscula).",
+  "5. Datas: il + número + mês: il tre aprile. Só o dia 1 usa ordinal: il primo maggio.",
+  "6. Preços: Quanto costa? Costa tre euro e dieci.Euro não muda no plural."
+ ],
+ "porDentro": [
+  {
+   "titulo": "",
+   "paragrafos": [
+    "Cardinais de 0 a 20.",
+    "Dezenas e compostos. As dezenas são venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta. Para compor, junte a unidade: ventidue (22), trentacinque (35), sessantasette (67). Lembre-se das duas quedas de vogal (ventuno, trentotto) e do acento em -tré (ventitré, quarantatré).",
+    "Centenas.Cento (100) não muda: centodieci (110), centoventi (120), centottanta (180). As centenas redondas são uma palavra: duecento, trecento, quattrocento, cinquecento, seicento, settecento, ottocento, novecento. Compostos: duecentocinquanta (250), novecentonovantanove (999).",
+    "Mil.Mille (1.000) tem plural -mila: duemila (2.000), tremila (3.000). Junto com o resto: milleduecento (1.200), duemilatrecento (2.300). O ano se lê como número inteiro: duemilaventisei (2026), millenovecentonovantanove (1999). Milhão é substantivo e pede di: un milione, due milioni di euro.",
+    "Milhares e decimais. Como no português, o ponto separa milhares e a vírgula separa decimais: 1.250,50 €, que se lê milleduecentocinquanta euro e cinquanta. O símbolo do euro vem antes ou depois do valor (€ 3,50 ou 3,50 €).",
+    "Idade.Quanti anni hai? → Ho ventun anni (também ventuno anni), Ho trent’anni (também trenta anni), Ho quarantacinque anni.",
+    "Ordinais. Os dez primeiros têm forma própria: primo, secondo, terzo, quarto, quinto, sesto, settimo, ottavo, nono, decimo. Do 11º em diante, acrescenta-se -esimo ao cardinal, que perde a última vogal: undicesimo, dodicesimo, ventesimo. Concordam com o substantivo: il primo piano, la prima volta, i primi giorni, le prime lezioni. Usamse para andares (al secondo piano), séculos e posições. No dia do mês, só o primo é ordinal.",
+    "Horas. Para a pergunta, Che ore sono? (as horas, plural) e Che ora è? são equivalentes. A resposta usa sono le para todas as horas, menos uma:",
+    "Depois da meia hora, a fala corrente costuma contar para trás com meno, mas contar para frente (e quaranta) também é aceito.",
+    "A que horas. Para marcar o momento, use a + artigo: alle otto, alle nove e mezza, all’una, a mezzogiorno, a mezzanotte. Para um intervalo: dalle nove alle cinque. Para “por volta de”: verso le sette. Para “daqui a”: tra dieci minuti.",
+    "Período do dia.Di mattina, del pomeriggio, di sera, di notte acompanham a hora quando você quer deixar claro se é manhã ou tarde: le otto di sera, le tre del pomeriggio, le due di notte. Nos horários de trem, avião e cinema, usa-se a escala de 24 horas: alle diciotto e trenta.",
+    "Dias da semana. São masculinos, exceto la domenica. Sem artigo, significam um dia específico (o desta semana, o próximo ou o último): Martedì vado a Roma. Com artigo, a repetição: Il martedì vado a Roma. (“Às terças vou a Roma.”) Também oggi (hoje), domani (amanhã), dopodomani (depois de amanhã), ieri (ontem).",
+    "Meses e estações.Gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre. Todos com minúscula, todos masculinos. A maggio e in maggio são ambos usados; a é o mais comum. Estações: la primavera, l’estate (feminino), l’autunno, l’inverno, com in: in estate, in inverno.",
+    "Data.Che giorno è oggi? → Oggi è il tredici ottobre. Com o dia da semana: Oggi è martedì tredici ottobre. Para o ano, nel: nel duemilaventisei. A data escrita em números segue a ordem do português:",
+    "13/10/2026 (dia, mês, ano). Aniversário: Quando è il tuo compleanno? — Il sette marzo.",
+    "Preços.Quanto costa? para um item e Quanto costano? para vários. A resposta: Costa dodici euro / Costano due euro l’uno. Para somar, Quanto fa? → Fa dieci euro. Os centavos entram depois de e: tre euro e cinquanta, un euro e novanta. Na fala, a palavra centesimi some. Euro é invariável.",
+    "No bar italiano, em muitos lugares você paga primeiro no caixa (la cassa), recebe o recibo (lo scontrino) e depois o mostra ao barista no balcão. Ao se sentar à mesa, o preço costuma ser maior que no balcão. Por isso Prima si paga alla cassa é uma frase que vale a pena reconhecer."
+   ],
+   "tabelas": [
+    {
+     "cabecalho": [
+      "Nº",
+      "ITALIANO",
+      "Nº",
+      "ITALIANO",
+      "Nº",
+      "ITALIANO",
+      "Nº",
+      "ITALIANO"
+     ],
+     "linhas": [
+      [
+       "0",
+       "zero",
+       "5",
+       "cinque",
+       "10",
+       "dieci",
+       "15",
+       "quindici"
+      ],
+      [
+       "1",
+       "uno",
+       "6",
+       "sei",
+       "11",
+       "undici",
+       "16",
+       "sedici"
+      ],
+      [
+       "2",
+       "due",
+       "7",
+       "sette",
+       "12",
+       "dodici",
+       "17",
+       "diciassette"
+      ],
+      [
+       "3",
+       "tre",
+       "8",
+       "otto",
+       "13",
+       "tredici",
+       "18",
+       "diciotto"
+      ],
+      [
+       "4",
+       "quattro",
+       "9",
+       "nove",
+       "14",
+       "quattordici",
+       "19",
+       "diciannove"
+      ]
+     ]
+    },
+    {
+     "cabecalho": [
+      "HORA",
+      "ITALIANO"
+     ],
+     "linhas": [
+      [
+       "1:00",
+       "È l’una."
+      ],
+      [
+       "2:00",
+       "Sono le due."
+      ],
+      [
+       "12:00",
+       "È mezzogiorno. (ou Sono le dodici)"
+      ],
+      [
+       "0:00",
+       "È mezzanotte."
+      ],
+      [
+       "4:15",
+       "Sono le quattro e un quarto (ou e quindici)"
+      ],
+      [
+       "4:30",
+       "Sono le quattro e mezza (ou e trenta)"
+      ],
+      [
+       "4:40",
+       "Sono le cinque meno venti (ou le quattro e quaranta)"
+      ],
+      [
+       "4:45",
+       "Sono le cinque meno un quarto."
+      ],
+      [
+       "5:10",
+       "Sono le cinque e dieci."
+      ]
+     ]
+    },
+    {
+     "cabecalho": [
+      "ITALIANO",
+      "PORTUGUÊS"
+     ],
+     "linhas": [
+      [
+       "Che ore sono?",
+       "Que horas são?"
+      ],
+      [
+       "A che ora parte il treno?",
+       "A que horas sai o trem?"
+      ],
+      [
+       "Sono le tre e mezza.",
+       "São três e meia."
+      ],
+      [
+       "Oggi è martedì, il tredici ottobre.",
+       "Hoje é terça, treze de outubro."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "frases": [
+  {
+   "alvo": "Che ore sono?",
+   "pt": "Que horas são?"
+  },
+  {
+   "alvo": "A che ora parte il treno?",
+   "pt": "A que horas sai o trem?"
+  },
+  {
+   "alvo": "Sono le tre e mezza.",
+   "pt": "São três e meia."
+  },
+  {
+   "alvo": "Oggi è martedì, il tredici ottobre.",
+   "pt": "Hoje é terça, treze de outubro."
+  },
+  {
+   "alvo": "Quanto costa?",
+   "pt": "Quanto custa?"
+  },
+  {
+   "alvo": "Ho ventun anni.",
+   "pt": "Tenho vinte e um anos."
+  },
+  {
+   "alvo": "Il mio compleanno è il sette marzo.",
+   "pt": "Meu aniversário é 7 de março."
+  },
+  {
+   "alvo": "Il conto, per favore.",
+   "pt": "A conta, por favor."
+  }
+ ],
+ "erro": {
+  "paragrafos": [
+   "O erro mais comum é dizer o número “como em português”: separar vinte e um, esquecer o artigo da hora (tre e mezza) ou pôr de na data (il tredici di ottobre). O segundo é pôr s no plural de euro e o terceiro é confundir è e sono nas horas. venti e uno ventuno palavra única, sem e Sono tre e mezza Sono le tre e mezza a hora leva le È le una È l’una só a uma hora é singular il tredici di ottobre il tredici ottobre sem di entre dia e mês tre euros tre euro euro não muda a nove e dieci alle nove e dieci a + le = alle"
+  ],
+  "tabela": null
+ },
+ "resumo": [
+  "Números compostos se escrevem juntos: ventuno, trentadue, quarantacinque. Tre final leva acento: ventitré.",
+  "Hora:Sono le tre. È l’una. Meia hora: e mezza. Quinze: e un quarto.",
+  "Menos: meno. Que horas?Alle tre.",
+  "Data:il tredici ottobre (sem di). Só il primo.",
+  "Dia sem artigo = específico; com artigo = habitual.",
+  "Preço:Quanto costa? Costa tre euro e dieci.Euro não muda.",
+  "Já consigo?",
+  "Digo as horas e a que horas algo acontece, sem esquecer o artigo."
+ ],
+ "treino": {
+  "itens": 25,
+  "glossario": 24
+ },
+ "palavras": 1734
+}

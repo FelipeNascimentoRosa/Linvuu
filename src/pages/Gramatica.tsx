@@ -11,6 +11,7 @@ import { api } from '../lib/api';
 import { carregarAuth } from '../lib/firebase';
 import { useAuth } from '../lib/AuthContext';
 import { caminhoDuvida, duvidasDoIdioma } from '../lib/duvidas';
+import { GuiasDoIdioma } from '../components/GuiasDoIdioma';
 import { APK } from '../plataforma';
 import { PraticaGramatica } from '../components/PraticaGramatica';
 
@@ -100,6 +101,8 @@ export default function Gramatica() {
           <ul>{duvidasDoIdioma(curso.id).map((x) => <li key={x.slug}><Link to={caminhoDuvida(x)}>{x.h1}</Link></li>)}</ul>
         </nav>
       )}
+      {/* Guias de gramática, um por capítulo dos livros (src/lib/gramaticaGuias.ts): português no .com.br, inglês (curso `br`) no .com. */}
+      {!APK && <GuiasDoIdioma idioma={curso.id} nome={curso.nome} />}
       {/* Gramática sem tradução na língua do site: dizer antes de mostrar (D10 — título em inglês sobre miolo em português). */}
       {cob.traduzidas === 0 && <p className="nota">{g.semTraducaoTotal}</p>}
       {falhou && <p className="erro" role="alert">{g.erro}</p>}

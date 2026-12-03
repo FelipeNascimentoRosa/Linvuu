@@ -1,9 +1,14 @@
+import { lazy, Suspense } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import '../materiais.css';
 import { LOCALE } from '../i18n';
 import { usePageTitle } from '../lib/usePageTitle';
 import { duvidaPor, inicial, type TabelaDuvida } from '../lib/duvidas';
 import NaoEncontrada from './NaoEncontrada';
+
+// Os guias de gramática (um por capítulo dos livros, src/pages/GuiaGramatica.tsx) usam a mesma família de rota: a página de dúvida curada
+// tem prioridade e, se o slug não for uma delas, o guia assume. Cada guia chega do servidor, fora do bundle.
+const GuiaGramatica = lazy(() => import('./GuiaGramatica'));
 
 // Página de dúvida (/gramatica/<idioma>/<slug>): uma pergunta, a resposta curta no topo, a regra, as tabelas, três
 // exemplos, o erro típico e as perguntas frequentes. Conteúdo e regras em src/lib/duvidas.ts. Só no .com.br:
@@ -23,6 +28,11 @@ function Tabela({ t, lang }: { t: TabelaDuvida; lang: string }) {
 
 export default function Duvida() {
   const { id = '', slug = '' } = useParams();
+  if (!duvidaPor(id, slug)) return <Suspense fallback={null}><GuiaGramatica idioma={id} slug={slug} /></Suspense>;
+  return <DuvidaCurada id={id} slug={slug} />;
+}
+
+function DuvidaCurada({ id, slug }: { id: string; slug: string }) {
   const x = duvidaPor(id, slug);
   const foraDoIdioma = LOCALE.codigo !== 'pt-BR';
   usePageTitle(x?.titulo, x?.descricao, ['pt-BR'], foraDoIdioma || !x);

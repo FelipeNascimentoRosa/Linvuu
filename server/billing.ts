@@ -23,6 +23,8 @@ import { arquivoDoAudioPrivado, avisarSeSemAudioPrivado } from './audio-privado'
 import { r2Configurado, urlDoAudioPrivadoR2 } from './audio-r2';
 import { criarRotaAudio } from './audio-rota';
 import { raizDoProjeto } from './caminhos';
+import { baralhoDoIdioma, guiaPor, guiasDoIdioma, vizinhosDoGuia } from '../src/lib/gramaticaGuiasServidor.ts';
+import { guiaNoIdioma } from '../src/lib/gramaticaGuias.ts';
 
 const chave = process.env.STRIPE_SECRET_KEY;
 const projeto = process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID;
@@ -198,6 +200,29 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
     const topicos = completo ? disponiveis : abertos;
     const categorias = pacote.categorias.filter((c) => topicos.some((t) => t.categoria === c));
     res.set('Cache-Control', 'private, no-store').json({ ...pacote, categorias, topicos, completo, bloqueados: disponiveis.length - topicos.length });
+  });
+
+  // Guias de gramática, um por capítulo dos livros (src/lib/gramaticaGuias.ts): públicos, sem cadastro. O português vale no .com.br
+  // e o inglês (curso `br`) no .com. O índice vem antes do guia; nenhum guia traz o treino, a chave nem o glossário.
+  app.get('/api/gramatica/:idioma/indice', (req: Request, res: Response) => {
+    const idioma = String(req.params.idioma);
+    const l = linguaDaApi(req);
+    if (!l || !guiaNoIdioma(idioma === 'br', l === 'en' ? 'en' : 'pt-BR')) { res.status(404).json({ error: 'Não encontrado.' }); return; }
+    res.set('Cache-Control', 'public, max-age=300').json(guiasDoIdioma(raizDoProjeto(), idioma));
+  });
+  // Baralho de frases de ouro (revisão espaçada em /curso/<idioma>/frases): as mesmas frases que os guias já publicam, em um só arquivo por idioma.
+  app.get('/api/gramatica/:idioma/baralho', (req: Request, res: Response) => {
+    const idioma = String(req.params.idioma);
+    const l = linguaDaApi(req);
+    const b = baralhoDoIdioma(raizDoProjeto(), idioma);
+    if (!b || !l || !guiaNoIdioma(b.emIngles, l === 'en' ? 'en' : 'pt-BR')) { res.status(404).json({ error: 'Não encontrado.' }); return; }
+    res.set('Cache-Control', 'public, max-age=300').json(b);
+  });
+  app.get('/api/gramatica/:idioma/:slug', (req: Request, res: Response) => {
+    const g = guiaPor(raizDoProjeto(), String(req.params.idioma), String(req.params.slug));
+    const l = linguaDaApi(req);
+    if (!g || !l || !guiaNoIdioma(g.emIngles, l === 'en' ? 'en' : 'pt-BR')) { res.status(404).json({ error: 'Não encontrado.' }); return; }
+    res.set('Cache-Control', 'public, max-age=300').json({ guia: g, ...vizinhosDoGuia(raizDoProjeto(), g.idioma, g.slug), outros: guiasDoIdioma(raizDoProjeto(), g.idioma) });
   });
 
   // Áudio das sessões depois da 8ª: arquivos em server/audio-privado (fora de public/). Mesma regra do texto:
