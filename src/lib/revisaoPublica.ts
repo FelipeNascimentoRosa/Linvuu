@@ -6,8 +6,9 @@ import { NOVAS_POR_DIA } from './frases/baralhoModelo.ts';
 export const REVISAO_PUBLICA = {
   caminho: '/revisao',
   titulo: 'Revisão espaçada das frases de ouro',
-  seoTitulo: 'Revisão espaçada com FSRS: frases dos livros',
-  descricao: `Revise as frases de ouro dos livros Linvuu no dia certo: algoritmo FSRS, ${NOVAS_POR_DIA} frases novas por dia, áudio e a regra de cada frase, sem cadastro.`,
+  // 03/12/2026: «repetição espaçada» é o termo que se busca; o h1 e a página seguem com «revisão» (o botão e o e2e).
+  seoTitulo: 'Repetição espaçada com FSRS: frases dos livros',
+  descricao: `Repetição espaçada das frases de ouro dos livros Linvuu: o FSRS marca o dia certo de cada revisão, ${NOVAS_POR_DIA} frases novas por dia, com áudio e sem cadastro.`,
   lead: 'As frases prontas dos livros Linvuu voltam para você no dia em que a chance prevista de lembrar cai para 90%. No seu ritmo, sem cadastro.',
   passos: [
     'Você vê a frase no idioma que está estudando e tenta lembrar o que ela quer dizer.',
