@@ -32,7 +32,6 @@ export default function Cursos() {
   return (
     <div className="pagina site-publico site-catalogo">
       <header className="site-intro site-intro-cursos"><h1 className="pagina-h1">{LOCALE.codigo === 'pt-BR' ? 'Cursos de idiomas' : 'Language courses'}</h1></header>
-      {import.meta.env.VITE_ALVO !== 'apk' && <DiagnosticoNivel />}
       <div className="filtros">
         <div className="search-field filtro-busca">
           <label htmlFor="q">{t.cursosPagina.buscar}</label>
@@ -48,6 +47,8 @@ export default function Cursos() {
         ))}</div>
         : <p className="vazio">{t.cursosPagina.vazio(q)} <button type="button" className="link" onClick={() => setParams({}, { replace: true })}>{t.cursosPagina.limpar}</button>.</p>}
       {emBreve.length > 0 && !q && <p className="nota" data-em-breve>{t.cursosPagina.emBreve}: {emBreve.map((c) => c.nome).join(', ')}.</p>}
+      {/* O teste de nível vem depois dos cursos: a primeira tela é a escolha do idioma, e quem não sabe por onde começar encontra o teste logo abaixo. */}
+      {import.meta.env.VITE_ALVO !== 'apk' && <DiagnosticoNivel />}
     </div>
   );
 }

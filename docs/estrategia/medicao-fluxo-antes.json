@@ -1,0 +1,2299 @@
+{
+ "data": "2026-12-02",
+ "rede": "rapida",
+ "dominios": {
+  "linvuu.com.br": {
+   "jornadas": {
+    "desktop": [
+     {
+      "nome": "J1 botão principal do topo da home",
+      "ok": true,
+      "cliques": 5,
+      "rolagens": 1,
+      "segundos": 2.2,
+      "passos": [
+       {
+        "rotulo": "escolher a aba do idioma (ru)",
+        "alvo": "Russo",
+        "href": null,
+        "rolagens": 0,
+        "ms": 50,
+        "url": "/"
+       },
+       {
+        "rotulo": "botão principal do topo",
+        "alvo": "Experimentar duas aulas grátis →",
+        "href": "/curso/ru",
+        "rolagens": 0,
+        "ms": 133,
+        "url": "/curso/ru"
+       },
+       {
+        "rotulo": "botão da página do curso",
+        "alvo": "Começar a aula grátis",
+        "href": "/curso/ru/dia/1",
+        "rolagens": 0,
+        "ms": 113,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "Continuar (etapa 1)",
+        "alvo": "Continuar",
+        "href": null,
+        "rolagens": 1,
+        "ms": 38,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "ouvir o primeiro áudio da aula",
+        "alvo": "Ouvir: мама",
+        "href": null,
+        "rolagens": 0,
+        "ms": 900,
+        "url": "/curso/ru/dia/1"
+       }
+      ],
+      "homeMs": 816
+     },
+     {
+      "nome": "J2 atalho «Aula 1 grátis» do palco da home",
+      "ok": true,
+      "cliques": 4,
+      "rolagens": 1,
+      "segundos": 2,
+      "passos": [
+       {
+        "rotulo": "escolher a aba do idioma (ru)",
+        "alvo": "Russo",
+        "href": null,
+        "rolagens": 0,
+        "ms": 58,
+        "url": "/"
+       },
+       {
+        "rotulo": "atalho «Aula 1 grátis» do palco",
+        "alvo": "Ir direto para a Aula 1 grátis →",
+        "href": "/curso/ru/dia/1",
+        "rolagens": 0,
+        "ms": 121,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "Continuar (etapa 1)",
+        "alvo": "Continuar",
+        "href": null,
+        "rolagens": 1,
+        "ms": 47,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "ouvir o primeiro áudio da aula",
+        "alvo": "Ouvir: мама",
+        "href": null,
+        "rolagens": 0,
+        "ms": 878,
+        "url": "/curso/ru/dia/1"
+       }
+      ],
+      "homeMs": 719
+     },
+     {
+      "nome": "J3 cartão do catálogo na home",
+      "ok": true,
+      "cliques": 3,
+      "rolagens": 6,
+      "segundos": 2.1,
+      "passos": [
+       {
+        "rotulo": "cartão do curso no catálogo da home",
+        "alvo": "Fazer Aula 1 de Russo →",
+        "href": "/curso/ru/dia/1",
+        "rolagens": 5,
+        "ms": 113,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "Continuar (etapa 1)",
+        "alvo": "Continuar",
+        "href": null,
+        "rolagens": 1,
+        "ms": 266,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "ouvir o primeiro áudio da aula",
+        "alvo": "Ouvir: мама",
+        "href": null,
+        "rolagens": 0,
+        "ms": 875,
+        "url": "/curso/ru/dia/1"
+       }
+      ],
+      "homeMs": 713
+     },
+     {
+      "nome": "J4 entrada direta pela página do curso",
+      "ok": true,
+      "cliques": 3,
+      "rolagens": 1,
+      "segundos": 2.2,
+      "passos": [
+       {
+        "rotulo": "botão da página do curso",
+        "alvo": "Começar a aula grátis",
+        "href": "/curso/ru/dia/1",
+        "rolagens": 0,
+        "ms": 97,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "Continuar (etapa 1)",
+        "alvo": "Continuar",
+        "href": null,
+        "rolagens": 1,
+        "ms": 38,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "ouvir o primeiro áudio da aula",
+        "alvo": "Ouvir: мама",
+        "href": null,
+        "rolagens": 0,
+        "ms": 883,
+        "url": "/curso/ru/dia/1"
+       }
+      ]
+     },
+     {
+      "nome": "J5 áudio de demonstração da home (referência)",
+      "ok": true,
+      "cliques": 2,
+      "rolagens": 0,
+      "segundos": 0.8,
+      "passos": [
+       {
+        "rotulo": "escolher a aba do idioma (ru)",
+        "alvo": "Russo",
+        "href": null,
+        "rolagens": 0,
+        "ms": 52,
+        "url": "/"
+       },
+       {
+        "rotulo": "ouvir o áudio de demonstração da home",
+        "alvo": "Ouça aqui e repita em Russo",
+        "href": null,
+        "rolagens": 0,
+        "ms": 28,
+        "url": "/"
+       }
+      ]
+     }
+    ],
+    "celular": [
+     {
+      "nome": "J1 botão principal do topo da home",
+      "ok": true,
+      "cliques": 5,
+      "rolagens": 1,
+      "segundos": 2.4,
+      "passos": [
+       {
+        "rotulo": "escolher a aba do idioma (ru)",
+        "alvo": "Russo",
+        "href": null,
+        "rolagens": 0,
+        "ms": 59,
+        "url": "/"
+       },
+       {
+        "rotulo": "botão principal do topo",
+        "alvo": "Experimentar duas aulas grátis →",
+        "href": "/curso/ru",
+        "rolagens": 0,
+        "ms": 114,
+        "url": "/curso/ru"
+       },
+       {
+        "rotulo": "botão da página do curso",
+        "alvo": "Começar a aula grátis",
+        "href": "/curso/ru/dia/1",
+        "rolagens": 0,
+        "ms": 197,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "Continuar (etapa 1)",
+        "alvo": "Continuar",
+        "href": null,
+        "rolagens": 1,
+        "ms": 258,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "ouvir o primeiro áudio da aula",
+        "alvo": "Ouvir: мама",
+        "href": null,
+        "rolagens": 0,
+        "ms": 902,
+        "url": "/curso/ru/dia/1"
+       }
+      ],
+      "homeMs": 716
+     },
+     {
+      "nome": "J2 atalho «Aula 1 grátis» do palco da home",
+      "ok": true,
+      "cliques": 4,
+      "rolagens": 1,
+      "segundos": 1.5,
+      "passos": [
+       {
+        "rotulo": "escolher a aba do idioma (ru)",
+        "alvo": "Russo",
+        "href": null,
+        "rolagens": 0,
+        "ms": 34,
+        "url": "/"
+       },
+       {
+        "rotulo": "atalho «Aula 1 grátis» do palco",
+        "alvo": "Ir direto para a Aula 1 grátis →",
+        "href": "/curso/ru/dia/1",
+        "rolagens": 1,
+        "ms": 107,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "Continuar (etapa 1)",
+        "alvo": "Continuar",
+        "href": null,
+        "rolagens": 0,
+        "ms": 389,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "ouvir o primeiro áudio da aula",
+        "alvo": "Ouvir: мама",
+        "href": null,
+        "rolagens": 0,
+        "ms": 34,
+        "url": "/curso/ru/dia/1"
+       }
+      ],
+      "homeMs": 711
+     },
+     {
+      "nome": "J3 cartão do catálogo na home",
+      "ok": true,
+      "cliques": 3,
+      "rolagens": 10,
+      "segundos": 2.1,
+      "passos": [
+       {
+        "rotulo": "cartão do curso no catálogo da home",
+        "alvo": "Fazer Aula 1 de Russo →",
+        "href": "/curso/ru/dia/1",
+        "rolagens": 9,
+        "ms": 106,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "Continuar (etapa 1)",
+        "alvo": "Continuar",
+        "href": null,
+        "rolagens": 1,
+        "ms": 254,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "ouvir o primeiro áudio da aula",
+        "alvo": "Ouvir: мама",
+        "href": null,
+        "rolagens": 0,
+        "ms": 906,
+        "url": "/curso/ru/dia/1"
+       }
+      ],
+      "homeMs": 709
+     },
+     {
+      "nome": "J4 entrada direta pela página do curso",
+      "ok": true,
+      "cliques": 3,
+      "rolagens": 1,
+      "segundos": 2.2,
+      "passos": [
+       {
+        "rotulo": "botão da página do curso",
+        "alvo": "Começar a aula grátis",
+        "href": "/curso/ru/dia/1",
+        "rolagens": 0,
+        "ms": 109,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "Continuar (etapa 1)",
+        "alvo": "Continuar",
+        "href": null,
+        "rolagens": 1,
+        "ms": 36,
+        "url": "/curso/ru/dia/1"
+       },
+       {
+        "rotulo": "ouvir o primeiro áudio da aula",
+        "alvo": "Ouvir: мама",
+        "href": null,
+        "rolagens": 0,
+        "ms": 908,
+        "url": "/curso/ru/dia/1"
+       }
+      ]
+     },
+     {
+      "nome": "J5 áudio de demonstração da home (referência)",
+      "ok": true,
+      "cliques": 2,
+      "rolagens": 1,
+      "segundos": 0.8,
+      "passos": [
+       {
+        "rotulo": "escolher a aba do idioma (ru)",
+        "alvo": "Russo",
+        "href": null,
+        "rolagens": 0,
+        "ms": 59,
+        "url": "/"
+       },
+       {
+        "rotulo": "ouvir o áudio de demonstração da home",
+        "alvo": "Ouça aqui e repita em Russo",
+        "href": null,
+        "rolagens": 1,
+        "ms": 30,
+        "url": "/"
+       }
+      ]
+     }
+    ]
+   },
+   "fim": {
+    "desktop": {
+     "etapas": 20,
+     "concluiu": true,
+     "botoesCobertos": 0,
+     "segundos": 53.2,
+     "fechamento": {
+      "acoesAcimaDaDobra": [
+       "Rever agora",
+       "Abrir a Revisão",
+       "Ir para a sessão 2",
+       "Ler os 2 capítulos grátis do livro de ru"
+      ],
+      "nAcimaDaDobra": 4,
+      "nNaPagina": 4,
+      "alturaAvisoCookies": 62,
+      "alturaTela": 800
+     },
+     "proximaSessao": {
+      "texto": "Ir para a sessão 2",
+      "href": "/curso/ru/dia/2",
+      "livre": true,
+      "rolagens": 0,
+      "y": 1102
+     },
+     "cliqueProxima": {
+      "rotulo": "próxima sessão",
+      "alvo": "Ir para a sessão 2",
+      "href": "/curso/ru/dia/2",
+      "rolagens": 0,
+      "ms": 46,
+      "url": "/curso/ru/dia/2"
+     },
+     "paywall": {
+      "acoesAcimaDaDobra": [
+       "Rever agora",
+       "Escolher →",
+       "Criar conta para assinar",
+       "Já tenho conta"
+      ],
+      "nAcimaDaDobra": 4,
+      "nNaPagina": 4,
+      "alturaAvisoCookies": 62,
+      "alturaTela": 800,
+      "temBloqueio": true
+     }
+    },
+    "celular": {
+     "etapas": 17,
+     "concluiu": true,
+     "botoesCobertos": 0,
+     "segundos": 15.1,
+     "fechamento": {
+      "acoesAcimaDaDobra": [],
+      "nAcimaDaDobra": 0,
+      "nNaPagina": 3,
+      "alturaAvisoCookies": 84,
+      "alturaTela": 844
+     },
+     "proximaSessao": {
+      "texto": "Ir para a sessão 2",
+      "href": "/curso/ru/dia/2",
+      "livre": false,
+      "rolagens": 2,
+      "y": 1300
+     },
+     "cliqueProxima": {
+      "rotulo": "próxima sessão",
+      "alvo": "Ir para a sessão 2",
+      "href": "/curso/ru/dia/2",
+      "rolagens": 2,
+      "ms": 26,
+      "url": "/curso/ru/dia/2"
+     },
+     "paywall": {
+      "acoesAcimaDaDobra": [
+       "Escolher →"
+      ],
+      "nAcimaDaDobra": 1,
+      "nNaPagina": 3,
+      "alturaAvisoCookies": 84,
+      "alturaTela": 844,
+      "temBloqueio": true
+     }
+    }
+   },
+   "paginas": [
+    {
+     "rota": "/",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/",
+     "h1": "Chega de colecionar apps. Comece a aprender de verdade.",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Experimentar duas aulas grátis →"
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 18,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/cursos",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/cursos",
+     "h1": "Cursos de idiomas",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Inglês"
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 12,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/ru",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/curso/ru",
+     "h1": "Curso de russo para quem fala português",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Começar a aula grátis"
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 1,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/ru/dia/1",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/curso/ru/dia/1",
+     "h1": "Grupo 1 — Aliadas · Russo",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/ru/dia/9",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/curso/ru/dia/9",
+     "h1": "",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 3,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/gramatica/ru",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/gramatica/ru",
+     "h1": "Gramática: russo",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 4,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/livros",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/livros",
+     "h1": "Gramática prática para quem fala português",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 6,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/livros/ru",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/livros/ru",
+     "h1": "Russo: gramática prática, do zero ao A2",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/sobre",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/sobre",
+     "h1": "Quem escreve a Linvuu",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/por-que-linvuu",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/por-que-linvuu",
+     "h1": "Por que estudar idiomas na Linvuu?",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 1,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/contato",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/contato",
+     "h1": "Contato",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/entrar",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/entrar",
+     "h1": "Entre na sua conta",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "",
+      "Entrar"
+     ],
+     "nAcimaDaDobra": 2,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/cadastro",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/cadastro",
+     "h1": "Crie sua conta grátis",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      ""
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/assinatura",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/assinatura",
+     "h1": "Planos e preços da Linvuu",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 4,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/materiais-gratuitos",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/materiais-gratuitos",
+     "h1": "Materiais gratuitos",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Alfabeto RussoLetras, sons e áudio em um"
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 5,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/russo-online",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/russo-online",
+     "h1": "Aulas de russo online, ao vivo com professor",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/privacidade",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/privacidade",
+     "h1": "Política de privacidade",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": true
+    },
+    {
+     "rota": "/termos",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/termos",
+     "h1": "Termos de uso",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": true
+    },
+    {
+     "rota": "/ex-alunos-udemy",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/ex-alunos-udemy",
+     "h1": "Ex-alunos da Udemy: continue o russo na Linvuu",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/",
+     "h1": "Chega de colecionar apps. Comece a aprender de verdade.",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Experimentar duas aulas grátis →",
+      "Ir direto para a Aula 1 grátis →"
+     ],
+     "nAcimaDaDobra": 2,
+     "nNaPagina": 18,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/cursos",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/cursos",
+     "h1": "Cursos de idiomas",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Inglês",
+      "Espanhol",
+      "Alemão"
+     ],
+     "nAcimaDaDobra": 3,
+     "nNaPagina": 12,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/ru",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/curso/ru",
+     "h1": "Curso de russo para quem fala português",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Começar a aula grátis"
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 1,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/ru/dia/1",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/curso/ru/dia/1",
+     "h1": "Grupo 1 — Aliadas · Russo",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/ru/dia/9",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/curso/ru/dia/9",
+     "h1": "",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Escolher →",
+      "Criar conta para assinar",
+      "Já tenho conta"
+     ],
+     "nAcimaDaDobra": 3,
+     "nNaPagina": 3,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/gramatica/ru",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/gramatica/ru",
+     "h1": "Gramática: russo",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Praticar na sessão 1 grátis"
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 4,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/livros",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/livros",
+     "h1": "Gramática prática para quem fala português",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 6,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/livros/ru",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/livros/ru",
+     "h1": "Russo: gramática prática, do zero ao A2",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Ler o capítulo 1 grátis",
+      "Estudar o curso de russo"
+     ],
+     "nAcimaDaDobra": 2,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/sobre",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/sobre",
+     "h1": "Quem escreve a Linvuu",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/por-que-linvuu",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/por-que-linvuu",
+     "h1": "Por que estudar idiomas na Linvuu?",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 1,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/contato",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/contato",
+     "h1": "Contato",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/entrar",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/entrar",
+     "h1": "Entre na sua conta",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "",
+      "Entrar"
+     ],
+     "nAcimaDaDobra": 2,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/cadastro",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/cadastro",
+     "h1": "Crie sua conta grátis",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "",
+      "Criar conta grátis"
+     ],
+     "nAcimaDaDobra": 2,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/assinatura",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/assinatura",
+     "h1": "Planos e preços da Linvuu",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 4,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/materiais-gratuitos",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/materiais-gratuitos",
+     "h1": "Materiais gratuitos",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Alfabeto RussoLetras, sons e áudio em um",
+      "Alfabeto AlemãoLetras, sons e áudio em u",
+      "Alfabeto FrancêsLetras, sons e áudio em "
+     ],
+     "nAcimaDaDobra": 3,
+     "nNaPagina": 5,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/russo-online",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/russo-online",
+     "h1": "Aulas de russo online, ao vivo com professor",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/privacidade",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/privacidade",
+     "h1": "Política de privacidade",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": true
+    },
+    {
+     "rota": "/termos",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/termos",
+     "h1": "Termos de uso",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": true
+    },
+    {
+     "rota": "/ex-alunos-udemy",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/ex-alunos-udemy",
+     "h1": "Ex-alunos da Udemy: continue o russo na Linvuu",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    }
+   ],
+   "linksComRedirecionamento": [],
+   "totalLinksInternos": 72
+  },
+  "linvuu.com": {
+   "jornadas": {
+    "desktop": [
+     {
+      "nome": "J1 botão principal do topo da home",
+      "ok": false,
+      "cliques": 2,
+      "rolagens": 0,
+      "segundos": 4.4,
+      "passos": [
+       {
+        "rotulo": "escolher a aba do idioma (br)",
+        "alvo": "Brazilian Portuguese",
+        "href": null,
+        "rolagens": 0,
+        "ms": 41,
+        "url": "/"
+       },
+       {
+        "rotulo": "botão principal do topo",
+        "alvo": "Try 2 lessons free →",
+        "href": "/curso/br",
+        "rolagens": 0,
+        "ms": 636,
+        "url": "/curso/br"
+       },
+       {
+        "rotulo": "a página do curso não tem botão principal para começar",
+        "erro": true
+       }
+      ],
+      "homeMs": 716
+     },
+     {
+      "nome": "J2 atalho «Aula 1 grátis» do palco da home",
+      "ok": true,
+      "cliques": 4,
+      "rolagens": 1,
+      "segundos": 2.8,
+      "passos": [
+       {
+        "rotulo": "escolher a aba do idioma (br)",
+        "alvo": "Brazilian Portuguese",
+        "href": null,
+        "rolagens": 0,
+        "ms": 36,
+        "url": "/"
+       },
+       {
+        "rotulo": "atalho «Aula 1 grátis» do palco",
+        "alvo": "Start Lesson 1 free →",
+        "href": "/curso/br/dia/1",
+        "rolagens": 0,
+        "ms": 934,
+        "url": "/curso/br/dia/1"
+       },
+       {
+        "rotulo": "Continuar (etapa 1)",
+        "alvo": "Continue",
+        "href": null,
+        "rolagens": 1,
+        "ms": 26,
+        "url": "/curso/br/dia/1"
+       },
+       {
+        "rotulo": "ouvir o primeiro áudio da aula",
+        "alvo": "Listen: Bom dia!",
+        "href": null,
+        "rolagens": 0,
+        "ms": 899,
+        "url": "/curso/br/dia/1"
+       }
+      ],
+      "homeMs": 707
+     },
+     {
+      "nome": "J3 cartão do catálogo na home",
+      "ok": true,
+      "cliques": 3,
+      "rolagens": 3,
+      "segundos": 2.1,
+      "passos": [
+       {
+        "rotulo": "cartão do curso no catálogo da home",
+        "alvo": "Start Lesson 1 (Brazilian Portuguese) →",
+        "href": "/curso/br/dia/1",
+        "rolagens": 3,
+        "ms": 118,
+        "url": "/curso/br/dia/1"
+       },
+       {
+        "rotulo": "Continuar (etapa 1)",
+        "alvo": "Continue",
+        "href": null,
+        "rolagens": 0,
+        "ms": 250,
+        "url": "/curso/br/dia/1"
+       },
+       {
+        "rotulo": "ouvir o primeiro áudio da aula",
+        "alvo": "Listen: Bom dia!",
+        "href": null,
+        "rolagens": 0,
+        "ms": 898,
+        "url": "/curso/br/dia/1"
+       }
+      ],
+      "homeMs": 705
+     },
+     {
+      "nome": "J4 entrada direta pela página do curso",
+      "ok": false,
+      "cliques": 0,
+      "rolagens": 0,
+      "segundos": 1,
+      "passos": [
+       {
+        "rotulo": "a página do curso não tem botão principal para começar",
+        "erro": true
+       }
+      ]
+     },
+     {
+      "nome": "J5 áudio de demonstração da home (referência)",
+      "ok": true,
+      "cliques": 2,
+      "rolagens": 0,
+      "segundos": 0.8,
+      "passos": [
+       {
+        "rotulo": "escolher a aba do idioma (br)",
+        "alvo": "Brazilian Portuguese",
+        "href": null,
+        "rolagens": 0,
+        "ms": 45,
+        "url": "/"
+       },
+       {
+        "rotulo": "ouvir o áudio de demonstração da home",
+        "alvo": "Listen and repeat in Brazilian Portuguese",
+        "href": null,
+        "rolagens": 0,
+        "ms": 29,
+        "url": "/"
+       }
+      ]
+     }
+    ],
+    "celular": [
+     {
+      "nome": "J1 botão principal do topo da home",
+      "ok": false,
+      "cliques": 2,
+      "rolagens": 0,
+      "segundos": 4.4,
+      "passos": [
+       {
+        "rotulo": "escolher a aba do idioma (br)",
+        "alvo": "Brazilian Portuguese",
+        "href": null,
+        "rolagens": 0,
+        "ms": 46,
+        "url": "/"
+       },
+       {
+        "rotulo": "botão principal do topo",
+        "alvo": "Try 2 lessons free →",
+        "href": "/curso/br",
+        "rolagens": 0,
+        "ms": 625,
+        "url": "/curso/br"
+       },
+       {
+        "rotulo": "a página do curso não tem botão principal para começar",
+        "erro": true
+       }
+      ],
+      "homeMs": 695
+     },
+     {
+      "nome": "J2 atalho «Aula 1 grátis» do palco da home",
+      "ok": true,
+      "cliques": 4,
+      "rolagens": 2,
+      "segundos": 2.8,
+      "passos": [
+       {
+        "rotulo": "escolher a aba do idioma (br)",
+        "alvo": "Brazilian Portuguese",
+        "href": null,
+        "rolagens": 0,
+        "ms": 47,
+        "url": "/"
+       },
+       {
+        "rotulo": "atalho «Aula 1 grátis» do palco",
+        "alvo": "Start Lesson 1 free →",
+        "href": "/curso/br/dia/1",
+        "rolagens": 1,
+        "ms": 917,
+        "url": "/curso/br/dia/1"
+       },
+       {
+        "rotulo": "Continuar (etapa 1)",
+        "alvo": "Continue",
+        "href": null,
+        "rolagens": 1,
+        "ms": 25,
+        "url": "/curso/br/dia/1"
+       },
+       {
+        "rotulo": "ouvir o primeiro áudio da aula",
+        "alvo": "Listen: Bom dia!",
+        "href": null,
+        "rolagens": 0,
+        "ms": 902,
+        "url": "/curso/br/dia/1"
+       }
+      ],
+      "homeMs": 693
+     },
+     {
+      "nome": "J3 cartão do catálogo na home",
+      "ok": true,
+      "cliques": 3,
+      "rolagens": 7,
+      "segundos": 2.2,
+      "passos": [
+       {
+        "rotulo": "cartão do curso no catálogo da home",
+        "alvo": "Start Lesson 1 (Brazilian Portuguese) →",
+        "href": "/curso/br/dia/1",
+        "rolagens": 5,
+        "ms": 106,
+        "url": "/curso/br/dia/1"
+       },
+       {
+        "rotulo": "Continuar (etapa 1)",
+        "alvo": "Continue",
+        "href": null,
+        "rolagens": 0,
+        "ms": 892,
+        "url": "/curso/br/dia/1"
+       },
+       {
+        "rotulo": "ouvir o primeiro áudio da aula",
+        "alvo": "Listen: Bom dia!",
+        "href": null,
+        "rolagens": 2,
+        "ms": 383,
+        "url": "/curso/br/dia/1"
+       }
+      ],
+      "homeMs": 691
+     },
+     {
+      "nome": "J4 entrada direta pela página do curso",
+      "ok": false,
+      "cliques": 0,
+      "rolagens": 0,
+      "segundos": 0.9,
+      "passos": [
+       {
+        "rotulo": "a página do curso não tem botão principal para começar",
+        "erro": true
+       }
+      ]
+     },
+     {
+      "nome": "J5 áudio de demonstração da home (referência)",
+      "ok": true,
+      "cliques": 2,
+      "rolagens": 1,
+      "segundos": 0.8,
+      "passos": [
+       {
+        "rotulo": "escolher a aba do idioma (br)",
+        "alvo": "Brazilian Portuguese",
+        "href": null,
+        "rolagens": 0,
+        "ms": 36,
+        "url": "/"
+       },
+       {
+        "rotulo": "ouvir o áudio de demonstração da home",
+        "alvo": "Listen and repeat in Brazilian Portuguese",
+        "href": null,
+        "rolagens": 1,
+        "ms": 30,
+        "url": "/"
+       }
+      ]
+     }
+    ]
+   },
+   "fim": {
+    "desktop": {
+     "etapas": 19,
+     "concluiu": true,
+     "botoesCobertos": 0,
+     "segundos": 46,
+     "fechamento": {
+      "acoesAcimaDaDobra": [
+       "Review now",
+       "Open Review",
+       "Go to session 2",
+       "Read the 2 free chapters of the Portugue"
+      ],
+      "nAcimaDaDobra": 4,
+      "nNaPagina": 4,
+      "alturaAvisoCookies": 62,
+      "alturaTela": 800
+     },
+     "proximaSessao": {
+      "texto": "Go to session 2",
+      "href": "/curso/br/dia/2",
+      "livre": true,
+      "rolagens": 0,
+      "y": 1159
+     },
+     "cliqueProxima": {
+      "rotulo": "próxima sessão",
+      "alvo": "Go to session 2",
+      "href": "/curso/br/dia/2",
+      "rolagens": 0,
+      "ms": 40,
+      "url": "/curso/br/dia/2"
+     },
+     "paywall": {
+      "acoesAcimaDaDobra": [
+       "Review now",
+       "Choose →",
+       "Create an account to subscribe",
+       "I already have an account"
+      ],
+      "nAcimaDaDobra": 4,
+      "nNaPagina": 4,
+      "alturaAvisoCookies": 62,
+      "alturaTela": 800,
+      "temBloqueio": true
+     }
+    },
+    "celular": {
+     "etapas": 16,
+     "concluiu": true,
+     "botoesCobertos": 1,
+     "segundos": 17.7,
+     "fechamento": {
+      "acoesAcimaDaDobra": [
+       "Open Review"
+      ],
+      "nAcimaDaDobra": 1,
+      "nNaPagina": 3,
+      "alturaAvisoCookies": 84,
+      "alturaTela": 844
+     },
+     "proximaSessao": {
+      "texto": "Go to session 2",
+      "href": "/curso/br/dia/2",
+      "livre": false,
+      "rolagens": 2,
+      "y": 1381
+     },
+     "cliqueProxima": {
+      "rotulo": "próxima sessão",
+      "alvo": "Go to session 2",
+      "href": "/curso/br/dia/2",
+      "rolagens": 2,
+      "ms": 27,
+      "url": "/curso/br/dia/2"
+     },
+     "paywall": {
+      "acoesAcimaDaDobra": [
+       "Choose →"
+      ],
+      "nAcimaDaDobra": 1,
+      "nNaPagina": 3,
+      "alturaAvisoCookies": 84,
+      "alturaTela": 844,
+      "temBloqueio": true
+     }
+    }
+   },
+   "paginas": [
+    {
+     "rota": "/",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/",
+     "h1": "Stop collecting apps. Start learning for real.",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Try 2 lessons free →"
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 15,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/cursos",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/cursos",
+     "h1": "Language courses",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 10,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/br",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/curso/br",
+     "h1": "Brazilian Portuguese course for English speakers",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/ru",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/curso/ru",
+     "h1": "Russian course for English speakers",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Start the free lesson"
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 1,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/es",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/curso/es",
+     "h1": "Spanish course for English speakers",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Start the free lesson"
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 1,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/br/dia/1",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/curso/br/dia/1",
+     "h1": "First words and greetings · Brazilian Portuguese",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/br/dia/9",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/curso/br/dia/9",
+     "h1": "",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 3,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/gramatica/br",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/gramatica/br",
+     "h1": "Brazilian Portuguese grammar",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 4,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/livros",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/livros",
+     "h1": "Practical grammar for English speakers",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 1,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/livros/br",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/livros/br",
+     "h1": "Brazilian Portuguese: practical grammar, from zero to A2",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/entrar",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/entrar",
+     "h1": "Sign in to your account",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "",
+      "Sign in"
+     ],
+     "nAcimaDaDobra": 2,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/cadastro",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/cadastro",
+     "h1": "Create your free account",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      ""
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/assinatura",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/assinatura",
+     "h1": "Linvuu pricing",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 3,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/privacidade",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/privacidade",
+     "h1": "Privacy policy",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": true
+    },
+    {
+     "rota": "/termos",
+     "viewport": "celular 360",
+     "status": 200,
+     "urlFinal": "/termos",
+     "h1": "Terms of use",
+     "rolagemHorizontal": {
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 84,
+     "alturaTela": 740,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": true
+    },
+    {
+     "rota": "/",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/",
+     "h1": "Stop collecting apps. Start learning for real.",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Try 2 lessons free →",
+      "Start Lesson 1 free →"
+     ],
+     "nAcimaDaDobra": 2,
+     "nNaPagina": 15,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/cursos",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/cursos",
+     "h1": "Language courses",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Brazilian Portuguese",
+      "Russian",
+      "French"
+     ],
+     "nAcimaDaDobra": 3,
+     "nNaPagina": 10,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/br",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/curso/br",
+     "h1": "Brazilian Portuguese course for English speakers",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/ru",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/curso/ru",
+     "h1": "Russian course for English speakers",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Start the free lesson"
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 1,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/es",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/curso/es",
+     "h1": "Spanish course for English speakers",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Start the free lesson"
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 1,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/br/dia/1",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/curso/br/dia/1",
+     "h1": "First words and greetings · Brazilian Portuguese",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/curso/br/dia/9",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/curso/br/dia/9",
+     "h1": "",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Choose →",
+      "Create an account to subscribe",
+      "I already have an account"
+     ],
+     "nAcimaDaDobra": 3,
+     "nNaPagina": 3,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/gramatica/br",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/gramatica/br",
+     "h1": "Brazilian Portuguese grammar",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Practise in free session 1"
+     ],
+     "nAcimaDaDobra": 1,
+     "nNaPagina": 4,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/livros",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/livros",
+     "h1": "Practical grammar for English speakers",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 1,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/livros/br",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/livros/br",
+     "h1": "Brazilian Portuguese: practical grammar, from zero to A2",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "Read chapter 1 free",
+      "Study the Brazilian Portuguese course"
+     ],
+     "nAcimaDaDobra": 2,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/entrar",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/entrar",
+     "h1": "Sign in to your account",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "",
+      "Sign in"
+     ],
+     "nAcimaDaDobra": 2,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/cadastro",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/cadastro",
+     "h1": "Create your free account",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [
+      "",
+      "Create free account"
+     ],
+     "nAcimaDaDobra": 2,
+     "nNaPagina": 2,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/assinatura",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/assinatura",
+     "h1": "Linvuu pricing",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 3,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": false
+    },
+    {
+     "rota": "/privacidade",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/privacidade",
+     "h1": "Privacy policy",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": true
+    },
+    {
+     "rota": "/termos",
+     "viewport": "desktop 1280",
+     "status": 200,
+     "urlFinal": "/termos",
+     "h1": "Terms of use",
+     "rolagemHorizontal": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "estoura": false
+     },
+     "acoesAcimaDaDobra": [],
+     "nAcimaDaDobra": 0,
+     "nNaPagina": 0,
+     "alturaAvisoCookies": 62,
+     "alturaTela": 800,
+     "contraste": 0,
+     "contrasteExemplo": [],
+     "esperaSemAcao": true
+    }
+   ],
+   "linksComRedirecionamento": [],
+   "totalLinksInternos": 74
+  }
+ },
+ "nota": "jornadas e fim da sessão medidos em 02/12/2026 sobre a main 44fb23b7; páginas com o detector ampliado (inclui cartões de lista e campos de formulário)"
+}

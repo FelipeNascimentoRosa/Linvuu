@@ -15,6 +15,7 @@ export default function AulasRusso() {
       <header className="lvr-topo">
         <h1 className="pagina-h1">{t.titulo}</h1>
         <p className="lead">{t.lead}</p>
+        {wa && <p><a className="btn btn-primary" href={wa} target="_blank" rel="noopener noreferrer">{t.ctaBotao}</a></p>}
       </header>
       <section className="lvr-artigo" aria-label={t.comoTitulo}>
         <h2 className="lvr-h2" style={{ marginTop: 0 }}>{t.paraQuemTitulo}</h2>

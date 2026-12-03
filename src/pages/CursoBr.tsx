@@ -8,9 +8,11 @@ import { LOCALE, useT } from '../i18n';
 import { PerguntasCurso } from '../components/PerguntasCurso';
 import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
 import { CertificadoNivel } from '../components/CertificadoNivel';
-import { useDiasFeitos } from '../lib/retomar';
+import { pontoDeRetomada, useDiasFeitos } from '../lib/retomar';
+import { CursoRetomar } from '../components/CursoRetomar';
 import { emailOficial } from '../config/site';
 import { APRESENTACOES_CURSO_EN } from '../lib/apresentacoes';
+import '../site-publico.css';
 
 /** Página do curso de português do Brasil para estrangeiros (explicado em inglês). */
 export default function CursoBr() {
@@ -23,9 +25,10 @@ export default function CursoBr() {
   const feitos = useDiasFeitos('br');
   const stats = statusDoCurso('br');
   const cob = coberturaDoCurso('br');
+  const ret = grupos.length ? pontoDeRetomada('br') : undefined;
   const cobertura = t.cursoPagina.cobertura(cob.traduzidas, cob.total, t.linguas[cob.reserva]);
   return (
-    <div className="pagina">
+    <div className={import.meta.env.VITE_ALVO !== 'apk' ? 'pagina site-publico site-curso' : 'pagina'}>
       <Navegacao idioma="br" pai="/cursos" trilha={[{ rotulo: t.geral.inicio, para: '/' }, { rotulo: t.geral.cursos, para: '/cursos' }, { rotulo: c.h1 }]} />
       <header className="curso-topo">
         <div>
@@ -36,6 +39,7 @@ export default function CursoBr() {
             <span>{c.sessoes(stats?.total ?? 248)}</span><span>{c.doZero}</span><span>{c.gratis(SESSOES_GRATIS)}</span>
             <Link to="/gramatica/br" className="link-gramatica">{t.cursoPagina.gramatica(c.h1)}</Link>
           </div>
+          {ret && <CursoRetomar ret={ret} feitos={feitos} />}
         </div>
       </header>
       {import.meta.env.VITE_ALVO !== 'apk' && <DiagnosticoNivel idiomaInicial="br" />}

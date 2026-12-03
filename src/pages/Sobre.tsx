@@ -5,6 +5,7 @@ import { LOCALE } from '../i18n';
 import { usePageTitle } from '../lib/usePageTitle';
 import { AUTORES } from '../lib/livros';
 import { SOBRE } from '../lib/sobre';
+import { AcaoDaPagina } from '../components/AcaoDaPagina';
 
 /** Quem escreve a Linvuu: autoria, origem e método. Existe em português (.com.br) e em inglês (.com). */
 export default function Sobre() {
@@ -15,6 +16,7 @@ export default function Sobre() {
       <header className="lvr-topo">
         <h1 className="pagina-h1">{s.h1}</h1>
         <p className="lead">{s.lead}</p>
+        <AcaoDaPagina />
       </header>
 
       <section className="lvr-artigo" aria-labelledby="sobre-autores">
