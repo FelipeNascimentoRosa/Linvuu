@@ -1,0 +1,300 @@
+{
+ "idioma": "de",
+ "slug": "negacao-nicht-ou-kein",
+ "num": 6,
+ "nivel": "A1–A2",
+ "titulo": "Negação: nicht e kein: gramática do alemão",
+ "h1": "Negação: nicht e kein",
+ "descricao": "Ao final, você nega frases com nicht ou kein sem hesitar, sabe onde pôr o nicht e responde a perguntas negativas com doch ou nein.",
+ "nomeIdioma": "alemão",
+ "lang": "de",
+ "emIngles": false,
+ "meta": "Ao final, você nega frases com nicht ou kein sem hesitar, sabe onde pôr o nicht e responde a perguntas negativas com doch ou nein.",
+ "cena": {
+  "titulo": "Jonas quer sair com Camila, mas ela está ocupada.",
+  "contexto": "Jonas quer sair com Camila, mas ela está ocupada.",
+  "falas": [
+   {
+    "quem": "Jonas",
+    "fala": "Hallo Camila! Hast du heute Abend Zeit?"
+   },
+   {
+    "quem": "Camila",
+    "fala": "Leider nicht. Ich habe keine Zeit, ich lerne noch."
+   },
+   {
+    "quem": "Jonas",
+    "fala": "Schade! Und morgen?"
+   },
+   {
+    "quem": "Camila",
+    "fala": "Morgen habe ich Zeit. Aber ich spiele nicht gut Fußball."
+   },
+   {
+    "quem": "Jonas",
+    "fala": "Kein Problem! Wir spielen nicht Fußball, wir trinken Tee."
+   },
+   {
+    "quem": "Camila",
+    "fala": "Super! Ich bin keine Sportlerin."
+   }
+  ],
+  "traducao": "Oi, Camila! Você tem tempo hoje à noite? / Infelizmente não. Não tenho tempo, ainda estou estudando. / Que pena! E amanhã? / Amanhã tenho tempo. Mas não jogo futebol bem. / Sem problema! Não vamos jogar futebol, vamos tomar chá. / Ótimo! Não sou atleta. Repare: na Cena aparecem keine Zeit e keine Sportlerin, mas nicht gut e nicht Fußball. São duas palavras para o nosso “não”."
+ },
+ "secoes": {
+  "armadilha": {
+   "paragrafos": [
+    "O português tem um único “não”, sempre antes do verbo: “Não moro em Berlim.",
+    "Não tenho carro. Não tenho tempo.” O alemão divide o trabalho em duas palavras e tira o “não” da frente do verbo."
+   ],
+   "tabelas": [
+    {
+     "cabecalho": [
+      "PORTUGUÊS",
+      "ALEMÃO",
+      "POR QUÊ"
+     ],
+     "linhas": [
+      [
+       "Não moro em Berlim.",
+       "Ich wohne nicht in Berlin.",
+       "nega o verbo ou o lugar: nicht"
+      ],
+      [
+       "Não tenho carro.",
+       "Ich habe kein Auto.",
+       "nega um substantivo sem artigo ou com ein: kein"
+      ],
+      [
+       "Não tenho tempo.",
+       "Ich habe keine Zeit.",
+       "idem: kein"
+      ],
+      [
+       "Não é grande.",
+       "Es ist nicht groß.",
+       "nega adjetivo: nicht"
+      ],
+      [
+       "AFIRMATIVA",
+       "NEGATIVA",
+       ""
+      ],
+      [
+       "Ich habe ein Auto.",
+       "Ich habe kein Auto.",
+       ""
+      ],
+      [
+       "Das ist eine Lampe.",
+       "Das ist keine Lampe.",
+       ""
+      ],
+      [
+       "Ich habe Zeit.",
+       "Ich habe keine Zeit.",
+       ""
+      ],
+      [
+       "Tom wohnt in Berlin.",
+       "Tom wohnt nicht in Berlin.",
+       ""
+      ],
+      [
+       "Das Zimmer ist groß.",
+       "Das Zimmer ist nicht groß.",
+       ""
+      ],
+      [
+       "Camila kommt.",
+       "Camila kommt nicht.",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  "descubra": {
+   "paragrafos": [
+    "Compare cada par.",
+    "Ich habe ein Auto. Ich habe kein Auto.",
+    "Das ist eine Lampe. Das ist keine Lampe.",
+    "Ich habe Zeit. Ich habe keine Zeit.",
+    "Tom wohnt in Berlin. Tom wohnt nicht in Berlin.",
+    "Das Zimmer ist groß. Das Zimmer ist nicht groß.",
+    "Camila kommt. Camila kommt nicht.",
+    "Perguntas:",
+    "Quando ein ou nada vira kein?",
+    "Quando aparece nicht?",
+    "Onde está o nicht quando a frase não tem adjetivo nem lugar?",
+    "Se você notou que nicht fica no fim da frase, ou antes do adjetivo e do lugar, descobriu a regra."
+   ],
+   "tabelas": [
+    {
+     "cabecalho": [
+      "ein",
+      "ein",
+      "eine",
+      "ein",
+      "(nenhum)"
+     ],
+     "linhas": [
+      [
+       "kein",
+       "kein",
+       "keine",
+       "kein",
+       "keine"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "em30": [
+  "1. kein nega um substantivo com ein ou sem artigo. Ele funciona como ein com um k na frente. ein ein eine ein (nenhum) kein kein keine kein keine",
+  "2. nicht nega todo o resto: verbo, adjetivo, lugar, substantivo com der/die/das.",
+  "3. Posição do nicht: no fim da frase quando nega o verbo (Tom kommt nicht.). Antes do adjetivo ou do lugar que ele nega (nicht groß, nicht in Berlin).",
+  "4. O verbo continua na posição 2: Heute arbeite ich nicht.",
+  "5. Outras negativas: nie (nunca), nichts (nada), niemand (ninguém). Elas não aceitam nicht junto.",
+  "6. Pergunta negativa: Doch diz “sim, apesar disso”. Nein confirma a negação."
+ ],
+ "porDentro": [
+  {
+   "titulo": "",
+   "paragrafos": [
+    "Kein = k + ein.Kein nega o ein. Se a frase positiva tem ein ou nenhum artigo, a negativa tem kein. Se tem der/die/das, a negativa tem nicht antes do substantivo:",
+    "Das ist nicht der Schrank.",
+    "Profissões. No capítulo 5, você viu Ich bin Lehrerin, sem artigo. Para negar, entra kein: Ich bin keine Lehrerin. Er ist kein Arzt.",
+    "Kein no masculino. Quando o substantivo masculino é objeto de um verbo, kein vira keinen: Ich habe keinen Hunger. O capítulo 8 explica por quê. Por enquanto, decore a frase pronta.",
+    "Atividades fixas. Com expressões como Fußball spielen, a negação usa nicht: Wir spielen nicht Fußball.",
+    "Nicht gern.Ich trinke nicht gern Tee significa “não gosto de tomar chá”.",
+    "Noch nicht e nicht mehr.Noch nicht é “ainda não”. Nicht mehr é “não mais”.",
+    "Com kein: Ich habe keine Zeit mehr.",
+    "Nie, nichts, niemand.Ich trinke nie Kaffee. Nichts ist neu. Niemand ist hier. Elas aparecem sozinhas, sem nicht.",
+    "Doch. Se alguém pergunta Kommst du nicht? e você vem, responda Doch, ich komme. Se não vem, responda Nein, ich komme nicht. Evite Ja aqui: ele confunde.",
+    "Sons.Nicht tem o ch suave do capítulo 1. Kein soa “cáin”, com ei = ai. Nie tem o ie de i longo."
+   ],
+   "tabelas": [
+    {
+     "cabecalho": [
+      "ein",
+      "ein",
+      "eine",
+      "ein",
+      "(nenhum)"
+     ],
+     "linhas": [
+      [
+       "kein",
+       "kein",
+       "keine",
+       "kein",
+       "keine"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "frases": [
+  {
+   "alvo": "Ich verstehe nicht.",
+   "pt": "Não entendo."
+  },
+  {
+   "alvo": "Ich weiß nicht.",
+   "pt": "Não sei."
+  },
+  {
+   "alvo": "Ich habe keine Zeit.",
+   "pt": "Não tenho tempo."
+  },
+  {
+   "alvo": "Das ist kein Problem.",
+   "pt": "Não é problema."
+  },
+  {
+   "alvo": "Noch nicht.",
+   "pt": "Ainda não."
+  },
+  {
+   "alvo": "Ich habe keinen Hunger.",
+   "pt": "Não estou com fome."
+  }
+ ],
+ "erro": {
+  "paragrafos": [
+   "O erro que mais custa caro é copiar o “não” antes do verbo (Ich nicht wohne) ou dizer nicht ein em vez de kein (Das ist nicht ein Tisch)."
+  ],
+  "tabela": {
+   "cabecalho": [
+    "ERRADO CERTO POR QUÊ",
+    ""
+   ],
+   "linhas": [
+    [
+     "Ich nicht wohne in Berlin. Ich wohne nicht in O verbo fica na Posição 2; nicht vem depois do Berlin. verbo.",
+     ""
+    ],
+    [
+     "Ich habe nicht Auto. Ich habe kein Auto. Substantivo sem artigo ou com ein nega-se com kein.",
+     ""
+    ],
+    [
+     "Ich habe kein Zeit. Ich habe keine Die Zeit é feminino, logo exige keine. Zeit.",
+     ""
+    ],
+    [
+     "Ich trinke nicht nie Kaffee. Ich trinke nie O alemão não faz dupla negação (nie, nichts, Kaffee. niemand vão sozinhos).",
+     ""
+    ],
+    [
+     "— Kommst du nicht? — Ja, — Doch, ich Para rebater uma pergunta negativa dizendo ich komme! komme! “vou sim!”, usa-se Doch.",
+     ""
+    ],
+    [
+     "ATENÇÃO numa frase simples, o nicht nunca fica entre o sujeito e o verbo. O verbo está na posição 2, e o nicht vem depois.",
+     ""
+    ],
+    [
+     "9. Retorno Do capítulo 5. Complete com o plural: Das sind keine ____ (Tisch). Das sind keine ____ (Haus). Das sind keine ____ (Frau). Do capítulo 4. Transforme em pergunta: Du hast kein Auto.Er kommt nicht. Do capítulo 3. Comece por Morgen: Ich komme nicht. Do capítulo 1. Diga o som do ch em nicht, do ei em kein e do ie em nie.",
+     ""
+    ],
+    [
+     "QUANDO",
+     "O QUE FAZER"
+    ],
+    [
+     "Dia 1",
+     "Leia a Cena em voz alta, trocando Fußball por outro esporte."
+    ],
+    [
+     "Dia 3",
+     "Negue dez frases do Capítulo 5."
+    ],
+    [
+     "Dia 7",
+     "Refaça o Degrau 4 sem a chave."
+    ],
+    [
+     "Dia 14",
+     "Recuse três convites diferentes em voz alta."
+    ]
+   ]
+  }
+ },
+ "resumo": [
+  "Kein nega substantivo com ein ou sem artigo. Nicht nega o resto.",
+  "Nicht vem no fim ou antes do trecho negado. Nunca antes do verbo.",
+  "Nie, nichts e niemand não aceitam nicht junto. Pergunta negativa: Doch ou Nein.",
+  "Já consigo?",
+  "Digo Ich habe keine Zeit e Ich verstehe nicht.",
+  "Escolho kein ou nicht olhando para a frase afirmativa e respondo Doch quando discordo da negação."
+ ],
+ "treino": {
+  "itens": 26,
+  "glossario": 1
+ },
+ "palavras": 1101
+}

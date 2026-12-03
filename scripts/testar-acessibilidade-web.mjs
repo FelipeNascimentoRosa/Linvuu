@@ -51,8 +51,8 @@ async function esperarServidor() {
 }
 
 const CENARIOS = [
-  { host: 'linvuu.com.br', locale: 'pt-BR', rotas: ['/', '/cursos', '/assinatura', '/curso/en/dia/1'], rotaTema: '/curso/en/dia/1' },
-  { host: 'linvuu.com', locale: 'en-US', rotas: ['/', '/cursos', '/assinatura', '/curso/br/dia/1'], rotaTema: '/curso/br/dia/1' },
+  { host: 'linvuu.com.br', locale: 'pt-BR', rotas: ['/', '/cursos', '/assinatura', '/curso/en/dia/1', '/gramatica/en/present-simple-rotina-e-habitos'], rotaTema: '/curso/en/dia/1' },
+  { host: 'linvuu.com', locale: 'en-US', rotas: ['/', '/cursos', '/assinatura', '/curso/br/dia/1', '/gramatica/br/sounds-and-spelling'], rotaTema: '/curso/br/dia/1' },
 ];
 
 const VIEWPORTS = [

@@ -49,6 +49,10 @@ for (const f of fs.readdirSync(path.join(raiz, 'src', 'lib', 'alfabeto')).filter
 // hreflang (não existe versão em inglês). Lidas por expressão regular, como os guias de alfabeto acima.
 const DUVIDAS = [...fs.readFileSync(path.join(raiz, 'src', 'lib', 'duvidas.ts'), 'utf8').matchAll(/idioma: '([a-z]{2})',[\s\S]*?slug: '([a-z0-9-]+)',\s*titulo: '([^']+)'/g)].map(([, idioma, slug, titulo]) => ({ idioma, slug, titulo }));
 for (const x of DUVIDAS) grupos.push({ p: `/gramatica/${x.idioma}/${x.slug}`, em: ['pt-BR'] });
+// Guias de gramática, um por capítulo dos livros (content/gramatica-paginas/indice.json, src/lib/gramaticaGuias.ts): os de português
+// só no .com.br e o de inglês (curso `br`) só no .com, sem hreflang (não há versão no outro idioma).
+const GUIAS = (() => { const f = path.join(raiz, 'content', 'gramatica-paginas', 'indice.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : []; })();
+for (const x of GUIAS) grupos.push({ p: `/gramatica/${x.idioma}/${x.slug}`, em: [x.idioma === 'br' ? 'en' : 'pt-BR'] });
 // Hub da gramática: desde 12/11/2026 é uma página de verdade (src/pages/Gramatica.tsx sem id lista as gramáticas
 // do domínio), com o mesmo título no <head> e no <h1>; por isso entra no sitemap nas duas línguas.
 grupos.push({ p: '/gramatica', em: todos(), anot: todos() });
@@ -267,6 +271,12 @@ ${livrosDe('en', SITE_GLOBAL, true).join('\n')}
   };
   fs.writeFileSync(path.join(raiz, 'public', 'llms.txt'), br);
   fs.writeFileSync(path.join(raiz, 'public', 'llms-global.txt'), gl);
-  fs.writeFileSync(path.join(raiz, 'public', 'llms-full.txt'), `${br}\n# Ementas dos cursos\n\n${catalogoCompleto('pt-BR', SITE_BR, false)}\n`);
-  fs.writeFileSync(path.join(raiz, 'public', 'llms-full-global.txt'), `${gl}\n# Course syllabuses\n\n${catalogoCompleto('en', SITE_GLOBAL, true)}\n`);
+  // Guias de gramática (um por capítulo dos livros): título, nível e o que a página ensina, agrupados por idioma. Só nas versões completas.
+  const guiasLlms = (site, ingles) => {
+    const por = {};
+    for (const x of GUIAS.filter((g) => (g.idioma === 'br') === ingles)) (por[x.idioma] ??= []).push(x);
+    return Object.entries(por).map(([id, l]) => `## ${nomes[id]?.[ingles ? 'en' : 'pt'] ?? id}\n${l.map((x) => `- ${md(x.titulo, `${site}/gramatica/${x.idioma}/${x.slug}`)} (${x.nivel}): ${x.descricao}`).join('\n')}`).join('\n\n');
+  };
+  fs.writeFileSync(path.join(raiz, 'public', 'llms-full.txt'), `${br}\n# Ementas dos cursos\n\n${catalogoCompleto('pt-BR', SITE_BR, false)}\n${GUIAS.some((g) => g.idioma !== 'br') ? `\n# Guias de gramática (um por capítulo dos livros)\n\n${guiasLlms(SITE_BR, false)}\n` : ''}`);
+  fs.writeFileSync(path.join(raiz, 'public', 'llms-full-global.txt'), `${gl}\n# Course syllabuses\n\n${catalogoCompleto('en', SITE_GLOBAL, true)}\n${GUIAS.some((g) => g.idioma === 'br') ? `\n# Grammar guides (one per book chapter)\n\n${guiasLlms(SITE_GLOBAL, true)}\n` : ''}`);
 }
