@@ -64,3 +64,16 @@ Convenção de origem: «prod» = domínio público medido com `curl` em 03/12/2
 |---|---|---|---|---|---|
 | 35 | 03/12 | Fila de PRs respeita «3 abertos + 3 rascunhos» | — | `gh pr list --state open --json …` | `abertos(não-draft): 0 rascunhos: 3` (#730, #729, #727) antes do PR da R0 |
 | 36 | 03/12 | Exceções aceitas por Felipe (E1–E3) | — | — | `docs/lote-mestre/REGISTRO-LIBERACAO.md` §2 |
+
+## Reteste depois do merge do #730 (03/12, ordem de Felipe: «teste o que não passou»)
+
+| # | data | afirmação | estado | comando executado | trecho da saída |
+|---|---|---|---|---|---|
+| 37 | 03/12 | #730 mergeado na main | MERGEADO | `gh pr merge 730 --squash` ; `git log --oneline -2 origin/main` | `a2223420 fix(deps): websocket-driver 0.8.3 (GHSA-j7r2-xppq-m353) (#730)` |
+| 38 | 03/12 | Auditoria de dependências zera nos 3 branches abertos depois de trazer a main | TESTADO | `npm audit --audit-level=moderate` em #729, #727 e r0 | `found 0 vulnerabilities` ×3 |
+| 39 | 03/12 | As 110 guias do #729 passam no Lighthouse mobile (3 execuções) | TESTADO | `lighthouse …/gramatica/en/present-simple-rotina-e-habitos` ×3 ; `…/gramatica/en` ×3 | guia: perf 87/87/86, a11y 100, seo 100, CLS 0,000, LCP simulado ~4.065 ms ; hub: perf 80/82/80, LCP ~4.960 ms. O LCP segue o padrão do site (ver #31–#33) |
+| 40 | 03/12 | Os 110 erros do LinkChecker no #729 são exatamente as 110 guias novas | TESTADO | log do job + comparação com `indice.json` | `URLs com 404: 110 | guias novos: 110 | 404 fora dos guias novos: 0 | guias novos sem 404: 0` ; `110 errors found` |
+| 41 | 03/12 | As guias novas ainda não existem em produção | EM PRODUÇÃO (ausência medida) | `curl -s -o /dev/null -w '%{http_code}' https://linvuu.com.br/gramatica/it/passato-prossimo` | `404` (o piloto `/gramatica/en/present-perfect` dá `200`) |
+| 42 | 03/12 | Os 11 erros do LinkChecker no #731 são todos chunks `/assets/*.js` | TESTADO | parse do log do job | `total 11 | fora de /assets/: 0` (padrão de deploy da main durante a checagem) |
+| 43 | 03/12 | O `build` do #731 falhava por teste com data fixa | TESTADO | log do job ; `grep -rn "traz versão" scripts/` | `AssertionError: linvuu.com.br/llms.txt traz versão` ; `scripts/testar-geo-consenso.ts:110` |
+| 44 | 03/12 | Depois da correção, a bateria do CI roda verde localmente na R0 | TESTADO | build:website (`prerender 89 de 89`) ; `seo-publico`, `aeo-http`, `geo-consenso` ; 22 `testar-*.ts` ; 14 `npm run` (lint, lint:apk, medicao, progresso, avaliacoes, newsletter, revisao, aula-ciclos, capas, validar:design, seguranca, audit:espelho, audit:rotas-dominios, content:check) | `geo exit=0` ; `pass=22 fail=0` ; `pass=14 fail=0`. Não rodei local: os testes com emulador do Firebase (`newsletter:rota`, `revisao:rota`, `regras`), `build:apk` (rodei no #729) e o gradle do `apk` |

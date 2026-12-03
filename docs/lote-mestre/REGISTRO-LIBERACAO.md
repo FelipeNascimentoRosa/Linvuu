@@ -23,6 +23,7 @@ A trava ativa de 25/11/2026 (`CLAUDE.md`, «TRAVA ATIVA») **continua valendo**,
 | E1 | Contagem esperada do sitemap em `scripts/testar-http-seo.ts` passa de 57/30 para 153/44 | PR #729 | Atualização de número: o sitemap cresce com 110 URLs novas (96 no `.com.br`, 14 no `.com`). Não é afrouxamento: o teste continua exigindo igualdade exata |
 | E2 | Passos novos no CI: `testar-frases-baralho.ts` (em `ci.yml`) e `testar-frases-e2e.mjs` (em `revisao-web-e2e.yml`); rota `/curso/en/frases` na auditoria de acessibilidade | PR #729 | Adição de teste, nenhum teste removido ou afrouxado |
 | E3 | `/gramatica/br/<slug>` passa a valer no `.com` (`src/lib/disponibilidadeDominio.ts`) | PR #729 | Adição de URL; não muda URL existente (decisão c) |
+| E4 | `scripts/testar-geo-consenso.ts:110` passa de `/2026-12-02/` para `/2026-12-03 (Lote Mestre R0)/` | PR #731 | Atualização de valor: o teste exige a versão exata do `llms.txt`; o bump da R0 a mudou. Continua exigindo igualdade exata (não afrouxado). Falha vista no CI do #731 (`build`), causa minha: eu não tinha rodado esse teste localmente |
 
 ## 2b. Liberação geral por mensagem de chat (03/12/2026, depois da R0)
 
