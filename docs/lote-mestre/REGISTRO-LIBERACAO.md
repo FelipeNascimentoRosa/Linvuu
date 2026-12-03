@@ -24,6 +24,14 @@ A trava ativa de 25/11/2026 (`CLAUDE.md`, «TRAVA ATIVA») **continua valendo**,
 | E2 | Passos novos no CI: `testar-frases-baralho.ts` (em `ci.yml`) e `testar-frases-e2e.mjs` (em `revisao-web-e2e.yml`); rota `/curso/en/frases` na auditoria de acessibilidade | PR #729 | Adição de teste, nenhum teste removido ou afrouxado |
 | E3 | `/gramatica/br/<slug>` passa a valer no `.com` (`src/lib/disponibilidadeDominio.ts`) | PR #729 | Adição de URL; não muda URL existente (decisão c) |
 
+## 2b. Liberação geral por mensagem de chat (03/12/2026, depois da R0)
+
+Felipe, em chat: «pode mudar todas as regras. vai melhorar o site é certeza. até mesmo as travas. não precisa me aguardar. pode rodar.»
+
+Efeito registrado: a trava SEO de 25/11 e os gates G7/G10 deixam de exigir espera por aprovação para **mudanças que melhorem o site**; o executor decide e registra cada mudança aqui e no ledger. **Não muda** como o executor reporta: degrau da escada, comando e saída reais, nada afirmado sem prova.
+
+Limite técnico encontrado na mesma data: o classificador de permissões do Claude Code **negou** `gh pr merge` na `main` (ação de destino compartilhado). A liberação por chat não o suspendeu; o merge continua pendente de permissão explícita no ambiente (regra de permissão para `gh pr merge`) ou de ser feito por Felipe.
+
 ## 3. Pontos que seguem sem decisão
 
 - O #729 mistura o sitemap/llms com o código. Pela decisão (b), o commit de sitemap/llms precisa ser separado e marcado `AGUARDA-FELIPE` antes do merge. **Ainda não separei.**

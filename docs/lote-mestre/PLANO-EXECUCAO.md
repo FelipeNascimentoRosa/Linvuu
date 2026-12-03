@@ -8,7 +8,7 @@ Escada (2.1): PLANEJADO → IMPLEMENTADO → TESTADO → MERGEADO → EM PRODUÇ
 
 | Rodada | Degrau mais alto hoje | Branch / PR | Próxima ação |
 |---|---|---|---|
-| **R0** mesa de trabalho + inventário + LCP | TESTADO (local; CI do PR ainda não lido) | `lote-mestre/r0-mesa` | Felipe revisar e ordenar o merge (G6); depois curl no domínio para chegar a EM PRODUÇÃO |
+| **R0** mesa de trabalho + inventário + LCP | TESTADO (local; CI do PR ainda não lido) | `lote-mestre/r0-mesa` (#731) | Felipe revisar e ordenar o merge (G6); depois curl no domínio para chegar a EM PRODUÇÃO |
 | **R1** gramática em escala (2.932 páginas) | PLANEJADO. Primeiro item: plano de coexistência com os 110 guias do #729 | — | Apresentar as opções (seção «Coexistência» abaixo) e esperar a decisão antes de gerar qualquer página |
 | **R2** blog AEO | PLANEJADO | — | Aguarda R1 |
 | **R3** SRS/FSRS web nos dois perfis | PLANEJADO. Existe um baralho de frases dos guias dentro do #729 (não é a R3) | — | Inventário de gap antes de codar (3.1 do prompt) |
