@@ -8,7 +8,7 @@ Escada (2.1): PLANEJADO → IMPLEMENTADO → TESTADO → MERGEADO → EM PRODUÇ
 
 | Rodada | Degrau mais alto hoje | Branch / PR | Próxima ação |
 |---|---|---|---|
-| **R0** mesa de trabalho + inventário + LCP | TESTADO (local; CI do PR ainda não lido) | `lote-mestre/r0-mesa` (#731) | Felipe revisar e ordenar o merge (G6); depois curl no domínio para chegar a EM PRODUÇÃO |
+| **R0** mesa de trabalho + inventário + LCP | MERGEADO (`dd21768f`, #731); EM PRODUÇÃO só no que é medível por curl: `llms` na versão `2026-12-03 (Lote Mestre R0)` nos dois domínios | `lote-mestre/r0-mesa` (#731) | Concluída. Os docs deste plano seguem atualizados em PRs próprios |
 | **R1** gramática em escala (2.932 páginas) | PLANEJADO. Primeiro item: plano de coexistência com os 110 guias do #729 | — | Apresentar as opções (seção «Coexistência» abaixo) e esperar a decisão antes de gerar qualquer página |
 | **R2** blog AEO | PLANEJADO | — | Aguarda R1 |
 | **R3** SRS/FSRS web nos dois perfis | PLANEJADO. Existe um baralho de frases dos guias dentro do #729 (não é a R3) | — | Inventário de gap antes de codar (3.1 do prompt) |
@@ -25,9 +25,9 @@ Escada (2.1): PLANEJADO → IMPLEMENTADO → TESTADO → MERGEADO → EM PRODUÇ
 | Item | Degrau mais alto hoje | Branch / PR | Observação |
 |---|---|---|---|
 | Fluxo home → Aula 1 → paywall | MERGEADO (`b0dd65cb`, #728) | `feat/site-fluxo-design` | Produção não medida por mim |
-| Aulas 1 e 2 em russo | TESTADO (CI 15/15 verde em 02/12) | #727 `feat/aulas-1-2-comprar` | Draft; aguarda a ordem de merge |
-| 110 guias de gramática + baralho de 744 frases | TESTADO local; CI do último push em andamento | #729 `feat/gramatica-127-topicos` | Draft. Ver «Coexistência» e as decisões de 03/12 |
-| `websocket-driver` 0.8.1 → 0.8.3 | TESTADO local (`npm audit` 0) | #730 `fix/deps-websocket-driver-ghsa` | Draft. A falha de auditoria existe na própria `main` |
+| Aulas 1 e 2 em russo | MERGEADO (`5305c241`, #727; CI 15/15) | #727 `feat/aulas-1-2-comprar` | Produção não medida por mim. Revisão de falante nativo do russo novo **continua pendente** |
+| 110 guias de gramática + baralho de 744 frases | **EM PRODUÇÃO** (`1456c319`, #729; 110/110 URLs com 200 e LinkChecker pós-deploy 0 erros, `EVIDENCIAS.md` #45–#53) | #729 `feat/gramatica-127-topicos` | Revisão linguística humana dos guias **pendente** |
+| `websocket-driver` 0.8.1 → 0.8.3 | MERGEADO (`a2223420`, #730; `npm audit` 0) | #730 `fix/deps-websocket-driver-ghsa` | A falha de auditoria existia na própria `main` |
 
 ## Decisões do Felipe em 03/12/2026 (resposta ao relatório do #729)
 
@@ -47,7 +47,7 @@ Escada (2.1): PLANEJADO → IMPLEMENTADO → TESTADO → MERGEADO → EM PRODUÇ
 | G3 mais capítulos dos livros além dos 2 grátis | Aberto. Conecta com a «Coexistência» da R1 |
 | G4 agenda do blog | Aberto (R2) |
 | G5 contas externas | Aberto |
-| G6 merge/deploy | Sem ordem para nenhum PR do lote |
+| G6 merge/deploy | Felipe ordenou o merge de #727, #729, #730 e #731 em chat (03/12) e eles foram mergeados |
 | G7 URL/redirect/robots/vercel/DNS/R2/teste de CI | Congelado, salvo a liberação aditiva e as exceções de `REGISTRO-LIBERACAO.md` |
 | G8 slugs EN no `.com` | Default mantido: compartilhado (`/gramatica/...`) |
 | **G9** `/curso/<id>/dia/2` no sitemap | **Aberto. Não implementado.** Os dois lados abaixo |
