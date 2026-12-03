@@ -18,8 +18,14 @@ export function GuiasDoIdioma({ idioma, nome }: { idioma: string; nome: string }
       .catch(() => { /* sem guias neste domínio: a página segue sem a lista */ });
     return () => { viva = false; };
   }, [idioma]);
+  const [q, setQ] = useState('');
   if (!lista.length) return null;
   const T = TEXTOS_GUIA[idioma === 'br' ? 'en' : 'pt-BR'];
+  const en = idioma === 'br';
+  // Busca sem acento nem caixa, no título e na descrição (referencia-nextjs/hub-client.tsx).
+  const sem = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const termo = sem(q.trim());
+  const filtrada = termo ? lista.filter((x) => sem(`${x.titulo} ${x.descricao}`).includes(termo)) : lista;
   return (
     <nav className="gram-duvidas" aria-labelledby="gram-guias-t">
       <h2 id="gram-guias-t" className="pagina-h2">{T.guiasT}</h2>
@@ -30,8 +36,13 @@ export function GuiasDoIdioma({ idioma, nome }: { idioma: string; nome: string }
           <br /><small>{X.hubTreinarAjuda}</small>
         </p>
       )}
-      {[...new Set(lista.map((x) => x.nivel))].map((nivel) => {
-        const doNivel = lista.filter((x) => x.nivel === nivel);
+      <label className="gh-busca">
+        <span className="sr-only">{en ? 'Search the guides' : 'Buscar nos guias'}</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={en ? 'Search a topic' : 'Buscar um tópico (ex.: passado, artigos, casos)'} />
+      </label>
+      <p className="resultado" aria-live="polite">{termo ? (en ? `${filtrada.length} of ${lista.length} guides` : `${filtrada.length} de ${lista.length} guias`) : ''}</p>
+      {[...new Set(filtrada.map((x) => x.nivel))].map((nivel) => {
+        const doNivel = filtrada.filter((x) => x.nivel === nivel);
         return (
           <section key={nivel} className="gh-nivel" aria-labelledby={`gh-${nivel}`}>
             <h3 id={`gh-${nivel}`} className="gh-nivel-t">{T.nivel} {nivel}<span>{doNivel.length}</span></h3>
@@ -40,7 +51,7 @@ export function GuiasDoIdioma({ idioma, nome }: { idioma: string; nome: string }
                 <li key={x.slug}>
                   <Link to={caminhoGuia(x.idioma, x.slug)}>
                     <span className="gg-num" aria-hidden="true">{x.num}</span>
-                    <span className="gh-texto"><span className="gh-titulo">{tituloCurto(x.titulo)}</span><span className="gh-desc">{x.descricao}</span></span>
+                    <span className="gh-texto"><span className="gh-titulo">{tituloCurto(x.titulo)}</span><span className="gh-desc">{x.descricao}</span>{x.frases > 0 && <span className="gh-meta">{en ? `${x.frases} golden phrases` : `${x.frases} frases de ouro`}</span>}</span>
                   </Link>
                 </li>
               ))}

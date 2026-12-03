@@ -23,7 +23,7 @@ import { arquivoDoAudioPrivado, avisarSeSemAudioPrivado } from './audio-privado'
 import { r2Configurado, urlDoAudioPrivadoR2 } from './audio-r2';
 import { criarRotaAudio } from './audio-rota';
 import { raizDoProjeto } from './caminhos';
-import { baralhoDoIdioma, guiaPor, guiasDoIdioma, resumoDosBaralhos, vizinhosDoGuia } from '../src/lib/gramaticaGuiasServidor.ts';
+import { baralhoDoIdioma, guiaPor, guiasDoIdioma, indiceDosGuias, resumoDosBaralhos, vizinhosDoGuia } from '../src/lib/gramaticaGuiasServidor.ts';
 import { guiaNoIdioma } from '../src/lib/gramaticaGuias.ts';
 
 const chave = process.env.STRIPE_SECRET_KEY;
@@ -180,6 +180,11 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
   app.get('/api/gramatica/baralhos', (req: Request, res: Response) => {
     if (linguaDaApi(req) !== 'pt') { res.status(404).json({ error: 'Não encontrado.' }); return; }
     res.set('Cache-Control', 'public, max-age=300').json(resumoDosBaralhos(raizDoProjeto()));
+  });
+  // Índice de todos os guias do domínio (hub /gramatica): português no .com.br, só o curso `br` (em inglês) no .com.
+  app.get('/api/gramatica/guias', (req: Request, res: Response) => {
+    const pt = linguaDaApi(req) === 'pt';
+    res.set('Cache-Control', 'public, max-age=300').json(indiceDosGuias(raizDoProjeto()).filter((x) => (x.idioma === 'br') !== pt));
   });
   // Gramática por tópico: os tópicos das 2 primeiras aulas (sessões 1 a 8) são abertos; os demais só saem para quem tem assinatura ativa.
   app.get('/api/gramatica/:idioma', async (req: Request, res: Response) => {
