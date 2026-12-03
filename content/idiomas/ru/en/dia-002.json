@@ -94,7 +94,7 @@
       },
       {
         "tipo": "palavras",
-        "min": 4,
+        "min": 2,
         "itens": [
           {
             "ru": "вот",
@@ -127,7 +127,7 @@
           {
             "ru": "там",
             "translit": "tahm",
-            "pt": "lá",
+            "pt": "there",
             "en": "there",
             "audio": "там"
           },
@@ -158,7 +158,13 @@
             "pt": "choir",
             "en": "choir",
             "audio": "хор"
-          },
+          }
+        ]
+      },
+      {
+        "tipo": "palavras",
+        "min": 2,
+        "itens": [
           {
             "ru": "нос",
             "translit": "nohs",
@@ -368,6 +374,7 @@
             ],
             "gabarito": "нет",
             "explicacao": "The first sound is n (letter «н»). «вот» starts with v and «нос» ends with s.",
+            "dica": "Find the first sound: it is an n.",
             "id": "ru-001-e13"
           },
           {
@@ -381,6 +388,7 @@
             ],
             "gabarito": "вот",
             "explicacao": "The first sound is v (letter «в»). «тот» starts with t.",
+            "dica": "The first sound is v, and the letter looks like a B.",
             "id": "ru-001-e14"
           },
           {
@@ -394,6 +402,7 @@
             ],
             "gabarito": "сок",
             "explicacao": "Decide by the last letter: «к» (k) in «сок», «р» in «сор», «н» in «сон».",
+            "dica": "All three words start the same: listen to the last sound.",
             "id": "ru-001-e15"
           },
           {
@@ -407,6 +416,7 @@
             ],
             "gabarito": "нос",
             "explicacao": "The order of the sounds is n-o-s. «сон» is the reverse: s-o-n.",
+            "dica": "Listen to the order of the sounds: n, o, s.",
             "id": "ru-001-e16"
           },
           {
@@ -420,6 +430,7 @@
             ],
             "gabarito": "Не за что.",
             "explicacao": "It is the polite answer to «thank you». «Как дела?» is a question and «Спасибо» is the thanks itself.",
+            "dica": "It is what you say when someone thanks you.",
             "id": "ru-001-e17"
           },
           {
@@ -432,6 +443,7 @@
             ],
             "gabarito": "В",
             "explicacao": "Russian «В» is our «v», as in «вот». It is a false friend: it looks like B, sounds like V.",
+            "dica": "The letter that looks like a B opens the word «вот».",
             "id": "ru-001-e18"
           },
           {
@@ -444,6 +456,7 @@
             ],
             "gabarito": "Н",
             "explicacao": "«Н» is our «n», as in «нет». «Х» is another letter, with a strong throaty sound.",
+            "dica": "It opens the word «нет».",
             "id": "ru-001-e19"
           },
           {
@@ -456,6 +469,7 @@
             ],
             "gabarito": "Р",
             "explicacao": "Russian «Р» is our «r», as in «сор». The P sound is another letter, which you will see tomorrow.",
+            "dica": "It sits in the middle of «сор».",
             "id": "ru-001-e20"
           },
           {
@@ -468,6 +482,7 @@
             ],
             "gabarito": "trash",
             "explicacao": "«сор» is trash. Juice is «сок» (ends in «к») and sleep is «сон» (ends in «н»).",
+            "dica": "Read letter by letter, с-о-р, and compare the last letter with the one in «сок» and in «сон».",
             "id": "ru-001-e21"
           },
           {
@@ -480,6 +495,7 @@
             ],
             "gabarito": "С",
             "explicacao": "Russian «С» is always «s», as in «сок». It never sounds like «k» or «ts».",
+            "dica": "It opens the word «сок».",
             "id": "ru-001-e22"
           },
           {
@@ -492,6 +508,7 @@
             ],
             "gabarito": "Нет",
             "explicacao": "The answer is negative: what comes next is the correction, «it is a cupcake». That is why it starts with «Нет» (no).",
+            "dica": "The second part corrects the question. Which word opens a correction?",
             "id": "ru-001-e23"
           },
           {
@@ -504,6 +521,7 @@
             ],
             "gabarito": "Хорошо",
             "explicacao": "«Хорошо, спасибо» means «well, thank you». «Нет» and «Кто» do not answer «как дела».",
+            "dica": "Which word answers «How are you?» without saying no?",
             "id": "ru-001-e24"
           },
           {
@@ -516,6 +534,7 @@
             ],
             "gabarito": "Нет, там сок.",
             "explicacao": "The answer starts with «Нет»; then comes the place («там») and the thing («сок»). There is no verb «to be» in the middle.",
+            "dica": "Start with the short answer, then say where the juice is.",
             "id": "ru-001-e25"
           },
           {
@@ -524,6 +543,7 @@
             "audio": "сок",
             "respostaEsperada": "сок",
             "explicacao": "Write s, o, k: «сок». Russian «с» is not the English «c» of «cat»: it is always the s sound.",
+            "dica": "Three letters: the s sound, then o, then k.",
             "id": "ru-001-e26"
           },
           {
@@ -536,7 +556,88 @@
             ],
             "gabarito": "fine, OK",
             "explicacao": "«Нормально» means «fine, OK». It is not «abnormal», and it is not quite English «normal» either: it is a half false friend.",
+            "dica": "It looks like an English word. Do not trust the look alone.",
             "id": "ru-001-e27"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write in Cyrillic.",
+            "audio": "нет",
+            "respostaEsperada": "нет",
+            "explicacao": "It is spelled н-е-т: «нет». The «н» looks like an H but makes the n sound.",
+            "dica": "The first sound is n, written with the false friend of H.",
+            "id": "ru-001-q01"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write in Cyrillic.",
+            "audio": "нос",
+            "respostaEsperada": "нос",
+            "explicacao": "«нос»: н (n), о (o), с (s). Russian «с» is always s.",
+            "dica": "The false friend of C comes at the end.",
+            "id": "ru-001-q02"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write in Cyrillic.",
+            "audio": "торт",
+            "respostaEsperada": "торт",
+            "explicacao": "«торт»: т, о, р, т. The «р» is the false friend of P and makes the r sound.",
+            "dica": "Four letters: t, o, r, t. Watch the letter that looks like a P.",
+            "id": "ru-001-q03"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Write in Russian: «Here is the juice.»",
+            "respostaEsperada": "Вот сок.",
+            "explicacao": "«Вот» points at something and «сок» is the thing. There is no verb in between.",
+            "dica": "Two words: the one that points («here is») and the thing you point at.",
+            "id": "ru-001-q04"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «Is this a cupcake?»",
+            "opcoes": [
+              "кекс",
+              "Это"
+            ],
+            "gabarito": "Это кекс?",
+            "explicacao": "The word order is the same as in the statement: «Это кекс?». Only the intonation changes. There is no «is» or «do» to move around.",
+            "dica": "Keep the order of the statement: only your voice turns it into a question.",
+            "id": "ru-001-q05"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Listen, repeat aloud, then show the answer.",
+            "audio": "Спасибо!",
+            "respostaEsperada": "Спасибо!",
+            "explicacao": "Thank you!",
+            "id": "ru-001-q06"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Listen, repeat aloud, then show the answer.",
+            "audio": "Не за что.",
+            "respostaEsperada": "Не за что.",
+            "explicacao": "You're welcome.",
+            "id": "ru-001-q07"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "— Спасибо! — ___ ___ ___. (you're welcome)",
+            "respostaEsperada": "Не за что",
+            "explicacao": "The polite answer to «Спасибо» is «Не за что»: you are welcome.",
+            "dica": "Three words. The first is the «not» that goes before another word.",
+            "id": "ru-001-q08"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write in Cyrillic.",
+            "audio": "Нормально, спасибо.",
+            "respostaEsperada": "Нормально, спасибо.",
+            "explicacao": "«Нормально, спасибо» means «fine, thank you». Write both words with the comma.",
+            "dica": "Two words separated by a comma. The first one looks like English «normal», but check its ending.",
+            "id": "ru-001-q09"
           }
         ]
       },

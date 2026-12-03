@@ -138,6 +138,92 @@
         ]
       },
       {
+        "tipo": "palavras",
+        "min": 2,
+        "itens": [
+          {
+            "ru": "Привет!",
+            "translit": "privét",
+            "pt": "oi! (informal)",
+            "en": "hi",
+            "audio": "Привет!"
+          },
+          {
+            "ru": "Здравствуйте!",
+            "translit": "zdrástvuitie",
+            "pt": "olá! (formal)",
+            "en": "hello (formal)",
+            "audio": "Здравствуйте!"
+          },
+          {
+            "ru": "Как тебя зовут?",
+            "translit": "kak tibiá zavút",
+            "pt": "como você se chama? (amigo)",
+            "en": "what's your name?",
+            "audio": "Как тебя зовут?",
+            "ainda": [
+              "Я"
+            ]
+          },
+          {
+            "ru": "Как вас зовут?",
+            "translit": "kak vas zavút",
+            "pt": "como o senhor se chama?",
+            "en": "what's your name? (formal)",
+            "audio": "Как вас зовут?"
+          },
+          {
+            "ru": "Меня зовут Лена",
+            "translit": "miniá zavút liéna",
+            "pt": "eu me chamo Lena",
+            "en": "my name is Lena",
+            "audio": "Меня зовут Лена",
+            "ainda": [
+              "Я"
+            ]
+          },
+          {
+            "ru": "Очень приятно",
+            "translit": "ótchin priátna",
+            "pt": "muito prazer",
+            "en": "nice to meet you",
+            "audio": "Очень приятно",
+            "ainda": [
+              "Ь",
+              "Я"
+            ]
+          },
+          {
+            "ru": "Мне тоже",
+            "translit": "mnie tózhe",
+            "pt": "eu também, igualmente",
+            "en": "me too",
+            "audio": "Мне тоже"
+          },
+          {
+            "ru": "студент",
+            "translit": "studiént",
+            "pt": "estudante (homem)",
+            "en": "student (m)",
+            "audio": "студент"
+          },
+          {
+            "ru": "студентка",
+            "translit": "studiéntka",
+            "pt": "estudante (mulher)",
+            "en": "student (f)",
+            "audio": "студентка"
+          },
+          {
+            "ru": "Пока!",
+            "translit": "paká",
+            "pt": "tchau! (informal)",
+            "en": "bye",
+            "audio": "Пока!"
+          }
+        ]
+      },
+      {
         "tipo": "gramatica",
         "min": 5,
         "titulo": "Como dizer o seu nome: «Меня зовут…»",
@@ -203,7 +289,7 @@
       },
       {
         "tipo": "exercicios",
-        "min": 8,
+        "min": 6,
         "itens": [
           {
             "tipo": "audio-recognition",
@@ -216,6 +302,8 @@
             ],
             "gabarito": "Меня зовут Лена.",
             "explicacao": "A frase começa com «Меня зовут» e termina com o nome «Лена» (liéna). Com «Антон», o final seria outro.",
+            "passo": 1,
+            "dica": "A frase começa com a fórmula do nome e termina com um nome curto.",
             "id": "ru-002-e33"
           },
           {
@@ -229,6 +317,8 @@
             ],
             "gabarito": "Как вас зовут?",
             "explicacao": "No meio da pergunta você ouviu «вас» (vas), a forma formal. Com «тебя» seria informal.",
+            "passo": 2,
+            "dica": "Ouça a palavra do meio: ela mostra respeito.",
             "id": "ru-002-e34"
           },
           {
@@ -242,6 +332,8 @@
             ],
             "gabarito": "Как тебя зовут?",
             "explicacao": "No meio da pergunta você ouviu «тебя» (tibiá), a forma informal. Com «вас» seria formal.",
+            "passo": 2,
+            "dica": "Ouça a palavra do meio: é a forma para um amigo.",
             "id": "ru-002-e35"
           },
           {
@@ -255,6 +347,7 @@
             ],
             "gabarito": "Я тоже студент.",
             "explicacao": "Começa com «Я» (eu) e termina em t, sem «ка»: o falante é um homem.",
+            "dica": "Ouça o final da frase: tem «ка» ou não?",
             "id": "ru-002-e36"
           },
           {
@@ -267,6 +360,8 @@
             ],
             "gabarito": "Как вас зовут?",
             "explicacao": "Com um desconhecido usa-se o formal «вас». «Как дела?» pergunta como a pessoa está, não o nome.",
+            "passo": 2,
+            "dica": "Com um desconhecido, use a forma de respeito.",
             "id": "ru-002-e37"
           },
           {
@@ -279,6 +374,8 @@
             ],
             "gabarito": "Eu me chamo Lena.",
             "explicacao": "«Меня зовут» é a fórmula para dizer o próprio nome. Depois vem o nome, sem mudança.",
+            "passo": 1,
+            "dica": "É a fórmula fixa para dizer o próprio nome.",
             "id": "ru-002-e38"
           },
           {
@@ -291,6 +388,8 @@
             ],
             "gabarito": "Очень приятно",
             "explicacao": "«Мне тоже» quer dizer «para mim também». Responde a um «muito prazer».",
+            "passo": 4,
+            "dica": "«Мне тоже» quer dizer «para mim também»: responde a qual frase?",
             "id": "ru-002-e39"
           },
           {
@@ -303,6 +402,8 @@
             ],
             "gabarito": "Меня зовут Антон",
             "explicacao": "A fórmula é fixa: «Меня зовут» e depois o nome. «Я зовут» não existe.",
+            "passo": 3,
+            "dica": "A fórmula é fixa e o nome vem no fim.",
             "id": "ru-002-e40"
           },
           {
@@ -315,6 +416,8 @@
             ],
             "gabarito": "Меня",
             "explicacao": "Você fala de si mesmo, então usa «меня» (a mim). «тебя» e «вас» são formas para o outro.",
+            "passo": 5,
+            "dica": "Você fala de si mesmo, não do outro.",
             "id": "ru-002-e41"
           },
           {
@@ -327,6 +430,8 @@
             ],
             "gabarito": "вас",
             "explicacao": "Ao professor, que merece respeito, usa-se «вас».",
+            "passo": 2,
+            "dica": "O professor merece respeito.",
             "id": "ru-002-e42"
           },
           {
@@ -339,6 +444,8 @@
             ],
             "gabarito": "зовут",
             "explicacao": "A fórmula é «Меня зовут» e depois o nome. Sem «зовут» a frase fica incompleta.",
+            "passo": 1,
+            "dica": "Falta o verbo da fórmula fixa.",
             "id": "ru-002-e43"
           },
           {
@@ -351,6 +458,8 @@
             ],
             "gabarito": "тоже",
             "explicacao": "«Мне тоже» é a resposta pronta, «para mim também».",
+            "passo": 4,
+            "dica": "É a resposta pronta: «para mim também».",
             "id": "ru-002-e44"
           },
           {
@@ -363,6 +472,8 @@
             ],
             "gabarito": "Меня зовут Антон.",
             "explicacao": "A fórmula é fixa: «Меня зовут» e depois o nome, que vem por último.",
+            "passo": 3,
+            "dica": "A fórmula fixa abre a frase e o nome fecha.",
             "id": "ru-002-e45"
           },
           {
@@ -375,6 +486,8 @@
             ],
             "gabarito": "Как вас зовут?",
             "explicacao": "A pergunta começa com «Как» (como), depois «вас» e por fim «зовут».",
+            "passo": 2,
+            "dica": "Pergunta: «como», depois a forma de respeito e, por fim, o verbo.",
             "id": "ru-002-e46"
           },
           {
@@ -383,6 +496,8 @@
             "audio": "Меня зовут Антон.",
             "respostaEsperada": "Меня зовут Антон.",
             "explicacao": "Três palavras: «Меня», «зовут» e o nome. O «я» de «меня» é uma letra que você vê na aula 3.",
+            "passo": 1,
+            "dica": "Três palavras: a fórmula, o verbo e o nome.",
             "id": "ru-002-e47"
           },
           {
@@ -391,6 +506,8 @@
             "audio": "Очень приятно",
             "respostaEsperada": "Очень приятно",
             "explicacao": "Duas palavras. O sinal de «ь» e o «я» chegam na aula 3; por ora, copie com cuidado o que você ouve.",
+            "passo": 4,
+            "dica": "Duas palavras. Copie com cuidado o que ouve: há letras da aula 3.",
             "id": "ru-002-e48"
           },
           {
@@ -398,6 +515,41 @@
             "enunciado": "Escreva em russo o que você diz ao seu chefe ao conhecer uma pessoa nova: cumprimente, pergunte o nome dela e diga o seu.",
             "respostaEsperada": "Здравствуйте! Как вас зовут? Меня зовут Антон.",
             "id": "ru-002-e49"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça a frase e repita em voz alta. Depois mostre a resposta.",
+            "audio": "Меня зовут Лена.",
+            "respostaEsperada": "Меня зовут Лена.",
+            "explicacao": "Eu me chamo Lena.",
+            "passo": 1,
+            "id": "ru-002-t01"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Escreva em russo a pergunta formal para saber o nome de um professor.",
+            "respostaEsperada": "Как вас зовут?",
+            "explicacao": "Ao professor, a pergunta é «Как вас зовут?».",
+            "passo": 2,
+            "dica": "Três palavras: «como», a forma de respeito e o verbo «chamam».",
+            "id": "ru-002-t02"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Escreva em russo a pergunta que você faz a um amigo para saber o nome dele.",
+            "respostaEsperada": "Как тебя зовут?",
+            "explicacao": "A um amigo: «Как тебя зовут?».",
+            "passo": 5,
+            "dica": "É a mesma pergunta, mas com a forma do meio que serve a um amigo.",
+            "id": "ru-002-t03"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva em russo como você diz o seu nome (pode usar um nome em cirílico).",
+            "respostaEsperada": "Меня зовут Лена.",
+            "explicacao": "",
+            "passo": 5,
+            "id": "ru-002-t04"
           }
         ]
       },

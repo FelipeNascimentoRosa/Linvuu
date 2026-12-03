@@ -107,7 +107,7 @@ try {
     const llmsFull = await get(host, '/llms-full.txt');
     assert.equal(llms.status, 200, `${host}/llms.txt`);
     assert.equal(llmsFull.status, 200, `${host}/llms-full.txt`);
-    assert.ok(/2026-12-02/.test(llms.corpo), `${host}/llms.txt traz versão`);
+    assert.ok(/2026-12-03 \(Lote Mestre R0\)/.test(llms.corpo), `${host}/llms.txt traz versão`);
     assert.ok(llms.corpo.includes(`${site}/llms-full.txt`), `${host}/llms.txt aponta para llms-full.txt`);
 
     const tituloResumo = ehGlobal ? 'Citable summary' : 'Resumo citável';

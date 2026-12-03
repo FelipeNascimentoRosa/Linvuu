@@ -1,0 +1,104 @@
+{
+  "sessaoIdx": 3,
+  "parte": "8.1",
+  "nome": "escuta",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "min": 5,
+      "titulo": "Лена и фото / Lena e a foto",
+      "ru": "Привет! Меня зовут Лена. Я студентка. Вот фото. Это Москва: вот школа, вот театр, вот музей, а там кино. Это мама, а это папа. Это брат Антон. Он студент. Это сестра Вера. Она тоже студентка. Вот дом. Я тоже тут! Пока!",
+      "pt": "Oi! Eu me chamo Lena. Sou estudante. Aqui está uma foto. Esta é Moscou: aqui a escola, aqui o teatro, aqui o museu, e lá o cinema. Esta é a mãe, e este é o pai. Este é o irmão, Antón. Ele é estudante. Esta é a irmã, Vera. Ela também é estudante. Aqui está a casa. Eu também estou aqui! Tchau!",
+      "perguntas": [
+        {
+          "pergunta": "Como a moça se chama? Responda em russo.",
+          "resposta": "Меня зовут Лена."
+        },
+        {
+          "pergunta": "Quem é Antón? Responda em russo.",
+          "resposta": "Это брат. Он студент."
+        },
+        {
+          "pergunta": "Quem é Vera? Responda em russo.",
+          "resposta": "Это сестра. Она тоже студентка."
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 2,
+      "itens": [
+        {
+          "ru": "фото",
+          "translit": "fóta",
+          "pt": "foto",
+          "en": "photo",
+          "audio": "фото"
+        },
+        {
+          "ru": "школа",
+          "translit": "shkóla",
+          "pt": "escola",
+          "en": "school",
+          "audio": "школа"
+        },
+        {
+          "ru": "театр",
+          "translit": "tiátr",
+          "pt": "teatro",
+          "en": "theater",
+          "audio": "театр"
+        },
+        {
+          "ru": "музей",
+          "translit": "muzéi",
+          "pt": "museu",
+          "en": "museum",
+          "audio": "музей"
+        },
+        {
+          "ru": "кино",
+          "translit": "kinó",
+          "pt": "cinema",
+          "en": "cinema",
+          "audio": "кино"
+        },
+        {
+          "ru": "мама",
+          "translit": "máma",
+          "pt": "mãe",
+          "en": "mom",
+          "audio": "мама"
+        },
+        {
+          "ru": "папа",
+          "translit": "pápa",
+          "pt": "papai",
+          "en": "dad",
+          "audio": "папа"
+        },
+        {
+          "ru": "брат",
+          "translit": "brat",
+          "pt": "irmão",
+          "en": "brother",
+          "audio": "брат"
+        },
+        {
+          "ru": "сестра",
+          "translit": "sistrá",
+          "pt": "irmã",
+          "en": "sister",
+          "audio": "сестра"
+        },
+        {
+          "ru": "дом",
+          "translit": "dom",
+          "pt": "casa",
+          "en": "house",
+          "audio": "дом"
+        }
+      ]
+    }
+  ]
+}

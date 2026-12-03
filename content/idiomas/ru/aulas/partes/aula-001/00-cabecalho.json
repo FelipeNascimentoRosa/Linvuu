@@ -1,0 +1,43 @@
+{
+  "formato": {
+    "eol": "\n"
+  },
+  "base": {
+    "idioma": "ru",
+    "aula": 1,
+    "modulo": 1,
+    "ciclo": 1,
+    "nivel": "zero",
+    "status": "publicada",
+    "titulo": "Ouvir antes de falar",
+    "objetivo": "Reconhecer os primeiros 12 sons do cirílico, ler as primeiras palavras, ouvir o acento e dizer as primeiras frases.",
+    "duracaoTotalMin": 120,
+    "sessoes": [
+      {
+        "sessao": "S1",
+        "titulo": "Grupo 1 — Aliadas",
+        "duracaoMin": 30,
+        "blocos": "@partes"
+      },
+      {
+        "sessao": "S2",
+        "titulo": "Grupo 2 — Falsas amigas",
+        "duracaoMin": 30,
+        "blocos": "@partes"
+      },
+      {
+        "sessao": "S3",
+        "titulo": "Primeiro diálogo",
+        "duracaoMin": 30,
+        "blocos": "@partes"
+      },
+      {
+        "sessao": "S4",
+        "titulo": "Sem «é» no presente e prática",
+        "duracaoMin": 30,
+        "blocos": "@partes"
+      }
+    ],
+    "notasParaOAluno": "Você já lê e fala as primeiras palavras em russo, ouve onde cai o acento e responde a «Кто это?». Próxima aula: cumprimentos e como dizer o seu nome."
+  }
+}

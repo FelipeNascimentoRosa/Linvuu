@@ -123,7 +123,9 @@ export function Exercicios({ itens, idioma, ponto, autoavaliar = false, aoFinali
   const [escolha, setEscolha] = useState<string | null>(null);
   const [ordem, setOrdem] = useState<number[]>([]);
   const [texto, setTexto] = useState('');
-  const [res, setRes] = useState<'ok' | 'erro' | 'livre' | null>(null);
+  const [res, setRes] = useState<'ok' | 'erro' | 'livre' | 'dica' | null>(null);
+  const [segunda, setSegunda] = useState(false); // 2ª tentativa depois da dica: a 1ª é a que vale para o placar e para a revisão
+  const enunciadoRef = useRef<HTMLParagraphElement>(null);
   const [acertos, setAcertos] = useState<Record<number, boolean>>({});
   const [fim, setFim] = useState(false);
   const navTeclado = useRef(false); // true depois de um Tab: o Enter passa a agir no botão em foco
@@ -134,11 +136,19 @@ export function Exercicios({ itens, idioma, ponto, autoavaliar = false, aoFinali
   const verificar = () => {
     if (ex.tipo === 'producao' || ex.tipo === 'repeat') { setRes('livre'); return; }
     const ok = corrigirResposta(ex, { escolha, ordem, texto });
-    setAcertos((a) => ({ ...a, [i]: ok }));
-    registrar({ t: 'ex', idioma, ex: ex.id, tp: ex.tipo, ok: ok ? 1 : 0 });
-    setRes(ok ? 'ok' : 'erro');
-    errosSeguidos.current = ok ? 0 : errosSeguidos.current + 1;
-    if (!ok) somErro(errosSeguidos.current);
+    if (!segunda) {
+      setAcertos((a) => ({ ...a, [i]: ok }));
+      registrar({ t: 'ex', idioma, ex: ex.id, tp: ex.tipo, ok: ok ? 1 : 0 });
+      errosSeguidos.current = ok ? 0 : errosSeguidos.current + 1;
+      if (!ok) somErro(errosSeguidos.current);
+    }
+    // 1ª camada do retorno: com `dica`, o erro mostra só a pista e deixa tentar de novo; a explicação vem depois
+    setRes(!ok && !segunda && ex.dica ? 'dica' : ok ? 'ok' : 'erro');
+  };
+  /** Depois da dica: limpa a resposta e devolve o foco ao enunciado (leitor de tela lê a pergunta de novo). */
+  const tentarDeNovo = () => {
+    setEscolha(null); setOrdem([]); setTexto(''); setRes(null); setSegunda(true);
+    window.setTimeout(() => enunciadoRef.current?.focus(), 0);
   };
   /** Autoavaliação da fala: o aluno se compara à resposta-modelo e diz como foi; alimenta a revisão espaçada. */
   const autoavaliarAgora = (ok: boolean) => {
@@ -147,7 +157,7 @@ export function Exercicios({ itens, idioma, ponto, autoavaliar = false, aoFinali
     avancar(ok);
   };
   const avancar = (autoOk?: boolean) => {
-    setEscolha(null); setOrdem([]); setTexto(''); setRes(null);
+    setEscolha(null); setOrdem([]); setTexto(''); setRes(null); setSegunda(false);
     if (i + 1 >= itens.length) {
       const aula = Number(/^[a-z]{2,3}-(\d{3})-/.exec(itens[0]?.id ?? '')?.[1] ?? 0);
       const final = { ...acertos, ...(typeof autoOk === 'boolean' ? { [i]: autoOk } : {}) };
@@ -159,7 +169,7 @@ export function Exercicios({ itens, idioma, ponto, autoavaliar = false, aoFinali
       setFim(true);
     } else setI(i + 1);
   };
-  const recomecar = () => { errosSeguidos.current = 0; setI(0); setAcertos({}); setFim(false); setEscolha(null); setOrdem([]); setTexto(''); setRes(null); };
+  const recomecar = () => { errosSeguidos.current = 0; setI(0); setAcertos({}); setFim(false); setEscolha(null); setOrdem([]); setTexto(''); setRes(null); setSegunda(false); };
 
   const comOpcoes = ex.opcoes && ex.gabarito !== undefined && ex.tipo !== 'sentence-ordering';
   const pode = ex.tipo === 'producao' || ex.tipo === 'repeat' ? true : ex.tipo === 'sentence-ordering' ? ordem.length > 0 : comOpcoes ? escolha !== null : texto.trim() !== '';
@@ -176,7 +186,7 @@ export function Exercicios({ itens, idioma, ponto, autoavaliar = false, aoFinali
         if (tag === 'TEXTAREA' || tag === 'SELECT') return;
         if ((tag === 'BUTTON' || tag === 'A') && navTeclado.current) return; // navegando com Tab: o botão em foco faz a sua própria ação
         e.preventDefault();
-        if (res === null) { if (pode) verificar(); } else if (!(autoavaliar && res === 'livre')) avancar();
+        if (res === null) { if (pode) verificar(); } else if (res === 'dica') tentarDeNovo(); else if (!(autoavaliar && res === 'livre')) avancar();
         return;
       }
       if ((e.key === 'r' || e.key === 'R') && ex.audio) {
@@ -215,16 +225,16 @@ export function Exercicios({ itens, idioma, ponto, autoavaliar = false, aoFinali
           <span className="ex-n">{T.exercicio(i + 1, itens.length)}</span>
           {Object.keys(acertos).length > 0 && <span className="ex-placar">✓ {Object.values(acertos).filter(Boolean).length}</span>}
         </div>
-        <div className="ex-barra" role="progressbar" aria-label={T.exercicio(i + 1, itens.length)} aria-valuemin={0} aria-valuemax={itens.length} aria-valuenow={i + (res ? 1 : 0)}>
-          <span style={{ width: `${(100 * (i + (res ? 1 : 0))) / itens.length}%` }} />
+        <div className="ex-barra" role="progressbar" aria-label={T.exercicio(i + 1, itens.length)} aria-valuemin={0} aria-valuemax={itens.length} aria-valuenow={i + (res && res !== 'dica' ? 1 : 0)}>
+          <span style={{ width: `${(100 * (i + (res && res !== 'dica' ? 1 : 0))) / itens.length}%` }} />
         </div>
       </div>
-      <p id="ex-enunciado" className="ex-enunciado">{ex.enunciado}</p>
+      <p id="ex-enunciado" className="ex-enunciado" ref={enunciadoRef} tabIndex={-1}>{ex.enunciado}</p>
       {ex.audio && <div className="ex-audio"><Audio texto={ex.audio} idioma={idioma} /> <span>{T.tocarOuvir} · <kbd>R</kbd></span></div>}
       {comOpcoes && (
         <div className="ex-opcoes" role="radiogroup" aria-label={T.opcoes}>
           {ex.opcoes!.map((o) => (
-            <button key={o} type="button" role="radio" aria-checked={escolha === o} disabled={res !== null} className={`ex-op ${escolha === o ? 'on' : ''} ${res && o === ex.gabarito ? 'certa' : ''} ${res === 'erro' && escolha === o ? 'errada' : ''}`} onClick={() => setEscolha(o)} lang={idioma === 'br' ? 'pt-BR' : idioma}>{o}</button>
+            <button key={o} type="button" role="radio" aria-checked={escolha === o} disabled={res !== null} className={`ex-op ${escolha === o ? 'on' : ''} ${(res === 'ok' || res === 'erro' || res === 'livre') && o === ex.gabarito ? 'certa' : ''} ${(res === 'erro' || res === 'dica') && escolha === o ? 'errada' : ''}`} onClick={() => setEscolha(o)} lang={idioma === 'br' ? 'pt-BR' : idioma}>{o}</button>
           ))}
           <small className="ex-dica">{T.teclado(ex.opcoes!.length)}</small>
         </div>
@@ -245,6 +255,11 @@ export function Exercicios({ itens, idioma, ponto, autoavaliar = false, aoFinali
       )}
       <div className="ex-acoes ex-acoes-fixas">
         {res === null ? <button type="button" className="btn btn-primary" disabled={!pode} onClick={verificar}>{ex.tipo === 'producao' ? T.verExemplo : ex.tipo === 'repeat' ? T.mostrarResposta : T.verificar}</button>
+          : res === 'dica'
+            ? <div className="ex-autoavaliar" role="group" aria-label={T.depoisDaDica}>
+                <button type="button" className="btn btn-primary" onClick={tentarDeNovo}>{T.tentarDeNovo}</button>
+                <button type="button" className="btn btn-ghost" onClick={() => setRes('erro')}>{T.verExplicacao}</button>
+              </div>
           : autoavaliar && res === 'livre'
             ? <div className="ex-autoavaliar" role="group" aria-label={T.comoFoi}>
                 <button type="button" className="btn btn-primary" onClick={() => autoavaliarAgora(true)}>{T.acertei}</button>
@@ -255,7 +270,8 @@ export function Exercicios({ itens, idioma, ponto, autoavaliar = false, aoFinali
       {ex.tipo === 'repeat' && <GravadorVoz key={ex.id} idioma={idioma} />}
       {res && (
         <div className="ex-retorno">
-          <div className={`ex-feedback ${res}${ex.tipo === 'repeat' ? ' repita' : ''}`} role="status">
+          <div className={`ex-feedback ${res === 'dica' ? 'livre dica' : res}${ex.tipo === 'repeat' ? ' repita' : ''}`} role="status">
+            {res === 'dica' && <><strong>{T.naoFoiDessaVez}</strong> <span>{T.dicaRotulo} {ex.dica}</span></>}
             {res === 'ok' && <strong>{T.certo}</strong>}
             {res === 'erro' && <strong>{T.errou} <span lang={idioma === 'br' ? 'pt-BR' : idioma}>{ex.gabarito ?? ex.respostaEsperada}</span></strong>}
             {res === 'livre' && ex.tipo === 'repeat' && <><strong lang={idioma === 'br' ? 'pt-BR' : idioma}>{ex.respostaEsperada}</strong>{ex.explicacao && <span> {ex.explicacao}</span>}</>}

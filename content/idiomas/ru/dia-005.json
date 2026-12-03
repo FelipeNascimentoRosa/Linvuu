@@ -223,6 +223,7 @@
             ],
             "gabarito": "брат",
             "explicacao": "«брат» começa com o som b (letra «б») e termina em t. «друг» começa com d.",
+            "dica": "O primeiro som é um b.",
             "id": "ru-002-e01"
           },
           {
@@ -236,6 +237,7 @@
             ],
             "gabarito": "город",
             "explicacao": "Você ouviu duas sílabas: gó-rat. «дом» e «друг» têm uma só.",
+            "dica": "Conte as sílabas que você ouve: aqui são duas.",
             "id": "ru-002-e02"
           },
           {
@@ -249,6 +251,7 @@
             ],
             "gabarito": "друг",
             "explicacao": "Termina com som de k, porque o «г» final soa «к»: druk. «брат» termina em t e «муж» em sh.",
+            "dica": "O último som parece um k: lembre da regra do final.",
             "id": "ru-002-e03"
           },
           {
@@ -262,6 +265,7 @@
             ],
             "gabarito": "музей",
             "explicacao": "Duas sílabas, com o «й» final, um i curto: muzéi. «кино» termina em «о».",
+            "dica": "Duas sílabas e um som de i curto no fim.",
             "id": "ru-002-e04"
           },
           {
@@ -274,6 +278,7 @@
             ],
             "gabarito": "Б",
             "explicacao": "«Б» é o nosso b. O «В» soa v e o «Д» soa d.",
+            "dica": "Pense em «брат»: o som b abre a palavra.",
             "id": "ru-002-e05"
           },
           {
@@ -286,6 +291,7 @@
             ],
             "gabarito": "И",
             "explicacao": "«И» faz o som i de «игра». O «Н» soa n. O «Й» é um i curto, que quase não se ouve sozinho.",
+            "dica": "Pense em «игра»: o som i abre a palavra.",
             "id": "ru-002-e06"
           },
           {
@@ -298,6 +304,7 @@
             ],
             "gabarito": "cidade",
             "explicacao": "г, о, р, о, д: górat, cidade. A casa é «дом» e o irmão é «брат».",
+            "dica": "Leia letra por letra: г-о-р-о-д.",
             "id": "ru-002-e07"
           },
           {
@@ -310,6 +317,7 @@
             ],
             "gabarito": "como «т»: górat",
             "explicacao": "Regra da aula 1: no fim da palavra a sonora «д» vira a surda «т». Escreve-se «город», diz-se górat.",
+            "dica": "Lembre da regra do final: a sonora perde a vibração.",
             "id": "ru-002-e08"
           },
           {
@@ -322,6 +330,7 @@
             ],
             "gabarito": "да",
             "explicacao": "«да» é sim. «нет» é não e «и» é a palavra «e».",
+            "dica": "É a palavra que confirma uma pergunta.",
             "id": "ru-002-e09"
           },
           {
@@ -334,6 +343,7 @@
             ],
             "gabarito": "Да",
             "explicacao": "A segunda parte confirma: «é o irmão». Por isso a resposta é «Да» (sim).",
+            "dica": "A segunda parte confirma o que a pergunta disse.",
             "id": "ru-002-e10"
           },
           {
@@ -346,6 +356,7 @@
             ],
             "gabarito": "Нет",
             "explicacao": "A segunda parte corrige: é um museu, não uma casa. Por isso começa com «Нет» (não).",
+            "dica": "A segunda parte corrige a pergunta.",
             "id": "ru-002-e11"
           },
           {
@@ -358,6 +369,7 @@
             ],
             "gabarito": "жена",
             "explicacao": "A palavra para esposa é «жена». «город» é cidade e «друг» é amigo.",
+            "dica": "Procure, na lista de hoje, a palavra para «esposa».",
             "id": "ru-002-e12"
           },
           {
@@ -370,6 +382,7 @@
             ],
             "gabarito": "Да, это город.",
             "explicacao": "A resposta começa com «Да». Depois vem o padrão que você já conhece: «это» e a coisa, sem verbo.",
+            "dica": "Comece com a palavra que confirma, depois «это» e a coisa.",
             "id": "ru-002-e13"
           },
           {
@@ -378,6 +391,7 @@
             "audio": "город",
             "respostaEsperada": "город",
             "explicacao": "Escreva g, o, r, o, d. O «д» final se escreve «д», embora soe «т».",
+            "dica": "Cinco letras. O último som parece t, mas a letra é a sonora.",
             "id": "ru-002-e14"
           },
           {
@@ -386,6 +400,7 @@
             "audio": "друг",
             "respostaEsperada": "друг",
             "explicacao": "Escreva d, r, u, g. O «г» final se escreve «г», embora soe «к».",
+            "dica": "Quatro letras. O último som parece k, mas a letra é a sonora.",
             "id": "ru-002-e15"
           },
           {
@@ -393,6 +408,62 @@
             "enunciado": "Leia em voz alta e escreva em português: «муж, жена, брат, друг».",
             "respostaEsperada": "Marido, esposa, irmão, amigo",
             "id": "ru-002-e16"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva em cirílico.",
+            "audio": "брат",
+            "respostaEsperada": "брат",
+            "explicacao": "Escreve-se б-р-а-т: «брат».",
+            "dica": "O primeiro som é b e o último é t.",
+            "id": "ru-002-p01"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva em cirílico.",
+            "audio": "жена",
+            "respostaEsperada": "жена",
+            "explicacao": "Escreve-se ж-е-н-а: «жена» (esposa).",
+            "dica": "Duas sílabas. O primeiro som é o «j» de «já».",
+            "id": "ru-002-p02"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva em cirílico.",
+            "audio": "музей",
+            "respostaEsperada": "музей",
+            "explicacao": "Escreve-se м-у-з-е-й: «музей». O «й» fecha a palavra com um i curto.",
+            "dica": "O último som é um i curto, escrito com uma letra que você viu hoje.",
+            "id": "ru-002-p03"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Escreva em russo: «Não, isto não é uma casa.»",
+            "respostaEsperada": "Нет, это не дом.",
+            "explicacao": "«Нет» responde, «это» aponta, «не» nega e «дом» é a casa. Não há verbo.",
+            "dica": "Quatro palavras: a resposta curta, «это», a negação e a coisa.",
+            "id": "ru-002-p04"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Ordene: «Sim, é um museu.»",
+            "opcoes": [
+              "музей",
+              "Да",
+              "это"
+            ],
+            "gabarito": "Да, это музей.",
+            "explicacao": "A resposta começa com «Да»; depois vem «это» e a coisa, sem verbo.",
+            "dica": "Comece pela resposta curta e depois use o padrão «это» e a coisa.",
+            "id": "ru-002-p05"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça «музей» e repita com a força no «зей». Depois mostre a resposta.",
+            "audio": "музей",
+            "respostaEsperada": "музе́й",
+            "explicacao": "Museu. A força cai no «зей».",
+            "id": "ru-002-p06"
           }
         ]
       },

@@ -1,0 +1,71 @@
+{
+  "sessaoIdx": 2,
+  "parte": "7.2",
+  "nome": "teoria-e-pratica",
+  "blocos": [
+    {
+      "tipo": "gramatica",
+      "min": 5,
+      "titulo": "Como dizer o seu nome: «Меня зовут…»",
+      "explicacao": "PASSO 1: Para dizer o seu nome, o russo diz, literalmente, «a mim chamam…». A frase pronta é «Меня зовут Лена» (miniá zavút liéna): «меня» é «a mim», «зовут» é «chamam». No lugar de «Лена», você põe o seu nome. PASSO 2: Para perguntar ao amigo, diga «Как тебя зовут?» (kak tibiá zavút). Para perguntar a alguém que merece respeito, diga «Как вас зовут?» (kak vas zavút). PASSO 3: Repare: não há palavra para «me», «é» nem «meu». A frase é curta e o nome fica por último, do jeito que ele é. PASSO 4: Depois do nome, a resposta educada é «Очень приятно» (ótchin priátna), «muito prazer». A outra pessoa responde «Мне тоже» (mnie tózhe), «para mim também». PASSO 5: Por enquanto, aprenda «меня», «тебя» e «вас» como blocos prontos. Na aula 14 você vê de onde vêm essas formas.",
+      "comparacao": "em português você diz «eu me chamo» ou «meu nome é». Em russo ninguém diz «eu» nem «meu»: a frase usa «a mim chamam», e o nome vem no fim.",
+      "exemplos": [
+        {
+          "ru": "Меня зовут Антон.",
+          "pt": "Eu me chamo Antón."
+        },
+        {
+          "ru": "Как тебя зовут?",
+          "pt": "Como você se chama? Para um amigo."
+        },
+        {
+          "ru": "Как вас зовут?",
+          "pt": "Como o senhor se chama? Formal."
+        },
+        {
+          "ru": "Очень приятно.",
+          "pt": "Muito prazer."
+        },
+        {
+          "ru": "Мне тоже.",
+          "pt": "Para mim também."
+        }
+      ],
+      "tabela": [
+        {
+          "situação": "Com um amigo",
+          "pergunta": "Как тебя зовут?",
+          "resposta": "Меня зовут Антон."
+        },
+        {
+          "situação": "Com o chefe ou um desconhecido",
+          "pergunta": "Как вас зовут?",
+          "resposta": "Меня зовут Ирина Петровна."
+        },
+        {
+          "situação": "Depois de se apresentar",
+          "pergunta": "Очень приятно.",
+          "resposta": "Мне тоже."
+        }
+      ],
+      "erros": [
+        {
+          "errado": "Я зовут Антон",
+          "certo": "Меня зовут Антон",
+          "motivo": "A frase não começa com «я». O russo diz «меня зовут», «a mim chamam»."
+        },
+        {
+          "errado": "Как ты зовут?",
+          "certo": "Как тебя зовут?",
+          "motivo": "A pergunta usa «тебя», e não «ты». É uma forma pronta."
+        },
+        {
+          "errado": "Как тебя зовут? (a uma professora)",
+          "certo": "Как вас зовут?",
+          "motivo": "A uma professora, a um chefe ou a um desconhecido, use «вас»."
+        }
+      ],
+      "tag": "Pronomes"
+    }
+  ]
+}

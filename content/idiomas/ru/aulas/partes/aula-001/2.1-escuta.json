@@ -1,0 +1,148 @@
+{
+  "sessaoIdx": 1,
+  "parte": "2.1",
+  "nome": "escuta",
+  "blocos": [
+    {
+      "tipo": "intro",
+      "min": 2,
+      "texto": "Hoje chegam as sete letras mais traiçoeiras, as falsas amigas. Elas parecem letras do nosso alfabeto, mas têm outro som. O «В» parece um B, mas soa V. O «Н» parece um H, mas soa N. O «Р» parece um P, mas soa R. O «С» parece um C, mas soa S. O «У» parece um Y, mas soa U. O «Х» parece um X, mas é um «r» forte, de garganta. E o «Е» soa «iê». Regra de ouro: se a letra parece latina, desconfie e escute."
+    },
+    {
+      "tipo": "alfabeto",
+      "min": 4,
+      "grupos": [
+        {
+          "nome": "Grupo 2 — Falsas amigas",
+          "letras": [
+            {
+              "maiuscula": "В",
+              "minuscula": "в",
+              "som": "como em «vaca»",
+              "ipa": "[v]",
+              "exemplo": "вот",
+              "exemploPt": "eis aqui"
+            },
+            {
+              "maiuscula": "Е",
+              "minuscula": "е",
+              "som": "como «iê» de «iê-iê-iê»",
+              "ipa": "[je]",
+              "exemplo": "нет",
+              "exemploPt": "não"
+            },
+            {
+              "maiuscula": "Н",
+              "minuscula": "н",
+              "som": "como em «navio»",
+              "ipa": "[n]",
+              "exemplo": "он",
+              "exemploPt": "ele"
+            },
+            {
+              "maiuscula": "Р",
+              "minuscula": "р",
+              "som": "como o «r» de «caro», batido com a ponta da língua",
+              "ipa": "[r]",
+              "exemplo": "сор",
+              "exemploPt": "lixo"
+            },
+            {
+              "maiuscula": "С",
+              "minuscula": "с",
+              "som": "como em «sapo»",
+              "ipa": "[s]",
+              "exemplo": "сок",
+              "exemploPt": "suco"
+            },
+            {
+              "maiuscula": "У",
+              "minuscula": "у",
+              "som": "como o «u» de «lua»",
+              "ipa": "[u]",
+              "exemplo": "утка",
+              "exemploPt": "pato"
+            },
+            {
+              "maiuscula": "Х",
+              "minuscula": "х",
+              "som": "como o «rr» de «rato» no sotaque carioca",
+              "ipa": "[x]",
+              "exemplo": "хор",
+              "exemploPt": "coro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 2,
+      "itens": [
+        {
+          "ru": "вот",
+          "translit": "vot",
+          "pt": "eis aqui",
+          "en": "here is",
+          "audio": "вот"
+        },
+        {
+          "ru": "нет",
+          "translit": "niet",
+          "pt": "não (resposta)",
+          "en": "no",
+          "audio": "нет"
+        },
+        {
+          "ru": "не",
+          "translit": "nie",
+          "pt": "não (antes de uma palavra)",
+          "en": "not",
+          "audio": "не"
+        },
+        {
+          "ru": "а",
+          "translit": "a",
+          "pt": "e, mas",
+          "en": "and, but",
+          "audio": "а"
+        },
+        {
+          "ru": "там",
+          "translit": "tam",
+          "pt": "lá",
+          "en": "there",
+          "audio": "там"
+        },
+        {
+          "ru": "тут",
+          "translit": "tut",
+          "pt": "aqui",
+          "en": "here",
+          "audio": "тут"
+        },
+        {
+          "ru": "сок",
+          "translit": "sok",
+          "pt": "suco",
+          "en": "juice",
+          "audio": "сок"
+        },
+        {
+          "ru": "сор",
+          "translit": "sor",
+          "pt": "lixo",
+          "en": "trash",
+          "audio": "сор"
+        },
+        {
+          "ru": "хор",
+          "translit": "khor",
+          "pt": "coro",
+          "en": "choir",
+          "audio": "хор"
+        }
+      ]
+    }
+  ]
+}

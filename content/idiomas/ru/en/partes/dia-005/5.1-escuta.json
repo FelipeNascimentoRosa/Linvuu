@@ -1,0 +1,196 @@
+{
+  "sessaoIdx": 0,
+  "parte": "5.1",
+  "nome": "escuta",
+  "blocos": [
+    {
+      "tipo": "intro",
+      "min": 2,
+      "texto": "Yesterday you read the first 12 letters. Today seven letters arrive that are new in shape but have sounds you already know: «б» (b), «г» (g), «д» (d), «ж» (zh), «з» (z), «и» (ee) and «й» (a short ee). Listen to each sound before you look at the letter. By the end of the session you can read words like «брат» (braht), «город» (GOH-raht) and «друг» (drook)."
+    },
+    {
+      "tipo": "alfabeto",
+      "min": 5,
+      "grupos": [
+        {
+          "nome": "Group 3a — New shapes, familiar sounds",
+          "letras": [
+            {
+              "maiuscula": "Б",
+              "minuscula": "б",
+              "som": "like the «b» in «boy»",
+              "ipa": "[b]",
+              "exemplo": "брат",
+              "exemploPt": "brother"
+            },
+            {
+              "maiuscula": "Г",
+              "minuscula": "г",
+              "som": "like the «g» in «go», always hard",
+              "ipa": "[g]",
+              "exemplo": "город",
+              "exemploPt": "city"
+            },
+            {
+              "maiuscula": "Д",
+              "minuscula": "д",
+              "som": "like the «d» in «dog»",
+              "ipa": "[d]",
+              "exemplo": "дом",
+              "exemploPt": "house"
+            },
+            {
+              "maiuscula": "Ж",
+              "minuscula": "ж",
+              "som": "like the «s» in «measure» (zh)",
+              "ipa": "[ʒ]",
+              "exemplo": "жена",
+              "exemploPt": "wife"
+            },
+            {
+              "maiuscula": "З",
+              "minuscula": "з",
+              "som": "like the «z» in «zebra»",
+              "ipa": "[z]",
+              "exemplo": "зонт",
+              "exemploPt": "umbrella"
+            },
+            {
+              "maiuscula": "И",
+              "minuscula": "и",
+              "som": "like the «ee» in «see»",
+              "ipa": "[i]",
+              "exemplo": "игра",
+              "exemploPt": "game"
+            },
+            {
+              "maiuscula": "Й",
+              "minuscula": "й",
+              "som": "a short, weak «ee», like the «y» at the end of «boy»",
+              "ipa": "[j]",
+              "exemplo": "музей",
+              "exemploPt": "museum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 6,
+      "itens": [
+        {
+          "ru": "да",
+          "translit": "dah",
+          "pt": "yes",
+          "en": "yes",
+          "audio": "да"
+        },
+        {
+          "ru": "и",
+          "translit": "ee",
+          "pt": "and",
+          "en": "and",
+          "audio": "и"
+        },
+        {
+          "ru": "брат",
+          "translit": "braht",
+          "pt": "brother",
+          "en": "brother",
+          "audio": "брат"
+        },
+        {
+          "ru": "город",
+          "translit": "GOH-raht",
+          "pt": "city",
+          "en": "city",
+          "audio": "город"
+        },
+        {
+          "ru": "дом",
+          "translit": "dohm",
+          "pt": "house",
+          "en": "house",
+          "audio": "дом"
+        },
+        {
+          "ru": "друг",
+          "translit": "drook",
+          "pt": "friend",
+          "en": "friend",
+          "audio": "друг"
+        },
+        {
+          "ru": "муж",
+          "translit": "moosh",
+          "pt": "husband",
+          "en": "husband",
+          "audio": "муж"
+        },
+        {
+          "ru": "жена",
+          "translit": "zhee-NAH",
+          "pt": "wife",
+          "en": "wife",
+          "audio": "жена"
+        },
+        {
+          "ru": "игра",
+          "translit": "ee-GRAH",
+          "pt": "game",
+          "en": "game",
+          "audio": "игра"
+        },
+        {
+          "ru": "музей",
+          "translit": "moo-ZEY",
+          "pt": "museum",
+          "en": "museum",
+          "audio": "музей"
+        },
+        {
+          "ru": "кино",
+          "translit": "kee-NOH",
+          "pt": "cinema",
+          "en": "cinema",
+          "audio": "кино"
+        },
+        {
+          "ru": "студент",
+          "translit": "stoo-DYENT",
+          "pt": "student (male)",
+          "en": "student (m)",
+          "audio": "студент"
+        },
+        {
+          "ru": "студентка",
+          "translit": "stoo-DYENT-kah",
+          "pt": "student (female)",
+          "en": "student (f)",
+          "audio": "студентка"
+        },
+        {
+          "ru": "имя",
+          "translit": "EE-mya",
+          "pt": "name (first name)",
+          "en": "first name",
+          "audio": "имя",
+          "ainda": [
+            "Я"
+          ]
+        },
+        {
+          "ru": "жизнь",
+          "translit": "zheezn",
+          "pt": "life",
+          "en": "life",
+          "audio": "жизнь",
+          "ainda": [
+            "Ь"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -106,7 +106,7 @@
           {
             "ru": "и",
             "translit": "ee",
-            "pt": "e",
+            "pt": "and",
             "en": "and",
             "audio": "и"
           },
@@ -224,6 +224,7 @@
             ],
             "gabarito": "брат",
             "explicacao": "«брат» starts with the b sound (letter «б») and ends in t. «друг» starts with d.",
+            "dica": "The first sound is a b.",
             "id": "ru-002-e01"
           },
           {
@@ -237,6 +238,7 @@
             ],
             "gabarito": "город",
             "explicacao": "You heard two syllables: GOH-raht. «дом» and «друг» have only one.",
+            "dica": "Count the syllables you hear: there are two.",
             "id": "ru-002-e02"
           },
           {
@@ -250,6 +252,7 @@
             ],
             "gabarito": "друг",
             "explicacao": "It ends with a k sound, because the final «г» sounds like «к»: drook. «брат» ends in t and «муж» in sh.",
+            "dica": "The last sound seems like a k: remember the end-of-word rule.",
             "id": "ru-002-e03"
           },
           {
@@ -263,6 +266,7 @@
             ],
             "gabarito": "музей",
             "explicacao": "Two syllables, with the final «й», a short ee: moo-ZEY. «кино» ends in «о».",
+            "dica": "Two syllables and a short ee at the end.",
             "id": "ru-002-e04"
           },
           {
@@ -275,6 +279,7 @@
             ],
             "gabarito": "Б",
             "explicacao": "«Б» is our b. «В» sounds like v and «Д» sounds like d.",
+            "dica": "Think of «брат»: the b sound opens the word.",
             "id": "ru-002-e05"
           },
           {
@@ -287,6 +292,7 @@
             ],
             "gabarito": "И",
             "explicacao": "«И» makes the ee sound of «игра». «Н» sounds like n. «Й» is a short ee, which is barely heard on its own.",
+            "dica": "Think of «игра»: the ee sound opens the word.",
             "id": "ru-002-e06"
           },
           {
@@ -299,6 +305,7 @@
             ],
             "gabarito": "city",
             "explicacao": "г, о, р, о, д: GOH-raht, city. House is «дом» and brother is «брат».",
+            "dica": "Read letter by letter: г-о-р-о-д.",
             "id": "ru-002-e07"
           },
           {
@@ -311,6 +318,7 @@
             ],
             "gabarito": "like «т»: GOH-raht",
             "explicacao": "Rule from lesson 1: at the end of a word the voiced «д» becomes the voiceless «т». It is written «город», and said GOH-raht.",
+            "dica": "Remember the end-of-word rule: a voiced consonant loses its vibration.",
             "id": "ru-002-e08"
           },
           {
@@ -323,6 +331,7 @@
             ],
             "gabarito": "да",
             "explicacao": "«да» is yes. «нет» is no and «и» is the word «and».",
+            "dica": "It is the word that confirms a question.",
             "id": "ru-002-e09"
           },
           {
@@ -335,6 +344,7 @@
             ],
             "gabarito": "Да",
             "explicacao": "The second part confirms: «it is the brother». That is why the answer is «Да» (yes).",
+            "dica": "The second part confirms what the question said.",
             "id": "ru-002-e10"
           },
           {
@@ -347,6 +357,7 @@
             ],
             "gabarito": "Нет",
             "explicacao": "The second part corrects: it is a museum, not a house. That is why it starts with «Нет» (no).",
+            "dica": "The second part corrects the question.",
             "id": "ru-002-e11"
           },
           {
@@ -359,6 +370,7 @@
             ],
             "gabarito": "жена",
             "explicacao": "The word for wife is «жена». «город» is city and «друг» is friend.",
+            "dica": "Look in today’s list for the word for «wife».",
             "id": "ru-002-e12"
           },
           {
@@ -371,6 +383,7 @@
             ],
             "gabarito": "Да, это город.",
             "explicacao": "The answer starts with «Да». Then comes the pattern you already know: «это» and the thing, with no verb.",
+            "dica": "Start with the word that confirms, then «это» and the thing.",
             "id": "ru-002-e13"
           },
           {
@@ -379,6 +392,7 @@
             "audio": "город",
             "respostaEsperada": "город",
             "explicacao": "Write g, o, r, o, d. The final «д» is written «д», although it sounds like «т».",
+            "dica": "Five letters. The last sound seems like t, but the letter is the voiced one.",
             "id": "ru-002-e14"
           },
           {
@@ -387,6 +401,7 @@
             "audio": "друг",
             "respostaEsperada": "друг",
             "explicacao": "Write d, r, u, g. The final «г» is written «г», although it sounds like «к».",
+            "dica": "Four letters. The last sound seems like k, but the letter is the voiced one.",
             "id": "ru-002-e15"
           },
           {
@@ -394,6 +409,62 @@
             "enunciado": "Read aloud and write in English: «муж, жена, брат, друг».",
             "respostaEsperada": "Husband, wife, brother, friend",
             "id": "ru-002-e16"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write in Cyrillic.",
+            "audio": "брат",
+            "respostaEsperada": "брат",
+            "explicacao": "It is spelled б-р-а-т: «брат».",
+            "dica": "The first sound is b and the last is t.",
+            "id": "ru-002-p01"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write in Cyrillic.",
+            "audio": "жена",
+            "respostaEsperada": "жена",
+            "explicacao": "It is spelled ж-е-н-а: «жена» (wife).",
+            "dica": "Two syllables. The first sound is like the «s» of «measure».",
+            "id": "ru-002-p02"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Listen and write in Cyrillic.",
+            "audio": "музей",
+            "respostaEsperada": "музей",
+            "explicacao": "It is spelled м-у-з-е-й: «музей». The «й» closes the word with a short ee.",
+            "dica": "The last sound is a short ee, written with a letter you met today.",
+            "id": "ru-002-p03"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Write in Russian: «No, this is not a house.»",
+            "respostaEsperada": "Нет, это не дом.",
+            "explicacao": "«Нет» answers, «это» points, «не» negates and «дом» is the house. There is no verb.",
+            "dica": "Four words: the short answer, «это», the negation and the thing.",
+            "id": "ru-002-p04"
+          },
+          {
+            "tipo": "sentence-ordering",
+            "enunciado": "Put in order: «Yes, it is a museum.»",
+            "opcoes": [
+              "музей",
+              "Да",
+              "это"
+            ],
+            "gabarito": "Да, это музей.",
+            "explicacao": "The answer starts with «Да»; then comes «это» and the thing, with no verb.",
+            "dica": "Start with the short answer, then use the pattern «это» plus the thing.",
+            "id": "ru-002-p05"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Listen to «музей» and repeat it with the stress on «зей». Then show the answer.",
+            "audio": "музей",
+            "respostaEsperada": "музе́й",
+            "explicacao": "Museum. The stress is on «зей».",
+            "id": "ru-002-p06"
           }
         ]
       },

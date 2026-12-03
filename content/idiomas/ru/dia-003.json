@@ -127,6 +127,20 @@
             "pt": "sabor, gosto",
             "en": "taste",
             "audio": "вкус"
+          },
+          {
+            "ru": "сестра",
+            "translit": "sistrá",
+            "pt": "irmã",
+            "en": "sister",
+            "audio": "сестра"
+          },
+          {
+            "ru": "Антон",
+            "translit": "antón",
+            "pt": "Antón (nome de homem)",
+            "en": "Anton (man's name)",
+            "audio": "Антон"
           }
         ]
       },
@@ -273,6 +287,7 @@
             ],
             "gabarito": "Кто это?",
             "explicacao": "A frase começa com «Кто» (quem). «Как дела?» começa com «как» e «Это мама» não é pergunta.",
+            "dica": "A frase começa com a palavra de pergunta «quem».",
             "id": "ru-001-e28"
           },
           {
@@ -286,6 +301,7 @@
             ],
             "gabarito": "Это сестра.",
             "explicacao": "A última palavra é «сестра» (sistrá), com o «с» do início e o «р» no meio.",
+            "dica": "As três frases começam igual: compare só a última palavra.",
             "id": "ru-001-e29"
           },
           {
@@ -299,6 +315,7 @@
             ],
             "gabarito": "Вот сок.",
             "explicacao": "A última palavra tem uma sílaba só e termina em k: «сок».",
+            "dica": "Ouça a última palavra: ela tem uma sílaba só.",
             "id": "ru-001-e30"
           },
           {
@@ -311,6 +328,8 @@
             ],
             "gabarito": "na última sílaba, «на»",
             "explicacao": "Lê-se aná, com força no «ná». Por isso o «о» da primeira sílaba, sem acento, soa «а».",
+            "passo": 2,
+            "dica": "Diga devagar, aná. Qual sílaba é mais forte?",
             "id": "ru-001-e31"
           },
           {
@@ -323,6 +342,8 @@
             ],
             "gabarito": "mitró",
             "explicacao": "O «е» sem acento soa quase «и» e a força cai no «ро»: mitró.",
+            "passo": 4,
+            "dica": "A força cai na última sílaba. As vogais antes dela ficam fracas.",
             "id": "ru-001-e32"
           },
           {
@@ -335,6 +356,8 @@
             ],
             "gabarito": "maskvá",
             "explicacao": "O «о» sem acento soa «а» e a força cai no «ква»: maskvá.",
+            "passo": 2,
+            "dica": "O primeiro «о» está longe da força.",
             "id": "ru-001-e33"
           },
           {
@@ -347,6 +370,8 @@
             ],
             "gabarito": "como «f»",
             "explicacao": "No fim da palavra, a sonora «в» perde a vibração e vira a surda «ф»: ramánaf.",
+            "passo": 8,
+            "dica": "Lembre da regra do final: a sonora perde a vibração.",
             "id": "ru-001-e34"
           },
           {
@@ -359,6 +384,7 @@
             ],
             "gabarito": "сестра",
             "explicacao": "A pergunta «Кто это?» pede uma pessoa. «сестра» é uma pessoa; «как» e «нет» não respondem a «quem».",
+            "dica": "A pergunta pede uma pessoa. Qual opção é uma pessoa?",
             "id": "ru-001-e35"
           },
           {
@@ -371,6 +397,7 @@
             ],
             "gabarito": "Как",
             "explicacao": "«Как дела?» é a pergunta fixa para «como vai?». Com «Кто» a frase quereria dizer «quem vai».",
+            "dica": "É a pergunta fixa para saber se a pessoa está bem.",
             "id": "ru-001-e36"
           },
           {
@@ -383,6 +410,7 @@
             ],
             "gabarito": "Это",
             "explicacao": "Para apresentar alguém, diz-se «Это» e o nome, sem verbo no meio.",
+            "dica": "Para apresentar alguém, que palavra vem antes do nome?",
             "id": "ru-001-e37"
           },
           {
@@ -391,6 +419,7 @@
             "audio": "Это Антон.",
             "respostaEsperada": "Это Антон.",
             "explicacao": "Quatro letras em «Это» e depois o nome. O nome é lido como se escreve, com o «о» tônico: antón.",
+            "dica": "Uma palavra curta de quatro letras e depois um nome, lido como se escreve.",
             "id": "ru-001-e38"
           },
           {
@@ -402,7 +431,199 @@
             ],
             "gabarito": "Вот ресторан.",
             "explicacao": "Para mostrar algo, diz-se «Вот» primeiro e depois a coisa. Não há «está» em russo.",
+            "dica": "Mostre primeiro com «Вот» e depois diga a coisa.",
             "id": "ru-001-e39"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como soa uma vogal russa sem acento?",
+            "opcoes": [
+              "fraca e curta, e pode mudar de som",
+              "igual à vogal com acento",
+              "mais longa do que a tônica"
+            ],
+            "gabarito": "fraca e curta, e pode mudar de som",
+            "explicacao": "A vogal sem acento fica fraca e curta, e às vezes muda de som. Isso se chama redução.",
+            "passo": 1,
+            "dica": "A vogal com a força é clara e longa. E a que está longe da força?",
+            "id": "ru-001-t01"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça «она» e repita deixando a primeira vogal fraca e curta. Depois mostre a resposta.",
+            "audio": "она",
+            "respostaEsperada": "она́",
+            "explicacao": "Ela. A vogal inicial, sem força, fica fraca e curta.",
+            "passo": 1,
+            "id": "ru-001-t02"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça «Москва» e repita dizendo maskvá, e não móskva. Depois mostre a resposta.",
+            "audio": "Москва",
+            "respostaEsperada": "Москва́",
+            "explicacao": "Moscou: lê-se maskvá, com a força no «ква».",
+            "passo": 2,
+            "id": "ru-001-t03"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Ouça «кот». O «о» tem a força: como ele soa?",
+            "audio": "кот",
+            "opcoes": [
+              "como «о»",
+              "como «а»"
+            ],
+            "gabarito": "como «о»",
+            "explicacao": "O «о» com acento continua «о»: kot. O «о» vira «а» só quando não tem a força.",
+            "passo": 3,
+            "dica": "Com o acento, a vogal é clara. Ela só muda quando perde a força.",
+            "id": "ru-001-t04"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça «метро» e repita com a força no «ро»: mitró. Depois mostre a resposta.",
+            "audio": "метро",
+            "respostaEsperada": "метро́",
+            "explicacao": "Metrô: lê-se mitró, e o «о» final, com a força, continua «о».",
+            "passo": 3,
+            "id": "ru-001-t05"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva em cirílico.",
+            "audio": "сестра",
+            "respostaEsperada": "сестра",
+            "explicacao": "Escreve-se «сестра» e diz-se sistrá. O «е» sem força soa quase «и», mas se escreve «е».",
+            "passo": 4,
+            "dica": "Você ouve «si» no começo, mas escreve a vogal «е».",
+            "id": "ru-001-t06"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Quando a transliteração difere da escrita, em que você confia?",
+            "opcoes": [
+              "na transliteração e no áudio",
+              "na escrita russa",
+              "em nenhum dos dois"
+            ],
+            "gabarito": "na transliteração e no áudio",
+            "explicacao": "A transliteração ao lado de cada palavra já mostra a pronúncia real. Quando ela difere da escrita, confie nela e no áudio.",
+            "passo": 5,
+            "dica": "A transliteração do curso mostra como a palavra soa de verdade.",
+            "id": "ru-001-t07"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça «ресторан» e repita como no áudio, ristarán. Depois mostre a resposta.",
+            "audio": "ресторан",
+            "respostaEsperada": "рестора́н",
+            "explicacao": "Restaurante: lê-se ristarán.",
+            "passo": 5,
+            "id": "ru-001-t08"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Com a mão no pescoço, qual destas consoantes faz a garganta vibrar?",
+            "opcoes": [
+              "«в» (v)",
+              "«ф» (f)",
+              "as duas igualmente"
+            ],
+            "gabarito": "«в» (v)",
+            "explicacao": "A sonora vibra: o «в» (v). Sua parceira surda, o «ф» (f), não vibra.",
+            "passo": 6,
+            "dica": "Diga «vê» e depois «fê» com a mão no pescoço.",
+            "id": "ru-001-t09"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Com a mão no pescoço, diga «vê» e depois «fê». Escreva em português o que você sentiu em cada um.",
+            "respostaEsperada": "No «v» a garganta vibra; no «f» não vibra.",
+            "explicacao": "",
+            "passo": 6,
+            "id": "ru-001-t10"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Qual destes pares junta uma consoante sonora e a sua parceira surda?",
+            "opcoes": [
+              "«д» e «т»",
+              "«к» e «т»",
+              "«а» e «о»"
+            ],
+            "gabarito": "«д» e «т»",
+            "explicacao": "«д» (sonora) e «т» (surda) formam um par. «к» e «т» são as duas surdas; «а» e «о» são vogais.",
+            "passo": 7,
+            "dica": "Os pares são в/ф, б/п, д/т, г/к, з/с e ж/ш.",
+            "id": "ru-001-t11"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Complete o par: a sonora «з» e a surda «___».",
+            "respostaEsperada": "с",
+            "explicacao": "O par de «з» é «с»: sonora e surda.",
+            "passo": 7,
+            "dica": "Procure «з» na lista de pares: в/ф, б/п, д/т, г/к, з/с, ж/ш.",
+            "id": "ru-001-t12"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva em cirílico.",
+            "audio": "Романов",
+            "respostaEsperada": "Романов",
+            "explicacao": "Diz-se ramánaf, mas se escreve «Романов», com «в»: a escrita não muda.",
+            "passo": 8,
+            "dica": "Você ouve um f no fim, mas a escrita mantém a sonora.",
+            "id": "ru-001-t13"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como soa o «в» no começo de «вкус»?",
+            "opcoes": [
+              "como «f»",
+              "como «v»",
+              "não se ouve"
+            ],
+            "gabarito": "como «f»",
+            "explicacao": "Antes de uma surda, a sonora também vira surda: fkus.",
+            "passo": 9,
+            "dica": "O «в» vem antes de «к», que é uma consoante surda.",
+            "id": "ru-001-t14"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva em cirílico.",
+            "audio": "вкус",
+            "respostaEsperada": "вкус",
+            "explicacao": "Diz-se fkus, mas se escreve «вкус».",
+            "passo": 9,
+            "dica": "Quatro letras. O primeiro som parece f, mas a letra é a sonora.",
+            "id": "ru-001-t15"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como se escreve a palavra que soa «fkus»?",
+            "opcoes": [
+              "вкус",
+              "фкус",
+              "вкуз"
+            ],
+            "gabarito": "вкус",
+            "explicacao": "A escrita não muda, só o som: escreve-se «вкус» e diz-se fkus.",
+            "passo": 10,
+            "dica": "A escrita não acompanha o som: escreve-se a palavra como ela é.",
+            "id": "ru-001-t16"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva em cirílico.",
+            "audio": "Макаров",
+            "respostaEsperada": "Макаров",
+            "explicacao": "Diz-se makáraf, mas se escreve «Макаров».",
+            "passo": 10,
+            "dica": "No final ouve-se f, mas escreve-se a sonora.",
+            "id": "ru-001-t17"
           }
         ]
       },

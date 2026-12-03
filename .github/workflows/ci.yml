@@ -110,6 +110,8 @@ jobs:
         run: npm run testar:revisao:rota
       - name: Testar o roteiro em ciclos da Aula 1 (invariantes no conteúdo real, registro espaçado de bloco perfeito/fala/vocabulário) e o áudio da sessão 1
         run: npm run testar:aula-ciclos
+      - name: Testar a ida e volta das partes das aulas 1 e 2 (separar e compor idênticos byte a byte em todos os cursos)
+        run: npm run testar:compor-aulas
       - name: Testar as regras do Firestore no emulador (duas contas fictícias e visitante)
         run: npm run testar:regras
       - run: npm run build:website

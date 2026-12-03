@@ -1,0 +1,135 @@
+{
+  "sessaoIdx": 0,
+  "parte": "3.2",
+  "nome": "teoria-e-pratica",
+  "blocos": [
+    {
+      "tipo": "gramatica",
+      "min": 5,
+      "titulo": "Unstressed vowels: «о» sounds like «а» and «е» sounds like «и»",
+      "explicacao": "STEP 1: A stressed vowel is clear and long. An unstressed vowel is weak and short, and it changes its sound. This is called vowel reduction. STEP 2: Unstressed «о» sounds like «а». In «она» (ah-NAH), the first letter is «о», but you say «ah». In «Москва» (mahsk-VAH), you say «mah», not «moh». STEP 3: Stressed «о» stays «о». In «кот» (koht) and in «метро» (mee-TROH), the «о» carries the stress and sounds like «о». STEP 4: Unstressed «е» sounds almost like «и», a quick «ee». In «метро», the first syllable sounds like «mee». In «сестра» (sees-TRAH), it sounds like «sees». In «ресторан» (rees-tah-RAHN), it sounds like «rees». STEP 5: The respelling next to each word, in this course, already shows the real pronunciation. When it differs from the spelling, trust the respelling and the audio.",
+      "comparacao": "you already do this in English without noticing: the unstressed «a» in «banana» or «about» turns into a weak «uh». In Russian the same happens to the «о» and the «е» that are far from the stress.",
+      "exemplos": [
+        {
+          "ru": "она́",
+          "pt": "she: the unstressed «о» sounds like «а»"
+        },
+        {
+          "ru": "Москва́",
+          "pt": "Moscow: read mahsk-VAH"
+        },
+        {
+          "ru": "метро́",
+          "pt": "metro: the «е» sounds like «и», read mee-TROH"
+        },
+        {
+          "ru": "сестра́",
+          "pt": "sister: read sees-TRAH"
+        },
+        {
+          "ru": "рестора́н",
+          "pt": "restaurant: read rees-tah-RAHN"
+        },
+        {
+          "ru": "теа́тр",
+          "pt": "theatre: read tee-AHTR"
+        }
+      ],
+      "tabela": [
+        {
+          "written": "она",
+          "pronounced": "ah-NAH",
+          "what_happens": "unstressed «о» sounds like «а»"
+        },
+        {
+          "written": "Москва",
+          "pronounced": "mahsk-VAH",
+          "what_happens": "unstressed «о» sounds like «а»"
+        },
+        {
+          "written": "метро",
+          "pronounced": "mee-TROH",
+          "what_happens": "unstressed «е» sounds like «и»; stressed «о» stays «о»"
+        },
+        {
+          "written": "сестра",
+          "pronounced": "sees-TRAH",
+          "what_happens": "unstressed «е» sounds like «и»"
+        },
+        {
+          "written": "ресторан",
+          "pronounced": "rees-tah-RAHN",
+          "what_happens": "«е» sounds like «и» and the middle «о» sounds like «а»"
+        }
+      ],
+      "erros": [
+        {
+          "errado": "Москва, said «MOHSK-vah»",
+          "certo": "Москва́",
+          "motivo": "The unstressed «о» sounds like «а»: mahsk-VAH."
+        },
+        {
+          "errado": "метро, said «MEH-troh»",
+          "certo": "метро́",
+          "motivo": "Unstressed, the «е» sounds like «и» and the stress falls on «ро»: mee-TROH."
+        }
+      ],
+      "tag": "Pronunciation"
+    },
+    {
+      "tipo": "gramatica",
+      "min": 5,
+      "titulo": "Voiced and voiceless consonants: the end of the word changes",
+      "explicacao": "STEP 1: A voiced consonant is one where your throat vibrates. Put a hand on your throat and say «v»: you feel it vibrate. Now say «f»: it does not vibrate. «f» is the voiceless partner of «v». STEP 2: Russian has pairs like this: «в» and «ф», «б» and «п», «д» and «т», «г» and «к», «з» and «с», «ж» and «ш». The first of each pair is the voiced one. Today you already know the voiced «в» and the voiceless «к», «т» and «с». The others come in the next lesson. STEP 3: The end-of-word rule: at the end of a word, a voiced consonant loses its vibration and becomes its voiceless partner. That is why «Романов» (rah-MAH-nahf) ends with an «f» sound, although it is written with «в». STEP 4: The neighbour rule: a voiced consonant also becomes voiceless before a voiceless one. In «вкус» (fkoos), which means «taste», the «в» sounds like «f» because it comes before «к». STEP 5: The spelling does not change, only the sound. Always write the word the way it is spelled, and speak the way the audio speaks.",
+      "comparacao": "in English the difference between «v» and «f» changes the word: «van» and «fan». It does in Russian too. But at the end of a word that difference disappears and only the voiceless sound is pronounced.",
+      "exemplos": [
+        {
+          "ru": "Романов",
+          "pt": "surname: read rah-MAH-nahf, with an «f» at the end"
+        },
+        {
+          "ru": "Макаров",
+          "pt": "surname: read mah-KAH-rahf"
+        },
+        {
+          "ru": "вкус",
+          "pt": "taste: read fkoos"
+        },
+        {
+          "ru": "Антонов",
+          "pt": "surname: read ahn-TOH-nahf"
+        }
+      ],
+      "tabela": [
+        {
+          "written": "Романов",
+          "pronounced": "rah-MAH-nahf",
+          "why": "«в» at the end of a word sounds like «ф»"
+        },
+        {
+          "written": "Макаров",
+          "pronounced": "mah-KAH-rahf",
+          "why": "«в» at the end of a word sounds like «ф»"
+        },
+        {
+          "written": "вкус",
+          "pronounced": "fkoos",
+          "why": "«в» before the voiceless «к» sounds like «ф»"
+        }
+      ],
+      "erros": [
+        {
+          "errado": "Романов, said «roh-MAH-nov»",
+          "certo": "Романов",
+          "motivo": "The final «в» loses its vibration: rah-MAH-nahf."
+        },
+        {
+          "errado": "вкус, said «vkoos»",
+          "certo": "вкус",
+          "motivo": "Before «к», the «в» sounds like «ф»: fkoos."
+        }
+      ],
+      "tag": "Pronunciation"
+    }
+  ]
+}

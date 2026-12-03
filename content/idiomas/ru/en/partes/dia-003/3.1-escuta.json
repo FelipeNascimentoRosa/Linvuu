@@ -1,0 +1,132 @@
+{
+  "sessaoIdx": 0,
+  "parte": "3.1",
+  "nome": "escuta",
+  "blocos": [
+    {
+      "tipo": "dialogo",
+      "min": 6,
+      "titulo": "Кто это? / Who is this?",
+      "contexto": "Two people look at a family photo.",
+      "linhas": [
+        {
+          "personagem": "Анна",
+          "ru": "— Кто это?",
+          "pt": "— Who is this?",
+          "audio": "Кто это?"
+        },
+        {
+          "personagem": "Том",
+          "ru": "— Это мама.",
+          "pt": "— This is the mother.",
+          "audio": "Это мама."
+        },
+        {
+          "personagem": "Анна",
+          "ru": "— А это кто?",
+          "pt": "— And this one, who is she?",
+          "audio": "А это кто?"
+        },
+        {
+          "personagem": "Том",
+          "ru": "— Это сестра. Вот сок.",
+          "pt": "— This is the sister. Here is the juice.",
+          "audio": "Это сестра. Вот сок."
+        },
+        {
+          "personagem": "Анна",
+          "ru": "— Спасибо!",
+          "pt": "— Thank you!",
+          "audio": "Спасибо!"
+        },
+        {
+          "personagem": "Том",
+          "ru": "— Не за что.",
+          "pt": "— You're welcome.",
+          "audio": "Не за что."
+        },
+        {
+          "personagem": "Анна",
+          "ru": "— Как дела?",
+          "pt": "— How are you?",
+          "audio": "Как дела?"
+        },
+        {
+          "personagem": "Том",
+          "ru": "— Хорошо, спасибо.",
+          "pt": "— Fine, thank you.",
+          "audio": "Хорошо, спасибо."
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 3,
+      "itens": [
+        {
+          "ru": "Москва",
+          "translit": "mahsk-VAH",
+          "pt": "Moscow",
+          "en": "Moscow",
+          "audio": "Москва"
+        },
+        {
+          "ru": "метро",
+          "translit": "mee-TROH",
+          "pt": "metro",
+          "en": "metro",
+          "audio": "метро"
+        },
+        {
+          "ru": "ресторан",
+          "translit": "rees-tah-RAHN",
+          "pt": "restaurant",
+          "en": "restaurant",
+          "audio": "ресторан"
+        },
+        {
+          "ru": "театр",
+          "translit": "tee-AHTR",
+          "pt": "theatre",
+          "en": "theater",
+          "audio": "театр"
+        },
+        {
+          "ru": "Романов",
+          "translit": "rah-MAH-nahf",
+          "pt": "Romanov (surname)",
+          "en": "Romanov",
+          "audio": "Романов"
+        },
+        {
+          "ru": "Макаров",
+          "translit": "mah-KAH-rahf",
+          "pt": "Makarov (surname)",
+          "en": "Makarov",
+          "audio": "Макаров"
+        },
+        {
+          "ru": "вкус",
+          "translit": "fkoos",
+          "pt": "taste, flavour",
+          "en": "taste",
+          "audio": "вкус"
+        },
+        {
+          "ru": "сестра",
+          "translit": "sees-TRAH",
+          "pt": "sister",
+          "en": "sister",
+          "audio": "сестра"
+        },
+        {
+          "ru": "Антон",
+          "translit": "ahn-TOHN",
+          "pt": "Anton (man's name)",
+          "en": "Anton (man's name)",
+          "audio": "Антон"
+        }
+      ]
+    }
+  ]
+}
