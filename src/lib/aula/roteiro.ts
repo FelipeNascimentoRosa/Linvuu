@@ -16,6 +16,8 @@ export const usaCiclos = (aula: number): boolean => AULAS_COM_CICLOS.includes(au
 /** Exercícios por ciclo de teoria e tamanho das séries longas (dias de consolidação). */
 export const POR_CICLO_MIN = 2;
 export const POR_CICLO_MAX = 4;
+/** Ciclo cujos exercícios estão ligados aos seus passos (`passo`): cabe tudo o que treina aqueles passos. */
+export const POR_CICLO_MAX_LIGADO = 8;
 export const TAMANHO_SERIE = 8;
 /** Cartões de vocabulário por tela. */
 export const CARTOES_POR_TELA = 8;
@@ -68,7 +70,6 @@ export function montarRoteiro(sessao: SessaoAula): Etapa[] {
   const itens: Exercicio[] = idxEx >= 0 ? (blocos[idxEx] as Extract<Bloco, { tipo: 'exercicios' }>).itens : [];
   const todos = itens.map((_, i) => i);
   const corrigiveis = todos.filter((i) => !ehFala(itens[i]));
-  const falas = todos.filter((i) => ehFala(itens[i]));
 
   // Corpo da aula: tudo menos o que o roteiro trata à parte. A primeira escuta sobe para antes da primeira gramática.
   let corpo = blocos.map((bloco, indice) => ({ bloco, indice }))
@@ -82,19 +83,37 @@ export function montarRoteiro(sessao: SessaoAula): Etapa[] {
   const gramaticas = corpo.filter((c) => c.bloco.tipo === 'gramatica');
   const totalPassos = gramaticas.reduce((n, c) => n + dividirPassos((c.bloco as Gramatica).explicacao).passos.length, 0);
 
+  // Exercícios LIGADOS a um passo (campo opcional `passo`, 1…totalPassos): vão para o ciclo daquele passo, de qualquer tipo
+  // (inclusive fala e produção, que treinam o passo logo depois dele). Sem nenhum `passo` válido, vale o fatiamento por ordem.
+  const passoValido = (i: number): boolean => { const p = itens[i].passo; return Number.isInteger(p) && (p as number) >= 1 && (p as number) <= totalPassos; };
+  const ligados = totalPassos > 0 ? todos.filter(passoValido) : [];
+  const modoLigado = ligados.length > 0;
+  const soLivres = (lista: number[]): number[] => (modoLigado ? lista.filter((i) => !passoValido(i)) : lista);
+  const corrigiveisLivres = soLivres(corrigiveis);
+  const falas = soLivres(todos.filter((i) => ehFala(itens[i])));
+
   // Quantos ciclos (teoria + prática): no máximo 2 passos por ciclo (ideal) e 2 a 4 exercícios cada, com o acervo de exercícios
   // que a aula já tem (os JSON não mudam). Aula com poucos exercícios agrupa mais passos por ciclo; o que sobrar vira série final.
-  const ciclos = totalPassos > 0 ? Math.max(1, Math.min(Math.ceil(totalPassos / 2), Math.floor(corrigiveis.length / POR_CICLO_MIN))) : 0;
+  // Com exercícios ligados, são sempre 2 passos por ciclo e o ciclo leva os exercícios dos seus passos (completados até o mínimo).
+  const ciclos = totalPassos > 0 ? (modoLigado ? Math.ceil(totalPassos / 2) : Math.max(1, Math.min(Math.ceil(totalPassos / 2), Math.floor(corrigiveis.length / POR_CICLO_MIN)))) : 0;
   const passosPorCiclo = ciclos ? repartir(totalPassos, ciclos) : [];
+  const cicloDoPasso = (p: number): number => { let ate = 0; for (let c = 0; c < ciclos; c++) { ate += passosPorCiclo[c]; if (p <= ate) return c; } return ciclos - 1; };
   const porCiclo = ciclos ? Array.from({ length: ciclos }, () => Math.min(POR_CICLO_MAX, Math.max(POR_CICLO_MIN, Math.floor(corrigiveis.length / ciclos)))) : [];
   let usados = 0;
   const fatias: number[][] = [];
   for (let c = 0; c < ciclos; c++) {
-    const q = Math.min(porCiclo[c], corrigiveis.length - usados);
-    fatias.push(ordenarPorDificuldade(itens, corrigiveis.slice(usados, usados + q)));
-    usados += q;
+    if (modoLigado) {
+      const meus = ligados.filter((i) => cicloDoPasso(itens[i].passo as number) === c);
+      const extra = corrigiveisLivres.slice(usados, usados + Math.max(0, POR_CICLO_MIN - meus.length));
+      usados += extra.length;
+      fatias.push(ordenarPorDificuldade(itens, [...meus, ...extra]));
+    } else {
+      const q = Math.min(porCiclo[c], corrigiveisLivres.length - usados);
+      fatias.push(ordenarPorDificuldade(itens, corrigiveisLivres.slice(usados, usados + q)));
+      usados += q;
+    }
   }
-  const sobra = corrigiveis.slice(usados);
+  const sobra = corrigiveisLivres.slice(usados);
 
   const etapas: Etapa[] = [{ tipo: 'abertura', titulo: sessao.titulo, objetivo: intro?.texto ?? null }];
 

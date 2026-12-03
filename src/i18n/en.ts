@@ -134,6 +134,7 @@ export const en: Dicionario = {
     temaAlterado: (t: string) => `Theme changed to ${t}.`, sonsRotulo: 'Feedback sounds', sonsLig: 'on', sonsDesl: 'off',
     opcoes: 'Options', pecas: 'Tap the pieces below', limpar: 'Clear', escrevaPrivado: 'Write here (only you can see it)', escreva: 'Write here', escrevaCirilico: 'Write in Cyrillic', comoFoi: 'How did it go?', acertei: 'I got it', precisoRevisar: 'I need to review',
     certo: 'Correct.', errou: 'Not this time. Answer:', compare: 'Compare with a sample answer:', avisoMedicao: 'Help us improve the lessons: may we record, with no name or e-mail, which exercises you get right or wrong?', medicaoSim: 'Yes, record', medicaoNao: 'No, thanks', medicaoSaiba: 'How it works', mostrarResposta: 'Show answer', verExemplo: 'Show example', verificar: 'Check',
+    naoFoiDessaVez: 'Not this time.', dicaRotulo: 'Hint:', verExplicacao: 'Show the explanation', depoisDaDica: 'What to do after the hint',
     verResultado: 'See result', proximo: 'Next', emPortugues: 'Compare with English:', erros: 'Common mistakes', revisao: 'Review.', suaVez: 'Your turn.',
     esconder: 'Hide example', ouvirExplicacao: 'Listen to the explanation', ouvirDialogo: 'Listen to the whole dialogue', parar: 'Stop', mostrarTrad: 'Show translation', ouvirTexto: 'Listen to the text',
     perguntas: 'Questions', blocosSessao: 'Session blocks', voltar: 'Back', continuar: 'Continue', concluir: 'Finish session', concluida: 'Session complete',

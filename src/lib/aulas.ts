@@ -14,6 +14,10 @@ export type TipoExercicio = 'multiple-choice' | 'audio-recognition' | 'fill-gap'
 export interface Exercicio {
   id: string; tipo: TipoExercicio; enunciado: string; opcoes?: string[]; gabarito?: string;
   respostaEsperada?: string; audio?: string; explicacao?: string;
+  /** Passo de teoria que o exercício treina (1, 2, 3… na ordem dos passos da sessão, contando todos os blocos `gramatica`). Opcional: players antigos o ignoram. */
+  passo?: number;
+  /** Primeira camada do retorno ao errar: pista curta que não entrega a resposta. A explicação completa vem depois. Opcional. */
+  dica?: string;
 }
 
 export type Bloco =

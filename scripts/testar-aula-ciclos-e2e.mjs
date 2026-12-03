@@ -89,6 +89,11 @@ async function percorrer(page, cen, vp) {
   await page.goto(`https://${cen.host}${cen.rota}`, { waitUntil: 'networkidle' });
   await page.waitForSelector('#etapa-titulo', { timeout: 15000 });
   const vistos = [];
+  let dicasVistas = 0;
+  let errarDeProposito = true;
+  // gabaritos da sessão 1 (por enunciado) no idioma do cenário, para errar de propósito em exercícios de opções
+  const dia = JSON.parse(fs.readFileSync(path.join(RAIZ, 'content', 'idiomas', 'ru', cen.lingua === 'en' ? 'en' : '.', 'dia-001.json'), 'utf8'));
+  const gabaritos = new Map(dia.sessao.blocos.filter((b) => b.tipo === 'exercicios').flatMap((b) => b.itens).filter((e) => e.opcoes && e.gabarito !== undefined && e.tipo !== 'sentence-ordering').map((e) => [e.enunciado.trim(), e.gabarito]));
   for (let passo = 0; passo < 60; passo++) {
     const titulo = (await page.locator('#etapa-titulo').innerText()).trim();
     const rotuloEtapa = `${tag} etapa ${passo + 1} «${titulo.slice(0, 28)}»`;
@@ -145,7 +150,34 @@ async function percorrer(page, cen, vp) {
         if (await autoav.count()) { await ativarPorTeclado(page, '.ex-autoavaliar button', { maxTabs: 40 }); continue; }
         const enunciado = page.locator('.ex-enunciado');
         if (!(await enunciado.count())) return;
-        if (await page.locator('.ex-op[role=radio]').count()) { await page.keyboard.press('Digit1'); await page.keyboard.press('Enter'); await page.keyboard.press('Enter'); }
+        if (await page.locator('.ex-op[role=radio]').count()) {
+          // 1 em cada 2 exercícios de opções, o teste ERRA de propósito (a 1ª opção que não é o gabarito) para exercitar a dica
+          let tecla = 'Digit1';
+          if (errarDeProposito) {
+            const enun = (await page.locator('.ex-enunciado').innerText()).trim();
+            const gab = gabaritos.get(enun);
+            const textos = await page.locator('.ex-op[role=radio]').allInnerTexts();
+            const k = gab ? textos.findIndex((x) => x.trim() !== gab) : -1;
+            if (k >= 0) tecla = `Digit${k + 1}`;
+          }
+          errarDeProposito = !errarDeProposito;
+          await page.keyboard.press(tecla); await page.keyboard.press('Enter');
+          // retorno em duas camadas: com `dica`, o erro mostra só a pista; os controles continuam acessíveis por teclado
+          if (await page.locator('.ex-feedback.dica').count()) {
+            dicasVistas++;
+            await axe(page, `${rotuloEtapa} (dica)`);
+            const feedback = page.locator('.ex-feedback.dica');
+            if ((await feedback.getAttribute('role')) !== 'status') falha(`${rotuloEtapa}: a dica não está em role=status`);
+            if (!(await page.locator('.ex-autoavaliar button', { hasText: /Tentar de novo|Try again/ }).count()) || !(await page.locator('.ex-autoavaliar button', { hasText: /Ver a explicação|Show the explanation/ }).count())) falha(`${rotuloEtapa}: faltam «Tentar de novo» ou «Ver a explicação» depois da dica`);
+            if (await page.locator('.ex-op.certa').count()) falha(`${rotuloEtapa}: a resposta certa apareceu antes da explicação`);
+            if (vp.nome === 'mobile') { const pequenos = await alvosPequenos(page); if (pequenos.length) falha(`${rotuloEtapa} (dica): alvo de toque < 44×44: ${pequenos.join('; ')}`); }
+            await page.keyboard.press('Enter'); // Enter na dica = tentar de novo
+            await page.waitForTimeout(60);
+            if ((await page.evaluate(() => document.activeElement?.id)) !== 'ex-enunciado') falha(`${rotuloEtapa}: depois de «Tentar de novo» o foco não voltou ao enunciado`);
+            continue;
+          }
+          await page.keyboard.press('Enter');
+        }
         else if (await page.locator('input.ex-texto').count()) { await page.locator('input.ex-texto').first().fill('x'); await page.locator('input.ex-texto').first().press('Enter'); await page.keyboard.press('Enter'); }
         else if (await page.locator('.ex-montada').count()) {
           const peca = page.locator('.ex-opcoes .ex-op:not([role]):not([disabled])').first();
@@ -172,7 +204,8 @@ async function percorrer(page, cen, vp) {
     if (!(await ativarPorTeclado(page, '.sessao-nav .btn-primary'))) { falha(`${rotuloEtapa}: Tab não alcançou «Continuar»`); break; }
     await page.waitForTimeout(80);
   }
-  console.log(`  ${tag}: ${vistos.length} etapas percorridas só com teclado`);
+  console.log(`  ${tag}: ${vistos.length} etapas percorridas só com teclado; ${dicasVistas} dicas conferidas`);
+  if (!dicasVistas) falha(`${tag}: nenhuma dica foi exercitada (o conteúdo da Aula 1 tem dica em todo exercício corrigível)`);
 }
 
 let browser;

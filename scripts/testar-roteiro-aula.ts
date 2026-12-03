@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Bloco, Exercicio, SessaoAula } from '../src/lib/aulas';
-import { DIFICULDADE, POR_CICLO_MAX, TAMANHO_SERIE, CARTOES_POR_TELA, dividirPassos, indicesCobertos, montarRoteiro, objetivoCurto, repartir, usaCiclos, type Etapa } from '../src/lib/aula/roteiro';
+import { DIFICULDADE, POR_CICLO_MAX, POR_CICLO_MAX_LIGADO, TAMANHO_SERIE, CARTOES_POR_TELA, dividirPassos, indicesCobertos, montarRoteiro, objetivoCurto, repartir, usaCiclos, type Etapa } from '../src/lib/aula/roteiro';
 import { itensRevisaveis, palavrasComoExercicios } from '../src/lib/aula/itensRevisaveis';
 import { registroDaPratica } from '../src/lib/revisaoWeb/pratica';
 import { revisaoCompativel } from '../src/lib/revisao/revisaoModelo';
@@ -79,7 +79,11 @@ for (const { id, dia, sessao } of sessoes) {
     // dificuldade crescente dentro de cada prática
     const ranks = e.indices.map((i) => DIFICULDADE[itens[i].tipo]);
     assert.deepEqual([...ranks].sort((a, b) => a - b), ranks, `${nome}: ${e.rotulo} ${e.n} em ordem crescente de dificuldade`);
-    if (e.rotulo === 'ciclo') { ciclosVistos++; assert.ok(e.indices.length <= POR_CICLO_MAX, `${nome}: ciclo com no máximo ${POR_CICLO_MAX}`); }
+    if (e.rotulo === 'ciclo') {
+      ciclosVistos++;
+      const ligado = e.indices.some((i) => Number.isInteger(itens[i].passo));
+      assert.ok(e.indices.length <= (ligado ? POR_CICLO_MAX_LIGADO : POR_CICLO_MAX), `${nome}: ciclo com no máximo ${ligado ? POR_CICLO_MAX_LIGADO : POR_CICLO_MAX}`);
+    }
     if (e.rotulo === 'serie') { serieMax = Math.max(serieMax, e.indices.length); assert.ok(e.indices.length <= TAMANHO_SERIE, `${nome}: série com no máximo ${TAMANHO_SERIE}`); }
   }
   // respiro só entre séries
@@ -89,6 +93,48 @@ ok(`${sessoes.length} sessões reais: abertura/fechamento, cobertura única, esc
 assert.ok(ciclosVistos > 0 && serieMax > 0, 'o conteúdo real exercita ciclos e séries');
 if (pobres.length) console.log(`  ! conteúdo com mais passos de teoria do que exercícios (${pobres.length}): ${pobres.join('; ')}`);
 ok(`ciclos de até ${POR_CICLO_MAX} exercícios (${ciclosVistos} vistos), séries ≤ ${TAMANHO_SERIE} (maior: ${serieMax}), cartões ≤ ${CARTOES_POR_TELA} (maior: ${cartoesMax})`);
+
+// 3b. exercícios ligados a um passo (`passo`): a prática vem DEPOIS do passo que ela treina, e nenhum índice se perde
+let ligadosVistosTotal = 0;
+{
+  let ligadosVistos = 0;
+  for (const { id, dia, sessao } of sessoes) {
+    const itens = (sessao.blocos.find((b): b is Extract<Bloco, { tipo: 'exercicios' }> => b.tipo === 'exercicios')?.itens) ?? [];
+    let passosVistos = 0;
+    for (const e of montarRoteiro(sessao)) {
+      if (e.tipo === 'passo') passosVistos++;
+      if (e.tipo === 'pratica' && e.rotulo === 'ciclo') for (const i of e.indices) {
+        const p = itens[i].passo;
+        if (Number.isInteger(p)) { ligadosVistos++; assert.ok((p as number) <= passosVistos, `${id} dia ${dia}: exercício ${itens[i].id} (passo ${p}) aparece antes do passo`); }
+      }
+    }
+  }
+  assert.ok(ligadosVistos > 0, 'o conteúdo real da Aula 1 tem exercícios ligados a passos');
+  ligadosVistosTotal = ligadosVistos;
+  // sintético: 4 passos, ciclos de 2 passos; o exercício do passo 3 entra no 2º ciclo e o do passo 1 no 1º, mesmo vindo antes/depois na lista
+  const g = (k: number): Bloco => ({ tipo: 'gramatica', min: 1, titulo: 'g' + k, explicacao: 'STEP 1: a STEP 2: b' });
+  const mc = (id: string, passo?: number): Exercicio => ({ id, tipo: 'multiple-choice', enunciado: id, opcoes: ['a', 'b'], gabarito: 'a', ...(passo ? { passo } : {}) });
+  const rep = (id: string, passo?: number): Exercicio => ({ id, tipo: 'repeat', enunciado: id, respostaEsperada: 'x', audio: 'x', ...(passo ? { passo } : {}) });
+  const s: SessaoAula = { sessao: 'S1', titulo: 't', duracaoMin: 30, blocos: [g(1), g(2), { tipo: 'exercicios', min: 5, itens: [mc('a3', 3), mc('a1', 1), mc('livre1'), mc('livre2'), rep('r2', 2), rep('rlivre'), mc('a4', 4), mc('a1b', 1)] }] };
+  const et = montarRoteiro(s);
+  const ciclos = et.filter((e): e is Extract<Etapa, { tipo: 'pratica' }> => e.tipo === 'pratica' && e.rotulo === 'ciclo');
+  const ids = (e: Extract<Etapa, { tipo: 'pratica' }>) => e.indices.map((i) => (s.blocos[2] as Extract<Bloco, { tipo: 'exercicios' }>).itens[i].id);
+  assert.equal(ciclos.length, 2, 'dois ciclos de dois passos');
+  assert.deepEqual(ids(ciclos[0]).sort(), ['a1', 'a1b', 'r2'].sort(), 'ciclo 1: passos 1 e 2 (a fala do passo 2 treina logo depois dele)');
+  assert.deepEqual(ids(ciclos[1]).sort(), ['a3', 'a4'], 'ciclo 2: passos 3 e 4');
+  const serie = et.filter((e): e is Extract<Etapa, { tipo: 'pratica' }> => e.tipo === 'pratica' && e.rotulo === 'serie');
+  assert.deepEqual(serie.flatMap(ids).sort(), ['livre1', 'livre2'], 'os corrigíveis sem passo vão para a série final');
+  assert.deepEqual(indicesCobertos(et).sort((x, y) => x - y), [0, 1, 2, 3, 4, 5, 6, 7], 'todo índice entra uma só vez');
+  const fala = et.filter((e): e is Extract<Etapa, { tipo: 'pratica' }> => e.tipo === 'pratica' && e.rotulo === 'fala');
+  assert.deepEqual(fala.flatMap(ids), ['rlivre'], 'só a fala sem passo vai para a etapa final de fala');
+  // sem nenhum `passo`: comportamento antigo, sem mudar nada
+  const semPasso: SessaoAula = { ...s, blocos: [s.blocos[0], s.blocos[1], { tipo: 'exercicios', min: 5, itens: (s.blocos[2] as Extract<Bloco, { tipo: 'exercicios' }>).itens.map(({ passo, ...r }) => r) }] };
+  assert.deepEqual(indicesCobertos(montarRoteiro(semPasso)).sort((x, y) => x - y), [0, 1, 2, 3, 4, 5, 6, 7]);
+  // `passo` fora do intervalo é ignorado (não perde exercício)
+  const invalido: SessaoAula = { ...s, blocos: [s.blocos[0], s.blocos[1], { tipo: 'exercicios', min: 5, itens: [mc('x', 99), mc('y', 0), mc('z'), mc('w')] }] };
+  assert.deepEqual(indicesCobertos(montarRoteiro(invalido)).sort((x, y) => x - y), [0, 1, 2, 3]);
+}
+ok(`exercícios ligados ao passo: prática depois do passo (${ligadosVistosTotal} ligados nas sessões reais), ciclo certo, fala ligada no ciclo, passo inválido ignorado`);
 
 // 4. dias de consolidação: o bloco longo vira séries curtas com respiro
 {

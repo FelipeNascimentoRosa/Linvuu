@@ -1,0 +1,141 @@
+{
+  "sessaoIdx": 0,
+  "parte": "1.1",
+  "nome": "escuta",
+  "blocos": [
+    {
+      "tipo": "intro",
+      "min": 2,
+      "texto": "You do not need to memorise anything. Listen, repeat, keep going. Russian will sound strange for a few minutes today and familiar by the end. First you hear the sounds, then you see the letters. By the end of this session you can read your first Russian words, like «мама» (MAH-mah) and «кот» (koht)."
+    },
+    {
+      "tipo": "alfabeto",
+      "min": 5,
+      "grupos": [
+        {
+          "nome": "Group 1 — Allies",
+          "letras": [
+            {
+              "maiuscula": "А",
+              "minuscula": "а",
+              "som": "like the «a» in «father»",
+              "ipa": "[a]",
+              "exemplo": "мама",
+              "exemploPt": "mom"
+            },
+            {
+              "maiuscula": "К",
+              "minuscula": "к",
+              "som": "like the «k» in «skip» (no puff of air)",
+              "ipa": "[k]",
+              "exemplo": "как",
+              "exemploPt": "how"
+            },
+            {
+              "maiuscula": "М",
+              "minuscula": "м",
+              "som": "like the «m» in «mom»",
+              "ipa": "[m]",
+              "exemplo": "мама",
+              "exemploPt": "mom"
+            },
+            {
+              "maiuscula": "О",
+              "minuscula": "о",
+              "som": "like the «o» in «more», but shorter (when stressed)",
+              "ipa": "[o]",
+              "exemplo": "кот",
+              "exemploPt": "cat"
+            },
+            {
+              "maiuscula": "Т",
+              "minuscula": "т",
+              "som": "like the «t» in «stop» (tongue on the back of the teeth, no puff of air)",
+              "ipa": "[t]",
+              "exemplo": "тот",
+              "exemploPt": "that one"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 5,
+      "itens": [
+        {
+          "ru": "мама",
+          "translit": "MAH-mah",
+          "pt": "mom",
+          "en": "mom",
+          "audio": "мама"
+        },
+        {
+          "ru": "как",
+          "translit": "kahk",
+          "pt": "how",
+          "en": "how",
+          "audio": "как"
+        },
+        {
+          "ru": "кто",
+          "translit": "kto",
+          "pt": "who",
+          "en": "who",
+          "audio": "кто"
+        },
+        {
+          "ru": "это",
+          "translit": "EH-tah",
+          "pt": "this is",
+          "en": "this is",
+          "audio": "это",
+          "ainda": [
+            "Э"
+          ]
+        },
+        {
+          "ru": "тот",
+          "translit": "toht",
+          "pt": "that one",
+          "en": "that one",
+          "audio": "тот"
+        },
+        {
+          "ru": "кот",
+          "translit": "koht",
+          "pt": "cat",
+          "en": "cat",
+          "audio": "кот"
+        },
+        {
+          "ru": "так",
+          "translit": "tahk",
+          "pt": "like this",
+          "en": "like this",
+          "audio": "так"
+        },
+        {
+          "ru": "он",
+          "translit": "ohn",
+          "pt": "he",
+          "en": "he",
+          "audio": "он",
+          "ainda": [
+            "Н"
+          ]
+        },
+        {
+          "ru": "она",
+          "translit": "ah-NAH",
+          "pt": "she",
+          "en": "she",
+          "audio": "она",
+          "ainda": [
+            "Н"
+          ]
+        }
+      ]
+    }
+  ]
+}

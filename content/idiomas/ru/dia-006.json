@@ -408,6 +408,8 @@
             ],
             "gabarito": "Привет!",
             "explicacao": "Começa com «пр» e termina em t: privét, o oi informal. «Пока» é tchau e «Здравствуйте» é muito mais longo.",
+            "passo": 2,
+            "dica": "A palavra é curta e termina em t.",
             "id": "ru-002-e17"
           },
           {
@@ -421,6 +423,8 @@
             ],
             "gabarito": "Здравствуйте!",
             "explicacao": "A palavra longa, com muitas consoantes juntas, é a saudação formal: zdrástvuitie.",
+            "passo": 3,
+            "dica": "É a palavra longa, cheia de consoantes juntas.",
             "id": "ru-002-e18"
           },
           {
@@ -434,6 +438,7 @@
             ],
             "gabarito": "Доброе утро!",
             "explicacao": "«утро» (útra) quer dizer manhã. Você ouviu «ú-tra» no fim.",
+            "dica": "Ouça o final: é a parte do dia em que se acorda.",
             "id": "ru-002-e19"
           },
           {
@@ -447,6 +452,7 @@
             ],
             "gabarito": "Добрый вечер!",
             "explicacao": "No fim da saudação, «вечер» (viécher) quer dizer noite, o momento de chegar ao fim do dia.",
+            "dica": "Ouça o final: é o fim do dia.",
             "id": "ru-002-e20"
           },
           {
@@ -460,6 +466,8 @@
             ],
             "gabarito": "До свидания!",
             "explicacao": "«До свидания» é a despedida formal, em duas palavras, com um «ia» no fim. «Пока» tem só duas sílabas.",
+            "passo": 3,
+            "dica": "É a despedida em duas palavras.",
             "id": "ru-002-e21"
           },
           {
@@ -472,6 +480,8 @@
             ],
             "gabarito": "Привет",
             "explicacao": "«Привет» é informal. «Здравствуйте» e «До свидания» são formais.",
+            "passo": 2,
+            "dica": "Para um amigo, escolha a forma sem cerimônia.",
             "id": "ru-002-e22"
           },
           {
@@ -484,6 +494,8 @@
             ],
             "gabarito": "Доброе утро",
             "explicacao": "É de manhã e o chefe pede respeito: «Доброе утро» (bom dia) serve. «Привет» é íntimo e «Пока» é despedida.",
+            "passo": 3,
+            "dica": "O chefe merece respeito, e é de manhã.",
             "id": "ru-002-e23"
           },
           {
@@ -496,6 +508,7 @@
             ],
             "gabarito": "час",
             "explicacao": "«час» (chas) é hora. «чай» é chá e «центр» é centro.",
+            "dica": "Não é a bebida: é a medida de tempo.",
             "id": "ru-002-e24"
           },
           {
@@ -508,6 +521,7 @@
             ],
             "gabarito": "Ч",
             "explicacao": "«Ч» é o tch de «час». O «Ш» soa x de «xícara» e o «Ц» soa ts.",
+            "dica": "Pense em «час»: o som tch abre a palavra.",
             "id": "ru-002-e25"
           },
           {
@@ -520,6 +534,7 @@
             ],
             "gabarito": "Ш",
             "explicacao": "«Ш» é o x de «школа». O «Ч» soa tch e o «Ц» soa ts.",
+            "dica": "Pense em «школа»: o som x abre a palavra.",
             "id": "ru-002-e26"
           },
           {
@@ -532,6 +547,8 @@
             ],
             "gabarito": "Привет",
             "explicacao": "Ao amigo que diz «Привет», responde-se do mesmo jeito. «До свидания» é despedida formal.",
+            "passo": 2,
+            "dica": "A um amigo que diz «Привет», o que você responde?",
             "id": "ru-002-e27"
           },
           {
@@ -544,6 +561,7 @@
             ],
             "gabarito": "Пожалуйста",
             "explicacao": "A resposta educada a um agradecimento é «Пожалуйста» (de nada), como «Не за что».",
+            "dica": "É a resposta educada a um agradecimento.",
             "id": "ru-002-e28"
           },
           {
@@ -556,6 +574,7 @@
             ],
             "gabarito": "Отлично",
             "explicacao": "«Отлично, спасибо» quer dizer «ótimo, obrigado». «Привет» e «Пока» não respondem a «Как дела?».",
+            "dica": "Que palavra responde «Como vai?» com algo positivo?",
             "id": "ru-002-e29"
           },
           {
@@ -567,6 +586,7 @@
             ],
             "gabarito": "Доброе утро!",
             "explicacao": "A saudação fixa começa com «Доброе» (bom) e termina com «утро» (manhã).",
+            "dica": "A saudação fixa começa com a palavra «bom».",
             "id": "ru-002-e30"
           },
           {
@@ -575,6 +595,8 @@
             "audio": "Привет",
             "respostaEsperada": "Привет",
             "explicacao": "Escreva p, r, i, v, e, t. O «п» abre a palavra e o «т» fecha.",
+            "passo": 2,
+            "dica": "Seis letras. A primeira é a letra de «папа».",
             "id": "ru-002-e31"
           },
           {
@@ -583,7 +605,147 @@
             "audio": "Пока",
             "respostaEsperada": "Пока",
             "explicacao": "Escreva «п», «о», «к», «а». A força está no «ка»: paká, e por isso o primeiro «о» soa «а».",
+            "passo": 2,
+            "dica": "Quatro letras. O primeiro «о» soa quase «а».",
             "id": "ru-002-e32"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Por que o russo tem duas formas para «você»?",
+            "opcoes": [
+              "escolher a certa mostra respeito",
+              "uma é para homens e a outra para mulheres",
+              "uma é do passado e a outra do presente"
+            ],
+            "gabarito": "escolher a certa mostra respeito",
+            "explicacao": "«ты» e «вы» são duas formas de tratamento. Escolher a certa mostra respeito pela outra pessoa.",
+            "passo": 1,
+            "dica": "Pense em «você» e «o senhor» em português.",
+            "id": "ru-002-q01"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Escreva em cirílico o pronome que você usa com um amigo.",
+            "respostaEsperada": "ты",
+            "explicacao": "«ты» é o pronome para amigos, família e crianças.",
+            "passo": 1,
+            "dica": "É o pronome da amizade: tem duas letras e abre com o som t.",
+            "id": "ru-002-q02"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça a saudação para um amigo e repita em voz alta. Depois mostre a resposta.",
+            "audio": "Привет!",
+            "respostaEsperada": "Привет!",
+            "explicacao": "Oi! A saudação informal, para um amigo.",
+            "passo": 2,
+            "id": "ru-002-q03"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Escreva em cirílico a despedida que você diz a um amigo.",
+            "respostaEsperada": "Пока",
+            "explicacao": "«Пока» é a despedida informal, para amigos.",
+            "passo": 2,
+            "dica": "Quatro letras, duas sílabas. Abre com a letra de «папа».",
+            "id": "ru-002-q04"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva em cirílico.",
+            "audio": "Здравствуйте!",
+            "respostaEsperada": "Здравствуйте!",
+            "explicacao": "Escreve-se з-д-р-а-в-с-т-в-у-й-т-е. O primeiro «в» aparece na escrita, mas não na pronúncia.",
+            "passo": 3,
+            "dica": "É longa. O primeiro «в» se escreve, mas não se diz.",
+            "id": "ru-002-q05"
+          },
+          {
+            "tipo": "audio-recognition",
+            "enunciado": "Ouça e escreva em cirílico.",
+            "audio": "Доброе утро!",
+            "respostaEsperada": "Доброе утро!",
+            "explicacao": "Escreve-se «Доброе утро!»: a saudação fixa da manhã, que serve ao chefe.",
+            "passo": 3,
+            "dica": "Duas palavras: a primeira quer dizer «bom» e a segunda, «manhã».",
+            "id": "ru-002-q06"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Você fala com duas amigas ao mesmo tempo. Qual pronome usa?",
+            "opcoes": [
+              "вы",
+              "ты",
+              "мы"
+            ],
+            "gabarito": "вы",
+            "explicacao": "«вы» é também o plural: com duas ou mais pessoas, mesmo amigas, diz-se «вы».",
+            "passo": 4,
+            "dica": "Com mais de uma pessoa a forma é outra, mesmo entre amigas.",
+            "id": "ru-002-q07"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Complete: para falar com duas amigas, você diz «___», e não «ты».",
+            "respostaEsperada": "вы",
+            "explicacao": "«вы» serve ao tratamento formal e ao plural.",
+            "passo": 4,
+            "dica": "É o mesmo pronome do tratamento formal.",
+            "id": "ru-002-q08"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Você não sabe se pode tratar alguém por «ты». O que escolhe?",
+            "opcoes": [
+              "«вы»",
+              "«ты»",
+              "nenhum pronome"
+            ],
+            "gabarito": "«вы»",
+            "explicacao": "Na dúvida, use «вы». A outra pessoa pode propor o «ты».",
+            "passo": 5,
+            "dica": "Respeito demais não ofende; intimidade demais pode ofender.",
+            "id": "ru-002-q09"
+          },
+          {
+            "tipo": "repeat",
+            "enunciado": "Ouça a saudação formal e repita em voz alta: é a escolha segura na dúvida. Depois mostre a resposta.",
+            "audio": "Здравствуйте!",
+            "respostaEsperada": "Здравствуйте!",
+            "explicacao": "Olá! A saudação formal é a escolha segura.",
+            "passo": 5,
+            "id": "ru-002-q10"
+          },
+          {
+            "tipo": "producao",
+            "enunciado": "Escreva em russo uma saudação segura para alguém que você acabou de conhecer.",
+            "respostaEsperada": "Здравствуйте!",
+            "explicacao": "",
+            "passo": 5,
+            "id": "ru-002-q11"
+          },
+          {
+            "tipo": "multiple-choice",
+            "enunciado": "Como se costuma chamar uma chefe mais velha?",
+            "opcoes": [
+              "pelo nome e pelo patronímico",
+              "só pelo apelido",
+              "por «ты» e o primeiro nome"
+            ],
+            "gabarito": "pelo nome e pelo patronímico",
+            "explicacao": "Chefes e pessoas mais velhas costumam ser chamados pelo nome e pelo patronímico, como «Ирина Петровна».",
+            "passo": 6,
+            "dica": "Pense em «Ирина Петровна».",
+            "id": "ru-002-q12"
+          },
+          {
+            "tipo": "fill-gap",
+            "enunciado": "Escreva em russo a saudação formal para «Ирина Петровна», com o nome dela.",
+            "respostaEsperada": "Здравствуйте, Ирина Петровна!",
+            "explicacao": "Com uma chefe: «Здравствуйте, Ирина Петровна!».",
+            "passo": 6,
+            "dica": "Saudação formal, vírgula, nome e patronímico.",
+            "id": "ru-002-q13"
           }
         ]
       },

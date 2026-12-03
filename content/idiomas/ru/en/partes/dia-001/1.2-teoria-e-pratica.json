@@ -1,0 +1,40 @@
+{
+  "sessaoIdx": 0,
+  "parte": "1.2",
+  "nome": "teoria-e-pratica",
+  "blocos": [
+    {
+      "tipo": "gramatica",
+      "min": 4,
+      "titulo": "Word stress: the syllable in charge",
+      "explicacao": "STEP 1: Every Russian word with two or more syllables has one stronger syllable. It is longer, louder and clearer. This is called word stress. STEP 2: In books, stress is shown as a small mark over the strong vowel. In «мама» (MAH-mah), the strength is on the first «ма». Say it slowly: MAH-mah, with the force on «MAH». STEP 3: In «она» (ah-NAH), the strength is on the last syllable. Say: ah-NAH, with the force on «NAH». Notice that the place of the stress changes from one word to another. STEP 4: One-syllable words, like «как» (kahk) and «кто» (kto), are strong all the way through. There is nothing to choose. STEP 5: Russian stress has no fixed place and is almost never written. So whenever you learn a new word, listen to the audio and remember where the stress is. It decides how the vowels sound, and you will see that in session 3.",
+      "comparacao": "in English, stress can change a word too: «REcord» (a noun) and «reCORD» (a verb), «PERmit» and «perMIT». Russian works the same way, except that the stress is almost never written.",
+      "exemplos": [
+        {
+          "ru": "ма́ма",
+          "pt": "mom: the stress is on the first «ма»"
+        },
+        {
+          "ru": "она́",
+          "pt": "she: the stress is on «на»"
+        },
+        {
+          "ru": "э́то",
+          "pt": "this is: the stress is on «э»"
+        },
+        {
+          "ru": "кот",
+          "pt": "cat: one syllable only, strong all the way through"
+        }
+      ],
+      "erros": [
+        {
+          "errado": "она, said «AH-na»",
+          "certo": "ма́ма",
+          "motivo": "In English, many words start with the strong syllable, so it is easy to put the stress first out of habit. In «она́» the strength falls on the last syllable: ah-NAH."
+        }
+      ],
+      "tag": "Pronunciation"
+    }
+  ]
+}

@@ -212,6 +212,7 @@
               ],
               "gabarito": "брат",
               "explicacao": "«брат» começa com o som b (letra «б») e termina em t. «друг» começa com d.",
+              "dica": "O primeiro som é um b.",
               "id": "ru-002-e01"
             },
             {
@@ -225,6 +226,7 @@
               ],
               "gabarito": "город",
               "explicacao": "Você ouviu duas sílabas: gó-rat. «дом» e «друг» têm uma só.",
+              "dica": "Conte as sílabas que você ouve: aqui são duas.",
               "id": "ru-002-e02"
             },
             {
@@ -238,6 +240,7 @@
               ],
               "gabarito": "друг",
               "explicacao": "Termina com som de k, porque o «г» final soa «к»: druk. «брат» termina em t e «муж» em sh.",
+              "dica": "O último som parece um k: lembre da regra do final.",
               "id": "ru-002-e03"
             },
             {
@@ -251,6 +254,7 @@
               ],
               "gabarito": "музей",
               "explicacao": "Duas sílabas, com o «й» final, um i curto: muzéi. «кино» termina em «о».",
+              "dica": "Duas sílabas e um som de i curto no fim.",
               "id": "ru-002-e04"
             },
             {
@@ -263,6 +267,7 @@
               ],
               "gabarito": "Б",
               "explicacao": "«Б» é o nosso b. O «В» soa v e o «Д» soa d.",
+              "dica": "Pense em «брат»: o som b abre a palavra.",
               "id": "ru-002-e05"
             },
             {
@@ -275,6 +280,7 @@
               ],
               "gabarito": "И",
               "explicacao": "«И» faz o som i de «игра». O «Н» soa n. O «Й» é um i curto, que quase não se ouve sozinho.",
+              "dica": "Pense em «игра»: o som i abre a palavra.",
               "id": "ru-002-e06"
             },
             {
@@ -287,6 +293,7 @@
               ],
               "gabarito": "cidade",
               "explicacao": "г, о, р, о, д: górat, cidade. A casa é «дом» e o irmão é «брат».",
+              "dica": "Leia letra por letra: г-о-р-о-д.",
               "id": "ru-002-e07"
             },
             {
@@ -299,6 +306,7 @@
               ],
               "gabarito": "como «т»: górat",
               "explicacao": "Regra da aula 1: no fim da palavra a sonora «д» vira a surda «т». Escreve-se «город», diz-se górat.",
+              "dica": "Lembre da regra do final: a sonora perde a vibração.",
               "id": "ru-002-e08"
             },
             {
@@ -311,6 +319,7 @@
               ],
               "gabarito": "да",
               "explicacao": "«да» é sim. «нет» é não e «и» é a palavra «e».",
+              "dica": "É a palavra que confirma uma pergunta.",
               "id": "ru-002-e09"
             },
             {
@@ -323,6 +332,7 @@
               ],
               "gabarito": "Да",
               "explicacao": "A segunda parte confirma: «é o irmão». Por isso a resposta é «Да» (sim).",
+              "dica": "A segunda parte confirma o que a pergunta disse.",
               "id": "ru-002-e10"
             },
             {
@@ -335,6 +345,7 @@
               ],
               "gabarito": "Нет",
               "explicacao": "A segunda parte corrige: é um museu, não uma casa. Por isso começa com «Нет» (não).",
+              "dica": "A segunda parte corrige a pergunta.",
               "id": "ru-002-e11"
             },
             {
@@ -347,6 +358,7 @@
               ],
               "gabarito": "жена",
               "explicacao": "A palavra para esposa é «жена». «город» é cidade e «друг» é amigo.",
+              "dica": "Procure, na lista de hoje, a palavra para «esposa».",
               "id": "ru-002-e12"
             },
             {
@@ -359,6 +371,7 @@
               ],
               "gabarito": "Да, это город.",
               "explicacao": "A resposta começa com «Да». Depois vem o padrão que você já conhece: «это» e a coisa, sem verbo.",
+              "dica": "Comece com a palavra que confirma, depois «это» e a coisa.",
               "id": "ru-002-e13"
             },
             {
@@ -367,6 +380,7 @@
               "audio": "город",
               "respostaEsperada": "город",
               "explicacao": "Escreva g, o, r, o, d. O «д» final se escreve «д», embora soe «т».",
+              "dica": "Cinco letras. O último som parece t, mas a letra é a sonora.",
               "id": "ru-002-e14"
             },
             {
@@ -375,6 +389,7 @@
               "audio": "друг",
               "respostaEsperada": "друг",
               "explicacao": "Escreva d, r, u, g. O «г» final se escreve «г», embora soe «к».",
+              "dica": "Quatro letras. O último som parece k, mas a letra é a sonora.",
               "id": "ru-002-e15"
             },
             {
@@ -382,6 +397,62 @@
               "enunciado": "Leia em voz alta e escreva em português: «муж, жена, брат, друг».",
               "respostaEsperada": "Marido, esposa, irmão, amigo",
               "id": "ru-002-e16"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "брат",
+              "respostaEsperada": "брат",
+              "explicacao": "Escreve-se б-р-а-т: «брат».",
+              "dica": "O primeiro som é b e o último é t.",
+              "id": "ru-002-p01"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "жена",
+              "respostaEsperada": "жена",
+              "explicacao": "Escreve-se ж-е-н-а: «жена» (esposa).",
+              "dica": "Duas sílabas. O primeiro som é o «j» de «já».",
+              "id": "ru-002-p02"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "музей",
+              "respostaEsperada": "музей",
+              "explicacao": "Escreve-se м-у-з-е-й: «музей». O «й» fecha a palavra com um i curto.",
+              "dica": "O último som é um i curto, escrito com uma letra que você viu hoje.",
+              "id": "ru-002-p03"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Escreva em russo: «Não, isto não é uma casa.»",
+              "respostaEsperada": "Нет, это не дом.",
+              "explicacao": "«Нет» responde, «это» aponta, «не» nega e «дом» é a casa. Não há verbo.",
+              "dica": "Quatro palavras: a resposta curta, «это», a negação e a coisa.",
+              "id": "ru-002-p04"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene: «Sim, é um museu.»",
+              "opcoes": [
+                "музей",
+                "Да",
+                "это"
+              ],
+              "gabarito": "Да, это музей.",
+              "explicacao": "A resposta começa com «Да»; depois vem «это» e a coisa, sem verbo.",
+              "dica": "Comece pela resposta curta e depois use o padrão «это» e a coisa.",
+              "id": "ru-002-p05"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça «музей» e repita com a força no «зей». Depois mostre a resposta.",
+              "audio": "музей",
+              "respostaEsperada": "музе́й",
+              "explicacao": "Museu. A força cai no «зей».",
+              "id": "ru-002-p06"
             }
           ]
         },
@@ -760,6 +831,8 @@
               ],
               "gabarito": "Привет!",
               "explicacao": "Começa com «пр» e termina em t: privét, o oi informal. «Пока» é tchau e «Здравствуйте» é muito mais longo.",
+              "passo": 2,
+              "dica": "A palavra é curta e termina em t.",
               "id": "ru-002-e17"
             },
             {
@@ -773,6 +846,8 @@
               ],
               "gabarito": "Здравствуйте!",
               "explicacao": "A palavra longa, com muitas consoantes juntas, é a saudação formal: zdrástvuitie.",
+              "passo": 3,
+              "dica": "É a palavra longa, cheia de consoantes juntas.",
               "id": "ru-002-e18"
             },
             {
@@ -786,6 +861,7 @@
               ],
               "gabarito": "Доброе утро!",
               "explicacao": "«утро» (útra) quer dizer manhã. Você ouviu «ú-tra» no fim.",
+              "dica": "Ouça o final: é a parte do dia em que se acorda.",
               "id": "ru-002-e19"
             },
             {
@@ -799,6 +875,7 @@
               ],
               "gabarito": "Добрый вечер!",
               "explicacao": "No fim da saudação, «вечер» (viécher) quer dizer noite, o momento de chegar ao fim do dia.",
+              "dica": "Ouça o final: é o fim do dia.",
               "id": "ru-002-e20"
             },
             {
@@ -812,6 +889,8 @@
               ],
               "gabarito": "До свидания!",
               "explicacao": "«До свидания» é a despedida formal, em duas palavras, com um «ia» no fim. «Пока» tem só duas sílabas.",
+              "passo": 3,
+              "dica": "É a despedida em duas palavras.",
               "id": "ru-002-e21"
             },
             {
@@ -824,6 +903,8 @@
               ],
               "gabarito": "Привет",
               "explicacao": "«Привет» é informal. «Здравствуйте» e «До свидания» são formais.",
+              "passo": 2,
+              "dica": "Para um amigo, escolha a forma sem cerimônia.",
               "id": "ru-002-e22"
             },
             {
@@ -836,6 +917,8 @@
               ],
               "gabarito": "Доброе утро",
               "explicacao": "É de manhã e o chefe pede respeito: «Доброе утро» (bom dia) serve. «Привет» é íntimo e «Пока» é despedida.",
+              "passo": 3,
+              "dica": "O chefe merece respeito, e é de manhã.",
               "id": "ru-002-e23"
             },
             {
@@ -848,6 +931,7 @@
               ],
               "gabarito": "час",
               "explicacao": "«час» (chas) é hora. «чай» é chá e «центр» é centro.",
+              "dica": "Não é a bebida: é a medida de tempo.",
               "id": "ru-002-e24"
             },
             {
@@ -860,6 +944,7 @@
               ],
               "gabarito": "Ч",
               "explicacao": "«Ч» é o tch de «час». O «Ш» soa x de «xícara» e o «Ц» soa ts.",
+              "dica": "Pense em «час»: o som tch abre a palavra.",
               "id": "ru-002-e25"
             },
             {
@@ -872,6 +957,7 @@
               ],
               "gabarito": "Ш",
               "explicacao": "«Ш» é o x de «школа». O «Ч» soa tch e o «Ц» soa ts.",
+              "dica": "Pense em «школа»: o som x abre a palavra.",
               "id": "ru-002-e26"
             },
             {
@@ -884,6 +970,8 @@
               ],
               "gabarito": "Привет",
               "explicacao": "Ao amigo que diz «Привет», responde-se do mesmo jeito. «До свидания» é despedida formal.",
+              "passo": 2,
+              "dica": "A um amigo que diz «Привет», o que você responde?",
               "id": "ru-002-e27"
             },
             {
@@ -896,6 +984,7 @@
               ],
               "gabarito": "Пожалуйста",
               "explicacao": "A resposta educada a um agradecimento é «Пожалуйста» (de nada), como «Не за что».",
+              "dica": "É a resposta educada a um agradecimento.",
               "id": "ru-002-e28"
             },
             {
@@ -908,6 +997,7 @@
               ],
               "gabarito": "Отлично",
               "explicacao": "«Отлично, спасибо» quer dizer «ótimo, obrigado». «Привет» e «Пока» não respondem a «Как дела?».",
+              "dica": "Que palavra responde «Como vai?» com algo positivo?",
               "id": "ru-002-e29"
             },
             {
@@ -919,6 +1009,7 @@
               ],
               "gabarito": "Доброе утро!",
               "explicacao": "A saudação fixa começa com «Доброе» (bom) e termina com «утро» (manhã).",
+              "dica": "A saudação fixa começa com a palavra «bom».",
               "id": "ru-002-e30"
             },
             {
@@ -927,6 +1018,8 @@
               "audio": "Привет",
               "respostaEsperada": "Привет",
               "explicacao": "Escreva p, r, i, v, e, t. O «п» abre a palavra e o «т» fecha.",
+              "passo": 2,
+              "dica": "Seis letras. A primeira é a letra de «папа».",
               "id": "ru-002-e31"
             },
             {
@@ -935,7 +1028,147 @@
               "audio": "Пока",
               "respostaEsperada": "Пока",
               "explicacao": "Escreva «п», «о», «к», «а». A força está no «ка»: paká, e por isso o primeiro «о» soa «а».",
+              "passo": 2,
+              "dica": "Quatro letras. O primeiro «о» soa quase «а».",
               "id": "ru-002-e32"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Por que o russo tem duas formas para «você»?",
+              "opcoes": [
+                "escolher a certa mostra respeito",
+                "uma é para homens e a outra para mulheres",
+                "uma é do passado e a outra do presente"
+              ],
+              "gabarito": "escolher a certa mostra respeito",
+              "explicacao": "«ты» e «вы» são duas formas de tratamento. Escolher a certa mostra respeito pela outra pessoa.",
+              "passo": 1,
+              "dica": "Pense em «você» e «o senhor» em português.",
+              "id": "ru-002-q01"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Escreva em cirílico o pronome que você usa com um amigo.",
+              "respostaEsperada": "ты",
+              "explicacao": "«ты» é o pronome para amigos, família e crianças.",
+              "passo": 1,
+              "dica": "É o pronome da amizade: tem duas letras e abre com o som t.",
+              "id": "ru-002-q02"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça a saudação para um amigo e repita em voz alta. Depois mostre a resposta.",
+              "audio": "Привет!",
+              "respostaEsperada": "Привет!",
+              "explicacao": "Oi! A saudação informal, para um amigo.",
+              "passo": 2,
+              "id": "ru-002-q03"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Escreva em cirílico a despedida que você diz a um amigo.",
+              "respostaEsperada": "Пока",
+              "explicacao": "«Пока» é a despedida informal, para amigos.",
+              "passo": 2,
+              "dica": "Quatro letras, duas sílabas. Abre com a letra de «папа».",
+              "id": "ru-002-q04"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "Здравствуйте!",
+              "respostaEsperada": "Здравствуйте!",
+              "explicacao": "Escreve-se з-д-р-а-в-с-т-в-у-й-т-е. O primeiro «в» aparece na escrita, mas não na pronúncia.",
+              "passo": 3,
+              "dica": "É longa. O primeiro «в» se escreve, mas não se diz.",
+              "id": "ru-002-q05"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "Доброе утро!",
+              "respostaEsperada": "Доброе утро!",
+              "explicacao": "Escreve-se «Доброе утро!»: a saudação fixa da manhã, que serve ao chefe.",
+              "passo": 3,
+              "dica": "Duas palavras: a primeira quer dizer «bom» e a segunda, «manhã».",
+              "id": "ru-002-q06"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Você fala com duas amigas ao mesmo tempo. Qual pronome usa?",
+              "opcoes": [
+                "вы",
+                "ты",
+                "мы"
+              ],
+              "gabarito": "вы",
+              "explicacao": "«вы» é também o plural: com duas ou mais pessoas, mesmo amigas, diz-se «вы».",
+              "passo": 4,
+              "dica": "Com mais de uma pessoa a forma é outra, mesmo entre amigas.",
+              "id": "ru-002-q07"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Complete: para falar com duas amigas, você diz «___», e não «ты».",
+              "respostaEsperada": "вы",
+              "explicacao": "«вы» serve ao tratamento formal e ao plural.",
+              "passo": 4,
+              "dica": "É o mesmo pronome do tratamento formal.",
+              "id": "ru-002-q08"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Você não sabe se pode tratar alguém por «ты». O que escolhe?",
+              "opcoes": [
+                "«вы»",
+                "«ты»",
+                "nenhum pronome"
+              ],
+              "gabarito": "«вы»",
+              "explicacao": "Na dúvida, use «вы». A outra pessoa pode propor o «ты».",
+              "passo": 5,
+              "dica": "Respeito demais não ofende; intimidade demais pode ofender.",
+              "id": "ru-002-q09"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça a saudação formal e repita em voz alta: é a escolha segura na dúvida. Depois mostre a resposta.",
+              "audio": "Здравствуйте!",
+              "respostaEsperada": "Здравствуйте!",
+              "explicacao": "Olá! A saudação formal é a escolha segura.",
+              "passo": 5,
+              "id": "ru-002-q10"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Escreva em russo uma saudação segura para alguém que você acabou de conhecer.",
+              "respostaEsperada": "Здравствуйте!",
+              "explicacao": "",
+              "passo": 5,
+              "id": "ru-002-q11"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Como se costuma chamar uma chefe mais velha?",
+              "opcoes": [
+                "pelo nome e pelo patronímico",
+                "só pelo apelido",
+                "por «ты» e o primeiro nome"
+              ],
+              "gabarito": "pelo nome e pelo patronímico",
+              "explicacao": "Chefes e pessoas mais velhas costumam ser chamados pelo nome e pelo patronímico, como «Ирина Петровна».",
+              "passo": 6,
+              "dica": "Pense em «Ирина Петровна».",
+              "id": "ru-002-q12"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Escreva em russo a saudação formal para «Ирина Петровна», com o nome dela.",
+              "respostaEsperada": "Здравствуйте, Ирина Петровна!",
+              "explicacao": "Com uma chefe: «Здравствуйте, Ирина Петровна!».",
+              "passo": 6,
+              "dica": "Saudação formal, vírgula, nome e patronímico.",
+              "id": "ru-002-q13"
             }
           ]
         },
@@ -1076,6 +1309,82 @@
           ]
         },
         {
+          "tipo": "palavras",
+          "min": 2,
+          "itens": [
+            {
+              "ru": "Привет!",
+              "translit": "privét",
+              "pt": "oi! (informal)",
+              "en": "hi",
+              "audio": "Привет!"
+            },
+            {
+              "ru": "Здравствуйте!",
+              "translit": "zdrástvuitie",
+              "pt": "olá! (formal)",
+              "en": "hello (formal)",
+              "audio": "Здравствуйте!"
+            },
+            {
+              "ru": "Как тебя зовут?",
+              "translit": "kak tibiá zavút",
+              "pt": "como você se chama? (amigo)",
+              "en": "what's your name?",
+              "audio": "Как тебя зовут?"
+            },
+            {
+              "ru": "Как вас зовут?",
+              "translit": "kak vas zavút",
+              "pt": "como o senhor se chama?",
+              "en": "what's your name? (formal)",
+              "audio": "Как вас зовут?"
+            },
+            {
+              "ru": "Меня зовут Лена",
+              "translit": "miniá zavút liéna",
+              "pt": "eu me chamo Lena",
+              "en": "my name is Lena",
+              "audio": "Меня зовут Лена"
+            },
+            {
+              "ru": "Очень приятно",
+              "translit": "ótchin priátna",
+              "pt": "muito prazer",
+              "en": "nice to meet you",
+              "audio": "Очень приятно"
+            },
+            {
+              "ru": "Мне тоже",
+              "translit": "mnie tózhe",
+              "pt": "eu também, igualmente",
+              "en": "me too",
+              "audio": "Мне тоже"
+            },
+            {
+              "ru": "студент",
+              "translit": "studiént",
+              "pt": "estudante (homem)",
+              "en": "student (m)",
+              "audio": "студент"
+            },
+            {
+              "ru": "студентка",
+              "translit": "studiéntka",
+              "pt": "estudante (mulher)",
+              "en": "student (f)",
+              "audio": "студентка"
+            },
+            {
+              "ru": "Пока!",
+              "translit": "paká",
+              "pt": "tchau! (informal)",
+              "en": "bye",
+              "audio": "Пока!"
+            }
+          ]
+        },
+        {
           "tipo": "gramatica",
           "min": 5,
           "titulo": "Como dizer o seu nome: «Меня зовут…»",
@@ -1141,7 +1450,7 @@
         },
         {
           "tipo": "exercicios",
-          "min": 8,
+          "min": 6,
           "itens": [
             {
               "tipo": "audio-recognition",
@@ -1154,6 +1463,8 @@
               ],
               "gabarito": "Меня зовут Лена.",
               "explicacao": "A frase começa com «Меня зовут» e termina com o nome «Лена» (liéna). Com «Антон», o final seria outro.",
+              "passo": 1,
+              "dica": "A frase começa com a fórmula do nome e termina com um nome curto.",
               "id": "ru-002-e33"
             },
             {
@@ -1167,6 +1478,8 @@
               ],
               "gabarito": "Как вас зовут?",
               "explicacao": "No meio da pergunta você ouviu «вас» (vas), a forma formal. Com «тебя» seria informal.",
+              "passo": 2,
+              "dica": "Ouça a palavra do meio: ela mostra respeito.",
               "id": "ru-002-e34"
             },
             {
@@ -1180,6 +1493,8 @@
               ],
               "gabarito": "Как тебя зовут?",
               "explicacao": "No meio da pergunta você ouviu «тебя» (tibiá), a forma informal. Com «вас» seria formal.",
+              "passo": 2,
+              "dica": "Ouça a palavra do meio: é a forma para um amigo.",
               "id": "ru-002-e35"
             },
             {
@@ -1193,6 +1508,7 @@
               ],
               "gabarito": "Я тоже студент.",
               "explicacao": "Começa com «Я» (eu) e termina em t, sem «ка»: o falante é um homem.",
+              "dica": "Ouça o final da frase: tem «ка» ou não?",
               "id": "ru-002-e36"
             },
             {
@@ -1205,6 +1521,8 @@
               ],
               "gabarito": "Как вас зовут?",
               "explicacao": "Com um desconhecido usa-se o formal «вас». «Как дела?» pergunta como a pessoa está, não o nome.",
+              "passo": 2,
+              "dica": "Com um desconhecido, use a forma de respeito.",
               "id": "ru-002-e37"
             },
             {
@@ -1217,6 +1535,8 @@
               ],
               "gabarito": "Eu me chamo Lena.",
               "explicacao": "«Меня зовут» é a fórmula para dizer o próprio nome. Depois vem o nome, sem mudança.",
+              "passo": 1,
+              "dica": "É a fórmula fixa para dizer o próprio nome.",
               "id": "ru-002-e38"
             },
             {
@@ -1229,6 +1549,8 @@
               ],
               "gabarito": "Очень приятно",
               "explicacao": "«Мне тоже» quer dizer «para mim também». Responde a um «muito prazer».",
+              "passo": 4,
+              "dica": "«Мне тоже» quer dizer «para mim também»: responde a qual frase?",
               "id": "ru-002-e39"
             },
             {
@@ -1241,6 +1563,8 @@
               ],
               "gabarito": "Меня зовут Антон",
               "explicacao": "A fórmula é fixa: «Меня зовут» e depois o nome. «Я зовут» não existe.",
+              "passo": 3,
+              "dica": "A fórmula é fixa e o nome vem no fim.",
               "id": "ru-002-e40"
             },
             {
@@ -1253,6 +1577,8 @@
               ],
               "gabarito": "Меня",
               "explicacao": "Você fala de si mesmo, então usa «меня» (a mim). «тебя» e «вас» são formas para o outro.",
+              "passo": 5,
+              "dica": "Você fala de si mesmo, não do outro.",
               "id": "ru-002-e41"
             },
             {
@@ -1265,6 +1591,8 @@
               ],
               "gabarito": "вас",
               "explicacao": "Ao professor, que merece respeito, usa-se «вас».",
+              "passo": 2,
+              "dica": "O professor merece respeito.",
               "id": "ru-002-e42"
             },
             {
@@ -1277,6 +1605,8 @@
               ],
               "gabarito": "зовут",
               "explicacao": "A fórmula é «Меня зовут» e depois o nome. Sem «зовут» a frase fica incompleta.",
+              "passo": 1,
+              "dica": "Falta o verbo da fórmula fixa.",
               "id": "ru-002-e43"
             },
             {
@@ -1289,6 +1619,8 @@
               ],
               "gabarito": "тоже",
               "explicacao": "«Мне тоже» é a resposta pronta, «para mim também».",
+              "passo": 4,
+              "dica": "É a resposta pronta: «para mim também».",
               "id": "ru-002-e44"
             },
             {
@@ -1301,6 +1633,8 @@
               ],
               "gabarito": "Меня зовут Антон.",
               "explicacao": "A fórmula é fixa: «Меня зовут» e depois o nome, que vem por último.",
+              "passo": 3,
+              "dica": "A fórmula fixa abre a frase e o nome fecha.",
               "id": "ru-002-e45"
             },
             {
@@ -1313,6 +1647,8 @@
               ],
               "gabarito": "Как вас зовут?",
               "explicacao": "A pergunta começa com «Как» (como), depois «вас» e por fim «зовут».",
+              "passo": 2,
+              "dica": "Pergunta: «como», depois a forma de respeito e, por fim, o verbo.",
               "id": "ru-002-e46"
             },
             {
@@ -1321,6 +1657,8 @@
               "audio": "Меня зовут Антон.",
               "respostaEsperada": "Меня зовут Антон.",
               "explicacao": "Três palavras: «Меня», «зовут» e o nome. O «я» de «меня» é uma letra que você vê na aula 3.",
+              "passo": 1,
+              "dica": "Três palavras: a fórmula, o verbo e o nome.",
               "id": "ru-002-e47"
             },
             {
@@ -1329,6 +1667,8 @@
               "audio": "Очень приятно",
               "respostaEsperada": "Очень приятно",
               "explicacao": "Duas palavras. O sinal de «ь» e o «я» chegam na aula 3; por ora, copie com cuidado o que você ouve.",
+              "passo": 4,
+              "dica": "Duas palavras. Copie com cuidado o que ouve: há letras da aula 3.",
               "id": "ru-002-e48"
             },
             {
@@ -1336,6 +1676,41 @@
               "enunciado": "Escreva em russo o que você diz ao seu chefe ao conhecer uma pessoa nova: cumprimente, pergunte o nome dela e diga o seu.",
               "respostaEsperada": "Здравствуйте! Как вас зовут? Меня зовут Антон.",
               "id": "ru-002-e49"
+            },
+            {
+              "tipo": "repeat",
+              "enunciado": "Ouça a frase e repita em voz alta. Depois mostre a resposta.",
+              "audio": "Меня зовут Лена.",
+              "respostaEsperada": "Меня зовут Лена.",
+              "explicacao": "Eu me chamo Lena.",
+              "passo": 1,
+              "id": "ru-002-t01"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Escreva em russo a pergunta formal para saber o nome de um professor.",
+              "respostaEsperada": "Как вас зовут?",
+              "explicacao": "Ao professor, a pergunta é «Как вас зовут?».",
+              "passo": 2,
+              "dica": "Três palavras: «como», a forma de respeito e o verbo «chamam».",
+              "id": "ru-002-t02"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Escreva em russo a pergunta que você faz a um amigo para saber o nome dele.",
+              "respostaEsperada": "Как тебя зовут?",
+              "explicacao": "A um amigo: «Как тебя зовут?».",
+              "passo": 5,
+              "dica": "É a mesma pergunta, mas com a forma do meio que serve a um amigo.",
+              "id": "ru-002-t03"
+            },
+            {
+              "tipo": "producao",
+              "enunciado": "Escreva em russo como você diz o seu nome (pode usar um nome em cirílico).",
+              "respostaEsperada": "Меня зовут Лена.",
+              "explicacao": "",
+              "passo": 5,
+              "id": "ru-002-t04"
             }
           ]
         },
@@ -1375,6 +1750,82 @@
             {
               "pergunta": "Quem é Vera? Responda em russo.",
               "resposta": "Это сестра. Она тоже студентка."
+            }
+          ]
+        },
+        {
+          "tipo": "palavras",
+          "min": 2,
+          "itens": [
+            {
+              "ru": "фото",
+              "translit": "fóta",
+              "pt": "foto",
+              "en": "photo",
+              "audio": "фото"
+            },
+            {
+              "ru": "школа",
+              "translit": "shkóla",
+              "pt": "escola",
+              "en": "school",
+              "audio": "школа"
+            },
+            {
+              "ru": "театр",
+              "translit": "tiátr",
+              "pt": "teatro",
+              "en": "theater",
+              "audio": "театр"
+            },
+            {
+              "ru": "музей",
+              "translit": "muzéi",
+              "pt": "museu",
+              "en": "museum",
+              "audio": "музей"
+            },
+            {
+              "ru": "кино",
+              "translit": "kinó",
+              "pt": "cinema",
+              "en": "cinema",
+              "audio": "кино"
+            },
+            {
+              "ru": "мама",
+              "translit": "máma",
+              "pt": "mãe",
+              "en": "mom",
+              "audio": "мама"
+            },
+            {
+              "ru": "папа",
+              "translit": "pápa",
+              "pt": "papai",
+              "en": "dad",
+              "audio": "папа"
+            },
+            {
+              "ru": "брат",
+              "translit": "brat",
+              "pt": "irmão",
+              "en": "brother",
+              "audio": "брат"
+            },
+            {
+              "ru": "сестра",
+              "translit": "sistrá",
+              "pt": "irmã",
+              "en": "sister",
+              "audio": "сестра"
+            },
+            {
+              "ru": "дом",
+              "translit": "dom",
+              "pt": "casa",
+              "en": "house",
+              "audio": "дом"
             }
           ]
         },
@@ -1546,7 +1997,7 @@
         },
         {
           "tipo": "exercicios",
-          "min": 10,
+          "min": 8,
           "itens": [
             {
               "tipo": "audio-recognition",
@@ -1559,6 +2010,8 @@
               ],
               "gabarito": "Это брат.",
               "explicacao": "A última palavra tem uma sílaba só e termina em t: «брат». «друг» termina em k.",
+              "passo": 8,
+              "dica": "A última palavra tem uma sílaba só e termina em t.",
               "id": "ru-002-e50"
             },
             {
@@ -1572,6 +2025,8 @@
               ],
               "gabarito": "Она студентка.",
               "explicacao": "Começa com «Она» (aná) e termina com «студентка», com o «ка» final que marca a mulher.",
+              "passo": 4,
+              "dica": "Ouça o final da palavra: tem «ка» ou não?",
               "id": "ru-002-e51"
             },
             {
@@ -1585,6 +2040,8 @@
               ],
               "gabarito": "Мы тут.",
               "explicacao": "O pronome é «Мы» (my), nós, e a palavra final é «тут», aqui.",
+              "passo": 4,
+              "dica": "Ouça o pronome do começo e a palavra do fim.",
               "id": "ru-002-e52"
             },
             {
@@ -1598,6 +2055,7 @@
               ],
               "gabarito": "Кто это?",
               "explicacao": "Da aula 1: a pergunta começa com «Кто» (quem). As outras duas começam com «Как» (como).",
+              "dica": "A pergunta abre com «quem».",
               "id": "ru-002-e53"
             },
             {
@@ -1606,6 +2064,8 @@
               "audio": "Я студент.",
               "respostaEsperada": "Я студент.",
               "explicacao": "Duas palavras e nenhum verbo: «Я» e «студент». Quem fala é um homem.",
+              "passo": 3,
+              "dica": "Duas palavras e nenhum verbo. Quem fala é um homem.",
               "id": "ru-002-e54"
             },
             {
@@ -1614,8 +2074,9 @@
               "audio": "Привет! Я Антон. А ты?",
               "respostaEsperada": "Привет! Я Антон. А ты?",
               "explicacao": "Oi! Eu sou o Antón. E você?",
-              "id": "ru-002-r01",
-              "complemento": true
+              "complemento": true,
+              "passo": 1,
+              "id": "ru-002-r01"
             },
             {
               "tipo": "audio-recognition",
@@ -1623,6 +2084,8 @@
               "audio": "Она студентка.",
               "respostaEsperada": "Она студентка.",
               "explicacao": "Sem «é»: «Она» e depois «студентка». A terminação «-ка» mostra que é uma mulher.",
+              "passo": 4,
+              "dica": "Sem «é»: o pronome e depois a palavra com final feminino.",
               "id": "ru-002-e55"
             },
             {
@@ -1631,6 +2094,8 @@
               "audio": "Это папа.",
               "respostaEsperada": "Это папа.",
               "explicacao": "Com «Это», sem verbo. Escreva «папа» com dois «п» e dois «а», como em «мама».",
+              "passo": 11,
+              "dica": "Com «Это», sem verbo. «папа» repete o par «па».",
               "id": "ru-002-e56"
             },
             {
@@ -1643,6 +2108,8 @@
               ],
               "gabarito": "feminino",
               "explicacao": "Termina em «а», e palavras em «а» são femininas.",
+              "passo": 9,
+              "dica": "Olhe a última letra: «а».",
               "id": "ru-002-e57"
             },
             {
@@ -1655,6 +2122,8 @@
               ],
               "gabarito": "neutro",
               "explicacao": "Termina em «о», e palavras em «о» são neutras. O pronome é «оно».",
+              "passo": 10,
+              "dica": "Olhe a última letra: «о».",
               "id": "ru-002-e58"
             },
             {
@@ -1663,8 +2132,9 @@
               "audio": "Отлично! Ты студентка?",
               "respostaEsperada": "Отлично! Ты студентка?",
               "explicacao": "Ótimo! Você é estudante?",
-              "id": "ru-002-r02",
-              "complemento": true
+              "complemento": true,
+              "passo": 1,
+              "id": "ru-002-r02"
             },
             {
               "tipo": "multiple-choice",
@@ -1676,6 +2146,8 @@
               ],
               "gabarito": "masculino",
               "explicacao": "Termina em consoante («д»), e esse é o final típico do masculino.",
+              "passo": 8,
+              "dica": "Olhe a última letra: é uma consoante.",
               "id": "ru-002-e59"
             },
             {
@@ -1688,6 +2160,8 @@
               ],
               "gabarito": "masculino",
               "explicacao": "Termina em «а», mas é um homem. É uma exceção importante: o pronome é «он».",
+              "passo": 11,
+              "dica": "Termina em «а», mas é um homem.",
               "id": "ru-002-e60"
             },
             {
@@ -1700,6 +2174,8 @@
               ],
               "gabarito": "она",
               "explicacao": "«сестра» termina em «а», é feminino, e o pronome do feminino é «она».",
+              "passo": 12,
+              "dica": "Veja a última letra de «сестра» e o gênero que ela indica.",
               "id": "ru-002-e61"
             },
             {
@@ -1712,6 +2188,8 @@
               ],
               "gabarito": "Я студентка",
               "explicacao": "Não há «есть» no presente, e a palavra para mulher é «студентка».",
+              "passo": 6,
+              "dica": "Não há «есть» no presente; a palavra mostra o gênero de quem fala.",
               "id": "ru-002-e62"
             },
             {
@@ -1724,6 +2202,8 @@
               ],
               "gabarito": "мы",
               "explicacao": "«мы» é nós. «они» é eles e «вы» é você formal ou vocês.",
+              "passo": 2,
+              "dica": "Você e mais alguém, juntos.",
               "id": "ru-002-e63"
             },
             {
@@ -1745,6 +2225,8 @@
               ],
               "gabarito": "Он",
               "explicacao": "«брат» é masculino, então o pronome é «Он».",
+              "passo": 12,
+              "dica": "Que gênero tem «брат»?",
               "id": "ru-002-e64"
             },
             {
@@ -1757,6 +2239,8 @@
               ],
               "gabarito": "Она",
               "explicacao": "«сестра» é feminino, então o pronome é «Она».",
+              "passo": 12,
+              "dica": "Que gênero tem «сестра»?",
               "id": "ru-002-e65"
             },
             {
@@ -1769,6 +2253,8 @@
               ],
               "gabarito": "Оно",
               "explicacao": "«кино» é neutro, e o pronome do neutro é «оно».",
+              "passo": 12,
+              "dica": "Que gênero tem «кино»?",
               "id": "ru-002-e66"
             },
             {
@@ -1781,6 +2267,8 @@
               ],
               "gabarito": "я",
               "explicacao": "Quem responde fala de si mesmo, então usa «я» (eu).",
+              "passo": 1,
+              "dica": "Quem responde fala de si mesmo.",
               "id": "ru-002-e67"
             },
             {
@@ -1789,8 +2277,9 @@
               "audio": "Отлично, спасибо. А вы?",
               "respostaEsperada": "Отлично, спасибо. А вы?",
               "explicacao": "Ótimo, obrigado. E a senhora?",
-              "id": "ru-002-r04",
-              "complemento": true
+              "complemento": true,
+              "passo": 1,
+              "id": "ru-002-r04"
             },
             {
               "tipo": "fill-gap",
@@ -1802,6 +2291,7 @@
               ],
               "gabarito": "мама",
               "explicacao": "Da aula 1: a pergunta «Кто это?» pede uma pessoa, e «мама» é a resposta.",
+              "dica": "A pergunta pede uma pessoa. Qual opção é uma pessoa?",
               "id": "ru-002-e68"
             },
             {
@@ -1813,6 +2303,8 @@
               ],
               "gabarito": "Я студент.",
               "explicacao": "Sem verbo: o pronome «Я» vem primeiro e a profissão depois.",
+              "passo": 3,
+              "dica": "Sem verbo: o pronome e depois a profissão.",
               "id": "ru-002-e69"
             },
             {
@@ -1824,12 +2316,15 @@
               ],
               "gabarito": "Мы там.",
               "explicacao": "O pronome vem primeiro e o lugar depois. Não há verbo «estar».",
+              "passo": 4,
+              "dica": "O pronome primeiro e o lugar depois.",
               "id": "ru-002-e70"
             },
             {
               "tipo": "producao",
               "enunciado": "Escreva em russo: «Oi! Eu me chamo ... Eu sou estudante.» Use o seu nome.",
               "respostaEsperada": "Привет! Меня зовут Лена. Я студентка.",
+              "passo": 6,
               "id": "ru-002-e71"
             },
             {
@@ -1837,6 +2332,86 @@
               "enunciado": "Escreva em cirílico: «Bom dia! Como o senhor se chama?»",
               "respostaEsperada": "Доброе утро! Как вас зовут?",
               "id": "ru-002-e72"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Escreva em cirílico o pronome para «eles».",
+              "respostaEsperada": "они",
+              "explicacao": "«они» quer dizer eles ou elas.",
+              "passo": 2,
+              "dica": "Três letras: começa com «о» e termina com «и».",
+              "id": "ru-002-u01"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Para que serve o traço em «Антон — студент»?",
+              "opcoes": [
+                "ocupa o lugar do «é» e pede uma pausa curta",
+                "indica uma pergunta",
+                "separa duas frases"
+              ],
+              "gabarito": "ocupa o lugar do «é» e pede uma pausa curta",
+              "explicacao": "Na escrita, o traço pode ocupar o lugar do «é» entre dois substantivos. Ao falar, faça uma pequena pausa.",
+              "passo": 5,
+              "dica": "Pense no verbo «ser», que o russo não diz no presente.",
+              "id": "ru-002-u02"
+            },
+            {
+              "tipo": "sentence-ordering",
+              "enunciado": "Ordene, com o traço: «Antón é estudante.»",
+              "opcoes": [
+                "студент",
+                "Антон",
+                "—"
+              ],
+              "gabarito": "Антон — студент.",
+              "explicacao": "O traço ocupa o lugar do «é»: «Антон — студент».",
+              "passo": 5,
+              "dica": "O nome abre a frase, o traço ocupa o lugar do «é» e a palavra para estudante homem fecha.",
+              "id": "ru-002-u03"
+            },
+            {
+              "tipo": "multiple-choice",
+              "enunciado": "Como descobrir o gênero de um substantivo russo?",
+              "opcoes": [
+                "olhando a última letra",
+                "olhando a primeira letra",
+                "pelo artigo, como em português"
+              ],
+              "gabarito": "olhando a última letra",
+              "explicacao": "Sem artigo, quem mostra o gênero é a última letra do substantivo.",
+              "passo": 7,
+              "dica": "O russo não tem artigo.",
+              "id": "ru-002-u04"
+            },
+            {
+              "tipo": "fill-gap",
+              "enunciado": "Escreva em português o terceiro gênero do russo, além do masculino e do feminino.",
+              "respostaEsperada": "neutro",
+              "explicacao": "O russo tem masculino, feminino e neutro.",
+              "passo": 7,
+              "dica": "É o gênero que o português não tem.",
+              "id": "ru-002-u05"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "школа",
+              "respostaEsperada": "школа",
+              "explicacao": "Escreve-se ш-к-о-л-а. Termina em «а»: feminino, pronome «она».",
+              "passo": 9,
+              "dica": "Cinco letras; a última torna a palavra feminina.",
+              "id": "ru-002-u06"
+            },
+            {
+              "tipo": "audio-recognition",
+              "enunciado": "Ouça e escreva em cirílico.",
+              "audio": "кино",
+              "respostaEsperada": "кино",
+              "explicacao": "Escreve-se к-и-н-о. Termina em «о»: neutro, pronome «оно».",
+              "passo": 10,
+              "dica": "Quatro letras; a última torna a palavra neutra.",
+              "id": "ru-002-u07"
             }
           ]
         },
@@ -1849,7 +2424,7 @@
         {
           "tipo": "revisao",
           "min": 2,
-          "enunciado": "Escreva em cirílico: obrigado, por favor, bom dia, tchau, até logo."
+          "enunciado": "Escreva em cirílico, de memória: «obrigado», «por favor», «bom dia», «tchau» e «até logo»."
         }
       ]
     }

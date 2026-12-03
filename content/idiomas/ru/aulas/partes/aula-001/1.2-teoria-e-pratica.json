@@ -1,0 +1,40 @@
+{
+  "sessaoIdx": 0,
+  "parte": "1.2",
+  "nome": "teoria-e-pratica",
+  "blocos": [
+    {
+      "tipo": "gramatica",
+      "min": 4,
+      "titulo": "O acento tônico: a sílaba que manda",
+      "explicacao": "PASSO 1: Toda palavra russa com duas sílabas ou mais tem uma sílaba mais forte. Ela é mais longa, mais alta e mais clara. Isso se chama acento tônico. PASSO 2: Nos livros, o acento aparece como um tracinho sobre a vogal forte. Em «мама» (máma), a força está no primeiro «ма». Diga devagar: máma, com força no «má». PASSO 3: Em «она» (aná), a força está na última sílaba. Diga: aná, com força no «ná». Repare que o lugar da força muda de uma palavra para outra. PASSO 4: Palavras de uma sílaba só, como «как» (kak) e «кто» (kto), já são fortes por inteiro. Não há o que escolher. PASSO 5: O acento russo não tem lugar fixo e quase nunca vem escrito. Por isso, sempre que aprender uma palavra nova, ouça o áudio e guarde onde está a força. Ela decide como as vogais soam, e você vê isso na sessão 3.",
+      "comparacao": "em português o acento também muda a palavra: «sábia», «sabia» e «sabiá» são três palavras diferentes. Em russo é igual, só que o acento quase nunca vem escrito.",
+      "exemplos": [
+        {
+          "ru": "ма́ма",
+          "pt": "mãe: a força está no primeiro «ма»"
+        },
+        {
+          "ru": "она́",
+          "pt": "ela: a força está no «на»"
+        },
+        {
+          "ru": "э́то",
+          "pt": "isto é: a força está no «э»"
+        },
+        {
+          "ru": "кот",
+          "pt": "gato: uma sílaba só, forte por inteiro"
+        }
+      ],
+      "erros": [
+        {
+          "errado": "мама, dita «mamá»",
+          "certo": "ма́ма",
+          "motivo": "Em português, «mama» também tem a força na primeira sílaba; em russo, «мама» é má-ma. Em «она́», a força está na última."
+        }
+      ],
+      "tag": "Pronúncia"
+    }
+  ]
+}

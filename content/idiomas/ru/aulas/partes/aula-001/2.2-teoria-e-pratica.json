@@ -1,0 +1,180 @@
+{
+  "sessaoIdx": 1,
+  "parte": "2.2",
+  "nome": "teoria-e-pratica",
+  "blocos": [
+    {
+      "tipo": "palavras",
+      "min": 2,
+      "itens": [
+        {
+          "ru": "нос",
+          "translit": "nos",
+          "pt": "nariz",
+          "en": "nose",
+          "audio": "нос"
+        },
+        {
+          "ru": "сон",
+          "translit": "son",
+          "pt": "sono, sonho",
+          "en": "sleep, dream",
+          "audio": "сон"
+        },
+        {
+          "ru": "торт",
+          "translit": "tort",
+          "pt": "bolo, torta",
+          "en": "cake",
+          "audio": "торт"
+        },
+        {
+          "ru": "кекс",
+          "translit": "kieks",
+          "pt": "bolinho",
+          "en": "cupcake",
+          "audio": "кекс"
+        },
+        {
+          "ru": "сестра",
+          "translit": "sistrá",
+          "pt": "irmã",
+          "en": "sister",
+          "audio": "сестра"
+        },
+        {
+          "ru": "Анна",
+          "translit": "ánna",
+          "pt": "Anna (nome de mulher)",
+          "en": "Anna",
+          "audio": "Анна"
+        },
+        {
+          "ru": "Вера",
+          "translit": "viéra",
+          "pt": "Vera (nome de mulher)",
+          "en": "Vera",
+          "audio": "Вера"
+        },
+        {
+          "ru": "Антон",
+          "translit": "antón",
+          "pt": "Antón (nome de homem)",
+          "en": "Anton",
+          "audio": "Антон"
+        },
+        {
+          "ru": "Макс",
+          "translit": "maks",
+          "pt": "Max (nome de homem)",
+          "en": "Max",
+          "audio": "Макс"
+        }
+      ]
+    },
+    {
+      "tipo": "palavras",
+      "min": 3,
+      "itens": [
+        {
+          "ru": "спасибо",
+          "translit": "spasíba",
+          "pt": "obrigado, obrigada",
+          "en": "thank you",
+          "audio": "спасибо"
+        },
+        {
+          "ru": "не за что",
+          "translit": "nie za shto",
+          "pt": "de nada",
+          "en": "you're welcome",
+          "audio": "не за что"
+        },
+        {
+          "ru": "как дела?",
+          "translit": "kak dielá",
+          "pt": "como vai?",
+          "en": "how are you?",
+          "audio": "как дела?"
+        },
+        {
+          "ru": "хорошо",
+          "translit": "kharashó",
+          "pt": "bem",
+          "en": "well",
+          "audio": "хорошо"
+        },
+        {
+          "ru": "нормально",
+          "translit": "narmálna",
+          "pt": "tudo bem, normal",
+          "en": "okay",
+          "audio": "нормально"
+        },
+        {
+          "ru": "отлично",
+          "translit": "atlíchna",
+          "pt": "ótimo",
+          "en": "excellent",
+          "audio": "отлично"
+        }
+      ]
+    },
+    {
+      "tipo": "dialogo",
+      "min": 4,
+      "titulo": "В кафе / No café",
+      "contexto": "Num café em Moscou, o garçom Антон traz o pedido para Вера e Макс.",
+      "linhas": [
+        {
+          "personagem": "Антон",
+          "ru": "— Вот сок.",
+          "pt": "— Aqui está o suco.",
+          "audio": "Вот сок."
+        },
+        {
+          "personagem": "Макс",
+          "ru": "— Спасибо!",
+          "pt": "— Obrigado!",
+          "audio": "Спасибо!"
+        },
+        {
+          "personagem": "Антон",
+          "ru": "— Не за что.",
+          "pt": "— De nada.",
+          "audio": "Не за что."
+        },
+        {
+          "personagem": "Вера",
+          "ru": "— Это торт?",
+          "pt": "— Isto é bolo?",
+          "audio": "Это торт?"
+        },
+        {
+          "personagem": "Антон",
+          "ru": "— Нет, это кекс.",
+          "pt": "— Não, é bolinho.",
+          "audio": "Нет, это кекс."
+        },
+        {
+          "personagem": "Вера",
+          "ru": "— Отлично! Спасибо.",
+          "pt": "— Ótimo! Obrigada.",
+          "audio": "Отлично! Спасибо."
+        },
+        {
+          "personagem": "Макс",
+          "ru": "— Вера, как дела?",
+          "pt": "— Vera, como vai?",
+          "audio": "Вера, как дела?"
+        },
+        {
+          "personagem": "Вера",
+          "ru": "— Нормально, спасибо.",
+          "pt": "— Tudo bem, obrigada.",
+          "audio": "Нормально, спасибо."
+        }
+      ]
+    }
+  ]
+}

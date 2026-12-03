@@ -1,0 +1,173 @@
+{
+  "sessaoIdx": 3,
+  "parte": "8.2",
+  "nome": "teoria-e-pratica",
+  "blocos": [
+    {
+      "tipo": "gramatica",
+      "min": 5,
+      "titulo": "Os pronomes e a ausência do verbo «ser»",
+      "explicacao": "PASSO 1: Os pronomes são palavras curtas, e você já usou três: «я» (iá), eu; «ты» (ty), tu; e «вы» (vy), o senhor ou vocês. PASSO 2: Os outros são «он» (on), ele; «она» (aná), ela; «оно» (anó), para coisas do gênero neutro; «мы» (my), nós; e «они» (aní), eles ou elas. PASSO 3: Em russo não existe verbo «ser» no presente. Para dizer «eu sou estudante», diga só «Я студент» (iá studiént). Literalmente: «eu estudante». PASSO 4: Isso vale para todos os pronomes: «Он студент», «Она студентка», «Мы тут», «Они там». Sem verbo no meio. PASSO 5: Na escrita, entre dois substantivos, às vezes se põe um traço no lugar do «é»: «Антон — студент». Ao falar, faça uma pequena pausa no lugar do traço. PASSO 6: Quem diz «студент» é homem, e quem diz «студентка» é mulher. Com «Я», a palavra seguinte mostra o gênero de quem fala.",
+      "comparacao": "em português o verbo muda com a pessoa: «eu sou», «ele é», «nós somos». Em russo, no presente, nada muda e nada aparece: só o pronome e o resto da frase.",
+      "exemplos": [
+        {
+          "ru": "Я студент.",
+          "pt": "Eu sou estudante. Um homem fala."
+        },
+        {
+          "ru": "Ты студентка?",
+          "pt": "Você é estudante? A uma amiga."
+        },
+        {
+          "ru": "Вы студент?",
+          "pt": "O senhor é estudante?"
+        },
+        {
+          "ru": "Он брат.",
+          "pt": "Ele é o irmão."
+        },
+        {
+          "ru": "Она сестра.",
+          "pt": "Ela é a irmã."
+        },
+        {
+          "ru": "Мы тут.",
+          "pt": "Nós estamos aqui."
+        },
+        {
+          "ru": "Они там.",
+          "pt": "Eles estão lá."
+        }
+      ],
+      "tabela": [
+        {
+          "pronome": "я",
+          "se fala": "iá",
+          "significa": "eu",
+          "exemplo": "Я студентка."
+        },
+        {
+          "pronome": "ты",
+          "se fala": "ty",
+          "significa": "tu, você (amigo)",
+          "exemplo": "Ты студент?"
+        },
+        {
+          "pronome": "вы",
+          "se fala": "vy",
+          "significa": "o senhor, a senhora, vocês",
+          "exemplo": "Вы студент?"
+        },
+        {
+          "pronome": "он",
+          "se fala": "on",
+          "significa": "ele",
+          "exemplo": "Он брат."
+        },
+        {
+          "pronome": "она",
+          "se fala": "aná",
+          "significa": "ela",
+          "exemplo": "Она сестра."
+        },
+        {
+          "pronome": "оно",
+          "se fala": "anó",
+          "significa": "ele, ela (coisa neutra)",
+          "exemplo": "Это кино. Оно там."
+        },
+        {
+          "pronome": "мы",
+          "se fala": "my",
+          "significa": "nós",
+          "exemplo": "Мы тут."
+        },
+        {
+          "pronome": "они",
+          "se fala": "aní",
+          "significa": "eles, elas",
+          "exemplo": "Они там."
+        }
+      ],
+      "erros": [
+        {
+          "errado": "Я есть студент",
+          "certo": "Я студент",
+          "motivo": "No presente não se usa «есть» no lugar de «é». Basta o pronome e a palavra."
+        },
+        {
+          "errado": "Она студент",
+          "certo": "Она студентка",
+          "motivo": "Para uma mulher, a palavra muda: «студентка»."
+        }
+      ],
+      "tag": "Pronomes"
+    },
+    {
+      "tipo": "gramatica",
+      "min": 5,
+      "titulo": "O gênero dos substantivos: masculino, feminino e neutro",
+      "explicacao": "PASSO 1: Todo substantivo russo tem um gênero: masculino, feminino ou neutro. Você descobre o gênero olhando a última letra. PASSO 2: Termina em consoante, ou em «й»: masculino. Exemplos: «брат» (brat), «дом» (dom), «город» (górat) e «музей» (muzéi). PASSO 3: Termina em «а»: feminino. Exemplos: «мама» (máma), «сестра» (sistrá), «школа» (shkóla) e «жена» (zhená). PASSO 4: Termina em «о»: neutro. Exemplos: «кино» (kinó), «метро» (mitró) e «фото» (fóta). O neutro não existe em português: é um terceiro grupo. PASSO 5: Atenção, o gênero não bate sempre com o português. «Фото» é neutro em russo e feminino em português. «Игра», jogo, é feminino em russo. E «папа» é masculino, embora termine em «а», porque é um homem. PASSO 6: O gênero escolhe o pronome: masculino é «он», feminino é «она» e neutro é «оно». Por isso «брат» é «он», «сестра» é «она» e «кино» é «оно». Outras terminações você vê nas aulas 4 e 5.",
+      "comparacao": "o português só tem masculino e feminino, e o artigo mostra o gênero («o cinema», «a foto»). O russo não tem artigo: a terminação da palavra é que mostra o gênero.",
+      "exemplos": [
+        {
+          "ru": "Это брат. Он студент.",
+          "pt": "Este é o irmão. Ele é estudante."
+        },
+        {
+          "ru": "Это сестра. Она студентка.",
+          "pt": "Esta é a irmã. Ela é estudante."
+        },
+        {
+          "ru": "Это дом. Он там.",
+          "pt": "Esta é a casa. Ela está lá."
+        },
+        {
+          "ru": "Это школа. Она там.",
+          "pt": "Esta é a escola. Ela está lá."
+        },
+        {
+          "ru": "Это кино. Оно там.",
+          "pt": "Este é o cinema. Ele está lá."
+        },
+        {
+          "ru": "Это фото. Оно тут.",
+          "pt": "Esta é a foto. Ela está aqui."
+        }
+      ],
+      "tabela": [
+        {
+          "termina_em": "consoante ou «й»",
+          "gênero": "masculino",
+          "pronome": "он",
+          "exemplos": "брат, дом, город, музей"
+        },
+        {
+          "termina_em": "«а»",
+          "gênero": "feminino",
+          "pronome": "она",
+          "exemplos": "мама, сестра, школа, жена, игра"
+        },
+        {
+          "termina_em": "«о»",
+          "gênero": "neutro",
+          "pronome": "оно",
+          "exemplos": "кино, метро, фото"
+        }
+      ],
+      "erros": [
+        {
+          "errado": "Папа она",
+          "certo": "Папа он",
+          "motivo": "«Папа» termina em «а», mas é um homem. Por isso é masculino e o pronome é «он»."
+        },
+        {
+          "errado": "Кино она",
+          "certo": "Кино оно",
+          "motivo": "Palavras terminadas em «о» são neutras. O pronome é «оно», e não «она»."
+        }
+      ],
+      "tag": "Substantivos"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "sessaoIdx": 0,
+  "parte": "1.3",
+  "nome": "producao",
+  "blocos": [
+    {
+      "tipo": "exercicios",
+      "min": 8,
+      "itens": [
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and choose.",
+          "audio": "мама",
+          "opcoes": [
+            "мама",
+            "кто",
+            "как"
+          ],
+          "gabarito": "мама",
+          "explicacao": "You heard two identical syllables, «ma-ma». «кто» and «как» have only one syllable.",
+          "passo": 2,
+          "dica": "Count the syllables you hear: there are two, and they sound the same.",
+          "id": "ru-001-e01"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and choose.",
+          "audio": "кот",
+          "opcoes": [
+            "кот",
+            "кто",
+            "тот"
+          ],
+          "gabarito": "кот",
+          "explicacao": "The middle sound is «o»: k-o-t. In «кто» the «т» comes before the «о», and «тот» starts with «т».",
+          "dica": "Listen to the middle: a vowel sits between two consonant sounds.",
+          "id": "ru-001-e02"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and choose.",
+          "audio": "как",
+          "opcoes": [
+            "как",
+            "так",
+            "кот"
+          ],
+          "gabarito": "как",
+          "explicacao": "The word starts with the k sound (letter «к»). «так» starts with t.",
+          "dica": "Find the first sound: it is a k, not a t.",
+          "id": "ru-001-e03"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and choose.",
+          "audio": "тот",
+          "opcoes": [
+            "тот",
+            "кот",
+            "так"
+          ],
+          "gabarito": "тот",
+          "explicacao": "It starts and ends with t: tot. «кот» starts with k and «так» ends with k.",
+          "dica": "Compare the first and the last sound: here they are the same.",
+          "id": "ru-001-e04"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Read the word «кот». What does it mean?",
+          "opcoes": [
+            "cat",
+            "mom",
+            "how"
+          ],
+          "gabarito": "cat",
+          "explicacao": "Read letter by letter: «к» (k), «о» (o), «т» (t). Together: kot, cat. «мама» is mom and «как» is how.",
+          "dica": "Read letter by letter, к, о, т, and blend the three sounds.",
+          "id": "ru-001-e05"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Which letter makes the «m» sound, as in «mom»?",
+          "opcoes": [
+            "М",
+            "Т",
+            "К"
+          ],
+          "gabarito": "М",
+          "explicacao": "«М» is the letter in «мама». «Т» makes the t sound and «К» makes the k sound.",
+          "dica": "Think of the first letter of «мама»: the m sound opens the word.",
+          "id": "ru-001-e06"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Which of these words means «who»?",
+          "opcoes": [
+            "кто",
+            "как",
+            "тот"
+          ],
+          "gabarito": "кто",
+          "explicacao": "«кто» (kto) is «who». «как» is «how» and «тот» is «that one».",
+          "dica": "Remember the question about a person: «___ это?».",
+          "id": "ru-001-e07"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "— ___ это? — Это мама. (Who is this?)",
+          "opcoes": [
+            "Кто",
+            "Как",
+            "Тот"
+          ],
+          "gabarito": "Кто",
+          "explicacao": "The answer is about a person, the mother. So the question is «who»: «Кто».",
+          "dica": "The answer is about the mother, a person. Which word asks about people?",
+          "id": "ru-001-e08"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "— Кто это? — Это ___.",
+          "opcoes": [
+            "мама",
+            "как",
+            "кто"
+          ],
+          "gabarito": "мама",
+          "explicacao": "The question asks for a person. «мама» answers it; «как» and «кто» are question words.",
+          "dica": "The question asks for a person. Which option is a person?",
+          "id": "ru-001-e09"
+        },
+        {
+          "tipo": "sentence-ordering",
+          "enunciado": "Put in order: «Who is this?»",
+          "opcoes": [
+            "это",
+            "Кто"
+          ],
+          "gabarito": "Кто это?",
+          "explicacao": "As in English, the question word comes first: «Кто» (who), then «это» (this).",
+          "dica": "The question word comes first, as in English.",
+          "id": "ru-001-e10"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and write in Cyrillic.",
+          "audio": "мама",
+          "respostaEsperada": "мама",
+          "explicacao": "Write letter by letter: м, а, м, а. The word repeats the pair «ма».",
+          "passo": 2,
+          "dica": "Four letters, two identical syllables.",
+          "id": "ru-001-e11"
+        },
+        {
+          "tipo": "producao",
+          "enunciado": "Read «тот кот» aloud and write what it means in English.",
+          "respostaEsperada": "That cat",
+          "passo": 4,
+          "id": "ru-001-e12"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "In a two-syllable Russian word, how many syllables carry the main stress?",
+          "opcoes": [
+            "one",
+            "two",
+            "none"
+          ],
+          "gabarito": "one",
+          "explicacao": "Every Russian word with two or more syllables has exactly one stressed syllable: the longest, loudest and clearest one.",
+          "passo": 1,
+          "dica": "English works the same way: in «REcord» only one syllable is strong.",
+          "id": "ru-001-p01"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Listen to «мама» and repeat it, clapping on the strongest syllable. Then show the answer.",
+          "audio": "мама",
+          "respostaEsperada": "ма́ма",
+          "explicacao": "Mom. The stress is on the first «ма».",
+          "passo": 1,
+          "id": "ru-001-p02"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "Listen to «она». Which syllable is stressed?",
+          "audio": "она",
+          "opcoes": [
+            "the last one: «на»",
+            "the first one: «о»"
+          ],
+          "gabarito": "the last one: «на»",
+          "explicacao": "It is said ah-NAH, with the stress on «NAH». The first syllable, unstressed, is weak and short.",
+          "passo": 3,
+          "dica": "Which of the two syllables is longer and louder?",
+          "id": "ru-001-p03"
+        },
+        {
+          "tipo": "audio-recognition",
+          "enunciado": "Listen and write in Cyrillic.",
+          "audio": "она",
+          "respostaEsperada": "она",
+          "explicacao": "It is spelled «она» and said ah-NAH, with the stress at the end.",
+          "passo": 3,
+          "dica": "Three letters, two syllables. Write it as it is spelled, not as it sounds.",
+          "id": "ru-001-p04"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "How many syllables does «кот» have?",
+          "opcoes": [
+            "one",
+            "two",
+            "three"
+          ],
+          "gabarito": "one",
+          "explicacao": "«кот» has a single vowel, «о», so it is one syllable and strong all the way through.",
+          "passo": 4,
+          "dica": "Count the vowels: each vowel is one syllable.",
+          "id": "ru-001-p05"
+        },
+        {
+          "tipo": "fill-gap",
+          "enunciado": "Write the word for «cat» in Cyrillic (one syllable).",
+          "respostaEsperada": "кот",
+          "explicacao": "«кот» is spelled with «к», «о» and «т».",
+          "passo": 4,
+          "dica": "Think of the sounds k-o-t and write one letter for each sound.",
+          "id": "ru-001-p06"
+        },
+        {
+          "tipo": "multiple-choice",
+          "enunciado": "You meet a new Russian word. How do you find out where its stress is?",
+          "opcoes": [
+            "listen to the audio and remember it",
+            "look for the mark over the vowel, which is always written",
+            "assume it is always on the first syllable"
+          ],
+          "gabarito": "listen to the audio and remember it",
+          "explicacao": "The stress moves from word to word and is almost never written. So listen to the audio and remember where it falls.",
+          "passo": 5,
+          "dica": "Russian stress has no fixed place, and books rarely mark it.",
+          "id": "ru-001-p07"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Listen to «это» and repeat it with the stress on «э». Then show the answer.",
+          "audio": "это",
+          "respostaEsperada": "э́то",
+          "explicacao": "This is. The stress is on the first «э».",
+          "passo": 5,
+          "id": "ru-001-p08"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Listen to «она» and repeat it with the stress at the end. Then show the answer.",
+          "audio": "она",
+          "respostaEsperada": "она́",
+          "explicacao": "She. The stress is on «на».",
+          "passo": 3,
+          "id": "ru-001-p09"
+        },
+        {
+          "tipo": "repeat",
+          "enunciado": "Listen to «кот» and repeat it: one syllable, strong all the way through. Then show the answer.",
+          "audio": "кот",
+          "respostaEsperada": "кот",
+          "explicacao": "Cat. One syllable only.",
+          "passo": 4,
+          "id": "ru-001-p10"
+        }
+      ]
+    },
+    {
+      "tipo": "producao",
+      "min": 4,
+      "enunciado": "Listen to each word and repeat it 3 times, with the stress in the right place: «мама, как, кто, это, тот, кот». Then cover the transliteration and read only the Cyrillic aloud. Finally, point to a family photo and ask «Кто это?».",
+      "exemplo": "Кто это? Это мама."
+    }
+  ]
+}
