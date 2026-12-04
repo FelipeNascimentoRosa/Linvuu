@@ -36,6 +36,7 @@ export function Footer({ semNovidades = false }: { semNovidades?: boolean }) {
           <Link to="/gramatica">{t.nav.gramatica}</Link>
           <Link to="/livros">{LOCALE.codigo === 'pt-BR' ? 'Livros' : 'Books'}</Link>
           <Link to="/materiais-gratuitos">{LOCALE.codigo === 'pt-BR' ? 'Materiais gratuitos' : 'Free materials'}</Link>
+          <Link to="/glossario">{LOCALE.codigo === 'pt-BR' ? 'Glossário' : 'Glossary'}</Link>
           <Link to="/sobre">{t.rodape.sobre}</Link>
           <Link to="/por-que-linvuu">{t.rodape.porQue}</Link>
           {LOCALE.codigo === 'pt-BR' && <Link to="/ex-alunos-udemy">Ex-alunos da Udemy</Link>}

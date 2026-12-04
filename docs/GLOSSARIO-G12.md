@@ -1,6 +1,6 @@
 # Glossário e a trava G12
 
-Código pronto e testado; **nenhum idioma está publicado** porque o prompt-mestre exige revisão linguística humana (G12).
+Publicado em 03/12/2026 com a revisão de Felipe Nascimento Rosa nos 7 idiomas (`content/glossario/revisoes.json`). O prompt-mestre exige revisão linguística humana (G12) e a trava continua valendo: editar qualquer palavra depois fecha a página do idioma até nova revisão.
 As ~3.000 palavras vieram do workspace de rascunho (`linvuu-lote-final/glossario`), não dos livros.
 
 ## Publicar um idioma (quem revisou roda, depois de ler o idioma inteiro)
