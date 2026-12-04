@@ -220,10 +220,10 @@ export function MateriaisIndice() {
         <p className="lead">{en ? HUB_EN.lead : LEAD_HUB}</p>
       </header>
       <ul className="mat-grade">
-        {(en ? MATERIAIS_EN.map((id) => ALFABETOS.find((a) => a.id === id) ?? { id: 'br', slug: '', idioma: 'Portuguese' }) : ALFABETOS).map((a) => (
+        {(en ? MATERIAIS_EN.map((id) => ALFABETOS.find((a) => a.id === id) ?? { id: 'br', slug: '', idioma: 'Portuguese' }) : ALFABETOS).map((a, i) => (
           <li key={a.id} className="mat-cartao" data-tom="verde">
             <Link to={en ? caminhoAulaGratis(a.id) : caminhoAlfabeto(a.slug)} className="mat-cartao-link">
-              <span className="mat-cartao-arte"><img src={`/idiomas/${a.id}.jpg`} alt={altDaFoto(a.id, en)} width={640} height={400} loading="lazy" decoding="async" /></span>
+              <span className="mat-cartao-arte"><img src={`/idiomas/${a.id}.jpg`} alt={altDaFoto(a.id, en)} width={640} height={400} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} decoding="async" /></span>
               <span className="mat-cartao-corpo">
                 <h2>{en ? `${HUB_EN.idioma[a.id]} first session` : `Alfabeto ${a.idioma.charAt(0).toUpperCase() + a.idioma.slice(1)}`}</h2>
                 <span className="mat-cartao-sub">{en ? HUB_EN.sub : SUB_GUIA[a.id] ?? 'Letras, sons e áudio em uma página'}</span>
