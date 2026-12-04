@@ -97,10 +97,6 @@ export default function HomeBrasileiros() {
           </div>
         </div>
       </div>
-      {/* Faixa de idiomas do hero, como no desenho de 04/12/2026: foto pequena e nome, cada um leva ao curso. */}
-      <nav className="br-chips" aria-label={ehCom ? 'Languages' : 'Idiomas'}>
-        {catalogo.map((c) => <Link key={c.id} to={`/curso/${c.id}`}><img src={`/idiomas/${c.id}.jpg`} alt="" width={64} height={40} loading="lazy" decoding="async" /><span>{c.nome}</span></Link>)}
-      </nav>
     </section>
 
     {/* O catálogo vem logo depois do topo: quem quer começar escolhe o idioma sem rolar por três seções antes. */}
