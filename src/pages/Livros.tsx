@@ -6,7 +6,7 @@ import '../livros.css';
 import { LOCALE } from '../i18n';
 import { usePageTitle } from '../lib/usePageTitle';
 import { falar, falarLista, parar } from '../lib/audio';
-import { carregarCapitulo, carregarSumario, capitulosDeAmostra } from '../lib/livrosCliente';
+import { carregarCapitulo, carregarSumario, capitulosDeAmostra, capituloEmCache, sumarioEmCache } from '../lib/livrosCliente';
 import {
   AUTORES, CAPITULOS_GRATIS, LIVROS_DESCRICAO, LIVROS_EM_PRODUCAO, caminhoCapitulo, caminhoLivro, ehTabelaDeFrases, livroDoSite, livrosDoSite, minutosDeLeitura, plano, sumarioDe, tituloLivro, trechos,
   type BlocoLivro, type CapituloLivro, type ItemSumario, type MetaLivro,
@@ -262,10 +262,10 @@ export function LivroCapitulo() {
   const t = tx();
   const m = livroDoSite(id, LOCALE.codigo);
   const num = Number(n);
-  const [cap, setCap] = useState<CapituloLivro | null | undefined>(undefined);
-  const [total, setTotal] = useState(0);
+  const [cap, setCap] = useState<CapituloLivro | null | undefined>(() => (m ? capituloEmCache(m.id, num) : undefined));
+  const [total, setTotal] = useState(() => (m ? sumarioEmCache(m.id)?.length ?? 0 : 0));
   usePageTitle(m && cap ? t.capTitulo(cap.n, cap.titulo, m.nome) : undefined, m && cap ? t.capDesc(m.nome, cap.n, cap.titulo) : undefined, [LOCALE.codigo], !m || !CAPITULOS_GRATIS.includes(num as 1 | 2) || cap === null, true);
-  useEffect(() => { parar(); setCap(undefined); if (m) { carregarCapitulo(m.id, num).then(setCap); carregarSumario(m.id).then((x) => setTotal(x.length)); } return () => parar(); }, [m, num]);
+  useEffect(() => { parar(); setCap(m ? capituloEmCache(m.id, num) : undefined); if (m) { carregarCapitulo(m.id, num).then(setCap); carregarSumario(m.id).then((x) => setTotal(x.length)); } return () => parar(); }, [m, num]);
   if (!m || !CAPITULOS_GRATIS.includes(num as 1 | 2)) return <NaoEncontrada />;
   if (cap === null) return <NaoEncontrada />;
   if (!cap) return <div className="pagina lvr carga"><p className="lvr-sub" role="status">{t.carregandoCap}</p></div>;

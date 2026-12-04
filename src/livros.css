@@ -1,6 +1,6 @@
 /* Leitura dos livros da Coleção Linvuu. Mesma identidade do livro impresso: papel, verde-floresta, ferrugem e ocre;
    Newsreader nos títulos, Source Sans no português e Literata no idioma estudado. */
-.lvr{--lvr-serif:'Newsreader Variable',Georgia,serif;--lvr-est:'Literata Variable',Georgia,serif;--lvr-ferrugem:#8A3B2B;--lvr-aviso:#F6E6E2;--lvr-linha:rgba(29,43,42,.16);--lvr-zebra:#F7F2E9;--lvr-zebra-2:#FBF8F2}
+.lvr{--lvr-serif:'Newsreader Variable',Georgia,serif;--lvr-est:'Literata Variable','Literata Fallback',Georgia,serif;--lvr-ferrugem:#8A3B2B;--lvr-aviso:#F6E6E2;--lvr-linha:rgba(29,43,42,.16);--lvr-zebra:#F7F2E9;--lvr-zebra-2:#FBF8F2}
 .lvr .lv-hero-botoes{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
 .lvr-topo{max-width:760px;margin:0 0 32px}
 .lvr-nota{font-size:14px;color:var(--grafite-65);margin:12px 0 0}

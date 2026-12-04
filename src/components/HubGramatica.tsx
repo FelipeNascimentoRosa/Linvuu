@@ -68,12 +68,22 @@ const TX = {
 const ICONES = [IconeCena, IconeRaio, IconeCamadas, IconeFrase];
 const ICONES_PILAR = [IconeCena, IconeCamadas, IconeFrase];
 
+// Cache dos índices (04/12/2026): main.tsx chama precarregarDadosHub() antes de montar o React em /gramatica, e o hub desenha
+// os números e as listas de primeira, iguais ao HTML pré-renderizado (antes o bloco sumia por um instante: CLS).
+const cacheHub: { guias?: ItemIndiceGuia[]; glossarios?: ItemIndiceGlossario[] } = {};
+const buscarLista = <T,>(caminho: string): Promise<T[]> => fetch(api(caminho), { credentials: 'omit' }).then(async (r) => { const t = await r.text(); const j = r.ok ? JSON.parse(t) : []; return Array.isArray(j) ? j : []; });
+export const precarregarDadosHub = () => Promise.all([
+  buscarLista<ItemIndiceGuia>('/api/gramatica/guias').then((j) => { cacheHub.guias = j; }),
+  buscarLista<ItemIndiceGlossario>('/api/glossario').then((j) => { cacheHub.glossarios = j; }),
+]).catch(() => undefined);
+
 export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 'en'; idiomas: string[]; h1: string; lead: string }) {
   const x = TX[codigo];
   const v = vitrineDo(codigo);
-  const [guias, setGuias] = useState<ItemIndiceGuia[]>([]);
+  const [guias, setGuias] = useState<ItemIndiceGuia[]>(() => cacheHub.guias ?? []);
   useEffect(() => {
     let viva = true;
+    if (cacheHub.guias) return;
     fetch(api('/api/gramatica/guias'), { credentials: 'omit' })
       .then(async (r) => { const t = await r.text(); return r.ok ? JSON.parse(t) : []; })
       .then((j: ItemIndiceGuia[]) => { if (viva && Array.isArray(j)) setGuias(j); })
@@ -81,9 +91,10 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
     return () => { viva = false; };
   }, []);
   // Glossários já revisados (trava G12): a lista vem vazia enquanto nenhum idioma tiver revisão, e então não aparece link nenhum.
-  const [glossarios, setGlossarios] = useState<ItemIndiceGlossario[]>([]);
+  const [glossarios, setGlossarios] = useState<ItemIndiceGlossario[]>(() => cacheHub.glossarios ?? []);
   useEffect(() => {
     let viva = true;
+    if (cacheHub.glossarios) return;
     fetch(api('/api/glossario'), { credentials: 'omit' })
       .then(async (r) => { const t = await r.text(); return r.ok ? JSON.parse(t) : []; })
       .then((j: ItemIndiceGlossario[]) => { if (viva && Array.isArray(j)) setGlossarios(j); })
