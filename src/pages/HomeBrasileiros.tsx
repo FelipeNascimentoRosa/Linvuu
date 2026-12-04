@@ -62,8 +62,8 @@ export default function HomeBrasileiros() {
   };
 
   const pilaresHero = ehCom
-    ? ['Real sentences with audio', 'Review before you forget', 'Grammar explained from English']
-    : ['Frases reais com áudio', 'Revisão antes de esquecer', 'Gramática a partir do português'];
+    ? ['Real sentences with audio', 'Review before you forget', 'Conversation in everyday dialogues', 'Grammar explained from English']
+    : ['Frases reais com áudio', 'Revisão antes de esquecer', 'Conversação em diálogos do dia a dia', 'Gramática a partir do português'];
 
   return <div className="br-home br-home-leve">
     <div className="br-scroll-progresso" aria-hidden="true" />
