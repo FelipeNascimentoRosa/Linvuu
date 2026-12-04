@@ -34,9 +34,10 @@ assert.ok(rpt.includes('<h1>Aulas de russo online, ao vivo com professor</h1>') 
 assert.ok(ren.includes('<h1>Russian classes online, live with a teacher</h1>') && ren.includes('"@type":"Service"') && ren.includes('"@type":"FAQPage"') && ren.includes('What do I study between classes?'));
 assert.ok(!/noindex/.test(rpt) && !/noindex/.test(ren), 'pt e en indexáveis');
 assert.ok(fs.readFileSync('content/sitemaps/br.xml', 'utf8').includes('/russo-online'));
-assert.ok(html('/en').includes('anguage courses for English speakers'));
+// 03/12/2026: título e descrição da home passaram a nomear os 4 pilares (imersão, repetição, conversação, gramática).
+assert.ok(html('/en').includes('<title>Linvuu: immersion, repetition, conversation, grammar</title>'), 'título da home em inglês com os 4 pilares');
 assert.ok(!html('/en').includes('Brazilian learners'));
-assert.ok(html('/en').includes('Spanish, German, French, Russian and Brazilian Portuguese, fully explained in English'));
+assert.ok(html('/en').includes('conversation and grammar for Spanish, German, French, Russian and Brazilian Portuguese, explained in English'), 'a descrição lista os idiomas que o .com oferece');
 assert.ok(!html('/en').includes('Every explanation is in English'), 'a home em inglês não promete explicação em inglês onde ela não existe');
 assert.ok(!html('/en').includes('lessons explained in English'));
 assert.ok(!html('/assinatura').includes('name="robots" content="noindex"'));
