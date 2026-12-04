@@ -8,6 +8,7 @@ import { idFrase, hashFrase, type Baralho } from '../src/lib/gramaticaBaralho.ts
 import { avaliarCartao, contagens, cotaDeNovas, estadoVazio, estreiasHoje, fundirEstados, montarFila, normalizarEstado, previsaoDosDias, previsoes, vencidas, vencidasGravadas, vencidos, NOVAS_POR_DIA, LIMITE_REGISTRO } from '../src/lib/frases/baralhoModelo.ts';
 import { criarArmazemFrases } from '../src/lib/frases/armazemFrases.ts';
 import { diaCivil } from '../src/lib/revisao/fsrsAdaptador.ts';
+import { curvaDeEsquecimento, FILTROS, lembranca, linhasDoBaralho, painelDoBaralho } from '../src/lib/frases/painelBaralho.ts';
 
 const raiz = process.cwd();
 const DIA = 86_400_000;
@@ -148,4 +149,40 @@ assert.equal(normalizarEstado(JSON.parse(JSON.stringify(cheio))).registro.length
 const bloqueado = criarArmazemFrases({ getItem: () => null, setItem: () => { throw new Error('cota'); }, removeItem: () => {} }, () => 'visitante');
 assert.equal(bloqueado.gravar('en', estadoVazio()), false);
 
-console.log(`OK: ${total} frases em 6 baralhos, fila/cota/intercalação, FSRS em dias (1d·2d·3d·10d na estreia, rótulo = vencimento), armazém e fusão visitante→conta.`);
+// 9. Painel do baralho (seções Baralho e Previsão)
+{
+  const bp = baralhoDoIdioma(raiz, 'en')!;
+  const vazio = estadoVazio();
+  assert.deepEqual(painelDoBaralho(bp, vazio, T0), { total: bp.cartoes.length, novas: bp.cartoes.length, vencidas: 0, aprendendo: 0, firmes: 0, recallMedio: null, estabilidadeMedia: null }, 'painel vazio');
+  assert.equal(curvaDeEsquecimento(bp, vazio, T0), null, 'sem frases vistas não há curva');
+  let est = estadoVazio();
+  est = avaliarCartao(est, bp.cartoes[0].id, 'good', T0);
+  est = avaliarCartao(est, bp.cartoes[1].id, 'again', T0);
+  est = avaliarCartao(est, bp.cartoes[2].id, 'easy', T0);
+  const p = painelDoBaralho(bp, est, T0);
+  assert.equal(p.novas, bp.cartoes.length - 3); assert.equal(p.total, bp.cartoes.length);
+  assert.ok(p.recallMedio !== null && p.recallMedio > 0.99 && p.recallMedio <= 1, `recall logo depois de rever: ${p.recallMedio}`);
+  assert.ok(p.estabilidadeMedia !== null && p.estabilidadeMedia > 0);
+  // Definição do FSRS: passado um intervalo igual à estabilidade, a chance de lembrar é 90%.
+  const f0 = est.cartoes[bp.cartoes[0].id];
+  assert.equal(lembranca(f0, Date.parse(f0.last_review)), 1, 'no instante da revisão a lembrança é 1');
+  assert.ok(Math.abs(lembranca(f0, Date.parse(f0.last_review) + f0.stability * DIA) - 0.9) < 1e-9, 'R(S) = 90%');
+  const curva = curvaDeEsquecimento(bp, est, T0, 30)!;
+  assert.equal(curva.length, 31); assert.ok(Math.abs(curva[0] - p.recallMedio!) < 1e-9, 'a curva começa no recall de hoje');
+  for (let i = 1; i < curva.length; i++) assert.ok(curva[i] <= curva[i - 1] + 1e-12, `a curva não sobe sem revisar (dia ${i})`);
+  assert.ok(curva[30] < curva[0] && curva[30] > 0 && curva[30] < 1);
+  // Filtros: cobrem o baralho todo, sem sobra
+  assert.equal(linhasDoBaralho(bp, est, T0).length, bp.cartoes.length);
+  assert.equal(linhasDoBaralho(bp, est, T0, '', 'novas').length, bp.cartoes.length - 3);
+  assert.equal(linhasDoBaralho(bp, est, T0, '', 'aprendendo').length + linhasDoBaralho(bp, est, T0, '', 'revisao').length, 3);
+  assert.deepEqual(FILTROS, ['todos', 'novas', 'aprendendo', 'revisao', 'firmes']);
+  const l0 = linhasDoBaralho(bp, est, T0).find((l) => l.cartao.id === bp.cartoes[0].id)!;
+  assert.ok(l0.dias !== null && l0.dias >= 1 && l0.estabilidade! > 0 && l0.dificuldade! >= 1, 'a linha traz dias, estabilidade e dificuldade');
+  // Busca sem acento e sem diferença de maiúsculas, na tradução
+  const comAcento = bp.cartoes.find((c) => /[áéíóúãõçâêô]/i.test(c.pt.slice(0, 20)))!;
+  const q = comAcento.pt.slice(0, 14).normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
+  assert.ok(linhasDoBaralho(bp, est, T0, q).some((l) => l.cartao.id === comAcento.id), 'busca sem acento acha a frase');
+  assert.equal(linhasDoBaralho(bp, est, T0, 'zzzzqqqq').length, 0);
+}
+
+console.log(`OK: ${total} frases em 6 baralhos, fila/cota/intercalação, FSRS em dias (1d·2d·3d·10d na estreia, rótulo = vencimento), armazém e fusão visitante→conta, painel do baralho (curva FSRS-6: R(S)=90%, filtros e busca).`);

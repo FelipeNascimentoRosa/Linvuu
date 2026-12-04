@@ -132,6 +132,22 @@ try {
           if ((await btnVel.getAttribute('aria-pressed')) !== 'false') throw new Error(`Botão de velocidade não voltou a 1x em ${url}`);
         }
         totalBloqueantes += await rodarAxe(page, `${cen.host}${rota} [${vp.nome}, claro]`);
+        if (rota === '/curso/en/frases') {
+          // Seções Baralho e Previsão, com três frases já vistas gravadas neste navegador (sem estado, a curva não aparece).
+          await page.evaluate(async () => {
+            const b = await (await fetch('/api/gramatica/en/baralho')).json();
+            const agora = new Date().toISOString();
+            const f = { due: new Date(Date.now() + 4 * 864e5).toISOString(), stability: 4, difficulty: 5, elapsed_days: 0, scheduled_days: 4, learning_steps: 0, reps: 1, lapses: 0, state: 2, last_review: agora };
+            localStorage.setItem('linvuu:frases:v1:visitante:en', JSON.stringify({ versao: 1, cartoes: Object.fromEntries(b.cartoes.slice(0, 3).map((c) => [c.id, f])), registro: [] }));
+          });
+          await page.reload({ waitUntil: 'networkidle' });
+          for (const nome of ['Baralho', 'Previsão']) {
+            await page.getByRole('button', { name: nome, exact: true }).click();
+            await page.waitForTimeout(250);
+            if (nome === 'Previsão' && !(await page.locator('svg.pb-curva').count())) throw new Error(`A curva de esquecimento não apareceu em ${url} [${vp.nome}]`);
+            totalBloqueantes += await rodarAxe(page, `${cen.host}${rota} seção ${nome} [${vp.nome}, claro]`);
+          }
+        }
       }
 
       // Alterna para tema escuro na Área do Aluno e audita novamente.

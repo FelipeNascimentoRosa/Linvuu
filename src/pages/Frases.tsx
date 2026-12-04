@@ -19,6 +19,10 @@ import { TEXTOS_FRASES as X } from '../lib/frases/textosFrases';
 import { acaoDaTecla } from '../lib/revisaoWeb/atalhos';
 import { intervaloFalado, intervaloVisivel } from '../lib/revisaoWeb/textos';
 import { proporcaoAcerto } from '../lib/revisaoWeb/resumo';
+import { BaralhoTabela } from '../components/BaralhoTabela';
+import { PrevisaoBaralho } from '../components/PrevisaoBaralho';
+
+type Aba = 'treinar' | 'baralho' | 'previsao';
 
 type Carga = { e: 'carregando' } | { e: 'erro' } | { e: 'nao' } | { e: 'ok'; b: Baralho };
 type Notas = Record<Nota, number>;
@@ -42,6 +46,7 @@ export default function Frases() {
   const [tentativa, setTentativa] = useState(0);
   const [estado, setEstado] = useState<EstadoFrases>(estadoVazio);
   const [unidade, setUnidade] = useState<string>(busca.get('unidade') ?? '');
+  const [aba, setAba] = useState<Aba>('treinar');
   const [fila, setFila] = useState<ItemFila[] | null>(null);
   const [total, setTotal] = useState(0);
   const [feitas, setFeitas] = useState(0);
@@ -275,6 +280,14 @@ export default function Frases() {
           <div><dt>{X.emEstudo}</dt><dd>{c.emEstudo}</dd></div>
           <div><dt>{X.dominadas}</dt><dd>{c.maduras}</dd></div>
         </dl>
+        <div className="pb-abas" role="group" aria-label={X.secoes}>
+          {([['treinar', X.abaTreinar], ['baralho', X.abaBaralho], ['previsao', X.abaPrevisao]] as const).map(([k, rotulo]) => (
+            <button key={k} type="button" aria-pressed={aba === k} onClick={() => setAba(k)}>{rotulo}</button>
+          ))}
+        </div>
+        {aba === 'baralho' && <BaralhoTabela b={b} estado={estado} agora={agora} />}
+        {aba === 'previsao' && <PrevisaoBaralho b={b} estado={estado} agora={agora} />}
+        {aba === 'treinar' && <>
         {b.unidades.length > 1 && (
           <p className="frases-filtro">
             <label htmlFor="frases-unidade">{X.unidade}</label>
@@ -296,6 +309,7 @@ export default function Frases() {
             {semana.map((n, i) => <li key={i}><span className="frases-barra" style={{ height: `${Math.max(4, Math.round((n / max) * 100))}%` }} data-vazia={n === 0 ? '' : undefined} /><b>{n}</b><i>{rotulosSemana[i]}</i></li>)}
           </ol>
         </section>
+        </>}
         <p className="frases-dica">{X.privacidade}</p>
         <p className="frases-acoes">
           <Link className="btn btn-ghost" to={`/gramatica/${curso!.id}`}>{X.verGuias}</Link>

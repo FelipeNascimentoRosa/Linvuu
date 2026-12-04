@@ -1,5 +1,6 @@
 /** Textos do baralho de frases de ouro. Só em português: os guias, e portanto as frases, existem apenas no .com.br. */
 import type { Nota } from '../revisao/fsrsAdaptador';
+import type { EstadoCartao, Filtro } from './painelBaralho';
 
 export const TEXTOS_FRASES = {
   titulo: 'Frases de ouro',
@@ -40,6 +41,27 @@ export const TEXTOS_FRASES = {
   cartaoAcao: 'Rever as frases', cartaoRegiao: 'Frases de ouro',
   guiaTreinar: 'Treinar estas frases com revisão espaçada', guiaTreinarAjuda: (n: number) => `${n} ${n === 1 ? 'frase' : 'frases'} deste guia entram no baralho do curso. Tudo fica neste aparelho.`,
   hubTreinar: (n: number) => `Revisar as ${n} frases de ouro`, hubTreinarAjuda: 'Revisão espaçada: poucas frases novas por dia e a volta das que você está esquecendo.',
+  // Seções da tela inicial (Treinar, Baralho, Previsão)
+  secoes: 'Seções do baralho', abaTreinar: 'Treinar', abaBaralho: 'Baralho', abaPrevisao: 'Previsão',
+  baralhoRegiao: 'Baralho de frases',
+  buscar: (nome: string) => `Buscar em ${nome.toLowerCase()} ou em português…`, buscarRotulo: 'Buscar frase', filtroRotulo: 'Filtrar por estado',
+  filtros: { todos: 'Todas', novas: 'Nunca vistas', aprendendo: 'Aprendendo', revisao: 'Em revisão', firmes: 'Firmes (21+ dias)' } as Record<Filtro, string>,
+  estados: { nova: 'Nova', aprendendo: 'Aprendendo', revisao: 'Em revisão', reaprendendo: 'Reaprendendo' } as Record<EstadoCartao, string>,
+  colFrase: 'Frase', colEstado: 'Estado', colEstab: 'Estabilidade', colDific: 'Dificuldade', colProxima: 'Próxima',
+  tabelaLegenda: 'Cada frase do baralho com o estado da sua memória: estabilidade, dificuldade e quando volta.',
+  nenhuma: 'Nenhuma frase com esse filtro.', limite: (n: number, total: number) => `Mostrando ${n} de ${total} frases. Use a busca ou o filtro para achar as outras.`,
+  statNuncaVistas: 'Nunca vistas', statVencidas: 'Vencidas agora', statAprendendo: 'Aprendendo',
+  vence: { atrasada: (n: number) => (n === 1 ? 'atrasada 1 dia' : `atrasada ${n} dias`), hoje: 'hoje', amanha: 'amanhã', em: (n: number) => `em ${n} dias` },
+  estabilidadeNota: 'Estabilidade: dias até a chance de lembrar cair a 90%. Dificuldade: de 1 (fácil) a 10 (difícil).',
+  previsaoRegiao: 'Previsão do método', statRecall: 'Chance de lembrar hoje', statSemRevisar: 'Sem revisar, em 30 dias', statEstab: 'Estabilidade média', statFirmes: 'Firmes',
+  chegandoT: 'Revisões chegando', chegandoLead: 'Quantas frases vencem em cada dia, nos próximos 14 dias.',
+  chegandoDescricao: (lista: string) => `Frases que vencem em cada dia: ${lista}.`,
+  curvaT: 'Curva do esquecimento',
+  curvaLead: 'Chance média de lembrar, dia a dia, se você não revisasse mais nenhuma frase. É a curva de esquecimento do FSRS-6 aplicada ao seu histórico neste aparelho.',
+  curvaAria: (hoje: number, em30: number) => `Gráfico de área: a chance média de lembrar vai de ${hoje}% hoje a ${em30}% em 30 dias sem revisar`,
+  curvaMeta: (pct: number) => `meta ${pct}%`, curvaEixoDias: 'dias a partir de hoje',
+  curvaTexto: (em30: number) => `Sem revisar, a chance média de lembrar ficaria em ${em30}% daqui a 30 dias.`,
+  curvaVazia: 'Revise algumas frases na seção Treinar: a curva só aparece depois da primeira revisão.',
   dia: (d: Date) => d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }),
   diaCurto: (d: Date) => d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''),
 } as const;

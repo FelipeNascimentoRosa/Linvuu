@@ -461,3 +461,48 @@ main.site-camadas{min-height:100vh}
 .gh-busca{display:block;margin:1rem 0 .4rem;max-width:34rem}
 .gh-busca input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--site-borda-cartao);border-radius:12px;background:var(--site-cartao);color:var(--fg-1);font:inherit}
 .gh-meta{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:13px;color:var(--fg-3)}
+
+/* Baralho de frases: seções Baralho e Previsão (src/components/BaralhoTabela.tsx e PrevisaoBaralho.tsx). */
+.pb-abas{display:flex;flex-wrap:wrap;gap:6px;margin:1.2rem 0 1rem;padding:6px;border:1px solid var(--linha);border-radius:14px;background:var(--bg-recuado)}
+.pb-abas button{flex:1 1 7rem;min-height:48px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--fg-2);font:inherit;font-weight:600;cursor:pointer}
+.pb-abas button[aria-pressed="true"]{background:var(--verde-floresta);color:var(--fg-sobre-marca)}
+.pb-abas button:focus-visible{outline:3px solid var(--mat-ocre);outline-offset:2px}
+.pb-secao{display:grid;gap:1rem}
+.pb-controles{display:grid;grid-template-columns:1fr;gap:.6rem}
+@media (min-width:560px){.pb-controles{grid-template-columns:1fr 13rem}}
+.pb-busca input,.pb-filtro select{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--site-borda-cartao);border-radius:12px;background:var(--site-cartao);color:var(--fg-1);font:inherit}
+.pb-rolagem{max-height:28rem;overflow:auto;border:1px solid var(--site-borda-cartao);border-radius:14px;background:var(--site-cartao)}
+.pb-rolagem:focus-visible{outline:3px solid var(--mat-ocre);outline-offset:2px}
+.pb-tabela{width:100%;border-collapse:collapse;font-size:.95rem}
+.pb-tabela th{position:sticky;top:0;z-index:1;padding:10px 12px;background:var(--site-cartao);border-bottom:1px solid var(--linha);color:var(--fg-3);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:left;white-space:nowrap}
+.pb-tabela td{padding:10px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+.pb-tabela tr:last-child td{border-bottom:0}
+.pb-tabela .pb-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pb-tabela small{color:var(--fg-3)}
+.pb-alvo{display:block;font-weight:600;color:var(--fg-1)}
+.pb-pt{display:block;margin-top:2px;font-size:.88rem;color:var(--fg-3)}
+.pb-estado{display:inline-block;padding:2px 10px;border:1px solid var(--linha);border-radius:999px;font-size:.8rem;white-space:nowrap;color:var(--fg-2)}
+.pb-estado[data-estado="revisao"]{border-color:var(--verde-floresta);color:var(--verde-floresta)}
+.pb-estado[data-estado="aprendendo"],.pb-estado[data-estado="reaprendendo"]{border-color:var(--mat-ocre);color:var(--mat-ocre)}
+.pb-rolagem{container-type:inline-size}
+.pb-col-dific{display:none}
+@container (min-width:640px){.pb-col-dific{display:table-cell}}
+@container (max-width:519px){.pb-col-estado{display:none}}
+.pb-cartao{padding:18px;border:1px solid var(--site-borda-cartao);border-radius:14px;background:var(--site-cartao)}
+.pb-cartao h2{margin:0 0 .3rem}
+.pb-cartao>p{margin:0 0 .8rem;color:var(--fg-3)}
+.pb-barras{list-style:none;display:grid;grid-template-columns:repeat(14,1fr);gap:.25rem;margin:0;padding:0;height:8.5rem;align-items:end}
+.pb-barras li{display:grid;grid-template-rows:1fr auto auto;justify-items:center;gap:.1rem;height:100%;font-size:.72rem}
+.pb-barras .pb-barra{align-self:end;width:100%;max-width:1.8rem;border-radius:4px 4px 0 0;background:var(--verde-floresta)}
+.pb-barras .pb-barra[data-hoje]{background:var(--mat-ocre)}
+.pb-barras .pb-barra[data-vazia]{background:var(--linha)}
+.pb-barras b{font-variant-numeric:tabular-nums}
+.pb-barras i{font-style:normal;color:var(--fg-3);white-space:nowrap}
+@media (max-width:559px){.pb-barras i{font-size:.62rem;writing-mode:vertical-rl;transform:rotate(180deg);height:2.6rem}}
+.pb-curva{display:block;width:100%;height:auto}
+.pb-grade{stroke:var(--linha);stroke-dasharray:3 3}
+.pb-eixo{fill:var(--fg-3);font-size:11px}
+.pb-area{fill:var(--verde-floresta);fill-opacity:.12}
+.pb-linha{fill:none;stroke:var(--verde-floresta);stroke-width:2.5;stroke-linejoin:round}
+.pb-meta{stroke:var(--mat-ocre);stroke-dasharray:6 4}
+.pb-meta-t{fill:var(--mat-ocre);font-size:11px;font-weight:600}
