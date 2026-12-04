@@ -281,3 +281,47 @@
 @media(max-width:900px){
   .br-metodo-grid{grid-template-columns:1fr}
 }
+
+/* Método na home (src/components/HomeMetodo.tsx): fatos, quatro pilares, como é uma aula e a prova com áudio. */
+.hm-fatos{list-style:none;margin:0;padding:18px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 44px;background:var(--sc-mist);border-block:1px solid var(--site-divisor);font-size:15px;font-weight:600;color:var(--br-green)}
+.hm-fatos li{display:flex;align-items:center;gap:10px;min-height:44px}
+.hm-fatos li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--br-gold);flex:none}
+.hm-sec{padding-block:72px}
+.hm-cab{max-width:680px;margin:0 auto 40px;text-align:center}
+.hm-cab h2{margin:10px 0 14px}
+.hm-cab>p:last-child{line-height:1.65;color:var(--site-texto-secundario);font-size:17px}
+.hm-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:750;color:var(--br-gold)}
+.hm-pilares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hm-card{padding:26px 22px;border:1px solid var(--site-borda-cartao);border-radius:18px;background:var(--site-cartao)}
+.hm-num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--sc-mist);color:var(--br-green);font-weight:700;font-size:14px}
+.hm-card h3,.hm-passos h3,.hm-trilha h3{font-family:var(--font-display);font-weight:600;font-size:21px;letter-spacing:-.01em;margin:14px 0 8px}
+.hm-card p,.hm-passos p{font-size:16px;line-height:1.6;color:var(--site-texto-secundario)}
+.hm-aula{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+.hm-passos{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.hm-passos li{display:grid;grid-template-columns:44px 1fr;gap:16px}
+.hm-passos h3{margin-top:0}
+.hm-passo-n{font-family:var(--font-display);font-size:26px;color:var(--br-gold);line-height:1.2}
+.hm-trilha{padding:26px;border:1px solid var(--site-borda-cartao);border-radius:20px;background:var(--site-cartao)}
+.hm-trilha h3{margin-top:0}
+.hm-trilha>p{color:var(--site-texto-secundario);font-size:15px}
+.hm-trilha ol{list-style:none;margin:18px 0;padding:0;display:grid;gap:14px}
+.hm-trilha li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
+.hm-nivel{display:inline-flex;align-items:center;justify-content:center;height:36px;border-radius:999px;background:var(--br-green);color:var(--papel);font-weight:700;font-size:14px}
+.hm-trilha li div{display:grid}
+.hm-trilha li span:not(.hm-nivel){font-size:14px;color:var(--site-texto-secundario)}
+.hm-trilha-n{padding-top:14px;border-top:1px solid var(--site-divisor);font-size:14px;line-height:1.55}
+.hm-provas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.hm-prova{padding:26px;border:1px solid var(--site-borda-cartao);border-radius:20px;background:var(--site-cartao);display:grid;gap:16px;align-content:start}
+.hm-prova-cap{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--br-gold)}
+.hm-cena{padding:14px 16px;border-radius:12px;background:var(--br-green);color:var(--papel);font-size:15px;line-height:1.5}
+.hm-frase{display:flex;align-items:center;gap:14px}
+.hm-som{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--br-green);background:var(--papel);color:var(--br-green);font-size:16px;cursor:pointer}
+.hm-som:hover:not(:disabled){background:var(--br-green);color:var(--papel)}
+.hm-alvo{font-family:var(--font-display);font-size:22px;line-height:1.3}
+.hm-trad{font-size:15px;color:var(--site-texto-secundario)}
+.hm-erro{min-height:0;font-size:13px;color:var(--site-erro)}
+.hm-regra{padding:16px 18px;border-radius:14px;background:var(--sc-mist);display:grid;gap:8px;font-size:15px;line-height:1.6}
+.hm-regra-t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:var(--br-gold)}
+.hm-fonte{font-size:13px;color:var(--site-texto-nota)}
+@media(max-width:960px){.hm-pilares{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-aula,.hm-provas{grid-template-columns:1fr}}
+@media(max-width:560px){.hm-pilares{grid-template-columns:1fr}.hm-sec{padding-block:48px}.hm-fatos{justify-content:flex-start;gap:0 24px}}
