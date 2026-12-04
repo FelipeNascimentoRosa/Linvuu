@@ -16,6 +16,7 @@ import { CURSOS_ATIVOS, cursoComExplicacaoNoSite, coberturaNoSite } from '../lib
 const CATALOGO = { 'pt-BR': ['en', 'es', 'de', 'fr', 'it', 'ru'], en: ['br', 'es', 'de', 'fr', 'ru'] } as const;
 import './home-brasileiros.css';
 import { Avaliacoes } from '../components/Avaliacoes';
+import { HomeMetodo } from '../components/HomeMetodo';
 import { ComparadorFraseViva } from '../components/ComparadorFraseViva';
 import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
 
@@ -115,6 +116,8 @@ export default function HomeBrasileiros() {
         </div>
       </section>
     </div>
+
+    <HomeMetodo />
 
     <div className="br-band br-band-mist">
       <section className="br-section br-why br-motion-item" id="por-que-online" aria-labelledby="br-why-title">
