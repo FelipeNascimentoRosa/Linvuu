@@ -56,7 +56,7 @@ export function indiceDosGlossarios(raiz: string | undefined): ItemIndiceGlossar
   const saida: ItemIndiceGlossario[] = [];
   for (const id of IDIOMAS_GLOSSARIO) {
     const g = glossarioPublico(raiz, id);
-    if (g) saida.push({ idioma: id, nome: g.name, palavras: contarPalavras(g), grupos: g.groups.length });
+    if (g) saida.push({ idioma: id, nome: g.name, palavras: contarPalavras(g), grupos: g.groups.length, assuntos: g.groups.map((s) => s.cat) });
   }
   return saida;
 }

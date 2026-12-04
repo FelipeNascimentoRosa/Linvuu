@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
+import { lazyPre } from './lib/lazyPre';
 import { APK } from './plataforma';
 import { AnalyticsConsent } from './components/AnalyticsConsent';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
@@ -6,32 +7,50 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Home from '@plataforma/Home';
 import Cursos from '@plataforma/Cursos';
 // Portugues, Sobre, PorQue, Contato e ExcluirConta só existem no site: no build do APK o vite.config troca esses módulos por um vazio.
-const Curso = lazy(() => import('@plataforma/Curso'));
-const Dia = lazy(() => import('@plataforma/Dia'));
-const Conta = lazy(() => import('./pages/Conta'));
+const Curso = lazyPre(() => import('@plataforma/Curso'));
+const Dia = lazyPre(() => import('@plataforma/Dia'));
+const Conta = lazyPre(() => import('./pages/Conta'));
 // Revisão espaçada do Web: só no site (no APK a rota redireciona e o módulo vira vazio, ver vite.config).
-const Revisao = lazy(() => import('./pages/Revisao'));
-const Frases = lazy(() => import('./pages/Frases'));
-const RevisaoPublica = lazy(() => import('./pages/RevisaoPublica'));
-const Assinatura = lazy(() => import('@plataforma/Assinatura'));
-const Legal = lazy(() => import('@plataforma/Legal').then((m) => ({ default: m.Legal })));
-const Gramatica = lazy(() => import('./pages/Gramatica'));
-const Glossario = lazy(() => import('./pages/Glossario'));
-const LivroGramatica = lazy(() => import('@plataforma/LivroGramatica'));
-const LivrosIndice = lazy(() => import('./pages/Livros').then((m) => ({ default: m.LivrosIndice })));
-const LivroPagina = lazy(() => import('./pages/Livros').then((m) => ({ default: m.LivroPagina })));
-const LivroCapitulo = lazy(() => import('./pages/Livros').then((m) => ({ default: m.LivroCapitulo })));
-const Sobre = lazy(() => import('./pages/Sobre'));
-const AulasRusso = lazy(() => import('./pages/AulasRusso'));
+const Revisao = lazyPre(() => import('./pages/Revisao'));
+const Frases = lazyPre(() => import('./pages/Frases'));
+const RevisaoPublica = lazyPre(() => import('./pages/RevisaoPublica'));
+const Assinatura = lazyPre(() => import('@plataforma/Assinatura'));
+const Legal = lazyPre(() => import('@plataforma/Legal').then((m) => ({ default: m.Legal })));
+const Gramatica = lazyPre(() => import('./pages/Gramatica'));
+const Glossario = lazyPre(() => import('./pages/Glossario'));
+const LivroGramatica = lazyPre(() => import('@plataforma/LivroGramatica'));
+const LivrosIndice = lazyPre(() => import('./pages/Livros').then((m) => ({ default: m.LivrosIndice })));
+const LivroPagina = lazyPre(() => import('./pages/Livros').then((m) => ({ default: m.LivroPagina })));
+const LivroCapitulo = lazyPre(() => import('./pages/Livros').then((m) => ({ default: m.LivroCapitulo })));
+const Sobre = lazyPre(() => import('./pages/Sobre'));
+const AulasRusso = lazyPre(() => import('./pages/AulasRusso'));
 // Materiais gratuitos (guias de alfabeto): só existe no site, em português; no APK o módulo vira vazio (vite.config).
-const MateriaisIndice = lazy(() => import('./pages/MateriaisGratuitos').then((m) => ({ default: m.MateriaisIndice })));
-const AlfabetoPagina = lazy(() => import('./pages/MateriaisGratuitos').then((m) => ({ default: m.AlfabetoPagina })));
+const MateriaisIndice = lazyPre(() => import('./pages/MateriaisGratuitos').then((m) => ({ default: m.MateriaisIndice })));
+const AlfabetoPagina = lazyPre(() => import('./pages/MateriaisGratuitos').then((m) => ({ default: m.AlfabetoPagina })));
 // Páginas de dúvida (/gramatica/<idioma>/<slug>): só no site, em português; no APK o módulo vira vazio (vite.config).
-const Duvida = lazy(() => import('./pages/Duvida'));
-const PorQue = lazy(() => import('./pages/PorQue'));
-const Contato = lazy(() => import('./pages/Contato'));
-const ExAlunosUdemy = lazy(() => import('./pages/ExAlunosUdemy'));
-const ExcluirConta = lazy(() => import('./pages/ExcluirConta'));
+const Duvida = lazyPre(() => import('./pages/Duvida'));
+const PorQue = lazyPre(() => import('./pages/PorQue'));
+const Contato = lazyPre(() => import('./pages/Contato'));
+const ExAlunosUdemy = lazyPre(() => import('./pages/ExAlunosUdemy'));
+const ExcluirConta = lazyPre(() => import('./pages/ExcluirConta'));
+
+// Pré-carga do módulo da rota aberta (main.tsx espera por ela antes de montar): a página pré-renderizada continua na tela
+// até o React ter o módulo e desenhá-la de novo, sem o esqueleto <Carregando /> no meio (LCP e piscada, 04/12/2026).
+// Padrões por segmento, na mesma forma das <Route> abaixo ('*' = um segmento qualquer).
+const ROTAS_PREGUICOSAS: [string, { precarregar: () => Promise<unknown> }][] = [
+  ['curso/*', Curso], ['curso/*/dia/*', Dia], ['curso/*/revisao', Revisao], ['curso/*/frases', Frases],
+  ['entrar', Conta], ['cadastro', Conta], ['glossario', Glossario], ['glossario/*', Glossario], ['gramatica', Gramatica], ['gramatica/*', Gramatica], ['gramatica/*/*', Duvida],
+  ['livro/gramatica-ru', LivroGramatica], ['livros', LivrosIndice], ['livros/*', LivroPagina], ['livros/*/capitulo/*', LivroCapitulo],
+  ['materiais-gratuitos', MateriaisIndice], ['materiais-gratuitos/*', AlfabetoPagina], ['russo-online', AulasRusso], ['sobre', Sobre],
+  ['por-que-linvuu', PorQue], ['contato', Contato], ['revisao', RevisaoPublica], ['ex-alunos-udemy', ExAlunosUdemy], ['assinatura', Assinatura], ['conta', Assinatura],
+  ['privacidade', Legal], ['termos', Legal], ['excluir-conta', ExcluirConta],
+];
+export function precarregarRota(caminho: string): Promise<unknown> {
+  const semPrefixo = LOCALE.prefixo && caminho.startsWith(LOCALE.prefixo) ? caminho.slice(LOCALE.prefixo.length) : caminho;
+  const partes = semPrefixo.split('/').filter(Boolean);
+  const rota = ROTAS_PREGUICOSAS.find(([padrao]) => { const q = padrao.split('/'); return q.length === partes.length && q.every((x, i) => x === '*' || x === partes[i]); });
+  return rota ? rota[1].precarregar().catch(() => undefined) : Promise.resolve();
+}
 import { Header, BarraInferior, Footer, PrimeiraAbertura } from '@plataforma/Chrome';
 import { SugestaoIdioma } from './components/SugestaoIdioma';
 import NaoEncontrada from './pages/NaoEncontrada';

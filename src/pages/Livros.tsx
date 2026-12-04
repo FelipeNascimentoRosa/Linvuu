@@ -72,8 +72,9 @@ const TX = {
 const tx = () => TX[LOCALE.codigo];
 const autoresTexto = () => AUTORES.map((a) => a.nome).join(tx().e);
 
-function Capa({ m, tamanho = 600 }: { m: MetaLivro; tamanho?: 600 | 900 }) {
-  return <img className="lvr-capa" src={capaDe(m.id).replace('-600', `-${tamanho}`)} srcSet={`${capaDe(m.id)} 600w, ${capaDe(m.id).replace('-600', '-900')} 900w`} sizes="(max-width: 700px) 60vw, 300px" alt={tx().capa(m.nome)} width={600} height={800} loading="lazy" />;
+// A capa no topo da página do livro é o maior elemento da primeira tela (LCP): carrega já, com prioridade alta (04/12/2026).
+function Capa({ m, tamanho = 600, topo = false }: { m: MetaLivro; tamanho?: 600 | 900; topo?: boolean }) {
+  return <img className="lvr-capa" src={capaDe(m.id).replace('-600', `-${tamanho}`)} srcSet={`${capaDe(m.id)} 600w, ${capaDe(m.id).replace('-600', '-900')} 900w`} sizes="(max-width: 700px) 60vw, 300px" alt={tx().capa(m.nome)} width={600} height={800} loading={topo ? "eager" : "lazy"} fetchPriority={topo ? "high" : undefined} />;
 }
 
 // ------------------------------------------------------------------ /livros
@@ -134,7 +135,7 @@ export function LivroPagina() {
     <div className="pagina lvr">
       <nav className="lvr-trilha" aria-label={t.trilha}><Link to="/livros">{t.livros}</Link><span aria-hidden="true"> › </span><span>{m.nome}</span></nav>
       <header className="lvr-livro-topo">
-        <Capa m={m} tamanho={900} />
+        <Capa m={m} tamanho={900} topo />
         <div>
           <h1 className="pagina-h1">{t.titulo(m.nome)}</h1>
           <p className="lvr-info">{t.volume}</p>
