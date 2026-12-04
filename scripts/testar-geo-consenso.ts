@@ -96,7 +96,7 @@ try {
     for (const bot of BOTS_ESPERADOS) {
       assert.ok(rb.corpo.includes(`User-agent: ${bot}`), `${host}/robots.txt declara ${bot}`);
     }
-    for (const linha of ['Allow: /', 'Allow: /llms.txt', 'Allow: /llms-full.txt', 'Allow: /api/gramatica/', 'Disallow: /conta$', 'Disallow: /api/', 'Disallow: /admin/']) {
+    for (const linha of ['Allow: /', 'Allow: /llms.txt', 'Allow: /llms-full.txt', 'Allow: /api/gramatica/', 'Allow: /api/glossario', 'Disallow: /conta$', 'Disallow: /api/', 'Disallow: /admin/']) {
       assert.ok(rb.corpo.includes(linha), `${host}/robots.txt contém "${linha}"`);
     }
     const sitemaps = [...rb.corpo.matchAll(/^Sitemap:\s*(\S+)/gim)].map((m) => m[1]);

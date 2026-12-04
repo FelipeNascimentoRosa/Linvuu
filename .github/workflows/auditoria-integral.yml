@@ -186,18 +186,35 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install linkchecker
           linkchecker --version
+      # Num PR, as URLs que o próprio PR acrescenta ao sitemap ainda não existem ao vivo (só passam a existir no deploy
+      # depois do merge): o rastreio mede as URLs que já estão no sitemap da branch de destino. As novas são listadas à parte;
+      # quem as confere antes do merge é o teste HTTP local (scripts/testar-http-seo.ts), no CI.
+      - name: Buscar os sitemaps da branch de destino
+        if: github.event_name == 'pull_request'
+        run: git fetch --depth=1 origin "${{ github.base_ref }}"
       - name: Rastrear cada URL existente dos dois sitemaps e links internos
         shell: bash
+        env:
+          BASE_REF: ${{ github.event_name == 'pull_request' && github.base_ref || '' }}
         run: |
           mkdir -p reports
           python3 - <<'PY' > reports/urls-auditadas.txt
           from pathlib import Path
-          import re
-          urls=[]
+          import os, re, subprocess, sys
+          urls=set()
+          base=set()
+          ref=os.getenv('BASE_REF','')
           for nome in ['br.xml','com.xml']:
               s=Path('content/sitemaps',nome).read_text()
-              urls.extend(re.findall(r'<loc>(.*?)</loc>',s))
-          print('\n'.join(sorted(set(urls))))
+              urls.update(re.findall(r'<loc>(.*?)</loc>',s))
+              if ref:
+                  b=subprocess.run(['git','show',f'origin/{ref}:content/sitemaps/{nome}'],capture_output=True,text=True).stdout
+                  base.update(re.findall(r'<loc>(.*?)</loc>',b))
+          if ref and base:
+              novas=sorted(urls-base)
+              for u in novas: print('nova neste PR (fora do rastreio ao vivo):',u,file=sys.stderr)
+              urls&=base
+          print('\n'.join(sorted(urls)))
           PY
           mapfile -t urls < reports/urls-auditadas.txt
           echo "URLS no escopo: ${#urls[@]}"

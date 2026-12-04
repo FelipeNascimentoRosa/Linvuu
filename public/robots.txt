@@ -1,5 +1,5 @@
 # Linvuu (https://linvuu.com.br) — politica explicita de bots de busca e IA (GEO-10)
-# Catalogo publico, aulas e capitulos gratuitos e /llms.txt estao liberados para busca e IA; /conta, /api/ (exceto /api/gramatica/) e /admin/ permanecem bloqueados.
+# Catalogo publico, aulas e capitulos gratuitos e /llms.txt estao liberados para busca e IA; /conta, /api/ (exceto /api/gramatica/ e /api/glossario, de que as paginas publicas de gramatica e glossario dependem) e /admin/ permanecem bloqueados.
 
 User-agent: *
 Allow: /
@@ -9,6 +9,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 
@@ -20,6 +21,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 
@@ -31,6 +33,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 
@@ -42,6 +45,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 
@@ -53,6 +57,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 
@@ -64,6 +69,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 
@@ -75,6 +81,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 
@@ -86,6 +93,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 
@@ -97,6 +105,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 
@@ -108,6 +117,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 
@@ -119,6 +129,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 
@@ -130,6 +141,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 
@@ -141,6 +153,7 @@ Disallow: /conta$
 Disallow: /conta/
 Disallow: /conta?
 Allow: /api/gramatica/
+Allow: /api/glossario
 Disallow: /api/
 Disallow: /admin/
 

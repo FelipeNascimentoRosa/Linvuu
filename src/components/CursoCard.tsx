@@ -18,7 +18,7 @@ const CARDS_BR: Record<string, CopyCard> = {
     cta: 'Fazer Aula 1 de Espanhol',
   },
   de: {
-    descricao: 'Curso de alemão online sem o trauma dos casos e gêneros. Entenda der, die, das e a ordem dos verbos com lógica clara em português, 72 aulas (A1 ao B1) e simulados por nível.',
+    descricao: 'Curso de alemão online sem o trauma dos casos e gêneros. Entenda der, die, das e a ordem dos verbos com lógica clara em português, a partir de frases do dia a dia.',
     meta: '72 aulas (A1 ao B1 + introdução B2) · Simulados inclusos',
     cta: 'Fazer Aula 1 de Alemão',
   },
@@ -39,7 +39,7 @@ const CARDS_BR: Record<string, CopyCard> = {
   },
 };
 
-export function CursoCard({ curso, nivel = 3, catalogoRascunho = false }: { curso: Curso; nivel?: 2 | 3; catalogoRascunho?: boolean }) {
+export function CursoCard({ curso, nivel = 3, catalogoRascunho = false, foto = false }: { curso: Curso; nivel?: 2 | 3; catalogoRascunho?: boolean; foto?: boolean }) {
   const Titulo = nivel === 2 ? 'h2' : 'h3';
   const t = useT();
   const ehBr = LOCALE.codigo === 'pt-BR';
@@ -56,11 +56,18 @@ export function CursoCard({ curso, nivel = 3, catalogoRascunho = false }: { curs
   );
 
   const apk = import.meta.env.VITE_ALVO === 'apk' || Capacitor.isNativePlatform();
-  const mostrarCapa = !catalogoRascunho && !apk && ehBr;
+  const mostrarCapa = !catalogoRascunho && !apk && ehBr && !foto;
   const livro = !apk ? livroDoSite(curso.id, LOCALE.codigo) : undefined;
 
   return (
-    <article className="lv-card">
+    <article className={foto ? 'lv-card lv-card-foto' : 'lv-card'}>
+      {/* Foto de referência do idioma (a mesma do hub de gramática), 640×400, com a faixa do nível, como no desenho da home de 04/12/2026. */}
+      {foto && !catalogoRascunho && (
+        <div className="curso-card-foto">
+          <img src={`/idiomas/${curso.id}.jpg`} alt="" width={640} height={400} loading="lazy" decoding="async" />
+          <span className="curso-card-nivel">A1 → B1</span>
+        </div>
+      )}
       <div className="curso-card-topo">
         {catalogoRascunho
           ? <span className={`catalogo-rabisco catalogo-rabisco-${curso.id}`} aria-hidden="true" />

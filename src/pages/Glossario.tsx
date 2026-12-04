@@ -6,7 +6,19 @@ import NaoEncontrada from './NaoEncontrada';
 import { api } from '../lib/api';
 import { LOCALE, useT } from '../i18n';
 import { usePageTitle } from '../lib/usePageTitle';
-import { caminhoGlossario, TEXTOS_GLOSSARIO, type Glossario as TGlossario, type ItemIndiceGlossario } from '../lib/glossario';
+import { caminhoGlossario, falaDaPalavra, TEXTOS_GLOSSARIO, type Glossario as TGlossario, type ItemIndiceGlossario } from '../lib/glossario';
+import { falar, hashTexto } from '../lib/audio';
+
+function OuvirPalavra({ texto, idioma, rotulo }: { texto: string; idioma: string; rotulo: string }) {
+  const [tocando, setTocando] = useState(false);
+  const en = LOCALE.codigo === 'en';
+  return (
+    <button type="button" className="gl-ouvir" data-tocando={tocando || undefined} aria-label={`${en ? 'Listen' : 'Ouvir'}: ${rotulo}`}
+      onClick={async () => { if (tocando) return; setTocando(true); try { await falar(texto, idioma); } finally { setTocando(false); } }}>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 9v6h4l5 4V5L9 9H5z" fill="currentColor" /><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+    </button>
+  );
+}
 
 // /glossario (hub) e /glossario/<idioma>. TRAVA G12: a API só devolve o idioma com revisão humana registrada
 // (content/glossario/revisoes.json); sem ela a resposta é 404 e esta página mostra «não encontrada», como o servidor.
@@ -82,6 +94,13 @@ function Idioma({ idioma }: { idioma: string }) {
     return g.groups.map((s, i) => ({ i, cat: s.cat, words: k ? s.words.filter(([a, b]) => sem(a).includes(k) || sem(b).includes(k)) : s.words })).filter((s) => s.words.length > 0);
   }, [g, q]);
   const achadas = grupos.reduce((n, s) => n + s.words.length, 0);
+  // Áudio por palavra (04/12/2026): o botão só aparece quando há MP3 publicado para ela (index.json do idioma).
+  const [comAudio, setComAudio] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    let vivo = true;
+    fetch(`/audio/${idioma}/index.json`).then((r) => (r.ok ? r.json() : [])).then((l: string[]) => { if (vivo && Array.isArray(l)) setComAudio(new Set(l)); }).catch(() => { /* sem índice: sem botões */ });
+    return () => { vivo = false; };
+  }, [idioma]);
   if (carga.e === 'nao') return <NaoEncontrada />;
   if (carga.e === 'carregando') return <div className="pagina"><Carregando /></div>;
   if (carga.e === 'erro' || !g) return <div className="pagina"><Erro tentar={tentar} /></div>;
@@ -102,7 +121,7 @@ function Idioma({ idioma }: { idioma: string }) {
           <h2 id={`assunto-${s.i + 1}`} className="pagina-h2">{s.cat}</h2>
           <table className="gl-tabela">
             <thead><tr><th scope="col">{x.palavra}</th><th scope="col">{x.traducao}</th></tr></thead>
-            <tbody>{s.words.map(([a, b]) => <tr key={`${a}|${b}`}><td lang={langDe(idioma)}>{a}</td><td>{b}</td></tr>)}</tbody>
+            <tbody>{s.words.map(([a, b]) => <tr key={`${a}|${b}`}><td lang={langDe(idioma)}><span className="gl-palavra">{comAudio.has(hashTexto(falaDaPalavra(a))) && <OuvirPalavra texto={falaDaPalavra(a)} idioma={idioma} rotulo={a} />}{a}</span></td><td>{b}</td></tr>)}</tbody>
           </table>
         </section>
       ))}

@@ -14,15 +14,15 @@
   --r-aula-card:14px;
   --r-aula-control:10px;
 /* Paleta Salt & Cedar (editorial costeiro: Deep Teal, Mist, Paper, Sand e Cedar). */
---verde-floresta:#173F40;
+--verde-floresta:#1E3B2F;
 --papel:#E6EFEE;
 --grafite:#1D2B2A;
 --ocre:#5B3A29;
 
 /* Derivados e superfícies Salt & Cedar */
---verde-900:#0F2E2F;
---verde-800:#173F40;
---verde-700:#24595A;
+--verde-900:#142A21;
+--verde-800:#1E3B2F;
+--verde-700:#2C5442;
 --verde-200:#C9D8D4;
 --verde-100:#E6EFEE;
 --papel-claro:#FBF8F2;
@@ -34,15 +34,15 @@
 --ocre-escuro:#7A4D33; /* bronze cedar: >= 5,3:1 sobre paper, mist e sand */
 --ocre-claro:#E8DCC8;
 --mat-ocre:#7A4D33;
---mat-verde:#173F40;
---mat-vermelho:#24595A; /* terceiro tom dos cartões de materiais: teal médio do template (o nome é histórico) */
+--mat-verde:#1E3B2F;
+--mat-vermelho:#2C5442; /* terceiro tom dos cartões de materiais: teal médio do template (o nome é histórico) */
 
 /* Bandas Salt & Cedar exatas para uso nas seções via var() */
---sc-teal:#173F40;
---sc-teal-2:#0F2E2F;
---sc-teal-mid:#24595A;
---sc-teal-pack:#21504F;
---sc-teal-pack-end:#123334;
+--sc-teal:#1E3B2F;
+--sc-teal-2:#142A21;
+--sc-teal-mid:#2C5442;
+--sc-teal-pack:#26493A;
+--sc-teal-pack-end:#172F25;
 --sc-mist:#E6EFEE;
 --sc-paper:#F7F2E9;
 --sc-sand:#E8DCC8;
@@ -64,7 +64,7 @@
 --sc-ph-1:#CFDCD9;
 --sc-ph-2:#9FB7B3;
 --sc-ph-3:#6F8F8B;
---sc-teal-glow:#24595A;
+--sc-teal-glow:#2C5442;
 
 /* Única cor auxiliar: erro em exercícios. */
 --tijolo:#8A3B2B;
@@ -178,20 +178,20 @@
 /* Website: tons da composição Salt & Cedar. Centralizados para reutilização entre páginas. */
 :root{
 --site-ocre-texto:#7A4D33;
---tinta:#173F40; /* confiança e pagamento (garantia, Stripe). */
+--tinta:#1E3B2F; /* confiança e pagamento (garantia, Stripe). */
 --site-branco:#FBF8F2;
 --home-marfim:#E6EFEE;
 --home-marfim-forte:#F7F2E9;
 --home-azul-claro:#E8DCC8;
 --home-azul-hover:#DFCEB4;
---home-azul-texto:#173F40;
+--home-azul-texto:#1E3B2F;
 --site-cartao:#FBF8F2;
---site-acao-hover:#0F2E2F;
+--site-acao-hover:#142A21;
 --site-texto-lead:#23302F;
 --site-texto-nota:#3E5453;
 --site-halo:#DCE8E6;
 --site-borda-cartao:#D4C8B4;
---site-sombra-demo:#0F2E2F18;
+--site-sombra-demo:#142A2118;
 --site-borda-controle:#B9AE9A;
 --site-seletor:#E6EFEE;
 --site-texto-contexto:#23302F;
@@ -213,17 +213,17 @@
 --site-selecao-borda:#C9A77C;
 --site-texto-plano:#23302F;
 --site-divisor-inverso:#3D6666;
---site-superficie-inversa:#21504F;
+--site-superficie-inversa:#26493A;
 --site-borda-opcao:#B9AE9A;
 --site-selecao:#E8DCC8;
 --site-borda-idioma:#D4C8B4;
 --site-idioma-verde:#E6EFEE;
 --site-idioma-ocre:#F7F2E9;
 --site-idioma-neutro:#EFE5D3;
---site-sombra-cartao:#0F2E2F14;
+--site-sombra-cartao:#142A2114;
 --site-texto-idioma:#23302F;
 --site-colecao:#E8DCC8;
---site-lombada:#173F40;
+--site-lombada:#1E3B2F;
 --site-sombra-livro:#C9B9A2;
 --site-livro-destaque:#C9A77C;
 --site-divisor-faq:#D4C8B4;
@@ -234,8 +234,8 @@
 /* Sombra macia no site público. O cartão da área do aluno continua sem sombra (--r-card:0). */
 --site-sombra-suave:0 2px 0 rgba(35,48,47,.04),0 18px 38px -30px rgba(35,48,47,.45);
 --site-sombra-alta:0 26px 48px -30px rgba(35,48,47,.48);
---site-sombra-botao:0 16px 30px -18px rgba(15,46,47,.65);
---site-sombra-controle:0 10px 20px -12px rgba(15,46,47,.45);
+--site-sombra-botao:0 16px 30px -18px rgba(20,42,33,.65);
+--site-sombra-controle:0 10px 20px -12px rgba(20,42,33,.45);
 --site-sombra-cena:0 30px 72px -36px rgba(35,48,47,.40);
 --site-sombra-linha:0 1px 0 rgba(35,48,47,.06);
 --site-sombra-barra:0 18px 40px -22px rgba(35,48,47,.40);

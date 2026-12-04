@@ -42,6 +42,8 @@ export default function HomeBrasileiros() {
   const catalogo = CATALOGO[LOCALE.codigo].map((id) => CURSOS_ATIVOS.find((c) => c.id === id)).filter((c): c is (typeof CURSOS_ATIVOS)[number] => !!c && cursoComExplicacaoNoSite(c.id));
   const V = vitrineDo(LOCALE.codigo);
   usePageTitle(V.tituloSeo, V.descricao, ['pt-BR', 'en'], false, true);
+  // A segunda frase do título vai em dourado, como no desenho (o texto é o mesmo; só muda a cor).
+  const [titulo1, titulo2] = (() => { const m = V.titulo.match(/^(.*?[.!?])\s+(.+)$/); return m ? [m[1], m[2]] : [V.titulo, '']; })();
   const [idioma, setIdioma] = useState(principais[0] ?? idiomas[0]);
   const [tocando, setTocando] = useState(false);
   const [erro, setErro] = useState('');
@@ -62,19 +64,13 @@ export default function HomeBrasileiros() {
     finally { setTocando(false); }
   };
 
-  const pilaresHero = ehCom
-    ? ['Real sentences with audio', 'Review before you forget', 'Conversation in everyday dialogues', 'Grammar explained from English']
-    : ['Frases reais com áudio', 'Revisão antes de esquecer', 'Conversação em diálogos do dia a dia', 'Gramática a partir do português'];
-
   return <div className="br-home br-home-leve">
     <div className="br-scroll-progresso" aria-hidden="true" />
     <section className="br-hero" aria-labelledby="br-h1">
       <div className="br-hero-in">
         <div className="br-hero-topo br-hero-topo-simples">
-          <h1 id="br-h1">{V.titulo}</h1>
-          <ul className="br-manifesto" aria-label={ehCom ? 'Linvuu pillars' : 'Pilares Linvuu'}>
-            {pilaresHero.map((item) => <li key={item}>{item}</li>)}
-          </ul>
+          <p className="br-selo">{ehCom ? 'Complete method · zero to B1 · explained in English' : 'Método completo · do zero ao B1 · explicado em português'}</p>
+          <h1 id="br-h1">{titulo1}{titulo2 && <> <em>{titulo2}</em></>}</h1>
           <div className="br-hero-acoes">
             <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}/dia/1`} className="br-hero-cta">{V.cta} <span aria-hidden="true">→</span></HomeCourseLink>
             <a className="br-hero-link" href="#idiomas">{h("Ver todos os cursos")}</a>
@@ -101,6 +97,10 @@ export default function HomeBrasileiros() {
           </div>
         </div>
       </div>
+      {/* Faixa de idiomas do hero, como no desenho de 04/12/2026: foto pequena e nome, cada um leva ao curso. */}
+      <nav className="br-chips" aria-label={ehCom ? 'Languages' : 'Idiomas'}>
+        {catalogo.map((c) => <Link key={c.id} to={`/curso/${c.id}`}><img src={`/idiomas/${c.id}.jpg`} alt="" width={64} height={40} loading="lazy" decoding="async" /><span>{c.nome}</span></Link>)}
+      </nav>
     </section>
 
     {/* O catálogo vem logo depois do topo: quem quer começar escolhe o idioma sem rolar por três seções antes. */}
@@ -112,7 +112,7 @@ export default function HomeBrasileiros() {
           <p>{ehCom ? '2 full lessons free in every language.' : 'As 2 primeiras aulas são grátis em qualquer idioma.'}</p>
         </div>
         <div className="site-publico site-catalogo">
-          <div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} />{c.id === 'ru' && <div className="catalogo-livro catalogo-livro-extra"><span>{ehCom ? 'Live classes' : 'Aulas ao vivo'}</span><Link to="/russo-online">{ehCom ? 'Live Russian lessons with a teacher' : 'Aulas de russo ao vivo, com professor'} <span aria-hidden="true">↗</span></Link></div>}</div>)}</div>
+          <div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} foto />{c.id === 'ru' && <div className="catalogo-livro catalogo-livro-extra"><span>{ehCom ? 'Live classes' : 'Aulas ao vivo'}</span><Link to="/russo-online">{ehCom ? 'Live Russian lessons with a teacher' : 'Aulas de russo ao vivo, com professor'} <span aria-hidden="true">↗</span></Link></div>}</div>)}</div>
         </div>
       </section>
     </div>
@@ -187,5 +187,12 @@ export default function HomeBrasileiros() {
         <div>{perguntasDaHome(LOCALE.codigo).map(([p, r]) => <details key={p}><summary>{p}</summary><p>{r}</p></details>)}</div>
       </section>
     </div>
+
+    {/* Faixa final, como no desenho: repete só o convite e o aviso de que não pede cartão (o mesmo texto do herói). */}
+    <section className="br-final" aria-labelledby="br-final-t">
+      <h2 id="br-final-t">{ehCom ? 'Start learning for real.' : 'Comece a aprender de verdade.'}</h2>
+      <p>{V.ctaFino}</p>
+      <HomeCourseLink cta="home_comecar" to={`/curso/${(principais[0] ?? idiomas[0]).id}/dia/1`} className="br-hero-cta">{V.cta} <span aria-hidden="true">→</span></HomeCourseLink>
+    </section>
   </div>;
 }
