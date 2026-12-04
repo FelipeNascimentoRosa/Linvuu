@@ -11,13 +11,12 @@ export function Header() {
   // Mesmo menu nos dois domínios (o .com espelha o .com.br desde 19/11/2026); no APK não há livros.
   const apk = import.meta.env.VITE_ALVO === 'apk';
   // «Cursos» abre o menu nos dois domínios: o curso é o produto e antes só dava para chegar nele pela home (o menu começava em «Livros»).
-  // «Avaliações» saiu do menu (continua na home e no rodapé); com o glossário o menu passou a ter oito itens (03/12/2026).
+  // «Avaliações» saiu do menu (continua na home e no rodapé); o menu tem sete itens.
   const itens = [
     ['/cursos', t.nav.cursos],
     ...(apk ? [] : [['/livros', brasileiro ? 'Livros' : 'Books']]),
     ['/materiais-gratuitos', brasileiro ? 'Materiais gratuitos' : 'Free materials'],
-    // Glossário (trava G12: publicado em 03/12/2026 com a revisão de Felipe Nascimento Rosa); fora do APK, que não tem a página.
-    ...(apk ? [] : [['/glossario', brasileiro ? 'Glossário' : 'Glossary']]),
+    // O Glossário saiu do menu em 04/12/2026: agora é um cartão de Materiais gratuitos (e segue no rodapé).
     ['/por-que-linvuu', t.nav.metodo], ['/#planos', homeText('Planos')],
     ['/#faq', t.nav.duvidas],
     ['/contato', brasileiro ? 'Fale conosco' : 'Contact us'],

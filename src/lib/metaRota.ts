@@ -585,7 +585,7 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
     // Materiais gratuitos: o texto inteiro do guia vai no HTML, para o Google e para quem não executa JavaScript.
     const ma = base.match(/^\/materiais-gratuitos\/([a-z-]+)$/);
     if (base === CAMINHO_MATERIAIS && loc.codigo === 'en') corpo = cabeca(HUB_EN.h1, HUB_EN.lead) + li(MATERIAIS_EN.map((id) => `<a href="${caminhoAulaGratis(id)}">${esc(`${HUB_EN.idioma[id]} first session`)}</a>: ${esc(HUB_EN.sub)}`)) + `<h2>${esc(HUB_EN.conviteT)}</h2><p>${esc(HUB_EN.convite)}</p><p><a href="/cursos">${esc(HUB_EN.conviteCta)}</a></p>`;
-    else if (base === CAMINHO_MATERIAIS) corpo = cabeca(m.titulo ?? '', m.descricao) + li(ALFABETOS.map((a) => `<a href="${caminhoAlfabeto(a.slug)}">${esc(a.titulo)}</a>`));
+    else if (base === CAMINHO_MATERIAIS) corpo = cabeca(m.titulo ?? '', m.descricao) + li([...ALFABETOS.map((a) => `<a href="${caminhoAlfabeto(a.slug)}">${esc(a.titulo)}</a>`), ...(indiceDosGlossarios(d?.raiz).some((x) => glossarioNoIdioma(x.idioma, loc.codigo)) ? ['<a href="/glossario">Glossário por idioma: vocabulário por assunto, com tradução</a>'] : [])]);
     else if (ma && alfabetoPorSlug(ma[1])) {
       const a = alfabetoPorSlug(ma[1])!;
       corpo = cabeca(a.h1, a.lead) + alfabetoParaHtml(a) + `<p><a href="/curso/${a.id}">Conhecer o curso de ${esc(a.idioma)}</a> · <a href="/livros/${a.id}/capitulo/1">Ler o capítulo 1 do livro</a> · <a href="/curso/${a.id}/dia/1">Fazer a Aula 1 grátis</a> · <a href="${CAMINHO_MATERIAIS}">Todos os materiais gratuitos</a></p>`;

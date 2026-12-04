@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { carregarDadosMeta, metaDaRota, conteudoRota } from '../src/lib/metaRota.ts';
-import { IDIOMAS_GLOSSARIO, glossarioNoIdioma, TEXTOS_GLOSSARIO, type Glossario } from '../src/lib/glossario.ts';
+import { IDIOMAS_GLOSSARIO, falaDaPalavra, glossarioNoIdioma, TEXTOS_GLOSSARIO, type Glossario } from '../src/lib/glossario.ts';
 import { contarPalavras, glossarioPublico, hashDoGlossario, indiceDosGlossarios, lerGlossario, revisaoValida } from '../src/lib/glossarioServidor.ts';
 import { comPerfil } from '../src/i18n/locales.ts';
 import { indisponivelNoDominio } from '../src/lib/disponibilidadeDominio.ts';
@@ -40,6 +40,20 @@ for (const id of IDIOMAS_GLOSSARIO) {
   assert.equal(g.words, contarPalavras(g), `${id}: a contagem declarada (${g.words}) é a real (${contarPalavras(g)})`);
   assert.deepEqual(gate.problemasDeSeo(g), [], `${id}: título/descrição fora das faixas de SEO`);
   assert.ok(!/mais usadas|maior frequência|highest-frequency|most used/i.test(`${g.title} ${g.desc}`), `${id}: afirmação de frequência sem fonte no título/descrição`);
+}
+
+// 1b. Áudio por palavra (scripts/gerar-audios-glossario.py): cada palavra publicada tem o MP3 no nome que a página procura.
+// Mesmo hash de hashTexto (src/lib/audio.ts), refeito aqui porque aquele módulo depende do ambiente do navegador.
+const hashTexto = (t: string) => { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(t.normalize('NFC').replace(/́/g, '').trim())) { h ^= c; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+let comAudio = 0;
+for (const id of IDIOMAS_GLOSSARIO) {
+  const g = lerGlossario(raiz, id)!;
+  const indice = new Set<string>(JSON.parse(fs.readFileSync(path.join(raiz, 'public', 'audio', id, 'index.json'), 'utf8')));
+  for (const s of g.groups) for (const [a] of s.words) {
+    const h = hashTexto(falaDaPalavra(a));
+    assert.ok(indice.has(h) && fs.existsSync(path.join(raiz, 'public', 'audio', id, `${h}.mp3`)), `${id}: sem áudio para «${a}» (rode scripts/gerar-audios-glossario.py --idioma ${id})`);
+    comAudio++;
+  }
 }
 
 // 2. Servidor × scripts
@@ -140,4 +154,4 @@ const rev = (id: string, extra: Record<string, unknown> = {}) => ({ revisor: 'Re
 
 fs.rmSync(tmp, { recursive: true, force: true });
 const total = IDIOMAS_GLOSSARIO.reduce((s, id) => s + contarPalavras(lerGlossario(raiz, id)!), 0);
-console.log(`OK: glossário com trava G12: ${IDIOMAS_GLOSSARIO.length} idiomas, ${total} palavras, publicados no repositório: ${publicadosReais.length ? publicadosReais.join(', ') : 'nenhum (todos aguardam revisão humana)'}; sem revisão tudo é 404, edição depois da revisão fecha a página.`);
+console.log(`OK: glossário com trava G12: ${IDIOMAS_GLOSSARIO.length} idiomas, ${total} palavras (${comAudio} com áudio), publicados no repositório: ${publicadosReais.length ? publicadosReais.join(', ') : 'nenhum (todos aguardam revisão humana)'}; sem revisão tudo é 404, edição depois da revisão fecha a página.`);

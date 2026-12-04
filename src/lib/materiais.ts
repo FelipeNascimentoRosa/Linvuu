@@ -35,6 +35,15 @@ export const HUB_EN = {
   convite: "The first 2 lessons of every complete course are free, explained in English, with audio and exercises.",
   conviteCta: "Start a course for free",
 };
+/** Uma frase própria por guia (04/12/2026): antes os cinco cartões repetiam «Letras, sons e áudio em uma página».
+ *  Cada uma resume o que o próprio guia ensina (src/lib/alfabeto/<id>.ts); se o guia mudar, a frase muda junto. */
+export const SUB_GUIA: Record<string, string> = {
+  ru: "As 33 letras do cirílico: as que parecem com as nossas, as que enganam e as novas, com 200 palavras para ler.",
+  de: "As letras são as do português, mas w soa v, v soa f, z soa ts. As trocas que causam quase todo tropeço.",
+  fr: "O francês escreve mais do que fala: o u, o r e o h que enganam, os acentos e as combinações.",
+  it: "c e g antes de e/i, h mudo, gn, gl, sc e as consoantes duplas: as regras que mudam o som.",
+  es: "Cinco vogais sempre claras, o j, o g, o h mudo e o ñ: os sons que enganam quem fala português.",
+};
 export const MATERIAIS_EN = ['ru', 'de', 'fr', 'es', 'br'] as const;
 export const caminhoAulaGratis = (id: string) => `/curso/${id}/dia/1`;
 export const LEAD_HUB = "Guias curtos para estudar sem cadastro e sem pagar. Cada um reúne o alfabeto do idioma em uma página: as letras que parecem com as do português, as que enganam e as que são novas.";

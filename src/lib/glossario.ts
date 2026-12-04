@@ -15,6 +15,10 @@ export interface Glossario {
 export interface RevisaoGlossario { revisor: string; data: string; hash: string }
 export interface ItemIndiceGlossario { idioma: string; nome: string; palavras: number; grupos: number }
 
+/** O texto que a voz lê para uma palavra do glossário: sem o que está entre parênteses e com « / » virando vírgula.
+ *  scripts/gerar-audios-glossario.py usa a mesma regra para nomear o MP3 (hashTexto de src/lib/audio.ts). */
+export const falaDaPalavra = (palavra: string) => palavra.replace(/\s*\([^)]*\)/g, '').replace(/\s*\/\s*/g, ', ').replace(/\s+/g, ' ').trim();
+
 export const IDIOMAS_GLOSSARIO = ['en', 'es', 'fr', 'it', 'de', 'ru', 'br'] as const;
 export const caminhoGlossario = (idioma?: string) => (idioma ? `/glossario/${idioma}` : '/glossario');
 /** O glossário do curso `br` (português para quem fala inglês) vale no .com; os demais, em português, no .com.br. */

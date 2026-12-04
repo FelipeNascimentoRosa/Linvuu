@@ -327,11 +327,11 @@
 @media(max-width:560px){.hm-pilares{grid-template-columns:1fr}.hm-sec{padding-block:48px}.hm-fatos{justify-content:flex-start;gap:0 24px}}
 
 /* Desenho da home de 04/12/2026: selo, segunda frase do título em dourado, faixa de idiomas e cartões com foto. */
-.br-selo{display:block;width:fit-content;max-width:100%;justify-self:start;margin:0 0 18px;padding:7px 14px;border:1px solid rgba(250,249,245,.35);border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--sc-cream-soft)}
+.br-selo{display:block;width:fit-content;max-width:100%;justify-self:start;margin:0 0 18px;padding:7px 14px;border:1px solid var(--linha-sobre-marca);border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--sc-cream-soft)}
 .br-home-leve .br-hero h1 em{display:block;font-style:normal;color:var(--sc-gold)}
 .br-chips{max-width:1200px;margin:0 auto;padding:0 32px 36px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
-.br-chips a{flex:none;scroll-snap-align:start;display:grid;gap:6px;justify-items:center;padding:8px;border:1px solid rgba(250,249,245,.22);border-radius:14px;background:rgba(250,249,245,.06);color:var(--papel-claro);font-size:13px;font-weight:600;min-width:92px}
-.br-chips a:hover{background:rgba(250,249,245,.14)}
+.br-chips a{flex:none;scroll-snap-align:start;display:grid;gap:6px;justify-items:center;padding:8px;border:1px solid var(--linha-sobre-marca);border-radius:14px;background:color-mix(in srgb,var(--papel-claro) 6%,transparent);color:var(--papel-claro);font-size:13px;font-weight:600;min-width:92px}
+.br-chips a:hover{background:color-mix(in srgb,var(--papel-claro) 14%,transparent)}
 .br-chips img{width:76px;height:48px;object-fit:cover;border-radius:8px}
 .site-camadas .site-catalogo .curso-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .site-camadas .site-catalogo .lv-card-foto{padding:0}

@@ -124,10 +124,10 @@ fs.writeFileSync(path.join(raiz, 'content', 'sitemaps', 'com.xml'), xml(linhasGl
 // A página de gramática carrega suas amostras abertas desta API; o acesso pago continua protegido no servidor.
 const robots = (site, en) => {
   const cabecalho = en
-    ? `# Linvuu (${site}) — explicit search and AI crawler policy (GEO-10)\n# Public catalog, free sample lessons, free book chapters and /llms.txt are open to search and AI bots; /conta, /api/ (except /api/gramatica/) and /admin/ remain disallowed.`
-    : `# Linvuu (${site}) — politica explicita de bots de busca e IA (GEO-10)\n# Catalogo publico, aulas e capitulos gratuitos e /llms.txt estao liberados para busca e IA; /conta, /api/ (exceto /api/gramatica/) e /admin/ permanecem bloqueados.`;
+    ? `# Linvuu (${site}) — explicit search and AI crawler policy (GEO-10)\n# Public catalog, free sample lessons, free book chapters and /llms.txt are open to search and AI bots; /conta, /api/ (except /api/gramatica/ and /api/glossario, which the public grammar and glossary pages render from) and /admin/ remain disallowed.`
+    : `# Linvuu (${site}) — politica explicita de bots de busca e IA (GEO-10)\n# Catalogo publico, aulas e capitulos gratuitos e /llms.txt estao liberados para busca e IA; /conta, /api/ (exceto /api/gramatica/ e /api/glossario, de que as paginas publicas de gramatica e glossario dependem) e /admin/ permanecem bloqueados.`;
   const agents = ['*', 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Google-Extended', 'PerplexityBot', 'Perplexity-User', 'Applebot-Extended'];
-  const regras = 'Allow: /\nAllow: /llms.txt\nAllow: /llms-full.txt\nDisallow: /conta$\nDisallow: /conta/\nDisallow: /conta?\nAllow: /api/gramatica/\nDisallow: /api/\nDisallow: /admin/';
+  const regras = 'Allow: /\nAllow: /llms.txt\nAllow: /llms-full.txt\nDisallow: /conta$\nDisallow: /conta/\nDisallow: /conta?\nAllow: /api/gramatica/\nAllow: /api/glossario\nDisallow: /api/\nDisallow: /admin/';
   return `${cabecalho}\n\n${agents.map((agent) => `User-agent: ${agent}\n${regras}`).join('\n\n')}\n\nSitemap: ${site}/sitemap.xml\n`;
 };
 fs.writeFileSync(path.join(raiz, 'public', 'robots.txt'), robots(SITE_BR, false));

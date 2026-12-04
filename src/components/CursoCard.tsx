@@ -18,7 +18,7 @@ const CARDS_BR: Record<string, CopyCard> = {
     cta: 'Fazer Aula 1 de Espanhol',
   },
   de: {
-    descricao: 'Curso de alemão online sem o trauma dos casos e gêneros. Entenda der, die, das e a ordem dos verbos com lógica clara em português, 72 aulas (A1 ao B1) e simulados por nível.',
+    descricao: 'Curso de alemão online sem o trauma dos casos e gêneros. Entenda der, die, das e a ordem dos verbos com lógica clara em português, a partir de frases do dia a dia.',
     meta: '72 aulas (A1 ao B1 + introdução B2) · Simulados inclusos',
     cta: 'Fazer Aula 1 de Alemão',
   },
