@@ -9,6 +9,7 @@ export const CTAS = [
   'home_curso',
   'home_plano',
   'pagina_comecar',
+  'header_comecar',
   'curso_continuar',
   'curso_comecar',
   'paywall_mensal',
