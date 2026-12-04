@@ -273,9 +273,11 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
   // .com (desde 19/11/2026): o hub existe em inglês, com os cartões levando à primeira aula grátis de cada curso.
   if (p === CAMINHO_MATERIAIS && loc.codigo === 'en') return { status: 200, caminho: p, titulo: HUB_EN.titulo, descricao: HUB_EN.descricao, em: ['pt-BR', 'en'], jsonld: [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: HUB_EN.titulo, url: `${SITE}${p}`, inLanguage: 'en', isPartOf: { '@id': ORG_ID }, mainEntity: { '@type': 'ItemList', itemListElement: MATERIAIS_EN.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${caminhoAulaGratis(id)}`, name: `${HUB_EN.idioma[id]} first session` })) } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: loc.codigo === 'en' ? 'Home' : 'Início', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: HUB_EN.titulo, item: `${SITE}${p}` }] },
   ] };
   if (p === CAMINHO_MATERIAIS) return { status: 200, caminho: p, titulo: TITULO_MATERIAIS, descricao: DESCRICAO_MATERIAIS, em: ['pt-BR', 'en'], jsonld: [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: TITULO_MATERIAIS, url: `${SITE}${p}`, inLanguage: 'pt-BR', isPartOf: { '@id': ORG_ID }, mainEntity: { '@type': 'ItemList', itemListElement: ALFABETOS.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${caminhoAlfabeto(a.slug)}`, name: a.titulo })) } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: loc.codigo === 'en' ? 'Home' : 'Início', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: 'Materiais gratuitos', item: `${SITE}${p}` }] },
   ] };
   const am = p.match(/^\/materiais-gratuitos\/([a-z-]+)$/);
   if (am) {
@@ -358,6 +360,7 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
   };
   if (fixas[p]) {
     const jsonld: (WithContext<Thing> | Graph)[] = [];
+    if (p === '/cursos') jsonld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: loc.codigo === 'en' ? 'Home' : 'Início', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: loc.codigo === 'en' ? 'Courses' : 'Cursos', item: `${SITE}/cursos` }] });
     if (p === '/cursos' && d) jsonld.push({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: d.cursos.filter((c) => c.status !== 'em-breve' && c.id !== loc.cursoOculto && explicacaoCompleta(d, c.id, loc.explicacao)).map((c, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Course', author: autoresSchema, name: c.nome, description: c.descricao, url: `${urlAbsolutaEm(loc.codigo, `/curso/${c.id}`)}`, provider: { '@id': ORG_ID, '@type': 'EducationalOrganization', name: 'Linvuu' } } })) });
     if (p === '/assinatura') {
       const en = loc.codigo === 'en';
@@ -595,7 +598,7 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
       const TG = TEXTOS_GLOSSARIO[loc.codigo === 'en' ? 'en' : 'pt-BR'];
       const g = mgl[1] ? glossarioPublico(d?.raiz, mgl[1]) : null;
       if (g) corpo = cabeca(g.title, undefined) + glossarioParaHtml(g, TG);
-      else if (!mgl[1]) corpo = cabeca(TG.hubH1, TG.hubLead) + li(indiceDosGlossarios(d?.raiz).filter((x) => glossarioNoIdioma(x.idioma, loc.codigo)).map((x) => `<a href="${caminhoGlossario(x.idioma)}">${esc(x.nome)}</a>: ${esc(TG.guias(x.palavras))}`));
+      else if (!mgl[1]) { const pub = indiceDosGlossarios(d?.raiz).filter((x) => glossarioNoIdioma(x.idioma, loc.codigo)); corpo = cabeca(TG.hubH1, TG.hubLead) + `<p>${esc(TG.resumo(pub.reduce((n, x) => n + x.palavras, 0), pub.reduce((n, x) => n + x.grupos, 0), pub.length))}</p>` + li(indiceDosGlossarios(d?.raiz).filter((x) => glossarioNoIdioma(x.idioma, loc.codigo)).map((x) => `<a href="${caminhoGlossario(x.idioma)}">${esc(x.nome)}</a>: ${esc(TG.guias(x.palavras))} · ${esc(TG.assuntosDe(x.grupos))}`)) + (pub[0]?.assuntos?.length ? `<p>${esc(TG.assuntos)}: ${esc(pub[0].assuntos.join(' · '))}</p>` : '') + `<h2>${esc(TG.comoTitulo)}</h2><ol>${TG.como.map((c) => `<li>${esc(c)}</li>`).join('')}</ol><p><a href="/gramatica">${esc(TG.gramatica)}</a> · <a href="/cursos">${esc(TG.aulas)}</a></p>`; }
     }
     const md = base.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/);
     if (md && duvidaPor(md[1], md[2])) corpo = cabeca(m.h1 ?? m.titulo ?? '', undefined) + duvidaParaHtml(duvidaPor(md[1], md[2])!);

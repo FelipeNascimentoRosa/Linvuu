@@ -8,7 +8,7 @@ import { BrowserRouter } from 'react-router-dom';
 import './styles.css';
 import './redesign.css';
 import './camadas.css';
-import App from './App.tsx';
+import App, { precarregarRota } from './App.tsx';
 // Aba aberta antes de um deploy: os arquivos antigos sumiram. Recarrega uma vez para pegar a versão nova.
 window.addEventListener('vite:preloadError', (e) => {
   try {
@@ -44,8 +44,19 @@ function AplicacaoDaConta() {
   return <App key={usuario?.uid ?? 'visitante'} />;
 }
 
+// LCP (04/12/2026, docs/lote-mestre/EVIDENCIAS.md): em rede rápida o pacote chegava antes do primeiro quadro e o createRoot
+// apagava o HTML pré-renderizado sem que ele fosse pintado; o maior elemento só aparecia depois de todo o JavaScript rodar,
+// e o Lighthouse simulado somava o download do JS à LCP (3,5–6 s). Quando o #root já traz a página pré-renderizada, a
+// montagem espera o navegador pintar esse HTML (rAF + tarefa seguinte, no máximo 100 ms: aba em segundo plano não pinta).
+// O React redesenha o mesmo DOM em seguida; nada muda para quem usa, só a primeira pintura deixa de esperar o JavaScript.
+const raiz = document.getElementById('root')!;
+const esperarPrimeiraPintura = () => (raiz.firstElementChild && !raiz.querySelector('[data-prerender]') && document.visibilityState === 'visible'
+  ? Promise.race([new Promise<void>((ok) => requestAnimationFrame(() => setTimeout(ok, 0))), new Promise<void>((ok) => setTimeout(ok, 100))])
+  : Promise.resolve());
+
 // Em inglês os títulos traduzidos das aulas chegam antes da primeira tela (um arquivo pequeno, só do idioma escolhido).
-carregarTraducoes().finally(() => createRoot(document.getElementById('root')!).render(
+// Com o módulo da rota já em memória (precarregarRota), o React desenha a página de primeira, sem o esqueleto de carregamento.
+Promise.all([carregarTraducoes().catch(() => undefined), esperarPrimeiraPintura(), precarregarRota(window.location.pathname)]).finally(() => createRoot(raiz).render(
   <ErroGeral>
     <BrowserRouter basename={LOCALE.prefixo || undefined}>
       <AuthProvider>

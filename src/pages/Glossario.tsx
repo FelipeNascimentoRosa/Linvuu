@@ -69,13 +69,20 @@ function Hub() {
       <p className="lead">{x.hubLead}</p>
       {carga.e === 'carregando' && <Carregando />}
       {carga.e === 'erro' && <Erro tentar={tentar} />}
+      {carga.e === 'ok' && <p>{x.resumo(carga.d.reduce((n, i) => n + i.palavras, 0), carga.d.reduce((n, i) => n + i.grupos, 0), carga.d.length)}</p>}
       {carga.e === 'ok' && (
         <ul className="gl-idiomas">
           {carga.d.map((i) => (
-            <li key={i.idioma}><Link to={caminhoGlossario(i.idioma)}><strong>{i.nome}</strong><span>{x.guias(i.palavras)}</span></Link></li>
+            <li key={i.idioma}><Link to={caminhoGlossario(i.idioma)}><strong>{i.nome}</strong><span>{x.guias(i.palavras)} · {x.assuntosDe(i.grupos)}</span></Link></li>
           ))}
         </ul>
       )}
+      {carga.e === 'ok' && carga.d[0]?.assuntos?.length ? <p className="gl-assuntos"><strong>{x.assuntos}:</strong> {carga.d[0].assuntos.join(" · ")}</p> : null}
+      <section aria-labelledby="gl-como" className="gl-como">
+        <h2 id="gl-como" className="pagina-h2">{x.comoTitulo}</h2>
+        <ol>{x.como.map((c) => <li key={c}>{c}</li>)}</ol>
+        <p><Link to="/gramatica">{x.gramatica}</Link> · <Link to="/cursos" data-cta="glossario_hub_aulas">{x.aulas}</Link></p>
+      </section>
     </div>
   );
 }

@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { altDaFoto } from "../lib/fotosIdiomas";
+import { LOCALE } from "../i18n";
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import { getCurso } from '../lib/content';
@@ -10,7 +12,7 @@ import { IconeCamadas, IconeCena, IconeFrase, IconeRaio, Chevron } from './Icone
 // Hub /gramatica no desenho do pacote de referência (referencia-nextjs/page.tsx, «Home»): abertura com foto e os números
 // tirados do índice publicado, cartões por idioma com foto e saudação, o tripé imersão · gramática · repetição, os quatro
 // passos de cada guia, um primeiro capítulo por idioma e a lista completa dos guias (links rastreáveis no HTML do prerender).
-// Fotos e saudações vêm do pacote (public/idiomas, gramatica.ts → LANGS). A foto do topo é decorativa (alt vazio) e tem
+// Fotos e saudações vêm do pacote (public/idiomas, gramatica.ts → LANGS). A foto do topo tem alt descritivo (src/lib/fotosIdiomas.ts) e tem
 // largura e altura declaradas; as dos cartões carregam com loading="lazy" (ficam abaixo da primeira tela no celular).
 
 /** Saudação de cada idioma, copiada de referencia-nextjs/gramatica.ts (LANGS). */
@@ -98,7 +100,7 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
   return (
     <>
       <section className="hg-abertura hg-com-foto" aria-labelledby="hg-h1">
-        <img className="hg-foto" src="/idiomas/uk-towerbridge.jpg" alt="" width={1200} height={520} decoding="async" />
+        <img className="hg-foto" src="/idiomas/uk-towerbridge.jpg" alt={altDaFoto("uk-towerbridge", LOCALE.codigo === "en")} width={1200} height={520} fetchPriority="high" decoding="async" />
         <div className="hg-abertura-texto">
           <p className="hg-olho">{x.olho}</p>
           <h1 id="hg-h1" className="pagina-h1">{h1}</h1>
@@ -127,7 +129,7 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
               <li key={id}>
                 <Link to={`/gramatica/${id}`}>
                   <span className="hg-capa">
-                    <img src={`/idiomas/${id}.jpg`} alt="" width={640} height={400} loading="lazy" decoding="async" />
+                    <img src={`/idiomas/${id}.jpg`} alt={altDaFoto(id, LOCALE.codigo === "en")} width={640} height={400} loading="lazy" decoding="async" />
                     <span className="hg-capa-texto">
                       <strong>{c.nome}</strong>
                       <span>{l.length ? x.card(l.length, niveis(l).join(' · ')) : x.cardSem}</span>

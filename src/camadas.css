@@ -513,6 +513,10 @@ main.site-camadas{min-height:100vh}
 .gl-idiomas a:hover{border-color:var(--mat-verde)}
 .gl-idiomas strong{font-family:var(--font-display);font-size:1.2rem;font-weight:600;color:var(--mat-verde)}
 .gl-idiomas span{font-size:14px;color:var(--fg-3)}
+
+.gl-assuntos{margin:1rem 0 0;font-size:13px;line-height:1.5;color:var(--fg-3)}
+.gl-como{margin-top:2.5rem;max-width:72ch}
+.gl-como ol{padding-left:1.25rem;display:grid;gap:8px}
 .gl-assuntos ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:.8rem 0 1.4rem;padding:0}
 .gl-assuntos a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--site-borda-cartao);border-radius:999px;background:var(--site-cartao);color:var(--fg-1);text-decoration:none;font-size:14px}
 .gl-assuntos a:hover{border-color:var(--mat-verde)}

@@ -196,6 +196,7 @@ ${livrosDe('pt-BR', SITE_BR, false).join('\n')}
 
 ## Materiais gratuitos
 - ${md('Guias de alfabeto e pronúncia', `${SITE_BR}/materiais-gratuitos`)}: russo, alemão, francês, italiano e espanhol, com áudio e teste rápido, sem cadastro.
+- ${md('Glossário por idioma', `${SITE_BR}/glossario`)}: vocabulário de inglês, espanhol, francês, italiano, alemão e russo agrupado por assunto, com a tradução em português e áudio em cada palavra, sem cadastro.
 
 ## Planos e preços
 - ${md('Página de planos', `${SITE_BR}/assinatura`)}
@@ -243,6 +244,7 @@ ${livrosDe('en', SITE_GLOBAL, true).join('\n')}
 
 ## Free materials
 - ${md('Free first lessons', `${SITE_GLOBAL}/materiais-gratuitos`)}: the first two lessons of every course are free, with audio and quick exercises, no account needed.
+- ${md('Portuguese glossary', `${SITE_GLOBAL}/glossario`)}: Brazilian Portuguese vocabulary grouped by topic, with the English translation and audio for every word, no account needed.
 
 ## Plans and prices
 - ${md('Pricing page', `${SITE_GLOBAL}/assinatura`)}

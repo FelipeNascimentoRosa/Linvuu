@@ -1,4 +1,5 @@
 import { DUVIDA_DO_CURSO } from '../lib/materiaisRelacionados';
+import { altDaFoto } from "../lib/fotosIdiomas";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import '../materiais.css';
@@ -222,7 +223,7 @@ export function MateriaisIndice() {
         {(en ? MATERIAIS_EN.map((id) => ALFABETOS.find((a) => a.id === id) ?? { id: 'br', slug: '', idioma: 'Portuguese' }) : ALFABETOS).map((a) => (
           <li key={a.id} className="mat-cartao" data-tom="verde">
             <Link to={en ? caminhoAulaGratis(a.id) : caminhoAlfabeto(a.slug)} className="mat-cartao-link">
-              <span className="mat-cartao-arte"><img src={`/idiomas/${a.id}.jpg`} alt="" width={640} height={400} loading="lazy" decoding="async" /></span>
+              <span className="mat-cartao-arte"><img src={`/idiomas/${a.id}.jpg`} alt={altDaFoto(a.id, en)} width={640} height={400} loading="lazy" decoding="async" /></span>
               <span className="mat-cartao-corpo">
                 <h2>{en ? `${HUB_EN.idioma[a.id]} first session` : `Alfabeto ${a.idioma.charAt(0).toUpperCase() + a.idioma.slice(1)}`}</h2>
                 <span className="mat-cartao-sub">{en ? HUB_EN.sub : SUB_GUIA[a.id] ?? 'Letras, sons e áudio em uma página'}</span>
@@ -235,7 +236,7 @@ export function MateriaisIndice() {
         {glossario.length > 0 && (
           <li className="mat-cartao" data-tom="verde">
             <Link to="/glossario" className="mat-cartao-link">
-              <span className="mat-cartao-arte"><img src="/idiomas/uk-towerbridge.jpg" alt="" width={1200} height={520} loading="lazy" decoding="async" /></span>
+              <span className="mat-cartao-arte"><img src="/idiomas/uk-towerbridge.jpg" alt={altDaFoto("uk-towerbridge", en)} width={1200} height={520} loading="lazy" decoding="async" /></span>
               <span className="mat-cartao-corpo">
                 <h2>{en ? 'Portuguese glossary' : 'Glossário por idioma'}</h2>
                 <span className="mat-cartao-sub">{en ? `${totalGlossario.toLocaleString('en')} words grouped by topic, with the English translation next to each one.` : `${totalGlossario.toLocaleString('pt-BR')} palavras de ${glossario.length} idiomas, agrupadas por assunto, com a tradução ao lado.`}</span>
