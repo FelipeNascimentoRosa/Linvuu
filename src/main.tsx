@@ -50,8 +50,19 @@ function AplicacaoDaConta() {
 // montagem espera o navegador pintar esse HTML (rAF + tarefa seguinte, no máximo 100 ms: aba em segundo plano não pinta).
 // O React redesenha o mesmo DOM em seguida; nada muda para quem usa, só a primeira pintura deixa de esperar o JavaScript.
 const raiz = document.getElementById('root')!;
+// Onde o navegador mede LCP (Chrome, Edge), a montagem espera o próprio registro do candidato: ele só sai quando o quadro é
+// apresentado (1–2 quadros depois da pintura) e, se o React troca o nó antes disso, o Chrome descarta o candidato e conta o
+// nó novo, já depois do JavaScript (medido em 04/12/2026: com o JS atrasado 500 ms, LCP = primeira pintura). Teto de 250 ms.
+// Sem suporte a LCP (Safari, Firefox), basta o navegador pintar uma vez (rAF + tarefa seguinte).
+const registroDoLcp = () => new Promise<void>((ok) => {
+  try {
+    const po = new PerformanceObserver((lista) => { if (lista.getEntries().length) { po.disconnect(); ok(); } });
+    po.observe({ type: 'largest-contentful-paint', buffered: true });
+  } catch { ok(); }
+});
+const medeLcp = typeof PerformanceObserver !== 'undefined' && (PerformanceObserver.supportedEntryTypes ?? []).includes('largest-contentful-paint');
 const esperarPrimeiraPintura = () => (raiz.firstElementChild && !raiz.querySelector('[data-prerender]') && document.visibilityState === 'visible'
-  ? Promise.race([new Promise<void>((ok) => requestAnimationFrame(() => setTimeout(ok, 0))), new Promise<void>((ok) => setTimeout(ok, 100))])
+  ? Promise.race([medeLcp ? registroDoLcp() : new Promise<void>((ok) => requestAnimationFrame(() => setTimeout(ok, 0))), new Promise<void>((ok) => setTimeout(ok, medeLcp ? 250 : 100))])
   : Promise.resolve());
 
 // Em inglês os títulos traduzidos das aulas chegam antes da primeira tela (um arquivo pequeno, só do idioma escolhido).
