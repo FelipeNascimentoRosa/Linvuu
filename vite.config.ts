@@ -71,7 +71,9 @@ export default defineConfig(({ mode }) => {
   resolve: { alias: { '@plataforma': path.resolve('src/plataforma', alvo) } },
   // manifest (só no site): o servidor usa para pedir antecipadamente os módulos da página aberta (modulepreload por rota).
   // React e o roteador mudam raramente: em um pacote próprio ficam no cache do navegador entre deploys, e o index-*.js (código do site) fica pequeno.
-  build: { outDir: apk ? 'dist-apk' : 'dist', copyPublicDir: !apk, manifest: !apk, rollupOptions: { output: { manualChunks(id: string) { if (/node_modules[\/](?:react|react-dom|scheduler|react-router|react-router-dom|@remix-run)[\/]/.test(id)) return 'vendor-react'; } } } },
+  // cssCodeSplit: false (04/12/2026): um CSS só, ligado no index.html. Com o CSS dividido por rota, o HTML pré-renderizado de
+  // /livros, /gramatica, /curso etc. pintava sem o estilo da página e pulava quando o módulo chegava (CLS 0,47 em /livros/en).
+  build: { outDir: apk ? 'dist-apk' : 'dist', copyPublicDir: !apk, manifest: !apk, cssCodeSplit: false, rollupOptions: { output: { manualChunks(id: string) { if (/node_modules[\/](?:react|react-dom|scheduler|react-router|react-router-dom|@remix-run)[\/]/.test(id)) return 'vendor-react'; } } } },
   plugins: [react(), fontesDoSite(!apk), ...(apk ? [{
     name: 'publico-apk-sem-audio',
     enforce: 'pre' as const,

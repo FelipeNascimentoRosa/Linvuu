@@ -48,8 +48,16 @@ const ROTAS_PREGUICOSAS: [string, { precarregar: () => Promise<unknown> }][] = [
 export function precarregarRota(caminho: string): Promise<unknown> {
   const semPrefixo = LOCALE.prefixo && caminho.startsWith(LOCALE.prefixo) ? caminho.slice(LOCALE.prefixo.length) : caminho;
   const partes = semPrefixo.split('/').filter(Boolean);
-  const rota = ROTAS_PREGUICOSAS.find(([padrao]) => { const q = padrao.split('/'); return q.length === partes.length && q.every((x, i) => x === '*' || x === partes[i]); });
-  return rota ? rota[1].precarregar().catch(() => undefined) : Promise.resolve();
+  const casa = (padrao: string) => { const q = padrao.split('/'); return q.length === partes.length && q.every((x, i) => x === '*' || x === partes[i]); };
+  const rota = ROTAS_PREGUICOSAS.find(([padrao]) => casa(padrao));
+  const modulo = rota ? rota[1].precarregar().catch(() => undefined) : Promise.resolve();
+  // Dados que a página busca ao montar: com eles em cache, a primeira montagem já sai igual ao HTML pré-renderizado (sem pulo).
+  // Teto de 1,5 s: uma API lenta nunca segura a página; nesse caso ela monta como antes e busca sozinha.
+  const dados = casa('livros/*/capitulo/*')
+    ? import('./lib/livrosCliente').then((l) => Promise.all([l.carregarCapitulo(partes[1], Number(partes[3])), l.carregarSumario(partes[1])]))
+    : casa('gramatica') && !APK ? import('./components/HubGramatica').then((h) => h.precarregarDadosHub()) : Promise.resolve();
+  const teto = new Promise((ok) => setTimeout(ok, 1500));
+  return Promise.all([modulo, Promise.race([dados.catch(() => undefined), teto])]);
 }
 import { Header, BarraInferior, Footer, PrimeiraAbertura } from '@plataforma/Chrome';
 import { SugestaoIdioma } from './components/SugestaoIdioma';
