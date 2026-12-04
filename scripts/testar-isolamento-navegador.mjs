@@ -20,6 +20,9 @@ try {
  for(const host of ['linvuu.com.br','linvuu.com']) {
    const page=await context.newPage(); const r=await page.goto(`https://${host}/sobre`,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200);
    await page.locator('main a[href="/livros"]').last().waitFor({state:'visible',timeout:20000});
+   // O HTML pré-renderizado aparece antes do React (main.tsx espera o registro do LCP, até 250 ms): clicar nessa janela pode
+   // acertar um nó que o React troca no meio do clique. Espera o createRoot marcar o #root antes de clicar.
+   await page.waitForFunction(()=>Object.keys(document.getElementById('root')||{}).some(k=>k.startsWith('__reactContainer')),null,{timeout:20000});
    await page.locator('main a[href="/livros"]').last().click();await page.waitForURL(`https://${host}/livros`);assert.equal(new URL(page.url()).hostname,host);
    // Conteúdo do outro domínio: o visitante é levado ao domínio da explicação certa (português = .com.br; inglês = .com).
    const outro=host.endsWith('.br')?'linvuu.com':'linvuu.com.br';
