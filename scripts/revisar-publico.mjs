@@ -188,6 +188,8 @@ try {
   await sugestao.goto('https://linvuu.com/');
   // Na primeira visita o aviso de cookies tem a vez: a sugestão só aparece depois da escolha (faixa fixa na base, fora do fluxo).
   const barraCookies = sugestao.locator('.analytics-consent-bar .analytics-consent-recusar');
+  // O React monta depois do registro do LCP (até 250 ms, main.tsx): espera o aviso aparecer antes de decidir se há o que recusar.
+  await barraCookies.waitFor({ timeout: 5000 }).catch(() => {});
   if (await barraCookies.count()) await barraCookies.click();
   await sugestao.locator('.sugestao-idioma').waitFor();
   const posicoes = await sugestao.evaluate(() => ({ sugestaoTopo: document.querySelector('.sugestao-idioma').getBoundingClientRect().top, cabecalhoFundo: document.querySelector('.lv-head').getBoundingClientRect().bottom, posicao: getComputedStyle(document.querySelector('.sugestao-idioma')).position }));
