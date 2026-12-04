@@ -62,6 +62,14 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/curso/ru/dia/1` | sim | sim | en ↔ pt-BR |
 | `/cursos` | sim | sim | en ↔ pt-BR |
 | `/ex-alunos-udemy` | sim | — | — |
+| `/glossario` | sim | sim | — |
+| `/glossario/br` | — | sim | — |
+| `/glossario/de` | sim | — | — |
+| `/glossario/en` | sim | — | — |
+| `/glossario/es` | sim | — | — |
+| `/glossario/fr` | sim | — | — |
+| `/glossario/it` | sim | — | — |
+| `/glossario/ru` | sim | — | — |
 | `/gramatica` | sim | sim | en ↔ pt-BR |
 | `/gramatica/br` | — | sim | — |
 | `/gramatica/br/comparing-instructions-por-and-para` | — | sim | — |

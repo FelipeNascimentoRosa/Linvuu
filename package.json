@@ -40,6 +40,8 @@
     "testar:dominio": "node --import tsx scripts/testar-dominio.ts",
     "testar:duvidas": "node --import tsx scripts/testar-duvidas.ts",
     "testar:gramatica-guias": "node --import tsx scripts/testar-gramatica-guias.ts",
+    "testar:glossario": "node --import tsx scripts/testar-glossario.ts",
+    "glossario:revisar": "node scripts/glossario-revisar.mjs",
     "testar:frases": "node --import tsx scripts/testar-frases-baralho.ts",
     "testar:frases:e2e": "node --import tsx scripts/testar-frases-e2e.mjs",
     "lint:apk": "tsc --noEmit -p tsconfig.apk.json",

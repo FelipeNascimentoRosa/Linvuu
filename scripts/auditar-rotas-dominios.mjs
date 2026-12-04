@@ -21,7 +21,9 @@ const DOMINIOS = {
 // tem exemplos em português). Só entram aqui páginas de ensino do idioma, nunca texto de interface.
 const ISENTAS_IDIOMA = [/^\/curso\/(en|br)$/, /^\/gramatica\/(en|br)$/, /^\/livros(\/|$)/, /^\/materiais-gratuitos/, /^\/curso\/it$/,
   // Páginas de dúvida (23/11/2026): português com tabelas e exemplos na língua estudada (inglês, no present perfect).
-  /^\/gramatica\/[a-z]{2}\/[a-z0-9-]+$/];
+  /^\/gramatica\/[a-z]{2}\/[a-z0-9-]+$/,
+  // Glossário (03/12/2026): cada linha é uma palavra na língua estudada com a tradução ao lado; as palavras vão marcadas com `lang`.
+  /^\/glossario\/[a-z]{2}$/];
 
 const ATUALIZAR_MAPA = process.argv.includes('--atualizar-mapa');
 const DOC = path.join(import.meta.dirname, '..', 'specs', 'MAPA-ROTAS-E-DOMINIOS.md');

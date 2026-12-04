@@ -506,3 +506,18 @@ main.site-camadas{min-height:100vh}
 .pb-linha{fill:none;stroke:var(--verde-floresta);stroke-width:2.5;stroke-linejoin:round}
 .pb-meta{stroke:var(--mat-ocre);stroke-dasharray:6 4}
 .pb-meta-t{fill:var(--mat-ocre);font-size:11px;font-weight:600}
+
+/* Glossário (src/pages/Glossario.tsx). */
+.gl-idiomas{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gl-idiomas a{display:grid;gap:2px;min-height:72px;padding:14px 16px;border:1px solid var(--site-borda-cartao);border-radius:14px;background:var(--site-cartao);color:var(--fg-1);text-decoration:none}
+.gl-idiomas a:hover{border-color:var(--mat-verde)}
+.gl-idiomas strong{font-family:var(--font-display);font-size:1.2rem;font-weight:600;color:var(--mat-verde)}
+.gl-idiomas span{font-size:14px;color:var(--fg-3)}
+.gl-assuntos ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:.8rem 0 1.4rem;padding:0}
+.gl-assuntos a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--site-borda-cartao);border-radius:999px;background:var(--site-cartao);color:var(--fg-1);text-decoration:none;font-size:14px}
+.gl-assuntos a:hover{border-color:var(--mat-verde)}
+.gl-tabela{width:100%;border-collapse:collapse;margin:.4rem 0 1.6rem;border:1px solid var(--site-borda-cartao);border-radius:12px;background:var(--site-cartao)}
+.gl-tabela th{padding:10px 14px;text-align:left;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-3);border-bottom:1px solid var(--linha)}
+.gl-tabela td{padding:10px 14px;border-bottom:1px solid var(--linha);vertical-align:top}
+.gl-tabela tr:last-child td{border-bottom:0}
+.gl-tabela td:first-child{font-weight:600;width:45%}

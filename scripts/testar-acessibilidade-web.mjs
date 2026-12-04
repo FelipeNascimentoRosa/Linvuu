@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
+import { glossariosPublicados } from './glossario-gate.mjs';
 
 const require = createRequire(import.meta.url);
 const axePath = require.resolve('axe-core');
@@ -50,9 +51,13 @@ async function esperarServidor() {
   throw new Error(`Servidor não respondeu em ${BASE_LOCAL}/healthz.\nLogs:\n${logsSrv}`);
 }
 
+// Glossário: só entra o que passou pela revisão humana (trava G12); sem nenhum idioma publicado, não há página para testar.
+const GLOSSARIOS = glossariosPublicados(RAIZ);
+const rotasGlossario = (ingles) => { const ids = GLOSSARIOS.filter((id) => (id === 'br') === ingles); return ids.length ? ['/glossario', ...ids.map((id) => `/glossario/${id}`)] : []; };
+
 const CENARIOS = [
-  { host: 'linvuu.com.br', locale: 'pt-BR', rotas: ['/', '/cursos', '/assinatura', '/curso/en/dia/1', '/gramatica/en/present-simple-rotina-e-habitos', '/curso/en/frases', '/revisao'], rotaTema: '/curso/en/dia/1' },
-  { host: 'linvuu.com', locale: 'en-US', rotas: ['/', '/cursos', '/assinatura', '/curso/br/dia/1', '/gramatica/br/sounds-and-spelling'], rotaTema: '/curso/br/dia/1' },
+  { host: 'linvuu.com.br', locale: 'pt-BR', rotas: ['/', '/cursos', '/assinatura', '/curso/en/dia/1', '/gramatica/en/present-simple-rotina-e-habitos', '/curso/en/frases', '/revisao', ...rotasGlossario(false)], rotaTema: '/curso/en/dia/1' },
+  { host: 'linvuu.com', locale: 'en-US', rotas: ['/', '/cursos', '/assinatura', '/curso/br/dia/1', '/gramatica/br/sounds-and-spelling', ...rotasGlossario(true)], rotaTema: '/curso/br/dia/1' },
 ];
 
 const VIEWPORTS = [

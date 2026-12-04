@@ -4,6 +4,7 @@ import { api } from '../lib/api';
 import { getCurso } from '../lib/content';
 import { caminhoGuia, tituloCurto, type ItemIndiceGuia } from '../lib/gramaticaGuias';
 import { vitrineDo } from '../config/oferta-publica';
+import { caminhoGlossario, TEXTOS_GLOSSARIO, type ItemIndiceGlossario } from '../lib/glossario';
 import { IconeCamadas, IconeCena, IconeFrase, IconeRaio, Chevron } from './Icones';
 
 // Hub /gramatica no desenho do pacote de referência (referencia-nextjs/page.tsx, «Home»): abertura com foto e os números
@@ -77,6 +78,17 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
       .catch(() => { /* sem o índice: o hub segue com os cartões sem contagem */ });
     return () => { viva = false; };
   }, []);
+  // Glossários já revisados (trava G12): a lista vem vazia enquanto nenhum idioma tiver revisão, e então não aparece link nenhum.
+  const [glossarios, setGlossarios] = useState<ItemIndiceGlossario[]>([]);
+  useEffect(() => {
+    let viva = true;
+    fetch(api('/api/glossario'), { credentials: 'omit' })
+      .then(async (r) => { const t = await r.text(); return r.ok ? JSON.parse(t) : []; })
+      .then((j: ItemIndiceGlossario[]) => { if (viva && Array.isArray(j)) setGlossarios(j); })
+      .catch(() => { /* sem glossário publicado: a seção não aparece */ });
+    return () => { viva = false; };
+  }, []);
+  const G = TEXTOS_GLOSSARIO[codigo];
   const doIdioma = (id: string) => guias.filter((g) => g.idioma === id);
   const frases = guias.reduce((n, g) => n + g.frases, 0);
   const comGuias = new Set(guias.map((g) => g.idioma)).size;
@@ -197,6 +209,17 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
               </details>
             );
           })}
+        </section>
+      )}
+
+      {glossarios.length > 0 && (
+        <section aria-labelledby="hg-glossario">
+          <h2 id="hg-glossario" className="pagina-h2">{G.hub}</h2>
+          <p className="hg-pilares-lead">{G.hubLead}</p>
+          <ul className="gl-idiomas">
+            {glossarios.map((i) => <li key={i.idioma}><Link to={caminhoGlossario(i.idioma)}><strong>{i.nome}</strong><span>{G.guias(i.palavras)}</span></Link></li>)}
+          </ul>
+          <p><Link className="hg-link" to={caminhoGlossario()}>{G.hubH1}</Link></p>
         </section>
       )}
     </>

@@ -7,6 +7,7 @@
 // Fora do sitemap ficam as rotas marcadas noindex, incluindo /excluir-conta.
 import fs from 'node:fs';
 import path from 'node:path';
+import { glossariosPublicados } from './glossario-gate.mjs';
 
 const raiz = path.resolve(import.meta.dirname, '..');
 // Dois domínios: português no .com.br; inglês (raiz) no .com. `legado` = prefixo antigo, só para ler content/lastmod.json.
@@ -56,6 +57,13 @@ for (const x of GUIAS) grupos.push({ p: `/gramatica/${x.idioma}/${x.slug}`, em: 
 // Hub da gramática: desde 12/11/2026 é uma página de verdade (src/pages/Gramatica.tsx sem id lista as gramáticas
 // do domínio), com o mesmo título no <head> e no <h1>; por isso entra no sitemap nas duas línguas.
 grupos.push({ p: '/gramatica', em: todos(), anot: todos() });
+// Glossário (src/lib/glossario.ts): só entram os idiomas com revisão humana válida (trava G12, scripts/glossario-gate.mjs).
+// Os em português ficam no .com.br e o do curso `br` (em inglês) no .com; o hub entra nos domínios que têm ao menos um idioma publicado.
+const GLOSSARIOS = glossariosPublicados(raiz);
+for (const id of GLOSSARIOS) grupos.push({ p: `/glossario/${id}`, em: [id === 'br' ? 'en' : 'pt-BR'] });
+// O hub de cada domínio lista conteúdo diferente (português no .com.br, só o curso `br` no .com): grupos separados, sem hreflang entre eles.
+if (GLOSSARIOS.some((id) => id !== 'br')) grupos.push({ p: '/glossario', em: ['pt-BR'] });
+if (GLOSSARIOS.includes('br')) grupos.push({ p: '/glossario', em: ['en'] });
 // As páginas legais indexáveis existem nos dois idiomas; exclusão de conta fica fora do sitemap por política de robots.
 grupos.push({ p: '/privacidade', em: todos(), anot: todos() }, { p: '/termos', em: todos(), anot: todos() });
 const dirLivros = path.join(raiz, 'content', 'livros');
