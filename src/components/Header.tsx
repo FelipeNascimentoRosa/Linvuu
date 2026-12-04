@@ -72,6 +72,8 @@ export function Header() {
           ) : (
             <>
               <Link to={`/entrar${proximo}`} className="lv-entrar">{t.nav.entrar}</Link>
+              {/* Botão fixo para quem ainda não entrou (04/12/2026, do cabeçalho do pacote «home impecável»): antes só havia CTA dentro da aula. Leva ao catálogo, onde cada curso abre a aula 1 grátis. */}
+              {!/^\/curso\/[a-z]{2}\/dia\//.test(loc.pathname) && <Link to="/cursos" className="btn btn-primary lv-head-cta" data-cta="header_comecar">{LOCALE.codigo === 'pt-BR' ? '2 aulas grátis' : '2 lessons free'}</Link>}
               {/* Dentro da aula a pessoa já começou: o botão do topo oferece o que a conta dá, salvar o progresso (13/11/2026). */}
               {/^\/curso\/[a-z]{2}\/dia\//.test(loc.pathname) && <Link to={`/cadastro${proximo}`} className="btn btn-primary lv-head-cta">{/^\/curso\/[a-z]{2}\/dia\//.test(loc.pathname) ? (LOCALE.codigo === 'pt-BR' ? 'Salvar meu progresso' : 'Save my progress') : t.nav.comecar}</Link>}
             </>
@@ -91,6 +93,7 @@ export function Header() {
           {usuario ? <button type="button" className="menu-mobile-sair" onClick={deslogar}>{t.nav.sair} ({usuario.nome})</button> : (
             <div className="menu-mobile-conta">
               <Link to={`/entrar${proximo}`} className="btn btn-ghost">{t.nav.entrar}</Link>
+              {!/^\/curso\/[a-z]{2}\/dia\//.test(loc.pathname) && <Link to="/cursos" className="btn btn-primary" data-cta="header_comecar" onClick={() => setMenu(false)}>{LOCALE.codigo === 'pt-BR' ? '2 aulas grátis' : '2 lessons free'}</Link>}
             </div>
           )}
         </nav>
