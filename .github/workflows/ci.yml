@@ -57,6 +57,8 @@ jobs:
         run: node --import tsx scripts/testar-duvidas.ts
       - name: "Testar os guias de gramática (110 capítulos: conteúdo, domínio, sitemap e links)"
         run: node --import tsx scripts/testar-gramatica-guias.ts
+      - name: "Testar o glossário e a trava G12 (nenhum idioma sem revisão humana; edição depois da revisão fecha a página)"
+        run: node --import tsx scripts/testar-glossario.ts
       - name: Testar o baralho de frases de ouro (fila, cota, FSRS em dias, armazém e fusão)
         run: node --import tsx scripts/testar-frases-baralho.ts
       - name: Testar a origem do áudio pago (repositório privado, v2 primeiro, nomes validados)

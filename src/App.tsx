@@ -16,6 +16,7 @@ const RevisaoPublica = lazy(() => import('./pages/RevisaoPublica'));
 const Assinatura = lazy(() => import('@plataforma/Assinatura'));
 const Legal = lazy(() => import('@plataforma/Legal').then((m) => ({ default: m.Legal })));
 const Gramatica = lazy(() => import('./pages/Gramatica'));
+const Glossario = lazy(() => import('./pages/Glossario'));
 const LivroGramatica = lazy(() => import('@plataforma/LivroGramatica'));
 const LivrosIndice = lazy(() => import('./pages/Livros').then((m) => ({ default: m.LivrosIndice })));
 const LivroPagina = lazy(() => import('./pages/Livros').then((m) => ({ default: m.LivroPagina })));
@@ -83,6 +84,8 @@ export default function App() {
           <Route path="/curso/:id/frases" element={NATIVO ? <Navigate to="/" replace /> : <Frases />} />
           <Route path="/entrar" element={<Conta modo="entrar" />} />
           <Route path="/cadastro" element={<Conta modo="cadastro" />} />
+          <Route path="/glossario" element={NATIVO ? <Navigate to="/" replace /> : <Glossario />} />
+          <Route path="/glossario/:idioma" element={NATIVO ? <Navigate to="/" replace /> : <Glossario />} />
           <Route path="/gramatica" element={<Gramatica />} />
           <Route path="/gramatica/:id" element={<Gramatica />} />
           <Route path="/gramatica/:id/:slug" element={NATIVO ? <Navigate to="/" replace /> : <Duvida />} />

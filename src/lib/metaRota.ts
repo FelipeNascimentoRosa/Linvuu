@@ -25,6 +25,8 @@ import { AULAS_RUSSO } from '../config/aulas-russo';
 import { DESC_SEO_CURSO } from '../config/seoCurso.ts';
 import { duvidaPor, duvidaParaHtml, duvidasDoIdioma, caminhoDuvida } from './duvidas.ts';
 import { guiaPor, guiaParaHtml, guiasDoIdioma, resumoDosBaralhos, vizinhosDoGuia } from './gramaticaGuiasServidor.ts';
+import { caminhoGlossario, glossarioNoIdioma, TEXTOS_GLOSSARIO } from './glossario.ts';
+import { glossarioParaHtml, glossarioPublico, indiceDosGlossarios } from './glossarioServidor.ts';
 import { REVISAO_PUBLICA } from './revisaoPublica.ts';
 import { caminhoGuia, guiaNoIdioma, inicialMaiuscula, TEXTOS_GUIA } from './gramaticaGuias.ts';
 import { ALFABETOS, MATERIAIS_EN, CAMINHO_HUB as CAMINHO_MATERIAIS, DESCRICAO_HUB as DESCRICAO_MATERIAIS, TITULO_HUB as TITULO_MATERIAIS, alfabetoPorSlug, alfabetoParaHtml, caminhoAlfabeto, caminhoAulaGratis, HUB_EN } from './materiais.ts';
@@ -461,6 +463,26 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
       }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: tx.inicio, item: `${urlAbsolutaEm(loc.codigo, '/')}` }, { '@type': 'ListItem', position: 2, name: c.nome, item: `${urlAbsolutaEm(loc.codigo, `/curso/${c.id}`)}` }, { '@type': 'ListItem', position: 3, name: tx.sessao(n, c.nome), item: `${urlAbsolutaEm(loc.codigo, p)}` }] }] : undefined };
   }
+  // Glossário (src/lib/glossario.ts). TRAVA G12: só existe o idioma com revisão humana registrada; sem ela a rota é 404 e fora do sitemap.
+  const gl = p.match(/^\/glossario(?:\/([a-z]{2}))?$/);
+  if (gl) {
+    const TG = TEXTOS_GLOSSARIO[loc.codigo === 'en' ? 'en' : 'pt-BR'];
+    const publicados = indiceDosGlossarios(d?.raiz).filter((x) => glossarioNoIdioma(x.idioma, loc.codigo));
+    if (!gl[1]) {
+      if (!publicados.length) return naoEncontrada(p, loc);
+      return { status: 200, caminho: p, titulo: TG.hubTitulo, h1: TG.hubH1, descricao: TG.hubDescricao, em: [loc.codigo], jsonld: [
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: TG.hubTitulo, url: `${SITE}${p}`, inLanguage: loc.codigo, isPartOf: { '@id': ORG_ID } },
+        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: tx.inicio, item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: TG.hub, item: `${SITE}${p}` }] },
+      ] };
+    }
+    const g = glossarioPublico(d?.raiz, gl[1]);
+    if (!g || !glossarioNoIdioma(gl[1], loc.codigo)) return naoEncontrada(p, loc);
+    const url = `${SITE}${p}`;
+    return { status: 200, caminho: p, titulo: g.title, h1: g.title, descricao: g.desc, em: [loc.codigo], jsonld: [
+      { '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: g.title, description: g.desc, url, inLanguage: loc.codigo, isAccessibleForFree: true, isPartOf: { '@id': ORG_ID } },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: tx.inicio, item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: TG.hub, item: `${SITE}/glossario` }, { '@type': 'ListItem', position: 3, name: g.title, item: url }] },
+    ] };
+  }
   m = p.match(/^\/gramatica(?:\/([^/]+))?$/);
   if (m) {
     // Hub de gramática: título com o termo que a pessoa digita e descrição própria nos dois idiomas.
@@ -567,6 +589,13 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
     else if (ma && alfabetoPorSlug(ma[1])) {
       const a = alfabetoPorSlug(ma[1])!;
       corpo = cabeca(a.h1, a.lead) + alfabetoParaHtml(a) + `<p><a href="/curso/${a.id}">Conhecer o curso de ${esc(a.idioma)}</a> · <a href="/livros/${a.id}/capitulo/1">Ler o capítulo 1 do livro</a> · <a href="/curso/${a.id}/dia/1">Fazer a Aula 1 grátis</a> · <a href="${CAMINHO_MATERIAIS}">Todos os materiais gratuitos</a></p>`;
+    }
+    const mgl = base.match(/^\/glossario(?:\/([a-z]{2}))?$/);
+    if (mgl && m.status === 200 && !corpo) {
+      const TG = TEXTOS_GLOSSARIO[loc.codigo === 'en' ? 'en' : 'pt-BR'];
+      const g = mgl[1] ? glossarioPublico(d?.raiz, mgl[1]) : null;
+      if (g) corpo = cabeca(g.title, undefined) + glossarioParaHtml(g, TG);
+      else if (!mgl[1]) corpo = cabeca(TG.hubH1, TG.hubLead) + li(indiceDosGlossarios(d?.raiz).filter((x) => glossarioNoIdioma(x.idioma, loc.codigo)).map((x) => `<a href="${caminhoGlossario(x.idioma)}">${esc(x.nome)}</a>: ${esc(TG.guias(x.palavras))}`));
     }
     const md = base.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/);
     if (md && duvidaPor(md[1], md[2])) corpo = cabeca(m.h1 ?? m.titulo ?? '', undefined) + duvidaParaHtml(duvidaPor(md[1], md[2])!);

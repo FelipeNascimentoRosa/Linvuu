@@ -25,6 +25,8 @@ import { criarRotaAudio } from './audio-rota';
 import { raizDoProjeto } from './caminhos';
 import { baralhoDoIdioma, guiaPor, guiasDoIdioma, indiceDosGuias, resumoDosBaralhos, vizinhosDoGuia } from '../src/lib/gramaticaGuiasServidor.ts';
 import { guiaNoIdioma } from '../src/lib/gramaticaGuias.ts';
+import { glossarioNoIdioma } from '../src/lib/glossario.ts';
+import { glossarioPublico, indiceDosGlossarios } from '../src/lib/glossarioServidor.ts';
 
 const chave = process.env.STRIPE_SECRET_KEY;
 const projeto = process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID;
@@ -185,6 +187,20 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
   app.get('/api/gramatica/guias', (req: Request, res: Response) => {
     const pt = linguaDaApi(req) === 'pt';
     res.set('Cache-Control', 'public, max-age=300').json(indiceDosGuias(raizDoProjeto()).filter((x) => (x.idioma === 'br') !== pt));
+  });
+  // Glossário por idioma (src/lib/glossario.ts). TRAVA G12: só sai o idioma com revisão humana registrada e conteúdo igual ao revisado;
+  // sem isso a resposta é 404, igual a um idioma que não existe. O português vale no .com.br e o curso `br` (em inglês) no .com.
+  app.get('/api/glossario', (req: Request, res: Response) => {
+    const l = linguaDaApi(req);
+    if (l !== 'pt' && l !== 'en') { res.status(404).json({ error: 'Não encontrado.' }); return; }
+    res.set('Cache-Control', 'public, max-age=300').json(indiceDosGlossarios(raizDoProjeto()).filter((x) => glossarioNoIdioma(x.idioma, l === 'en' ? 'en' : 'pt-BR')));
+  });
+  app.get('/api/glossario/:idioma', (req: Request, res: Response) => {
+    const l = linguaDaApi(req);
+    const idioma = String(req.params.idioma);
+    const g = l === 'pt' || l === 'en' ? glossarioPublico(raizDoProjeto(), idioma) : null;
+    if (!g || !glossarioNoIdioma(idioma, l === 'en' ? 'en' : 'pt-BR')) { res.status(404).json({ error: 'Não encontrado.' }); return; }
+    res.set('Cache-Control', 'public, max-age=300').json(g);
   });
   // Gramática por tópico: os tópicos das 2 primeiras aulas (sessões 1 a 8) são abertos; os demais só saem para quem tem assinatura ativa.
   app.get('/api/gramatica/:idioma', async (req: Request, res: Response) => {
