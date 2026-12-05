@@ -16,6 +16,8 @@ export function Header() {
     ['/cursos', t.nav.cursos],
     ...(apk ? [] : [['/livros', brasileiro ? 'Livros' : 'Books']]),
     ['/materiais-gratuitos', brasileiro ? 'Materiais gratuitos' : 'Free materials'],
+    // Guia de bolso (05/12/2026, pedido do Felipe): frases prontas por situação, material gratuito só do .com.br.
+    ...(brasileiro && !apk ? [['/guia-de-bolso', 'Guia de bolso']] : []),
     // O Glossário saiu do menu em 04/12/2026: agora é um cartão de Materiais gratuitos (e segue no rodapé).
     ['/por-que-linvuu', t.nav.metodo], ['/#planos', homeText('Planos')],
     ['/#faq', t.nav.duvidas],
