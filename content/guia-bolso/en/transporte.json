@@ -1,0 +1,65 @@
+{
+ "idioma": "en",
+ "slug": "transporte",
+ "ordem": 8,
+ "nome": "Táxi, metrô e ônibus",
+ "titulo": "Inglês no transporte: táxi, metrô e ônibus",
+ "h1": "Inglês no transporte: táxi, aplicativo, metrô e ônibus",
+ "descricao": "Frases prontas em inglês para pegar táxi ou carro de aplicativo, comprar passagem e se orientar no metrô e no ônibus, com tradução e áudio. Grátis.",
+ "intro": "Para se deslocar você vai dizer o endereço, perguntar o preço e confirmar se está no trem ou no ônibus certo. Estas frases servem para o táxi, o carro de aplicativo e o transporte público.",
+ "blocos": [
+  {
+   "titulo": "Táxi e aplicativo",
+   "frases": [
+    ["Could you take me to this address?", "Poderia me levar a este endereço?"],
+    ["How much is it to the airport?", "Quanto custa até o aeroporto?"],
+    ["Could you stop here, please?", "Poderia parar aqui, por favor?"],
+    ["Are you my driver for Ana?", "Você é o motorista da Ana?"],
+    ["Could you open the trunk?", "Poderia abrir o porta-malas?"]
+   ]
+  },
+  {
+   "titulo": "Metrô e trem",
+   "frases": [
+    ["Where can I buy a ticket?", "Onde compro a passagem?"],
+    ["A one-way ticket, please.", "Uma passagem só de ida, por favor."],
+    ["A round-trip ticket, please.", "Uma passagem de ida e volta, por favor."],
+    ["Which line goes to downtown?", "Qual linha vai para o centro?"],
+    ["Do I need to change trains?", "Preciso trocar de trem?"],
+    ["Is this the right platform for Brooklyn?", "Esta é a plataforma certa para o Brooklyn?"]
+   ]
+  },
+  {
+   "titulo": "Ônibus",
+   "frases": [
+    ["Does this bus go to the museum?", "Este ônibus vai para o museu?"],
+    ["How many stops is it?", "São quantas paradas?"],
+    ["Could you tell me when to get off?", "Poderia me avisar quando descer?"],
+    ["Can I pay with my card?", "Posso pagar com cartão?"]
+   ]
+  }
+ ],
+ "dialogo": [
+  {"quem": "Você", "alvo": "Excuse me, does this bus go to the museum?", "pt": "Com licença, este ônibus vai para o museu?"},
+  {"quem": "Motorista", "alvo": "Yes, it does.", "pt": "Vai, sim."},
+  {"quem": "Você", "alvo": "How many stops is it?", "pt": "São quantas paradas?"},
+  {"quem": "Motorista", "alvo": "About six. It's the stop after the park.", "pt": "Umas seis. É a parada depois do parque."},
+  {"quem": "Você", "alvo": "Could you tell me when to get off?", "pt": "Poderia me avisar quando descer?"},
+  {"quem": "Motorista", "alvo": "Sure, no problem.", "pt": "Claro, sem problema."}
+ ],
+ "palavras": [
+  ["ticket", "passagem, bilhete"],
+  ["one-way", "só de ida"],
+  ["round-trip", "ida e volta"],
+  ["stop", "parada"],
+  ["platform", "plataforma"],
+  ["line", "linha"],
+  ["to get off", "descer"],
+  ["to get on", "subir, embarcar"],
+  ["subway / underground", "metrô"]
+ ],
+ "armadilha": {
+  "titulo": "Desça com «get off», não com «go down»",
+  "texto": "Para sair do ônibus ou do trem, o inglês usa get off (e get on para entrar). Traduzir «descer» por go down dá a ideia de ir para baixo, como numa escada. No carro, táxi ou aplicativo, use get in e get out."
+ }
+}

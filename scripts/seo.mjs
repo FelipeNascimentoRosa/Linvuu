@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { glossariosPublicados } from './glossario-gate.mjs';
+import { caminhoBolso, situacoesPublicadas } from './guia-bolso-gate.mjs';
 
 const raiz = path.resolve(import.meta.dirname, '..');
 // Dois domínios: português no .com.br; inglês (raiz) no .com. `legado` = prefixo antigo, só para ler content/lastmod.json.
@@ -64,6 +65,11 @@ for (const id of GLOSSARIOS) grupos.push({ p: `/glossario/${id}`, em: [id === 'b
 // O hub de cada domínio lista conteúdo diferente (português no .com.br, só o curso `br` no .com): grupos separados, sem hreflang entre eles.
 if (GLOSSARIOS.some((id) => id !== 'br')) grupos.push({ p: '/glossario', em: ['pt-BR'] });
 if (GLOSSARIOS.includes('br')) grupos.push({ p: '/glossario', em: ['en'] });
+// Guia de bolso (src/lib/guiaBolso.ts): só no .com.br e só as situações com revisão humana válida (trava G12, scripts/guia-bolso-gate.mjs).
+const BOLSO = situacoesPublicadas(raiz);
+if (BOLSO.length) grupos.push({ p: '/guia-de-bolso', em: ['pt-BR'] });
+for (const id of [...new Set(BOLSO.map((s) => s.idioma))]) grupos.push({ p: caminhoBolso(id), em: ['pt-BR'] });
+for (const s of BOLSO) grupos.push({ p: caminhoBolso(s.idioma, s.slug), em: ['pt-BR'] });
 // As páginas legais indexáveis existem nos dois idiomas; exclusão de conta fica fora do sitemap por política de robots.
 grupos.push({ p: '/privacidade', em: todos(), anot: todos() }, { p: '/termos', em: todos(), anot: todos() });
 const dirLivros = path.join(raiz, 'content', 'livros');
@@ -127,7 +133,7 @@ const robots = (site, en) => {
     ? `# Linvuu (${site}) — explicit search and AI crawler policy (GEO-10)\n# Public catalog, free sample lessons, free book chapters and /llms.txt are open to search and AI bots; /conta, /api/ (except /api/gramatica/ and /api/glossario, which the public grammar and glossary pages render from) and /admin/ remain disallowed.`
     : `# Linvuu (${site}) — politica explicita de bots de busca e IA (GEO-10)\n# Catalogo publico, aulas e capitulos gratuitos e /llms.txt estao liberados para busca e IA; /conta, /api/ (exceto /api/gramatica/ e /api/glossario, de que as paginas publicas de gramatica e glossario dependem) e /admin/ permanecem bloqueados.`;
   const agents = ['*', 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Google-Extended', 'PerplexityBot', 'Perplexity-User', 'Applebot-Extended'];
-  const regras = 'Allow: /\nAllow: /llms.txt\nAllow: /llms-full.txt\nDisallow: /conta$\nDisallow: /conta/\nDisallow: /conta?\nAllow: /api/gramatica/\nAllow: /api/glossario\nDisallow: /api/\nDisallow: /admin/';
+  const regras = 'Allow: /\nAllow: /llms.txt\nAllow: /llms-full.txt\nDisallow: /conta$\nDisallow: /conta/\nDisallow: /conta?\nAllow: /api/gramatica/\nAllow: /api/glossario\nAllow: /api/guia-de-bolso\nDisallow: /api/\nDisallow: /admin/';
   return `${cabecalho}\n\n${agents.map((agent) => `User-agent: ${agent}\n${regras}`).join('\n\n')}\n\nSitemap: ${site}/sitemap.xml\n`;
 };
 fs.writeFileSync(path.join(raiz, 'public', 'robots.txt'), robots(SITE_BR, false));
@@ -197,7 +203,7 @@ ${livrosDe('pt-BR', SITE_BR, false).join('\n')}
 ## Materiais gratuitos
 - ${md('Guias de alfabeto e pronúncia', `${SITE_BR}/materiais-gratuitos`)}: russo, alemão, francês, italiano e espanhol, com áudio e teste rápido, sem cadastro.
 - ${md('Glossário por idioma', `${SITE_BR}/glossario`)}: vocabulário de inglês, espanhol, francês, italiano, alemão e russo agrupado por assunto, com a tradução em português e áudio em cada palavra, sem cadastro.
-
+${BOLSO.length ? `- ${md('Guia de bolso', `${SITE_BR}/guia-de-bolso`)}: frases prontas em inglês por situação (aeroporto, hotel, farmácia, restaurante e outras), com tradução em português e áudio em cada frase, sem cadastro.\n` : ''}
 ## Planos e preços
 - ${md('Página de planos', `${SITE_BR}/assinatura`)}
 - Mensal: ${real(BRL.mensal)} por mês, renovação automática.${fund ? ` Com o código ${fund[1]} (ex-alunos da Udemy): ${fund[2]} por mês, válido até ${fund[3]}.` : ''}

@@ -1,0 +1,69 @@
+{
+ "idioma": "en",
+ "slug": "imigracao",
+ "ordem": 2,
+ "nome": "Imigração",
+ "titulo": "Inglês na imigração: perguntas e respostas",
+ "h1": "Inglês na imigração: o que o oficial pergunta e como responder",
+ "descricao": "As perguntas mais comuns do controle de passaportes em inglês e respostas curtas e claras, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "No controle de passaportes as perguntas são curtas e diretas. Responda também de forma curta, com a verdade, e tenha à mão o endereço onde vai ficar e a passagem de volta.",
+ "blocos": [
+  {
+   "titulo": "O que o oficial pergunta",
+   "frases": [
+    ["What is the purpose of your visit?", "Qual é o motivo da sua viagem?"],
+    ["How long are you staying?", "Quanto tempo você vai ficar?"],
+    ["Where are you staying?", "Onde você vai ficar hospedado?"],
+    ["Is this your first time here?", "É a sua primeira vez aqui?"],
+    ["Are you traveling alone?", "Você está viajando sozinho?"],
+    ["Do you have a return ticket?", "Você tem passagem de volta?"],
+    ["Do you have anything to declare?", "Você tem algo a declarar?"]
+   ]
+  },
+  {
+   "titulo": "Respostas curtas",
+   "frases": [
+    ["I'm here on vacation.", "Estou aqui de férias."],
+    ["I'm here on business.", "Estou aqui a trabalho."],
+    ["I'm visiting my family.", "Estou visitando a minha família."],
+    ["I'm staying for ten days.", "Vou ficar dez dias."],
+    ["I'm staying at a hotel downtown.", "Vou ficar num hotel no centro."],
+    ["Here is my hotel reservation.", "Aqui está a minha reserva do hotel."],
+    ["Yes, here is my return ticket.", "Sim, aqui está a minha passagem de volta."],
+    ["No, I have nothing to declare.", "Não, não tenho nada a declarar."]
+   ]
+  },
+  {
+   "titulo": "Se você não entender",
+   "frases": [
+    ["Sorry, could you repeat that, please?", "Desculpe, poderia repetir, por favor?"],
+    ["Could you speak more slowly, please?", "Poderia falar mais devagar, por favor?"],
+    ["I don't speak English very well.", "Eu não falo inglês muito bem."]
+   ]
+  }
+ ],
+ "dialogo": [
+  {"quem": "Oficial", "alvo": "Good afternoon. Passport, please.", "pt": "Boa tarde. Passaporte, por favor."},
+  {"quem": "Você", "alvo": "Here you are.", "pt": "Aqui está."},
+  {"quem": "Oficial", "alvo": "What is the purpose of your visit?", "pt": "Qual é o motivo da sua viagem?"},
+  {"quem": "Você", "alvo": "I'm here on vacation.", "pt": "Estou aqui de férias."},
+  {"quem": "Oficial", "alvo": "How long are you staying?", "pt": "Quanto tempo você vai ficar?"},
+  {"quem": "Você", "alvo": "Two weeks. I'm staying at a hotel downtown.", "pt": "Duas semanas. Vou ficar num hotel no centro."},
+  {"quem": "Oficial", "alvo": "Enjoy your stay.", "pt": "Aproveite a sua estadia."}
+ ],
+ "palavras": [
+  ["passport", "passaporte"],
+  ["visa", "visto"],
+  ["purpose", "motivo, propósito"],
+  ["stay", "estadia; ficar"],
+  ["return ticket", "passagem de volta"],
+  ["customs", "alfândega"],
+  ["to declare", "declarar"],
+  ["vacation", "férias"],
+  ["business", "negócios, trabalho"]
+ ],
+ "armadilha": {
+  "titulo": "«Vacation», não «vacations»",
+  "texto": "Em português dizemos «férias», no plural. Em inglês americano a forma é singular: I'm here on vacation. No inglês britânico se diz I'm on holiday, também no singular. E a preposição é on, não in."
+ }
+}

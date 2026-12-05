@@ -27,6 +27,7 @@ import { baralhoDoIdioma, guiaPor, guiasDoIdioma, indiceDosGuias, resumoDosBaral
 import { guiaNoIdioma } from '../src/lib/gramaticaGuias.ts';
 import { glossarioNoIdioma } from '../src/lib/glossario.ts';
 import { glossarioPublico, indiceDosGlossarios } from '../src/lib/glossarioServidor.ts';
+import { indiceDoGuia, situacaoPublica } from '../src/lib/guiaBolsoServidor.ts';
 
 const chave = process.env.STRIPE_SECRET_KEY;
 const projeto = process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID;
@@ -201,6 +202,17 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
     const g = l === 'pt' || l === 'en' ? glossarioPublico(raizDoProjeto(), idioma) : null;
     if (!g || !glossarioNoIdioma(idioma, l === 'en' ? 'en' : 'pt-BR')) { res.status(404).json({ error: 'Não encontrado.' }); return; }
     res.set('Cache-Control', 'public, max-age=300').json(g);
+  });
+  // Guia de bolso (src/lib/guiaBolso.ts): material em português, só no .com.br. TRAVA G12: só sai a situação com revisão
+  // humana registrada e conteúdo igual ao revisado; sem isso a resposta é 404.
+  app.get('/api/guia-de-bolso', (req: Request, res: Response) => {
+    if (linguaDaApi(req) !== 'pt') { res.status(404).json({ error: 'Não encontrado.' }); return; }
+    res.set('Cache-Control', 'public, max-age=300').json(indiceDoGuia(raizDoProjeto()));
+  });
+  app.get('/api/guia-de-bolso/:idioma/:slug', (req: Request, res: Response) => {
+    const s = linguaDaApi(req) === 'pt' ? situacaoPublica(raizDoProjeto(), String(req.params.idioma), String(req.params.slug)) : null;
+    if (!s) { res.status(404).json({ error: 'Não encontrado.' }); return; }
+    res.set('Cache-Control', 'public, max-age=300').json(s);
   });
   // Gramática por tópico: os tópicos das 2 primeiras aulas (sessões 1 a 8) são abertos; os demais só saem para quem tem assinatura ativa.
   app.get('/api/gramatica/:idioma', async (req: Request, res: Response) => {

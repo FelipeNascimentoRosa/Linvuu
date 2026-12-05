@@ -1,0 +1,63 @@
+{
+ "idioma": "en",
+ "slug": "supermercado",
+ "ordem": 11,
+ "nome": "Supermercado",
+ "titulo": "Inglês no supermercado: frases e palavras",
+ "h1": "Inglês no supermercado: achar o produto, pesar e passar no caixa",
+ "descricao": "Frases prontas em inglês para achar um produto no supermercado, pedir no balcão, passar no caixa e entender as perguntas do atendente, com áudio. Grátis.",
+ "intro": "No supermercado quase tudo é autoatendimento, mas você vai precisar perguntar onde fica um produto, pedir algo no balcão e responder às perguntas do caixa. Estas frases cobrem esses momentos.",
+ "blocos": [
+  {
+   "titulo": "Achando o produto",
+   "frases": [
+    ["Excuse me, where can I find the milk?", "Com licença, onde encontro o leite?"],
+    ["Which aisle is the rice in?", "Em qual corredor fica o arroz?"],
+    ["Do you have gluten-free bread?", "Vocês têm pão sem glúten?"],
+    ["Is this fresh?", "Isto é fresco?"]
+   ]
+  },
+  {
+   "titulo": "No balcão",
+   "frases": [
+    ["Could I have half a pound of ham, please?", "Pode me ver meia libra (uns 225 gramas) de presunto, por favor?"],
+    ["Sliced, please.", "Fatiado, por favor."],
+    ["That's enough, thank you.", "Está bom assim, obrigado."]
+   ]
+  },
+  {
+   "titulo": "No caixa",
+   "frases": [
+    ["Do you need a bag?", "Você precisa de sacola?"],
+    ["I brought my own bag.", "Eu trouxe a minha sacola."],
+    ["Do you have a rewards card?", "Você tem cartão de fidelidade?"],
+    ["No, I don't.", "Não, não tenho."],
+    ["Can I pay with my phone?", "Posso pagar com o celular?"],
+    ["I think this price is wrong.", "Acho que este preço está errado."]
+   ]
+  }
+ ],
+ "dialogo": [
+  {"quem": "Caixa", "alvo": "Hi, did you find everything you were looking for?", "pt": "Oi, achou tudo o que procurava?"},
+  {"quem": "Você", "alvo": "Yes, thanks.", "pt": "Achei, obrigado."},
+  {"quem": "Caixa", "alvo": "Do you have a rewards card?", "pt": "Você tem cartão de fidelidade?"},
+  {"quem": "Você", "alvo": "No, I don't.", "pt": "Não, não tenho."},
+  {"quem": "Caixa", "alvo": "Do you need a bag?", "pt": "Precisa de sacola?"},
+  {"quem": "Você", "alvo": "No, I brought my own bag. Can I pay with my phone?", "pt": "Não, eu trouxe a minha sacola. Posso pagar com o celular?"}
+ ],
+ "palavras": [
+  ["aisle", "corredor"],
+  ["cart", "carrinho"],
+  ["basket", "cesta"],
+  ["checkout", "caixa (o lugar)"],
+  ["self-checkout", "caixa de autoatendimento"],
+  ["produce", "hortifrúti"],
+  ["deli counter", "balcão de frios"],
+  ["receipt", "nota, recibo"],
+  ["pound (lb)", "libra (cerca de 454 gramas)"]
+ ],
+ "armadilha": {
+  "titulo": "«Produce» é hortifrúti, não produto",
+  "texto": "A placa PRODUCE no supermercado americano indica frutas, verduras e legumes, não «produtos» em geral (que são products). E nos Estados Unidos o peso costuma vir em libras (lb) e onças (oz): uma libra tem cerca de 454 gramas."
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "idioma": "en",
+ "slug": "medico",
+ "ordem": 7,
+ "nome": "Médico e hospital",
+ "titulo": "Inglês no médico: frases para a consulta",
+ "h1": "Inglês no médico e no hospital: sintomas, dor e seguro",
+ "descricao": "Frases prontas em inglês para marcar consulta, descrever a dor e os sintomas, falar do seguro e entender o médico, com tradução e áudio. Grátis.",
+ "intro": "Numa consulta você precisa dizer onde dói, desde quando e como é a dor, e entender as orientações. Leve também o número do seu seguro de viagem. Em emergência, ligue para o número local (911 nos Estados Unidos).",
+ "blocos": [
+  {
+   "titulo": "Na recepção",
+   "frases": [
+    ["I'd like to make an appointment.", "Eu gostaria de marcar uma consulta."],
+    ["I need to see a doctor.", "Preciso ver um médico."],
+    ["I have travel insurance.", "Tenho seguro de viagem."],
+    ["Here is my insurance card.", "Aqui está o cartão do meu seguro."],
+    ["How long is the wait?", "Quanto tempo de espera?"]
+   ]
+  },
+  {
+   "titulo": "Descrevendo o problema",
+   "frases": [
+    ["It hurts here.", "Dói aqui."],
+    ["I've had this pain since Monday.", "Estou com esta dor desde segunda-feira."],
+    ["The pain is sharp.", "A dor é aguda, em pontada."],
+    ["The pain comes and goes.", "A dor vai e volta."],
+    ["I feel dizzy.", "Estou tonto."],
+    ["I can't breathe well.", "Não consigo respirar direito."],
+    ["I'm allergic to penicillin.", "Sou alérgico a penicilina."],
+    ["I take medication for blood pressure.", "Tomo remédio para pressão."]
+   ]
+  },
+  {
+   "titulo": "Entendendo o médico",
+   "frases": [
+    ["What's wrong with me?", "O que eu tenho?"],
+    ["Is it serious?", "É grave?"],
+    ["Do I need to take any tests?", "Preciso fazer algum exame?"],
+    ["Could you write that down for me?", "Poderia escrever isso para mim?"]
+   ]
+  }
+ ],
+ "dialogo": [
+  {"quem": "Médica", "alvo": "What seems to be the problem?", "pt": "Qual parece ser o problema?"},
+  {"quem": "Você", "alvo": "I have a pain in my stomach. It hurts here.", "pt": "Estou com dor na barriga. Dói aqui."},
+  {"quem": "Médica", "alvo": "How long have you had it?", "pt": "Há quanto tempo você está com isso?"},
+  {"quem": "Você", "alvo": "Since last night. The pain comes and goes.", "pt": "Desde ontem à noite. A dor vai e volta."},
+  {"quem": "Médica", "alvo": "Are you allergic to any medication?", "pt": "Você é alérgico a algum remédio?"},
+  {"quem": "Você", "alvo": "Yes, to penicillin.", "pt": "Sim, a penicilina."}
+ ],
+ "palavras": [
+  ["appointment", "consulta marcada"],
+  ["insurance", "seguro"],
+  ["emergency room (ER)", "pronto-socorro"],
+  ["symptoms", "sintomas"],
+  ["pain", "dor"],
+  ["blood pressure", "pressão arterial"],
+  ["test", "exame"],
+  ["dizzy", "tonto"],
+  ["to hurt", "doer"]
+ ],
+ "armadilha": {
+  "titulo": "«Exam» ou «test»?",
+  "texto": "Em português falamos «fazer exames». No médico, em inglês, o natural é tests (blood test, exame de sangue); exam se usa mais para o exame físico (a physical exam) e para provas na escola. E «consulta» com o médico é appointment, não consultation."
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "idioma": "en",
+ "slug": "compras",
+ "ordem": 10,
+ "nome": "Compras em lojas",
+ "titulo": "Inglês nas compras: tamanhos, preços e trocas",
+ "h1": "Inglês nas compras: provar, perguntar o preço, pagar e trocar",
+ "descricao": "Frases prontas em inglês para fazer compras: pedir tamanho, provar roupa, perguntar o preço, pagar e trocar um produto, com tradução e áudio. Grátis.",
+ "intro": "Numa loja você vai pedir ajuda, perguntar tamanho e preço, provar e pagar. Estas frases também servem para trocar ou devolver um produto, o que em inglês tem palavras próprias.",
+ "blocos": [
+  {
+   "titulo": "Olhando e provando",
+   "frases": [
+    ["I'm just looking, thanks.", "Só estou olhando, obrigado."],
+    ["Do you have this in a medium?", "Vocês têm este no tamanho médio?"],
+    ["Do you have it in black?", "Vocês têm em preto?"],
+    ["Can I try this on?", "Posso provar isto?"],
+    ["Where are the fitting rooms?", "Onde ficam os provadores?"],
+    ["It's too small. Do you have a bigger size?", "Ficou pequeno. Vocês têm um tamanho maior?"]
+   ]
+  },
+  {
+   "titulo": "Preço e pagamento",
+   "frases": [
+    ["How much is this?", "Quanto custa isto?"],
+    ["Is this on sale?", "Isto está em promoção?"],
+    ["Is tax included in the price?", "O imposto está incluído no preço?"],
+    ["I'll take it.", "Vou levar."],
+    ["Can I pay by card?", "Posso pagar com cartão?"],
+    ["Could I have a bag, please?", "Pode me dar uma sacola, por favor?"]
+   ]
+  },
+  {
+   "titulo": "Trocas e devoluções",
+   "frases": [
+    ["I'd like to return this.", "Eu gostaria de devolver isto."],
+    ["Can I exchange it for a different size?", "Posso trocar por outro tamanho?"],
+    ["Here is the receipt.", "Aqui está o recibo."],
+    ["Can I get a refund?", "Posso ter o dinheiro de volta?"]
+   ]
+  }
+ ],
+ "dialogo": [
+  {"quem": "Vendedora", "alvo": "Hi! Can I help you find anything?", "pt": "Oi! Posso ajudar a encontrar algo?"},
+  {"quem": "Você", "alvo": "Yes. Do you have this jacket in a medium?", "pt": "Sim. Vocês têm esta jaqueta no tamanho médio?"},
+  {"quem": "Vendedora", "alvo": "Let me check. Here you go.", "pt": "Vou ver. Aqui está."},
+  {"quem": "Você", "alvo": "Can I try it on?", "pt": "Posso provar?"},
+  {"quem": "Vendedora", "alvo": "Sure, the fitting rooms are over there.", "pt": "Claro, os provadores ficam ali."},
+  {"quem": "Você", "alvo": "It fits well. I'll take it.", "pt": "Ficou bom. Vou levar."}
+ ],
+ "palavras": [
+  ["size", "tamanho"],
+  ["fitting room", "provador"],
+  ["on sale", "em promoção"],
+  ["price", "preço"],
+  ["sales tax", "imposto sobre a venda"],
+  ["receipt", "recibo"],
+  ["refund", "reembolso"],
+  ["to exchange", "trocar"],
+  ["to return", "devolver"],
+  ["cashier", "caixa (a pessoa)"]
+ ],
+ "armadilha": {
+  "titulo": "O preço da etiqueta nem sempre é o final",
+  "texto": "Nos Estados Unidos o imposto costuma ser somado só no caixa, então o valor pago fica maior que o da etiqueta. Pergunte Is tax included? E «promoção» é on sale; a palavra promotion em inglês é mais usada para promoção no emprego."
+ }
+}

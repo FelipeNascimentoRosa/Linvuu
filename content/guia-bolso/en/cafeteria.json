@@ -1,0 +1,63 @@
+{
+ "idioma": "en",
+ "slug": "cafeteria",
+ "ordem": 5,
+ "nome": "Cafeteria",
+ "titulo": "Inglês na cafeteria: pedir café e lanche",
+ "h1": "Inglês na cafeteria: tamanho, tipo de leite e para viagem",
+ "descricao": "Frases prontas em inglês para pedir café, escolher tamanho e leite, pedir um lanche e dizer se é para viagem, com tradução e áudio em cada frase. Grátis.",
+ "intro": "Na cafeteria o atendente fala rápido e faz várias perguntas em sequência: tamanho, leite, nome e se é para levar. Conhecer essas perguntas antes torna o pedido simples.",
+ "blocos": [
+  {
+   "titulo": "Fazendo o pedido",
+   "frases": [
+    ["Can I get a medium latte, please?", "Pode me ver um latte médio, por favor?"],
+    ["A small black coffee, please.", "Um café preto pequeno, por favor."],
+    ["Could I have it with oat milk?", "Pode ser com leite de aveia?"],
+    ["Decaf, please.", "Descafeinado, por favor."],
+    ["No sugar, thanks.", "Sem açúcar, obrigado."],
+    ["Can I also get a croissant?", "Pode me ver também um croissant?"]
+   ]
+  },
+  {
+   "titulo": "O que o atendente pergunta",
+   "frases": [
+    ["What size would you like?", "Qual tamanho você quer?"],
+    ["For here or to go?", "Para comer aqui ou para viagem?"],
+    ["Can I get a name for the order?", "Pode me dizer um nome para o pedido?"],
+    ["Would you like anything else?", "Vai querer mais alguma coisa?"]
+   ]
+  },
+  {
+   "titulo": "Respostas rápidas",
+   "frases": [
+    ["For here, please.", "Para comer aqui, por favor."],
+    ["To go, please.", "Para viagem, por favor."],
+    ["That's all, thanks.", "É só isso, obrigado."],
+    ["Do you have Wi-Fi?", "Vocês têm Wi-Fi?"]
+   ]
+  }
+ ],
+ "dialogo": [
+  {"quem": "Atendente", "alvo": "Hi! What can I get for you?", "pt": "Oi! O que vai ser?"},
+  {"quem": "Você", "alvo": "Can I get a medium latte with oat milk, please?", "pt": "Pode me ver um latte médio com leite de aveia, por favor?"},
+  {"quem": "Atendente", "alvo": "Sure. For here or to go?", "pt": "Claro. Para comer aqui ou para viagem?"},
+  {"quem": "Você", "alvo": "To go, please.", "pt": "Para viagem, por favor."},
+  {"quem": "Atendente", "alvo": "Can I get a name for the order?", "pt": "Pode me dizer um nome para o pedido?"},
+  {"quem": "Você", "alvo": "Ana. That's all, thanks.", "pt": "Ana. É só isso, obrigado."}
+ ],
+ "palavras": [
+  ["small / medium / large", "pequeno / médio / grande"],
+  ["decaf", "descafeinado"],
+  ["oat milk", "leite de aveia"],
+  ["whole milk", "leite integral"],
+  ["iced coffee", "café gelado"],
+  ["to go", "para viagem"],
+  ["for here", "para comer aqui"],
+  ["pastry", "doce de padaria, salgado folhado"]
+ ],
+ "armadilha": {
+  "titulo": "«Coffee with milk» e o tamanho",
+  "texto": "Pedir apenas «a coffee» quase sempre gera a pergunta do tamanho e do leite. Diga tudo de uma vez: tamanho, bebida e leite (a medium latte with oat milk). E «to go» é a expressão para viagem; «to take away» é mais comum no Reino Unido."
+ }
+}

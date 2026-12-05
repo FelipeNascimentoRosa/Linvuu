@@ -1,0 +1,66 @@
+{
+ "idioma": "en",
+ "slug": "farmacia",
+ "ordem": 6,
+ "nome": "Farmácia",
+ "titulo": "Inglês na farmácia: sintomas e remédios",
+ "h1": "Inglês na farmácia: como explicar o sintoma e pedir o remédio",
+ "descricao": "Frases prontas em inglês para explicar sintomas na farmácia, pedir um remédio e entender a dose, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Na farmácia você precisa dizer o que sente e entender como tomar o remédio. Estas frases ajudam a descrever o sintoma com clareza e a confirmar a dose. Em caso grave, procure um médico.",
+ "blocos": [
+  {
+   "titulo": "Dizendo o que você sente",
+   "frases": [
+    ["I have a headache.", "Estou com dor de cabeça."],
+    ["I have a sore throat.", "Estou com dor de garganta."],
+    ["I have a fever.", "Estou com febre."],
+    ["I have a cough.", "Estou com tosse."],
+    ["I have a stomachache.", "Estou com dor de barriga."],
+    ["I feel sick.", "Estou enjoado."],
+    ["I have an allergy.", "Estou com alergia."]
+   ]
+  },
+  {
+   "titulo": "Pedindo o remédio",
+   "frases": [
+    ["Do you have something for a headache?", "Você tem algo para dor de cabeça?"],
+    ["Do I need a prescription for this?", "Preciso de receita para isto?"],
+    ["Is this safe for children?", "Isto é seguro para crianças?"],
+    ["I'm looking for sunscreen.", "Estou procurando protetor solar."],
+    ["Where can I find band-aids?", "Onde encontro curativos?"]
+   ]
+  },
+  {
+   "titulo": "Entendendo a dose",
+   "frases": [
+    ["How often should I take it?", "De quanto em quanto tempo devo tomar?"],
+    ["Take one tablet every eight hours.", "Tome um comprimido a cada oito horas."],
+    ["Should I take it with food?", "Devo tomar junto com comida?"],
+    ["Does it make you drowsy?", "Isto dá sono?"]
+   ]
+  }
+ ],
+ "dialogo": [
+  {"quem": "Farmacêutico", "alvo": "Hi, how can I help you?", "pt": "Oi, como posso ajudar?"},
+  {"quem": "Você", "alvo": "I have a sore throat and a slight fever.", "pt": "Estou com dor de garganta e um pouco de febre."},
+  {"quem": "Farmacêutico", "alvo": "How long have you had it?", "pt": "Há quanto tempo você está assim?"},
+  {"quem": "Você", "alvo": "Since yesterday. Do I need a prescription?", "pt": "Desde ontem. Preciso de receita?"},
+  {"quem": "Farmacêutico", "alvo": "Not for these lozenges. Take one every three hours.", "pt": "Não para estas pastilhas. Tome uma a cada três horas."},
+  {"quem": "Você", "alvo": "Thank you. Should I take them with food?", "pt": "Obrigado. Devo tomar junto com comida?"}
+ ],
+ "palavras": [
+  ["prescription", "receita médica"],
+  ["pharmacist", "farmacêutico"],
+  ["tablet / pill", "comprimido"],
+  ["painkiller", "analgésico"],
+  ["dose", "dose"],
+  ["side effects", "efeitos colaterais"],
+  ["drowsy", "com sono"],
+  ["band-aid", "curativo adesivo"],
+  ["sunscreen", "protetor solar"]
+ ],
+ "armadilha": {
+  "titulo": "«Pharmacy» é a farmácia; «drugstore» também",
+  "texto": "Nos Estados Unidos é comum ouvir drugstore para a farmácia de rua, e drug ali quer dizer remédio, não droga ilícita. Outro falso amigo: em inglês, constipated quer dizer só intestino preso. Se você está resfriado, diga I have a cold; para nariz entupido, I have a stuffy nose."
+ }
+}

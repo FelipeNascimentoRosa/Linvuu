@@ -1,0 +1,65 @@
+{
+ "idioma": "en",
+ "slug": "pedir-informacao",
+ "ordem": 9,
+ "nome": "Pedir informação na rua",
+ "titulo": "Inglês para pedir informação na rua",
+ "h1": "Inglês para pedir informação: como chegar e entender a resposta",
+ "descricao": "Frases prontas em inglês para pedir informação na rua, perguntar como chegar a um lugar e entender as direções, com tradução e áudio em cada frase. Grátis.",
+ "intro": "Pedir informação é fácil; o difícil é entender a resposta. Por isso esta página traz também as frases que você vai ouvir de volta: vire à esquerda, siga em frente, fica do lado do banco.",
+ "blocos": [
+  {
+   "titulo": "Perguntando",
+   "frases": [
+    ["Excuse me, how do I get to the station?", "Com licença, como chego à estação?"],
+    ["Is it far from here?", "É longe daqui?"],
+    ["Can I walk there?", "Dá para ir a pé?"],
+    ["Is there a supermarket near here?", "Tem um supermercado aqui perto?"],
+    ["Could you show me on the map?", "Poderia me mostrar no mapa?"],
+    ["I'm lost.", "Estou perdido."]
+   ]
+  },
+  {
+   "titulo": "O que você vai ouvir",
+   "frases": [
+    ["Go straight ahead.", "Siga em frente."],
+    ["Turn left at the corner.", "Vire à esquerda na esquina."],
+    ["Turn right at the traffic lights.", "Vire à direita no semáforo."],
+    ["It's on your left.", "Fica à sua esquerda."],
+    ["It's next to the bank.", "Fica do lado do banco."],
+    ["It's across the street.", "Fica do outro lado da rua."],
+    ["It's about ten minutes on foot.", "Fica a uns dez minutos a pé."]
+   ]
+  },
+  {
+   "titulo": "Confirmando",
+   "frases": [
+    ["So I turn left and then go straight?", "Então eu viro à esquerda e depois sigo em frente?"],
+    ["Sorry, could you say that again?", "Desculpe, poderia repetir?"],
+    ["Thank you for your help.", "Obrigado pela ajuda."]
+   ]
+  }
+ ],
+ "dialogo": [
+  {"quem": "Você", "alvo": "Excuse me, how do I get to the station?", "pt": "Com licença, como chego à estação?"},
+  {"quem": "Pessoa", "alvo": "Go straight ahead and turn left at the traffic lights.", "pt": "Siga em frente e vire à esquerda no semáforo."},
+  {"quem": "Você", "alvo": "Is it far from here?", "pt": "É longe daqui?"},
+  {"quem": "Pessoa", "alvo": "No, it's about five minutes on foot. It's next to the bank.", "pt": "Não, fica a uns cinco minutos a pé. Fica do lado do banco."},
+  {"quem": "Você", "alvo": "So I turn left at the lights. Thank you for your help!", "pt": "Então eu viro à esquerda no semáforo. Obrigado pela ajuda!"}
+ ],
+ "palavras": [
+  ["left", "esquerda"],
+  ["right", "direita"],
+  ["straight ahead", "em frente"],
+  ["corner", "esquina"],
+  ["traffic lights", "semáforo"],
+  ["block", "quarteirão"],
+  ["crosswalk", "faixa de pedestres"],
+  ["on foot", "a pé"],
+  ["across from", "em frente a, do outro lado de"]
+ ],
+ "armadilha": {
+  "titulo": "«In front of» não é «em frente»",
+  "texto": "«Siga em frente» é go straight ahead. Já in front of quer dizer «na frente de» um lugar (in front of the hotel). E «do outro lado da rua, de frente para» é across from. Trocar essas três expressões é o erro mais comum ao pedir direções."
+ }
+}

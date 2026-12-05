@@ -13,6 +13,7 @@ import {
 import { ac } from '../lib/alfabeto/base';
 import { api } from '../lib/api';
 import type { ItemIndiceGlossario } from '../lib/glossario';
+import { caminhoBolso, type ItemIndiceBolso } from '../lib/guiaBolso';
 import NaoEncontrada from './NaoEncontrada';
 
 // ------------------------------------------------------------------ progresso do teste (só neste navegador)
@@ -213,6 +214,15 @@ export function MateriaisIndice() {
     return () => { vivo = false; };
   }, []);
   const totalGlossario = glossario.reduce((n, g) => n + g.palavras, 0);
+  // Guia de bolso (04/12/2026): só no .com.br e só com situação revisada (a API devolve lista vazia ou 404 sem isso).
+  const [bolso, setBolso] = useState<ItemIndiceBolso[]>([]);
+  useEffect(() => {
+    if (en) return;
+    let vivo = true;
+    fetch(api('/api/guia-de-bolso'), { credentials: 'omit' }).then(async (r) => { const t = await r.text(); return r.ok ? JSON.parse(t) : []; })
+      .then((j: ItemIndiceBolso[]) => { if (vivo && Array.isArray(j)) setBolso(j); }).catch(() => { /* sem guia publicado: o cartão não aparece */ });
+    return () => { vivo = false; };
+  }, [en]);
   return (
     <div className="pagina mat">
       <header className="mat-topo">
@@ -241,6 +251,18 @@ export function MateriaisIndice() {
                 <h2>{en ? 'Portuguese glossary' : 'Glossário por idioma'}</h2>
                 <span className="mat-cartao-sub">{en ? `${totalGlossario.toLocaleString('en')} words grouped by topic, with the English translation next to each one.` : `${totalGlossario.toLocaleString('pt-BR')} palavras de ${glossario.length} idiomas, agrupadas por assunto, com a tradução ao lado.`}</span>
                 <span className="mat-cartao-cta">{en ? 'Open the glossary' : 'Abrir o glossário'} <span aria-hidden="true">→</span></span>
+              </span>
+            </Link>
+          </li>
+        )}
+        {bolso.length > 0 && (
+          <li className="mat-cartao" data-tom="verde">
+            <Link to={caminhoBolso()} className="mat-cartao-link">
+              <span className="mat-cartao-arte"><img src="/idiomas/en.jpg" alt={altDaFoto('en', en)} width={640} height={400} loading="lazy" decoding="async" /></span>
+              <span className="mat-cartao-corpo">
+                <h2>Guia de bolso</h2>
+                <span className="mat-cartao-sub">{`${bolso.length} situações com frases prontas (aeroporto, hotel, farmácia…), tradução e áudio em cada frase.`}</span>
+                <span className="mat-cartao-cta">Abrir o guia de bolso <span aria-hidden="true">→</span></span>
               </span>
             </Link>
           </li>
