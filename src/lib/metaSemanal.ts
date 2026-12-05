@@ -1,4 +1,4 @@
-import { usuarioDoProgresso } from './progresso';
+import { usuarioDoProgresso } from './usuarioProgresso';
 
 export type MetaSemanal = 2 | 3 | 5;
 export const EVENTO_META_SEMANAL = 'linvuu:meta-semanal';
