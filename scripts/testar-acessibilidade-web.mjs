@@ -56,8 +56,8 @@ const GLOSSARIOS = glossariosPublicados(RAIZ);
 const rotasGlossario = (ingles) => { const ids = GLOSSARIOS.filter((id) => (id === 'br') === ingles); return ids.length ? ['/glossario', ...ids.map((id) => `/glossario/${id}`)] : []; };
 
 const CENARIOS = [
-  { host: 'linvuu.com.br', locale: 'pt-BR', rotas: ['/', '/cursos', '/assinatura', '/curso/en/dia/1', '/gramatica/en/present-simple-rotina-e-habitos', '/curso/en/frases', '/revisao', ...rotasGlossario(false)], rotaTema: '/curso/en/dia/1' },
-  { host: 'linvuu.com', locale: 'en-US', rotas: ['/', '/cursos', '/assinatura', '/curso/br/dia/1', '/gramatica/br/sounds-and-spelling', ...rotasGlossario(true)], rotaTema: '/curso/br/dia/1' },
+  { host: 'linvuu.com.br', locale: 'pt-BR', rotas: ['/', '/cursos', '/assinatura', '/curso/en/dia/1', '/materiais-gratuitos/alfabeto-russo', '/gramatica/es/falsos-amigos', '/livros/it/capitulo/2', '/ex-alunos-udemy', '/gramatica/en/present-simple-rotina-e-habitos', '/curso/en/frases', '/revisao', ...rotasGlossario(false)], rotaTema: '/curso/en/dia/1' },
+  { host: 'linvuu.com', locale: 'en-US', rotas: ['/', '/cursos', '/assinatura', '/curso/br/dia/1', '/livros/br/capitulo/2', '/gramatica/br/sounds-and-spelling', ...rotasGlossario(true)], rotaTema: '/curso/br/dia/1' },
 ];
 
 const VIEWPORTS = [
@@ -67,6 +67,8 @@ const VIEWPORTS = [
 
 const TAGS_WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const IMPACTOS_BLOQUEANTES = new Set(['critical', 'serious']);
+// Boas práticas que a segunda opinião da IBM (Equal Access) e o axe apontaram em 05/12/2026 e que ficaram em zero: não podem voltar.
+const REGRAS_EXTRAS = ['empty-table-header', 'landmark-unique'];
 
 async function rodarAxe(page, titulo) {
   await page.addScriptTag({ content: axeSource });
@@ -75,8 +77,9 @@ async function rodarAxe(page, titulo) {
     return window.axe.run(document, { runOnly: { type: 'tag', values: tags } });
   }, TAGS_WCAG);
 
-  const bloqueantes = resultado.violations.filter((v) => IMPACTOS_BLOQUEANTES.has(v.impact ?? ''));
-  const avisos = resultado.violations.filter((v) => !IMPACTOS_BLOQUEANTES.has(v.impact ?? ''));
+  const extras = await page.evaluate(async (regras) => window.axe.run(document, { runOnly: { type: 'rule', values: regras } }), REGRAS_EXTRAS);
+  const bloqueantes = [...resultado.violations.filter((v) => IMPACTOS_BLOQUEANTES.has(v.impact ?? '')), ...extras.violations];
+  const avisos = resultado.violations.filter((v) => !IMPACTOS_BLOQUEANTES.has(v.impact ?? '') && !REGRAS_EXTRAS.includes(v.id));
 
   const mark = bloqueantes.length === 0 ? 'OK  ' : 'FAIL';
   console.log(`${mark} ${titulo} — ${bloqueantes.length} critical/serious, ${avisos.length} moderate/minor`);

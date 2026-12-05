@@ -76,7 +76,7 @@ export default function Conta({ modo }: { modo: 'entrar' | 'cadastro' }) {
           </>
         )}
 
-        <form onSubmit={enviar} aria-busy={ocupado}>
+        <form onSubmit={enviar} aria-busy={ocupado} aria-label={cadastro ? c.criarH : c.entrarH}>
           {cadastro && (
             <div className="search-field">
               <label htmlFor="c-nome">{c.nome}</label>

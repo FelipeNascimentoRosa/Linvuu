@@ -1,3 +1,4 @@
+import { CABECALHO_EM_BRANCO, nomeDaTabela, nomesUnicos } from '../lib/tabelaAcessivel';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import '../materiais.css';
@@ -17,24 +18,24 @@ import NaoEncontrada from './NaoEncontrada';
 interface Resposta { guia: Guia; anterior?: ItemIndiceGuia; proximo?: ItemIndiceGuia; outros: ItemIndiceGuia[] }
 type Textos = (typeof TEXTOS_GUIA)[keyof typeof TEXTOS_GUIA];
 
-function Tabela({ t, lang, titulo }: { t: TabelaGuia; lang: string; titulo: string }) {
+function Tabela({ t, lang, titulo, nome }: { t: TabelaGuia; lang: string; titulo: string; nome: string }) {
   return (
-    <div className="mat-tabela-caixa gg-tabela-caixa" role="region" aria-label={titulo} tabIndex={0}>
+    <div className="mat-tabela-caixa gg-tabela-caixa" role="region" aria-label={nome} tabIndex={0}>
       <table className="mat-tabela gg-tabela">
-        <caption>{titulo}</caption>
-        <thead><tr>{t.cabecalho.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead>
+        <caption>{titulo?.trim() || 'Tabela'}</caption>
+        <thead><tr>{t.cabecalho.map((c, i) => <th key={i} scope="col">{c || <span className="sr-only">{CABECALHO_EM_BRANCO}</span>}</th>)}</tr></thead>
         <tbody>{t.linhas.map((l, i) => <tr key={i}>{l.map((v, j) => <td key={j} lang={lang}>{v}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );
 }
 
-function Secao({ s, lang, legenda }: { s: SecaoGuia; lang: string; legenda: string }) {
+function Secao({ s, lang, legenda, nomes }: { s: SecaoGuia; lang: string; legenda: string; nomes: Map<SecaoGuia, string[]> }) {
   return (
     <div className="gg-bloco">
       {s.titulo && <h3 className="gg-h3">{s.titulo}</h3>}
       {s.paragrafos.map((p, i) => <p key={i} className="gg-p">{p}</p>)}
-      {(s.tabelas ?? []).map((t, i) => <Tabela key={i} t={t} lang={lang} titulo={s.titulo ?? s.legenda ?? legenda} />)}
+      {(s.tabelas ?? []).map((t, i) => <Tabela key={i} t={t} lang={lang} titulo={s.titulo || s.legenda || legenda} nome={nomes.get(s)?.[i] ?? 'Tabela'} />)}
     </div>
   );
 }
@@ -109,6 +110,17 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
   }
   const T = TEXTOS_GUIA[g.emIngles ? 'en' : 'pt-BR'];
   const lang = g.lang;
+  const nomesTabelas = (() => {
+    const secoes: [SecaoGuia, string][] = [];
+    if (g.secoes.armadilha) secoes.push([g.secoes.armadilha, T.armadilha]);
+    if (g.secoes.descubra) secoes.push([g.secoes.descubra, T.descubra]);
+    g.porDentro.forEach((s) => secoes.push([s, T.porDentro]));
+    const lista = secoes.flatMap(([s, legenda]) => (s.tabelas ?? []).map((tb) => ({ s, nome: nomeDaTabela(s.titulo || s.legenda || legenda, tb.cabecalho, 'Tabela') })));
+    const unicos = nomesUnicos(lista.map((x) => x.nome));
+    const mapa = new Map<SecaoGuia, string[]>();
+    lista.forEach((x, i) => { mapa.set(x.s, [...(mapa.get(x.s) ?? []), unicos[i]]); });
+    return mapa;
+  })();
   const nome = inicialMaiuscula(g.nomeIdioma);
   const outros = dados.outros.filter((o) => o.slug !== g.slug);
   return (
@@ -140,13 +152,13 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
         {g.secoes.armadilha && (
           <section aria-labelledby="guia-armadilha">
             <Titulo id="guia-armadilha" icone={<IconeAlerta />}>{T.armadilha}</Titulo>
-            <div className="gg-caixa gg-ocre"><Secao s={g.secoes.armadilha} lang={lang} legenda={T.armadilha} /></div>
+            <div className="gg-caixa gg-ocre"><Secao s={g.secoes.armadilha} lang={lang} legenda={T.armadilha} nomes={nomesTabelas} /></div>
           </section>
         )}
         {g.secoes.descubra && (
           <section aria-labelledby="guia-descubra">
             <Titulo id="guia-descubra" icone={<IconeCamadas />}>{T.descubra}</Titulo>
-            <Secao s={g.secoes.descubra} lang={lang} legenda={T.descubra} />
+            <Secao s={g.secoes.descubra} lang={lang} legenda={T.descubra} nomes={nomesTabelas} />
           </section>
         )}
 
@@ -163,7 +175,7 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
         {g.porDentro.length > 0 && (
           <section aria-labelledby="guia-por-dentro">
             <Titulo id="guia-por-dentro" icone={<IconeCamadas />}>{T.porDentro}</Titulo>
-            {g.porDentro.map((s, i) => <Secao key={i} s={s} lang={lang} legenda={T.porDentro} />)}
+            {g.porDentro.map((s, i) => <Secao key={i} s={s} lang={lang} legenda={T.porDentro} nomes={nomesTabelas} />)}
           </section>
         )}
 

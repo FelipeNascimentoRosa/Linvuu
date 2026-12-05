@@ -81,7 +81,7 @@ export function Header() {
           )}
         </div>
 
-        <button type="button" className="lv-burger" aria-label={t.geral.menu} aria-expanded={menu} aria-controls="menu-mobile" onClick={() => setMenu((v) => !v)}>
+        <button type="button" className="lv-burger" aria-label={t.geral.menu} aria-expanded={menu} aria-controls={menu ? 'menu-mobile' : undefined} onClick={() => setMenu((v) => !v)}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             {menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
           </svg>

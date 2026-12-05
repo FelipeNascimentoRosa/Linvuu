@@ -43,7 +43,7 @@ export function Newsletter({ origem }: { origem: string }) {
   if (!authConfigurado) return <p className="news-nota"><a href={`mailto:${emailOficial()}?subject=${encodeURIComponent(t.newsletter.assunto)}`}>{emailOficial()}</a></p>;
   if (estado === 'ok') return <p className="news-ok" role="status">{t.newsletter.ok}</p>;
   return (
-    <form className="news" onSubmit={enviar} noValidate>
+    <form className="news" onSubmit={enviar} noValidate aria-label={t.rodape.novidadesTitulo}>
       <div className="news-linha">
         <label htmlFor={`news-${origem}`} className="sr-only">{t.newsletter.email}</label>
         <input id={`news-${origem}`} type="email" autoComplete="email" placeholder={t.newsletter.email} value={email} onChange={(e) => setEmail(e.target.value)} />

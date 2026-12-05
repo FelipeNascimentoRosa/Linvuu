@@ -1,3 +1,4 @@
+import { nomeDaTabela } from '../lib/tabelaAcessivel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bloco, Exercicio, Palavra, SessaoAula } from '../lib/aulas';
@@ -80,7 +81,7 @@ export function Tabela({ linhas, explicacao = 'pt', idioma, idiomasColunas = {} 
   const colunaAlvo: Record<string, string[]> = { ru: ['ru', 'russo'], de: ['de', 'alemao'], es: ['es', 'espanhol'], fr: ['fr', 'frances'], it: ['it', 'italiano'], en: ['en', 'ingles'], br: ['br'] };
   const langColuna = (coluna: string) => idiomasColunas[coluna] ?? (idioma && colunaAlvo[idioma]?.includes(coluna) ? langAlvo : undefined);
   return (
-    <div className="tabela-rolagem" role="region" tabIndex={0} aria-label={explicacao === 'en' ? 'Grammar table' : 'Tabela gramatical'}>
+    <div className="tabela-rolagem" role="region" tabIndex={0} aria-label={nomeDaTabela(explicacao === 'en' ? 'Grammar table' : 'Tabela gramatical', cols.map((c) => rotuloColuna(c, explicacao)), 'Tabela')}>
       <table className="tabela">
         <caption className="sr-only">{explicacao === 'en' ? 'Grammar table' : 'Tabela gramatical'}</caption>
         <thead><tr>{cols.map((c) => <th key={c} scope="col">{rotuloColuna(c, explicacao)}</th>)}</tr></thead>

@@ -1,3 +1,4 @@
+import { CABECALHO_EM_BRANCO, nomeDaTabela, nomesUnicos } from '../lib/tabelaAcessivel';
 import { ALFABETO_DO_CURSO, DUVIDA_DO_CURSO, caminhoAlfabeto } from '../lib/materiaisRelacionados';
 import { Autoria } from '../components/Autoria';
 import { Fragment, useEffect, useState, type ReactElement } from 'react';
@@ -212,11 +213,11 @@ function Cena({ falas, lang, voz }: { falas: { quem: string; texto: string }[]; 
   );
 }
 
-function Tabela({ b, lang, voz, comAudio }: { b: Extract<BlocoLivro, { t: 'tabela' }>; lang: string; voz: string; comAudio: boolean }) {
+function Tabela({ b, lang, voz, comAudio, nome }: { b: Extract<BlocoLivro, { t: 'tabela' }>; lang: string; voz: string; comAudio: boolean; nome: string }) {
   return (
-    <div className="lvr-tabela" role="region" tabIndex={0} aria-label={tx().tabela}>
+    <div className="lvr-tabela" role="region" tabIndex={0} aria-label={nome}>
       <table>
-        <thead><tr>{b.cabecalho.map((h, i) => <th key={i} scope="col"><Inline s={h} lang={lang} /></th>)}</tr></thead>
+        <thead><tr>{b.cabecalho.map((h, i) => <th key={i} scope="col">{plano(h).trim() ? <Inline s={h} lang={lang} /> : <span className="sr-only">{CABECALHO_EM_BRANCO}</span>}</th>)}</tr></thead>
         <tbody>
           {b.linhas.map((l, r) => (
             <tr key={r}>
@@ -238,6 +239,8 @@ function Blocos({ c }: { c: CapituloLivro }) {
   const voz = c.idioma; // pasta do áudio gravado (public/audio/<id>); o lang acima é só o do HTML (ex.: pt-BR)
   const out: ReactElement[] = [];
   let secao = '', h2 = 0;
+  const nomesTabelas = nomesUnicos(c.blocos.filter((x): x is Extract<BlocoLivro, { t: 'tabela' }> => x.t === 'tabela').map((x) => nomeDaTabela(undefined, x.cabecalho.map(plano), tx().tabela)));
+  let tabelaN = 0;
   c.blocos.forEach((b, i) => {
     if (b.t === 'h2') { secao = b.texto; h2++; out.push(<h2 key={i} id={`s${h2}`} className="lvr-h2">{b.texto}</h2>); return; }
     if (b.t === 'h3') { out.push(<h3 key={i} className="lvr-h3">{b.texto}</h3>); return; }
@@ -245,7 +248,7 @@ function Blocos({ c }: { c: CapituloLivro }) {
     if (b.t === 'rotulo') { out.push(<p key={i} className="lvr-rotulo">{b.texto}</p>); return; }
     if (b.t === 'aviso') { out.push(<aside key={i} className="lvr-aviso"><p className="lvr-rotulo">{b.rotulo}</p><p><Inline s={b.texto} lang={lang} /></p></aside>); return; }
     if (b.t === 'dialogo') { out.push(<Cena key={i} falas={b.falas} lang={lang} voz={voz} />); return; }
-    if (b.t === 'tabela') { out.push(<Tabela key={i} b={b} lang={lang} voz={voz} comAudio={ehTabelaDeFrases(secao)} />); return; }
+    if (b.t === 'tabela') { out.push(<Tabela key={i} b={b} lang={lang} voz={voz} comAudio={ehTabelaDeFrases(secao)} nome={nomesTabelas[tabelaN++]} />); return; }
     if (b.t === 'item') { out.push(<p key={i} className="lvr-item"><span className="lvr-item-n">{b.n}.</span><span><Inline s={b.texto} lang={lang} /></span></p>); return; }
     if (b.t === 'li') { out.push(<p key={i} className="lvr-li"><span aria-hidden="true">•</span><span><Inline s={b.texto} lang={lang} /></span></p>); return; }
     const meta = i === 0 && tx().meta.test(b.texto);

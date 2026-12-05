@@ -51,7 +51,7 @@ export function BaralhoTabela({ b, estado, agora }: { b: Baralho; estado: Estado
       </div>
       <p className="resultado" aria-live="polite">{linhas.length === 0 ? X.nenhuma : `${linhas.length} de ${b.cartoes.length}`}</p>
       {mostradas.length > 0 && (
-        <div className="pb-rolagem" tabIndex={0} role="region" aria-label={X.baralhoRegiao}>
+        <div className="pb-rolagem" tabIndex={0} role="region" aria-label={X.baralhoTabela}>
           <table className="pb-tabela">
             <caption className="sr-only">{X.tabelaLegenda}</caption>
             <thead><tr>

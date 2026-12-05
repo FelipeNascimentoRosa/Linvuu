@@ -1,3 +1,4 @@
+import { CABECALHO_EM_BRANCO, nomeDaTabela } from '../lib/tabelaAcessivel';
 import { lazy, Suspense } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import '../materiais.css';
@@ -16,10 +17,10 @@ const GuiaGramatica = lazy(() => import('./GuiaGramatica'));
 
 function Tabela({ t, lang }: { t: TabelaDuvida; lang: string }) {
   return (
-    <div className="mat-tabela-caixa" role="region" aria-label={t.titulo} tabIndex={0}>
+    <div className="mat-tabela-caixa" role="region" aria-label={nomeDaTabela(t.titulo, t.colunas, 'Tabela')} tabIndex={0}>
       <table className="mat-tabela">
         <caption>{t.titulo}</caption>
-        <thead><tr>{t.colunas.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+        <thead><tr>{t.colunas.map((c, i) => <th key={i} scope="col">{c || <span className="sr-only">{CABECALHO_EM_BRANCO}</span>}</th>)}</tr></thead>
         <tbody>{t.linhas.map((l, i) => <tr key={i}>{l.map((v, j) => <td key={j} lang={t.naLingua.includes(j) ? lang : undefined}>{v}</td>)}</tr>)}</tbody>
       </table>
     </div>
@@ -69,8 +70,8 @@ function DuvidaCurada({ id, slug }: { id: string; slug: string }) {
           <ul className="mat-lista">
             {x.erros.map((e) => (
               <li key={e.errado}>
-                <span aria-label="Errado">✗</span> <s lang={x.lang}>{e.errado}</s>{' → '}
-                <span aria-label="Certo">✓</span> <strong lang={x.lang}>{e.certo}</strong>. {e.motivo}
+                <span aria-hidden="true">✗</span><span className="sr-only">Errado: </span> <s lang={x.lang}>{e.errado}</s>{' → '}
+                <span aria-hidden="true">✓</span><span className="sr-only">Certo: </span> <strong lang={x.lang}>{e.certo}</strong>. {e.motivo}
               </li>
             ))}
           </ul>

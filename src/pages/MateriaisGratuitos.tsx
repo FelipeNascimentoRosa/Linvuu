@@ -1,3 +1,4 @@
+import { CABECALHO_EM_BRANCO, nomeDaTabela } from '../lib/tabelaAcessivel';
 import { DUVIDA_DO_CURSO } from '../lib/materiaisRelacionados';
 import { altDaFoto } from "../lib/fotosIdiomas";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
@@ -90,10 +91,10 @@ function ListaPalavras({ itens, lang }: { itens: Exemplo[]; lang: string }) {
 
 function Tabela({ b, lang }: { b: Extract<Bloco, { t: 'tabela' }>; lang: string }) {
   return (
-    <div className="mat-tabela-caixa" role="region" aria-label={b.titulo ?? 'Tabela'} tabIndex={0}>
+    <div className="mat-tabela-caixa" role="region" aria-label={nomeDaTabela(b.titulo, b.cabecalho, 'Tabela')} tabIndex={0}>
       <table className="mat-tabela">
         {b.titulo && <caption>{b.titulo}</caption>}
-        <thead><tr>{b.cabecalho.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+        <thead><tr>{b.cabecalho.map((c, i) => <th key={i} scope="col">{c || <span className="sr-only">{CABECALHO_EM_BRANCO}</span>}</th>)}</tr></thead>
         <tbody>{b.linhas.map((linha, i) => <tr key={i}>{linha.map((cel, j) => <td key={j}><Rico x={cel} lang={lang} /></td>)}</tr>)}</tbody>
       </table>
     </div>
@@ -110,7 +111,7 @@ function Blocos({ blocos, lang }: { blocos: Bloco[]; lang: string }) {
     else if (b.t === 'lista') out.push(<ul key={i} className="mat-lista">{b.itens.map((x) => <li key={x}><Rico x={x} lang={lang} /></li>)}</ul>);
     else if (b.t === 'cartoes') out.push(<ul key={i} className="mat-letras">{b.itens.map((c) => <CartaoLetra key={c.glifo} c={c} lang={lang} />)}</ul>);
     else if (b.t === 'palavras') out.push(<div key={i}>{b.titulo && <h3 className="mat-h3">{b.titulo}</h3>}<ListaPalavras itens={b.itens} lang={lang} /></div>);
-    else if (b.t === 'nota') out.push(<aside key={i} className="mat-nota"><h3 className="mat-nota-t">{b.titulo}</h3><p><Rico x={b.x} lang={lang} /></p></aside>);
+    else if (b.t === 'nota') out.push(<aside key={i} className="mat-nota"><p className="mat-nota-t">{b.titulo}</p><p><Rico x={b.x} lang={lang} /></p></aside>);
     else if (b.t === 'tabela') out.push(<Tabela key={i} b={b} lang={lang} />);
   });
   return <>{out}</>;
