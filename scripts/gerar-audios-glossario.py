@@ -3,7 +3,8 @@ scripts/gerar-audios-edge.py, e grava em public/audio/<idioma>/<hash>.mp3, soman
 
 O texto falado é o de falaDaPalavra (src/lib/glossario.ts): sem o que está entre parênteses e com « / » virando
 vírgula. O nome do arquivo é o hash FNV-1a de hashTexto (src/lib/audio.ts), então a página acha o MP3 sozinha.
-Uso: python -I scripts/gerar-audios-glossario.py --idioma en [--simultaneos 6] [--limite N]
+Uso: python -I scripts/gerar-audios-glossario.py --idioma en [--fonte glossario|bolso] [--simultaneos 6] [--limite N]
+--fonte bolso: frases do Guia de bolso (content/guia-bolso/<idioma>/*.json) no mesmo índice de áudio do idioma.
 """
 import argparse, asyncio, json, os, pathlib, re, sys, unicodedata
 import edge_tts
@@ -12,6 +13,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--idioma', required=True)
 ap.add_argument('--simultaneos', type=int, default=6)
 ap.add_argument('--limite', type=int, default=0)
+ap.add_argument('--fonte', choices=['glossario', 'bolso'], default='glossario')
 a = ap.parse_args()
 VOZES = {'de': 'de-DE-KatjaNeural', 'ru': 'ru-RU-SvetlanaNeural', 'en': 'en-US-JennyNeural', 'es': 'es-ES-ElviraNeural',
          'fr': 'fr-FR-DeniseNeural', 'it': 'it-IT-ElsaNeural', 'br': 'pt-BR-FranciscaNeural'}
@@ -38,8 +40,18 @@ def hash_texto(t: str) -> str:
     return f'{h:08x}'
 
 
-g = json.loads((raiz / 'content' / 'glossario' / f'{a.idioma}.json').read_text(encoding='utf-8'))
-textos = sorted({fala(p[0]) for grupo in g['groups'] for p in grupo['words'] if fala(p[0])})
+if a.fonte == 'bolso':
+    # Guia de bolso (content/guia-bolso/<idioma>/*.json): frases dos blocos, falas do diálogo e palavras-chave.
+    textos_b = set()
+    for arq_s in sorted((raiz / 'content' / 'guia-bolso' / a.idioma).glob('*.json')):
+        s = json.loads(arq_s.read_text(encoding='utf-8'))
+        textos_b |= {fala(f[0]) for b in s['blocos'] for f in b['frases']}
+        textos_b |= {fala(f['alvo']) for f in s['dialogo']}
+        textos_b |= {fala(f[0]) for f in s['palavras']}
+    textos = sorted(t for t in textos_b if t)
+else:
+    g = json.loads((raiz / 'content' / 'glossario' / f'{a.idioma}.json').read_text(encoding='utf-8'))
+    textos = sorted({fala(p[0]) for grupo in g['groups'] for p in grupo['words'] if fala(p[0])})
 pend = [t for t in textos if not (pasta / f'{hash_texto(t)}.mp3').exists()]
 if a.limite:
     pend = pend[:a.limite]

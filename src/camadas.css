@@ -529,3 +529,19 @@ main.site-camadas{min-height:100vh}
 .gl-ouvir{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-8px 0;border:1px solid var(--site-borda-cartao);border-radius:50%;background:var(--papel);color:var(--verde-floresta);cursor:pointer}
 .gl-ouvir:hover,.gl-ouvir[data-tocando]{background:var(--verde-floresta);color:var(--papel)}
 .gl-ouvir:focus-visible{outline:3px solid var(--site-ocre-texto);outline-offset:2px}
+/* Guia de bolso (/guia-de-bolso, 04/12/2026): cartões de situação, frases com tradução e áudio, diálogo e a armadilha. */
+.gb-cartoes{list-style:none;margin:1rem 0 1.6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.gb-cartoes a{display:grid;gap:2px;min-height:72px;padding:14px 16px;border:1px solid var(--site-borda-cartao);border-radius:14px;background:var(--site-cartao);color:var(--fg-1);text-decoration:none}
+.gb-cartoes a:hover{border-color:var(--mat-verde)}
+.gb-cartoes strong{font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--mat-verde)}
+.gb-cartoes span{font-size:14px;color:var(--fg-3)}
+.gb-resumo{font-size:14px;color:var(--fg-3)}
+.gb-frases,.gb-dialogo{list-style:none;margin:.4rem 0 1.6rem;padding:0;border:1px solid var(--site-borda-cartao);border-radius:12px;background:var(--site-cartao)}
+.gb-frases li,.gb-dialogo li{display:grid;gap:4px;padding:12px 16px;border-bottom:1px solid var(--linha)}
+.gb-frases li:last-child,.gb-dialogo li:last-child{border-bottom:0}
+.gb-alvo{display:flex;align-items:flex-start;gap:8px;font-weight:600;color:var(--fg-1)}
+.gb-pt{color:var(--fg-3);padding-left:32px}
+.gb-dialogo strong{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mat-verde)}
+.gb-armadilha{margin:1.6rem 0;padding:16px 20px;border-left:4px solid var(--ocre-claro);border-radius:12px;background:var(--site-cartao)}
+.gb-armadilha .pagina-h2{margin-top:0}
+.gb-continuar{margin:2rem 0}

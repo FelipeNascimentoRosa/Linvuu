@@ -1,0 +1,75 @@
+{
+ "idioma": "en",
+ "slug": "aeroporto",
+ "ordem": 1,
+ "nome": "Aeroporto",
+ "titulo": "Inglês no aeroporto: frases com áudio",
+ "h1": "Inglês no aeroporto: check-in, segurança e embarque",
+ "descricao": "Frases prontas em inglês para o check-in, a bagagem, a segurança e o portão de embarque, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Do balcão do check-in até a porta do avião, estas são as frases que você vai usar e ouvir. Toque no alto-falante para ouvir cada uma e repita em voz alta antes de viajar.",
+ "blocos": [
+  {
+   "titulo": "No check-in",
+   "frases": [
+    ["I'd like to check in for my flight to London.", "Eu gostaria de fazer o check-in do meu voo para Londres."],
+    ["Here is my passport.", "Aqui está o meu passaporte."],
+    ["I have one bag to check.", "Tenho uma mala para despachar."],
+    ["Can I take this as a carry-on?", "Posso levar isto como bagagem de mão?"],
+    ["Could I have a window seat, please?", "Poderia me dar um assento na janela, por favor?"],
+    ["Could I have an aisle seat, please?", "Poderia me dar um assento no corredor, por favor?"],
+    ["Is the flight on time?", "O voo está no horário?"]
+   ]
+  },
+  {
+   "titulo": "Na segurança",
+   "frases": [
+    ["Do I need to take off my shoes?", "Preciso tirar os sapatos?"],
+    ["Should I take my laptop out of the bag?", "Devo tirar o notebook da mala?"],
+    ["I only have liquids under one hundred milliliters.", "Só tenho líquidos com menos de cem mililitros."],
+    ["Can I go through now?", "Posso passar agora?"]
+   ]
+  },
+  {
+   "titulo": "No portão de embarque",
+   "frases": [
+    ["Which gate does the flight leave from?", "De qual portão sai o voo?"],
+    ["What time does boarding start?", "A que horas começa o embarque?"],
+    ["Is this the line for group three?", "Esta é a fila do grupo três?"],
+    ["My flight was delayed. What should I do?", "Meu voo atrasou. O que eu devo fazer?"],
+    ["I missed my connection.", "Perdi a minha conexão."]
+   ]
+  },
+  {
+   "titulo": "Na chegada",
+   "frases": [
+    ["Where is the baggage claim?", "Onde fica a esteira de bagagens?"],
+    ["My bag didn't arrive.", "A minha mala não chegou."],
+    ["Where can I get a taxi?", "Onde eu pego um táxi?"]
+   ]
+  }
+ ],
+ "dialogo": [
+  {"quem": "Atendente", "alvo": "Good morning. Where are you flying today?", "pt": "Bom dia. Para onde você vai voar hoje?"},
+  {"quem": "Você", "alvo": "To London. Here is my passport.", "pt": "Para Londres. Aqui está o meu passaporte."},
+  {"quem": "Atendente", "alvo": "Thank you. Are you checking any bags?", "pt": "Obrigado. Vai despachar alguma mala?"},
+  {"quem": "Você", "alvo": "Yes, just one. Could I have a window seat, please?", "pt": "Sim, só uma. Poderia me dar um assento na janela, por favor?"},
+  {"quem": "Atendente", "alvo": "Sure. Here is your boarding pass. Boarding starts at nine forty at gate twelve.", "pt": "Claro. Aqui está o seu cartão de embarque. O embarque começa às nove e quarenta no portão doze."},
+  {"quem": "Você", "alvo": "Thank you very much.", "pt": "Muito obrigado."}
+ ],
+ "palavras": [
+  ["boarding pass", "cartão de embarque"],
+  ["gate", "portão"],
+  ["carry-on", "bagagem de mão"],
+  ["checked bag", "mala despachada"],
+  ["delayed", "atrasado"],
+  ["canceled", "cancelado"],
+  ["connection", "conexão"],
+  ["baggage claim", "esteira de bagagens"],
+  ["departures", "partidas"],
+  ["arrivals", "chegadas"]
+ ],
+ "armadilha": {
+  "titulo": "Cuidado com «I lost my flight»",
+  "texto": "Em português dizemos «perdi o voo», mas em inglês lose é perder algo que some. Para voo, ônibus ou conexão que partiram sem você, use miss: I missed my flight. «I lost my flight» soa como se o avião tivesse sumido."
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "idioma": "en",
+ "slug": "hotel",
+ "ordem": 3,
+ "nome": "Hotel",
+ "titulo": "Inglês no hotel: frases para a recepção",
+ "h1": "Inglês no hotel: check-in, pedidos e problemas no quarto",
+ "descricao": "Frases prontas em inglês para fazer o check-in, pedir algo à recepção, resolver problemas no quarto e fazer o check-out, com tradução e áudio. Grátis.",
+ "intro": "Na recepção de um hotel você vai confirmar a reserva, perguntar horários e, às vezes, pedir ajuda com o quarto. Estas frases cobrem a estadia inteira, da chegada à saída.",
+ "blocos": [
+  {
+   "titulo": "Na chegada",
+   "frases": [
+    ["Hi, I have a reservation under the name Silva.", "Olá, tenho uma reserva no nome de Silva."],
+    ["I'd like to check in, please.", "Eu gostaria de fazer o check-in, por favor."],
+    ["What time is check-out?", "A que horas é o check-out?"],
+    ["Is breakfast included?", "O café da manhã está incluído?"],
+    ["What's the Wi-Fi password?", "Qual é a senha do Wi-Fi?"],
+    ["Can I leave my luggage here?", "Posso deixar a minha bagagem aqui?"]
+   ]
+  },
+  {
+   "titulo": "Pedidos",
+   "frases": [
+    ["Could I have an extra towel, please?", "Poderia me dar uma toalha extra, por favor?"],
+    ["Could you call a taxi for me?", "Poderia chamar um táxi para mim?"],
+    ["Is there a pharmacy near here?", "Tem uma farmácia aqui perto?"],
+    ["Can I have a late check-out?", "Posso fazer o check-out mais tarde?"]
+   ]
+  },
+  {
+   "titulo": "Problemas no quarto",
+   "frases": [
+    ["The air conditioning isn't working.", "O ar-condicionado não está funcionando."],
+    ["There's no hot water.", "Não tem água quente."],
+    ["I locked myself out of my room.", "Fiquei trancado fora do quarto."],
+    ["My key card doesn't work.", "O meu cartão do quarto não funciona."],
+    ["The room is too noisy. Could I change rooms?", "O quarto é barulhento demais. Posso trocar de quarto?"]
+   ]
+  },
+  {
+   "titulo": "Na saída",
+   "frases": [
+    ["I'd like to check out.", "Eu gostaria de fazer o check-out."],
+    ["Can I pay by card?", "Posso pagar com cartão?"],
+    ["Could I have a receipt, please?", "Poderia me dar um recibo, por favor?"]
+   ]
+  }
+ ],
+ "dialogo": [
+  {"quem": "Recepção", "alvo": "Good evening. How can I help you?", "pt": "Boa noite. Como posso ajudar?"},
+  {"quem": "Você", "alvo": "Hi, I have a reservation under the name Silva.", "pt": "Olá, tenho uma reserva no nome de Silva."},
+  {"quem": "Recepção", "alvo": "Yes, three nights. Could I see your passport?", "pt": "Sim, três noites. Posso ver o seu passaporte?"},
+  {"quem": "Você", "alvo": "Here you are. Is breakfast included?", "pt": "Aqui está. O café da manhã está incluído?"},
+  {"quem": "Recepção", "alvo": "Yes, from seven to ten. Your room is on the fourth floor.", "pt": "Sim, das sete às dez. O seu quarto fica no quarto andar."},
+  {"quem": "Você", "alvo": "Great. What's the Wi-Fi password?", "pt": "Ótimo. Qual é a senha do Wi-Fi?"}
+ ],
+ "palavras": [
+  ["reservation", "reserva"],
+  ["front desk", "recepção"],
+  ["key card", "cartão do quarto"],
+  ["floor", "andar"],
+  ["towel", "toalha"],
+  ["luggage", "bagagem"],
+  ["receipt", "recibo"],
+  ["elevator", "elevador"],
+  ["check-out", "saída do hotel"]
+ ],
+ "armadilha": {
+  "titulo": "«Push» não é puxar",
+  "texto": "Nas portas de hotel, loja e restaurante você vai ver PUSH e PULL. Push lembra «puxar», mas quer dizer empurrar; pull é que significa puxar. É um dos falsos amigos mais comuns logo na chegada."
+ }
+}

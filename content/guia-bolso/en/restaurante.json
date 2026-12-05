@@ -1,0 +1,73 @@
+{
+ "idioma": "en",
+ "slug": "restaurante",
+ "ordem": 4,
+ "nome": "Restaurante",
+ "titulo": "Inglês no restaurante: como pedir e pagar",
+ "h1": "Inglês no restaurante: pedir mesa, fazer o pedido e pagar a conta",
+ "descricao": "Frases prontas em inglês para pedir mesa, fazer o pedido, falar de alergias e pedir a conta, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Num restaurante a conversa segue sempre a mesma ordem: mesa, pedido, dúvidas sobre o prato e a conta. Com estas frases você passa por todas as etapas sem apontar para o cardápio.",
+ "blocos": [
+  {
+   "titulo": "Na entrada",
+   "frases": [
+    ["A table for two, please.", "Uma mesa para dois, por favor."],
+    ["Do you have a reservation?", "Você tem reserva?"],
+    ["We have a reservation for eight o'clock.", "Temos uma reserva para as oito."],
+    ["Could we sit outside?", "Podemos sentar lá fora?"]
+   ]
+  },
+  {
+   "titulo": "Fazendo o pedido",
+   "frases": [
+    ["Could I see the menu, please?", "Posso ver o cardápio, por favor?"],
+    ["What do you recommend?", "O que você recomenda?"],
+    ["I'll have the chicken, please.", "Vou querer o frango, por favor."],
+    ["Could I have a glass of water?", "Pode me trazer um copo de água?"],
+    ["Medium rare, please.", "Ao ponto para mal passado, por favor."],
+    ["Does this come with fries?", "Isto vem com batata frita?"]
+   ]
+  },
+  {
+   "titulo": "Alergias e restrições",
+   "frases": [
+    ["I'm allergic to peanuts.", "Sou alérgico a amendoim."],
+    ["Does this have nuts in it?", "Isto tem castanhas?"],
+    ["I'm vegetarian.", "Sou vegetariano."],
+    ["Can I have it without onions?", "Pode ser sem cebola?"]
+   ]
+  },
+  {
+   "titulo": "A conta",
+   "frases": [
+    ["Could we have the check, please?", "Pode trazer a conta, por favor?"],
+    ["Can we pay separately?", "Podemos pagar separado?"],
+    ["Is the tip included?", "A gorjeta está incluída?"],
+    ["Can I pay by card?", "Posso pagar com cartão?"]
+   ]
+  }
+ ],
+ "dialogo": [
+  {"quem": "Garçom", "alvo": "Hi, are you ready to order?", "pt": "Oi, vocês estão prontos para pedir?"},
+  {"quem": "Você", "alvo": "Yes. What do you recommend?", "pt": "Sim. O que você recomenda?"},
+  {"quem": "Garçom", "alvo": "The grilled salmon is very popular.", "pt": "O salmão grelhado sai muito."},
+  {"quem": "Você", "alvo": "I'll have the salmon, please. I'm allergic to peanuts.", "pt": "Vou querer o salmão, por favor. Sou alérgico a amendoim."},
+  {"quem": "Garçom", "alvo": "No problem, there are no peanuts in it. Anything to drink?", "pt": "Sem problema, não tem amendoim. Algo para beber?"},
+  {"quem": "Você", "alvo": "Just water, please.", "pt": "Só água, por favor."}
+ ],
+ "palavras": [
+  ["menu", "cardápio"],
+  ["waiter / server", "garçom"],
+  ["starter / appetizer", "entrada"],
+  ["main course", "prato principal"],
+  ["dessert", "sobremesa"],
+  ["check / bill", "conta"],
+  ["tip", "gorjeta"],
+  ["to go", "para viagem"],
+  ["refill", "refil, encher de novo"]
+ ],
+ "armadilha": {
+  "titulo": "Peça com «I'll have», não com «I want»",
+  "texto": "Traduzir «eu quero» por I want soa brusco em inglês, como uma ordem. No restaurante o natural é I'll have…, I'd like… ou Could I have…? E nos Estados Unidos a gorjeta costuma ficar fora da conta: pergunte Is the tip included?"
+ }
+}

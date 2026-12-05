@@ -18,6 +18,8 @@ const Assinatura = lazyPre(() => import('@plataforma/Assinatura'));
 const Legal = lazyPre(() => import('@plataforma/Legal').then((m) => ({ default: m.Legal })));
 const Gramatica = lazyPre(() => import('./pages/Gramatica'));
 const Glossario = lazyPre(() => import('./pages/Glossario'));
+// Guia de bolso (frases por situação): só no site, em português; no APK a rota redireciona.
+const GuiaBolso = lazyPre(() => import('./pages/GuiaBolso'));
 const LivroGramatica = lazyPre(() => import('@plataforma/LivroGramatica'));
 const LivrosIndice = lazyPre(() => import('./pages/Livros').then((m) => ({ default: m.LivrosIndice })));
 const LivroPagina = lazyPre(() => import('./pages/Livros').then((m) => ({ default: m.LivroPagina })));
@@ -39,7 +41,7 @@ const ExcluirConta = lazyPre(() => import('./pages/ExcluirConta'));
 // Padrões por segmento, na mesma forma das <Route> abaixo ('*' = um segmento qualquer).
 const ROTAS_PREGUICOSAS: [string, { precarregar: () => Promise<unknown> }][] = [
   ['curso/*', Curso], ['curso/*/dia/*', Dia], ['curso/*/revisao', Revisao], ['curso/*/frases', Frases],
-  ['entrar', Conta], ['cadastro', Conta], ['glossario', Glossario], ['glossario/*', Glossario], ['gramatica', Gramatica], ['gramatica/*', Gramatica], ['gramatica/*/*', Duvida],
+  ['entrar', Conta], ['cadastro', Conta], ['glossario', Glossario], ['glossario/*', Glossario], ['guia-de-bolso', GuiaBolso], ['guia-de-bolso/*', GuiaBolso], ['guia-de-bolso/*/*', GuiaBolso], ['gramatica', Gramatica], ['gramatica/*', Gramatica], ['gramatica/*/*', Duvida],
   ['livro/gramatica-ru', LivroGramatica], ['livros', LivrosIndice], ['livros/*', LivroPagina], ['livros/*/capitulo/*', LivroCapitulo],
   ['materiais-gratuitos', MateriaisIndice], ['materiais-gratuitos/*', AlfabetoPagina], ['russo-online', AulasRusso], ['sobre', Sobre],
   ['por-que-linvuu', PorQue], ['contato', Contato], ['revisao', RevisaoPublica], ['ex-alunos-udemy', ExAlunosUdemy], ['assinatura', Assinatura], ['conta', Assinatura],
@@ -113,6 +115,9 @@ export default function App() {
           <Route path="/cadastro" element={<Conta modo="cadastro" />} />
           <Route path="/glossario" element={NATIVO ? <Navigate to="/" replace /> : <Glossario />} />
           <Route path="/glossario/:idioma" element={NATIVO ? <Navigate to="/" replace /> : <Glossario />} />
+          <Route path="/guia-de-bolso" element={NATIVO ? <Navigate to="/" replace /> : <GuiaBolso />} />
+          <Route path="/guia-de-bolso/:idioma" element={NATIVO ? <Navigate to="/" replace /> : <GuiaBolso />} />
+          <Route path="/guia-de-bolso/:idioma/:slug" element={NATIVO ? <Navigate to="/" replace /> : <GuiaBolso />} />
           <Route path="/gramatica" element={<Gramatica />} />
           <Route path="/gramatica/:id" element={<Gramatica />} />
           <Route path="/gramatica/:id/:slug" element={NATIVO ? <Navigate to="/" replace /> : <Duvida />} />

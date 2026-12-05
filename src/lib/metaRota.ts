@@ -27,6 +27,8 @@ import { duvidaPor, duvidaParaHtml, duvidasDoIdioma, caminhoDuvida } from './duv
 import { guiaPor, guiaParaHtml, guiasDoIdioma, resumoDosBaralhos, vizinhosDoGuia } from './gramaticaGuiasServidor.ts';
 import { caminhoGlossario, glossarioNoIdioma, TEXTOS_GLOSSARIO } from './glossario.ts';
 import { glossarioParaHtml, glossarioPublico, indiceDosGlossarios } from './glossarioServidor.ts';
+import { indiceDoGuia, situacaoParaHtml, situacaoPublica, situacoesPublicas } from './guiaBolsoServidor.ts';
+import { caminhoBolso, IDIOMAS_BOLSO, idiomaDaUrl, TEXTOS_BOLSO } from './guiaBolso.ts';
 import { REVISAO_PUBLICA } from './revisaoPublica.ts';
 import { caminhoGuia, guiaNoIdioma, inicialMaiuscula, TEXTOS_GUIA } from './gramaticaGuias.ts';
 import { ALFABETOS, MATERIAIS_EN, CAMINHO_HUB as CAMINHO_MATERIAIS, DESCRICAO_HUB as DESCRICAO_MATERIAIS, TITULO_HUB as TITULO_MATERIAIS, alfabetoPorSlug, alfabetoParaHtml, caminhoAlfabeto, caminhoAulaGratis, HUB_EN } from './materiais.ts';
@@ -486,6 +488,34 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: tx.inicio, item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: TG.hub, item: `${SITE}/glossario` }, { '@type': 'ListItem', position: 3, name: g.title, item: url }] },
     ] };
   }
+  // Guia de bolso (src/lib/guiaBolso.ts): só no .com.br. TRAVA G12: só existe a situação revisada; sem nenhuma, o hub é 404.
+  const gb = p.match(/^\/guia-de-bolso(?:\/([a-z-]+)(?:\/([a-z0-9-]+))?)?$/);
+  if (gb) {
+    if (loc.codigo !== 'pt-BR') return naoEncontrada(p, loc);
+    const idBolso = gb[1] ? idiomaDaUrl(gb[1]) : undefined;
+    if (gb[1] && !idBolso) return naoEncontrada(p, loc);
+    const indice = indiceDoGuia(d?.raiz).filter((x) => !idBolso || x.idioma === idBolso);
+    if (!indice.length) return naoEncontrada(p, loc);
+    const url = `${SITE}${p}`;
+    const migalha = (itens: [string, string][]) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[tx.inicio, `${SITE}/`], ...itens].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }) as WithContext<Thing>;
+    if (!gb[2]) {
+      const nome = idBolso ? IDIOMAS_BOLSO[idBolso].nome : '';
+      const titulo = idBolso ? TEXTOS_BOLSO.idiomaTitulo(nome) : TEXTOS_BOLSO.hubTitulo;
+      const descricao = idBolso ? TEXTOS_BOLSO.idiomaDescricao(nome, indice.length) : TEXTOS_BOLSO.hubDescricao;
+      return { status: 200, caminho: p, titulo, h1: idBolso ? TEXTOS_BOLSO.idiomaH1(nome) : TEXTOS_BOLSO.hubH1, descricao, em: ['pt-BR'], jsonld: [
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: titulo, description: descricao, url, inLanguage: 'pt-BR', isAccessibleForFree: true, isPartOf: { '@id': ORG_ID },
+          mainEntity: { '@type': 'ItemList', itemListElement: indice.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${caminhoBolso(x.idioma, x.slug)}`, name: x.titulo })) } },
+        migalha(idBolso ? [[TEXTOS_BOLSO.hub, `${SITE}${caminhoBolso()}`], [TEXTOS_BOLSO.idiomaH1(nome), url]] : [[TEXTOS_BOLSO.hub, url]]),
+      ] };
+    }
+    const s = idBolso ? situacaoPublica(d?.raiz, idBolso, gb[2]) : null;
+    if (!s || !idBolso) return naoEncontrada(p, loc);
+    return { status: 200, caminho: p, titulo: s.titulo, h1: s.h1, descricao: s.descricao, em: ['pt-BR'], jsonld: [
+      { '@context': 'https://schema.org', '@type': 'LearningResource', '@id': `${url}#guia`, name: s.h1, description: s.descricao, url, inLanguage: 'pt-BR', isAccessibleForFree: true,
+        learningResourceType: 'Guia de frases', educationalLevel: 'Iniciante', teaches: `Frases em ${IDIOMAS_BOLSO[idBolso].nome} para a situação: ${s.nome}`, author: { '@id': AUTHOR_ID }, provider: { '@id': ORG_ID }, dateModified: dataDe(p) },
+      migalha([[TEXTOS_BOLSO.hub, `${SITE}${caminhoBolso()}`], [TEXTOS_BOLSO.idiomaH1(IDIOMAS_BOLSO[idBolso].nome), `${SITE}${caminhoBolso(idBolso)}`], [s.nome, url]]),
+    ] };
+  }
   m = p.match(/^\/gramatica(?:\/([^/]+))?$/);
   if (m) {
     // Hub de gramática: título com o termo que a pessoa digita e descrição própria nos dois idiomas.
@@ -588,10 +618,21 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
     // Materiais gratuitos: o texto inteiro do guia vai no HTML, para o Google e para quem não executa JavaScript.
     const ma = base.match(/^\/materiais-gratuitos\/([a-z-]+)$/);
     if (base === CAMINHO_MATERIAIS && loc.codigo === 'en') corpo = cabeca(HUB_EN.h1, HUB_EN.lead) + li(MATERIAIS_EN.map((id) => `<a href="${caminhoAulaGratis(id)}">${esc(`${HUB_EN.idioma[id]} first session`)}</a>: ${esc(HUB_EN.sub)}`)) + `<h2>${esc(HUB_EN.conviteT)}</h2><p>${esc(HUB_EN.convite)}</p><p><a href="/cursos">${esc(HUB_EN.conviteCta)}</a></p>`;
-    else if (base === CAMINHO_MATERIAIS) corpo = cabeca(m.titulo ?? '', m.descricao) + li([...ALFABETOS.map((a) => `<a href="${caminhoAlfabeto(a.slug)}">${esc(a.titulo)}</a>`), ...(indiceDosGlossarios(d?.raiz).some((x) => glossarioNoIdioma(x.idioma, loc.codigo)) ? ['<a href="/glossario">Glossário por idioma: vocabulário por assunto, com tradução</a>'] : [])]);
+    else if (base === CAMINHO_MATERIAIS) corpo = cabeca(m.titulo ?? '', m.descricao) + li([...ALFABETOS.map((a) => `<a href="${caminhoAlfabeto(a.slug)}">${esc(a.titulo)}</a>`), ...(indiceDosGlossarios(d?.raiz).some((x) => glossarioNoIdioma(x.idioma, loc.codigo)) ? ['<a href="/glossario">Glossário por idioma: vocabulário por assunto, com tradução</a>'] : []), ...(loc.codigo === 'pt-BR' && indiceDoGuia(d?.raiz).length ? [`<a href="${caminhoBolso()}">Guia de bolso: frases prontas por situação, com tradução e áudio</a>`] : [])]);
     else if (ma && alfabetoPorSlug(ma[1])) {
       const a = alfabetoPorSlug(ma[1])!;
       corpo = cabeca(a.h1, a.lead) + alfabetoParaHtml(a) + `<p><a href="/curso/${a.id}">Conhecer o curso de ${esc(a.idioma)}</a> · <a href="/livros/${a.id}/capitulo/1">Ler o capítulo 1 do livro</a> · <a href="/curso/${a.id}/dia/1">Fazer a Aula 1 grátis</a> · <a href="${CAMINHO_MATERIAIS}">Todos os materiais gratuitos</a></p>`;
+    }
+    // Guia de bolso: a situação inteira no HTML (o que o Google e as IAs leem sem JavaScript); hubs com a lista de situações.
+    const mgb = base.match(/^\/guia-de-bolso(?:\/([a-z-]+)(?:\/([a-z0-9-]+))?)?$/);
+    if (mgb && m.status === 200 && !corpo && loc.codigo === 'pt-BR') {
+      const idB = mgb[1] ? idiomaDaUrl(mgb[1]) : undefined;
+      const s = idB && mgb[2] ? situacaoPublica(d?.raiz, idB, mgb[2]) : null;
+      if (s && idB) corpo = cabeca(s.h1) + situacaoParaHtml(s, situacoesPublicas(d?.raiz, idB).filter((o) => o.slug !== s.slug));
+      else {
+        const itens = indiceDoGuia(d?.raiz).filter((x) => !idB || x.idioma === idB);
+        corpo = cabeca(m.h1 ?? TEXTOS_BOLSO.hubH1, TEXTOS_BOLSO.hubLead) + li(itens.map((x) => `<a href="${caminhoBolso(x.idioma, x.slug)}">${esc(x.titulo)}</a>: ${esc(x.descricao)}`));
+      }
     }
     const mgl = base.match(/^\/glossario(?:\/([a-z]{2}))?$/);
     if (mgl && m.status === 200 && !corpo) {

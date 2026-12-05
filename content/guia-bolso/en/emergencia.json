@@ -1,0 +1,64 @@
+{
+ "idioma": "en",
+ "slug": "emergencia",
+ "ordem": 12,
+ "nome": "Emergências",
+ "titulo": "Inglês em emergências: pedir ajuda rápido",
+ "h1": "Inglês em emergências: pedir socorro, polícia e objetos perdidos",
+ "descricao": "Frases prontas em inglês para pedir ajuda numa emergência, chamar a polícia ou uma ambulância e comunicar perda ou roubo, com tradução e áudio. Grátis.",
+ "intro": "Em uma emergência as frases precisam ser curtas e claras. Saiba de antemão o número local (911 nos Estados Unidos, 999 ou 112 no Reino Unido) e o endereço de onde você está.",
+ "blocos": [
+  {
+   "titulo": "Pedindo ajuda",
+   "frases": [
+    ["Help!", "Socorro!"],
+    ["Please call an ambulance.", "Por favor, chame uma ambulância."],
+    ["Please call the police.", "Por favor, chame a polícia."],
+    ["Someone is hurt.", "Tem uma pessoa ferida."],
+    ["There's a fire.", "Tem um incêndio."],
+    ["I need help.", "Preciso de ajuda."]
+   ]
+  },
+  {
+   "titulo": "Perda e roubo",
+   "frases": [
+    ["My wallet was stolen.", "Roubaram a minha carteira."],
+    ["I lost my passport.", "Perdi o meu passaporte."],
+    ["I'd like to report a theft.", "Eu gostaria de registrar um roubo."],
+    ["Where is the nearest police station?", "Onde fica a delegacia mais próxima?"],
+    ["I need to contact the Brazilian consulate.", "Preciso falar com o consulado brasileiro."]
+   ]
+  },
+  {
+   "titulo": "Dando informações",
+   "frases": [
+    ["I'm at this address.", "Estou neste endereço."],
+    ["My name is Ana and I'm from Brazil.", "Meu nome é Ana e sou do Brasil."],
+    ["I don't speak English very well. Do you speak Portuguese?", "Não falo inglês muito bem. Você fala português?"],
+    ["Is there someone who speaks Portuguese?", "Tem alguém que fale português?"]
+   ]
+  }
+ ],
+ "dialogo": [
+  {"quem": "Atendente", "alvo": "911, what's your emergency?", "pt": "911, qual é a sua emergência?"},
+  {"quem": "Você", "alvo": "Someone is hurt. Please send an ambulance.", "pt": "Tem uma pessoa ferida. Por favor, mande uma ambulância."},
+  {"quem": "Atendente", "alvo": "What is your address?", "pt": "Qual é o seu endereço?"},
+  {"quem": "Você", "alvo": "I'm at 25 Main Street, in front of the bank.", "pt": "Estou na Main Street, número 25, na frente do banco."},
+  {"quem": "Atendente", "alvo": "Help is on the way. Stay on the line.", "pt": "A ajuda está a caminho. Fique na linha."}
+ ],
+ "palavras": [
+  ["emergency", "emergência"],
+  ["ambulance", "ambulância"],
+  ["police station", "delegacia"],
+  ["hurt / injured", "ferido"],
+  ["stolen", "roubado"],
+  ["theft", "roubo, furto"],
+  ["consulate", "consulado"],
+  ["to report", "registrar, comunicar"],
+  ["fire", "incêndio, fogo"]
+ ],
+ "armadilha": {
+  "titulo": "«Robbed» e «stolen» não são a mesma construção",
+  "texto": "Em inglês o objeto é que é stolen (My wallet was stolen) e a pessoa é que é robbed (I was robbed). Dizer «I was stolen» significa que você foi levado. Na dúvida, use a forma com o objeto: My phone was stolen."
+ }
+}
