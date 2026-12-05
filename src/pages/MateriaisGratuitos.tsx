@@ -111,7 +111,7 @@ function Blocos({ blocos, lang }: { blocos: Bloco[]; lang: string }) {
     else if (b.t === 'lista') out.push(<ul key={i} className="mat-lista">{b.itens.map((x) => <li key={x}><Rico x={x} lang={lang} /></li>)}</ul>);
     else if (b.t === 'cartoes') out.push(<ul key={i} className="mat-letras">{b.itens.map((c) => <CartaoLetra key={c.glifo} c={c} lang={lang} />)}</ul>);
     else if (b.t === 'palavras') out.push(<div key={i}>{b.titulo && <h3 className="mat-h3">{b.titulo}</h3>}<ListaPalavras itens={b.itens} lang={lang} /></div>);
-    else if (b.t === 'nota') out.push(<aside key={i} className="mat-nota"><h3 className="mat-nota-t">{b.titulo}</h3><p><Rico x={b.x} lang={lang} /></p></aside>);
+    else if (b.t === 'nota') out.push(<aside key={i} className="mat-nota"><p className="mat-nota-t">{b.titulo}</p><p><Rico x={b.x} lang={lang} /></p></aside>);
     else if (b.t === 'tabela') out.push(<Tabela key={i} b={b} lang={lang} />);
   });
   return <>{out}</>;

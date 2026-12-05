@@ -181,3 +181,15 @@ A Fase 1 já está fechada sem eles: #539 (linha de base medida, mapa de rotas) 
 | hyperframes 0.9.67 (heygen-com/hyperframes) | Apache-2.0 | **motor oficial de vídeo** | `scripts/midia/gerar-video.mjs` (`npm run midia:video`); animação só em CSS, sem GSAP (licença própria) |
 | lenis 1.3.29 (darkroomengineering/lenis), scrollama 3.2.0 (russellgoldenberg/scrollama) | MIT | **dispensadas (30/11/2026)** | scrollytelling da Home (`ComparadorFraseViva.tsx`): scroll nativo, `position:sticky` e progresso suavizado em `requestAnimationFrame`; nenhuma biblioteca é necessária (LEI ZERO, item 3). A brochura de abertura inspirada no template foi testada em 30/11/2026 e revertida a pedido do Felipe. |
 | gsap 3.15 (greensock/GSAP) | licença própria "no charge" | **recusada** | fora da lista MIT/Apache/BSD/MPL; a brochura usa só CSS e JS próprio |
+
+## 5. Lote de 05/12/2026 — acessibilidade, CSS morto, código morto, publicação
+
+Licenças conferidas com `gh api repos/<owner>/<repo>` em 05/12/2026. Nenhuma entrou como dependência do projeto: rodaram em diretório temporário, fora do repositório, `dist/` e bundle.
+
+| Repositório | Licença | Decisão | Resultado e motivo |
+| --- | --- | --- | --- |
+| IBMa/equal-access (`accessibility-checker-engine`) | Apache-2.0 | **usada como auditoria, não instalada** | Segunda opinião além do axe-core: achou 204 regiões rolláveis com `aria-label` vazio, nomes de região repetidos, 14 cabeçalhos de coluna vazios, `aria-controls` sem alvo e 2 formulários sem nome. Corrigidos; `landmark-unique` e `empty-table-header` viraram regras bloqueantes em `npm run testar:a11y` (axe), sem nova dependência. Ruído descartado: `ol start`, skip-link, opinião de landmark em `aside`, itens POTENTIAL |
+| microsoft/accessibility-insights-web | MIT | **dispensada** | Extensão de navegador com interface gráfica; usa o mesmo motor axe-core que o projeto já roda no CI. Não acrescenta regra automatizável |
+| FullHuman/purgecss 9.1.0 | MIT | **medida, não adotada** | Contra o HTML pré-renderizado e o JS de `dist/`: 148 seletores sem uso, 13,6 KB de 205,5 KB (6,6%) brutos. Remover automaticamente arrisca classes montadas em runtime e o validador de design; limpeza manual fica no backlog (`docs/linvuu-10-de-10/06-operacao-pendencias.md`) |
+| jendrikseipp/vulture 2.16 | MIT | **medida, nada a remover** | 11 achados a 80% de confiança, todos em scripts avulsos de geração: `if False else` e `or True` deliberados (interruptores de piloto), `kwargs` de dublês de teste e um parâmetro opcional. Nenhum código morto em produção |
+| quarto-dev/quarto-cli | MIT (`COPYING.md`; a API devolve NOASSERTION por trazer componentes de terceiros) | **dispensada** | Sistema de publicação científica; a Linvuu já tem pipeline próprio de livros/PDF. Sem uso que justifique a dependência (LEI ZERO, item 3) |

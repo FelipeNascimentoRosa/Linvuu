@@ -43,7 +43,7 @@ export const TEXTOS_FRASES = {
   hubTreinar: (n: number) => `Revisar as ${n} frases de ouro`, hubTreinarAjuda: 'Revisão espaçada: poucas frases novas por dia e a volta das que você está esquecendo.',
   // Seções da tela inicial (Treinar, Baralho, Previsão)
   secoes: 'Seções do baralho', abaTreinar: 'Treinar', abaBaralho: 'Baralho', abaPrevisao: 'Previsão',
-  baralhoRegiao: 'Baralho de frases',
+  baralhoRegiao: 'Baralho de frases', baralhoTabela: 'Tabela do baralho de frases',
   buscar: (nome: string) => `Buscar em ${nome.toLowerCase()} ou em português…`, buscarRotulo: 'Buscar frase', filtroRotulo: 'Filtrar por estado',
   filtros: { todos: 'Todas', novas: 'Nunca vistas', aprendendo: 'Aprendendo', revisao: 'Em revisão', firmes: 'Firmes (21+ dias)' } as Record<Filtro, string>,
   estados: { nova: 'Nova', aprendendo: 'Aprendendo', revisao: 'Em revisão', reaprendendo: 'Reaprendendo' } as Record<EstadoCartao, string>,

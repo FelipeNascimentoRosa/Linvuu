@@ -9,5 +9,11 @@ export function nomeDaTabela(titulo: string | undefined, cabecalho: readonly str
   const colunas = cabecalho.map((c) => c.trim()).filter(Boolean).slice(0, 3).join(', ');
   return colunas ? `${base}: ${colunas}` : base;
 }
+/** Numera os nomes repetidos de uma lista ("Tabela: a, b", "Tabela: a, b (2)", …) para que cada região tenha um nome só. */
+export function nomesUnicos(nomes: readonly string[]): string[] {
+  const total = new Map<string, number>(), visto = new Map<string, number>();
+  nomes.forEach((n) => total.set(n, (total.get(n) ?? 0) + 1));
+  return nomes.map((n) => { if ((total.get(n) ?? 0) < 2) return n; const k = (visto.get(n) ?? 0) + 1; visto.set(n, k); return k === 1 ? n : `${n} (${k})`; });
+}
 /** Texto lido por leitor de tela quando o cabeçalho da coluna é uma célula em branco (canto da tabela). */
 export const CABECALHO_EM_BRANCO = 'Item';
