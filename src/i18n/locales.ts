@@ -1,7 +1,7 @@
 // Idiomas da INTERFACE: português no .com.br, inglês no .com. O espanhol não é língua de interface nem de
 // explicação — é só uma língua a estudar (curso `es`, `content/idiomas/es`), como o alemão ou o russo.
 // A base de cada curso (o idioma estudado: palavras, frases, diálogos e áudio) é a mesma; muda só a explicação.
-import { SITE_URL, SITE_GLOBAL_URL } from '../config/site';
+import { SITE_URL, SITE_GLOBAL_URL } from '../config/urls';
 export type CodigoLocale = 'pt-BR' | 'en';
 /** Língua do material pedagógico, independente da interface e do idioma estudado. */
 export type Explicacao = 'pt' | 'en';

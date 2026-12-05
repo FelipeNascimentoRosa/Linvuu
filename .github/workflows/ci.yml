@@ -61,6 +61,13 @@ jobs:
         run: node --import tsx scripts/testar-glossario.ts
       - name: "Testar o Guia de bolso e a trava G12 (nenhuma situação sem revisão humana; áudio em todas as frases)"
         run: node --import tsx scripts/testar-guia-bolso.ts
+      # Testes que existiam e não rodavam em lugar nenhum (achados pelo knip em 04/12/2026).
+      - name: "Testar os guias de alfabeto dos Materiais gratuitos (perguntas, textos falados e áudio)"
+        run: node --import tsx scripts/testar-alfabeto.ts
+      - name: "Testar o certificado (código, domínio, escape XML e SVG PT/EN)"
+        run: node --import tsx scripts/testar-certificado.ts
+      - name: "Testar o vocabulário russo (200 palavras, traduções, MP3 e HTML pré-renderizado)"
+        run: node --import tsx scripts/testar-vocabulario-russo.ts
       - name: Testar o baralho de frases de ouro (fila, cota, FSRS em dias, armazém e fusão)
         run: node --import tsx scripts/testar-frases-baralho.ts
       - name: Testar a origem do áudio pago (repositório privado, v2 primeiro, nomes validados)
