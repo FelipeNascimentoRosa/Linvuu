@@ -1,0 +1,156 @@
+{
+ "idioma": "de",
+ "slug": "emergencia",
+ "ordem": 12,
+ "nome": "Emergências",
+ "titulo": "Alemão em emergências: pedir ajuda rápido",
+ "h1": "Alemão em emergências: pedir socorro, polícia e objetos perdidos",
+ "descricao": "Frases prontas em alemão para pedir ajuda numa emergência, chamar a polícia ou uma ambulância e comunicar perda ou roubo, com tradução e áudio. Grátis.",
+ "intro": "Em uma emergência as frases precisam ser curtas e claras. Na Alemanha e em toda a União Europeia o número é 112 (polícia: 110); saiba também o endereço de onde você está.",
+ "blocos": [
+  {
+   "titulo": "Pedindo ajuda",
+   "frases": [
+    [
+     "Hilfe!",
+     "Socorro!"
+    ],
+    [
+     "Bitte rufen Sie einen Krankenwagen.",
+     "Por favor, chame uma ambulância."
+    ],
+    [
+     "Bitte rufen Sie die Polizei.",
+     "Por favor, chame a polícia."
+    ],
+    [
+     "Jemand ist verletzt.",
+     "Tem uma pessoa ferida."
+    ],
+    [
+     "Es brennt.",
+     "Tem um incêndio."
+    ],
+    [
+     "Ich brauche Hilfe.",
+     "Preciso de ajuda."
+    ]
+   ]
+  },
+  {
+   "titulo": "Perda e roubo",
+   "frases": [
+    [
+     "Mein Portemonnaie wurde gestohlen.",
+     "Roubaram a minha carteira."
+    ],
+    [
+     "Ich habe meinen Reisepass verloren.",
+     "Perdi o meu passaporte."
+    ],
+    [
+     "Ich möchte einen Diebstahl anzeigen.",
+     "Eu gostaria de registrar um roubo."
+    ],
+    [
+     "Wo ist die nächste Polizeiwache?",
+     "Onde fica a delegacia mais próxima?"
+    ],
+    [
+     "Ich muss das brasilianische Konsulat kontaktieren.",
+     "Preciso falar com o consulado brasileiro."
+    ]
+   ]
+  },
+  {
+   "titulo": "Dando informações",
+   "frases": [
+    [
+     "Ich bin an dieser Adresse.",
+     "Estou neste endereço."
+    ],
+    [
+     "Ich heiße Ana und komme aus Brasilien.",
+     "Meu nome é Ana e sou do Brasil."
+    ],
+    [
+     "Ich spreche nicht gut Deutsch. Sprechen Sie Portugiesisch?",
+     "Não falo alemão muito bem. Você fala português?"
+    ],
+    [
+     "Spricht hier jemand Portugiesisch?",
+     "Tem alguém que fale português?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "112, was ist passiert?",
+   "pt": "112, o que aconteceu?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Jemand ist verletzt. Bitte schicken Sie einen Krankenwagen.",
+   "pt": "Tem uma pessoa ferida. Por favor, mande uma ambulância."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Wie ist Ihre Adresse?",
+   "pt": "Qual é o seu endereço?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ich bin in der Hauptstraße 25, vor der Bank.",
+   "pt": "Estou na Hauptstraße, número 25, na frente do banco."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Hilfe ist unterwegs. Bleiben Sie am Telefon.",
+   "pt": "A ajuda está a caminho. Fique na linha."
+  }
+ ],
+ "palavras": [
+  [
+   "der Notfall",
+   "a emergência"
+  ],
+  [
+   "der Krankenwagen",
+   "a ambulância"
+  ],
+  [
+   "die Polizeiwache",
+   "a delegacia"
+  ],
+  [
+   "verletzt",
+   "ferido"
+  ],
+  [
+   "gestohlen",
+   "roubado"
+  ],
+  [
+   "der Diebstahl",
+   "o roubo, o furto"
+  ],
+  [
+   "das Konsulat",
+   "o consulado"
+  ],
+  [
+   "anzeigen",
+   "registrar queixa"
+  ],
+  [
+   "das Feuer, der Brand",
+   "o fogo, o incêndio"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Es brennt» é «está pegando fogo»",
+  "texto": "Para avisar de incêndio, o alemão diz simplesmente es brennt! (está queimando). Para registrar o roubo, use anzeigen: ich möchte einen Diebstahl anzeigen. E Notfall é a emergência; Unfall é acidente."
+ }
+}

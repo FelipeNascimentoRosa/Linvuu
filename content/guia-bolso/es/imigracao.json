@@ -1,0 +1,178 @@
+{
+ "idioma": "es",
+ "slug": "imigracao",
+ "ordem": 2,
+ "nome": "Imigração",
+ "titulo": "Espanhol na imigração: perguntas e respostas",
+ "h1": "Espanhol na imigração: o que o oficial pergunta e como responder",
+ "descricao": "As perguntas mais comuns do controle de passaportes em espanhol e respostas curtas e claras, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "No controle de passaportes as perguntas são curtas e diretas. Responda também de forma curta, com a verdade, e tenha à mão o endereço onde vai ficar e a passagem de volta.",
+ "blocos": [
+  {
+   "titulo": "O que o oficial pergunta",
+   "frases": [
+    [
+     "¿Cuál es el motivo de su viaje?",
+     "Qual é o motivo da sua viagem?"
+    ],
+    [
+     "¿Cuánto tiempo se va a quedar?",
+     "Quanto tempo você vai ficar?"
+    ],
+    [
+     "¿Dónde se va a alojar?",
+     "Onde você vai ficar hospedado?"
+    ],
+    [
+     "¿Es la primera vez que viene?",
+     "É a sua primeira vez aqui?"
+    ],
+    [
+     "¿Viaja solo?",
+     "Você está viajando sozinho?"
+    ],
+    [
+     "¿Tiene billete de vuelta?",
+     "Você tem passagem de volta?"
+    ],
+    [
+     "¿Tiene algo que declarar?",
+     "Você tem algo a declarar?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Respostas curtas",
+   "frases": [
+    [
+     "Estoy de vacaciones.",
+     "Estou aqui de férias."
+    ],
+    [
+     "Estoy aquí por trabajo.",
+     "Estou aqui a trabalho."
+    ],
+    [
+     "Vengo a visitar a mi familia.",
+     "Estou visitando a minha família."
+    ],
+    [
+     "Me quedo diez días.",
+     "Vou ficar dez dias."
+    ],
+    [
+     "Me alojo en un hotel en el centro.",
+     "Vou ficar num hotel no centro."
+    ],
+    [
+     "Aquí tiene la reserva del hotel.",
+     "Aqui está a minha reserva do hotel."
+    ],
+    [
+     "Sí, aquí tiene mi billete de vuelta.",
+     "Sim, aqui está a minha passagem de volta."
+    ],
+    [
+     "No, no tengo nada que declarar.",
+     "Não, não tenho nada a declarar."
+    ]
+   ]
+  },
+  {
+   "titulo": "Se você não entender",
+   "frases": [
+    [
+     "Perdone, ¿puede repetirlo, por favor?",
+     "Desculpe, poderia repetir, por favor?"
+    ],
+    [
+     "¿Puede hablar más despacio, por favor?",
+     "Poderia falar mais devagar, por favor?"
+    ],
+    [
+     "No hablo muy bien español.",
+     "Eu não falo espanhol muito bem."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Oficial",
+   "alvo": "Buenas tardes. Pasaporte, por favor.",
+   "pt": "Boa tarde. Passaporte, por favor."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Aquí tiene.",
+   "pt": "Aqui está."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "¿Cuál es el motivo de su viaje?",
+   "pt": "Qual é o motivo da sua viagem?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Estoy de vacaciones.",
+   "pt": "Estou aqui de férias."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "¿Cuánto tiempo se va a quedar?",
+   "pt": "Quanto tempo você vai ficar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Dos semanas. Me alojo en un hotel en el centro.",
+   "pt": "Duas semanas. Vou ficar num hotel no centro."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Que disfrute de su estancia.",
+   "pt": "Aproveite a sua estadia."
+  }
+ ],
+ "palavras": [
+  [
+   "el pasaporte",
+   "o passaporte"
+  ],
+  [
+   "el visado",
+   "o visto"
+  ],
+  [
+   "el motivo del viaje",
+   "o motivo da viagem"
+  ],
+  [
+   "la estancia",
+   "a estadia"
+  ],
+  [
+   "el billete de vuelta",
+   "a passagem de volta"
+  ],
+  [
+   "la aduana",
+   "a alfândega"
+  ],
+  [
+   "declarar",
+   "declarar"
+  ],
+  [
+   "las vacaciones",
+   "as férias"
+  ],
+  [
+   "alojarse",
+   "hospedar-se"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Billete», não «boleto»",
+  "texto": "Na Espanha a passagem é el billete; em boa parte da América Latina se diz el boleto. Já o «boleto» de pagar conta do Brasil não existe em espanhol. E visto, no documento de viagem, é el visado na Espanha e la visa na América."
+ }
+}

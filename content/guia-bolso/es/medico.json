@@ -1,0 +1,169 @@
+{
+ "idioma": "es",
+ "slug": "medico",
+ "ordem": 7,
+ "nome": "Médico e hospital",
+ "titulo": "Espanhol no médico: frases para a consulta",
+ "h1": "Espanhol no médico e no hospital: sintomas, dor e seguro",
+ "descricao": "Frases prontas em espanhol para marcar consulta, descrever a dor e os sintomas, falar do seguro e entender o médico, com tradução e áudio. Grátis.",
+ "intro": "Numa consulta você precisa dizer onde dói, desde quando e como é a dor, e entender as orientações. Leve também o número do seu seguro de viagem. Em emergência na Espanha, ligue 112.",
+ "blocos": [
+  {
+   "titulo": "Na recepção",
+   "frases": [
+    [
+     "Quería pedir cita.",
+     "Eu gostaria de marcar uma consulta."
+    ],
+    [
+     "Necesito ver a un médico.",
+     "Preciso ver um médico."
+    ],
+    [
+     "Tengo seguro de viaje.",
+     "Tenho seguro de viagem."
+    ],
+    [
+     "Aquí tiene la tarjeta de mi seguro.",
+     "Aqui está o cartão do meu seguro."
+    ],
+    [
+     "¿Cuánto hay que esperar?",
+     "Quanto tempo de espera?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Descrevendo o problema",
+   "frases": [
+    [
+     "Me duele aquí.",
+     "Dói aqui."
+    ],
+    [
+     "Tengo este dolor desde el lunes.",
+     "Estou com esta dor desde segunda-feira."
+    ],
+    [
+     "Es un dolor agudo.",
+     "A dor é aguda, em pontada."
+    ],
+    [
+     "El dolor va y viene.",
+     "A dor vai e volta."
+    ],
+    [
+     "Estoy mareado.",
+     "Estou tonto."
+    ],
+    [
+     "No puedo respirar bien.",
+     "Não consigo respirar direito."
+    ],
+    [
+     "Soy alérgico a la penicilina.",
+     "Sou alérgico a penicilina."
+    ],
+    [
+     "Tomo medicación para la tensión.",
+     "Tomo remédio para pressão."
+    ]
+   ]
+  },
+  {
+   "titulo": "Entendendo o médico",
+   "frases": [
+    [
+     "¿Qué tengo?",
+     "O que eu tenho?"
+    ],
+    [
+     "¿Es grave?",
+     "É grave?"
+    ],
+    [
+     "¿Tengo que hacerme alguna prueba?",
+     "Preciso fazer algum exame?"
+    ],
+    [
+     "¿Me lo puede escribir?",
+     "Poderia escrever isso para mim?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Médica",
+   "alvo": "¿Qué le pasa?",
+   "pt": "Qual parece ser o problema?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Me duele el estómago. Me duele aquí.",
+   "pt": "Estou com dor na barriga. Dói aqui."
+  },
+  {
+   "quem": "Médica",
+   "alvo": "¿Desde cuándo le pasa?",
+   "pt": "Há quanto tempo você está com isso?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Desde anoche. El dolor va y viene.",
+   "pt": "Desde ontem à noite. A dor vai e volta."
+  },
+  {
+   "quem": "Médica",
+   "alvo": "¿Es alérgico a algún medicamento?",
+   "pt": "Você é alérgico a algum remédio?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Sí, a la penicilina.",
+   "pt": "Sim, a penicilina."
+  }
+ ],
+ "palavras": [
+  [
+   "la cita",
+   "a consulta marcada"
+  ],
+  [
+   "el seguro",
+   "o seguro"
+  ],
+  [
+   "urgencias",
+   "o pronto-socorro"
+  ],
+  [
+   "los síntomas",
+   "os sintomas"
+  ],
+  [
+   "el dolor",
+   "a dor"
+  ],
+  [
+   "la tensión",
+   "a pressão arterial"
+  ],
+  [
+   "la prueba, el análisis",
+   "o exame"
+  ],
+  [
+   "mareado",
+   "tonto, enjoado"
+  ],
+  [
+   "doler",
+   "doer"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Me duele», não «tengo dolor de» para tudo",
+  "texto": "Em espanhol a dor funciona como gustar: me duele la cabeza (a cabeça me dói), me duelen los pies, no plural. E a pressão arterial é la tensión na Espanha; exame médico é una prueba ou un análisis, porque examen é prova de escola."
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "idioma": "es",
+ "slug": "pedir-informacao",
+ "ordem": 9,
+ "nome": "Pedir informação na rua",
+ "titulo": "Espanhol para pedir informação na rua",
+ "h1": "Espanhol para pedir informação: como chegar e entender a resposta",
+ "descricao": "Frases prontas em espanhol para pedir informação na rua, perguntar como chegar a um lugar e entender as direções, com tradução e áudio em cada frase. Grátis.",
+ "intro": "Pedir informação é fácil; o difícil é entender a resposta. Por isso esta página traz também as frases que você vai ouvir de volta: vire à esquerda, siga em frente, fica do lado do banco.",
+ "blocos": [
+  {
+   "titulo": "Perguntando",
+   "frases": [
+    [
+     "Perdone, ¿cómo se va a la estación?",
+     "Com licença, como chego à estação?"
+    ],
+    [
+     "¿Está lejos de aquí?",
+     "É longe daqui?"
+    ],
+    [
+     "¿Se puede ir andando?",
+     "Dá para ir a pé?"
+    ],
+    [
+     "¿Hay un supermercado cerca?",
+     "Tem um supermercado aqui perto?"
+    ],
+    [
+     "¿Me lo puede enseñar en el mapa?",
+     "Poderia me mostrar no mapa?"
+    ],
+    [
+     "Me he perdido.",
+     "Estou perdido."
+    ]
+   ]
+  },
+  {
+   "titulo": "O que você vai ouvir",
+   "frases": [
+    [
+     "Siga todo recto.",
+     "Siga em frente."
+    ],
+    [
+     "Gire a la izquierda en la esquina.",
+     "Vire à esquerda na esquina."
+    ],
+    [
+     "Gire a la derecha en el semáforo.",
+     "Vire à direita no semáforo."
+    ],
+    [
+     "Está a su izquierda.",
+     "Fica à sua esquerda."
+    ],
+    [
+     "Está al lado del banco.",
+     "Fica do lado do banco."
+    ],
+    [
+     "Está enfrente, al otro lado de la calle.",
+     "Fica do outro lado da rua."
+    ],
+    [
+     "Está a unos diez minutos andando.",
+     "Fica a uns dez minutos a pé."
+    ]
+   ]
+  },
+  {
+   "titulo": "Confirmando",
+   "frases": [
+    [
+     "Entonces giro a la izquierda y luego sigo recto, ¿no?",
+     "Então eu viro à esquerda e depois sigo em frente?"
+    ],
+    [
+     "Perdone, ¿me lo puede repetir?",
+     "Desculpe, poderia repetir?"
+    ],
+    [
+     "Muchas gracias por su ayuda.",
+     "Obrigado pela ajuda."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Você",
+   "alvo": "Perdone, ¿cómo se va a la estación?",
+   "pt": "Com licença, como chego à estação?"
+  },
+  {
+   "quem": "Pessoa",
+   "alvo": "Siga todo recto y gire a la izquierda en el semáforo.",
+   "pt": "Siga em frente e vire à esquerda no semáforo."
+  },
+  {
+   "quem": "Você",
+   "alvo": "¿Está lejos de aquí?",
+   "pt": "É longe daqui?"
+  },
+  {
+   "quem": "Pessoa",
+   "alvo": "No, está a unos cinco minutos andando. Está al lado del banco.",
+   "pt": "Não, fica a uns cinco minutos a pé. Fica do lado do banco."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Entonces giro a la izquierda en el semáforo. ¡Muchas gracias por su ayuda!",
+   "pt": "Então eu viro à esquerda no semáforo. Obrigado pela ajuda!"
+  }
+ ],
+ "palavras": [
+  [
+   "la izquierda",
+   "a esquerda"
+  ],
+  [
+   "la derecha",
+   "a direita"
+  ],
+  [
+   "todo recto",
+   "sempre em frente"
+  ],
+  [
+   "la esquina",
+   "a esquina"
+  ],
+  [
+   "el semáforo",
+   "o semáforo"
+  ],
+  [
+   "la manzana",
+   "o quarteirão"
+  ],
+  [
+   "el paso de peatones",
+   "a faixa de pedestres"
+  ],
+  [
+   "andando, a pie",
+   "a pé"
+  ],
+  [
+   "enfrente de",
+   "em frente a"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Todo recto» e «derecho» enganam",
+  "texto": "«Siga em frente» é sigue todo recto na Espanha (ou derecho na América). Cuidado: a la derecha é «à direita», e derecho, sozinho, é «reto». E «quarteirão» é la manzana, a mesma palavra da fruta."
+ }
+}

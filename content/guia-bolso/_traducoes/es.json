@@ -1,0 +1,891 @@
+{
+ "idioma": "es",
+ "nome": "espanhol",
+ "Nome": "Espanhol",
+ "situacoes": {
+  "aeroporto": {
+   "frases": [
+    [
+     "Quería facturar para mi vuelo a Madrid.",
+     "Eu queria fazer o check-in do meu voo para Madri."
+    ],
+    "Aquí tiene mi pasaporte.",
+    "Tengo una maleta para facturar.",
+    "¿Puedo llevar esto como equipaje de mano?",
+    "¿Me puede dar un asiento de ventanilla, por favor?",
+    "¿Me puede dar un asiento de pasillo, por favor?",
+    "¿El vuelo sale a su hora?",
+    "¿Tengo que quitarme los zapatos?",
+    "¿Saco el portátil de la mochila?",
+    "Solo llevo líquidos de menos de cien mililitros.",
+    "¿Ya puedo pasar?",
+    "¿De qué puerta sale el vuelo?",
+    "¿A qué hora empieza el embarque?",
+    "¿Esta es la fila del grupo tres?",
+    "Mi vuelo se ha retrasado. ¿Qué tengo que hacer?",
+    "He perdido mi conexión.",
+    "¿Dónde está la recogida de equipajes?",
+    "Mi maleta no ha llegado.",
+    "¿Dónde puedo coger un taxi?"
+   ],
+   "dialogo": [
+    "Buenos días. ¿Adónde vuela hoy?",
+    [
+     "A Madrid. Aquí tiene mi pasaporte.",
+     "Para Madri. Aqui está o meu passaporte."
+    ],
+    "Gracias. ¿Va a facturar alguna maleta?",
+    "Sí, solo una. ¿Me puede dar un asiento de ventanilla, por favor?",
+    "Claro. Aquí tiene su tarjeta de embarque. El embarque empieza a las nueve y cuarenta en la puerta doce.",
+    "Muchas gracias."
+   ],
+   "palavras": [
+    [
+     "la tarjeta de embarque",
+     "o cartão de embarque"
+    ],
+    [
+     "la puerta",
+     "o portão"
+    ],
+    [
+     "el equipaje de mano",
+     "a bagagem de mão"
+    ],
+    [
+     "facturar",
+     "despachar a mala"
+    ],
+    [
+     "retrasado",
+     "atrasado"
+    ],
+    [
+     "cancelado",
+     "cancelado"
+    ],
+    [
+     "la conexión, la escala",
+     "a conexão, a escala"
+    ],
+    [
+     "la recogida de equipajes",
+     "a esteira de bagagens"
+    ],
+    [
+     "las salidas",
+     "as partidas"
+    ],
+    [
+     "las llegadas",
+     "as chegadas"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Facturar» não é emitir nota",
+    "texto": "No aeroporto, facturar quer dizer despachar a mala no balcão (facturar el equipaje). Não tem nada a ver com fatura. E «perdi o voo» se diz He perdido el vuelo, com perder, igual ao português; o que muda é usar coger para pegar um táxi ou ônibus na Espanha."
+   }
+  },
+  "imigracao": {
+   "frases": [
+    "¿Cuál es el motivo de su viaje?",
+    "¿Cuánto tiempo se va a quedar?",
+    "¿Dónde se va a alojar?",
+    "¿Es la primera vez que viene?",
+    "¿Viaja solo?",
+    "¿Tiene billete de vuelta?",
+    "¿Tiene algo que declarar?",
+    "Estoy de vacaciones.",
+    "Estoy aquí por trabajo.",
+    "Vengo a visitar a mi familia.",
+    "Me quedo diez días.",
+    "Me alojo en un hotel en el centro.",
+    "Aquí tiene la reserva del hotel.",
+    "Sí, aquí tiene mi billete de vuelta.",
+    "No, no tengo nada que declarar.",
+    "Perdone, ¿puede repetirlo, por favor?",
+    "¿Puede hablar más despacio, por favor?",
+    [
+     "No hablo muy bien español.",
+     "Eu não falo espanhol muito bem."
+    ]
+   ],
+   "dialogo": [
+    "Buenas tardes. Pasaporte, por favor.",
+    "Aquí tiene.",
+    "¿Cuál es el motivo de su viaje?",
+    "Estoy de vacaciones.",
+    "¿Cuánto tiempo se va a quedar?",
+    "Dos semanas. Me alojo en un hotel en el centro.",
+    "Que disfrute de su estancia."
+   ],
+   "palavras": [
+    [
+     "el pasaporte",
+     "o passaporte"
+    ],
+    [
+     "el visado",
+     "o visto"
+    ],
+    [
+     "el motivo del viaje",
+     "o motivo da viagem"
+    ],
+    [
+     "la estancia",
+     "a estadia"
+    ],
+    [
+     "el billete de vuelta",
+     "a passagem de volta"
+    ],
+    [
+     "la aduana",
+     "a alfândega"
+    ],
+    [
+     "declarar",
+     "declarar"
+    ],
+    [
+     "las vacaciones",
+     "as férias"
+    ],
+    [
+     "alojarse",
+     "hospedar-se"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Billete», não «boleto»",
+    "texto": "Na Espanha a passagem é el billete; em boa parte da América Latina se diz el boleto. Já o «boleto» de pagar conta do Brasil não existe em espanhol. E visto, no documento de viagem, é el visado na Espanha e la visa na América."
+   }
+  },
+  "hotel": {
+   "frases": [
+    "Hola, tengo una reserva a nombre de Silva.",
+    "Quería hacer el check-in, por favor.",
+    "¿A qué hora hay que dejar la habitación?",
+    "¿El desayuno está incluido?",
+    "¿Cuál es la contraseña del wifi?",
+    "¿Puedo dejar aquí mi equipaje?",
+    "¿Me puede dar otra toalla, por favor?",
+    "¿Me puede pedir un taxi?",
+    "¿Hay una farmacia cerca?",
+    "¿Puedo dejar la habitación más tarde?",
+    "El aire acondicionado no funciona.",
+    "No hay agua caliente.",
+    "Me he quedado fuera de la habitación.",
+    "Mi tarjeta de la habitación no funciona.",
+    "La habitación es muy ruidosa. ¿Puedo cambiar de habitación?",
+    "Quería dejar la habitación.",
+    "¿Puedo pagar con tarjeta?",
+    "¿Me puede dar un recibo, por favor?"
+   ],
+   "dialogo": [
+    "Buenas noches. ¿En qué puedo ayudarle?",
+    "Hola, tengo una reserva a nombre de Silva.",
+    "Sí, tres noches. ¿Me deja su pasaporte?",
+    "Aquí tiene. ¿El desayuno está incluido?",
+    "Sí, de siete a diez. Su habitación está en la cuarta planta.",
+    "Estupendo. ¿Cuál es la contraseña del wifi?"
+   ],
+   "palavras": [
+    [
+     "la reserva",
+     "a reserva"
+    ],
+    [
+     "la recepción",
+     "a recepção"
+    ],
+    [
+     "la tarjeta de la habitación",
+     "o cartão do quarto"
+    ],
+    [
+     "la planta",
+     "o andar"
+    ],
+    [
+     "la toalla",
+     "a toalha"
+    ],
+    [
+     "el equipaje",
+     "a bagagem"
+    ],
+    [
+     "el recibo, la factura",
+     "o recibo, a nota"
+    ],
+    [
+     "el ascensor",
+     "o elevador"
+    ],
+    [
+     "dejar la habitación",
+     "fazer o check-out"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Habitación» é o quarto; «cuarto» engana",
+    "texto": "No hotel, o quarto é la habitación. A palavra cuarto existe, mas no hotel quase não se usa, e en la cuarta planta quer dizer «no quarto andar». Cuidado também com «propina»: em espanhol é a gorjeta, não suborno."
+   }
+  },
+  "restaurante": {
+   "frases": [
+    "Una mesa para dos, por favor.",
+    "¿Tienen reserva?",
+    "Tenemos una reserva para las ocho.",
+    "¿Podemos sentarnos en la terraza?",
+    "¿Me trae la carta, por favor?",
+    "¿Qué me recomienda?",
+    "Para mí, el pollo, por favor.",
+    "¿Me trae un vaso de agua?",
+    [
+     "Al punto, por favor.",
+     "Ao ponto, por favor."
+    ],
+    "¿Viene con patatas fritas?",
+    "Soy alérgico a los cacahuetes.",
+    "¿Esto lleva frutos secos?",
+    "Soy vegetariano.",
+    "¿Me lo puede poner sin cebolla?",
+    "¿Nos trae la cuenta, por favor?",
+    "¿Podemos pagar por separado?",
+    "¿La propina está incluida?",
+    "¿Puedo pagar con tarjeta?"
+   ],
+   "dialogo": [
+    "Hola, ¿ya saben qué van a pedir?",
+    "Sí. ¿Qué nos recomienda?",
+    "El salmón a la plancha está muy rico.",
+    "Para mí, el salmón, por favor. Soy alérgico a los cacahuetes.",
+    "No se preocupe, no lleva cacahuetes. ¿Y para beber?",
+    "Solo agua, por favor."
+   ],
+   "palavras": [
+    [
+     "la carta",
+     "o cardápio"
+    ],
+    [
+     "el camarero",
+     "o garçom"
+    ],
+    [
+     "el primer plato",
+     "a entrada"
+    ],
+    [
+     "el segundo plato",
+     "o prato principal"
+    ],
+    [
+     "el postre",
+     "a sobremesa"
+    ],
+    [
+     "la cuenta",
+     "a conta"
+    ],
+    [
+     "la propina",
+     "a gorjeta"
+    ],
+    [
+     "para llevar",
+     "para viagem"
+    ],
+    [
+     "el menú del día",
+     "o prato do dia com preço fixo"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Exquisito» é delicioso, e «carta» é o cardápio",
+    "texto": "Exquisito é elogio: quer dizer delicioso, não estranho. No restaurante, o cardápio é la carta; el menú, na Espanha, costuma ser o menú del día, um combo de preço fixo. E para chamar o garçom basta um educado ¡Perdone!"
+   }
+  },
+  "cafeteria": {
+   "frases": [
+    [
+     "¿Me pone un café con leche mediano, por favor?",
+     "Pode me ver um café com leite médio, por favor?"
+    ],
+    "Un café solo pequeño, por favor.",
+    "¿Me lo pone con leche de avena?",
+    "Descafeinado, por favor.",
+    "Sin azúcar, gracias.",
+    "¿Me pone también un cruasán?",
+    "¿De qué tamaño lo quiere?",
+    "¿Para tomar aquí o para llevar?",
+    "¿Me dice un nombre para el pedido?",
+    "¿Algo más?",
+    "Para tomar aquí, por favor.",
+    "Para llevar, por favor.",
+    "Nada más, gracias.",
+    "¿Tienen wifi?"
+   ],
+   "dialogo": [
+    "¡Hola! ¿Qué te pongo?",
+    [
+     "¿Me pones un café con leche mediano con leche de avena, por favor?",
+     "Pode me ver um café com leite médio, com leite de aveia, por favor?"
+    ],
+    "Claro. ¿Para tomar aquí o para llevar?",
+    "Para llevar, por favor.",
+    "¿Me dices un nombre para el pedido?",
+    "Ana. Nada más, gracias."
+   ],
+   "palavras": [
+    [
+     "pequeño / mediano / grande",
+     "pequeno / médio / grande"
+    ],
+    [
+     "descafeinado",
+     "descafeinado"
+    ],
+    [
+     "la leche de avena",
+     "o leite de aveia"
+    ],
+    [
+     "la leche entera",
+     "o leite integral"
+    ],
+    [
+     "el café con hielo",
+     "o café gelado"
+    ],
+    [
+     "para llevar",
+     "para viagem"
+    ],
+    [
+     "para tomar aquí",
+     "para consumir aqui"
+    ],
+    [
+     "la bollería",
+     "os doces de padaria"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Café solo» não é café sozinho",
+    "texto": "Na Espanha, café solo é o café preto curto, sem leite; café con leche leva leite meio a meio; e cortado é o café com um pouco de leite. Pedir «un café» quase sempre traz o solo. Para pedir, o natural é ¿Me pone…?, não «Quiero»."
+   }
+  },
+  "farmacia": {
+   "frases": [
+    "Me duele la cabeza.",
+    "Me duele la garganta.",
+    "Tengo fiebre.",
+    "Tengo tos.",
+    "Me duele el estómago.",
+    "Estoy mareado.",
+    "Tengo alergia.",
+    "¿Tiene algo para el dolor de cabeza?",
+    "¿Necesito receta para esto?",
+    "¿Es seguro para niños?",
+    "Busco protector solar.",
+    "¿Dónde están las tiritas?",
+    "¿Cada cuánto lo tengo que tomar?",
+    "Tome una pastilla cada ocho horas.",
+    "¿Lo tomo con comida?",
+    "¿Da sueño?"
+   ],
+   "dialogo": [
+    "Hola, ¿en qué le puedo ayudar?",
+    "Me duele la garganta y tengo un poco de fiebre.",
+    "¿Desde cuándo está así?",
+    "Desde ayer. ¿Necesito receta?",
+    "Para estas pastillas, no. Tome una cada tres horas.",
+    "Gracias. ¿Las tomo con comida?"
+   ],
+   "palavras": [
+    [
+     "la receta",
+     "a receita médica"
+    ],
+    [
+     "el farmacéutico",
+     "o farmacêutico"
+    ],
+    [
+     "la pastilla",
+     "o comprimido"
+    ],
+    [
+     "el analgésico",
+     "o analgésico"
+    ],
+    [
+     "la dosis",
+     "a dose"
+    ],
+    [
+     "los efectos secundarios",
+     "os efeitos colaterais"
+    ],
+    [
+     "la tirita",
+     "o curativo adesivo"
+    ],
+    [
+     "el protector solar",
+     "o protetor solar"
+    ],
+    [
+     "el jarabe",
+     "o xarope"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Constipado» é resfriado, e «embarazada» é grávida",
+    "texto": "Na farmácia espanhola, estoy constipado quer dizer «estou resfriado», não intestino preso (que é estreñido). E nunca diga estoy embarazada para «estou envergonhada»: embarazada é grávida. Envergonhado se diz avergonzado."
+   }
+  },
+  "medico": {
+   "intro": "Numa consulta você precisa dizer onde dói, desde quando e como é a dor, e entender as orientações. Leve também o número do seu seguro de viagem. Em emergência na Espanha, ligue 112.",
+   "frases": [
+    "Quería pedir cita.",
+    "Necesito ver a un médico.",
+    "Tengo seguro de viaje.",
+    "Aquí tiene la tarjeta de mi seguro.",
+    "¿Cuánto hay que esperar?",
+    "Me duele aquí.",
+    "Tengo este dolor desde el lunes.",
+    "Es un dolor agudo.",
+    "El dolor va y viene.",
+    "Estoy mareado.",
+    "No puedo respirar bien.",
+    "Soy alérgico a la penicilina.",
+    "Tomo medicación para la tensión.",
+    "¿Qué tengo?",
+    "¿Es grave?",
+    "¿Tengo que hacerme alguna prueba?",
+    "¿Me lo puede escribir?"
+   ],
+   "dialogo": [
+    "¿Qué le pasa?",
+    "Me duele el estómago. Me duele aquí.",
+    "¿Desde cuándo le pasa?",
+    "Desde anoche. El dolor va y viene.",
+    "¿Es alérgico a algún medicamento?",
+    "Sí, a la penicilina."
+   ],
+   "palavras": [
+    [
+     "la cita",
+     "a consulta marcada"
+    ],
+    [
+     "el seguro",
+     "o seguro"
+    ],
+    [
+     "urgencias",
+     "o pronto-socorro"
+    ],
+    [
+     "los síntomas",
+     "os sintomas"
+    ],
+    [
+     "el dolor",
+     "a dor"
+    ],
+    [
+     "la tensión",
+     "a pressão arterial"
+    ],
+    [
+     "la prueba, el análisis",
+     "o exame"
+    ],
+    [
+     "mareado",
+     "tonto, enjoado"
+    ],
+    [
+     "doler",
+     "doer"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Me duele», não «tengo dolor de» para tudo",
+    "texto": "Em espanhol a dor funciona como gustar: me duele la cabeza (a cabeça me dói), me duelen los pies, no plural. E a pressão arterial é la tensión na Espanha; exame médico é una prueba ou un análisis, porque examen é prova de escola."
+   }
+  },
+  "transporte": {
+   "frases": [
+    "¿Me lleva a esta dirección?",
+    "¿Cuánto cuesta hasta el aeropuerto?",
+    "¿Puede parar aquí, por favor?",
+    "¿Es usted mi conductor? Estoy a nombre de Ana.",
+    "¿Me abre el maletero?",
+    "¿Dónde se compra el billete?",
+    "Un billete de ida, por favor.",
+    "Un billete de ida y vuelta, por favor.",
+    "¿Qué línea va al centro?",
+    "¿Tengo que hacer transbordo?",
+    [
+     "¿Es este el andén para Atocha?",
+     "Esta é a plataforma certa para Atocha?"
+    ],
+    "¿Este autobús va al museo?",
+    "¿Cuántas paradas son?",
+    "¿Me avisa cuándo me tengo que bajar?",
+    "¿Puedo pagar con tarjeta?"
+   ],
+   "dialogo": [
+    "Perdone, ¿este autobús va al museo?",
+    "Sí, va.",
+    "¿Cuántas paradas son?",
+    "Unas seis. Es la parada después del parque.",
+    "¿Me avisa cuándo me tengo que bajar?",
+    "Claro, sin problema."
+   ],
+   "palavras": [
+    [
+     "el billete",
+     "a passagem, o bilhete"
+    ],
+    [
+     "de ida",
+     "só de ida"
+    ],
+    [
+     "de ida y vuelta",
+     "ida e volta"
+    ],
+    [
+     "la parada",
+     "a parada"
+    ],
+    [
+     "el andén",
+     "a plataforma"
+    ],
+    [
+     "la línea",
+     "a linha"
+    ],
+    [
+     "bajarse",
+     "descer"
+    ],
+    [
+     "subirse",
+     "subir, embarcar"
+    ],
+    [
+     "el transbordo",
+     "a baldeação"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Coger» na Espanha, «tomar» na América",
+    "texto": "Na Espanha, pegar o ônibus é coger el autobús, sem nenhum duplo sentido. Na maior parte da América Latina coger é vulgar, e o certo é tomar el autobús (ou el camión, no México). Na dúvida, tomar funciona nos dois lados."
+   }
+  },
+  "pedir-informacao": {
+   "frases": [
+    "Perdone, ¿cómo se va a la estación?",
+    "¿Está lejos de aquí?",
+    "¿Se puede ir andando?",
+    "¿Hay un supermercado cerca?",
+    "¿Me lo puede enseñar en el mapa?",
+    "Me he perdido.",
+    "Siga todo recto.",
+    "Gire a la izquierda en la esquina.",
+    "Gire a la derecha en el semáforo.",
+    "Está a su izquierda.",
+    "Está al lado del banco.",
+    "Está enfrente, al otro lado de la calle.",
+    "Está a unos diez minutos andando.",
+    "Entonces giro a la izquierda y luego sigo recto, ¿no?",
+    "Perdone, ¿me lo puede repetir?",
+    "Muchas gracias por su ayuda."
+   ],
+   "dialogo": [
+    "Perdone, ¿cómo se va a la estación?",
+    "Siga todo recto y gire a la izquierda en el semáforo.",
+    "¿Está lejos de aquí?",
+    "No, está a unos cinco minutos andando. Está al lado del banco.",
+    "Entonces giro a la izquierda en el semáforo. ¡Muchas gracias por su ayuda!"
+   ],
+   "palavras": [
+    [
+     "la izquierda",
+     "a esquerda"
+    ],
+    [
+     "la derecha",
+     "a direita"
+    ],
+    [
+     "todo recto",
+     "sempre em frente"
+    ],
+    [
+     "la esquina",
+     "a esquina"
+    ],
+    [
+     "el semáforo",
+     "o semáforo"
+    ],
+    [
+     "la manzana",
+     "o quarteirão"
+    ],
+    [
+     "el paso de peatones",
+     "a faixa de pedestres"
+    ],
+    [
+     "andando, a pie",
+     "a pé"
+    ],
+    [
+     "enfrente de",
+     "em frente a"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Todo recto» e «derecho» enganam",
+    "texto": "«Siga em frente» é sigue todo recto na Espanha (ou derecho na América). Cuidado: a la derecha é «à direita», e derecho, sozinho, é «reto». E «quarteirão» é la manzana, a mesma palavra da fruta."
+   }
+  },
+  "compras": {
+   "frases": [
+    "Solo estoy mirando, gracias.",
+    "¿Lo tiene en la talla M?",
+    "¿Lo tiene en negro?",
+    "¿Me lo puedo probar?",
+    "¿Dónde están los probadores?",
+    "Me queda pequeño. ¿Tiene una talla más?",
+    "¿Cuánto cuesta esto?",
+    "¿Esto está rebajado?",
+    [
+     "¿El IVA está incluido en el precio?",
+     "O imposto (IVA) está incluído no preço?"
+    ],
+    "Me lo llevo.",
+    "¿Puedo pagar con tarjeta?",
+    "¿Me da una bolsa, por favor?",
+    "Quería devolver esto.",
+    "¿Lo puedo cambiar por otra talla?",
+    "Aquí tiene el tique.",
+    "¿Me pueden devolver el dinero?"
+   ],
+   "dialogo": [
+    "¡Hola! ¿Le puedo ayudar en algo?",
+    "Sí. ¿Tiene esta chaqueta en la talla M?",
+    "Voy a mirar. Aquí tiene.",
+    "¿Me la puedo probar?",
+    "Claro, los probadores están allí.",
+    "Me queda bien. Me la llevo."
+   ],
+   "palavras": [
+    [
+     "la talla",
+     "o tamanho (de roupa)"
+    ],
+    [
+     "el probador",
+     "o provador"
+    ],
+    [
+     "las rebajas",
+     "a liquidação"
+    ],
+    [
+     "el precio",
+     "o preço"
+    ],
+    [
+     "el IVA",
+     "o imposto sobre o consumo"
+    ],
+    [
+     "el tique",
+     "o comprovante"
+    ],
+    [
+     "el reembolso",
+     "o reembolso"
+    ],
+    [
+     "cambiar",
+     "trocar"
+    ],
+    [
+     "devolver",
+     "devolver"
+    ],
+    [
+     "la caja",
+     "o caixa"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Talla» para roupa, «número» para sapato",
+    "texto": "Tamanho de roupa é la talla; de sapato é el número (¿Qué número calza?). E liquidação é rebajas, não «liquidación», que costuma ser queima por fechamento. Na Espanha o imposto (IVA) já vem no preço da etiqueta."
+   }
+  },
+  "supermercado": {
+   "frases": [
+    "Perdone, ¿dónde está la leche?",
+    "¿En qué pasillo está el arroz?",
+    "¿Tienen pan sin gluten?",
+    "¿Esto es fresco?",
+    [
+     "¿Me pone doscientos gramos de jamón, por favor?",
+     "Pode me ver duzentos gramas de presunto, por favor?"
+    ],
+    "En lonchas, por favor.",
+    "Así está bien, gracias.",
+    "¿Necesita bolsa?",
+    "He traído mi propia bolsa.",
+    "¿Tiene tarjeta de cliente?",
+    "No, no tengo.",
+    "¿Puedo pagar con el móvil?",
+    "Creo que este precio está mal."
+   ],
+   "dialogo": [
+    "Hola, ¿lo ha encontrado todo?",
+    "Sí, gracias.",
+    "¿Tiene tarjeta de cliente?",
+    "No, no tengo.",
+    "¿Necesita bolsa?",
+    "No, he traído mi propia bolsa. ¿Puedo pagar con el móvil?"
+   ],
+   "palavras": [
+    [
+     "el pasillo",
+     "o corredor"
+    ],
+    [
+     "el carro",
+     "o carrinho"
+    ],
+    [
+     "la cesta",
+     "a cesta"
+    ],
+    [
+     "la caja",
+     "o caixa"
+    ],
+    [
+     "la caja de autoservicio",
+     "o caixa de autoatendimento"
+    ],
+    [
+     "la fruta y verdura",
+     "o hortifrúti"
+    ],
+    [
+     "la charcutería",
+     "o balcão de frios"
+    ],
+    [
+     "el tique de compra",
+     "a nota, o recibo"
+    ],
+    [
+     "en lonchas",
+     "fatiado"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Jamón» é presunto cru; o cozido é «jamón york»",
+    "texto": "Na Espanha, jamón sozinho é o presunto curado (jamón serrano). O presunto cozido do sanduíche é jamón york ou jamón cocido. E «polvo» em espanhol é pó: o polvo do mar se chama pulpo."
+   }
+  },
+  "emergencia": {
+   "intro": "Em uma emergência as frases precisam ser curtas e claras. Na Espanha e em toda a União Europeia o número é 112; saiba também o endereço de onde você está.",
+   "frases": [
+    "¡Socorro!",
+    "Por favor, llame a una ambulancia.",
+    "Por favor, llame a la policía.",
+    "Hay una persona herida.",
+    "Hay un incendio.",
+    "Necesito ayuda.",
+    "Me han robado la cartera.",
+    "He perdido el pasaporte.",
+    "Quería denunciar un robo.",
+    "¿Dónde está la comisaría más cercana?",
+    "Necesito contactar con el consulado de Brasil.",
+    "Estoy en esta dirección.",
+    "Me llamo Ana y soy de Brasil.",
+    [
+     "No hablo muy bien español. ¿Habla portugués?",
+     "Não falo espanhol muito bem. Você fala português?"
+    ],
+    "¿Hay alguien que hable portugués?"
+   ],
+   "dialogo": [
+    [
+     "112, ¿cuál es su emergencia?",
+     "112, qual é a sua emergência?"
+    ],
+    "Hay una persona herida. Por favor, envíen una ambulancia.",
+    "¿Cuál es su dirección?",
+    [
+     "Estoy en la calle Mayor, número 25, delante del banco.",
+     "Estou na rua Mayor, número 25, na frente do banco."
+    ],
+    "La ayuda está en camino. No cuelgue."
+   ],
+   "palavras": [
+    [
+     "la emergencia",
+     "a emergência"
+    ],
+    [
+     "la ambulancia",
+     "a ambulância"
+    ],
+    [
+     "la comisaría",
+     "a delegacia"
+    ],
+    [
+     "herido",
+     "ferido"
+    ],
+    [
+     "robado",
+     "roubado"
+    ],
+    [
+     "el robo",
+     "o roubo"
+    ],
+    [
+     "el consulado",
+     "o consulado"
+    ],
+    [
+     "denunciar",
+     "registrar queixa, dar parte"
+    ],
+    [
+     "el incendio",
+     "o incêndio"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Denunciar» é registrar a ocorrência",
+    "texto": "Na delegacia, poner una denuncia ou denunciar un robo é simplesmente registrar a ocorrência, sem o peso de acusar alguém. E «delegacia» é la comisaría; delegación é outra coisa (uma representação, um escritório)."
+   }
+  }
+ }
+}

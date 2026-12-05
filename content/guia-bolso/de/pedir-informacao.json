@@ -1,0 +1,160 @@
+{
+ "idioma": "de",
+ "slug": "pedir-informacao",
+ "ordem": 9,
+ "nome": "Pedir informação na rua",
+ "titulo": "Alemão para pedir informação na rua",
+ "h1": "Alemão para pedir informação: como chegar e entender a resposta",
+ "descricao": "Frases prontas em alemão para pedir informação na rua, perguntar como chegar a um lugar e entender as direções, com tradução e áudio em cada frase. Grátis.",
+ "intro": "Pedir informação é fácil; o difícil é entender a resposta. Por isso esta página traz também as frases que você vai ouvir de volta: vire à esquerda, siga em frente, fica do lado do banco.",
+ "blocos": [
+  {
+   "titulo": "Perguntando",
+   "frases": [
+    [
+     "Entschuldigung, wie komme ich zum Bahnhof?",
+     "Com licença, como chego à estação?"
+    ],
+    [
+     "Ist es weit von hier?",
+     "É longe daqui?"
+    ],
+    [
+     "Kann ich zu Fuß gehen?",
+     "Dá para ir a pé?"
+    ],
+    [
+     "Gibt es hier in der Nähe einen Supermarkt?",
+     "Tem um supermercado aqui perto?"
+    ],
+    [
+     "Können Sie es mir auf der Karte zeigen?",
+     "Poderia me mostrar no mapa?"
+    ],
+    [
+     "Ich habe mich verlaufen.",
+     "Estou perdido."
+    ]
+   ]
+  },
+  {
+   "titulo": "O que você vai ouvir",
+   "frases": [
+    [
+     "Gehen Sie geradeaus.",
+     "Siga em frente."
+    ],
+    [
+     "Biegen Sie an der Ecke links ab.",
+     "Vire à esquerda na esquina."
+    ],
+    [
+     "Biegen Sie an der Ampel rechts ab.",
+     "Vire à direita no semáforo."
+    ],
+    [
+     "Es ist auf der linken Seite.",
+     "Fica à sua esquerda."
+    ],
+    [
+     "Es ist neben der Bank.",
+     "Fica do lado do banco."
+    ],
+    [
+     "Es ist gegenüber, auf der anderen Straßenseite.",
+     "Fica do outro lado da rua."
+    ],
+    [
+     "Es ist etwa zehn Minuten zu Fuß.",
+     "Fica a uns dez minutos a pé."
+    ]
+   ]
+  },
+  {
+   "titulo": "Confirmando",
+   "frases": [
+    [
+     "Also biege ich links ab und gehe dann geradeaus?",
+     "Então eu viro à esquerda e depois sigo em frente?"
+    ],
+    [
+     "Entschuldigung, können Sie das wiederholen?",
+     "Desculpe, poderia repetir?"
+    ],
+    [
+     "Vielen Dank für Ihre Hilfe.",
+     "Obrigado pela ajuda."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Você",
+   "alvo": "Entschuldigung, wie komme ich zum Bahnhof?",
+   "pt": "Com licença, como chego à estação?"
+  },
+  {
+   "quem": "Pessoa",
+   "alvo": "Gehen Sie geradeaus und biegen Sie an der Ampel links ab.",
+   "pt": "Siga em frente e vire à esquerda no semáforo."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ist es weit von hier?",
+   "pt": "É longe daqui?"
+  },
+  {
+   "quem": "Pessoa",
+   "alvo": "Nein, es ist etwa fünf Minuten zu Fuß. Es ist neben der Bank.",
+   "pt": "Não, fica a uns cinco minutos a pé. Fica do lado do banco."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Also an der Ampel links. Vielen Dank für Ihre Hilfe!",
+   "pt": "Então eu viro à esquerda no semáforo. Obrigado pela ajuda!"
+  }
+ ],
+ "palavras": [
+  [
+   "links",
+   "à esquerda"
+  ],
+  [
+   "rechts",
+   "à direita"
+  ],
+  [
+   "geradeaus",
+   "em frente"
+  ],
+  [
+   "die Ecke",
+   "a esquina"
+  ],
+  [
+   "die Ampel",
+   "o semáforo"
+  ],
+  [
+   "der Häuserblock",
+   "o quarteirão"
+  ],
+  [
+   "der Zebrastreifen",
+   "a faixa de pedestres"
+  ],
+  [
+   "zu Fuß",
+   "a pé"
+  ],
+  [
+   "gegenüber",
+   "em frente, do outro lado"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Sich verlaufen» é se perder a pé",
+  "texto": "Perdido a pé, diga ich habe mich verlaufen; de carro, ich habe mich verfahren. E «virar» é abbiegen, com a partícula separada no fim da frase: Biegen Sie links ab. Escute o ab no final para entender a instrução."
+ }
+}

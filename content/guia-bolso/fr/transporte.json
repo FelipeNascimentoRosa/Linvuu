@@ -1,0 +1,161 @@
+{
+ "idioma": "fr",
+ "slug": "transporte",
+ "ordem": 8,
+ "nome": "Táxi, metrô e ônibus",
+ "titulo": "Francês no transporte: táxi, metrô e ônibus",
+ "h1": "Francês no transporte: táxi, aplicativo, metrô e ônibus",
+ "descricao": "Frases prontas em francês para pegar táxi ou carro de aplicativo, comprar passagem e se orientar no metrô e no ônibus, com tradução e áudio. Grátis.",
+ "intro": "Para se deslocar você vai dizer o endereço, perguntar o preço e confirmar se está no trem ou no ônibus certo. Estas frases servem para o táxi, o carro de aplicativo e o transporte público.",
+ "blocos": [
+  {
+   "titulo": "Táxi e aplicativo",
+   "frases": [
+    [
+     "Vous pouvez m'emmener à cette adresse ?",
+     "Poderia me levar a este endereço?"
+    ],
+    [
+     "Combien ça coûte jusqu'à l'aéroport ?",
+     "Quanto custa até o aeroporto?"
+    ],
+    [
+     "Vous pouvez vous arrêter ici, s'il vous plaît ?",
+     "Poderia parar aqui, por favor?"
+    ],
+    [
+     "Vous êtes mon chauffeur ? C'est au nom d'Ana.",
+     "Você é o motorista da Ana?"
+    ],
+    [
+     "Vous pouvez ouvrir le coffre ?",
+     "Poderia abrir o porta-malas?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Metrô e trem",
+   "frases": [
+    [
+     "Où est-ce que je peux acheter un ticket ?",
+     "Onde compro a passagem?"
+    ],
+    [
+     "Un aller simple, s'il vous plaît.",
+     "Uma passagem só de ida, por favor."
+    ],
+    [
+     "Un aller-retour, s'il vous plaît.",
+     "Uma passagem de ida e volta, por favor."
+    ],
+    [
+     "Quelle ligne va au centre-ville ?",
+     "Qual linha vai para o centro?"
+    ],
+    [
+     "Je dois changer de train ?",
+     "Preciso trocar de trem?"
+    ],
+    [
+     "C'est bien le quai pour Versailles ?",
+     "Esta é a plataforma certa para Versalhes?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Ônibus",
+   "frases": [
+    [
+     "Ce bus va au musée ?",
+     "Este ônibus vai para o museu?"
+    ],
+    [
+     "C'est à combien d'arrêts ?",
+     "São quantas paradas?"
+    ],
+    [
+     "Vous pouvez me dire quand descendre ?",
+     "Poderia me avisar quando descer?"
+    ],
+    [
+     "Je peux payer par carte ?",
+     "Posso pagar com cartão?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Você",
+   "alvo": "Excusez-moi, ce bus va au musée ?",
+   "pt": "Com licença, este ônibus vai para o museu?"
+  },
+  {
+   "quem": "Motorista",
+   "alvo": "Oui.",
+   "pt": "Vai, sim."
+  },
+  {
+   "quem": "Você",
+   "alvo": "C'est à combien d'arrêts ?",
+   "pt": "São quantas paradas?"
+  },
+  {
+   "quem": "Motorista",
+   "alvo": "Six environ. C'est l'arrêt après le parc.",
+   "pt": "Umas seis. É a parada depois do parque."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Vous pouvez me dire quand descendre ?",
+   "pt": "Poderia me avisar quando descer?"
+  },
+  {
+   "quem": "Motorista",
+   "alvo": "Bien sûr, pas de problème.",
+   "pt": "Claro, sem problema."
+  }
+ ],
+ "palavras": [
+  [
+   "le ticket, le billet",
+   "a passagem, o bilhete"
+  ],
+  [
+   "l'aller simple",
+   "só de ida"
+  ],
+  [
+   "l'aller-retour",
+   "ida e volta"
+  ],
+  [
+   "l'arrêt",
+   "a parada"
+  ],
+  [
+   "le quai",
+   "a plataforma"
+  ],
+  [
+   "la ligne",
+   "a linha"
+  ],
+  [
+   "descendre",
+   "descer"
+  ],
+  [
+   "monter",
+   "subir, embarcar"
+  ],
+  [
+   "la correspondance",
+   "a baldeação"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Quai» é a plataforma, e «composter» é validar",
+  "texto": "Na estação, le quai é a plataforma do trem, não o cais do porto. Em vários trens franceses ainda é preciso valider (antigamente composter) o bilhete antes de embarcar, sob pena de multa. No ônibus e no metrô, descer é descendre e subir é monter."
+ }
+}

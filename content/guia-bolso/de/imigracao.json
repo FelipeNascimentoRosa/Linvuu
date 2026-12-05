@@ -1,0 +1,178 @@
+{
+ "idioma": "de",
+ "slug": "imigracao",
+ "ordem": 2,
+ "nome": "Imigração",
+ "titulo": "Alemão na imigração: perguntas e respostas",
+ "h1": "Alemão na imigração: o que o oficial pergunta e como responder",
+ "descricao": "As perguntas mais comuns do controle de passaportes em alemão e respostas curtas e claras, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "No controle de passaportes as perguntas são curtas e diretas. Responda também de forma curta, com a verdade, e tenha à mão o endereço onde vai ficar e a passagem de volta.",
+ "blocos": [
+  {
+   "titulo": "O que o oficial pergunta",
+   "frases": [
+    [
+     "Was ist der Zweck Ihrer Reise?",
+     "Qual é o motivo da sua viagem?"
+    ],
+    [
+     "Wie lange bleiben Sie?",
+     "Quanto tempo você vai ficar?"
+    ],
+    [
+     "Wo übernachten Sie?",
+     "Onde você vai ficar hospedado?"
+    ],
+    [
+     "Sind Sie zum ersten Mal hier?",
+     "É a sua primeira vez aqui?"
+    ],
+    [
+     "Reisen Sie allein?",
+     "Você está viajando sozinho?"
+    ],
+    [
+     "Haben Sie ein Rückflugticket?",
+     "Você tem passagem de volta?"
+    ],
+    [
+     "Haben Sie etwas zu verzollen?",
+     "Você tem algo a declarar?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Respostas curtas",
+   "frases": [
+    [
+     "Ich mache hier Urlaub.",
+     "Estou aqui de férias."
+    ],
+    [
+     "Ich bin geschäftlich hier.",
+     "Estou aqui a trabalho."
+    ],
+    [
+     "Ich besuche meine Familie.",
+     "Estou visitando a minha família."
+    ],
+    [
+     "Ich bleibe zehn Tage.",
+     "Vou ficar dez dias."
+    ],
+    [
+     "Ich übernachte in einem Hotel im Zentrum.",
+     "Vou ficar num hotel no centro."
+    ],
+    [
+     "Hier ist meine Hotelreservierung.",
+     "Aqui está a minha reserva do hotel."
+    ],
+    [
+     "Ja, hier ist mein Rückflugticket.",
+     "Sim, aqui está a minha passagem de volta."
+    ],
+    [
+     "Nein, ich habe nichts zu verzollen.",
+     "Não, não tenho nada a declarar."
+    ]
+   ]
+  },
+  {
+   "titulo": "Se você não entender",
+   "frases": [
+    [
+     "Entschuldigung, können Sie das bitte wiederholen?",
+     "Desculpe, poderia repetir, por favor?"
+    ],
+    [
+     "Können Sie bitte langsamer sprechen?",
+     "Poderia falar mais devagar, por favor?"
+    ],
+    [
+     "Ich spreche nicht sehr gut Deutsch.",
+     "Eu não falo alemão muito bem."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Oficial",
+   "alvo": "Guten Tag. Ihren Pass, bitte.",
+   "pt": "Boa tarde. Passaporte, por favor."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Bitte schön.",
+   "pt": "Aqui está."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Was ist der Zweck Ihrer Reise?",
+   "pt": "Qual é o motivo da sua viagem?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ich mache hier Urlaub.",
+   "pt": "Estou aqui de férias."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Wie lange bleiben Sie?",
+   "pt": "Quanto tempo você vai ficar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Zwei Wochen. Ich übernachte in einem Hotel im Zentrum.",
+   "pt": "Duas semanas. Vou ficar num hotel no centro."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Einen schönen Aufenthalt.",
+   "pt": "Aproveite a sua estadia."
+  }
+ ],
+ "palavras": [
+  [
+   "der Reisepass",
+   "o passaporte"
+  ],
+  [
+   "das Visum",
+   "o visto"
+  ],
+  [
+   "der Zweck",
+   "o propósito, o motivo"
+  ],
+  [
+   "der Aufenthalt",
+   "a estadia"
+  ],
+  [
+   "das Rückflugticket",
+   "a passagem de volta"
+  ],
+  [
+   "der Zoll",
+   "a alfândega"
+  ],
+  [
+   "verzollen",
+   "declarar na alfândega"
+  ],
+  [
+   "der Urlaub",
+   "as férias"
+  ],
+  [
+   "übernachten",
+   "pernoitar, hospedar-se"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Urlaub» são as férias; «Ferien» é outra coisa",
+  "texto": "As suas férias de viagem são der Urlaub: ich mache Urlaub. Ferien é mais usado para as férias escolares ou de universidade. E na alfândega, etwas zu verzollen? pergunta se você tem algo a declarar."
+ }
+}

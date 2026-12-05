@@ -1,0 +1,186 @@
+{
+ "idioma": "fr",
+ "slug": "aeroporto",
+ "ordem": 1,
+ "nome": "Aeroporto",
+ "titulo": "Francês no aeroporto: frases com áudio",
+ "h1": "Francês no aeroporto: check-in, segurança e embarque",
+ "descricao": "Frases prontas em francês para o check-in, a bagagem, a segurança e o portão de embarque, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Do balcão do check-in até a porta do avião, estas são as frases que você vai usar e ouvir. Toque no alto-falante para ouvir cada uma e repita em voz alta antes de viajar.",
+ "blocos": [
+  {
+   "titulo": "No check-in",
+   "frases": [
+    [
+     "Je voudrais enregistrer pour mon vol pour Paris.",
+     "Eu gostaria de fazer o check-in do meu voo para Paris."
+    ],
+    [
+     "Voici mon passeport.",
+     "Aqui está o meu passaporte."
+    ],
+    [
+     "J'ai une valise à enregistrer.",
+     "Tenho uma mala para despachar."
+    ],
+    [
+     "Je peux prendre ceci en bagage cabine ?",
+     "Posso levar isto como bagagem de mão?"
+    ],
+    [
+     "Je pourrais avoir une place côté hublot, s'il vous plaît ?",
+     "Poderia me dar um assento na janela, por favor?"
+    ],
+    [
+     "Je pourrais avoir une place côté couloir, s'il vous plaît ?",
+     "Poderia me dar um assento no corredor, por favor?"
+    ],
+    [
+     "Le vol est à l'heure ?",
+     "O voo está no horário?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Na segurança",
+   "frases": [
+    [
+     "Je dois enlever mes chaussures ?",
+     "Preciso tirar os sapatos?"
+    ],
+    [
+     "Je dois sortir mon ordinateur du sac ?",
+     "Devo tirar o notebook da mala?"
+    ],
+    [
+     "J'ai seulement des liquides de moins de cent millilitres.",
+     "Só tenho líquidos com menos de cem mililitros."
+    ],
+    [
+     "Je peux passer maintenant ?",
+     "Posso passar agora?"
+    ]
+   ]
+  },
+  {
+   "titulo": "No portão de embarque",
+   "frases": [
+    [
+     "Le vol part de quelle porte ?",
+     "De qual portão sai o voo?"
+    ],
+    [
+     "À quelle heure commence l'embarquement ?",
+     "A que horas começa o embarque?"
+    ],
+    [
+     "C'est bien la file du groupe trois ?",
+     "Esta é a fila do grupo três?"
+    ],
+    [
+     "Mon vol est retardé. Qu'est-ce que je dois faire ?",
+     "Meu voo atrasou. O que eu devo fazer?"
+    ],
+    [
+     "J'ai raté ma correspondance.",
+     "Perdi a minha conexão."
+    ]
+   ]
+  },
+  {
+   "titulo": "Na chegada",
+   "frases": [
+    [
+     "Où est la récupération des bagages ?",
+     "Onde fica a esteira de bagagens?"
+    ],
+    [
+     "Ma valise n'est pas arrivée.",
+     "A minha mala não chegou."
+    ],
+    [
+     "Où est-ce que je peux prendre un taxi ?",
+     "Onde eu pego um táxi?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "Bonjour. Vous partez où aujourd'hui ?",
+   "pt": "Bom dia. Para onde você vai voar hoje?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "À Paris. Voici mon passeport.",
+   "pt": "Para Paris. Aqui está o meu passaporte."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Merci. Vous avez des bagages à enregistrer ?",
+   "pt": "Obrigado. Vai despachar alguma mala?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Oui, un seul. Je pourrais avoir une place côté hublot, s'il vous plaît ?",
+   "pt": "Sim, só uma. Poderia me dar um assento na janela, por favor?"
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Bien sûr. Voici votre carte d'embarquement. L'embarquement commence à neuf heures quarante, porte douze.",
+   "pt": "Claro. Aqui está o seu cartão de embarque. O embarque começa às nove e quarenta no portão doze."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Merci beaucoup.",
+   "pt": "Muito obrigado."
+  }
+ ],
+ "palavras": [
+  [
+   "la carte d'embarquement",
+   "o cartão de embarque"
+  ],
+  [
+   "la porte",
+   "o portão"
+  ],
+  [
+   "le bagage cabine",
+   "a bagagem de mão"
+  ],
+  [
+   "le bagage en soute",
+   "a mala despachada"
+  ],
+  [
+   "retardé",
+   "atrasado"
+  ],
+  [
+   "annulé",
+   "cancelado"
+  ],
+  [
+   "la correspondance",
+   "a conexão"
+  ],
+  [
+   "la récupération des bagages",
+   "a esteira de bagagens"
+  ],
+  [
+   "les départs",
+   "as partidas"
+  ],
+  [
+   "les arrivées",
+   "as chegadas"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Rater» o voo, não «perdre»",
+  "texto": "Para o voo, o trem ou a conexão que partiram sem você, o francês usa rater ou manquer: j'ai raté mon vol. Perdre é perder algo que some (j'ai perdu mon passeport). E a «conexão» de voo é la correspondance, não connexion, que é a conexão de internet."
+ }
+}

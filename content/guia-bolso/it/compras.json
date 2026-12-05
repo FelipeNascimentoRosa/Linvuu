@@ -1,0 +1,169 @@
+{
+ "idioma": "it",
+ "slug": "compras",
+ "ordem": 10,
+ "nome": "Compras em lojas",
+ "titulo": "Italiano nas compras: tamanhos, preços e trocas",
+ "h1": "Italiano nas compras: provar, perguntar o preço, pagar e trocar",
+ "descricao": "Frases prontas em italiano para fazer compras: pedir tamanho, provar roupa, perguntar o preço, pagar e trocar um produto, com tradução e áudio. Grátis.",
+ "intro": "Numa loja você vai pedir ajuda, perguntar tamanho e preço, provar e pagar. Estas frases também servem para trocar ou devolver um produto, o que em italiano tem palavras próprias.",
+ "blocos": [
+  {
+   "titulo": "Olhando e provando",
+   "frases": [
+    [
+     "Sto solo guardando, grazie.",
+     "Só estou olhando, obrigado."
+    ],
+    [
+     "Ce l'ha nella taglia M?",
+     "Vocês têm este no tamanho médio?"
+    ],
+    [
+     "Ce l'ha in nero?",
+     "Vocês têm em preto?"
+    ],
+    [
+     "Posso provarlo?",
+     "Posso provar isto?"
+    ],
+    [
+     "Dove sono i camerini?",
+     "Onde ficam os provadores?"
+    ],
+    [
+     "È troppo piccolo. Ha una taglia più grande?",
+     "Ficou pequeno. Vocês têm um tamanho maior?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Preço e pagamento",
+   "frases": [
+    [
+     "Quanto costa?",
+     "Quanto custa isto?"
+    ],
+    [
+     "È in saldo?",
+     "Isto está em promoção?"
+    ],
+    [
+     "L'IVA è inclusa nel prezzo?",
+     "O imposto (IVA) está incluído no preço?"
+    ],
+    [
+     "Lo prendo.",
+     "Vou levar."
+    ],
+    [
+     "Posso pagare con la carta?",
+     "Posso pagar com cartão?"
+    ],
+    [
+     "Mi può dare una busta, per favore?",
+     "Pode me dar uma sacola, por favor?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Trocas e devoluções",
+   "frases": [
+    [
+     "Vorrei restituire questo.",
+     "Eu gostaria de devolver isto."
+    ],
+    [
+     "Posso cambiarlo con un'altra taglia?",
+     "Posso trocar por outro tamanho?"
+    ],
+    [
+     "Ecco lo scontrino.",
+     "Aqui está o recibo."
+    ],
+    [
+     "Posso avere il rimborso?",
+     "Posso ter o dinheiro de volta?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Vendedora",
+   "alvo": "Buongiorno! Posso aiutarla?",
+   "pt": "Oi! Posso ajudar a encontrar algo?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Sì. Ha questa giacca nella taglia M?",
+   "pt": "Sim. Vocês têm esta jaqueta no tamanho médio?"
+  },
+  {
+   "quem": "Vendedora",
+   "alvo": "Controllo. Ecco.",
+   "pt": "Vou ver. Aqui está."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Posso provarla?",
+   "pt": "Posso provar?"
+  },
+  {
+   "quem": "Vendedora",
+   "alvo": "Certo, i camerini sono lì.",
+   "pt": "Claro, os provadores ficam ali."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Mi sta bene. La prendo.",
+   "pt": "Ficou bom. Vou levar."
+  }
+ ],
+ "palavras": [
+  [
+   "la taglia",
+   "o tamanho (de roupa)"
+  ],
+  [
+   "il numero",
+   "o número (de sapato)"
+  ],
+  [
+   "il camerino",
+   "o provador"
+  ],
+  [
+   "i saldi",
+   "a liquidação"
+  ],
+  [
+   "il prezzo",
+   "o preço"
+  ],
+  [
+   "l'IVA",
+   "o imposto sobre o consumo"
+  ],
+  [
+   "lo scontrino",
+   "o comprovante"
+  ],
+  [
+   "il rimborso",
+   "o reembolso"
+  ],
+  [
+   "cambiare",
+   "trocar"
+  ],
+  [
+   "restituire",
+   "devolver"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "Guarde o «scontrino»",
+  "texto": "Na Itália, lo scontrino (o comprovante) é exigido para trocas e devoluções; guarde-o. E una busta é a sacola; il sacco é um saco grande. O imposto (IVA) já vem no preço da etiqueta."
+ }
+}

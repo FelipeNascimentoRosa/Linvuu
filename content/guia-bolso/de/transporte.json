@@ -1,0 +1,161 @@
+{
+ "idioma": "de",
+ "slug": "transporte",
+ "ordem": 8,
+ "nome": "Táxi, metrô e ônibus",
+ "titulo": "Alemão no transporte: táxi, metrô e ônibus",
+ "h1": "Alemão no transporte: táxi, aplicativo, metrô e ônibus",
+ "descricao": "Frases prontas em alemão para pegar táxi ou carro de aplicativo, comprar passagem e se orientar no metrô e no ônibus, com tradução e áudio. Grátis.",
+ "intro": "Para se deslocar você vai dizer o endereço, perguntar o preço e confirmar se está no trem ou no ônibus certo. Estas frases servem para o táxi, o carro de aplicativo e o transporte público.",
+ "blocos": [
+  {
+   "titulo": "Táxi e aplicativo",
+   "frases": [
+    [
+     "Können Sie mich zu dieser Adresse bringen?",
+     "Poderia me levar a este endereço?"
+    ],
+    [
+     "Was kostet es bis zum Flughafen?",
+     "Quanto custa até o aeroporto?"
+    ],
+    [
+     "Können Sie hier halten, bitte?",
+     "Poderia parar aqui, por favor?"
+    ],
+    [
+     "Sind Sie mein Fahrer? Auf den Namen Ana.",
+     "Você é o motorista da Ana?"
+    ],
+    [
+     "Können Sie den Kofferraum öffnen?",
+     "Poderia abrir o porta-malas?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Metrô e trem",
+   "frases": [
+    [
+     "Wo kann ich eine Fahrkarte kaufen?",
+     "Onde compro a passagem?"
+    ],
+    [
+     "Eine einfache Fahrt, bitte.",
+     "Uma passagem só de ida, por favor."
+    ],
+    [
+     "Eine Hin- und Rückfahrt, bitte.",
+     "Uma passagem de ida e volta, por favor."
+    ],
+    [
+     "Welche Linie fährt ins Zentrum?",
+     "Qual linha vai para o centro?"
+    ],
+    [
+     "Muss ich umsteigen?",
+     "Preciso trocar de trem?"
+    ],
+    [
+     "Ist das das richtige Gleis nach Potsdam?",
+     "Esta é a plataforma certa para Potsdam?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Ônibus",
+   "frases": [
+    [
+     "Fährt dieser Bus zum Museum?",
+     "Este ônibus vai para o museu?"
+    ],
+    [
+     "Wie viele Haltestellen sind es?",
+     "São quantas paradas?"
+    ],
+    [
+     "Können Sie mir sagen, wann ich aussteigen muss?",
+     "Poderia me avisar quando descer?"
+    ],
+    [
+     "Kann ich mit Karte bezahlen?",
+     "Posso pagar com cartão?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Você",
+   "alvo": "Entschuldigung, fährt dieser Bus zum Museum?",
+   "pt": "Com licença, este ônibus vai para o museu?"
+  },
+  {
+   "quem": "Motorista",
+   "alvo": "Ja.",
+   "pt": "Vai, sim."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Wie viele Haltestellen sind es?",
+   "pt": "São quantas paradas?"
+  },
+  {
+   "quem": "Motorista",
+   "alvo": "Ungefähr sechs. Es ist die Haltestelle nach dem Park.",
+   "pt": "Umas seis. É a parada depois do parque."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Können Sie mir sagen, wann ich aussteigen muss?",
+   "pt": "Poderia me avisar quando descer?"
+  },
+  {
+   "quem": "Motorista",
+   "alvo": "Klar, kein Problem.",
+   "pt": "Claro, sem problema."
+  }
+ ],
+ "palavras": [
+  [
+   "die Fahrkarte",
+   "a passagem, o bilhete"
+  ],
+  [
+   "einfach",
+   "só de ida"
+  ],
+  [
+   "hin und zurück",
+   "ida e volta"
+  ],
+  [
+   "die Haltestelle",
+   "a parada"
+  ],
+  [
+   "das Gleis",
+   "a plataforma (trilho)"
+  ],
+  [
+   "die Linie",
+   "a linha"
+  ],
+  [
+   "aussteigen",
+   "descer"
+  ],
+  [
+   "einsteigen",
+   "subir, embarcar"
+  ],
+  [
+   "umsteigen",
+   "fazer baldeação"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "Valide o bilhete: «entwerten»",
+  "texto": "Em muitas cidades alemãs o bilhete de ônibus e metrô precisa ser validado (entwerten) na máquina antes de embarcar; viajar sem validar dá multa, mesmo com o bilhete comprado. E einsteigen, aussteigen e umsteigen são os três verbos do transporte: entrar, sair e trocar de linha."
+ }
+}

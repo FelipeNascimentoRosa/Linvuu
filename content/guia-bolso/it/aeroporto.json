@@ -1,0 +1,186 @@
+{
+ "idioma": "it",
+ "slug": "aeroporto",
+ "ordem": 1,
+ "nome": "Aeroporto",
+ "titulo": "Italiano no aeroporto: frases com áudio",
+ "h1": "Italiano no aeroporto: check-in, segurança e embarque",
+ "descricao": "Frases prontas em italiano para o check-in, a bagagem, a segurança e o portão de embarque, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Do balcão do check-in até a porta do avião, estas são as frases que você vai usar e ouvir. Toque no alto-falante para ouvir cada uma e repita em voz alta antes de viajar.",
+ "blocos": [
+  {
+   "titulo": "No check-in",
+   "frases": [
+    [
+     "Vorrei fare il check-in per il volo per Roma.",
+     "Eu gostaria de fazer o check-in do voo para Roma."
+    ],
+    [
+     "Ecco il mio passaporto.",
+     "Aqui está o meu passaporte."
+    ],
+    [
+     "Ho una valigia da imbarcare.",
+     "Tenho uma mala para despachar."
+    ],
+    [
+     "Posso portare questo come bagaglio a mano?",
+     "Posso levar isto como bagagem de mão?"
+    ],
+    [
+     "Potrei avere un posto vicino al finestrino, per favore?",
+     "Poderia me dar um assento na janela, por favor?"
+    ],
+    [
+     "Potrei avere un posto lato corridoio, per favore?",
+     "Poderia me dar um assento no corredor, por favor?"
+    ],
+    [
+     "Il volo è in orario?",
+     "O voo está no horário?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Na segurança",
+   "frases": [
+    [
+     "Devo togliermi le scarpe?",
+     "Preciso tirar os sapatos?"
+    ],
+    [
+     "Devo tirare fuori il computer dalla borsa?",
+     "Devo tirar o notebook da mala?"
+    ],
+    [
+     "Ho solo liquidi sotto i cento millilitri.",
+     "Só tenho líquidos com menos de cem mililitros."
+    ],
+    [
+     "Posso passare adesso?",
+     "Posso passar agora?"
+    ]
+   ]
+  },
+  {
+   "titulo": "No portão de embarque",
+   "frases": [
+    [
+     "Da quale uscita parte il volo?",
+     "De qual portão sai o voo?"
+    ],
+    [
+     "A che ora inizia l'imbarco?",
+     "A que horas começa o embarque?"
+    ],
+    [
+     "È questa la fila del gruppo tre?",
+     "Esta é a fila do grupo três?"
+    ],
+    [
+     "Il mio volo è in ritardo. Cosa devo fare?",
+     "Meu voo atrasou. O que eu devo fazer?"
+    ],
+    [
+     "Ho perso la coincidenza.",
+     "Perdi a minha conexão."
+    ]
+   ]
+  },
+  {
+   "titulo": "Na chegada",
+   "frases": [
+    [
+     "Dov'è il ritiro bagagli?",
+     "Onde fica a esteira de bagagens?"
+    ],
+    [
+     "La mia valigia non è arrivata.",
+     "A minha mala não chegou."
+    ],
+    [
+     "Dove posso prendere un taxi?",
+     "Onde eu pego um táxi?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "Buongiorno. Dove vola oggi?",
+   "pt": "Bom dia. Para onde você vai voar hoje?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "A Roma. Ecco il mio passaporto.",
+   "pt": "Para Roma. Aqui está o meu passaporte."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Grazie. Ha bagagli da imbarcare?",
+   "pt": "Obrigado. Vai despachar alguma mala?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Sì, solo uno. Potrei avere un posto vicino al finestrino, per favore?",
+   "pt": "Sim, só uma. Poderia me dar um assento na janela, por favor?"
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Certo. Ecco la sua carta d'imbarco. L'imbarco inizia alle nove e quaranta all'uscita dodici.",
+   "pt": "Claro. Aqui está o seu cartão de embarque. O embarque começa às nove e quarenta no portão doze."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Grazie mille.",
+   "pt": "Muito obrigado."
+  }
+ ],
+ "palavras": [
+  [
+   "la carta d'imbarco",
+   "o cartão de embarque"
+  ],
+  [
+   "l'uscita, il gate",
+   "o portão"
+  ],
+  [
+   "il bagaglio a mano",
+   "a bagagem de mão"
+  ],
+  [
+   "il bagaglio da stiva",
+   "a mala despachada"
+  ],
+  [
+   "in ritardo",
+   "atrasado"
+  ],
+  [
+   "cancellato",
+   "cancelado"
+  ],
+  [
+   "la coincidenza",
+   "a conexão"
+  ],
+  [
+   "il ritiro bagagli",
+   "a esteira de bagagens"
+  ],
+  [
+   "le partenze",
+   "as partidas"
+  ],
+  [
+   "gli arrivi",
+   "as chegadas"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Coincidenza» é a conexão do voo",
+  "texto": "No aeroporto italiano, la coincidenza é o voo ou trem de conexão: ho perso la coincidenza (perdi a conexão). E o portão de embarque é l'uscita, a mesma palavra da saída; nos painéis também aparece gate."
+ }
+}

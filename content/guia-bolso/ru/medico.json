@@ -1,0 +1,169 @@
+{
+ "idioma": "ru",
+ "slug": "medico",
+ "ordem": 7,
+ "nome": "Médico e hospital",
+ "titulo": "Russo no médico: frases para a consulta",
+ "h1": "Russo no médico e no hospital: sintomas, dor e seguro",
+ "descricao": "Frases prontas em russo para marcar consulta, descrever a dor e os sintomas, falar do seguro e entender o médico, com tradução e áudio. Grátis.",
+ "intro": "Numa consulta você precisa dizer onde dói, desde quando e como é a dor, e entender as orientações. Leve também o número do seu seguro de viagem. Em emergência na Rússia, ligue 112 (ambulância: 103).",
+ "blocos": [
+  {
+   "titulo": "Na recepção",
+   "frases": [
+    [
+     "Я хотел бы записаться на приём.",
+     "Eu gostaria de marcar uma consulta."
+    ],
+    [
+     "Мне нужно к врачу.",
+     "Preciso ver um médico."
+    ],
+    [
+     "У меня есть туристическая страховка.",
+     "Tenho seguro de viagem."
+    ],
+    [
+     "Вот мой страховой полис.",
+     "Aqui está o cartão do meu seguro."
+    ],
+    [
+     "Сколько нужно ждать?",
+     "Quanto tempo de espera?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Descrevendo o problema",
+   "frases": [
+    [
+     "Болит здесь.",
+     "Dói aqui."
+    ],
+    [
+     "Эта боль у меня с понедельника.",
+     "Estou com esta dor desde segunda-feira."
+    ],
+    [
+     "Боль острая.",
+     "A dor é aguda, em pontada."
+    ],
+    [
+     "Боль то появляется, то проходит.",
+     "A dor vai e volta."
+    ],
+    [
+     "У меня кружится голова.",
+     "Estou tonto."
+    ],
+    [
+     "Мне трудно дышать.",
+     "Não consigo respirar direito."
+    ],
+    [
+     "У меня аллергия на пенициллин.",
+     "Sou alérgico a penicilina."
+    ],
+    [
+     "Я принимаю лекарства от давления.",
+     "Tomo remédio para pressão."
+    ]
+   ]
+  },
+  {
+   "titulo": "Entendendo o médico",
+   "frases": [
+    [
+     "Что со мной?",
+     "O que eu tenho?"
+    ],
+    [
+     "Это серьёзно?",
+     "É grave?"
+    ],
+    [
+     "Мне нужно сдать анализы?",
+     "Preciso fazer algum exame?"
+    ],
+    [
+     "Можете мне это написать?",
+     "Poderia escrever isso para mim?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Médica",
+   "alvo": "На что жалуетесь?",
+   "pt": "Qual parece ser o problema?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "У меня болит живот. Болит здесь.",
+   "pt": "Estou com dor na barriga. Dói aqui."
+  },
+  {
+   "quem": "Médica",
+   "alvo": "Давно?",
+   "pt": "Há quanto tempo você está com isso?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Со вчерашнего вечера. Боль то появляется, то проходит.",
+   "pt": "Desde ontem à noite. A dor vai e volta."
+  },
+  {
+   "quem": "Médica",
+   "alvo": "У вас есть аллергия на какие-нибудь лекарства?",
+   "pt": "Você é alérgico a algum remédio?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Да, на пенициллин.",
+   "pt": "Sim, a penicilina."
+  }
+ ],
+ "palavras": [
+  [
+   "приём",
+   "a consulta"
+  ],
+  [
+   "страховка",
+   "o seguro"
+  ],
+  [
+   "скорая помощь",
+   "a ambulância, o pronto atendimento"
+  ],
+  [
+   "симптомы",
+   "os sintomas"
+  ],
+  [
+   "боль",
+   "a dor"
+  ],
+  [
+   "давление",
+   "a pressão arterial"
+  ],
+  [
+   "анализы",
+   "os exames"
+  ],
+  [
+   "кружится голова",
+   "estou tonto"
+  ],
+  [
+   "болеть",
+   "doer"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«На что жалуетесь?» é a pergunta do médico",
+  "texto": "O médico russo costuma começar com на что жалуетесь?, literalmente «do que se queixa?». Não é uma crítica: é o «qual é o problema?». E exames de laboratório são анализы (сдать анализы, fazer os exames)."
+ }
+}

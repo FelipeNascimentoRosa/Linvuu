@@ -1,0 +1,178 @@
+{
+ "idioma": "ru",
+ "slug": "imigracao",
+ "ordem": 2,
+ "nome": "Imigração",
+ "titulo": "Russo na imigração: perguntas e respostas",
+ "h1": "Russo na imigração: o que o oficial pergunta e como responder",
+ "descricao": "As perguntas mais comuns do controle de passaportes em russo e respostas curtas e claras, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "No controle de passaportes as perguntas são curtas e diretas. Responda também de forma curta, com a verdade, e tenha à mão o endereço onde vai ficar e a passagem de volta.",
+ "blocos": [
+  {
+   "titulo": "O que o oficial pergunta",
+   "frases": [
+    [
+     "Какова цель вашей поездки?",
+     "Qual é o motivo da sua viagem?"
+    ],
+    [
+     "Сколько вы здесь пробудете?",
+     "Quanto tempo você vai ficar?"
+    ],
+    [
+     "Где вы остановитесь?",
+     "Onde você vai ficar hospedado?"
+    ],
+    [
+     "Вы здесь впервые?",
+     "É a sua primeira vez aqui?"
+    ],
+    [
+     "Вы путешествуете один?",
+     "Você está viajando sozinho?"
+    ],
+    [
+     "У вас есть обратный билет?",
+     "Você tem passagem de volta?"
+    ],
+    [
+     "Вам есть что декларировать?",
+     "Você tem algo a declarar?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Respostas curtas",
+   "frases": [
+    [
+     "Я в отпуске.",
+     "Estou aqui de férias."
+    ],
+    [
+     "Я здесь по работе.",
+     "Estou aqui a trabalho."
+    ],
+    [
+     "Я навещаю семью.",
+     "Estou visitando a minha família."
+    ],
+    [
+     "Я пробуду десять дней.",
+     "Vou ficar dez dias."
+    ],
+    [
+     "Я остановлюсь в гостинице в центре.",
+     "Vou ficar num hotel no centro."
+    ],
+    [
+     "Вот бронь гостиницы.",
+     "Aqui está a minha reserva do hotel."
+    ],
+    [
+     "Да, вот мой обратный билет.",
+     "Sim, aqui está a minha passagem de volta."
+    ],
+    [
+     "Нет, мне нечего декларировать.",
+     "Não, não tenho nada a declarar."
+    ]
+   ]
+  },
+  {
+   "titulo": "Se você não entender",
+   "frases": [
+    [
+     "Извините, повторите, пожалуйста.",
+     "Desculpe, poderia repetir, por favor?"
+    ],
+    [
+     "Говорите, пожалуйста, помедленнее.",
+     "Poderia falar mais devagar, por favor?"
+    ],
+    [
+     "Я плохо говорю по-русски.",
+     "Eu não falo russo muito bem."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Oficial",
+   "alvo": "Добрый день. Ваш паспорт, пожалуйста.",
+   "pt": "Boa tarde. Passaporte, por favor."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Вот, пожалуйста.",
+   "pt": "Aqui está."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Какова цель вашей поездки?",
+   "pt": "Qual é o motivo da sua viagem?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Я в отпуске.",
+   "pt": "Estou aqui de férias."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Сколько вы здесь пробудете?",
+   "pt": "Quanto tempo você vai ficar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Две недели. Я остановлюсь в гостинице в центре.",
+   "pt": "Duas semanas. Vou ficar num hotel no centro."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Приятного пребывания.",
+   "pt": "Aproveite a sua estadia."
+  }
+ ],
+ "palavras": [
+  [
+   "паспорт",
+   "o passaporte"
+  ],
+  [
+   "виза",
+   "o visto"
+  ],
+  [
+   "цель поездки",
+   "o motivo da viagem"
+  ],
+  [
+   "пребывание",
+   "a estadia"
+  ],
+  [
+   "обратный билет",
+   "a passagem de volta"
+  ],
+  [
+   "таможня",
+   "a alfândega"
+  ],
+  [
+   "декларировать",
+   "declarar"
+  ],
+  [
+   "отпуск",
+   "as férias"
+  ],
+  [
+   "остановиться",
+   "hospedar-se"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "Na Rússia, o registro de estrangeiro é obrigatório",
+  "texto": "Além do controle de passaportes, quem fica na Rússia precisa ter a estadia registrada (регистрация); o hotel normalmente faz isso por você, então guarde o comprovante. E «férias» do trabalho é отпуск; каникулы são as férias escolares."
+ }
+}

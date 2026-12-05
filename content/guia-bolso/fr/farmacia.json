@@ -1,0 +1,165 @@
+{
+ "idioma": "fr",
+ "slug": "farmacia",
+ "ordem": 6,
+ "nome": "Farmácia",
+ "titulo": "Francês na farmácia: sintomas e remédios",
+ "h1": "Francês na farmácia: como explicar o sintoma e pedir o remédio",
+ "descricao": "Frases prontas em francês para explicar sintomas na farmácia, pedir um remédio e entender a dose, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Na farmácia você precisa dizer o que sente e entender como tomar o remédio. Estas frases ajudam a descrever o sintoma com clareza e a confirmar a dose. Em caso grave, procure um médico.",
+ "blocos": [
+  {
+   "titulo": "Dizendo o que você sente",
+   "frases": [
+    [
+     "J'ai mal à la tête.",
+     "Estou com dor de cabeça."
+    ],
+    [
+     "J'ai mal à la gorge.",
+     "Estou com dor de garganta."
+    ],
+    [
+     "J'ai de la fièvre.",
+     "Estou com febre."
+    ],
+    [
+     "Je tousse.",
+     "Estou com tosse."
+    ],
+    [
+     "J'ai mal au ventre.",
+     "Estou com dor de barriga."
+    ],
+    [
+     "J'ai la nausée.",
+     "Estou enjoado."
+    ],
+    [
+     "J'ai une allergie.",
+     "Estou com alergia."
+    ]
+   ]
+  },
+  {
+   "titulo": "Pedindo o remédio",
+   "frases": [
+    [
+     "Vous avez quelque chose contre le mal de tête ?",
+     "Você tem algo para dor de cabeça?"
+    ],
+    [
+     "Il faut une ordonnance pour ça ?",
+     "Preciso de receita para isto?"
+    ],
+    [
+     "C'est sans danger pour les enfants ?",
+     "Isto é seguro para crianças?"
+    ],
+    [
+     "Je cherche de la crème solaire.",
+     "Estou procurando protetor solar."
+    ],
+    [
+     "Où sont les pansements ?",
+     "Onde encontro curativos?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Entendendo a dose",
+   "frases": [
+    [
+     "Je dois le prendre tous les combien ?",
+     "De quanto em quanto tempo devo tomar?"
+    ],
+    [
+     "Prenez un comprimé toutes les huit heures.",
+     "Tome um comprimido a cada oito horas."
+    ],
+    [
+     "Je dois le prendre pendant les repas ?",
+     "Devo tomar junto com comida?"
+    ],
+    [
+     "Ça fait dormir ?",
+     "Isto dá sono?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Bonjour, je peux vous aider ?",
+   "pt": "Oi, como posso ajudar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "J'ai mal à la gorge et un peu de fièvre.",
+   "pt": "Estou com dor de garganta e um pouco de febre."
+  },
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Depuis quand ?",
+   "pt": "Há quanto tempo você está assim?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Depuis hier. Il faut une ordonnance ?",
+   "pt": "Desde ontem. Preciso de receita?"
+  },
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Pas pour ces pastilles. Prenez-en une toutes les trois heures.",
+   "pt": "Não para estas pastilhas. Tome uma a cada três horas."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Merci. Je dois les prendre pendant les repas ?",
+   "pt": "Obrigado. Devo tomar junto com comida?"
+  }
+ ],
+ "palavras": [
+  [
+   "l'ordonnance",
+   "a receita médica"
+  ],
+  [
+   "le pharmacien",
+   "o farmacêutico"
+  ],
+  [
+   "le comprimé",
+   "o comprimido"
+  ],
+  [
+   "l'antidouleur",
+   "o analgésico"
+  ],
+  [
+   "la dose",
+   "a dose"
+  ],
+  [
+   "les effets secondaires",
+   "os efeitos colaterais"
+  ],
+  [
+   "le pansement",
+   "o curativo"
+  ],
+  [
+   "la crème solaire",
+   "o protetor solar"
+  ],
+  [
+   "le sirop",
+   "o xarope"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Avoir mal à…» para dizer onde dói",
+  "texto": "Em francês a dor se diz com avoir mal à: j'ai mal à la tête, j'ai mal au dos, j'ai mal aux dents. E receita médica é une ordonnance; une recette é receita de cozinha. Na França, a farmácia é a da cruz verde acesa."
+ }
+}

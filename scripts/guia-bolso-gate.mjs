@@ -4,7 +4,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const IDIOMAS_BOLSO = { en: { url: 'ingles', nome: 'inglês' } };
+export const IDIOMAS_BOLSO = { en: { url: 'ingles', nome: 'inglês' }, es: { url: 'espanhol', nome: 'espanhol' },
+  fr: { url: 'frances', nome: 'francês' }, it: { url: 'italiano', nome: 'italiano' }, de: { url: 'alemao', nome: 'alemão' }, ru: { url: 'russo', nome: 'russo' } };
 export const pastaBolso = (raiz) => path.join(raiz, 'content', 'guia-bolso');
 export const caminhoBolso = (idioma, slug) => `/guia-de-bolso/${IDIOMAS_BOLSO[idioma].url}${slug ? `/${slug}` : ''}`;
 

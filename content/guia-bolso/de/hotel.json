@@ -1,0 +1,178 @@
+{
+ "idioma": "de",
+ "slug": "hotel",
+ "ordem": 3,
+ "nome": "Hotel",
+ "titulo": "Alemão no hotel: frases para a recepção",
+ "h1": "Alemão no hotel: check-in, pedidos e problemas no quarto",
+ "descricao": "Frases prontas em alemão para fazer o check-in, pedir algo à recepção, resolver problemas no quarto e fazer o check-out, com tradução e áudio. Grátis.",
+ "intro": "Na recepção de um hotel você vai confirmar a reserva, perguntar horários e, às vezes, pedir ajuda com o quarto. Estas frases cobrem a estadia inteira, da chegada à saída.",
+ "blocos": [
+  {
+   "titulo": "Na chegada",
+   "frases": [
+    [
+     "Guten Tag, ich habe eine Reservierung auf den Namen Silva.",
+     "Olá, tenho uma reserva no nome de Silva."
+    ],
+    [
+     "Ich möchte einchecken, bitte.",
+     "Eu gostaria de fazer o check-in, por favor."
+    ],
+    [
+     "Bis wann muss ich das Zimmer räumen?",
+     "A que horas é o check-out?"
+    ],
+    [
+     "Ist das Frühstück inbegriffen?",
+     "O café da manhã está incluído?"
+    ],
+    [
+     "Wie lautet das WLAN-Passwort?",
+     "Qual é a senha do Wi-Fi?"
+    ],
+    [
+     "Kann ich mein Gepäck hier lassen?",
+     "Posso deixar a minha bagagem aqui?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Pedidos",
+   "frases": [
+    [
+     "Könnte ich bitte noch ein Handtuch bekommen?",
+     "Poderia me dar uma toalha extra, por favor?"
+    ],
+    [
+     "Können Sie mir ein Taxi rufen?",
+     "Poderia chamar um táxi para mim?"
+    ],
+    [
+     "Gibt es hier in der Nähe eine Apotheke?",
+     "Tem uma farmácia aqui perto?"
+    ],
+    [
+     "Kann ich später auschecken?",
+     "Posso fazer o check-out mais tarde?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Problemas no quarto",
+   "frases": [
+    [
+     "Die Klimaanlage funktioniert nicht.",
+     "O ar-condicionado não está funcionando."
+    ],
+    [
+     "Es gibt kein warmes Wasser.",
+     "Não tem água quente."
+    ],
+    [
+     "Ich habe mich ausgesperrt.",
+     "Fiquei trancado fora do quarto."
+    ],
+    [
+     "Meine Schlüsselkarte funktioniert nicht.",
+     "O meu cartão do quarto não funciona."
+    ],
+    [
+     "Das Zimmer ist zu laut. Kann ich das Zimmer wechseln?",
+     "O quarto é barulhento demais. Posso trocar de quarto?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Na saída",
+   "frases": [
+    [
+     "Ich möchte auschecken.",
+     "Eu gostaria de fazer o check-out."
+    ],
+    [
+     "Kann ich mit Karte bezahlen?",
+     "Posso pagar com cartão?"
+    ],
+    [
+     "Könnte ich bitte eine Quittung bekommen?",
+     "Poderia me dar um recibo, por favor?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Recepção",
+   "alvo": "Guten Abend. Wie kann ich Ihnen helfen?",
+   "pt": "Boa noite. Como posso ajudar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Guten Abend, ich habe eine Reservierung auf den Namen Silva.",
+   "pt": "Olá, tenho uma reserva no nome de Silva."
+  },
+  {
+   "quem": "Recepção",
+   "alvo": "Ja, drei Nächte. Darf ich Ihren Pass sehen?",
+   "pt": "Sim, três noites. Posso ver o seu passaporte?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Bitte schön. Ist das Frühstück inbegriffen?",
+   "pt": "Aqui está. O café da manhã está incluído?"
+  },
+  {
+   "quem": "Recepção",
+   "alvo": "Ja, von sieben bis zehn Uhr. Ihr Zimmer ist im vierten Stock.",
+   "pt": "Sim, das sete às dez. O seu quarto fica no quarto andar."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Super. Wie lautet das WLAN-Passwort?",
+   "pt": "Ótimo. Qual é a senha do Wi-Fi?"
+  }
+ ],
+ "palavras": [
+  [
+   "die Reservierung",
+   "a reserva"
+  ],
+  [
+   "die Rezeption",
+   "a recepção"
+  ],
+  [
+   "die Schlüsselkarte",
+   "o cartão do quarto"
+  ],
+  [
+   "der Stock, die Etage",
+   "o andar"
+  ],
+  [
+   "das Handtuch",
+   "a toalha"
+  ],
+  [
+   "das Gepäck",
+   "a bagagem"
+  ],
+  [
+   "die Quittung, die Rechnung",
+   "o recibo, a conta"
+  ],
+  [
+   "der Aufzug",
+   "o elevador"
+  ],
+  [
+   "das Zimmer",
+   "o quarto"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«WLAN», não «Wi-Fi», e «Handy» é o celular",
+  "texto": "Na Alemanha a internet sem fio se chama quase sempre WLAN (vê-lan): pergunte nach dem WLAN-Passwort. Handy, que parece inglês, é o celular. E no elevador o térreo aparece como E ou EG (Erdgeschoss), como o nosso térreo."
+ }
+}

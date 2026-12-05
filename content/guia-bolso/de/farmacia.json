@@ -1,0 +1,165 @@
+{
+ "idioma": "de",
+ "slug": "farmacia",
+ "ordem": 6,
+ "nome": "Farmácia",
+ "titulo": "Alemão na farmácia: sintomas e remédios",
+ "h1": "Alemão na farmácia: como explicar o sintoma e pedir o remédio",
+ "descricao": "Frases prontas em alemão para explicar sintomas na farmácia, pedir um remédio e entender a dose, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Na farmácia você precisa dizer o que sente e entender como tomar o remédio. Estas frases ajudam a descrever o sintoma com clareza e a confirmar a dose. Em caso grave, procure um médico.",
+ "blocos": [
+  {
+   "titulo": "Dizendo o que você sente",
+   "frases": [
+    [
+     "Ich habe Kopfschmerzen.",
+     "Estou com dor de cabeça."
+    ],
+    [
+     "Ich habe Halsschmerzen.",
+     "Estou com dor de garganta."
+    ],
+    [
+     "Ich habe Fieber.",
+     "Estou com febre."
+    ],
+    [
+     "Ich habe Husten.",
+     "Estou com tosse."
+    ],
+    [
+     "Ich habe Bauchschmerzen.",
+     "Estou com dor de barriga."
+    ],
+    [
+     "Mir ist übel.",
+     "Estou enjoado."
+    ],
+    [
+     "Ich habe eine Allergie.",
+     "Estou com alergia."
+    ]
+   ]
+  },
+  {
+   "titulo": "Pedindo o remédio",
+   "frases": [
+    [
+     "Haben Sie etwas gegen Kopfschmerzen?",
+     "Você tem algo para dor de cabeça?"
+    ],
+    [
+     "Brauche ich dafür ein Rezept?",
+     "Preciso de receita para isto?"
+    ],
+    [
+     "Ist das für Kinder geeignet?",
+     "Isto é seguro para crianças?"
+    ],
+    [
+     "Ich suche Sonnencreme.",
+     "Estou procurando protetor solar."
+    ],
+    [
+     "Wo finde ich Pflaster?",
+     "Onde encontro curativos?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Entendendo a dose",
+   "frases": [
+    [
+     "Wie oft soll ich das nehmen?",
+     "De quanto em quanto tempo devo tomar?"
+    ],
+    [
+     "Nehmen Sie alle acht Stunden eine Tablette.",
+     "Tome um comprimido a cada oito horas."
+    ],
+    [
+     "Soll ich das zum Essen nehmen?",
+     "Devo tomar junto com comida?"
+    ],
+    [
+     "Macht das müde?",
+     "Isto dá sono?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Guten Tag, wie kann ich Ihnen helfen?",
+   "pt": "Oi, como posso ajudar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ich habe Halsschmerzen und ein bisschen Fieber.",
+   "pt": "Estou com dor de garganta e um pouco de febre."
+  },
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Seit wann haben Sie das?",
+   "pt": "Há quanto tempo você está assim?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Seit gestern. Brauche ich ein Rezept?",
+   "pt": "Desde ontem. Preciso de receita?"
+  },
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Für diese Lutschtabletten nicht. Nehmen Sie alle drei Stunden eine.",
+   "pt": "Não para estas pastilhas. Tome uma a cada três horas."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Danke. Soll ich sie zum Essen nehmen?",
+   "pt": "Obrigado. Devo tomar junto com comida?"
+  }
+ ],
+ "palavras": [
+  [
+   "das Rezept",
+   "a receita médica"
+  ],
+  [
+   "der Apotheker",
+   "o farmacêutico"
+  ],
+  [
+   "die Tablette",
+   "o comprimido"
+  ],
+  [
+   "das Schmerzmittel",
+   "o analgésico"
+  ],
+  [
+   "die Dosis",
+   "a dose"
+  ],
+  [
+   "die Nebenwirkungen",
+   "os efeitos colaterais"
+  ],
+  [
+   "das Pflaster",
+   "o curativo adesivo"
+  ],
+  [
+   "die Sonnencreme",
+   "o protetor solar"
+  ],
+  [
+   "der Hustensaft",
+   "o xarope para tosse"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Apotheke» é a farmácia; «Drogerie» não vende remédio",
+  "texto": "Remédio se compra na Apotheke (com o A vermelho). A Drogerie vende higiene e cosméticos, sem medicamentos de farmácia. E «estou enjoado» é mir ist übel, construção com «mir», não «ich bin»."
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "idioma": "es",
+ "slug": "supermercado",
+ "ordem": 11,
+ "nome": "Supermercado",
+ "titulo": "Espanhol no supermercado: frases e palavras",
+ "h1": "Espanhol no supermercado: achar o produto, pesar e passar no caixa",
+ "descricao": "Frases prontas em espanhol para achar um produto no supermercado, pedir no balcão, passar no caixa e entender as perguntas do atendente, com áudio. Grátis.",
+ "intro": "No supermercado quase tudo é autoatendimento, mas você vai precisar perguntar onde fica um produto, pedir algo no balcão e responder às perguntas do caixa. Estas frases cobrem esses momentos.",
+ "blocos": [
+  {
+   "titulo": "Achando o produto",
+   "frases": [
+    [
+     "Perdone, ¿dónde está la leche?",
+     "Com licença, onde encontro o leite?"
+    ],
+    [
+     "¿En qué pasillo está el arroz?",
+     "Em qual corredor fica o arroz?"
+    ],
+    [
+     "¿Tienen pan sin gluten?",
+     "Vocês têm pão sem glúten?"
+    ],
+    [
+     "¿Esto es fresco?",
+     "Isto é fresco?"
+    ]
+   ]
+  },
+  {
+   "titulo": "No balcão",
+   "frases": [
+    [
+     "¿Me pone doscientos gramos de jamón, por favor?",
+     "Pode me ver duzentos gramas de presunto, por favor?"
+    ],
+    [
+     "En lonchas, por favor.",
+     "Fatiado, por favor."
+    ],
+    [
+     "Así está bien, gracias.",
+     "Está bom assim, obrigado."
+    ]
+   ]
+  },
+  {
+   "titulo": "No caixa",
+   "frases": [
+    [
+     "¿Necesita bolsa?",
+     "Você precisa de sacola?"
+    ],
+    [
+     "He traído mi propia bolsa.",
+     "Eu trouxe a minha sacola."
+    ],
+    [
+     "¿Tiene tarjeta de cliente?",
+     "Você tem cartão de fidelidade?"
+    ],
+    [
+     "No, no tengo.",
+     "Não, não tenho."
+    ],
+    [
+     "¿Puedo pagar con el móvil?",
+     "Posso pagar com o celular?"
+    ],
+    [
+     "Creo que este precio está mal.",
+     "Acho que este preço está errado."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Caixa",
+   "alvo": "Hola, ¿lo ha encontrado todo?",
+   "pt": "Oi, achou tudo o que procurava?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Sí, gracias.",
+   "pt": "Achei, obrigado."
+  },
+  {
+   "quem": "Caixa",
+   "alvo": "¿Tiene tarjeta de cliente?",
+   "pt": "Você tem cartão de fidelidade?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "No, no tengo.",
+   "pt": "Não, não tenho."
+  },
+  {
+   "quem": "Caixa",
+   "alvo": "¿Necesita bolsa?",
+   "pt": "Precisa de sacola?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "No, he traído mi propia bolsa. ¿Puedo pagar con el móvil?",
+   "pt": "Não, eu trouxe a minha sacola. Posso pagar com o celular?"
+  }
+ ],
+ "palavras": [
+  [
+   "el pasillo",
+   "o corredor"
+  ],
+  [
+   "el carro",
+   "o carrinho"
+  ],
+  [
+   "la cesta",
+   "a cesta"
+  ],
+  [
+   "la caja",
+   "o caixa"
+  ],
+  [
+   "la caja de autoservicio",
+   "o caixa de autoatendimento"
+  ],
+  [
+   "la fruta y verdura",
+   "o hortifrúti"
+  ],
+  [
+   "la charcutería",
+   "o balcão de frios"
+  ],
+  [
+   "el tique de compra",
+   "a nota, o recibo"
+  ],
+  [
+   "en lonchas",
+   "fatiado"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Jamón» é presunto cru; o cozido é «jamón york»",
+  "texto": "Na Espanha, jamón sozinho é o presunto curado (jamón serrano). O presunto cozido do sanduíche é jamón york ou jamón cocido. E «polvo» em espanhol é pó: o polvo do mar se chama pulpo."
+ }
+}

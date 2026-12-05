@@ -1,0 +1,178 @@
+{
+ "idioma": "it",
+ "slug": "restaurante",
+ "ordem": 4,
+ "nome": "Restaurante",
+ "titulo": "Italiano no restaurante: como pedir e pagar",
+ "h1": "Italiano no restaurante: pedir mesa, fazer o pedido e pagar a conta",
+ "descricao": "Frases prontas em italiano para pedir mesa, fazer o pedido, falar de alergias e pedir a conta, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Num restaurante a conversa segue sempre a mesma ordem: mesa, pedido, dúvidas sobre o prato e a conta. Com estas frases você passa por todas as etapas sem apontar para o cardápio.",
+ "blocos": [
+  {
+   "titulo": "Na entrada",
+   "frases": [
+    [
+     "Un tavolo per due, per favore.",
+     "Uma mesa para dois, por favor."
+    ],
+    [
+     "Avete prenotato?",
+     "Você tem reserva?"
+    ],
+    [
+     "Abbiamo una prenotazione per le otto.",
+     "Temos uma reserva para as oito."
+    ],
+    [
+     "Possiamo sederci fuori?",
+     "Podemos sentar lá fora?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Fazendo o pedido",
+   "frases": [
+    [
+     "Posso vedere il menù, per favore?",
+     "Posso ver o cardápio, por favor?"
+    ],
+    [
+     "Cosa mi consiglia?",
+     "O que você recomenda?"
+    ],
+    [
+     "Prendo il pollo, per favore.",
+     "Vou querer o frango, por favor."
+    ],
+    [
+     "Mi porta un bicchiere d'acqua?",
+     "Pode me trazer um copo de água?"
+    ],
+    [
+     "Cottura media, per favore.",
+     "Ao ponto, por favor."
+    ],
+    [
+     "È servito con le patatine fritte?",
+     "Isto vem com batata frita?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Alergias e restrições",
+   "frases": [
+    [
+     "Sono allergico alle arachidi.",
+     "Sou alérgico a amendoim."
+    ],
+    [
+     "Ci sono frutti a guscio?",
+     "Isto tem castanhas?"
+    ],
+    [
+     "Sono vegetariano.",
+     "Sou vegetariano."
+    ],
+    [
+     "Posso averlo senza cipolla?",
+     "Pode ser sem cebola?"
+    ]
+   ]
+  },
+  {
+   "titulo": "A conta",
+   "frases": [
+    [
+     "Il conto, per favore.",
+     "Pode trazer a conta, por favor?"
+    ],
+    [
+     "Possiamo pagare separatamente?",
+     "Podemos pagar separado?"
+    ],
+    [
+     "Il servizio è incluso?",
+     "A gorjeta está incluída?"
+    ],
+    [
+     "Posso pagare con la carta?",
+     "Posso pagar com cartão?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Garçom",
+   "alvo": "Buonasera, avete deciso?",
+   "pt": "Oi, vocês estão prontos para pedir?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Sì. Cosa ci consiglia?",
+   "pt": "Sim. O que você recomenda?"
+  },
+  {
+   "quem": "Garçom",
+   "alvo": "Il salmone alla griglia piace molto.",
+   "pt": "O salmão grelhado sai muito."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Prendo il salmone, per favore. Sono allergico alle arachidi.",
+   "pt": "Vou querer o salmão, por favor. Sou alérgico a amendoim."
+  },
+  {
+   "quem": "Garçom",
+   "alvo": "Nessun problema, non ci sono arachidi. Da bere?",
+   "pt": "Sem problema, não tem amendoim. Algo para beber?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Solo acqua, per favore.",
+   "pt": "Só água, por favor."
+  }
+ ],
+ "palavras": [
+  [
+   "il menù",
+   "o cardápio"
+  ],
+  [
+   "il cameriere",
+   "o garçom"
+  ],
+  [
+   "l'antipasto",
+   "a entrada"
+  ],
+  [
+   "il primo / il secondo",
+   "o primeiro prato (massa) / o segundo (carne ou peixe)"
+  ],
+  [
+   "il dolce",
+   "a sobremesa"
+  ],
+  [
+   "il conto",
+   "a conta"
+  ],
+  [
+   "la mancia",
+   "a gorjeta"
+  ],
+  [
+   "da asporto",
+   "para viagem"
+  ],
+  [
+   "il coperto",
+   "a taxa de couvert"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Coperto» vem na conta, e «primo» é a massa",
+  "texto": "Muitos restaurantes italianos cobram il coperto, uma taxa fixa por pessoa que já vem na conta; não é gorjeta. O cardápio é dividido em antipasto, primo (massa, risoto) e secondo (carne ou peixe). E «salada» de tomate é insalata, não salata, que quer dizer salgada."
+ }
+}

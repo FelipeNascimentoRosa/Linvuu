@@ -1,0 +1,153 @@
+{
+ "idioma": "de",
+ "slug": "cafeteria",
+ "ordem": 5,
+ "nome": "Cafeteria",
+ "titulo": "Alemão na cafeteria: pedir café e lanche",
+ "h1": "Alemão na cafeteria: tamanho, tipo de leite e para viagem",
+ "descricao": "Frases prontas em alemão para pedir café, escolher tamanho e leite, pedir um lanche e dizer se é para viagem, com tradução e áudio em cada frase. Grátis.",
+ "intro": "Na cafeteria o atendente fala rápido e faz várias perguntas em sequência: tamanho, leite, nome e se é para levar. Conhecer essas perguntas antes torna o pedido simples.",
+ "blocos": [
+  {
+   "titulo": "Fazendo o pedido",
+   "frases": [
+    [
+     "Einen mittleren Milchkaffee, bitte.",
+     "Um café com leite médio, por favor."
+    ],
+    [
+     "Einen kleinen schwarzen Kaffee, bitte.",
+     "Um café preto pequeno, por favor."
+    ],
+    [
+     "Kann ich ihn mit Hafermilch haben?",
+     "Pode ser com leite de aveia?"
+    ],
+    [
+     "Einen entkoffeinierten, bitte.",
+     "Descafeinado, por favor."
+    ],
+    [
+     "Ohne Zucker, danke.",
+     "Sem açúcar, obrigado."
+    ],
+    [
+     "Ich nehme auch ein Croissant.",
+     "Pode me ver também um croissant?"
+    ]
+   ]
+  },
+  {
+   "titulo": "O que o atendente pergunta",
+   "frases": [
+    [
+     "Welche Größe möchten Sie?",
+     "Qual tamanho você quer?"
+    ],
+    [
+     "Zum Hiertrinken oder zum Mitnehmen?",
+     "Para comer aqui ou para viagem?"
+    ],
+    [
+     "Auf welchen Namen?",
+     "Pode me dizer um nome para o pedido?"
+    ],
+    [
+     "Sonst noch etwas?",
+     "Vai querer mais alguma coisa?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Respostas rápidas",
+   "frases": [
+    [
+     "Zum Hiertrinken, bitte.",
+     "Para comer aqui, por favor."
+    ],
+    [
+     "Zum Mitnehmen, bitte.",
+     "Para viagem, por favor."
+    ],
+    [
+     "Das ist alles, danke.",
+     "É só isso, obrigado."
+    ],
+    [
+     "Haben Sie WLAN?",
+     "Vocês têm Wi-Fi?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "Hallo! Was darf es sein?",
+   "pt": "Oi! O que vai ser?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Einen mittleren Milchkaffee mit Hafermilch, bitte.",
+   "pt": "Um café com leite médio, com leite de aveia, por favor."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Gern. Zum Hiertrinken oder zum Mitnehmen?",
+   "pt": "Claro. Para comer aqui ou para viagem?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Zum Mitnehmen, bitte.",
+   "pt": "Para viagem, por favor."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Auf welchen Namen?",
+   "pt": "Pode me dizer um nome para o pedido?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ana. Das ist alles, danke.",
+   "pt": "Ana. É só isso, obrigado."
+  }
+ ],
+ "palavras": [
+  [
+   "klein / mittel / groß",
+   "pequeno / médio / grande"
+  ],
+  [
+   "entkoffeiniert",
+   "descafeinado"
+  ],
+  [
+   "die Hafermilch",
+   "o leite de aveia"
+  ],
+  [
+   "die Vollmilch",
+   "o leite integral"
+  ],
+  [
+   "der Eiskaffee",
+   "o café gelado (com sorvete)"
+  ],
+  [
+   "zum Mitnehmen",
+   "para viagem"
+  ],
+  [
+   "zum Hiertrinken",
+   "para consumir aqui"
+  ],
+  [
+   "das Gebäck",
+   "os doces de padaria"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Eiskaffee» vem com sorvete",
+  "texto": "Na Alemanha, Eiskaffee costuma ser café gelado com bola de sorvete e chantili, não só café com gelo (que seria Cold Brew ou Iced Coffee). E para pedir, o jeito natural é Ich nehme… ou Ich hätte gern…; Ich will soa brusco."
+ }
+}

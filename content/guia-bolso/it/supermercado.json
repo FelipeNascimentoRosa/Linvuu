@@ -1,0 +1,153 @@
+{
+ "idioma": "it",
+ "slug": "supermercado",
+ "ordem": 11,
+ "nome": "Supermercado",
+ "titulo": "Italiano no supermercado: frases e palavras",
+ "h1": "Italiano no supermercado: achar o produto, pesar e passar no caixa",
+ "descricao": "Frases prontas em italiano para achar um produto no supermercado, pedir no balcão, passar no caixa e entender as perguntas do atendente, com áudio. Grátis.",
+ "intro": "No supermercado quase tudo é autoatendimento, mas você vai precisar perguntar onde fica um produto, pedir algo no balcão e responder às perguntas do caixa. Estas frases cobrem esses momentos.",
+ "blocos": [
+  {
+   "titulo": "Achando o produto",
+   "frases": [
+    [
+     "Scusi, dov'è il latte?",
+     "Com licença, onde encontro o leite?"
+    ],
+    [
+     "In quale corsia è il riso?",
+     "Em qual corredor fica o arroz?"
+    ],
+    [
+     "Avete pane senza glutine?",
+     "Vocês têm pão sem glúten?"
+    ],
+    [
+     "È fresco?",
+     "Isto é fresco?"
+    ]
+   ]
+  },
+  {
+   "titulo": "No balcão",
+   "frases": [
+    [
+     "Mi dà due etti di prosciutto cotto, per favore?",
+     "Pode me dar duzentos gramas de presunto cozido, por favor?"
+    ],
+    [
+     "Affettato, per favore.",
+     "Fatiado, por favor."
+    ],
+    [
+     "Va bene così, grazie.",
+     "Está bom assim, obrigado."
+    ]
+   ]
+  },
+  {
+   "titulo": "No caixa",
+   "frases": [
+    [
+     "Le serve una busta?",
+     "Você precisa de sacola?"
+    ],
+    [
+     "Ho portato la mia borsa.",
+     "Eu trouxe a minha sacola."
+    ],
+    [
+     "Ha la carta fedeltà?",
+     "Você tem cartão de fidelidade?"
+    ],
+    [
+     "No, non ce l'ho.",
+     "Não, não tenho."
+    ],
+    [
+     "Posso pagare con il telefono?",
+     "Posso pagar com o celular?"
+    ],
+    [
+     "Credo che questo prezzo sia sbagliato.",
+     "Acho que este preço está errado."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Caixa",
+   "alvo": "Buongiorno, ha trovato tutto?",
+   "pt": "Oi, achou tudo o que procurava?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Sì, grazie.",
+   "pt": "Achei, obrigado."
+  },
+  {
+   "quem": "Caixa",
+   "alvo": "Ha la carta fedeltà?",
+   "pt": "Você tem cartão de fidelidade?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "No, non ce l'ho.",
+   "pt": "Não, não tenho."
+  },
+  {
+   "quem": "Caixa",
+   "alvo": "Le serve una busta?",
+   "pt": "Precisa de sacola?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "No, ho portato la mia borsa. Posso pagare con il telefono?",
+   "pt": "Não, eu trouxe a minha sacola. Posso pagar com o celular?"
+  }
+ ],
+ "palavras": [
+  [
+   "la corsia",
+   "o corredor"
+  ],
+  [
+   "il carrello",
+   "o carrinho"
+  ],
+  [
+   "il cestino",
+   "a cesta"
+  ],
+  [
+   "la cassa",
+   "o caixa"
+  ],
+  [
+   "la cassa automatica",
+   "o caixa de autoatendimento"
+  ],
+  [
+   "frutta e verdura",
+   "o hortifrúti"
+  ],
+  [
+   "il banco gastronomia",
+   "o balcão de frios"
+  ],
+  [
+   "lo scontrino",
+   "a nota, o recibo"
+  ],
+  [
+   "un etto",
+   "cem gramas"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Un etto» são cem gramas",
+  "texto": "No balcão de frios italiano o peso se pede em etti: un etto são cem gramas, due etti, duzentos. E prosciutto sozinho pode ser o cru; para o cozido, diga prosciutto cotto. Na fruta e verdura, use as luvas descartáveis antes de pegar."
+ }
+}

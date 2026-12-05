@@ -1,0 +1,153 @@
+{
+ "idioma": "es",
+ "slug": "cafeteria",
+ "ordem": 5,
+ "nome": "Cafeteria",
+ "titulo": "Espanhol na cafeteria: pedir café e lanche",
+ "h1": "Espanhol na cafeteria: tamanho, tipo de leite e para viagem",
+ "descricao": "Frases prontas em espanhol para pedir café, escolher tamanho e leite, pedir um lanche e dizer se é para viagem, com tradução e áudio em cada frase. Grátis.",
+ "intro": "Na cafeteria o atendente fala rápido e faz várias perguntas em sequência: tamanho, leite, nome e se é para levar. Conhecer essas perguntas antes torna o pedido simples.",
+ "blocos": [
+  {
+   "titulo": "Fazendo o pedido",
+   "frases": [
+    [
+     "¿Me pone un café con leche mediano, por favor?",
+     "Pode me ver um café com leite médio, por favor?"
+    ],
+    [
+     "Un café solo pequeño, por favor.",
+     "Um café preto pequeno, por favor."
+    ],
+    [
+     "¿Me lo pone con leche de avena?",
+     "Pode ser com leite de aveia?"
+    ],
+    [
+     "Descafeinado, por favor.",
+     "Descafeinado, por favor."
+    ],
+    [
+     "Sin azúcar, gracias.",
+     "Sem açúcar, obrigado."
+    ],
+    [
+     "¿Me pone también un cruasán?",
+     "Pode me ver também um croissant?"
+    ]
+   ]
+  },
+  {
+   "titulo": "O que o atendente pergunta",
+   "frases": [
+    [
+     "¿De qué tamaño lo quiere?",
+     "Qual tamanho você quer?"
+    ],
+    [
+     "¿Para tomar aquí o para llevar?",
+     "Para comer aqui ou para viagem?"
+    ],
+    [
+     "¿Me dice un nombre para el pedido?",
+     "Pode me dizer um nome para o pedido?"
+    ],
+    [
+     "¿Algo más?",
+     "Vai querer mais alguma coisa?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Respostas rápidas",
+   "frases": [
+    [
+     "Para tomar aquí, por favor.",
+     "Para comer aqui, por favor."
+    ],
+    [
+     "Para llevar, por favor.",
+     "Para viagem, por favor."
+    ],
+    [
+     "Nada más, gracias.",
+     "É só isso, obrigado."
+    ],
+    [
+     "¿Tienen wifi?",
+     "Vocês têm Wi-Fi?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "¡Hola! ¿Qué te pongo?",
+   "pt": "Oi! O que vai ser?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "¿Me pones un café con leche mediano con leche de avena, por favor?",
+   "pt": "Pode me ver um café com leite médio, com leite de aveia, por favor?"
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Claro. ¿Para tomar aquí o para llevar?",
+   "pt": "Claro. Para comer aqui ou para viagem?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Para llevar, por favor.",
+   "pt": "Para viagem, por favor."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "¿Me dices un nombre para el pedido?",
+   "pt": "Pode me dizer um nome para o pedido?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ana. Nada más, gracias.",
+   "pt": "Ana. É só isso, obrigado."
+  }
+ ],
+ "palavras": [
+  [
+   "pequeño / mediano / grande",
+   "pequeno / médio / grande"
+  ],
+  [
+   "descafeinado",
+   "descafeinado"
+  ],
+  [
+   "la leche de avena",
+   "o leite de aveia"
+  ],
+  [
+   "la leche entera",
+   "o leite integral"
+  ],
+  [
+   "el café con hielo",
+   "o café gelado"
+  ],
+  [
+   "para llevar",
+   "para viagem"
+  ],
+  [
+   "para tomar aquí",
+   "para consumir aqui"
+  ],
+  [
+   "la bollería",
+   "os doces de padaria"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Café solo» não é café sozinho",
+  "texto": "Na Espanha, café solo é o café preto curto, sem leite; café con leche leva leite meio a meio; e cortado é o café com um pouco de leite. Pedir «un café» quase sempre traz o solo. Para pedir, o natural é ¿Me pone…?, não «Quiero»."
+ }
+}

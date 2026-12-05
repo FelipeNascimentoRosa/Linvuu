@@ -1,0 +1,156 @@
+{
+ "idioma": "es",
+ "slug": "emergencia",
+ "ordem": 12,
+ "nome": "Emergências",
+ "titulo": "Espanhol em emergências: pedir ajuda rápido",
+ "h1": "Espanhol em emergências: pedir socorro, polícia e objetos perdidos",
+ "descricao": "Frases prontas em espanhol para pedir ajuda numa emergência, chamar a polícia ou uma ambulância e comunicar perda ou roubo, com tradução e áudio. Grátis.",
+ "intro": "Em uma emergência as frases precisam ser curtas e claras. Na Espanha e em toda a União Europeia o número é 112; saiba também o endereço de onde você está.",
+ "blocos": [
+  {
+   "titulo": "Pedindo ajuda",
+   "frases": [
+    [
+     "¡Socorro!",
+     "Socorro!"
+    ],
+    [
+     "Por favor, llame a una ambulancia.",
+     "Por favor, chame uma ambulância."
+    ],
+    [
+     "Por favor, llame a la policía.",
+     "Por favor, chame a polícia."
+    ],
+    [
+     "Hay una persona herida.",
+     "Tem uma pessoa ferida."
+    ],
+    [
+     "Hay un incendio.",
+     "Tem um incêndio."
+    ],
+    [
+     "Necesito ayuda.",
+     "Preciso de ajuda."
+    ]
+   ]
+  },
+  {
+   "titulo": "Perda e roubo",
+   "frases": [
+    [
+     "Me han robado la cartera.",
+     "Roubaram a minha carteira."
+    ],
+    [
+     "He perdido el pasaporte.",
+     "Perdi o meu passaporte."
+    ],
+    [
+     "Quería denunciar un robo.",
+     "Eu gostaria de registrar um roubo."
+    ],
+    [
+     "¿Dónde está la comisaría más cercana?",
+     "Onde fica a delegacia mais próxima?"
+    ],
+    [
+     "Necesito contactar con el consulado de Brasil.",
+     "Preciso falar com o consulado brasileiro."
+    ]
+   ]
+  },
+  {
+   "titulo": "Dando informações",
+   "frases": [
+    [
+     "Estoy en esta dirección.",
+     "Estou neste endereço."
+    ],
+    [
+     "Me llamo Ana y soy de Brasil.",
+     "Meu nome é Ana e sou do Brasil."
+    ],
+    [
+     "No hablo muy bien español. ¿Habla portugués?",
+     "Não falo espanhol muito bem. Você fala português?"
+    ],
+    [
+     "¿Hay alguien que hable portugués?",
+     "Tem alguém que fale português?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "112, ¿cuál es su emergencia?",
+   "pt": "112, qual é a sua emergência?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Hay una persona herida. Por favor, envíen una ambulancia.",
+   "pt": "Tem uma pessoa ferida. Por favor, mande uma ambulância."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "¿Cuál es su dirección?",
+   "pt": "Qual é o seu endereço?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Estoy en la calle Mayor, número 25, delante del banco.",
+   "pt": "Estou na rua Mayor, número 25, na frente do banco."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "La ayuda está en camino. No cuelgue.",
+   "pt": "A ajuda está a caminho. Fique na linha."
+  }
+ ],
+ "palavras": [
+  [
+   "la emergencia",
+   "a emergência"
+  ],
+  [
+   "la ambulancia",
+   "a ambulância"
+  ],
+  [
+   "la comisaría",
+   "a delegacia"
+  ],
+  [
+   "herido",
+   "ferido"
+  ],
+  [
+   "robado",
+   "roubado"
+  ],
+  [
+   "el robo",
+   "o roubo"
+  ],
+  [
+   "el consulado",
+   "o consulado"
+  ],
+  [
+   "denunciar",
+   "registrar queixa, dar parte"
+  ],
+  [
+   "el incendio",
+   "o incêndio"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Denunciar» é registrar a ocorrência",
+  "texto": "Na delegacia, poner una denuncia ou denunciar un robo é simplesmente registrar a ocorrência, sem o peso de acusar alguém. E «delegacia» é la comisaría; delegación é outra coisa (uma representação, um escritório)."
+ }
+}

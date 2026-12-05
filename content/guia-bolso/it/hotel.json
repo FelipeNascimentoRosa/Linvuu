@@ -1,0 +1,178 @@
+{
+ "idioma": "it",
+ "slug": "hotel",
+ "ordem": 3,
+ "nome": "Hotel",
+ "titulo": "Italiano no hotel: frases para a recepção",
+ "h1": "Italiano no hotel: check-in, pedidos e problemas no quarto",
+ "descricao": "Frases prontas em italiano para fazer o check-in, pedir algo à recepção, resolver problemas no quarto e fazer o check-out, com tradução e áudio. Grátis.",
+ "intro": "Na recepção de um hotel você vai confirmar a reserva, perguntar horários e, às vezes, pedir ajuda com o quarto. Estas frases cobrem a estadia inteira, da chegada à saída.",
+ "blocos": [
+  {
+   "titulo": "Na chegada",
+   "frases": [
+    [
+     "Buongiorno, ho una prenotazione a nome Silva.",
+     "Olá, tenho uma reserva no nome de Silva."
+    ],
+    [
+     "Vorrei fare il check-in, per favore.",
+     "Eu gostaria de fazer o check-in, por favor."
+    ],
+    [
+     "A che ora bisogna lasciare la camera?",
+     "A que horas é o check-out?"
+    ],
+    [
+     "La colazione è inclusa?",
+     "O café da manhã está incluído?"
+    ],
+    [
+     "Qual è la password del wifi?",
+     "Qual é a senha do Wi-Fi?"
+    ],
+    [
+     "Posso lasciare qui i bagagli?",
+     "Posso deixar a minha bagagem aqui?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Pedidos",
+   "frases": [
+    [
+     "Potrei avere un asciugamano in più, per favore?",
+     "Poderia me dar uma toalha extra, por favor?"
+    ],
+    [
+     "Mi può chiamare un taxi?",
+     "Poderia chamar um táxi para mim?"
+    ],
+    [
+     "C'è una farmacia qui vicino?",
+     "Tem uma farmácia aqui perto?"
+    ],
+    [
+     "Posso lasciare la camera più tardi?",
+     "Posso fazer o check-out mais tarde?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Problemas no quarto",
+   "frases": [
+    [
+     "L'aria condizionata non funziona.",
+     "O ar-condicionado não está funcionando."
+    ],
+    [
+     "Non c'è acqua calda.",
+     "Não tem água quente."
+    ],
+    [
+     "Sono rimasto chiuso fuori dalla camera.",
+     "Fiquei trancado fora do quarto."
+    ],
+    [
+     "La mia chiave magnetica non funziona.",
+     "O meu cartão do quarto não funciona."
+    ],
+    [
+     "La camera è troppo rumorosa. Posso cambiare camera?",
+     "O quarto é barulhento demais. Posso trocar de quarto?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Na saída",
+   "frases": [
+    [
+     "Vorrei fare il check-out.",
+     "Eu gostaria de fazer o check-out."
+    ],
+    [
+     "Posso pagare con la carta?",
+     "Posso pagar com cartão?"
+    ],
+    [
+     "Potrei avere una ricevuta, per favore?",
+     "Poderia me dar um recibo, por favor?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Recepção",
+   "alvo": "Buonasera. Come posso aiutarla?",
+   "pt": "Boa noite. Como posso ajudar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Buonasera, ho una prenotazione a nome Silva.",
+   "pt": "Olá, tenho uma reserva no nome de Silva."
+  },
+  {
+   "quem": "Recepção",
+   "alvo": "Sì, tre notti. Posso vedere il suo passaporto?",
+   "pt": "Sim, três noites. Posso ver o seu passaporte?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ecco. La colazione è inclusa?",
+   "pt": "Aqui está. O café da manhã está incluído?"
+  },
+  {
+   "quem": "Recepção",
+   "alvo": "Sì, dalle sette alle dieci. La sua camera è al quarto piano.",
+   "pt": "Sim, das sete às dez. O seu quarto fica no quarto andar."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Perfetto. Qual è la password del wifi?",
+   "pt": "Ótimo. Qual é a senha do Wi-Fi?"
+  }
+ ],
+ "palavras": [
+  [
+   "la prenotazione",
+   "a reserva"
+  ],
+  [
+   "la reception",
+   "a recepção"
+  ],
+  [
+   "la chiave magnetica",
+   "o cartão do quarto"
+  ],
+  [
+   "il piano",
+   "o andar"
+  ],
+  [
+   "l'asciugamano",
+   "a toalha"
+  ],
+  [
+   "i bagagli",
+   "a bagagem"
+  ],
+  [
+   "la ricevuta",
+   "o recibo"
+  ],
+  [
+   "l'ascensore",
+   "o elevador"
+  ],
+  [
+   "la camera",
+   "o quarto"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Camera» é o quarto",
+  "texto": "No hotel, la camera é o quarto, não a câmera fotográfica (que é la macchina fotografica). E il piano é o andar: al quarto piano, no quarto andar. Já o piano térreo é il piano terra."
+ }
+}

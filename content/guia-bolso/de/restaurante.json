@@ -1,0 +1,178 @@
+{
+ "idioma": "de",
+ "slug": "restaurante",
+ "ordem": 4,
+ "nome": "Restaurante",
+ "titulo": "Alemão no restaurante: como pedir e pagar",
+ "h1": "Alemão no restaurante: pedir mesa, fazer o pedido e pagar a conta",
+ "descricao": "Frases prontas em alemão para pedir mesa, fazer o pedido, falar de alergias e pedir a conta, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Num restaurante a conversa segue sempre a mesma ordem: mesa, pedido, dúvidas sobre o prato e a conta. Com estas frases você passa por todas as etapas sem apontar para o cardápio.",
+ "blocos": [
+  {
+   "titulo": "Na entrada",
+   "frases": [
+    [
+     "Einen Tisch für zwei, bitte.",
+     "Uma mesa para dois, por favor."
+    ],
+    [
+     "Haben Sie reserviert?",
+     "Você tem reserva?"
+    ],
+    [
+     "Wir haben eine Reservierung für acht Uhr.",
+     "Temos uma reserva para as oito."
+    ],
+    [
+     "Können wir draußen sitzen?",
+     "Podemos sentar lá fora?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Fazendo o pedido",
+   "frases": [
+    [
+     "Könnte ich bitte die Speisekarte haben?",
+     "Posso ver o cardápio, por favor?"
+    ],
+    [
+     "Was empfehlen Sie?",
+     "O que você recomenda?"
+    ],
+    [
+     "Ich nehme das Hähnchen, bitte.",
+     "Vou querer o frango, por favor."
+    ],
+    [
+     "Könnte ich ein Glas Wasser bekommen?",
+     "Pode me trazer um copo de água?"
+    ],
+    [
+     "Medium, bitte.",
+     "Ao ponto, por favor."
+    ],
+    [
+     "Gibt es dazu Pommes?",
+     "Isto vem com batata frita?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Alergias e restrições",
+   "frases": [
+    [
+     "Ich bin allergisch gegen Erdnüsse.",
+     "Sou alérgico a amendoim."
+    ],
+    [
+     "Sind da Nüsse drin?",
+     "Isto tem castanhas?"
+    ],
+    [
+     "Ich bin Vegetarier.",
+     "Sou vegetariano."
+    ],
+    [
+     "Kann ich das ohne Zwiebeln haben?",
+     "Pode ser sem cebola?"
+    ]
+   ]
+  },
+  {
+   "titulo": "A conta",
+   "frases": [
+    [
+     "Die Rechnung, bitte.",
+     "Pode trazer a conta, por favor?"
+    ],
+    [
+     "Können wir getrennt zahlen?",
+     "Podemos pagar separado?"
+    ],
+    [
+     "Ist das Trinkgeld inbegriffen?",
+     "A gorjeta está incluída?"
+    ],
+    [
+     "Kann ich mit Karte bezahlen?",
+     "Posso pagar com cartão?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Garçom",
+   "alvo": "Guten Abend, haben Sie schon gewählt?",
+   "pt": "Oi, vocês estão prontos para pedir?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ja. Was empfehlen Sie?",
+   "pt": "Sim. O que você recomenda?"
+  },
+  {
+   "quem": "Garçom",
+   "alvo": "Der gegrillte Lachs ist sehr beliebt.",
+   "pt": "O salmão grelhado sai muito."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ich nehme den Lachs, bitte. Ich bin allergisch gegen Erdnüsse.",
+   "pt": "Vou querer o salmão, por favor. Sou alérgico a amendoim."
+  },
+  {
+   "quem": "Garçom",
+   "alvo": "Kein Problem, da sind keine Erdnüsse drin. Und zu trinken?",
+   "pt": "Sem problema, não tem amendoim. Algo para beber?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Nur Wasser, bitte.",
+   "pt": "Só água, por favor."
+  }
+ ],
+ "palavras": [
+  [
+   "die Speisekarte",
+   "o cardápio"
+  ],
+  [
+   "der Kellner",
+   "o garçom"
+  ],
+  [
+   "die Vorspeise",
+   "a entrada"
+  ],
+  [
+   "das Hauptgericht",
+   "o prato principal"
+  ],
+  [
+   "der Nachtisch",
+   "a sobremesa"
+  ],
+  [
+   "die Rechnung",
+   "a conta"
+  ],
+  [
+   "das Trinkgeld",
+   "a gorjeta"
+  ],
+  [
+   "zum Mitnehmen",
+   "para viagem"
+  ],
+  [
+   "getrennt oder zusammen?",
+   "separado ou junto?"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Getrennt oder zusammen?» na hora da conta",
+  "texto": "Na Alemanha é comum o garçom perguntar getrennt oder zusammen?, se a conta é separada ou junta. A gorjeta (Trinkgeld) costuma ser arredondada ao pagar: diga o valor final, por exemplo stimmt so («está certo assim»). E Gift em alemão é veneno, não presente."
+ }
+}

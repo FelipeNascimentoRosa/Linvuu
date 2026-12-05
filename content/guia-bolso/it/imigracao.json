@@ -1,0 +1,178 @@
+{
+ "idioma": "it",
+ "slug": "imigracao",
+ "ordem": 2,
+ "nome": "Imigração",
+ "titulo": "Italiano na imigração: perguntas e respostas",
+ "h1": "Italiano na imigração: o que o oficial pergunta e como responder",
+ "descricao": "As perguntas mais comuns do controle de passaportes em italiano e respostas curtas e claras, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "No controle de passaportes as perguntas são curtas e diretas. Responda também de forma curta, com a verdade, e tenha à mão o endereço onde vai ficar e a passagem de volta.",
+ "blocos": [
+  {
+   "titulo": "O que o oficial pergunta",
+   "frases": [
+    [
+     "Qual è il motivo del suo viaggio?",
+     "Qual é o motivo da sua viagem?"
+    ],
+    [
+     "Quanto tempo si ferma?",
+     "Quanto tempo você vai ficar?"
+    ],
+    [
+     "Dove alloggia?",
+     "Onde você vai ficar hospedado?"
+    ],
+    [
+     "È la prima volta che viene qui?",
+     "É a sua primeira vez aqui?"
+    ],
+    [
+     "Viaggia da solo?",
+     "Você está viajando sozinho?"
+    ],
+    [
+     "Ha il biglietto di ritorno?",
+     "Você tem passagem de volta?"
+    ],
+    [
+     "Ha qualcosa da dichiarare?",
+     "Você tem algo a declarar?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Respostas curtas",
+   "frases": [
+    [
+     "Sono in vacanza.",
+     "Estou aqui de férias."
+    ],
+    [
+     "Sono qui per lavoro.",
+     "Estou aqui a trabalho."
+    ],
+    [
+     "Vado a trovare la mia famiglia.",
+     "Estou visitando a minha família."
+    ],
+    [
+     "Mi fermo dieci giorni.",
+     "Vou ficar dez dias."
+    ],
+    [
+     "Alloggio in un albergo in centro.",
+     "Vou ficar num hotel no centro."
+    ],
+    [
+     "Ecco la prenotazione dell'albergo.",
+     "Aqui está a minha reserva do hotel."
+    ],
+    [
+     "Sì, ecco il biglietto di ritorno.",
+     "Sim, aqui está a minha passagem de volta."
+    ],
+    [
+     "No, non ho niente da dichiarare.",
+     "Não, não tenho nada a declarar."
+    ]
+   ]
+  },
+  {
+   "titulo": "Se você não entender",
+   "frases": [
+    [
+     "Scusi, può ripetere, per favore?",
+     "Desculpe, poderia repetir, por favor?"
+    ],
+    [
+     "Può parlare più lentamente, per favore?",
+     "Poderia falar mais devagar, por favor?"
+    ],
+    [
+     "Non parlo molto bene l'italiano.",
+     "Eu não falo italiano muito bem."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Oficial",
+   "alvo": "Buonasera. Passaporto, per favore.",
+   "pt": "Boa tarde. Passaporte, por favor."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ecco.",
+   "pt": "Aqui está."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Qual è il motivo del suo viaggio?",
+   "pt": "Qual é o motivo da sua viagem?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Sono in vacanza.",
+   "pt": "Estou aqui de férias."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Quanto tempo si ferma?",
+   "pt": "Quanto tempo você vai ficar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Due settimane. Alloggio in un albergo in centro.",
+   "pt": "Duas semanas. Vou ficar num hotel no centro."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Buona permanenza.",
+   "pt": "Aproveite a sua estadia."
+  }
+ ],
+ "palavras": [
+  [
+   "il passaporto",
+   "o passaporte"
+  ],
+  [
+   "il visto",
+   "o visto"
+  ],
+  [
+   "il motivo",
+   "o motivo"
+  ],
+  [
+   "il soggiorno",
+   "a estadia"
+  ],
+  [
+   "il biglietto di ritorno",
+   "a passagem de volta"
+  ],
+  [
+   "la dogana",
+   "a alfândega"
+  ],
+  [
+   "dichiarare",
+   "declarar"
+  ],
+  [
+   "la vacanza",
+   "as férias"
+  ],
+  [
+   "alloggiare",
+   "hospedar-se"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Vacanza» no singular está certo",
+  "texto": "Em italiano se diz sono in vacanza, no singular (in vacanze também existe, mas é menos comum). E fermarsi, que parece «ficar parado», aqui quer dizer ficar, permanecer: quanto tempo si ferma? é «quanto tempo vai ficar?»."
+ }
+}

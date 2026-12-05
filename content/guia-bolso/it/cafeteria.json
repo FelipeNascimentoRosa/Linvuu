@@ -1,0 +1,153 @@
+{
+ "idioma": "it",
+ "slug": "cafeteria",
+ "ordem": 5,
+ "nome": "Cafeteria",
+ "titulo": "Italiano na cafeteria: pedir café e lanche",
+ "h1": "Italiano na cafeteria: tamanho, tipo de leite e para viagem",
+ "descricao": "Frases prontas em italiano para pedir café, escolher tamanho e leite, pedir um lanche e dizer se é para viagem, com tradução e áudio em cada frase. Grátis.",
+ "intro": "Na cafeteria o atendente fala rápido e faz várias perguntas em sequência: tamanho, leite, nome e se é para levar. Conhecer essas perguntas antes torna o pedido simples.",
+ "blocos": [
+  {
+   "titulo": "Fazendo o pedido",
+   "frases": [
+    [
+     "Un cappuccino, per favore.",
+     "Um cappuccino, por favor."
+    ],
+    [
+     "Un caffè, per favore.",
+     "Um café expresso, por favor."
+    ],
+    [
+     "Posso averlo con latte d'avena?",
+     "Pode ser com leite de aveia?"
+    ],
+    [
+     "Un decaffeinato, per favore.",
+     "Descafeinado, por favor."
+    ],
+    [
+     "Senza zucchero, grazie.",
+     "Sem açúcar, obrigado."
+    ],
+    [
+     "Prendo anche un cornetto.",
+     "Pode me ver também um croissant?"
+    ]
+   ]
+  },
+  {
+   "titulo": "O que o atendente pergunta",
+   "frases": [
+    [
+     "Lo vuole piccolo o grande?",
+     "Qual tamanho você quer?"
+    ],
+    [
+     "Al banco o al tavolo?",
+     "No balcão ou na mesa?"
+    ],
+    [
+     "Mi dice un nome per l'ordine?",
+     "Pode me dizer um nome para o pedido?"
+    ],
+    [
+     "Altro?",
+     "Vai querer mais alguma coisa?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Respostas rápidas",
+   "frases": [
+    [
+     "Al banco, per favore.",
+     "No balcão, por favor."
+    ],
+    [
+     "Da portare via, per favore.",
+     "Para viagem, por favor."
+    ],
+    [
+     "Basta così, grazie.",
+     "É só isso, obrigado."
+    ],
+    [
+     "Avete il wifi?",
+     "Vocês têm Wi-Fi?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "Buongiorno! Cosa le preparo?",
+   "pt": "Oi! O que vai ser?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Un cappuccino con latte d'avena, per favore.",
+   "pt": "Um cappuccino com leite de aveia, por favor."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Certo. Al banco o al tavolo?",
+   "pt": "Claro. No balcão ou na mesa?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Da portare via, per favore.",
+   "pt": "Para viagem, por favor."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Mi dice un nome per l'ordine?",
+   "pt": "Pode me dizer um nome para o pedido?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ana. Basta così, grazie.",
+   "pt": "Ana. É só isso, obrigado."
+  }
+ ],
+ "palavras": [
+  [
+   "piccolo / grande",
+   "pequeno / grande"
+  ],
+  [
+   "il decaffeinato",
+   "o descafeinado"
+  ],
+  [
+   "il latte d'avena",
+   "o leite de aveia"
+  ],
+  [
+   "il latte intero",
+   "o leite integral"
+  ],
+  [
+   "il caffè freddo",
+   "o café gelado"
+  ],
+  [
+   "da portare via",
+   "para viagem"
+  ],
+  [
+   "al banco",
+   "no balcão, em pé"
+  ],
+  [
+   "il cornetto",
+   "o croissant italiano"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Latte» é leite, e «caffè» é expresso",
+  "texto": "Pedir un latte na Itália traz um copo de leite. Com café, peça un caffè latte ou un cappuccino. Un caffè é sempre um expresso curto. E tomar no balcão (al banco) costuma custar menos do que sentado (al tavolo)."
+ }
+}
