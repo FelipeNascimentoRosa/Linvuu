@@ -1,0 +1,32 @@
+# Links quebrados dentro das páginas publicadas (lychee, github.com/lycheeverse/lychee, Apache-2.0/MIT).
+# Complementa o LinkChecker da Auditoria integral, que testa as URLs do sitemap: aqui cada página dos dois domínios
+# é aberta e todos os links dela (internos e externos) são testados. Só relata (não bloqueia): sites externos oscilam.
+name: Links nas páginas (lychee)
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: URLs dos sitemaps publicados
+        id: urls
+        run: |
+          for s in https://linvuu.com.br/sitemap.xml https://linvuu.com/sitemap.xml; do curl -sfL "$s"; done \
+            | grep -o '<loc>[^<]*</loc>' | sed 's#</\?loc>##g' | sort -u > urls.txt
+          echo "Páginas: $(wc -l < urls.txt)" >> "$GITHUB_STEP_SUMMARY"
+          echo "lista=$(tr '\n' ' ' < urls.txt)" >> "$GITHUB_OUTPUT"
+      - name: Testar os links de cada página
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --max-concurrency 4 --max-retries 2 --timeout 20
+            --accept '200..=299,403,429'
+            --exclude 'linkedin\.com' --exclude 'instagram\.com' --exclude 'tiktok\.com' --exclude 'facebook\.com'
+            ${{ steps.urls.outputs.lista }}
+          fail: false
+          jobSummary: true
