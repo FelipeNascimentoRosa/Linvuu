@@ -206,6 +206,20 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/ru/plural-possessivos-e-adjetivos-nos-6-casos` | sim | — | — |
 | `/gramatica/ru/verbos-de-movimento-e-prefixos` | sim | — | — |
 | `/gramatica/ru/verbos-no-presente` | sim | — | — |
+| `/guia-de-bolso` | sim | — | — |
+| `/guia-de-bolso/ingles` | sim | — | — |
+| `/guia-de-bolso/ingles/aeroporto` | sim | — | — |
+| `/guia-de-bolso/ingles/cafeteria` | sim | — | — |
+| `/guia-de-bolso/ingles/compras` | sim | — | — |
+| `/guia-de-bolso/ingles/emergencia` | sim | — | — |
+| `/guia-de-bolso/ingles/farmacia` | sim | — | — |
+| `/guia-de-bolso/ingles/hotel` | sim | — | — |
+| `/guia-de-bolso/ingles/imigracao` | sim | — | — |
+| `/guia-de-bolso/ingles/medico` | sim | — | — |
+| `/guia-de-bolso/ingles/pedir-informacao` | sim | — | — |
+| `/guia-de-bolso/ingles/restaurante` | sim | — | — |
+| `/guia-de-bolso/ingles/supermercado` | sim | — | — |
+| `/guia-de-bolso/ingles/transporte` | sim | — | — |
 | `/livros` | sim | sim | en ↔ pt-BR |
 | `/livros/br` | — | sim | — |
 | `/livros/br/capitulo/1` | — | sim | — |
