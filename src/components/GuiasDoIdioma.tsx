@@ -5,6 +5,11 @@ import { caminhoGuia, TEXTOS_GUIA, tituloCurto, type ItemIndiceGuia } from '../l
 import { caminhoFrases } from '../lib/gramaticaBaralho';
 import { TEXTOS_FRASES as X } from '../lib/frases/textosFrases';
 
+/** Termos da busca (já sem acento e em minúsculas) que os livros escrevem de outro jeito: [o que a pessoa digita, como o livro diz]. */
+const SINONIMOS: [string, string][] = [
+  ['falsos cognatos', 'falsos amigos'], ['falso cognato', 'falsos amigos'], ['cognatos', 'falsos amigos'], ['false friends', 'falsos amigos'],
+];
+
 /** Lista os guias de gramática (um por capítulo dos livros) de um idioma. Português no .com.br, inglês (curso `br`) no .com; onde não há, não mostra nada. */
 export function GuiasDoIdioma({ idioma, nome }: { idioma: string; nome: string }) {
   const [lista, setLista] = useState<ItemIndiceGuia[]>([]);
@@ -25,7 +30,9 @@ export function GuiasDoIdioma({ idioma, nome }: { idioma: string; nome: string }
   // Busca sem acento nem caixa, no título e na descrição (referencia-nextjs/hub-client.tsx).
   const sem = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const termo = sem(q.trim());
-  const filtrada = termo ? lista.filter((x) => sem(`${x.titulo} ${x.descricao}`).includes(termo)) : lista;
+  // Sinônimos (04/12/2026): quem busca «falsos cognatos» procura o guia que os livros chamam de «falsos amigos».
+  const termos = [termo, ...SINONIMOS.filter(([de]) => termo.includes(de)).map(([de, para]) => termo.replace(de, para))];
+  const filtrada = termo ? lista.filter((x) => { const alvo = sem(`${x.titulo} ${x.descricao}`); return termos.some((t) => alvo.includes(t)); }) : lista;
   return (
     <nav className="gram-duvidas" aria-labelledby="gram-guias-t">
       <h2 id="gram-guias-t" className="pagina-h2">{T.guiasT}</h2>
