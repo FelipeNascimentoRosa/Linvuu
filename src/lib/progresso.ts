@@ -1,15 +1,14 @@
 import { analytics } from './analytics';
 import { registrarSessaoSemana } from './metaSemanal';
+import { trocarUsuarioProgresso, usuarioDoProgresso } from './usuarioProgresso';
 // Progresso local por usuário. A sincronização dos dias com o servidor fica em progressoConta.ts.
+// O usuário dono do progresso mora em usuarioProgresso.ts (sem ciclo com metaSemanal.ts); reexportado para quem já importa daqui.
+export { usuarioDoProgresso };
 const CHAVE = 'linvuu:progresso:v1';
-let usuarioAtual: string | null = null;
-export const usuarioDoProgresso = () => usuarioAtual;
-const chaveLocal = (base: string) => usuarioAtual ? `${base}:uid:${usuarioAtual}` : base;
+const chaveLocal = (base: string) => { const u = usuarioDoProgresso(); return u ? `${base}:uid:${u}` : base; };
 /** O progresso antigo/visitante nunca é atribuído automaticamente a uma conta. */
 export function definirUsuarioProgresso(uid: string | null) {
-  if (usuarioAtual === uid) return;
-  usuarioAtual = uid;
-  window.dispatchEvent(new Event('linvuu:dias'));
+  if (trocarUsuarioProgresso(uid)) window.dispatchEvent(new Event('linvuu:dias'));
 }
 
 export interface ProgressoSessao { bloco: number; completa: boolean; em: string }
@@ -40,7 +39,7 @@ export const marcarDia = (idioma: string, dia: number, feito: boolean, registrar
     localStorage.setItem(chaveLocal(CHAVE_DIAS), JSON.stringify([...s]));
     if(feito&&!jaFeito&&registrar)void analytics.capture('lesson_completed',{study_language:idioma,lesson:dia});
     if(feito&&!jaFeito)registrarSessaoSemana(idioma,dia);
-    if (registrar && usuarioAtual) registrarPendenciaDia(idioma, dia, feito);
+    if (registrar && usuarioDoProgresso()) registrarPendenciaDia(idioma, dia, feito);
     window.dispatchEvent(new Event('linvuu:dias'));
   } catch { /* navegador sem armazenamento */ }
 };
@@ -58,7 +57,7 @@ export const ultimoCursoEstudado = (): string | undefined => {
 const CHAVE_PENDENCIAS = 'linvuu:progresso-pendente:v1';
 export interface PendenciaDia { feito: boolean; versao: string }
 export function pendenciasDias(): Record<string, PendenciaDia> {
-  if (!usuarioAtual) return {};
+  if (!usuarioDoProgresso()) return {};
   try {
     const dados = JSON.parse(localStorage.getItem(chaveLocal(CHAVE_PENDENCIAS)) ?? '{}');
     if (!dados || typeof dados !== 'object' || Array.isArray(dados)) return {};
@@ -66,7 +65,7 @@ export function pendenciasDias(): Record<string, PendenciaDia> {
   } catch { return {}; }
 }
 export function registrarPendenciaDia(idioma: string, dia: number, feito: boolean) {
-  if (!usuarioAtual) return;
+  if (!usuarioDoProgresso()) return;
   try {
     const dados = pendenciasDias();
     dados[`${idioma}:${dia}`] = { feito, versao: `${Date.now()}:${Math.random()}` };
