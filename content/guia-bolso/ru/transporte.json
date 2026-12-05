@@ -1,0 +1,161 @@
+{
+ "idioma": "ru",
+ "slug": "transporte",
+ "ordem": 8,
+ "nome": "Táxi, metrô e ônibus",
+ "titulo": "Russo no transporte: táxi, metrô e ônibus",
+ "h1": "Russo no transporte: táxi, aplicativo, metrô e ônibus",
+ "descricao": "Frases prontas em russo para pegar táxi ou carro de aplicativo, comprar passagem e se orientar no metrô e no ônibus, com tradução e áudio. Grátis.",
+ "intro": "Para se deslocar você vai dizer o endereço, perguntar o preço e confirmar se está no trem ou no ônibus certo. Estas frases servem para o táxi, o carro de aplicativo e o transporte público.",
+ "blocos": [
+  {
+   "titulo": "Táxi e aplicativo",
+   "frases": [
+    [
+     "Отвезите меня по этому адресу, пожалуйста.",
+     "Poderia me levar a este endereço?"
+    ],
+    [
+     "Сколько стоит до аэропорта?",
+     "Quanto custa até o aeroporto?"
+    ],
+    [
+     "Остановите здесь, пожалуйста.",
+     "Poderia parar aqui, por favor?"
+    ],
+    [
+     "Вы мой водитель? Заказ на имя Ана.",
+     "Você é o motorista da Ana?"
+    ],
+    [
+     "Откройте, пожалуйста, багажник.",
+     "Poderia abrir o porta-malas?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Metrô e trem",
+   "frases": [
+    [
+     "Где можно купить билет?",
+     "Onde compro a passagem?"
+    ],
+    [
+     "Билет в одну сторону, пожалуйста.",
+     "Uma passagem só de ida, por favor."
+    ],
+    [
+     "Билет туда и обратно, пожалуйста.",
+     "Uma passagem de ida e volta, por favor."
+    ],
+    [
+     "Какая линия идёт в центр?",
+     "Qual linha vai para o centro?"
+    ],
+    [
+     "Мне нужно делать пересадку?",
+     "Preciso trocar de trem?"
+    ],
+    [
+     "Это правильная платформа до Сергиева Посада?",
+     "Esta é a plataforma certa para Sergiev Posad?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Ônibus",
+   "frases": [
+    [
+     "Этот автобус идёт до музея?",
+     "Este ônibus vai para o museu?"
+    ],
+    [
+     "Сколько остановок?",
+     "São quantas paradas?"
+    ],
+    [
+     "Скажите, пожалуйста, когда мне выходить?",
+     "Poderia me avisar quando descer?"
+    ],
+    [
+     "Можно оплатить картой?",
+     "Posso pagar com cartão?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Você",
+   "alvo": "Извините, этот автобус идёт до музея?",
+   "pt": "Com licença, este ônibus vai para o museu?"
+  },
+  {
+   "quem": "Motorista",
+   "alvo": "Да, идёт.",
+   "pt": "Vai, sim."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Сколько остановок?",
+   "pt": "São quantas paradas?"
+  },
+  {
+   "quem": "Motorista",
+   "alvo": "Примерно шесть. Это остановка после парка.",
+   "pt": "Umas seis. É a parada depois do parque."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Скажите, пожалуйста, когда мне выходить?",
+   "pt": "Poderia me avisar quando descer?"
+  },
+  {
+   "quem": "Motorista",
+   "alvo": "Конечно, без проблем.",
+   "pt": "Claro, sem problema."
+  }
+ ],
+ "palavras": [
+  [
+   "билет",
+   "a passagem, o bilhete"
+  ],
+  [
+   "в одну сторону",
+   "só de ida"
+  ],
+  [
+   "туда и обратно",
+   "ida e volta"
+  ],
+  [
+   "остановка",
+   "a parada"
+  ],
+  [
+   "платформа",
+   "a plataforma"
+  ],
+  [
+   "линия",
+   "a linha"
+  ],
+  [
+   "выходить",
+   "descer"
+  ],
+  [
+   "садиться",
+   "subir, embarcar"
+  ],
+  [
+   "пересадка",
+   "a baldeação"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Вы выходите?» no ônibus lotado",
+  "texto": "No metrô ou no ônibus cheio, para pedir passagem até a porta, pergunte вы выходите? (o senhor vai descer?). É o jeito educado de abrir caminho. E «descer» do transporte é выходить, literalmente «sair»."
+ }
+}

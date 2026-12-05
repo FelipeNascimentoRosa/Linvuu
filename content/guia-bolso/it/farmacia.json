@@ -1,0 +1,165 @@
+{
+ "idioma": "it",
+ "slug": "farmacia",
+ "ordem": 6,
+ "nome": "Farmácia",
+ "titulo": "Italiano na farmácia: sintomas e remédios",
+ "h1": "Italiano na farmácia: como explicar o sintoma e pedir o remédio",
+ "descricao": "Frases prontas em italiano para explicar sintomas na farmácia, pedir um remédio e entender a dose, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Na farmácia você precisa dizer o que sente e entender como tomar o remédio. Estas frases ajudam a descrever o sintoma com clareza e a confirmar a dose. Em caso grave, procure um médico.",
+ "blocos": [
+  {
+   "titulo": "Dizendo o que você sente",
+   "frases": [
+    [
+     "Ho mal di testa.",
+     "Estou com dor de cabeça."
+    ],
+    [
+     "Ho mal di gola.",
+     "Estou com dor de garganta."
+    ],
+    [
+     "Ho la febbre.",
+     "Estou com febre."
+    ],
+    [
+     "Ho la tosse.",
+     "Estou com tosse."
+    ],
+    [
+     "Ho mal di pancia.",
+     "Estou com dor de barriga."
+    ],
+    [
+     "Ho la nausea.",
+     "Estou enjoado."
+    ],
+    [
+     "Ho un'allergia.",
+     "Estou com alergia."
+    ]
+   ]
+  },
+  {
+   "titulo": "Pedindo o remédio",
+   "frases": [
+    [
+     "Ha qualcosa per il mal di testa?",
+     "Você tem algo para dor de cabeça?"
+    ],
+    [
+     "Ci vuole la ricetta per questo?",
+     "Preciso de receita para isto?"
+    ],
+    [
+     "È sicuro per i bambini?",
+     "Isto é seguro para crianças?"
+    ],
+    [
+     "Cerco una crema solare.",
+     "Estou procurando protetor solar."
+    ],
+    [
+     "Dove trovo i cerotti?",
+     "Onde encontro curativos?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Entendendo a dose",
+   "frases": [
+    [
+     "Ogni quanto devo prenderlo?",
+     "De quanto em quanto tempo devo tomar?"
+    ],
+    [
+     "Prenda una compressa ogni otto ore.",
+     "Tome um comprimido a cada oito horas."
+    ],
+    [
+     "Devo prenderlo a stomaco pieno?",
+     "Devo tomar junto com comida?"
+    ],
+    [
+     "Fa venire sonno?",
+     "Isto dá sono?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Buongiorno, come posso aiutarla?",
+   "pt": "Oi, como posso ajudar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ho mal di gola e un po' di febbre.",
+   "pt": "Estou com dor de garganta e um pouco de febre."
+  },
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Da quanto tempo?",
+   "pt": "Há quanto tempo você está assim?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Da ieri. Ci vuole la ricetta?",
+   "pt": "Desde ontem. Preciso de receita?"
+  },
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Per queste pastiglie no. Ne prenda una ogni tre ore.",
+   "pt": "Não para estas pastilhas. Tome uma a cada três horas."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Grazie. Devo prenderle a stomaco pieno?",
+   "pt": "Obrigado. Devo tomar junto com comida?"
+  }
+ ],
+ "palavras": [
+  [
+   "la ricetta",
+   "a receita médica"
+  ],
+  [
+   "il farmacista",
+   "o farmacêutico"
+  ],
+  [
+   "la compressa",
+   "o comprimido"
+  ],
+  [
+   "l'antidolorifico",
+   "o analgésico"
+  ],
+  [
+   "la dose",
+   "a dose"
+  ],
+  [
+   "gli effetti collaterali",
+   "os efeitos colaterais"
+  ],
+  [
+   "il cerotto",
+   "o curativo adesivo"
+  ],
+  [
+   "la crema solare",
+   "o protetor solar"
+  ],
+  [
+   "lo sciroppo",
+   "o xarope"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Ho mal di…» e o falso amigo «raffreddato»",
+  "texto": "Em italiano a dor se diz ho mal di: mal di testa, mal di gola, mal di pancia. Resfriado é raffreddore (sono raffreddato). E «constipato» em italiano é intestino preso, como no inglês; não use para resfriado."
+ }
+}

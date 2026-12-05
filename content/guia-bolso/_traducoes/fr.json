@@ -1,0 +1,528 @@
+{
+ "idioma": "fr",
+ "nome": "francês",
+ "Nome": "Francês",
+ "situacoes": {
+  "aeroporto": {
+   "frases": [
+    ["Je voudrais enregistrer pour mon vol pour Paris.", "Eu gostaria de fazer o check-in do meu voo para Paris."],
+    "Voici mon passeport.",
+    "J'ai une valise à enregistrer.",
+    "Je peux prendre ceci en bagage cabine ?",
+    "Je pourrais avoir une place côté hublot, s'il vous plaît ?",
+    "Je pourrais avoir une place côté couloir, s'il vous plaît ?",
+    "Le vol est à l'heure ?",
+    "Je dois enlever mes chaussures ?",
+    "Je dois sortir mon ordinateur du sac ?",
+    "J'ai seulement des liquides de moins de cent millilitres.",
+    "Je peux passer maintenant ?",
+    "Le vol part de quelle porte ?",
+    "À quelle heure commence l'embarquement ?",
+    "C'est bien la file du groupe trois ?",
+    "Mon vol est retardé. Qu'est-ce que je dois faire ?",
+    "J'ai raté ma correspondance.",
+    "Où est la récupération des bagages ?",
+    "Ma valise n'est pas arrivée.",
+    "Où est-ce que je peux prendre un taxi ?"
+   ],
+   "dialogo": [
+    "Bonjour. Vous partez où aujourd'hui ?",
+    ["À Paris. Voici mon passeport.", "Para Paris. Aqui está o meu passaporte."],
+    "Merci. Vous avez des bagages à enregistrer ?",
+    "Oui, un seul. Je pourrais avoir une place côté hublot, s'il vous plaît ?",
+    "Bien sûr. Voici votre carte d'embarquement. L'embarquement commence à neuf heures quarante, porte douze.",
+    "Merci beaucoup."
+   ],
+   "palavras": [
+    ["la carte d'embarquement", "o cartão de embarque"],
+    ["la porte", "o portão"],
+    ["le bagage cabine", "a bagagem de mão"],
+    ["le bagage en soute", "a mala despachada"],
+    ["retardé", "atrasado"],
+    ["annulé", "cancelado"],
+    ["la correspondance", "a conexão"],
+    ["la récupération des bagages", "a esteira de bagagens"],
+    ["les départs", "as partidas"],
+    ["les arrivées", "as chegadas"]
+   ],
+   "armadilha": {
+    "titulo": "«Rater» o voo, não «perdre»",
+    "texto": "Para o voo, o trem ou a conexão que partiram sem você, o francês usa rater ou manquer: j'ai raté mon vol. Perdre é perder algo que some (j'ai perdu mon passeport). E a «conexão» de voo é la correspondance, não connexion, que é a conexão de internet."
+   }
+  },
+  "imigracao": {
+   "frases": [
+    "Quel est le motif de votre séjour ?",
+    "Vous restez combien de temps ?",
+    "Où est-ce que vous logez ?",
+    "C'est votre première visite ?",
+    "Vous voyagez seul ?",
+    "Vous avez un billet de retour ?",
+    "Vous avez quelque chose à déclarer ?",
+    "Je suis en vacances.",
+    "Je suis ici pour le travail.",
+    "Je rends visite à ma famille.",
+    "Je reste dix jours.",
+    "Je loge dans un hôtel au centre-ville.",
+    "Voici ma réservation d'hôtel.",
+    "Oui, voici mon billet de retour.",
+    "Non, je n'ai rien à déclarer.",
+    "Pardon, vous pouvez répéter, s'il vous plaît ?",
+    "Vous pouvez parler plus lentement, s'il vous plaît ?",
+    ["Je ne parle pas très bien français.", "Eu não falo francês muito bem."]
+   ],
+   "dialogo": [
+    "Bonjour. Votre passeport, s'il vous plaît.",
+    "Voilà.",
+    "Quel est le motif de votre séjour ?",
+    "Je suis en vacances.",
+    "Vous restez combien de temps ?",
+    "Deux semaines. Je loge dans un hôtel au centre-ville.",
+    "Bon séjour."
+   ],
+   "palavras": [
+    ["le passeport", "o passaporte"],
+    ["le visa", "o visto"],
+    ["le motif", "o motivo"],
+    ["le séjour", "a estadia"],
+    ["le billet de retour", "a passagem de volta"],
+    ["la douane", "a alfândega"],
+    ["déclarer", "declarar"],
+    ["les vacances", "as férias"],
+    ["loger", "hospedar-se"]
+   ],
+   "armadilha": {
+    "titulo": "«Vacances» é sempre plural",
+    "texto": "Como no português, férias em francês é plural: les vacances, je suis en vacances. No singular, une vacance quase não se usa e soa estranho. E séjour é a estadia, não a sala (que também pode ser le séjour, mas no contexto de viagem é a permanência)."
+   }
+  },
+  "hotel": {
+   "frases": [
+    "Bonjour, j'ai une réservation au nom de Silva.",
+    "Je voudrais faire le check-in, s'il vous plaît.",
+    "À quelle heure faut-il libérer la chambre ?",
+    "Le petit-déjeuner est compris ?",
+    "Quel est le mot de passe du wifi ?",
+    "Je peux laisser mes bagages ici ?",
+    "Je pourrais avoir une serviette en plus, s'il vous plaît ?",
+    "Vous pouvez m'appeler un taxi ?",
+    "Il y a une pharmacie près d'ici ?",
+    "Je peux libérer la chambre plus tard ?",
+    "La climatisation ne marche pas.",
+    "Il n'y a pas d'eau chaude.",
+    "Je me suis enfermé dehors.",
+    "Ma carte de chambre ne marche pas.",
+    "La chambre est trop bruyante. Je peux changer de chambre ?",
+    "Je voudrais régler la note et partir.",
+    "Je peux payer par carte ?",
+    "Je pourrais avoir un reçu, s'il vous plaît ?"
+   ],
+   "dialogo": [
+    "Bonsoir. Je peux vous aider ?",
+    "Bonjour, j'ai une réservation au nom de Silva.",
+    "Oui, trois nuits. Je peux voir votre passeport ?",
+    "Voilà. Le petit-déjeuner est compris ?",
+    "Oui, de sept heures à dix heures. Votre chambre est au quatrième étage.",
+    "Parfait. Quel est le mot de passe du wifi ?"
+   ],
+   "palavras": [
+    ["la réservation", "a reserva"],
+    ["la réception", "a recepção"],
+    ["la carte de chambre", "o cartão do quarto"],
+    ["l'étage", "o andar"],
+    ["la serviette", "a toalha"],
+    ["les bagages", "a bagagem"],
+    ["le reçu, la facture", "o recibo, a nota"],
+    ["l'ascenseur", "o elevador"],
+    ["la note", "a conta do hotel"]
+   ],
+   "armadilha": {
+    "titulo": "«Serviette» é toalha, e «chambre» é quarto",
+    "texto": "No hotel, la serviette é a toalha (também o guardanapo); uma pasta de documentos se diz porte-documents. O quarto é la chambre, e la salle de bain é o banheiro. Na hora de sair, régler la note é pagar a conta do hotel."
+   }
+  },
+  "restaurante": {
+   "frases": [
+    "Une table pour deux, s'il vous plaît.",
+    "Vous avez réservé ?",
+    "Nous avons une réservation pour vingt heures.",
+    "On peut s'installer en terrasse ?",
+    "Je pourrais avoir la carte, s'il vous plaît ?",
+    "Qu'est-ce que vous me conseillez ?",
+    "Je vais prendre le poulet, s'il vous plaît.",
+    "Je pourrais avoir une carafe d'eau ?",
+    ["À point, s'il vous plaît.", "Ao ponto, por favor."],
+    "C'est servi avec des frites ?",
+    "Je suis allergique aux cacahuètes.",
+    "Est-ce qu'il y a des fruits à coque dedans ?",
+    "Je suis végétarien.",
+    "Je peux l'avoir sans oignons ?",
+    "L'addition, s'il vous plaît.",
+    "On peut payer séparément ?",
+    "Le service est compris ?",
+    "Je peux payer par carte ?"
+   ],
+   "dialogo": [
+    "Bonjour, vous avez choisi ?",
+    "Oui. Qu'est-ce que vous nous conseillez ?",
+    "Le saumon grillé est très apprécié.",
+    "Je vais prendre le saumon, s'il vous plaît. Je suis allergique aux cacahuètes.",
+    "Pas de problème, il n'y a pas de cacahuètes. Et comme boisson ?",
+    "Juste de l'eau, s'il vous plaît."
+   ],
+   "palavras": [
+    ["la carte", "o cardápio"],
+    ["le serveur", "o garçom"],
+    ["l'entrée", "a entrada"],
+    ["le plat", "o prato principal"],
+    ["le dessert", "a sobremesa"],
+    ["l'addition", "a conta"],
+    ["le pourboire", "a gorjeta"],
+    ["à emporter", "para viagem"],
+    ["la carafe d'eau", "a jarra de água da torneira (grátis)"]
+   ],
+   "armadilha": {
+    "titulo": "«Menu» é o combo; o cardápio é «la carte»",
+    "texto": "Na França, le menu é a fórmula de preço fixo (entrada, prato e sobremesa); o cardápio inteiro é la carte. E l'entrée é a entrada, não o prato principal (como no inglês americano). Peça une carafe d'eau: a água da torneira é servida de graça."
+   }
+  },
+  "cafeteria": {
+   "frases": [
+    ["Je voudrais un café crème moyen, s'il vous plaît.", "Eu queria um café com leite médio, por favor."],
+    ["Un petit café noir, s'il vous plaît.", "Um café preto pequeno, por favor."],
+    "Je peux l'avoir avec du lait d'avoine ?",
+    "Un déca, s'il vous plaît.",
+    "Sans sucre, merci.",
+    "Je vais prendre aussi un croissant.",
+    "Quelle taille ?",
+    "Sur place ou à emporter ?",
+    "Vous pouvez me donner un prénom pour la commande ?",
+    "Et avec ceci ?",
+    "Sur place, s'il vous plaît.",
+    "À emporter, s'il vous plaît.",
+    "Ce sera tout, merci.",
+    "Vous avez le wifi ?"
+   ],
+   "dialogo": [
+    "Bonjour ! Qu'est-ce que je vous sers ?",
+    ["Un café crème moyen avec du lait d'avoine, s'il vous plaît.", "Um café com leite médio, com leite de aveia, por favor."],
+    "Bien sûr. Sur place ou à emporter ?",
+    "À emporter, s'il vous plaît.",
+    "Vous pouvez me donner un prénom pour la commande ?",
+    "Ana. Ce sera tout, merci."
+   ],
+   "palavras": [
+    ["petit / moyen / grand", "pequeno / médio / grande"],
+    ["un déca", "um descafeinado"],
+    ["le lait d'avoine", "o leite de aveia"],
+    ["le lait entier", "o leite integral"],
+    ["le café glacé", "o café gelado"],
+    ["à emporter", "para viagem"],
+    ["sur place", "para consumir aqui"],
+    ["la viennoiserie", "croissant, pão de chocolate e afins"]
+   ],
+   "armadilha": {
+    "titulo": "«Un café» é um expresso",
+    "texto": "Pedir un café na França traz um expresso pequeno. Com leite, peça un café crème (ou un crème); um expresso com um pouco de leite é une noisette. E na hora de pedir, «je voudrais…» é o jeito educado; «je veux» soa como ordem."
+   }
+  },
+  "farmacia": {
+   "frases": [
+    "J'ai mal à la tête.",
+    "J'ai mal à la gorge.",
+    "J'ai de la fièvre.",
+    "Je tousse.",
+    "J'ai mal au ventre.",
+    "J'ai la nausée.",
+    "J'ai une allergie.",
+    "Vous avez quelque chose contre le mal de tête ?",
+    "Il faut une ordonnance pour ça ?",
+    "C'est sans danger pour les enfants ?",
+    "Je cherche de la crème solaire.",
+    "Où sont les pansements ?",
+    "Je dois le prendre tous les combien ?",
+    "Prenez un comprimé toutes les huit heures.",
+    "Je dois le prendre pendant les repas ?",
+    "Ça fait dormir ?"
+   ],
+   "dialogo": [
+    "Bonjour, je peux vous aider ?",
+    "J'ai mal à la gorge et un peu de fièvre.",
+    "Depuis quand ?",
+    "Depuis hier. Il faut une ordonnance ?",
+    "Pas pour ces pastilles. Prenez-en une toutes les trois heures.",
+    "Merci. Je dois les prendre pendant les repas ?"
+   ],
+   "palavras": [
+    ["l'ordonnance", "a receita médica"],
+    ["le pharmacien", "o farmacêutico"],
+    ["le comprimé", "o comprimido"],
+    ["l'antidouleur", "o analgésico"],
+    ["la dose", "a dose"],
+    ["les effets secondaires", "os efeitos colaterais"],
+    ["le pansement", "o curativo"],
+    ["la crème solaire", "o protetor solar"],
+    ["le sirop", "o xarope"]
+   ],
+   "armadilha": {
+    "titulo": "«Avoir mal à…» para dizer onde dói",
+    "texto": "Em francês a dor se diz com avoir mal à: j'ai mal à la tête, j'ai mal au dos, j'ai mal aux dents. E receita médica é une ordonnance; une recette é receita de cozinha. Na França, a farmácia é a da cruz verde acesa."
+   }
+  },
+  "medico": {
+   "intro": "Numa consulta você precisa dizer onde dói, desde quando e como é a dor, e entender as orientações. Leve também o número do seu seguro de viagem. Em emergência na França, ligue 112 (ou 15 para o SAMU).",
+   "frases": [
+    "Je voudrais prendre rendez-vous.",
+    "J'ai besoin de voir un médecin.",
+    "J'ai une assurance voyage.",
+    "Voici ma carte d'assurance.",
+    "Il faut attendre combien de temps ?",
+    "J'ai mal ici.",
+    "J'ai cette douleur depuis lundi.",
+    "C'est une douleur aiguë.",
+    "La douleur va et vient.",
+    "J'ai des vertiges.",
+    "J'ai du mal à respirer.",
+    "Je suis allergique à la pénicilline.",
+    "Je prends un traitement pour la tension.",
+    "Qu'est-ce que j'ai ?",
+    "C'est grave ?",
+    "Je dois faire des examens ?",
+    "Vous pouvez me l'écrire ?"
+   ],
+   "dialogo": [
+    "Qu'est-ce qui vous amène ?",
+    "J'ai mal au ventre. J'ai mal ici.",
+    "Depuis quand ?",
+    "Depuis hier soir. La douleur va et vient.",
+    "Vous êtes allergique à un médicament ?",
+    "Oui, à la pénicilline."
+   ],
+   "palavras": [
+    ["le rendez-vous", "a consulta marcada"],
+    ["l'assurance", "o seguro"],
+    ["les urgences", "o pronto-socorro"],
+    ["les symptômes", "os sintomas"],
+    ["la douleur", "a dor"],
+    ["la tension", "a pressão arterial"],
+    ["l'examen, l'analyse", "o exame"],
+    ["le vertige", "a tontura"],
+    ["avoir mal", "sentir dor"]
+   ],
+   "armadilha": {
+    "titulo": "«Rendez-vous» é consulta marcada",
+    "texto": "No médico, prendre rendez-vous é marcar consulta, sem nenhum sentido romântico. E a «consulta» em si é la consultation. Para pressão arterial, o francês diz la tension; j'ai de la tension significa «tenho pressão alta»."
+   }
+  },
+  "transporte": {
+   "frases": [
+    "Vous pouvez m'emmener à cette adresse ?",
+    "Combien ça coûte jusqu'à l'aéroport ?",
+    "Vous pouvez vous arrêter ici, s'il vous plaît ?",
+    "Vous êtes mon chauffeur ? C'est au nom d'Ana.",
+    "Vous pouvez ouvrir le coffre ?",
+    "Où est-ce que je peux acheter un ticket ?",
+    "Un aller simple, s'il vous plaît.",
+    "Un aller-retour, s'il vous plaît.",
+    "Quelle ligne va au centre-ville ?",
+    "Je dois changer de train ?",
+    ["C'est bien le quai pour Versailles ?", "Esta é a plataforma certa para Versalhes?"],
+    "Ce bus va au musée ?",
+    "C'est à combien d'arrêts ?",
+    "Vous pouvez me dire quand descendre ?",
+    "Je peux payer par carte ?"
+   ],
+   "dialogo": [
+    "Excusez-moi, ce bus va au musée ?",
+    "Oui.",
+    "C'est à combien d'arrêts ?",
+    "Six environ. C'est l'arrêt après le parc.",
+    "Vous pouvez me dire quand descendre ?",
+    "Bien sûr, pas de problème."
+   ],
+   "palavras": [
+    ["le ticket, le billet", "a passagem, o bilhete"],
+    ["l'aller simple", "só de ida"],
+    ["l'aller-retour", "ida e volta"],
+    ["l'arrêt", "a parada"],
+    ["le quai", "a plataforma"],
+    ["la ligne", "a linha"],
+    ["descendre", "descer"],
+    ["monter", "subir, embarcar"],
+    ["la correspondance", "a baldeação"]
+   ],
+   "armadilha": {
+    "titulo": "«Quai» é a plataforma, e «composter» é validar",
+    "texto": "Na estação, le quai é a plataforma do trem, não o cais do porto. Em vários trens franceses ainda é preciso valider (antigamente composter) o bilhete antes de embarcar, sob pena de multa. No ônibus e no metrô, descer é descendre e subir é monter."
+   }
+  },
+  "pedir-informacao": {
+   "frases": [
+    "Excusez-moi, pour aller à la gare, s'il vous plaît ?",
+    "C'est loin d'ici ?",
+    "On peut y aller à pied ?",
+    "Il y a un supermarché près d'ici ?",
+    "Vous pouvez me montrer sur le plan ?",
+    "Je suis perdu.",
+    "Allez tout droit.",
+    "Tournez à gauche au coin de la rue.",
+    "Tournez à droite au feu.",
+    "C'est sur votre gauche.",
+    "C'est à côté de la banque.",
+    "C'est en face, de l'autre côté de la rue.",
+    "C'est à environ dix minutes à pied.",
+    "Donc je tourne à gauche et après je vais tout droit ?",
+    "Pardon, vous pouvez répéter ?",
+    "Merci beaucoup pour votre aide."
+   ],
+   "dialogo": [
+    "Excusez-moi, pour aller à la gare, s'il vous plaît ?",
+    "Allez tout droit et tournez à gauche au feu.",
+    "C'est loin d'ici ?",
+    "Non, c'est à environ cinq minutes à pied. C'est à côté de la banque.",
+    "Donc je tourne à gauche au feu. Merci beaucoup pour votre aide !"
+   ],
+   "palavras": [
+    ["à gauche", "à esquerda"],
+    ["à droite", "à direita"],
+    ["tout droit", "sempre em frente"],
+    ["le coin", "a esquina"],
+    ["le feu", "o semáforo"],
+    ["le pâté de maisons", "o quarteirão"],
+    ["le passage piéton", "a faixa de pedestres"],
+    ["à pied", "a pé"],
+    ["en face de", "em frente a"]
+   ],
+   "armadilha": {
+    "titulo": "«Tout droit» não é «à droite»",
+    "texto": "É a confusão mais comum: tout droit quer dizer sempre em frente, e à droite quer dizer à direita. Escute bem o «tout» antes. E o semáforo é le feu (le feu rouge, o sinal vermelho), a mesma palavra do fogo."
+   }
+  },
+  "compras": {
+   "frases": [
+    "Je regarde seulement, merci.",
+    "Vous l'avez en taille M ?",
+    "Vous l'avez en noir ?",
+    "Je peux l'essayer ?",
+    "Où sont les cabines d'essayage ?",
+    "C'est trop petit. Vous avez la taille au-dessus ?",
+    "Combien ça coûte ?",
+    "C'est en solde ?",
+    ["La TVA est comprise dans le prix ?", "O imposto (TVA) está incluído no preço?"],
+    "Je le prends.",
+    "Je peux payer par carte ?",
+    "Je pourrais avoir un sac, s'il vous plaît ?",
+    "Je voudrais rendre cet article.",
+    "Je peux l'échanger contre une autre taille ?",
+    "Voici le ticket de caisse.",
+    "Je peux être remboursé ?"
+   ],
+   "dialogo": [
+    "Bonjour ! Je peux vous aider ?",
+    "Oui. Vous avez cette veste en taille M ?",
+    "Je regarde. Voilà.",
+    "Je peux l'essayer ?",
+    "Bien sûr, les cabines sont là-bas.",
+    "Elle me va bien. Je la prends."
+   ],
+   "palavras": [
+    ["la taille", "o tamanho (de roupa)"],
+    ["la pointure", "o número (de sapato)"],
+    ["la cabine d'essayage", "o provador"],
+    ["les soldes", "a liquidação"],
+    ["le prix", "o preço"],
+    ["la TVA", "o imposto sobre o consumo"],
+    ["le ticket de caisse", "o comprovante"],
+    ["le remboursement", "o reembolso"],
+    ["échanger", "trocar"],
+    ["rendre", "devolver"]
+   ],
+   "armadilha": {
+    "titulo": "«Solde» é liquidação, e «la taille» só serve para roupa",
+    "texto": "En solde quer dizer em liquidação (as soldes têm datas fixas na França). Tamanho de roupa é la taille; de sapato é la pointure. E na França o imposto (TVA) já vem no preço da etiqueta."
+   }
+  },
+  "supermercado": {
+   "frases": [
+    "Excusez-moi, où est le lait ?",
+    "Le riz est dans quel rayon ?",
+    "Vous avez du pain sans gluten ?",
+    "C'est frais ?",
+    ["Je voudrais deux cents grammes de jambon, s'il vous plaît.", "Eu queria duzentos gramas de presunto, por favor."],
+    "En tranches, s'il vous plaît.",
+    "Ça ira comme ça, merci.",
+    "Vous voulez un sac ?",
+    "J'ai apporté mon sac.",
+    "Vous avez la carte de fidélité ?",
+    "Non, je ne l'ai pas.",
+    "Je peux payer avec mon téléphone ?",
+    "Je crois que ce prix n'est pas le bon."
+   ],
+   "dialogo": [
+    "Bonjour, vous avez trouvé tout ce que vous cherchiez ?",
+    "Oui, merci.",
+    "Vous avez la carte de fidélité ?",
+    "Non, je ne l'ai pas.",
+    "Vous voulez un sac ?",
+    "Non, j'ai apporté mon sac. Je peux payer avec mon téléphone ?"
+   ],
+   "palavras": [
+    ["le rayon", "o corredor, a seção"],
+    ["le chariot", "o carrinho"],
+    ["le panier", "a cesta"],
+    ["la caisse", "o caixa"],
+    ["la caisse automatique", "o caixa de autoatendimento"],
+    ["les fruits et légumes", "o hortifrúti"],
+    ["la charcuterie", "os frios"],
+    ["le ticket de caisse", "a nota, o recibo"],
+    ["en tranches", "fatiado"]
+   ],
+   "armadilha": {
+    "titulo": "«Rayon» é a seção, não o raio",
+    "texto": "No supermercado, le rayon é a seção ou o corredor das prateleiras (le rayon fruits et légumes). E na França a caixa quase sempre pergunta se você tem la carte de fidélité; responder Non, merci é o bastante."
+   }
+  },
+  "emergencia": {
+   "intro": "Em uma emergência as frases precisam ser curtas e claras. Na França e em toda a União Europeia o número é 112; saiba também o endereço de onde você está.",
+   "frases": [
+    "Au secours !",
+    "Appelez une ambulance, s'il vous plaît.",
+    "Appelez la police, s'il vous plaît.",
+    "Il y a un blessé.",
+    "Il y a un incendie.",
+    "J'ai besoin d'aide.",
+    "On m'a volé mon portefeuille.",
+    "J'ai perdu mon passeport.",
+    "Je voudrais porter plainte pour un vol.",
+    "Où est le commissariat le plus proche ?",
+    "Je dois contacter le consulat du Brésil.",
+    "Je suis à cette adresse.",
+    "Je m'appelle Ana et je suis brésilienne.",
+    ["Je ne parle pas très bien français. Vous parlez portugais ?", "Não falo francês muito bem. Você fala português?"],
+    "Il y a quelqu'un qui parle portugais ?"
+   ],
+   "dialogo": [
+    ["112, quelle est votre urgence ?", "112, qual é a sua emergência?"],
+    "Il y a un blessé. Envoyez une ambulance, s'il vous plaît.",
+    "Quelle est votre adresse ?",
+    ["Je suis au 25, rue de la République, devant la banque.", "Estou na rue de la République, número 25, na frente do banco."],
+    "Les secours arrivent. Restez en ligne."
+   ],
+   "palavras": [
+    ["l'urgence", "a emergência"],
+    ["l'ambulance", "a ambulância"],
+    ["le commissariat", "a delegacia"],
+    ["blessé", "ferido"],
+    ["volé", "roubado"],
+    ["le vol", "o roubo (e também o voo)"],
+    ["le consulat", "o consulado"],
+    ["porter plainte", "registrar queixa"],
+    ["l'incendie", "o incêndio"]
+   ],
+   "armadilha": {
+    "titulo": "«Vol» é roubo e também voo",
+    "texto": "Em francês le vol tem dois sentidos: o voo do avião e o roubo. O contexto resolve: on m'a volé mon portefeuille (roubaram minha carteira). Para registrar a ocorrência, diga je voudrais porter plainte."
+   }
+  }
+ }
+}

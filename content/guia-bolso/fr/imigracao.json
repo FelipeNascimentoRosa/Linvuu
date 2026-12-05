@@ -1,0 +1,178 @@
+{
+ "idioma": "fr",
+ "slug": "imigracao",
+ "ordem": 2,
+ "nome": "Imigração",
+ "titulo": "Francês na imigração: perguntas e respostas",
+ "h1": "Francês na imigração: o que o oficial pergunta e como responder",
+ "descricao": "As perguntas mais comuns do controle de passaportes em francês e respostas curtas e claras, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "No controle de passaportes as perguntas são curtas e diretas. Responda também de forma curta, com a verdade, e tenha à mão o endereço onde vai ficar e a passagem de volta.",
+ "blocos": [
+  {
+   "titulo": "O que o oficial pergunta",
+   "frases": [
+    [
+     "Quel est le motif de votre séjour ?",
+     "Qual é o motivo da sua viagem?"
+    ],
+    [
+     "Vous restez combien de temps ?",
+     "Quanto tempo você vai ficar?"
+    ],
+    [
+     "Où est-ce que vous logez ?",
+     "Onde você vai ficar hospedado?"
+    ],
+    [
+     "C'est votre première visite ?",
+     "É a sua primeira vez aqui?"
+    ],
+    [
+     "Vous voyagez seul ?",
+     "Você está viajando sozinho?"
+    ],
+    [
+     "Vous avez un billet de retour ?",
+     "Você tem passagem de volta?"
+    ],
+    [
+     "Vous avez quelque chose à déclarer ?",
+     "Você tem algo a declarar?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Respostas curtas",
+   "frases": [
+    [
+     "Je suis en vacances.",
+     "Estou aqui de férias."
+    ],
+    [
+     "Je suis ici pour le travail.",
+     "Estou aqui a trabalho."
+    ],
+    [
+     "Je rends visite à ma famille.",
+     "Estou visitando a minha família."
+    ],
+    [
+     "Je reste dix jours.",
+     "Vou ficar dez dias."
+    ],
+    [
+     "Je loge dans un hôtel au centre-ville.",
+     "Vou ficar num hotel no centro."
+    ],
+    [
+     "Voici ma réservation d'hôtel.",
+     "Aqui está a minha reserva do hotel."
+    ],
+    [
+     "Oui, voici mon billet de retour.",
+     "Sim, aqui está a minha passagem de volta."
+    ],
+    [
+     "Non, je n'ai rien à déclarer.",
+     "Não, não tenho nada a declarar."
+    ]
+   ]
+  },
+  {
+   "titulo": "Se você não entender",
+   "frases": [
+    [
+     "Pardon, vous pouvez répéter, s'il vous plaît ?",
+     "Desculpe, poderia repetir, por favor?"
+    ],
+    [
+     "Vous pouvez parler plus lentement, s'il vous plaît ?",
+     "Poderia falar mais devagar, por favor?"
+    ],
+    [
+     "Je ne parle pas très bien français.",
+     "Eu não falo francês muito bem."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Oficial",
+   "alvo": "Bonjour. Votre passeport, s'il vous plaît.",
+   "pt": "Boa tarde. Passaporte, por favor."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Voilà.",
+   "pt": "Aqui está."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Quel est le motif de votre séjour ?",
+   "pt": "Qual é o motivo da sua viagem?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Je suis en vacances.",
+   "pt": "Estou aqui de férias."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Vous restez combien de temps ?",
+   "pt": "Quanto tempo você vai ficar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Deux semaines. Je loge dans un hôtel au centre-ville.",
+   "pt": "Duas semanas. Vou ficar num hotel no centro."
+  },
+  {
+   "quem": "Oficial",
+   "alvo": "Bon séjour.",
+   "pt": "Aproveite a sua estadia."
+  }
+ ],
+ "palavras": [
+  [
+   "le passeport",
+   "o passaporte"
+  ],
+  [
+   "le visa",
+   "o visto"
+  ],
+  [
+   "le motif",
+   "o motivo"
+  ],
+  [
+   "le séjour",
+   "a estadia"
+  ],
+  [
+   "le billet de retour",
+   "a passagem de volta"
+  ],
+  [
+   "la douane",
+   "a alfândega"
+  ],
+  [
+   "déclarer",
+   "declarar"
+  ],
+  [
+   "les vacances",
+   "as férias"
+  ],
+  [
+   "loger",
+   "hospedar-se"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Vacances» é sempre plural",
+  "texto": "Como no português, férias em francês é plural: les vacances, je suis en vacances. No singular, une vacance quase não se usa e soa estranho. E séjour é a estadia, não a sala (que também pode ser le séjour, mas no contexto de viagem é a permanência)."
+ }
+}

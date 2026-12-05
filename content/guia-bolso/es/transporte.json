@@ -1,0 +1,161 @@
+{
+ "idioma": "es",
+ "slug": "transporte",
+ "ordem": 8,
+ "nome": "Táxi, metrô e ônibus",
+ "titulo": "Espanhol no transporte: táxi, metrô e ônibus",
+ "h1": "Espanhol no transporte: táxi, aplicativo, metrô e ônibus",
+ "descricao": "Frases prontas em espanhol para pegar táxi ou carro de aplicativo, comprar passagem e se orientar no metrô e no ônibus, com tradução e áudio. Grátis.",
+ "intro": "Para se deslocar você vai dizer o endereço, perguntar o preço e confirmar se está no trem ou no ônibus certo. Estas frases servem para o táxi, o carro de aplicativo e o transporte público.",
+ "blocos": [
+  {
+   "titulo": "Táxi e aplicativo",
+   "frases": [
+    [
+     "¿Me lleva a esta dirección?",
+     "Poderia me levar a este endereço?"
+    ],
+    [
+     "¿Cuánto cuesta hasta el aeropuerto?",
+     "Quanto custa até o aeroporto?"
+    ],
+    [
+     "¿Puede parar aquí, por favor?",
+     "Poderia parar aqui, por favor?"
+    ],
+    [
+     "¿Es usted mi conductor? Estoy a nombre de Ana.",
+     "Você é o motorista da Ana?"
+    ],
+    [
+     "¿Me abre el maletero?",
+     "Poderia abrir o porta-malas?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Metrô e trem",
+   "frases": [
+    [
+     "¿Dónde se compra el billete?",
+     "Onde compro a passagem?"
+    ],
+    [
+     "Un billete de ida, por favor.",
+     "Uma passagem só de ida, por favor."
+    ],
+    [
+     "Un billete de ida y vuelta, por favor.",
+     "Uma passagem de ida e volta, por favor."
+    ],
+    [
+     "¿Qué línea va al centro?",
+     "Qual linha vai para o centro?"
+    ],
+    [
+     "¿Tengo que hacer transbordo?",
+     "Preciso trocar de trem?"
+    ],
+    [
+     "¿Es este el andén para Atocha?",
+     "Esta é a plataforma certa para Atocha?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Ônibus",
+   "frases": [
+    [
+     "¿Este autobús va al museo?",
+     "Este ônibus vai para o museu?"
+    ],
+    [
+     "¿Cuántas paradas son?",
+     "São quantas paradas?"
+    ],
+    [
+     "¿Me avisa cuándo me tengo que bajar?",
+     "Poderia me avisar quando descer?"
+    ],
+    [
+     "¿Puedo pagar con tarjeta?",
+     "Posso pagar com cartão?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Você",
+   "alvo": "Perdone, ¿este autobús va al museo?",
+   "pt": "Com licença, este ônibus vai para o museu?"
+  },
+  {
+   "quem": "Motorista",
+   "alvo": "Sí, va.",
+   "pt": "Vai, sim."
+  },
+  {
+   "quem": "Você",
+   "alvo": "¿Cuántas paradas son?",
+   "pt": "São quantas paradas?"
+  },
+  {
+   "quem": "Motorista",
+   "alvo": "Unas seis. Es la parada después del parque.",
+   "pt": "Umas seis. É a parada depois do parque."
+  },
+  {
+   "quem": "Você",
+   "alvo": "¿Me avisa cuándo me tengo que bajar?",
+   "pt": "Poderia me avisar quando descer?"
+  },
+  {
+   "quem": "Motorista",
+   "alvo": "Claro, sin problema.",
+   "pt": "Claro, sem problema."
+  }
+ ],
+ "palavras": [
+  [
+   "el billete",
+   "a passagem, o bilhete"
+  ],
+  [
+   "de ida",
+   "só de ida"
+  ],
+  [
+   "de ida y vuelta",
+   "ida e volta"
+  ],
+  [
+   "la parada",
+   "a parada"
+  ],
+  [
+   "el andén",
+   "a plataforma"
+  ],
+  [
+   "la línea",
+   "a linha"
+  ],
+  [
+   "bajarse",
+   "descer"
+  ],
+  [
+   "subirse",
+   "subir, embarcar"
+  ],
+  [
+   "el transbordo",
+   "a baldeação"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Coger» na Espanha, «tomar» na América",
+  "texto": "Na Espanha, pegar o ônibus é coger el autobús, sem nenhum duplo sentido. Na maior parte da América Latina coger é vulgar, e o certo é tomar el autobús (ou el camión, no México). Na dúvida, tomar funciona nos dois lados."
+ }
+}

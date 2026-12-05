@@ -1,0 +1,178 @@
+{
+ "idioma": "fr",
+ "slug": "hotel",
+ "ordem": 3,
+ "nome": "Hotel",
+ "titulo": "Francês no hotel: frases para a recepção",
+ "h1": "Francês no hotel: check-in, pedidos e problemas no quarto",
+ "descricao": "Frases prontas em francês para fazer o check-in, pedir algo à recepção, resolver problemas no quarto e fazer o check-out, com tradução e áudio. Grátis.",
+ "intro": "Na recepção de um hotel você vai confirmar a reserva, perguntar horários e, às vezes, pedir ajuda com o quarto. Estas frases cobrem a estadia inteira, da chegada à saída.",
+ "blocos": [
+  {
+   "titulo": "Na chegada",
+   "frases": [
+    [
+     "Bonjour, j'ai une réservation au nom de Silva.",
+     "Olá, tenho uma reserva no nome de Silva."
+    ],
+    [
+     "Je voudrais faire le check-in, s'il vous plaît.",
+     "Eu gostaria de fazer o check-in, por favor."
+    ],
+    [
+     "À quelle heure faut-il libérer la chambre ?",
+     "A que horas é o check-out?"
+    ],
+    [
+     "Le petit-déjeuner est compris ?",
+     "O café da manhã está incluído?"
+    ],
+    [
+     "Quel est le mot de passe du wifi ?",
+     "Qual é a senha do Wi-Fi?"
+    ],
+    [
+     "Je peux laisser mes bagages ici ?",
+     "Posso deixar a minha bagagem aqui?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Pedidos",
+   "frases": [
+    [
+     "Je pourrais avoir une serviette en plus, s'il vous plaît ?",
+     "Poderia me dar uma toalha extra, por favor?"
+    ],
+    [
+     "Vous pouvez m'appeler un taxi ?",
+     "Poderia chamar um táxi para mim?"
+    ],
+    [
+     "Il y a une pharmacie près d'ici ?",
+     "Tem uma farmácia aqui perto?"
+    ],
+    [
+     "Je peux libérer la chambre plus tard ?",
+     "Posso fazer o check-out mais tarde?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Problemas no quarto",
+   "frases": [
+    [
+     "La climatisation ne marche pas.",
+     "O ar-condicionado não está funcionando."
+    ],
+    [
+     "Il n'y a pas d'eau chaude.",
+     "Não tem água quente."
+    ],
+    [
+     "Je me suis enfermé dehors.",
+     "Fiquei trancado fora do quarto."
+    ],
+    [
+     "Ma carte de chambre ne marche pas.",
+     "O meu cartão do quarto não funciona."
+    ],
+    [
+     "La chambre est trop bruyante. Je peux changer de chambre ?",
+     "O quarto é barulhento demais. Posso trocar de quarto?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Na saída",
+   "frases": [
+    [
+     "Je voudrais régler la note et partir.",
+     "Eu gostaria de fazer o check-out."
+    ],
+    [
+     "Je peux payer par carte ?",
+     "Posso pagar com cartão?"
+    ],
+    [
+     "Je pourrais avoir un reçu, s'il vous plaît ?",
+     "Poderia me dar um recibo, por favor?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Recepção",
+   "alvo": "Bonsoir. Je peux vous aider ?",
+   "pt": "Boa noite. Como posso ajudar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Bonjour, j'ai une réservation au nom de Silva.",
+   "pt": "Olá, tenho uma reserva no nome de Silva."
+  },
+  {
+   "quem": "Recepção",
+   "alvo": "Oui, trois nuits. Je peux voir votre passeport ?",
+   "pt": "Sim, três noites. Posso ver o seu passaporte?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Voilà. Le petit-déjeuner est compris ?",
+   "pt": "Aqui está. O café da manhã está incluído?"
+  },
+  {
+   "quem": "Recepção",
+   "alvo": "Oui, de sept heures à dix heures. Votre chambre est au quatrième étage.",
+   "pt": "Sim, das sete às dez. O seu quarto fica no quarto andar."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Parfait. Quel est le mot de passe du wifi ?",
+   "pt": "Ótimo. Qual é a senha do Wi-Fi?"
+  }
+ ],
+ "palavras": [
+  [
+   "la réservation",
+   "a reserva"
+  ],
+  [
+   "la réception",
+   "a recepção"
+  ],
+  [
+   "la carte de chambre",
+   "o cartão do quarto"
+  ],
+  [
+   "l'étage",
+   "o andar"
+  ],
+  [
+   "la serviette",
+   "a toalha"
+  ],
+  [
+   "les bagages",
+   "a bagagem"
+  ],
+  [
+   "le reçu, la facture",
+   "o recibo, a nota"
+  ],
+  [
+   "l'ascenseur",
+   "o elevador"
+  ],
+  [
+   "la note",
+   "a conta do hotel"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Serviette» é toalha, e «chambre» é quarto",
+  "texto": "No hotel, la serviette é a toalha (também o guardanapo); uma pasta de documentos se diz porte-documents. O quarto é la chambre, e la salle de bain é o banheiro. Na hora de sair, régler la note é pagar a conta do hotel."
+ }
+}

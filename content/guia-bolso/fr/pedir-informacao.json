@@ -1,0 +1,160 @@
+{
+ "idioma": "fr",
+ "slug": "pedir-informacao",
+ "ordem": 9,
+ "nome": "Pedir informação na rua",
+ "titulo": "Francês para pedir informação na rua",
+ "h1": "Francês para pedir informação: como chegar e entender a resposta",
+ "descricao": "Frases prontas em francês para pedir informação na rua, perguntar como chegar a um lugar e entender as direções, com tradução e áudio em cada frase. Grátis.",
+ "intro": "Pedir informação é fácil; o difícil é entender a resposta. Por isso esta página traz também as frases que você vai ouvir de volta: vire à esquerda, siga em frente, fica do lado do banco.",
+ "blocos": [
+  {
+   "titulo": "Perguntando",
+   "frases": [
+    [
+     "Excusez-moi, pour aller à la gare, s'il vous plaît ?",
+     "Com licença, como chego à estação?"
+    ],
+    [
+     "C'est loin d'ici ?",
+     "É longe daqui?"
+    ],
+    [
+     "On peut y aller à pied ?",
+     "Dá para ir a pé?"
+    ],
+    [
+     "Il y a un supermarché près d'ici ?",
+     "Tem um supermercado aqui perto?"
+    ],
+    [
+     "Vous pouvez me montrer sur le plan ?",
+     "Poderia me mostrar no mapa?"
+    ],
+    [
+     "Je suis perdu.",
+     "Estou perdido."
+    ]
+   ]
+  },
+  {
+   "titulo": "O que você vai ouvir",
+   "frases": [
+    [
+     "Allez tout droit.",
+     "Siga em frente."
+    ],
+    [
+     "Tournez à gauche au coin de la rue.",
+     "Vire à esquerda na esquina."
+    ],
+    [
+     "Tournez à droite au feu.",
+     "Vire à direita no semáforo."
+    ],
+    [
+     "C'est sur votre gauche.",
+     "Fica à sua esquerda."
+    ],
+    [
+     "C'est à côté de la banque.",
+     "Fica do lado do banco."
+    ],
+    [
+     "C'est en face, de l'autre côté de la rue.",
+     "Fica do outro lado da rua."
+    ],
+    [
+     "C'est à environ dix minutes à pied.",
+     "Fica a uns dez minutos a pé."
+    ]
+   ]
+  },
+  {
+   "titulo": "Confirmando",
+   "frases": [
+    [
+     "Donc je tourne à gauche et après je vais tout droit ?",
+     "Então eu viro à esquerda e depois sigo em frente?"
+    ],
+    [
+     "Pardon, vous pouvez répéter ?",
+     "Desculpe, poderia repetir?"
+    ],
+    [
+     "Merci beaucoup pour votre aide.",
+     "Obrigado pela ajuda."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Você",
+   "alvo": "Excusez-moi, pour aller à la gare, s'il vous plaît ?",
+   "pt": "Com licença, como chego à estação?"
+  },
+  {
+   "quem": "Pessoa",
+   "alvo": "Allez tout droit et tournez à gauche au feu.",
+   "pt": "Siga em frente e vire à esquerda no semáforo."
+  },
+  {
+   "quem": "Você",
+   "alvo": "C'est loin d'ici ?",
+   "pt": "É longe daqui?"
+  },
+  {
+   "quem": "Pessoa",
+   "alvo": "Non, c'est à environ cinq minutes à pied. C'est à côté de la banque.",
+   "pt": "Não, fica a uns cinco minutos a pé. Fica do lado do banco."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Donc je tourne à gauche au feu. Merci beaucoup pour votre aide !",
+   "pt": "Então eu viro à esquerda no semáforo. Obrigado pela ajuda!"
+  }
+ ],
+ "palavras": [
+  [
+   "à gauche",
+   "à esquerda"
+  ],
+  [
+   "à droite",
+   "à direita"
+  ],
+  [
+   "tout droit",
+   "sempre em frente"
+  ],
+  [
+   "le coin",
+   "a esquina"
+  ],
+  [
+   "le feu",
+   "o semáforo"
+  ],
+  [
+   "le pâté de maisons",
+   "o quarteirão"
+  ],
+  [
+   "le passage piéton",
+   "a faixa de pedestres"
+  ],
+  [
+   "à pied",
+   "a pé"
+  ],
+  [
+   "en face de",
+   "em frente a"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Tout droit» não é «à droite»",
+  "texto": "É a confusão mais comum: tout droit quer dizer sempre em frente, e à droite quer dizer à direita. Escute bem o «tout» antes. E o semáforo é le feu (le feu rouge, o sinal vermelho), a mesma palavra do fogo."
+ }
+}

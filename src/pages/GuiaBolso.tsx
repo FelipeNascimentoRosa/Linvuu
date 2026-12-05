@@ -14,6 +14,8 @@ import { falar, hashTexto } from '../lib/audio';
 // TRAVA G12: a API só devolve a situação com revisão humana registrada (content/guia-bolso/revisoes.json); sem ela a
 // resposta é 404 e esta página mostra «não encontrada», como o servidor. HTML sem JavaScript: src/lib/guiaBolsoServidor.ts.
 
+const maiuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 type Carga<T> = { e: 'carregando' } | { e: 'erro' } | { e: 'nao' } | { e: 'ok'; d: T };
 
 function useApi<D>(caminho: string): [Carga<D>, () => void] {
@@ -85,7 +87,7 @@ function Indice({ idioma }: { idioma?: string }) {
   const porIdioma = (Object.keys(IDIOMAS_BOLSO) as (keyof typeof IDIOMAS_BOLSO)[]).map((id) => ({ id, itens: itens.filter((i) => i.idioma === id) })).filter((g) => g.itens.length);
   return (
     <div className="pagina">
-      <Navegacao pai={info ? caminhoBolso() : '/'} trilha={[{ rotulo: t.geral.inicio, para: '/' }, ...(info ? [{ rotulo: T.hub, para: caminhoBolso() }, { rotulo: info.nome }] : [{ rotulo: T.hub }])]} />
+      <Navegacao pai={info ? caminhoBolso() : '/'} trilha={[{ rotulo: t.geral.inicio, para: '/' }, ...(info ? [{ rotulo: T.hub, para: caminhoBolso() }, { rotulo: maiuscula(info.nome) }] : [{ rotulo: T.hub }])]} />
       <h1 className="pagina-h1">{info ? T.idiomaH1(info.nome) : T.hubH1}</h1>
       <p className="lead">{T.hubLead}</p>
       {carga.e === 'carregando' && <Carregando />}
@@ -129,7 +131,7 @@ function Situacao({ idioma, slug }: { idioma: string; slug: string }) {
   const outras = indice.e === 'ok' ? indice.d.filter((i) => i.idioma === idioma && i.slug !== slug) : [];
   return (
     <div className="pagina gb">
-      <Navegacao pai={caminhoBolso(idioma)} trilha={[{ rotulo: t.geral.inicio, para: '/' }, { rotulo: T.hub, para: caminhoBolso() }, { rotulo: info?.nome ?? idioma, para: caminhoBolso(idioma) }, { rotulo: s.nome }]} />
+      <Navegacao pai={caminhoBolso(idioma)} trilha={[{ rotulo: t.geral.inicio, para: '/' }, { rotulo: T.hub, para: caminhoBolso() }, { rotulo: maiuscula(info?.nome ?? idioma), para: caminhoBolso(idioma) }, { rotulo: s.nome }]} />
       <h1 className="pagina-h1">{s.h1}</h1>
       <p className="lead">{s.intro}</p>
       <p className="gb-resumo">{T.frasesN(contarFrases(s))} · {s.blocos.map((b) => b.titulo).join(' · ')}</p>
@@ -162,7 +164,7 @@ function Situacao({ idioma, slug }: { idioma: string; slug: string }) {
       <section className="gb-continuar" aria-labelledby="gb-continuar">
         <h2 id="gb-continuar" className="pagina-h2">{T.continuar}</h2>
         <p>{T.continuarTexto}</p>
-        <p><Link className="btn btn-primary" to={`/curso/${idioma}/dia/1`} data-cta="guia_bolso_aula">{T.continuarCta}</Link></p>
+        <p><Link className="btn btn-primary" to={`/curso/${idioma}/dia/1`} data-cta="guia_bolso_aula">{T.continuarCta(info?.nome ?? idioma)}</Link></p>
       </section>
       {outras.length > 0 && (
         <section aria-labelledby="gb-outras">

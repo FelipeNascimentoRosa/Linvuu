@@ -1,0 +1,153 @@
+{
+ "idioma": "ru",
+ "slug": "supermercado",
+ "ordem": 11,
+ "nome": "Supermercado",
+ "titulo": "Russo no supermercado: frases e palavras",
+ "h1": "Russo no supermercado: achar o produto, pesar e passar no caixa",
+ "descricao": "Frases prontas em russo para achar um produto no supermercado, pedir no balcão, passar no caixa e entender as perguntas do atendente, com áudio. Grátis.",
+ "intro": "No supermercado quase tudo é autoatendimento, mas você vai precisar perguntar onde fica um produto, pedir algo no balcão e responder às perguntas do caixa. Estas frases cobrem esses momentos.",
+ "blocos": [
+  {
+   "titulo": "Achando o produto",
+   "frases": [
+    [
+     "Извините, где молоко?",
+     "Com licença, onde encontro o leite?"
+    ],
+    [
+     "В каком ряду рис?",
+     "Em qual corredor fica o arroz?"
+    ],
+    [
+     "У вас есть хлеб без глютена?",
+     "Vocês têm pão sem glúten?"
+    ],
+    [
+     "Это свежее?",
+     "Isto é fresco?"
+    ]
+   ]
+  },
+  {
+   "titulo": "No balcão",
+   "frases": [
+    [
+     "Двести граммов ветчины, пожалуйста.",
+     "Duzentos gramas de presunto, por favor."
+    ],
+    [
+     "Нарезкой, пожалуйста.",
+     "Fatiado, por favor."
+    ],
+    [
+     "Достаточно, спасибо.",
+     "Está bom assim, obrigado."
+    ]
+   ]
+  },
+  {
+   "titulo": "No caixa",
+   "frases": [
+    [
+     "Пакет нужен?",
+     "Você precisa de sacola?"
+    ],
+    [
+     "У меня своя сумка.",
+     "Eu trouxe a minha sacola."
+    ],
+    [
+     "У вас есть карта магазина?",
+     "Você tem cartão de fidelidade?"
+    ],
+    [
+     "Нет, нету.",
+     "Não, não tenho."
+    ],
+    [
+     "Можно оплатить телефоном?",
+     "Posso pagar com o celular?"
+    ],
+    [
+     "Мне кажется, эта цена неправильная.",
+     "Acho que este preço está errado."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Caixa",
+   "alvo": "Здравствуйте, вы всё нашли?",
+   "pt": "Oi, achou tudo o que procurava?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Да, спасибо.",
+   "pt": "Achei, obrigado."
+  },
+  {
+   "quem": "Caixa",
+   "alvo": "У вас есть карта магазина?",
+   "pt": "Você tem cartão de fidelidade?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Нет, нету.",
+   "pt": "Não, não tenho."
+  },
+  {
+   "quem": "Caixa",
+   "alvo": "Пакет нужен?",
+   "pt": "Precisa de sacola?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Нет, у меня своя сумка. Можно оплатить телефоном?",
+   "pt": "Não, eu trouxe a minha sacola. Posso pagar com o celular?"
+  }
+ ],
+ "palavras": [
+  [
+   "ряд",
+   "o corredor"
+  ],
+  [
+   "тележка",
+   "o carrinho"
+  ],
+  [
+   "корзина",
+   "a cesta"
+  ],
+  [
+   "касса",
+   "o caixa"
+  ],
+  [
+   "касса самообслуживания",
+   "o caixa de autoatendimento"
+  ],
+  [
+   "овощи и фрукты",
+   "o hortifrúti"
+  ],
+  [
+   "кулинария",
+   "o balcão de comida pronta"
+  ],
+  [
+   "чек",
+   "a nota, o recibo"
+  ],
+  [
+   "нарезка",
+   "fatiado (frios)"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Пакет нужен?» é a primeira pergunta",
+  "texto": "No caixa russo, a pergunta mais comum é пакет нужен? (precisa de sacola?), e a sacola é cobrada à parte. Нету é a forma coloquial de нет usada para «não tenho»; em texto formal, prefira нет."
+ }
+}

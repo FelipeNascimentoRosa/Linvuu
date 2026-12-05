@@ -1,0 +1,891 @@
+{
+ "idioma": "de",
+ "nome": "alemão",
+ "Nome": "Alemão",
+ "situacoes": {
+  "aeroporto": {
+   "frases": [
+    [
+     "Ich möchte für meinen Flug nach Berlin einchecken.",
+     "Eu gostaria de fazer o check-in do meu voo para Berlim."
+    ],
+    "Hier ist mein Reisepass.",
+    "Ich habe einen Koffer zum Aufgeben.",
+    "Kann ich das als Handgepäck mitnehmen?",
+    "Könnte ich einen Fensterplatz bekommen, bitte?",
+    "Könnte ich einen Platz am Gang bekommen, bitte?",
+    "Ist der Flug pünktlich?",
+    "Muss ich meine Schuhe ausziehen?",
+    "Soll ich den Laptop aus der Tasche nehmen?",
+    "Ich habe nur Flüssigkeiten unter hundert Millilitern.",
+    "Kann ich jetzt durchgehen?",
+    "Von welchem Gate geht der Flug?",
+    "Wann beginnt das Boarding?",
+    "Ist das die Schlange für Gruppe drei?",
+    "Mein Flug hat Verspätung. Was soll ich tun?",
+    "Ich habe meinen Anschlussflug verpasst.",
+    "Wo ist die Gepäckausgabe?",
+    "Mein Koffer ist nicht angekommen.",
+    "Wo bekomme ich ein Taxi?"
+   ],
+   "dialogo": [
+    "Guten Morgen. Wohin fliegen Sie heute?",
+    [
+     "Nach Berlin. Hier ist mein Reisepass.",
+     "Para Berlim. Aqui está o meu passaporte."
+    ],
+    "Danke. Möchten Sie Gepäck aufgeben?",
+    "Ja, nur einen Koffer. Könnte ich einen Fensterplatz bekommen, bitte?",
+    "Natürlich. Hier ist Ihre Bordkarte. Das Boarding beginnt um neun Uhr vierzig an Gate zwölf.",
+    "Vielen Dank."
+   ],
+   "palavras": [
+    [
+     "die Bordkarte",
+     "o cartão de embarque"
+    ],
+    [
+     "das Gate",
+     "o portão"
+    ],
+    [
+     "das Handgepäck",
+     "a bagagem de mão"
+    ],
+    [
+     "das aufgegebene Gepäck",
+     "a mala despachada"
+    ],
+    [
+     "die Verspätung",
+     "o atraso"
+    ],
+    [
+     "annulliert, gestrichen",
+     "cancelado"
+    ],
+    [
+     "der Anschlussflug",
+     "o voo de conexão"
+    ],
+    [
+     "die Gepäckausgabe",
+     "a esteira de bagagens"
+    ],
+    [
+     "der Abflug",
+     "a partida"
+    ],
+    [
+     "die Ankunft",
+     "a chegada"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Verpassen» o voo, não «verlieren»",
+    "texto": "Para o voo ou trem que partiu sem você, o alemão usa verpassen: ich habe meinen Flug verpasst. Verlieren é perder algo que some (ich habe meinen Pass verloren). E Verspätung é atraso: o voo «tem atraso», der Flug hat Verspätung."
+   }
+  },
+  "imigracao": {
+   "frases": [
+    "Was ist der Zweck Ihrer Reise?",
+    "Wie lange bleiben Sie?",
+    "Wo übernachten Sie?",
+    "Sind Sie zum ersten Mal hier?",
+    "Reisen Sie allein?",
+    "Haben Sie ein Rückflugticket?",
+    "Haben Sie etwas zu verzollen?",
+    "Ich mache hier Urlaub.",
+    "Ich bin geschäftlich hier.",
+    "Ich besuche meine Familie.",
+    "Ich bleibe zehn Tage.",
+    "Ich übernachte in einem Hotel im Zentrum.",
+    "Hier ist meine Hotelreservierung.",
+    "Ja, hier ist mein Rückflugticket.",
+    "Nein, ich habe nichts zu verzollen.",
+    "Entschuldigung, können Sie das bitte wiederholen?",
+    "Können Sie bitte langsamer sprechen?",
+    [
+     "Ich spreche nicht sehr gut Deutsch.",
+     "Eu não falo alemão muito bem."
+    ]
+   ],
+   "dialogo": [
+    "Guten Tag. Ihren Pass, bitte.",
+    "Bitte schön.",
+    "Was ist der Zweck Ihrer Reise?",
+    "Ich mache hier Urlaub.",
+    "Wie lange bleiben Sie?",
+    "Zwei Wochen. Ich übernachte in einem Hotel im Zentrum.",
+    "Einen schönen Aufenthalt."
+   ],
+   "palavras": [
+    [
+     "der Reisepass",
+     "o passaporte"
+    ],
+    [
+     "das Visum",
+     "o visto"
+    ],
+    [
+     "der Zweck",
+     "o propósito, o motivo"
+    ],
+    [
+     "der Aufenthalt",
+     "a estadia"
+    ],
+    [
+     "das Rückflugticket",
+     "a passagem de volta"
+    ],
+    [
+     "der Zoll",
+     "a alfândega"
+    ],
+    [
+     "verzollen",
+     "declarar na alfândega"
+    ],
+    [
+     "der Urlaub",
+     "as férias"
+    ],
+    [
+     "übernachten",
+     "pernoitar, hospedar-se"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Urlaub» são as férias; «Ferien» é outra coisa",
+    "texto": "As suas férias de viagem são der Urlaub: ich mache Urlaub. Ferien é mais usado para as férias escolares ou de universidade. E na alfândega, etwas zu verzollen? pergunta se você tem algo a declarar."
+   }
+  },
+  "hotel": {
+   "frases": [
+    "Guten Tag, ich habe eine Reservierung auf den Namen Silva.",
+    "Ich möchte einchecken, bitte.",
+    "Bis wann muss ich das Zimmer räumen?",
+    "Ist das Frühstück inbegriffen?",
+    "Wie lautet das WLAN-Passwort?",
+    "Kann ich mein Gepäck hier lassen?",
+    "Könnte ich bitte noch ein Handtuch bekommen?",
+    "Können Sie mir ein Taxi rufen?",
+    "Gibt es hier in der Nähe eine Apotheke?",
+    "Kann ich später auschecken?",
+    "Die Klimaanlage funktioniert nicht.",
+    "Es gibt kein warmes Wasser.",
+    "Ich habe mich ausgesperrt.",
+    "Meine Schlüsselkarte funktioniert nicht.",
+    "Das Zimmer ist zu laut. Kann ich das Zimmer wechseln?",
+    "Ich möchte auschecken.",
+    "Kann ich mit Karte bezahlen?",
+    "Könnte ich bitte eine Quittung bekommen?"
+   ],
+   "dialogo": [
+    "Guten Abend. Wie kann ich Ihnen helfen?",
+    "Guten Abend, ich habe eine Reservierung auf den Namen Silva.",
+    "Ja, drei Nächte. Darf ich Ihren Pass sehen?",
+    "Bitte schön. Ist das Frühstück inbegriffen?",
+    "Ja, von sieben bis zehn Uhr. Ihr Zimmer ist im vierten Stock.",
+    "Super. Wie lautet das WLAN-Passwort?"
+   ],
+   "palavras": [
+    [
+     "die Reservierung",
+     "a reserva"
+    ],
+    [
+     "die Rezeption",
+     "a recepção"
+    ],
+    [
+     "die Schlüsselkarte",
+     "o cartão do quarto"
+    ],
+    [
+     "der Stock, die Etage",
+     "o andar"
+    ],
+    [
+     "das Handtuch",
+     "a toalha"
+    ],
+    [
+     "das Gepäck",
+     "a bagagem"
+    ],
+    [
+     "die Quittung, die Rechnung",
+     "o recibo, a conta"
+    ],
+    [
+     "der Aufzug",
+     "o elevador"
+    ],
+    [
+     "das Zimmer",
+     "o quarto"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«WLAN», não «Wi-Fi», e «Handy» é o celular",
+    "texto": "Na Alemanha a internet sem fio se chama quase sempre WLAN (vê-lan): pergunte nach dem WLAN-Passwort. Handy, que parece inglês, é o celular. E no elevador o térreo aparece como E ou EG (Erdgeschoss), como o nosso térreo."
+   }
+  },
+  "restaurante": {
+   "frases": [
+    "Einen Tisch für zwei, bitte.",
+    "Haben Sie reserviert?",
+    "Wir haben eine Reservierung für acht Uhr.",
+    "Können wir draußen sitzen?",
+    "Könnte ich bitte die Speisekarte haben?",
+    "Was empfehlen Sie?",
+    "Ich nehme das Hähnchen, bitte.",
+    "Könnte ich ein Glas Wasser bekommen?",
+    [
+     "Medium, bitte.",
+     "Ao ponto, por favor."
+    ],
+    "Gibt es dazu Pommes?",
+    "Ich bin allergisch gegen Erdnüsse.",
+    "Sind da Nüsse drin?",
+    "Ich bin Vegetarier.",
+    "Kann ich das ohne Zwiebeln haben?",
+    "Die Rechnung, bitte.",
+    "Können wir getrennt zahlen?",
+    "Ist das Trinkgeld inbegriffen?",
+    "Kann ich mit Karte bezahlen?"
+   ],
+   "dialogo": [
+    "Guten Abend, haben Sie schon gewählt?",
+    "Ja. Was empfehlen Sie?",
+    "Der gegrillte Lachs ist sehr beliebt.",
+    "Ich nehme den Lachs, bitte. Ich bin allergisch gegen Erdnüsse.",
+    "Kein Problem, da sind keine Erdnüsse drin. Und zu trinken?",
+    "Nur Wasser, bitte."
+   ],
+   "palavras": [
+    [
+     "die Speisekarte",
+     "o cardápio"
+    ],
+    [
+     "der Kellner",
+     "o garçom"
+    ],
+    [
+     "die Vorspeise",
+     "a entrada"
+    ],
+    [
+     "das Hauptgericht",
+     "o prato principal"
+    ],
+    [
+     "der Nachtisch",
+     "a sobremesa"
+    ],
+    [
+     "die Rechnung",
+     "a conta"
+    ],
+    [
+     "das Trinkgeld",
+     "a gorjeta"
+    ],
+    [
+     "zum Mitnehmen",
+     "para viagem"
+    ],
+    [
+     "getrennt oder zusammen?",
+     "separado ou junto?"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Getrennt oder zusammen?» na hora da conta",
+    "texto": "Na Alemanha é comum o garçom perguntar getrennt oder zusammen?, se a conta é separada ou junta. A gorjeta (Trinkgeld) costuma ser arredondada ao pagar: diga o valor final, por exemplo stimmt so («está certo assim»). E Gift em alemão é veneno, não presente."
+   }
+  },
+  "cafeteria": {
+   "frases": [
+    [
+     "Einen mittleren Milchkaffee, bitte.",
+     "Um café com leite médio, por favor."
+    ],
+    "Einen kleinen schwarzen Kaffee, bitte.",
+    "Kann ich ihn mit Hafermilch haben?",
+    "Einen entkoffeinierten, bitte.",
+    "Ohne Zucker, danke.",
+    "Ich nehme auch ein Croissant.",
+    "Welche Größe möchten Sie?",
+    "Zum Hiertrinken oder zum Mitnehmen?",
+    "Auf welchen Namen?",
+    "Sonst noch etwas?",
+    "Zum Hiertrinken, bitte.",
+    "Zum Mitnehmen, bitte.",
+    "Das ist alles, danke.",
+    "Haben Sie WLAN?"
+   ],
+   "dialogo": [
+    "Hallo! Was darf es sein?",
+    [
+     "Einen mittleren Milchkaffee mit Hafermilch, bitte.",
+     "Um café com leite médio, com leite de aveia, por favor."
+    ],
+    "Gern. Zum Hiertrinken oder zum Mitnehmen?",
+    "Zum Mitnehmen, bitte.",
+    "Auf welchen Namen?",
+    "Ana. Das ist alles, danke."
+   ],
+   "palavras": [
+    [
+     "klein / mittel / groß",
+     "pequeno / médio / grande"
+    ],
+    [
+     "entkoffeiniert",
+     "descafeinado"
+    ],
+    [
+     "die Hafermilch",
+     "o leite de aveia"
+    ],
+    [
+     "die Vollmilch",
+     "o leite integral"
+    ],
+    [
+     "der Eiskaffee",
+     "o café gelado (com sorvete)"
+    ],
+    [
+     "zum Mitnehmen",
+     "para viagem"
+    ],
+    [
+     "zum Hiertrinken",
+     "para consumir aqui"
+    ],
+    [
+     "das Gebäck",
+     "os doces de padaria"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Eiskaffee» vem com sorvete",
+    "texto": "Na Alemanha, Eiskaffee costuma ser café gelado com bola de sorvete e chantili, não só café com gelo (que seria Cold Brew ou Iced Coffee). E para pedir, o jeito natural é Ich nehme… ou Ich hätte gern…; Ich will soa brusco."
+   }
+  },
+  "farmacia": {
+   "frases": [
+    "Ich habe Kopfschmerzen.",
+    "Ich habe Halsschmerzen.",
+    "Ich habe Fieber.",
+    "Ich habe Husten.",
+    "Ich habe Bauchschmerzen.",
+    "Mir ist übel.",
+    "Ich habe eine Allergie.",
+    "Haben Sie etwas gegen Kopfschmerzen?",
+    "Brauche ich dafür ein Rezept?",
+    "Ist das für Kinder geeignet?",
+    "Ich suche Sonnencreme.",
+    "Wo finde ich Pflaster?",
+    "Wie oft soll ich das nehmen?",
+    "Nehmen Sie alle acht Stunden eine Tablette.",
+    "Soll ich das zum Essen nehmen?",
+    "Macht das müde?"
+   ],
+   "dialogo": [
+    "Guten Tag, wie kann ich Ihnen helfen?",
+    "Ich habe Halsschmerzen und ein bisschen Fieber.",
+    "Seit wann haben Sie das?",
+    "Seit gestern. Brauche ich ein Rezept?",
+    "Für diese Lutschtabletten nicht. Nehmen Sie alle drei Stunden eine.",
+    "Danke. Soll ich sie zum Essen nehmen?"
+   ],
+   "palavras": [
+    [
+     "das Rezept",
+     "a receita médica"
+    ],
+    [
+     "der Apotheker",
+     "o farmacêutico"
+    ],
+    [
+     "die Tablette",
+     "o comprimido"
+    ],
+    [
+     "das Schmerzmittel",
+     "o analgésico"
+    ],
+    [
+     "die Dosis",
+     "a dose"
+    ],
+    [
+     "die Nebenwirkungen",
+     "os efeitos colaterais"
+    ],
+    [
+     "das Pflaster",
+     "o curativo adesivo"
+    ],
+    [
+     "die Sonnencreme",
+     "o protetor solar"
+    ],
+    [
+     "der Hustensaft",
+     "o xarope para tosse"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Apotheke» é a farmácia; «Drogerie» não vende remédio",
+    "texto": "Remédio se compra na Apotheke (com o A vermelho). A Drogerie vende higiene e cosméticos, sem medicamentos de farmácia. E «estou enjoado» é mir ist übel, construção com «mir», não «ich bin»."
+   }
+  },
+  "medico": {
+   "intro": "Numa consulta você precisa dizer onde dói, desde quando e como é a dor, e entender as orientações. Leve também o número do seu seguro de viagem. Em emergência na Alemanha, ligue 112.",
+   "frases": [
+    "Ich möchte einen Termin vereinbaren.",
+    "Ich muss zum Arzt.",
+    "Ich habe eine Reiseversicherung.",
+    "Hier ist meine Versicherungskarte.",
+    "Wie lange muss ich warten?",
+    "Es tut hier weh.",
+    "Ich habe diese Schmerzen seit Montag.",
+    "Es ist ein stechender Schmerz.",
+    "Der Schmerz kommt und geht.",
+    "Mir ist schwindelig.",
+    "Ich kann nicht gut atmen.",
+    "Ich bin allergisch gegen Penicillin.",
+    "Ich nehme Medikamente gegen Bluthochdruck.",
+    "Was habe ich?",
+    "Ist es schlimm?",
+    "Muss ich Untersuchungen machen?",
+    "Können Sie mir das aufschreiben?"
+   ],
+   "dialogo": [
+    "Was fehlt Ihnen?",
+    "Ich habe Bauchschmerzen. Es tut hier weh.",
+    "Seit wann?",
+    "Seit gestern Abend. Der Schmerz kommt und geht.",
+    "Sind Sie gegen ein Medikament allergisch?",
+    "Ja, gegen Penicillin."
+   ],
+   "palavras": [
+    [
+     "der Termin",
+     "a consulta marcada"
+    ],
+    [
+     "die Versicherung",
+     "o seguro"
+    ],
+    [
+     "die Notaufnahme",
+     "o pronto-socorro"
+    ],
+    [
+     "die Symptome",
+     "os sintomas"
+    ],
+    [
+     "der Schmerz",
+     "a dor"
+    ],
+    [
+     "der Blutdruck",
+     "a pressão arterial"
+    ],
+    [
+     "die Untersuchung",
+     "o exame"
+    ],
+    [
+     "schwindelig",
+     "tonto"
+    ],
+    [
+     "wehtun",
+     "doer"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Es tut weh» e «Was fehlt Ihnen?»",
+    "texto": "Para dizer que dói, use es tut weh (dói) ou mir tut der Kopf weh (minha cabeça dói). E a pergunta do médico Was fehlt Ihnen? quer dizer «o que o senhor tem?», não «o que lhe falta». Termin é a consulta marcada."
+   }
+  },
+  "transporte": {
+   "frases": [
+    "Können Sie mich zu dieser Adresse bringen?",
+    "Was kostet es bis zum Flughafen?",
+    "Können Sie hier halten, bitte?",
+    "Sind Sie mein Fahrer? Auf den Namen Ana.",
+    "Können Sie den Kofferraum öffnen?",
+    "Wo kann ich eine Fahrkarte kaufen?",
+    "Eine einfache Fahrt, bitte.",
+    "Eine Hin- und Rückfahrt, bitte.",
+    "Welche Linie fährt ins Zentrum?",
+    "Muss ich umsteigen?",
+    [
+     "Ist das das richtige Gleis nach Potsdam?",
+     "Esta é a plataforma certa para Potsdam?"
+    ],
+    "Fährt dieser Bus zum Museum?",
+    "Wie viele Haltestellen sind es?",
+    "Können Sie mir sagen, wann ich aussteigen muss?",
+    "Kann ich mit Karte bezahlen?"
+   ],
+   "dialogo": [
+    "Entschuldigung, fährt dieser Bus zum Museum?",
+    "Ja.",
+    "Wie viele Haltestellen sind es?",
+    "Ungefähr sechs. Es ist die Haltestelle nach dem Park.",
+    "Können Sie mir sagen, wann ich aussteigen muss?",
+    "Klar, kein Problem."
+   ],
+   "palavras": [
+    [
+     "die Fahrkarte",
+     "a passagem, o bilhete"
+    ],
+    [
+     "einfach",
+     "só de ida"
+    ],
+    [
+     "hin und zurück",
+     "ida e volta"
+    ],
+    [
+     "die Haltestelle",
+     "a parada"
+    ],
+    [
+     "das Gleis",
+     "a plataforma (trilho)"
+    ],
+    [
+     "die Linie",
+     "a linha"
+    ],
+    [
+     "aussteigen",
+     "descer"
+    ],
+    [
+     "einsteigen",
+     "subir, embarcar"
+    ],
+    [
+     "umsteigen",
+     "fazer baldeação"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "Valide o bilhete: «entwerten»",
+    "texto": "Em muitas cidades alemãs o bilhete de ônibus e metrô precisa ser validado (entwerten) na máquina antes de embarcar; viajar sem validar dá multa, mesmo com o bilhete comprado. E einsteigen, aussteigen e umsteigen são os três verbos do transporte: entrar, sair e trocar de linha."
+   }
+  },
+  "pedir-informacao": {
+   "frases": [
+    "Entschuldigung, wie komme ich zum Bahnhof?",
+    "Ist es weit von hier?",
+    "Kann ich zu Fuß gehen?",
+    "Gibt es hier in der Nähe einen Supermarkt?",
+    "Können Sie es mir auf der Karte zeigen?",
+    "Ich habe mich verlaufen.",
+    "Gehen Sie geradeaus.",
+    "Biegen Sie an der Ecke links ab.",
+    "Biegen Sie an der Ampel rechts ab.",
+    "Es ist auf der linken Seite.",
+    "Es ist neben der Bank.",
+    "Es ist gegenüber, auf der anderen Straßenseite.",
+    "Es ist etwa zehn Minuten zu Fuß.",
+    "Also biege ich links ab und gehe dann geradeaus?",
+    "Entschuldigung, können Sie das wiederholen?",
+    "Vielen Dank für Ihre Hilfe."
+   ],
+   "dialogo": [
+    "Entschuldigung, wie komme ich zum Bahnhof?",
+    "Gehen Sie geradeaus und biegen Sie an der Ampel links ab.",
+    "Ist es weit von hier?",
+    "Nein, es ist etwa fünf Minuten zu Fuß. Es ist neben der Bank.",
+    "Also an der Ampel links. Vielen Dank für Ihre Hilfe!"
+   ],
+   "palavras": [
+    [
+     "links",
+     "à esquerda"
+    ],
+    [
+     "rechts",
+     "à direita"
+    ],
+    [
+     "geradeaus",
+     "em frente"
+    ],
+    [
+     "die Ecke",
+     "a esquina"
+    ],
+    [
+     "die Ampel",
+     "o semáforo"
+    ],
+    [
+     "der Häuserblock",
+     "o quarteirão"
+    ],
+    [
+     "der Zebrastreifen",
+     "a faixa de pedestres"
+    ],
+    [
+     "zu Fuß",
+     "a pé"
+    ],
+    [
+     "gegenüber",
+     "em frente, do outro lado"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Sich verlaufen» é se perder a pé",
+    "texto": "Perdido a pé, diga ich habe mich verlaufen; de carro, ich habe mich verfahren. E «virar» é abbiegen, com a partícula separada no fim da frase: Biegen Sie links ab. Escute o ab no final para entender a instrução."
+   }
+  },
+  "compras": {
+   "frases": [
+    "Ich schaue nur, danke.",
+    "Haben Sie das in Größe M?",
+    "Haben Sie das in Schwarz?",
+    "Kann ich das anprobieren?",
+    "Wo sind die Umkleidekabinen?",
+    "Das ist zu klein. Haben Sie eine Nummer größer?",
+    "Was kostet das?",
+    "Ist das im Angebot?",
+    [
+     "Ist die Mehrwertsteuer im Preis enthalten?",
+     "O imposto está incluído no preço?"
+    ],
+    "Ich nehme es.",
+    "Kann ich mit Karte bezahlen?",
+    "Könnte ich eine Tüte bekommen, bitte?",
+    "Ich möchte das zurückgeben.",
+    "Kann ich das gegen eine andere Größe umtauschen?",
+    "Hier ist der Kassenbon.",
+    "Kann ich mein Geld zurückbekommen?"
+   ],
+   "dialogo": [
+    "Hallo! Kann ich Ihnen helfen?",
+    "Ja. Haben Sie diese Jacke in Größe M?",
+    "Ich schaue mal nach. Bitte schön.",
+    "Kann ich sie anprobieren?",
+    "Natürlich, die Umkleidekabinen sind dort drüben.",
+    "Sie passt gut. Ich nehme sie."
+   ],
+   "palavras": [
+    [
+     "die Größe",
+     "o tamanho"
+    ],
+    [
+     "die Umkleidekabine",
+     "o provador"
+    ],
+    [
+     "das Angebot",
+     "a promoção, a oferta"
+    ],
+    [
+     "der Preis",
+     "o preço"
+    ],
+    [
+     "die Mehrwertsteuer",
+     "o imposto sobre o consumo"
+    ],
+    [
+     "der Kassenbon",
+     "o comprovante"
+    ],
+    [
+     "die Rückerstattung",
+     "o reembolso"
+    ],
+    [
+     "umtauschen",
+     "trocar"
+    ],
+    [
+     "zurückgeben",
+     "devolver"
+    ],
+    [
+     "die Kasse",
+     "o caixa"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "Leve uma sacola: a «Tüte» é cobrada",
+    "texto": "Na Alemanha a sacola (die Tüte) costuma ser paga, então muita gente leva a própria. Muitas lojas pequenas ainda preferem dinheiro: pergunte Kann ich mit Karte zahlen? O imposto (Mehrwertsteuer) já vem no preço da etiqueta."
+   }
+  },
+  "supermercado": {
+   "frases": [
+    "Entschuldigung, wo finde ich die Milch?",
+    "In welchem Gang ist der Reis?",
+    "Haben Sie glutenfreies Brot?",
+    "Ist das frisch?",
+    [
+     "Ich hätte gern zweihundert Gramm Schinken, bitte.",
+     "Eu queria duzentos gramas de presunto, por favor."
+    ],
+    "In Scheiben, bitte.",
+    "Das reicht, danke.",
+    "Brauchen Sie eine Tüte?",
+    "Ich habe meine eigene Tasche dabei.",
+    "Haben Sie eine Kundenkarte?",
+    "Nein, habe ich nicht.",
+    "Kann ich mit dem Handy bezahlen?",
+    "Ich glaube, dieser Preis stimmt nicht."
+   ],
+   "dialogo": [
+    "Hallo, haben Sie alles gefunden?",
+    "Ja, danke.",
+    "Haben Sie eine Kundenkarte?",
+    "Nein, habe ich nicht.",
+    "Brauchen Sie eine Tüte?",
+    "Nein, ich habe meine eigene Tasche dabei. Kann ich mit dem Handy bezahlen?"
+   ],
+   "palavras": [
+    [
+     "der Gang",
+     "o corredor"
+    ],
+    [
+     "der Einkaufswagen",
+     "o carrinho"
+    ],
+    [
+     "der Korb",
+     "a cesta"
+    ],
+    [
+     "die Kasse",
+     "o caixa"
+    ],
+    [
+     "die Selbstbedienungskasse",
+     "o caixa de autoatendimento"
+    ],
+    [
+     "Obst und Gemüse",
+     "o hortifrúti"
+    ],
+    [
+     "die Fleischtheke",
+     "o balcão de carnes e frios"
+    ],
+    [
+     "der Kassenbon",
+     "a nota, o recibo"
+    ],
+    [
+     "das Pfand",
+     "o depósito retornável"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Pfand»: a garrafa vale dinheiro",
+    "texto": "Muitas garrafas e latas na Alemanha têm Pfand, um depósito incluído no preço que volta quando você devolve a embalagem na máquina do supermercado. E no caixa tudo é rápido: arrume as compras depressa, porque o balcão é curto."
+   }
+  },
+  "emergencia": {
+   "intro": "Em uma emergência as frases precisam ser curtas e claras. Na Alemanha e em toda a União Europeia o número é 112 (polícia: 110); saiba também o endereço de onde você está.",
+   "frases": [
+    "Hilfe!",
+    "Bitte rufen Sie einen Krankenwagen.",
+    "Bitte rufen Sie die Polizei.",
+    "Jemand ist verletzt.",
+    "Es brennt.",
+    "Ich brauche Hilfe.",
+    "Mein Portemonnaie wurde gestohlen.",
+    "Ich habe meinen Reisepass verloren.",
+    "Ich möchte einen Diebstahl anzeigen.",
+    "Wo ist die nächste Polizeiwache?",
+    "Ich muss das brasilianische Konsulat kontaktieren.",
+    "Ich bin an dieser Adresse.",
+    "Ich heiße Ana und komme aus Brasilien.",
+    [
+     "Ich spreche nicht gut Deutsch. Sprechen Sie Portugiesisch?",
+     "Não falo alemão muito bem. Você fala português?"
+    ],
+    "Spricht hier jemand Portugiesisch?"
+   ],
+   "dialogo": [
+    [
+     "112, was ist passiert?",
+     "112, o que aconteceu?"
+    ],
+    "Jemand ist verletzt. Bitte schicken Sie einen Krankenwagen.",
+    "Wie ist Ihre Adresse?",
+    [
+     "Ich bin in der Hauptstraße 25, vor der Bank.",
+     "Estou na Hauptstraße, número 25, na frente do banco."
+    ],
+    "Hilfe ist unterwegs. Bleiben Sie am Telefon."
+   ],
+   "palavras": [
+    [
+     "der Notfall",
+     "a emergência"
+    ],
+    [
+     "der Krankenwagen",
+     "a ambulância"
+    ],
+    [
+     "die Polizeiwache",
+     "a delegacia"
+    ],
+    [
+     "verletzt",
+     "ferido"
+    ],
+    [
+     "gestohlen",
+     "roubado"
+    ],
+    [
+     "der Diebstahl",
+     "o roubo, o furto"
+    ],
+    [
+     "das Konsulat",
+     "o consulado"
+    ],
+    [
+     "anzeigen",
+     "registrar queixa"
+    ],
+    [
+     "das Feuer, der Brand",
+     "o fogo, o incêndio"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Es brennt» é «está pegando fogo»",
+    "texto": "Para avisar de incêndio, o alemão diz simplesmente es brennt! (está queimando). Para registrar o roubo, use anzeigen: ich möchte einen Diebstahl anzeigen. E Notfall é a emergência; Unfall é acidente."
+   }
+  }
+ }
+}

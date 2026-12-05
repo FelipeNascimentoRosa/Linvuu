@@ -32,7 +32,14 @@ export interface RevisaoBolso { revisor: string; data: string; hash: string }
 export interface ItemIndiceBolso { idioma: string; slug: string; nome: string; titulo: string; descricao: string; frases: number; ordem: number }
 
 /** Idiomas do guia: id do conteúdo → segmento da URL e nome. A URL usa o nome em português, como o brasileiro busca. */
-export const IDIOMAS_BOLSO = { en: { url: 'ingles', nome: 'inglês', lang: 'en' } } as const;
+export const IDIOMAS_BOLSO = {
+  en: { url: 'ingles', nome: 'inglês', lang: 'en' },
+  es: { url: 'espanhol', nome: 'espanhol', lang: 'es' },
+  fr: { url: 'frances', nome: 'francês', lang: 'fr' },
+  it: { url: 'italiano', nome: 'italiano', lang: 'it' },
+  de: { url: 'alemao', nome: 'alemão', lang: 'de' },
+  ru: { url: 'russo', nome: 'russo', lang: 'ru' },
+} as const;
 export type IdiomaBolso = keyof typeof IDIOMAS_BOLSO;
 export const idiomaDaUrl = (seg: string): IdiomaBolso | undefined =>
   (Object.keys(IDIOMAS_BOLSO) as IdiomaBolso[]).find((k) => IDIOMAS_BOLSO[k].url === seg);
@@ -48,7 +55,7 @@ export const contarFrases = (s: Pick<SituacaoBolso, 'blocos'>) => s.blocos.reduc
 export const TEXTOS_BOLSO = {
   hub: 'Guia de bolso',
   hubTitulo: 'Guia de bolso de idiomas: frases prontas por situação',
-  hubDescricao: 'Frases prontas em inglês para o aeroporto, o hotel, a farmácia, o restaurante e outras situações, com tradução e áudio em cada frase. Grátis e sem cadastro.',
+  hubDescricao: 'Frases prontas em vários idiomas para o aeroporto, o hotel, a farmácia, o restaurante e outras situações, com tradução e áudio em cada frase. Grátis.',
   hubH1: 'Guia de bolso: frases prontas para cada situação',
   hubLead: 'Escolha onde você está e leve as frases certas: tradução em português, áudio em cada uma e um diálogo de exemplo. Grátis, sem cadastro.',
   idiomaTitulo: (nome: string) => `Guia de bolso de ${nome}: frases por situação`,
@@ -63,7 +70,7 @@ export const TEXTOS_BOLSO = {
   todas: 'Todas as situações',
   continuar: 'Quer ir além das frases prontas?',
   continuarTexto: 'O curso explica a gramática por trás de cada frase, em português, com áudio e exercícios. As 2 primeiras aulas são grátis.',
-  continuarCta: 'Fazer as 2 aulas grátis de inglês',
+  continuarCta: (nome: string) => `Fazer as 2 aulas grátis de ${nome}`,
   carregando: 'Abrindo o guia…',
   erro: 'Não foi possível abrir o guia agora. Tente de novo em instantes.',
   tentar: 'Tentar de novo',

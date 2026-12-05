@@ -1,0 +1,169 @@
+{
+ "idioma": "de",
+ "slug": "compras",
+ "ordem": 10,
+ "nome": "Compras em lojas",
+ "titulo": "Alemão nas compras: tamanhos, preços e trocas",
+ "h1": "Alemão nas compras: provar, perguntar o preço, pagar e trocar",
+ "descricao": "Frases prontas em alemão para fazer compras: pedir tamanho, provar roupa, perguntar o preço, pagar e trocar um produto, com tradução e áudio. Grátis.",
+ "intro": "Numa loja você vai pedir ajuda, perguntar tamanho e preço, provar e pagar. Estas frases também servem para trocar ou devolver um produto, o que em alemão tem palavras próprias.",
+ "blocos": [
+  {
+   "titulo": "Olhando e provando",
+   "frases": [
+    [
+     "Ich schaue nur, danke.",
+     "Só estou olhando, obrigado."
+    ],
+    [
+     "Haben Sie das in Größe M?",
+     "Vocês têm este no tamanho médio?"
+    ],
+    [
+     "Haben Sie das in Schwarz?",
+     "Vocês têm em preto?"
+    ],
+    [
+     "Kann ich das anprobieren?",
+     "Posso provar isto?"
+    ],
+    [
+     "Wo sind die Umkleidekabinen?",
+     "Onde ficam os provadores?"
+    ],
+    [
+     "Das ist zu klein. Haben Sie eine Nummer größer?",
+     "Ficou pequeno. Vocês têm um tamanho maior?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Preço e pagamento",
+   "frases": [
+    [
+     "Was kostet das?",
+     "Quanto custa isto?"
+    ],
+    [
+     "Ist das im Angebot?",
+     "Isto está em promoção?"
+    ],
+    [
+     "Ist die Mehrwertsteuer im Preis enthalten?",
+     "O imposto está incluído no preço?"
+    ],
+    [
+     "Ich nehme es.",
+     "Vou levar."
+    ],
+    [
+     "Kann ich mit Karte bezahlen?",
+     "Posso pagar com cartão?"
+    ],
+    [
+     "Könnte ich eine Tüte bekommen, bitte?",
+     "Pode me dar uma sacola, por favor?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Trocas e devoluções",
+   "frases": [
+    [
+     "Ich möchte das zurückgeben.",
+     "Eu gostaria de devolver isto."
+    ],
+    [
+     "Kann ich das gegen eine andere Größe umtauschen?",
+     "Posso trocar por outro tamanho?"
+    ],
+    [
+     "Hier ist der Kassenbon.",
+     "Aqui está o recibo."
+    ],
+    [
+     "Kann ich mein Geld zurückbekommen?",
+     "Posso ter o dinheiro de volta?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Vendedora",
+   "alvo": "Hallo! Kann ich Ihnen helfen?",
+   "pt": "Oi! Posso ajudar a encontrar algo?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ja. Haben Sie diese Jacke in Größe M?",
+   "pt": "Sim. Vocês têm esta jaqueta no tamanho médio?"
+  },
+  {
+   "quem": "Vendedora",
+   "alvo": "Ich schaue mal nach. Bitte schön.",
+   "pt": "Vou ver. Aqui está."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Kann ich sie anprobieren?",
+   "pt": "Posso provar?"
+  },
+  {
+   "quem": "Vendedora",
+   "alvo": "Natürlich, die Umkleidekabinen sind dort drüben.",
+   "pt": "Claro, os provadores ficam ali."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Sie passt gut. Ich nehme sie.",
+   "pt": "Ficou bom. Vou levar."
+  }
+ ],
+ "palavras": [
+  [
+   "die Größe",
+   "o tamanho"
+  ],
+  [
+   "die Umkleidekabine",
+   "o provador"
+  ],
+  [
+   "das Angebot",
+   "a promoção, a oferta"
+  ],
+  [
+   "der Preis",
+   "o preço"
+  ],
+  [
+   "die Mehrwertsteuer",
+   "o imposto sobre o consumo"
+  ],
+  [
+   "der Kassenbon",
+   "o comprovante"
+  ],
+  [
+   "die Rückerstattung",
+   "o reembolso"
+  ],
+  [
+   "umtauschen",
+   "trocar"
+  ],
+  [
+   "zurückgeben",
+   "devolver"
+  ],
+  [
+   "die Kasse",
+   "o caixa"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "Leve uma sacola: a «Tüte» é cobrada",
+  "texto": "Na Alemanha a sacola (die Tüte) costuma ser paga, então muita gente leva a própria. Muitas lojas pequenas ainda preferem dinheiro: pergunte Kann ich mit Karte zahlen? O imposto (Mehrwertsteuer) já vem no preço da etiqueta."
+ }
+}

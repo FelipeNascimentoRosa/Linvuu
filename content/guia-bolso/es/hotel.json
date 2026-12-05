@@ -1,0 +1,178 @@
+{
+ "idioma": "es",
+ "slug": "hotel",
+ "ordem": 3,
+ "nome": "Hotel",
+ "titulo": "Espanhol no hotel: frases para a recepção",
+ "h1": "Espanhol no hotel: check-in, pedidos e problemas no quarto",
+ "descricao": "Frases prontas em espanhol para fazer o check-in, pedir algo à recepção, resolver problemas no quarto e fazer o check-out, com tradução e áudio. Grátis.",
+ "intro": "Na recepção de um hotel você vai confirmar a reserva, perguntar horários e, às vezes, pedir ajuda com o quarto. Estas frases cobrem a estadia inteira, da chegada à saída.",
+ "blocos": [
+  {
+   "titulo": "Na chegada",
+   "frases": [
+    [
+     "Hola, tengo una reserva a nombre de Silva.",
+     "Olá, tenho uma reserva no nome de Silva."
+    ],
+    [
+     "Quería hacer el check-in, por favor.",
+     "Eu gostaria de fazer o check-in, por favor."
+    ],
+    [
+     "¿A qué hora hay que dejar la habitación?",
+     "A que horas é o check-out?"
+    ],
+    [
+     "¿El desayuno está incluido?",
+     "O café da manhã está incluído?"
+    ],
+    [
+     "¿Cuál es la contraseña del wifi?",
+     "Qual é a senha do Wi-Fi?"
+    ],
+    [
+     "¿Puedo dejar aquí mi equipaje?",
+     "Posso deixar a minha bagagem aqui?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Pedidos",
+   "frases": [
+    [
+     "¿Me puede dar otra toalla, por favor?",
+     "Poderia me dar uma toalha extra, por favor?"
+    ],
+    [
+     "¿Me puede pedir un taxi?",
+     "Poderia chamar um táxi para mim?"
+    ],
+    [
+     "¿Hay una farmacia cerca?",
+     "Tem uma farmácia aqui perto?"
+    ],
+    [
+     "¿Puedo dejar la habitación más tarde?",
+     "Posso fazer o check-out mais tarde?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Problemas no quarto",
+   "frases": [
+    [
+     "El aire acondicionado no funciona.",
+     "O ar-condicionado não está funcionando."
+    ],
+    [
+     "No hay agua caliente.",
+     "Não tem água quente."
+    ],
+    [
+     "Me he quedado fuera de la habitación.",
+     "Fiquei trancado fora do quarto."
+    ],
+    [
+     "Mi tarjeta de la habitación no funciona.",
+     "O meu cartão do quarto não funciona."
+    ],
+    [
+     "La habitación es muy ruidosa. ¿Puedo cambiar de habitación?",
+     "O quarto é barulhento demais. Posso trocar de quarto?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Na saída",
+   "frases": [
+    [
+     "Quería dejar la habitación.",
+     "Eu gostaria de fazer o check-out."
+    ],
+    [
+     "¿Puedo pagar con tarjeta?",
+     "Posso pagar com cartão?"
+    ],
+    [
+     "¿Me puede dar un recibo, por favor?",
+     "Poderia me dar um recibo, por favor?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Recepção",
+   "alvo": "Buenas noches. ¿En qué puedo ayudarle?",
+   "pt": "Boa noite. Como posso ajudar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Hola, tengo una reserva a nombre de Silva.",
+   "pt": "Olá, tenho uma reserva no nome de Silva."
+  },
+  {
+   "quem": "Recepção",
+   "alvo": "Sí, tres noches. ¿Me deja su pasaporte?",
+   "pt": "Sim, três noites. Posso ver o seu passaporte?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Aquí tiene. ¿El desayuno está incluido?",
+   "pt": "Aqui está. O café da manhã está incluído?"
+  },
+  {
+   "quem": "Recepção",
+   "alvo": "Sí, de siete a diez. Su habitación está en la cuarta planta.",
+   "pt": "Sim, das sete às dez. O seu quarto fica no quarto andar."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Estupendo. ¿Cuál es la contraseña del wifi?",
+   "pt": "Ótimo. Qual é a senha do Wi-Fi?"
+  }
+ ],
+ "palavras": [
+  [
+   "la reserva",
+   "a reserva"
+  ],
+  [
+   "la recepción",
+   "a recepção"
+  ],
+  [
+   "la tarjeta de la habitación",
+   "o cartão do quarto"
+  ],
+  [
+   "la planta",
+   "o andar"
+  ],
+  [
+   "la toalla",
+   "a toalha"
+  ],
+  [
+   "el equipaje",
+   "a bagagem"
+  ],
+  [
+   "el recibo, la factura",
+   "o recibo, a nota"
+  ],
+  [
+   "el ascensor",
+   "o elevador"
+  ],
+  [
+   "dejar la habitación",
+   "fazer o check-out"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Habitación» é o quarto; «cuarto» engana",
+  "texto": "No hotel, o quarto é la habitación. A palavra cuarto existe, mas no hotel quase não se usa, e en la cuarta planta quer dizer «no quarto andar». Cuidado também com «propina»: em espanhol é a gorjeta, não suborno."
+ }
+}

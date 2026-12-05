@@ -1,0 +1,156 @@
+{
+ "idioma": "it",
+ "slug": "emergencia",
+ "ordem": 12,
+ "nome": "Emergências",
+ "titulo": "Italiano em emergências: pedir ajuda rápido",
+ "h1": "Italiano em emergências: pedir socorro, polícia e objetos perdidos",
+ "descricao": "Frases prontas em italiano para pedir ajuda numa emergência, chamar a polícia ou uma ambulância e comunicar perda ou roubo, com tradução e áudio. Grátis.",
+ "intro": "Em uma emergência as frases precisam ser curtas e claras. Na Itália e em toda a União Europeia o número é 112; saiba também o endereço de onde você está.",
+ "blocos": [
+  {
+   "titulo": "Pedindo ajuda",
+   "frases": [
+    [
+     "Aiuto!",
+     "Socorro!"
+    ],
+    [
+     "Chiami un'ambulanza, per favore.",
+     "Por favor, chame uma ambulância."
+    ],
+    [
+     "Chiami la polizia, per favore.",
+     "Por favor, chame a polícia."
+    ],
+    [
+     "C'è una persona ferita.",
+     "Tem uma pessoa ferida."
+    ],
+    [
+     "C'è un incendio.",
+     "Tem um incêndio."
+    ],
+    [
+     "Ho bisogno di aiuto.",
+     "Preciso de ajuda."
+    ]
+   ]
+  },
+  {
+   "titulo": "Perda e roubo",
+   "frases": [
+    [
+     "Mi hanno rubato il portafoglio.",
+     "Roubaram a minha carteira."
+    ],
+    [
+     "Ho perso il passaporto.",
+     "Perdi o meu passaporte."
+    ],
+    [
+     "Vorrei denunciare un furto.",
+     "Eu gostaria de registrar um roubo."
+    ],
+    [
+     "Dov'è il commissariato più vicino?",
+     "Onde fica a delegacia mais próxima?"
+    ],
+    [
+     "Devo contattare il consolato del Brasile.",
+     "Preciso falar com o consulado brasileiro."
+    ]
+   ]
+  },
+  {
+   "titulo": "Dando informações",
+   "frases": [
+    [
+     "Sono a questo indirizzo.",
+     "Estou neste endereço."
+    ],
+    [
+     "Mi chiamo Ana e sono brasiliana.",
+     "Meu nome é Ana e sou do Brasil."
+    ],
+    [
+     "Non parlo molto bene l'italiano. Parla portoghese?",
+     "Não falo italiano muito bem. Você fala português?"
+    ],
+    [
+     "C'è qualcuno che parla portoghese?",
+     "Tem alguém que fale português?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "112, qual è la sua emergenza?",
+   "pt": "112, qual é a sua emergência?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "C'è una persona ferita. Mandate un'ambulanza, per favore.",
+   "pt": "Tem uma pessoa ferida. Por favor, mande uma ambulância."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Qual è il suo indirizzo?",
+   "pt": "Qual é o seu endereço?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Sono in via Roma 25, davanti alla banca.",
+   "pt": "Estou na via Roma, número 25, na frente do banco."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "I soccorsi stanno arrivando. Resti in linea.",
+   "pt": "A ajuda está a caminho. Fique na linha."
+  }
+ ],
+ "palavras": [
+  [
+   "l'emergenza",
+   "a emergência"
+  ],
+  [
+   "l'ambulanza",
+   "a ambulância"
+  ],
+  [
+   "il commissariato",
+   "a delegacia"
+  ],
+  [
+   "ferito",
+   "ferido"
+  ],
+  [
+   "rubato",
+   "roubado"
+  ],
+  [
+   "il furto",
+   "o roubo, o furto"
+  ],
+  [
+   "il consolato",
+   "o consulado"
+  ],
+  [
+   "denunciare",
+   "registrar queixa"
+  ],
+  [
+   "l'incendio",
+   "o incêndio"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Denunciare» é registrar a ocorrência",
+  "texto": "Na delegacia, fare una denuncia é simplesmente registrar a ocorrência, necessária para o seguro de viagem. E furto é o roubo em geral; rapina é o assalto com violência."
+ }
+}

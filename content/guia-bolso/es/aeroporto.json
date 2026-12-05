@@ -1,0 +1,186 @@
+{
+ "idioma": "es",
+ "slug": "aeroporto",
+ "ordem": 1,
+ "nome": "Aeroporto",
+ "titulo": "Espanhol no aeroporto: frases com áudio",
+ "h1": "Espanhol no aeroporto: check-in, segurança e embarque",
+ "descricao": "Frases prontas em espanhol para o check-in, a bagagem, a segurança e o portão de embarque, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Do balcão do check-in até a porta do avião, estas são as frases que você vai usar e ouvir. Toque no alto-falante para ouvir cada uma e repita em voz alta antes de viajar.",
+ "blocos": [
+  {
+   "titulo": "No check-in",
+   "frases": [
+    [
+     "Quería facturar para mi vuelo a Madrid.",
+     "Eu queria fazer o check-in do meu voo para Madri."
+    ],
+    [
+     "Aquí tiene mi pasaporte.",
+     "Aqui está o meu passaporte."
+    ],
+    [
+     "Tengo una maleta para facturar.",
+     "Tenho uma mala para despachar."
+    ],
+    [
+     "¿Puedo llevar esto como equipaje de mano?",
+     "Posso levar isto como bagagem de mão?"
+    ],
+    [
+     "¿Me puede dar un asiento de ventanilla, por favor?",
+     "Poderia me dar um assento na janela, por favor?"
+    ],
+    [
+     "¿Me puede dar un asiento de pasillo, por favor?",
+     "Poderia me dar um assento no corredor, por favor?"
+    ],
+    [
+     "¿El vuelo sale a su hora?",
+     "O voo está no horário?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Na segurança",
+   "frases": [
+    [
+     "¿Tengo que quitarme los zapatos?",
+     "Preciso tirar os sapatos?"
+    ],
+    [
+     "¿Saco el portátil de la mochila?",
+     "Devo tirar o notebook da mala?"
+    ],
+    [
+     "Solo llevo líquidos de menos de cien mililitros.",
+     "Só tenho líquidos com menos de cem mililitros."
+    ],
+    [
+     "¿Ya puedo pasar?",
+     "Posso passar agora?"
+    ]
+   ]
+  },
+  {
+   "titulo": "No portão de embarque",
+   "frases": [
+    [
+     "¿De qué puerta sale el vuelo?",
+     "De qual portão sai o voo?"
+    ],
+    [
+     "¿A qué hora empieza el embarque?",
+     "A que horas começa o embarque?"
+    ],
+    [
+     "¿Esta es la fila del grupo tres?",
+     "Esta é a fila do grupo três?"
+    ],
+    [
+     "Mi vuelo se ha retrasado. ¿Qué tengo que hacer?",
+     "Meu voo atrasou. O que eu devo fazer?"
+    ],
+    [
+     "He perdido mi conexión.",
+     "Perdi a minha conexão."
+    ]
+   ]
+  },
+  {
+   "titulo": "Na chegada",
+   "frases": [
+    [
+     "¿Dónde está la recogida de equipajes?",
+     "Onde fica a esteira de bagagens?"
+    ],
+    [
+     "Mi maleta no ha llegado.",
+     "A minha mala não chegou."
+    ],
+    [
+     "¿Dónde puedo coger un taxi?",
+     "Onde eu pego um táxi?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "Buenos días. ¿Adónde vuela hoy?",
+   "pt": "Bom dia. Para onde você vai voar hoje?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "A Madrid. Aquí tiene mi pasaporte.",
+   "pt": "Para Madri. Aqui está o meu passaporte."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Gracias. ¿Va a facturar alguna maleta?",
+   "pt": "Obrigado. Vai despachar alguma mala?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Sí, solo una. ¿Me puede dar un asiento de ventanilla, por favor?",
+   "pt": "Sim, só uma. Poderia me dar um assento na janela, por favor?"
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Claro. Aquí tiene su tarjeta de embarque. El embarque empieza a las nueve y cuarenta en la puerta doce.",
+   "pt": "Claro. Aqui está o seu cartão de embarque. O embarque começa às nove e quarenta no portão doze."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Muchas gracias.",
+   "pt": "Muito obrigado."
+  }
+ ],
+ "palavras": [
+  [
+   "la tarjeta de embarque",
+   "o cartão de embarque"
+  ],
+  [
+   "la puerta",
+   "o portão"
+  ],
+  [
+   "el equipaje de mano",
+   "a bagagem de mão"
+  ],
+  [
+   "facturar",
+   "despachar a mala"
+  ],
+  [
+   "retrasado",
+   "atrasado"
+  ],
+  [
+   "cancelado",
+   "cancelado"
+  ],
+  [
+   "la conexión, la escala",
+   "a conexão, a escala"
+  ],
+  [
+   "la recogida de equipajes",
+   "a esteira de bagagens"
+  ],
+  [
+   "las salidas",
+   "as partidas"
+  ],
+  [
+   "las llegadas",
+   "as chegadas"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Facturar» não é emitir nota",
+  "texto": "No aeroporto, facturar quer dizer despachar a mala no balcão (facturar el equipaje). Não tem nada a ver com fatura. E «perdi o voo» se diz He perdido el vuelo, com perder, igual ao português; o que muda é usar coger para pegar um táxi ou ônibus na Espanha."
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "idioma": "ru",
+ "slug": "pedir-informacao",
+ "ordem": 9,
+ "nome": "Pedir informação na rua",
+ "titulo": "Russo para pedir informação na rua",
+ "h1": "Russo para pedir informação: como chegar e entender a resposta",
+ "descricao": "Frases prontas em russo para pedir informação na rua, perguntar como chegar a um lugar e entender as direções, com tradução e áudio em cada frase. Grátis.",
+ "intro": "Pedir informação é fácil; o difícil é entender a resposta. Por isso esta página traz também as frases que você vai ouvir de volta: vire à esquerda, siga em frente, fica do lado do banco.",
+ "blocos": [
+  {
+   "titulo": "Perguntando",
+   "frases": [
+    [
+     "Извините, как пройти к вокзалу?",
+     "Com licença, como chego à estação?"
+    ],
+    [
+     "Это далеко отсюда?",
+     "É longe daqui?"
+    ],
+    [
+     "Туда можно дойти пешком?",
+     "Dá para ir a pé?"
+    ],
+    [
+     "Здесь рядом есть супермаркет?",
+     "Tem um supermercado aqui perto?"
+    ],
+    [
+     "Покажите, пожалуйста, на карте.",
+     "Poderia me mostrar no mapa?"
+    ],
+    [
+     "Я заблудился.",
+     "Estou perdido."
+    ]
+   ]
+  },
+  {
+   "titulo": "O que você vai ouvir",
+   "frases": [
+    [
+     "Идите прямо.",
+     "Siga em frente."
+    ],
+    [
+     "На углу поверните налево.",
+     "Vire à esquerda na esquina."
+    ],
+    [
+     "На светофоре поверните направо.",
+     "Vire à direita no semáforo."
+    ],
+    [
+     "Это слева от вас.",
+     "Fica à sua esquerda."
+    ],
+    [
+     "Это рядом с банком.",
+     "Fica do lado do banco."
+    ],
+    [
+     "Это напротив, на другой стороне улицы.",
+     "Fica do outro lado da rua."
+    ],
+    [
+     "Это примерно десять минут пешком.",
+     "Fica a uns dez minutos a pé."
+    ]
+   ]
+  },
+  {
+   "titulo": "Confirmando",
+   "frases": [
+    [
+     "Значит, я поворачиваю налево и потом иду прямо?",
+     "Então eu viro à esquerda e depois sigo em frente?"
+    ],
+    [
+     "Извините, повторите, пожалуйста.",
+     "Desculpe, poderia repetir?"
+    ],
+    [
+     "Большое спасибо за помощь.",
+     "Obrigado pela ajuda."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Você",
+   "alvo": "Извините, как пройти к вокзалу?",
+   "pt": "Com licença, como chego à estação?"
+  },
+  {
+   "quem": "Pessoa",
+   "alvo": "Идите прямо и на светофоре поверните налево.",
+   "pt": "Siga em frente e vire à esquerda no semáforo."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Это далеко отсюда?",
+   "pt": "É longe daqui?"
+  },
+  {
+   "quem": "Pessoa",
+   "alvo": "Нет, примерно пять минут пешком. Это рядом с банком.",
+   "pt": "Não, fica a uns cinco minutos a pé. Fica do lado do banco."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Значит, на светофоре налево. Большое спасибо за помощь!",
+   "pt": "Então eu viro à esquerda no semáforo. Obrigado pela ajuda!"
+  }
+ ],
+ "palavras": [
+  [
+   "налево",
+   "à esquerda"
+  ],
+  [
+   "направо",
+   "à direita"
+  ],
+  [
+   "прямо",
+   "em frente"
+  ],
+  [
+   "угол",
+   "a esquina"
+  ],
+  [
+   "светофор",
+   "o semáforo"
+  ],
+  [
+   "квартал",
+   "o quarteirão"
+  ],
+  [
+   "пешеходный переход",
+   "a faixa de pedestres"
+  ],
+  [
+   "пешком",
+   "a pé"
+  ],
+  [
+   "напротив",
+   "em frente, do outro lado"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Вокзал» é a estação de trem",
+  "texto": "Para trem de longa distância, a estação é вокзал; станция é a estação de metrô ou de parada menor. E «como chego a…?» se diz как пройти к… (a pé) ou как доехать до… (de transporte): o verbo muda conforme o meio."
+ }
+}

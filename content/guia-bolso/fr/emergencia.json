@@ -1,0 +1,156 @@
+{
+ "idioma": "fr",
+ "slug": "emergencia",
+ "ordem": 12,
+ "nome": "Emergências",
+ "titulo": "Francês em emergências: pedir ajuda rápido",
+ "h1": "Francês em emergências: pedir socorro, polícia e objetos perdidos",
+ "descricao": "Frases prontas em francês para pedir ajuda numa emergência, chamar a polícia ou uma ambulância e comunicar perda ou roubo, com tradução e áudio. Grátis.",
+ "intro": "Em uma emergência as frases precisam ser curtas e claras. Na França e em toda a União Europeia o número é 112; saiba também o endereço de onde você está.",
+ "blocos": [
+  {
+   "titulo": "Pedindo ajuda",
+   "frases": [
+    [
+     "Au secours !",
+     "Socorro!"
+    ],
+    [
+     "Appelez une ambulance, s'il vous plaît.",
+     "Por favor, chame uma ambulância."
+    ],
+    [
+     "Appelez la police, s'il vous plaît.",
+     "Por favor, chame a polícia."
+    ],
+    [
+     "Il y a un blessé.",
+     "Tem uma pessoa ferida."
+    ],
+    [
+     "Il y a un incendie.",
+     "Tem um incêndio."
+    ],
+    [
+     "J'ai besoin d'aide.",
+     "Preciso de ajuda."
+    ]
+   ]
+  },
+  {
+   "titulo": "Perda e roubo",
+   "frases": [
+    [
+     "On m'a volé mon portefeuille.",
+     "Roubaram a minha carteira."
+    ],
+    [
+     "J'ai perdu mon passeport.",
+     "Perdi o meu passaporte."
+    ],
+    [
+     "Je voudrais porter plainte pour un vol.",
+     "Eu gostaria de registrar um roubo."
+    ],
+    [
+     "Où est le commissariat le plus proche ?",
+     "Onde fica a delegacia mais próxima?"
+    ],
+    [
+     "Je dois contacter le consulat du Brésil.",
+     "Preciso falar com o consulado brasileiro."
+    ]
+   ]
+  },
+  {
+   "titulo": "Dando informações",
+   "frases": [
+    [
+     "Je suis à cette adresse.",
+     "Estou neste endereço."
+    ],
+    [
+     "Je m'appelle Ana et je suis brésilienne.",
+     "Meu nome é Ana e sou do Brasil."
+    ],
+    [
+     "Je ne parle pas très bien français. Vous parlez portugais ?",
+     "Não falo francês muito bem. Você fala português?"
+    ],
+    [
+     "Il y a quelqu'un qui parle portugais ?",
+     "Tem alguém que fale português?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "112, quelle est votre urgence ?",
+   "pt": "112, qual é a sua emergência?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Il y a un blessé. Envoyez une ambulance, s'il vous plaît.",
+   "pt": "Tem uma pessoa ferida. Por favor, mande uma ambulância."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Quelle est votre adresse ?",
+   "pt": "Qual é o seu endereço?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Je suis au 25, rue de la République, devant la banque.",
+   "pt": "Estou na rue de la République, número 25, na frente do banco."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Les secours arrivent. Restez en ligne.",
+   "pt": "A ajuda está a caminho. Fique na linha."
+  }
+ ],
+ "palavras": [
+  [
+   "l'urgence",
+   "a emergência"
+  ],
+  [
+   "l'ambulance",
+   "a ambulância"
+  ],
+  [
+   "le commissariat",
+   "a delegacia"
+  ],
+  [
+   "blessé",
+   "ferido"
+  ],
+  [
+   "volé",
+   "roubado"
+  ],
+  [
+   "le vol",
+   "o roubo (e também o voo)"
+  ],
+  [
+   "le consulat",
+   "o consulado"
+  ],
+  [
+   "porter plainte",
+   "registrar queixa"
+  ],
+  [
+   "l'incendie",
+   "o incêndio"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Vol» é roubo e também voo",
+  "texto": "Em francês le vol tem dois sentidos: o voo do avião e o roubo. O contexto resolve: on m'a volé mon portefeuille (roubaram minha carteira). Para registrar a ocorrência, diga je voudrais porter plainte."
+ }
+}

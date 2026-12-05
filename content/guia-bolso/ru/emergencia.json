@@ -1,0 +1,156 @@
+{
+ "idioma": "ru",
+ "slug": "emergencia",
+ "ordem": 12,
+ "nome": "Emergências",
+ "titulo": "Russo em emergências: pedir ajuda rápido",
+ "h1": "Russo em emergências: pedir socorro, polícia e objetos perdidos",
+ "descricao": "Frases prontas em russo para pedir ajuda numa emergência, chamar a polícia ou uma ambulância e comunicar perda ou roubo, com tradução e áudio. Grátis.",
+ "intro": "Em uma emergência as frases precisam ser curtas e claras. Na Rússia o número único é 112 (polícia: 102, ambulância: 103); saiba também o endereço de onde você está.",
+ "blocos": [
+  {
+   "titulo": "Pedindo ajuda",
+   "frases": [
+    [
+     "Помогите!",
+     "Socorro!"
+    ],
+    [
+     "Вызовите, пожалуйста, скорую.",
+     "Por favor, chame uma ambulância."
+    ],
+    [
+     "Вызовите, пожалуйста, полицию.",
+     "Por favor, chame a polícia."
+    ],
+    [
+     "Человек ранен.",
+     "Tem uma pessoa ferida."
+    ],
+    [
+     "Пожар!",
+     "Tem um incêndio."
+    ],
+    [
+     "Мне нужна помощь.",
+     "Preciso de ajuda."
+    ]
+   ]
+  },
+  {
+   "titulo": "Perda e roubo",
+   "frases": [
+    [
+     "У меня украли кошелёк.",
+     "Roubaram a minha carteira."
+    ],
+    [
+     "Я потерял паспорт.",
+     "Perdi o meu passaporte."
+    ],
+    [
+     "Я хочу заявить о краже.",
+     "Eu gostaria de registrar um roubo."
+    ],
+    [
+     "Где ближайший отдел полиции?",
+     "Onde fica a delegacia mais próxima?"
+    ],
+    [
+     "Мне нужно связаться с консульством Бразилии.",
+     "Preciso falar com o consulado brasileiro."
+    ]
+   ]
+  },
+  {
+   "titulo": "Dando informações",
+   "frases": [
+    [
+     "Я нахожусь по этому адресу.",
+     "Estou neste endereço."
+    ],
+    [
+     "Меня зовут Ана, я из Бразилии.",
+     "Meu nome é Ana e sou do Brasil."
+    ],
+    [
+     "Я плохо говорю по-русски. Вы говорите по-португальски?",
+     "Não falo russo muito bem. Você fala português?"
+    ],
+    [
+     "Здесь кто-нибудь говорит по-португальски?",
+     "Tem alguém que fale português?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "112, что у вас случилось?",
+   "pt": "112, o que aconteceu?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Человек ранен. Пришлите, пожалуйста, скорую.",
+   "pt": "Tem uma pessoa ferida. Por favor, mande uma ambulância."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Какой у вас адрес?",
+   "pt": "Qual é o seu endereço?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Я на улице Ленина, дом 25, возле банка.",
+   "pt": "Estou na rua Lenin, número 25, perto do banco."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Помощь уже едет. Не кладите трубку.",
+   "pt": "A ajuda está a caminho. Fique na linha."
+  }
+ ],
+ "palavras": [
+  [
+   "экстренный случай",
+   "a emergência"
+  ],
+  [
+   "скорая помощь",
+   "a ambulância"
+  ],
+  [
+   "отдел полиции",
+   "a delegacia"
+  ],
+  [
+   "ранен",
+   "ferido"
+  ],
+  [
+   "украли",
+   "roubaram"
+  ],
+  [
+   "кража",
+   "o roubo, o furto"
+  ],
+  [
+   "консульство",
+   "o consulado"
+  ],
+  [
+   "заявить",
+   "registrar queixa"
+  ],
+  [
+   "пожар",
+   "o incêndio"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Украли» sem sujeito: roubaram",
+  "texto": "O russo usa o verbo no plural sem sujeito para dizer «roubaram»: у меня украли кошелёк (roubaram minha carteira). Uma mulher diz я потеряла паспорт, com -а no fim. E «Pegou fogo!» é simplesmente Пожар!"
+ }
+}

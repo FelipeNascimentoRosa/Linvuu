@@ -1,0 +1,169 @@
+{
+ "idioma": "es",
+ "slug": "compras",
+ "ordem": 10,
+ "nome": "Compras em lojas",
+ "titulo": "Espanhol nas compras: tamanhos, preços e trocas",
+ "h1": "Espanhol nas compras: provar, perguntar o preço, pagar e trocar",
+ "descricao": "Frases prontas em espanhol para fazer compras: pedir tamanho, provar roupa, perguntar o preço, pagar e trocar um produto, com tradução e áudio. Grátis.",
+ "intro": "Numa loja você vai pedir ajuda, perguntar tamanho e preço, provar e pagar. Estas frases também servem para trocar ou devolver um produto, o que em espanhol tem palavras próprias.",
+ "blocos": [
+  {
+   "titulo": "Olhando e provando",
+   "frases": [
+    [
+     "Solo estoy mirando, gracias.",
+     "Só estou olhando, obrigado."
+    ],
+    [
+     "¿Lo tiene en la talla M?",
+     "Vocês têm este no tamanho médio?"
+    ],
+    [
+     "¿Lo tiene en negro?",
+     "Vocês têm em preto?"
+    ],
+    [
+     "¿Me lo puedo probar?",
+     "Posso provar isto?"
+    ],
+    [
+     "¿Dónde están los probadores?",
+     "Onde ficam os provadores?"
+    ],
+    [
+     "Me queda pequeño. ¿Tiene una talla más?",
+     "Ficou pequeno. Vocês têm um tamanho maior?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Preço e pagamento",
+   "frases": [
+    [
+     "¿Cuánto cuesta esto?",
+     "Quanto custa isto?"
+    ],
+    [
+     "¿Esto está rebajado?",
+     "Isto está em promoção?"
+    ],
+    [
+     "¿El IVA está incluido en el precio?",
+     "O imposto (IVA) está incluído no preço?"
+    ],
+    [
+     "Me lo llevo.",
+     "Vou levar."
+    ],
+    [
+     "¿Puedo pagar con tarjeta?",
+     "Posso pagar com cartão?"
+    ],
+    [
+     "¿Me da una bolsa, por favor?",
+     "Pode me dar uma sacola, por favor?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Trocas e devoluções",
+   "frases": [
+    [
+     "Quería devolver esto.",
+     "Eu gostaria de devolver isto."
+    ],
+    [
+     "¿Lo puedo cambiar por otra talla?",
+     "Posso trocar por outro tamanho?"
+    ],
+    [
+     "Aquí tiene el tique.",
+     "Aqui está o recibo."
+    ],
+    [
+     "¿Me pueden devolver el dinero?",
+     "Posso ter o dinheiro de volta?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Vendedora",
+   "alvo": "¡Hola! ¿Le puedo ayudar en algo?",
+   "pt": "Oi! Posso ajudar a encontrar algo?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Sí. ¿Tiene esta chaqueta en la talla M?",
+   "pt": "Sim. Vocês têm esta jaqueta no tamanho médio?"
+  },
+  {
+   "quem": "Vendedora",
+   "alvo": "Voy a mirar. Aquí tiene.",
+   "pt": "Vou ver. Aqui está."
+  },
+  {
+   "quem": "Você",
+   "alvo": "¿Me la puedo probar?",
+   "pt": "Posso provar?"
+  },
+  {
+   "quem": "Vendedora",
+   "alvo": "Claro, los probadores están allí.",
+   "pt": "Claro, os provadores ficam ali."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Me queda bien. Me la llevo.",
+   "pt": "Ficou bom. Vou levar."
+  }
+ ],
+ "palavras": [
+  [
+   "la talla",
+   "o tamanho (de roupa)"
+  ],
+  [
+   "el probador",
+   "o provador"
+  ],
+  [
+   "las rebajas",
+   "a liquidação"
+  ],
+  [
+   "el precio",
+   "o preço"
+  ],
+  [
+   "el IVA",
+   "o imposto sobre o consumo"
+  ],
+  [
+   "el tique",
+   "o comprovante"
+  ],
+  [
+   "el reembolso",
+   "o reembolso"
+  ],
+  [
+   "cambiar",
+   "trocar"
+  ],
+  [
+   "devolver",
+   "devolver"
+  ],
+  [
+   "la caja",
+   "o caixa"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Talla» para roupa, «número» para sapato",
+  "texto": "Tamanho de roupa é la talla; de sapato é el número (¿Qué número calza?). E liquidação é rebajas, não «liquidación», que costuma ser queima por fechamento. Na Espanha o imposto (IVA) já vem no preço da etiqueta."
+ }
+}

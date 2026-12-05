@@ -1,0 +1,169 @@
+{
+ "idioma": "ru",
+ "slug": "compras",
+ "ordem": 10,
+ "nome": "Compras em lojas",
+ "titulo": "Russo nas compras: tamanhos, preços e trocas",
+ "h1": "Russo nas compras: provar, perguntar o preço, pagar e trocar",
+ "descricao": "Frases prontas em russo para fazer compras: pedir tamanho, provar roupa, perguntar o preço, pagar e trocar um produto, com tradução e áudio. Grátis.",
+ "intro": "Numa loja você vai pedir ajuda, perguntar tamanho e preço, provar e pagar. Estas frases também servem para trocar ou devolver um produto, o que em russo tem palavras próprias.",
+ "blocos": [
+  {
+   "titulo": "Olhando e provando",
+   "frases": [
+    [
+     "Я просто смотрю, спасибо.",
+     "Só estou olhando, obrigado."
+    ],
+    [
+     "У вас есть это в размере M?",
+     "Vocês têm este no tamanho médio?"
+    ],
+    [
+     "У вас есть это в чёрном цвете?",
+     "Vocês têm em preto?"
+    ],
+    [
+     "Можно примерить?",
+     "Posso provar isto?"
+    ],
+    [
+     "Где примерочные?",
+     "Onde ficam os provadores?"
+    ],
+    [
+     "Мне мало. Есть размер побольше?",
+     "Ficou pequeno. Vocês têm um tamanho maior?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Preço e pagamento",
+   "frases": [
+    [
+     "Сколько это стоит?",
+     "Quanto custa isto?"
+    ],
+    [
+     "Это со скидкой?",
+     "Isto está em promoção?"
+    ],
+    [
+     "Налог включён в цену?",
+     "O imposto está incluído no preço?"
+    ],
+    [
+     "Я возьму это.",
+     "Vou levar."
+    ],
+    [
+     "Можно оплатить картой?",
+     "Posso pagar com cartão?"
+    ],
+    [
+     "Дайте, пожалуйста, пакет.",
+     "Pode me dar uma sacola, por favor?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Trocas e devoluções",
+   "frases": [
+    [
+     "Я хотел бы это вернуть.",
+     "Eu gostaria de devolver isto."
+    ],
+    [
+     "Можно обменять на другой размер?",
+     "Posso trocar por outro tamanho?"
+    ],
+    [
+     "Вот чек.",
+     "Aqui está o recibo."
+    ],
+    [
+     "Можно вернуть деньги?",
+     "Posso ter o dinheiro de volta?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Vendedora",
+   "alvo": "Здравствуйте! Вам помочь?",
+   "pt": "Oi! Posso ajudar a encontrar algo?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Да. У вас есть эта куртка в размере M?",
+   "pt": "Sim. Vocês têm esta jaqueta no tamanho médio?"
+  },
+  {
+   "quem": "Vendedora",
+   "alvo": "Сейчас посмотрю. Вот, пожалуйста.",
+   "pt": "Vou ver. Aqui está."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Можно примерить?",
+   "pt": "Posso provar?"
+  },
+  {
+   "quem": "Vendedora",
+   "alvo": "Конечно, примерочные вон там.",
+   "pt": "Claro, os provadores ficam ali."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Хорошо сидит. Я возьму.",
+   "pt": "Ficou bom. Vou levar."
+  }
+ ],
+ "palavras": [
+  [
+   "размер",
+   "o tamanho"
+  ],
+  [
+   "примерочная",
+   "o provador"
+  ],
+  [
+   "скидка",
+   "o desconto"
+  ],
+  [
+   "цена",
+   "o preço"
+  ],
+  [
+   "налог",
+   "o imposto"
+  ],
+  [
+   "чек",
+   "o comprovante"
+  ],
+  [
+   "возврат денег",
+   "o reembolso"
+  ],
+  [
+   "обменять",
+   "trocar"
+  ],
+  [
+   "вернуть",
+   "devolver"
+  ],
+  [
+   "касса",
+   "o caixa"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Мне мало» é «ficou pequeno»",
+  "texto": "Para dizer que a roupa não serve, o russo usa мне мало (pequeno para mim) e мне велико (grande para mim). E скидка é desconto, a palavra das liquidações (скидки до 50%). Na Rússia o imposto já vem no preço da etiqueta."
+ }
+}

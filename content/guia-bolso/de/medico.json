@@ -1,0 +1,169 @@
+{
+ "idioma": "de",
+ "slug": "medico",
+ "ordem": 7,
+ "nome": "Médico e hospital",
+ "titulo": "Alemão no médico: frases para a consulta",
+ "h1": "Alemão no médico e no hospital: sintomas, dor e seguro",
+ "descricao": "Frases prontas em alemão para marcar consulta, descrever a dor e os sintomas, falar do seguro e entender o médico, com tradução e áudio. Grátis.",
+ "intro": "Numa consulta você precisa dizer onde dói, desde quando e como é a dor, e entender as orientações. Leve também o número do seu seguro de viagem. Em emergência na Alemanha, ligue 112.",
+ "blocos": [
+  {
+   "titulo": "Na recepção",
+   "frases": [
+    [
+     "Ich möchte einen Termin vereinbaren.",
+     "Eu gostaria de marcar uma consulta."
+    ],
+    [
+     "Ich muss zum Arzt.",
+     "Preciso ver um médico."
+    ],
+    [
+     "Ich habe eine Reiseversicherung.",
+     "Tenho seguro de viagem."
+    ],
+    [
+     "Hier ist meine Versicherungskarte.",
+     "Aqui está o cartão do meu seguro."
+    ],
+    [
+     "Wie lange muss ich warten?",
+     "Quanto tempo de espera?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Descrevendo o problema",
+   "frases": [
+    [
+     "Es tut hier weh.",
+     "Dói aqui."
+    ],
+    [
+     "Ich habe diese Schmerzen seit Montag.",
+     "Estou com esta dor desde segunda-feira."
+    ],
+    [
+     "Es ist ein stechender Schmerz.",
+     "A dor é aguda, em pontada."
+    ],
+    [
+     "Der Schmerz kommt und geht.",
+     "A dor vai e volta."
+    ],
+    [
+     "Mir ist schwindelig.",
+     "Estou tonto."
+    ],
+    [
+     "Ich kann nicht gut atmen.",
+     "Não consigo respirar direito."
+    ],
+    [
+     "Ich bin allergisch gegen Penicillin.",
+     "Sou alérgico a penicilina."
+    ],
+    [
+     "Ich nehme Medikamente gegen Bluthochdruck.",
+     "Tomo remédio para pressão."
+    ]
+   ]
+  },
+  {
+   "titulo": "Entendendo o médico",
+   "frases": [
+    [
+     "Was habe ich?",
+     "O que eu tenho?"
+    ],
+    [
+     "Ist es schlimm?",
+     "É grave?"
+    ],
+    [
+     "Muss ich Untersuchungen machen?",
+     "Preciso fazer algum exame?"
+    ],
+    [
+     "Können Sie mir das aufschreiben?",
+     "Poderia escrever isso para mim?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Médica",
+   "alvo": "Was fehlt Ihnen?",
+   "pt": "Qual parece ser o problema?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ich habe Bauchschmerzen. Es tut hier weh.",
+   "pt": "Estou com dor na barriga. Dói aqui."
+  },
+  {
+   "quem": "Médica",
+   "alvo": "Seit wann?",
+   "pt": "Há quanto tempo você está com isso?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Seit gestern Abend. Der Schmerz kommt und geht.",
+   "pt": "Desde ontem à noite. A dor vai e volta."
+  },
+  {
+   "quem": "Médica",
+   "alvo": "Sind Sie gegen ein Medikament allergisch?",
+   "pt": "Você é alérgico a algum remédio?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ja, gegen Penicillin.",
+   "pt": "Sim, a penicilina."
+  }
+ ],
+ "palavras": [
+  [
+   "der Termin",
+   "a consulta marcada"
+  ],
+  [
+   "die Versicherung",
+   "o seguro"
+  ],
+  [
+   "die Notaufnahme",
+   "o pronto-socorro"
+  ],
+  [
+   "die Symptome",
+   "os sintomas"
+  ],
+  [
+   "der Schmerz",
+   "a dor"
+  ],
+  [
+   "der Blutdruck",
+   "a pressão arterial"
+  ],
+  [
+   "die Untersuchung",
+   "o exame"
+  ],
+  [
+   "schwindelig",
+   "tonto"
+  ],
+  [
+   "wehtun",
+   "doer"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Es tut weh» e «Was fehlt Ihnen?»",
+  "texto": "Para dizer que dói, use es tut weh (dói) ou mir tut der Kopf weh (minha cabeça dói). E a pergunta do médico Was fehlt Ihnen? quer dizer «o que o senhor tem?», não «o que lhe falta». Termin é a consulta marcada."
+ }
+}

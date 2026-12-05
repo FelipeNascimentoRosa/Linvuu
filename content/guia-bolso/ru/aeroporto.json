@@ -1,0 +1,186 @@
+{
+ "idioma": "ru",
+ "slug": "aeroporto",
+ "ordem": 1,
+ "nome": "Aeroporto",
+ "titulo": "Russo no aeroporto: frases com áudio",
+ "h1": "Russo no aeroporto: check-in, segurança e embarque",
+ "descricao": "Frases prontas em russo para o check-in, a bagagem, a segurança e o portão de embarque, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Do balcão do check-in até a porta do avião, estas são as frases que você vai usar e ouvir. Toque no alto-falante para ouvir cada uma e repita em voz alta antes de viajar.",
+ "blocos": [
+  {
+   "titulo": "No check-in",
+   "frases": [
+    [
+     "Я хотел бы зарегистрироваться на рейс в Москву.",
+     "Eu gostaria de fazer o check-in do voo para Moscou."
+    ],
+    [
+     "Вот мой паспорт.",
+     "Aqui está o meu passaporte."
+    ],
+    [
+     "У меня один чемодан в багаж.",
+     "Tenho uma mala para despachar."
+    ],
+    [
+     "Можно взять это как ручную кладь?",
+     "Posso levar isto como bagagem de mão?"
+    ],
+    [
+     "Можно место у окна, пожалуйста?",
+     "Poderia me dar um assento na janela, por favor?"
+    ],
+    [
+     "Можно место у прохода, пожалуйста?",
+     "Poderia me dar um assento no corredor, por favor?"
+    ],
+    [
+     "Рейс вылетает вовремя?",
+     "O voo está no horário?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Na segurança",
+   "frases": [
+    [
+     "Мне нужно снять обувь?",
+     "Preciso tirar os sapatos?"
+    ],
+    [
+     "Нужно достать ноутбук из сумки?",
+     "Devo tirar o notebook da mala?"
+    ],
+    [
+     "У меня только жидкости меньше ста миллилитров.",
+     "Só tenho líquidos com menos de cem mililitros."
+    ],
+    [
+     "Мне можно проходить?",
+     "Posso passar agora?"
+    ]
+   ]
+  },
+  {
+   "titulo": "No portão de embarque",
+   "frases": [
+    [
+     "От какого выхода вылетает рейс?",
+     "De qual portão sai o voo?"
+    ],
+    [
+     "Во сколько начинается посадка?",
+     "A que horas começa o embarque?"
+    ],
+    [
+     "Это очередь для третьей группы?",
+     "Esta é a fila do grupo três?"
+    ],
+    [
+     "Мой рейс задерживается. Что мне делать?",
+     "Meu voo atrasou. O que eu devo fazer?"
+    ],
+    [
+     "Я опоздал на стыковочный рейс.",
+     "Perdi a minha conexão."
+    ]
+   ]
+  },
+  {
+   "titulo": "Na chegada",
+   "frases": [
+    [
+     "Где выдача багажа?",
+     "Onde fica a esteira de bagagens?"
+    ],
+    [
+     "Мой чемодан не прилетел.",
+     "A minha mala não chegou."
+    ],
+    [
+     "Где можно взять такси?",
+     "Onde eu pego um táxi?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "Доброе утро. Куда вы летите?",
+   "pt": "Bom dia. Para onde você vai voar hoje?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "В Москву. Вот мой паспорт.",
+   "pt": "Para Moscou. Aqui está o meu passaporte."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Спасибо. Будете сдавать багаж?",
+   "pt": "Obrigado. Vai despachar alguma mala?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Да, один чемодан. Можно место у окна, пожалуйста?",
+   "pt": "Sim, só uma. Poderia me dar um assento na janela, por favor?"
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Конечно. Вот ваш посадочный талон. Посадка начинается в девять сорок у выхода двенадцать.",
+   "pt": "Claro. Aqui está o seu cartão de embarque. O embarque começa às nove e quarenta no portão doze."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Большое спасибо.",
+   "pt": "Muito obrigado."
+  }
+ ],
+ "palavras": [
+  [
+   "посадочный талон",
+   "o cartão de embarque"
+  ],
+  [
+   "выход",
+   "o portão"
+  ],
+  [
+   "ручная кладь",
+   "a bagagem de mão"
+  ],
+  [
+   "багаж",
+   "a bagagem despachada"
+  ],
+  [
+   "задерживается",
+   "está atrasado"
+  ],
+  [
+   "отменён",
+   "cancelado"
+  ],
+  [
+   "стыковочный рейс",
+   "o voo de conexão"
+  ],
+  [
+   "выдача багажа",
+   "a esteira de bagagens"
+  ],
+  [
+   "вылет",
+   "a partida"
+  ],
+  [
+   "прилёт",
+   "a chegada"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Опоздать на рейс» é perder o voo",
+  "texto": "Para o voo que partiu sem você, o russo diz я опоздал на рейс (cheguei atrasado para o voo); uma mulher diz я опоздала. Потерять é perder algo que some: я потерял паспорт. E no painel, вылет são as partidas e прилёт as chegadas."
+ }
+}

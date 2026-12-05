@@ -1,0 +1,906 @@
+{
+ "idioma": "it",
+ "nome": "italiano",
+ "Nome": "Italiano",
+ "situacoes": {
+  "aeroporto": {
+   "frases": [
+    [
+     "Vorrei fare il check-in per il volo per Roma.",
+     "Eu gostaria de fazer o check-in do voo para Roma."
+    ],
+    "Ecco il mio passaporto.",
+    "Ho una valigia da imbarcare.",
+    "Posso portare questo come bagaglio a mano?",
+    "Potrei avere un posto vicino al finestrino, per favore?",
+    "Potrei avere un posto lato corridoio, per favore?",
+    "Il volo è in orario?",
+    "Devo togliermi le scarpe?",
+    "Devo tirare fuori il computer dalla borsa?",
+    "Ho solo liquidi sotto i cento millilitri.",
+    "Posso passare adesso?",
+    "Da quale uscita parte il volo?",
+    "A che ora inizia l'imbarco?",
+    "È questa la fila del gruppo tre?",
+    "Il mio volo è in ritardo. Cosa devo fare?",
+    "Ho perso la coincidenza.",
+    "Dov'è il ritiro bagagli?",
+    "La mia valigia non è arrivata.",
+    "Dove posso prendere un taxi?"
+   ],
+   "dialogo": [
+    "Buongiorno. Dove vola oggi?",
+    [
+     "A Roma. Ecco il mio passaporto.",
+     "Para Roma. Aqui está o meu passaporte."
+    ],
+    "Grazie. Ha bagagli da imbarcare?",
+    "Sì, solo uno. Potrei avere un posto vicino al finestrino, per favore?",
+    "Certo. Ecco la sua carta d'imbarco. L'imbarco inizia alle nove e quaranta all'uscita dodici.",
+    "Grazie mille."
+   ],
+   "palavras": [
+    [
+     "la carta d'imbarco",
+     "o cartão de embarque"
+    ],
+    [
+     "l'uscita, il gate",
+     "o portão"
+    ],
+    [
+     "il bagaglio a mano",
+     "a bagagem de mão"
+    ],
+    [
+     "il bagaglio da stiva",
+     "a mala despachada"
+    ],
+    [
+     "in ritardo",
+     "atrasado"
+    ],
+    [
+     "cancellato",
+     "cancelado"
+    ],
+    [
+     "la coincidenza",
+     "a conexão"
+    ],
+    [
+     "il ritiro bagagli",
+     "a esteira de bagagens"
+    ],
+    [
+     "le partenze",
+     "as partidas"
+    ],
+    [
+     "gli arrivi",
+     "as chegadas"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Coincidenza» é a conexão do voo",
+    "texto": "No aeroporto italiano, la coincidenza é o voo ou trem de conexão: ho perso la coincidenza (perdi a conexão). E o portão de embarque é l'uscita, a mesma palavra da saída; nos painéis também aparece gate."
+   }
+  },
+  "imigracao": {
+   "frases": [
+    "Qual è il motivo del suo viaggio?",
+    "Quanto tempo si ferma?",
+    "Dove alloggia?",
+    "È la prima volta che viene qui?",
+    "Viaggia da solo?",
+    "Ha il biglietto di ritorno?",
+    "Ha qualcosa da dichiarare?",
+    "Sono in vacanza.",
+    "Sono qui per lavoro.",
+    "Vado a trovare la mia famiglia.",
+    "Mi fermo dieci giorni.",
+    "Alloggio in un albergo in centro.",
+    "Ecco la prenotazione dell'albergo.",
+    "Sì, ecco il biglietto di ritorno.",
+    "No, non ho niente da dichiarare.",
+    "Scusi, può ripetere, per favore?",
+    "Può parlare più lentamente, per favore?",
+    [
+     "Non parlo molto bene l'italiano.",
+     "Eu não falo italiano muito bem."
+    ]
+   ],
+   "dialogo": [
+    "Buonasera. Passaporto, per favore.",
+    "Ecco.",
+    "Qual è il motivo del suo viaggio?",
+    "Sono in vacanza.",
+    "Quanto tempo si ferma?",
+    "Due settimane. Alloggio in un albergo in centro.",
+    "Buona permanenza."
+   ],
+   "palavras": [
+    [
+     "il passaporto",
+     "o passaporte"
+    ],
+    [
+     "il visto",
+     "o visto"
+    ],
+    [
+     "il motivo",
+     "o motivo"
+    ],
+    [
+     "il soggiorno",
+     "a estadia"
+    ],
+    [
+     "il biglietto di ritorno",
+     "a passagem de volta"
+    ],
+    [
+     "la dogana",
+     "a alfândega"
+    ],
+    [
+     "dichiarare",
+     "declarar"
+    ],
+    [
+     "la vacanza",
+     "as férias"
+    ],
+    [
+     "alloggiare",
+     "hospedar-se"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Vacanza» no singular está certo",
+    "texto": "Em italiano se diz sono in vacanza, no singular (in vacanze também existe, mas é menos comum). E fermarsi, que parece «ficar parado», aqui quer dizer ficar, permanecer: quanto tempo si ferma? é «quanto tempo vai ficar?»."
+   }
+  },
+  "hotel": {
+   "frases": [
+    "Buongiorno, ho una prenotazione a nome Silva.",
+    "Vorrei fare il check-in, per favore.",
+    "A che ora bisogna lasciare la camera?",
+    "La colazione è inclusa?",
+    "Qual è la password del wifi?",
+    "Posso lasciare qui i bagagli?",
+    "Potrei avere un asciugamano in più, per favore?",
+    "Mi può chiamare un taxi?",
+    "C'è una farmacia qui vicino?",
+    "Posso lasciare la camera più tardi?",
+    "L'aria condizionata non funziona.",
+    "Non c'è acqua calda.",
+    "Sono rimasto chiuso fuori dalla camera.",
+    "La mia chiave magnetica non funziona.",
+    "La camera è troppo rumorosa. Posso cambiare camera?",
+    "Vorrei fare il check-out.",
+    "Posso pagare con la carta?",
+    "Potrei avere una ricevuta, per favore?"
+   ],
+   "dialogo": [
+    "Buonasera. Come posso aiutarla?",
+    "Buonasera, ho una prenotazione a nome Silva.",
+    "Sì, tre notti. Posso vedere il suo passaporto?",
+    "Ecco. La colazione è inclusa?",
+    "Sì, dalle sette alle dieci. La sua camera è al quarto piano.",
+    "Perfetto. Qual è la password del wifi?"
+   ],
+   "palavras": [
+    [
+     "la prenotazione",
+     "a reserva"
+    ],
+    [
+     "la reception",
+     "a recepção"
+    ],
+    [
+     "la chiave magnetica",
+     "o cartão do quarto"
+    ],
+    [
+     "il piano",
+     "o andar"
+    ],
+    [
+     "l'asciugamano",
+     "a toalha"
+    ],
+    [
+     "i bagagli",
+     "a bagagem"
+    ],
+    [
+     "la ricevuta",
+     "o recibo"
+    ],
+    [
+     "l'ascensore",
+     "o elevador"
+    ],
+    [
+     "la camera",
+     "o quarto"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Camera» é o quarto",
+    "texto": "No hotel, la camera é o quarto, não a câmera fotográfica (que é la macchina fotografica). E il piano é o andar: al quarto piano, no quarto andar. Já o piano térreo é il piano terra."
+   }
+  },
+  "restaurante": {
+   "frases": [
+    "Un tavolo per due, per favore.",
+    "Avete prenotato?",
+    "Abbiamo una prenotazione per le otto.",
+    "Possiamo sederci fuori?",
+    "Posso vedere il menù, per favore?",
+    "Cosa mi consiglia?",
+    "Prendo il pollo, per favore.",
+    "Mi porta un bicchiere d'acqua?",
+    [
+     "Cottura media, per favore.",
+     "Ao ponto, por favor."
+    ],
+    "È servito con le patatine fritte?",
+    "Sono allergico alle arachidi.",
+    "Ci sono frutti a guscio?",
+    "Sono vegetariano.",
+    "Posso averlo senza cipolla?",
+    "Il conto, per favore.",
+    "Possiamo pagare separatamente?",
+    "Il servizio è incluso?",
+    "Posso pagare con la carta?"
+   ],
+   "dialogo": [
+    "Buonasera, avete deciso?",
+    "Sì. Cosa ci consiglia?",
+    "Il salmone alla griglia piace molto.",
+    "Prendo il salmone, per favore. Sono allergico alle arachidi.",
+    "Nessun problema, non ci sono arachidi. Da bere?",
+    "Solo acqua, per favore."
+   ],
+   "palavras": [
+    [
+     "il menù",
+     "o cardápio"
+    ],
+    [
+     "il cameriere",
+     "o garçom"
+    ],
+    [
+     "l'antipasto",
+     "a entrada"
+    ],
+    [
+     "il primo / il secondo",
+     "o primeiro prato (massa) / o segundo (carne ou peixe)"
+    ],
+    [
+     "il dolce",
+     "a sobremesa"
+    ],
+    [
+     "il conto",
+     "a conta"
+    ],
+    [
+     "la mancia",
+     "a gorjeta"
+    ],
+    [
+     "da asporto",
+     "para viagem"
+    ],
+    [
+     "il coperto",
+     "a taxa de couvert"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Coperto» vem na conta, e «primo» é a massa",
+    "texto": "Muitos restaurantes italianos cobram il coperto, uma taxa fixa por pessoa que já vem na conta; não é gorjeta. O cardápio é dividido em antipasto, primo (massa, risoto) e secondo (carne ou peixe). E «salada» de tomate é insalata, não salata, que quer dizer salgada."
+   }
+  },
+  "cafeteria": {
+   "frases": [
+    [
+     "Un cappuccino, per favore.",
+     "Um cappuccino, por favor."
+    ],
+    [
+     "Un caffè, per favore.",
+     "Um café expresso, por favor."
+    ],
+    "Posso averlo con latte d'avena?",
+    "Un decaffeinato, per favore.",
+    "Senza zucchero, grazie.",
+    "Prendo anche un cornetto.",
+    "Lo vuole piccolo o grande?",
+    [
+     "Al banco o al tavolo?",
+     "No balcão ou na mesa?"
+    ],
+    "Mi dice un nome per l'ordine?",
+    "Altro?",
+    [
+     "Al banco, per favore.",
+     "No balcão, por favor."
+    ],
+    "Da portare via, per favore.",
+    "Basta così, grazie.",
+    "Avete il wifi?"
+   ],
+   "dialogo": [
+    "Buongiorno! Cosa le preparo?",
+    [
+     "Un cappuccino con latte d'avena, per favore.",
+     "Um cappuccino com leite de aveia, por favor."
+    ],
+    [
+     "Certo. Al banco o al tavolo?",
+     "Claro. No balcão ou na mesa?"
+    ],
+    [
+     "Da portare via, per favore.",
+     "Para viagem, por favor."
+    ],
+    "Mi dice un nome per l'ordine?",
+    "Ana. Basta così, grazie."
+   ],
+   "palavras": [
+    [
+     "piccolo / grande",
+     "pequeno / grande"
+    ],
+    [
+     "il decaffeinato",
+     "o descafeinado"
+    ],
+    [
+     "il latte d'avena",
+     "o leite de aveia"
+    ],
+    [
+     "il latte intero",
+     "o leite integral"
+    ],
+    [
+     "il caffè freddo",
+     "o café gelado"
+    ],
+    [
+     "da portare via",
+     "para viagem"
+    ],
+    [
+     "al banco",
+     "no balcão, em pé"
+    ],
+    [
+     "il cornetto",
+     "o croissant italiano"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Latte» é leite, e «caffè» é expresso",
+    "texto": "Pedir un latte na Itália traz um copo de leite. Com café, peça un caffè latte ou un cappuccino. Un caffè é sempre um expresso curto. E tomar no balcão (al banco) costuma custar menos do que sentado (al tavolo)."
+   }
+  },
+  "farmacia": {
+   "frases": [
+    "Ho mal di testa.",
+    "Ho mal di gola.",
+    "Ho la febbre.",
+    "Ho la tosse.",
+    "Ho mal di pancia.",
+    "Ho la nausea.",
+    "Ho un'allergia.",
+    "Ha qualcosa per il mal di testa?",
+    "Ci vuole la ricetta per questo?",
+    "È sicuro per i bambini?",
+    "Cerco una crema solare.",
+    "Dove trovo i cerotti?",
+    "Ogni quanto devo prenderlo?",
+    "Prenda una compressa ogni otto ore.",
+    "Devo prenderlo a stomaco pieno?",
+    "Fa venire sonno?"
+   ],
+   "dialogo": [
+    "Buongiorno, come posso aiutarla?",
+    "Ho mal di gola e un po' di febbre.",
+    "Da quanto tempo?",
+    "Da ieri. Ci vuole la ricetta?",
+    "Per queste pastiglie no. Ne prenda una ogni tre ore.",
+    "Grazie. Devo prenderle a stomaco pieno?"
+   ],
+   "palavras": [
+    [
+     "la ricetta",
+     "a receita médica"
+    ],
+    [
+     "il farmacista",
+     "o farmacêutico"
+    ],
+    [
+     "la compressa",
+     "o comprimido"
+    ],
+    [
+     "l'antidolorifico",
+     "o analgésico"
+    ],
+    [
+     "la dose",
+     "a dose"
+    ],
+    [
+     "gli effetti collaterali",
+     "os efeitos colaterais"
+    ],
+    [
+     "il cerotto",
+     "o curativo adesivo"
+    ],
+    [
+     "la crema solare",
+     "o protetor solar"
+    ],
+    [
+     "lo sciroppo",
+     "o xarope"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Ho mal di…» e o falso amigo «raffreddato»",
+    "texto": "Em italiano a dor se diz ho mal di: mal di testa, mal di gola, mal di pancia. Resfriado é raffreddore (sono raffreddato). E «constipato» em italiano é intestino preso, como no inglês; não use para resfriado."
+   }
+  },
+  "medico": {
+   "intro": "Numa consulta você precisa dizer onde dói, desde quando e como é a dor, e entender as orientações. Leve também o número do seu seguro de viagem. Em emergência na Itália, ligue 112.",
+   "frases": [
+    "Vorrei prendere un appuntamento.",
+    "Ho bisogno di un medico.",
+    "Ho un'assicurazione di viaggio.",
+    "Ecco la tessera della mia assicurazione.",
+    "Quanto c'è da aspettare?",
+    "Mi fa male qui.",
+    "Ho questo dolore da lunedì.",
+    "È un dolore acuto.",
+    "Il dolore va e viene.",
+    "Mi gira la testa.",
+    "Faccio fatica a respirare.",
+    "Sono allergico alla penicillina.",
+    "Prendo medicine per la pressione.",
+    "Che cos'ho?",
+    "È grave?",
+    "Devo fare degli esami?",
+    "Me lo può scrivere?"
+   ],
+   "dialogo": [
+    "Che cosa si sente?",
+    "Ho mal di pancia. Mi fa male qui.",
+    "Da quando?",
+    "Da ieri sera. Il dolore va e viene.",
+    "È allergico a qualche farmaco?",
+    "Sì, alla penicillina."
+   ],
+   "palavras": [
+    [
+     "l'appuntamento",
+     "a consulta marcada"
+    ],
+    [
+     "l'assicurazione",
+     "o seguro"
+    ],
+    [
+     "il pronto soccorso",
+     "o pronto-socorro"
+    ],
+    [
+     "i sintomi",
+     "os sintomas"
+    ],
+    [
+     "il dolore",
+     "a dor"
+    ],
+    [
+     "la pressione",
+     "a pressão arterial"
+    ],
+    [
+     "gli esami",
+     "os exames"
+    ],
+    [
+     "mi gira la testa",
+     "estou tonto"
+    ],
+    [
+     "fare male",
+     "doer"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Mi fa male» para dizer que dói",
+    "texto": "Em italiano, «dói aqui» é mi fa male qui; no plural, mi fanno male i piedi. E pronto soccorso é o pronto-socorro mesmo, a palavra é quase igual. Para tontura, diga mi gira la testa (a cabeça me gira)."
+   }
+  },
+  "transporte": {
+   "frases": [
+    "Mi può portare a questo indirizzo?",
+    "Quanto costa fino all'aeroporto?",
+    "Si può fermare qui, per favore?",
+    "È lei il mio autista? È a nome di Ana.",
+    "Mi può aprire il bagagliaio?",
+    "Dove posso comprare il biglietto?",
+    "Un biglietto di sola andata, per favore.",
+    "Un biglietto di andata e ritorno, per favore.",
+    "Quale linea va in centro?",
+    "Devo cambiare treno?",
+    [
+     "È questo il binario per Firenze?",
+     "Esta é a plataforma certa para Florença?"
+    ],
+    "Questo autobus va al museo?",
+    "Quante fermate sono?",
+    "Mi può dire quando devo scendere?",
+    "Posso pagare con la carta?"
+   ],
+   "dialogo": [
+    "Scusi, questo autobus va al museo?",
+    "Sì.",
+    "Quante fermate sono?",
+    "Circa sei. È la fermata dopo il parco.",
+    "Mi può dire quando devo scendere?",
+    "Certo, nessun problema."
+   ],
+   "palavras": [
+    [
+     "il biglietto",
+     "a passagem, o bilhete"
+    ],
+    [
+     "sola andata",
+     "só de ida"
+    ],
+    [
+     "andata e ritorno",
+     "ida e volta"
+    ],
+    [
+     "la fermata",
+     "a parada"
+    ],
+    [
+     "il binario",
+     "a plataforma"
+    ],
+    [
+     "la linea",
+     "a linha"
+    ],
+    [
+     "scendere",
+     "descer"
+    ],
+    [
+     "salire",
+     "subir, embarcar"
+    ],
+    [
+     "convalidare",
+     "validar o bilhete"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "Valide o bilhete antes de embarcar",
+    "texto": "Na Itália, bilhetes de trem regional e de ônibus muitas vezes precisam ser validados (convalidare o timbrare) na máquina antes de subir; sem isso pode haver multa. E «parar» o táxi é fermarsi; a parada do ônibus é la fermata."
+   }
+  },
+  "pedir-informacao": {
+   "frases": [
+    "Scusi, come arrivo alla stazione?",
+    "È lontano da qui?",
+    "Ci si può andare a piedi?",
+    "C'è un supermercato qui vicino?",
+    "Me lo può mostrare sulla mappa?",
+    "Mi sono perso.",
+    "Vada sempre dritto.",
+    "Giri a sinistra all'angolo.",
+    "Giri a destra al semaforo.",
+    "È sulla sua sinistra.",
+    "È accanto alla banca.",
+    "È di fronte, dall'altra parte della strada.",
+    "È a circa dieci minuti a piedi.",
+    "Quindi giro a sinistra e poi vado dritto?",
+    "Scusi, può ripetere?",
+    "Grazie mille per l'aiuto."
+   ],
+   "dialogo": [
+    "Scusi, come arrivo alla stazione?",
+    "Vada sempre dritto e giri a sinistra al semaforo.",
+    "È lontano da qui?",
+    "No, è a circa cinque minuti a piedi. È accanto alla banca.",
+    "Quindi giro a sinistra al semaforo. Grazie mille per l'aiuto!"
+   ],
+   "palavras": [
+    [
+     "a sinistra",
+     "à esquerda"
+    ],
+    [
+     "a destra",
+     "à direita"
+    ],
+    [
+     "sempre dritto",
+     "sempre em frente"
+    ],
+    [
+     "l'angolo",
+     "a esquina"
+    ],
+    [
+     "il semaforo",
+     "o semáforo"
+    ],
+    [
+     "l'isolato",
+     "o quarteirão"
+    ],
+    [
+     "le strisce pedonali",
+     "a faixa de pedestres"
+    ],
+    [
+     "a piedi",
+     "a pé"
+    ],
+    [
+     "di fronte a",
+     "em frente a"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Sinistra» é só esquerda",
+    "texto": "A sinistra quer dizer à esquerda, sem nada de sinistro. À direita é a destra, e em frente é sempre dritto. Cuidado com o parecido diritto: «diritto» também significa direito (de lei), mas na rua é reto."
+   }
+  },
+  "compras": {
+   "frases": [
+    "Sto solo guardando, grazie.",
+    "Ce l'ha nella taglia M?",
+    "Ce l'ha in nero?",
+    "Posso provarlo?",
+    "Dove sono i camerini?",
+    "È troppo piccolo. Ha una taglia più grande?",
+    "Quanto costa?",
+    "È in saldo?",
+    [
+     "L'IVA è inclusa nel prezzo?",
+     "O imposto (IVA) está incluído no preço?"
+    ],
+    "Lo prendo.",
+    "Posso pagare con la carta?",
+    "Mi può dare una busta, per favore?",
+    "Vorrei restituire questo.",
+    "Posso cambiarlo con un'altra taglia?",
+    "Ecco lo scontrino.",
+    "Posso avere il rimborso?"
+   ],
+   "dialogo": [
+    "Buongiorno! Posso aiutarla?",
+    "Sì. Ha questa giacca nella taglia M?",
+    "Controllo. Ecco.",
+    "Posso provarla?",
+    "Certo, i camerini sono lì.",
+    "Mi sta bene. La prendo."
+   ],
+   "palavras": [
+    [
+     "la taglia",
+     "o tamanho (de roupa)"
+    ],
+    [
+     "il numero",
+     "o número (de sapato)"
+    ],
+    [
+     "il camerino",
+     "o provador"
+    ],
+    [
+     "i saldi",
+     "a liquidação"
+    ],
+    [
+     "il prezzo",
+     "o preço"
+    ],
+    [
+     "l'IVA",
+     "o imposto sobre o consumo"
+    ],
+    [
+     "lo scontrino",
+     "o comprovante"
+    ],
+    [
+     "il rimborso",
+     "o reembolso"
+    ],
+    [
+     "cambiare",
+     "trocar"
+    ],
+    [
+     "restituire",
+     "devolver"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "Guarde o «scontrino»",
+    "texto": "Na Itália, lo scontrino (o comprovante) é exigido para trocas e devoluções; guarde-o. E una busta é a sacola; il sacco é um saco grande. O imposto (IVA) já vem no preço da etiqueta."
+   }
+  },
+  "supermercado": {
+   "frases": [
+    "Scusi, dov'è il latte?",
+    "In quale corsia è il riso?",
+    "Avete pane senza glutine?",
+    "È fresco?",
+    [
+     "Mi dà due etti di prosciutto cotto, per favore?",
+     "Pode me dar duzentos gramas de presunto cozido, por favor?"
+    ],
+    "Affettato, per favore.",
+    "Va bene così, grazie.",
+    "Le serve una busta?",
+    "Ho portato la mia borsa.",
+    "Ha la carta fedeltà?",
+    "No, non ce l'ho.",
+    "Posso pagare con il telefono?",
+    "Credo che questo prezzo sia sbagliato."
+   ],
+   "dialogo": [
+    "Buongiorno, ha trovato tutto?",
+    "Sì, grazie.",
+    "Ha la carta fedeltà?",
+    "No, non ce l'ho.",
+    "Le serve una busta?",
+    "No, ho portato la mia borsa. Posso pagare con il telefono?"
+   ],
+   "palavras": [
+    [
+     "la corsia",
+     "o corredor"
+    ],
+    [
+     "il carrello",
+     "o carrinho"
+    ],
+    [
+     "il cestino",
+     "a cesta"
+    ],
+    [
+     "la cassa",
+     "o caixa"
+    ],
+    [
+     "la cassa automatica",
+     "o caixa de autoatendimento"
+    ],
+    [
+     "frutta e verdura",
+     "o hortifrúti"
+    ],
+    [
+     "il banco gastronomia",
+     "o balcão de frios"
+    ],
+    [
+     "lo scontrino",
+     "a nota, o recibo"
+    ],
+    [
+     "un etto",
+     "cem gramas"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Un etto» são cem gramas",
+    "texto": "No balcão de frios italiano o peso se pede em etti: un etto são cem gramas, due etti, duzentos. E prosciutto sozinho pode ser o cru; para o cozido, diga prosciutto cotto. Na fruta e verdura, use as luvas descartáveis antes de pegar."
+   }
+  },
+  "emergencia": {
+   "intro": "Em uma emergência as frases precisam ser curtas e claras. Na Itália e em toda a União Europeia o número é 112; saiba também o endereço de onde você está.",
+   "frases": [
+    "Aiuto!",
+    "Chiami un'ambulanza, per favore.",
+    "Chiami la polizia, per favore.",
+    "C'è una persona ferita.",
+    "C'è un incendio.",
+    "Ho bisogno di aiuto.",
+    "Mi hanno rubato il portafoglio.",
+    "Ho perso il passaporto.",
+    "Vorrei denunciare un furto.",
+    "Dov'è il commissariato più vicino?",
+    "Devo contattare il consolato del Brasile.",
+    "Sono a questo indirizzo.",
+    "Mi chiamo Ana e sono brasiliana.",
+    [
+     "Non parlo molto bene l'italiano. Parla portoghese?",
+     "Não falo italiano muito bem. Você fala português?"
+    ],
+    "C'è qualcuno che parla portoghese?"
+   ],
+   "dialogo": [
+    [
+     "112, qual è la sua emergenza?",
+     "112, qual é a sua emergência?"
+    ],
+    "C'è una persona ferita. Mandate un'ambulanza, per favore.",
+    "Qual è il suo indirizzo?",
+    [
+     "Sono in via Roma 25, davanti alla banca.",
+     "Estou na via Roma, número 25, na frente do banco."
+    ],
+    "I soccorsi stanno arrivando. Resti in linea."
+   ],
+   "palavras": [
+    [
+     "l'emergenza",
+     "a emergência"
+    ],
+    [
+     "l'ambulanza",
+     "a ambulância"
+    ],
+    [
+     "il commissariato",
+     "a delegacia"
+    ],
+    [
+     "ferito",
+     "ferido"
+    ],
+    [
+     "rubato",
+     "roubado"
+    ],
+    [
+     "il furto",
+     "o roubo, o furto"
+    ],
+    [
+     "il consolato",
+     "o consulado"
+    ],
+    [
+     "denunciare",
+     "registrar queixa"
+    ],
+    [
+     "l'incendio",
+     "o incêndio"
+    ]
+   ],
+   "armadilha": {
+    "titulo": "«Denunciare» é registrar a ocorrência",
+    "texto": "Na delegacia, fare una denuncia é simplesmente registrar a ocorrência, necessária para o seguro de viagem. E furto é o roubo em geral; rapina é o assalto com violência."
+   }
+  }
+ }
+}

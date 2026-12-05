@@ -73,5 +73,5 @@ export function situacaoParaHtml(s: SituacaoBolso, outras: SituacaoBolso[]): str
     + `<h2>${esc(T.palavras)}</h2><ul>${s.palavras.map(par).join('')}</ul>`
     + `<h2>${esc(s.armadilha.titulo)}</h2><p>${esc(s.armadilha.texto)}</p>`
     + (outras.length ? `<h2>${esc(T.outras)}</h2><ul>${outras.map((o) => `<li><a href="${caminhoBolso(o.idioma, o.slug)}">${esc(o.nome)}</a></li>`).join('')}</ul>` : '')
-    + `<p><a href="/curso/${esc(s.idioma)}">${esc(T.continuarCta)}</a> · <a href="${caminhoBolso()}">${esc(T.todas)}</a></p>`;
+    + `<p><a href="/curso/${esc(s.idioma)}">${esc(T.continuarCta(IDIOMAS_BOLSO[s.idioma as IdiomaBolso]?.nome ?? s.idioma))}</a> · <a href="${caminhoBolso()}">${esc(T.todas)}</a></p>`;
 }

@@ -1,0 +1,165 @@
+{
+ "idioma": "es",
+ "slug": "farmacia",
+ "ordem": 6,
+ "nome": "Farmácia",
+ "titulo": "Espanhol na farmácia: sintomas e remédios",
+ "h1": "Espanhol na farmácia: como explicar o sintoma e pedir o remédio",
+ "descricao": "Frases prontas em espanhol para explicar sintomas na farmácia, pedir um remédio e entender a dose, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Na farmácia você precisa dizer o que sente e entender como tomar o remédio. Estas frases ajudam a descrever o sintoma com clareza e a confirmar a dose. Em caso grave, procure um médico.",
+ "blocos": [
+  {
+   "titulo": "Dizendo o que você sente",
+   "frases": [
+    [
+     "Me duele la cabeza.",
+     "Estou com dor de cabeça."
+    ],
+    [
+     "Me duele la garganta.",
+     "Estou com dor de garganta."
+    ],
+    [
+     "Tengo fiebre.",
+     "Estou com febre."
+    ],
+    [
+     "Tengo tos.",
+     "Estou com tosse."
+    ],
+    [
+     "Me duele el estómago.",
+     "Estou com dor de barriga."
+    ],
+    [
+     "Estoy mareado.",
+     "Estou enjoado."
+    ],
+    [
+     "Tengo alergia.",
+     "Estou com alergia."
+    ]
+   ]
+  },
+  {
+   "titulo": "Pedindo o remédio",
+   "frases": [
+    [
+     "¿Tiene algo para el dolor de cabeza?",
+     "Você tem algo para dor de cabeça?"
+    ],
+    [
+     "¿Necesito receta para esto?",
+     "Preciso de receita para isto?"
+    ],
+    [
+     "¿Es seguro para niños?",
+     "Isto é seguro para crianças?"
+    ],
+    [
+     "Busco protector solar.",
+     "Estou procurando protetor solar."
+    ],
+    [
+     "¿Dónde están las tiritas?",
+     "Onde encontro curativos?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Entendendo a dose",
+   "frases": [
+    [
+     "¿Cada cuánto lo tengo que tomar?",
+     "De quanto em quanto tempo devo tomar?"
+    ],
+    [
+     "Tome una pastilla cada ocho horas.",
+     "Tome um comprimido a cada oito horas."
+    ],
+    [
+     "¿Lo tomo con comida?",
+     "Devo tomar junto com comida?"
+    ],
+    [
+     "¿Da sueño?",
+     "Isto dá sono?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Hola, ¿en qué le puedo ayudar?",
+   "pt": "Oi, como posso ajudar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Me duele la garganta y tengo un poco de fiebre.",
+   "pt": "Estou com dor de garganta e um pouco de febre."
+  },
+  {
+   "quem": "Farmacêutico",
+   "alvo": "¿Desde cuándo está así?",
+   "pt": "Há quanto tempo você está assim?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Desde ayer. ¿Necesito receta?",
+   "pt": "Desde ontem. Preciso de receita?"
+  },
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Para estas pastillas, no. Tome una cada tres horas.",
+   "pt": "Não para estas pastilhas. Tome uma a cada três horas."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Gracias. ¿Las tomo con comida?",
+   "pt": "Obrigado. Devo tomar junto com comida?"
+  }
+ ],
+ "palavras": [
+  [
+   "la receta",
+   "a receita médica"
+  ],
+  [
+   "el farmacéutico",
+   "o farmacêutico"
+  ],
+  [
+   "la pastilla",
+   "o comprimido"
+  ],
+  [
+   "el analgésico",
+   "o analgésico"
+  ],
+  [
+   "la dosis",
+   "a dose"
+  ],
+  [
+   "los efectos secundarios",
+   "os efeitos colaterais"
+  ],
+  [
+   "la tirita",
+   "o curativo adesivo"
+  ],
+  [
+   "el protector solar",
+   "o protetor solar"
+  ],
+  [
+   "el jarabe",
+   "o xarope"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Constipado» é resfriado, e «embarazada» é grávida",
+  "texto": "Na farmácia espanhola, estoy constipado quer dizer «estou resfriado», não intestino preso (que é estreñido). E nunca diga estoy embarazada para «estou envergonhada»: embarazada é grávida. Envergonhado se diz avergonzado."
+ }
+}

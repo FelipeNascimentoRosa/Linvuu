@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { glossariosPublicados } from './glossario-gate.mjs';
-import { caminhoBolso, situacoesPublicadas } from './guia-bolso-gate.mjs';
+import { caminhoBolso, IDIOMAS_BOLSO, situacoesPublicadas } from './guia-bolso-gate.mjs';
 
 const raiz = path.resolve(import.meta.dirname, '..');
 // Dois domínios: português no .com.br; inglês (raiz) no .com. `legado` = prefixo antigo, só para ler content/lastmod.json.
@@ -203,7 +203,7 @@ ${livrosDe('pt-BR', SITE_BR, false).join('\n')}
 ## Materiais gratuitos
 - ${md('Guias de alfabeto e pronúncia', `${SITE_BR}/materiais-gratuitos`)}: russo, alemão, francês, italiano e espanhol, com áudio e teste rápido, sem cadastro.
 - ${md('Glossário por idioma', `${SITE_BR}/glossario`)}: vocabulário de inglês, espanhol, francês, italiano, alemão e russo agrupado por assunto, com a tradução em português e áudio em cada palavra, sem cadastro.
-${BOLSO.length ? `- ${md('Guia de bolso', `${SITE_BR}/guia-de-bolso`)}: frases prontas em inglês por situação (aeroporto, hotel, farmácia, restaurante e outras), com tradução em português e áudio em cada frase, sem cadastro.\n` : ''}
+${BOLSO.length ? `- ${md('Guia de bolso', `${SITE_BR}/guia-de-bolso`)}: frases prontas por situação (aeroporto, hotel, farmácia, restaurante e outras) em ${[...new Set(BOLSO.map((s) => IDIOMAS_BOLSO[s.idioma].nome))].join(', ')}, com tradução em português e áudio em cada frase, sem cadastro.\n` : ''}
 ## Planos e preços
 - ${md('Página de planos', `${SITE_BR}/assinatura`)}
 - Mensal: ${real(BRL.mensal)} por mês, renovação automática.${fund ? ` Com o código ${fund[1]} (ex-alunos da Udemy): ${fund[2]} por mês, válido até ${fund[3]}.` : ''}

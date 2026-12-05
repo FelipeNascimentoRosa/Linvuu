@@ -23,7 +23,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-variation-settings:var(--fraunc
 @media(min-width:821px) and (max-width:1100px){.lv-head-in{gap:20px}.lv-nav{gap:16px;margin-left:0}}
 .lv-nav a:hover,.lv-entrar:hover{border-bottom-color:var(--ocre)}
 .lv-conta{display:flex;align-items:center;gap:20px;position:relative}
-.lv-head-cta{padding:9px 18px;font-size:14px}
+.lv-head-cta{padding:9px 18px;font-size:14px;white-space:nowrap}
 .lv-burger{display:none;background:none;border:0;color:var(--grafite);padding:8px;min-width:44px;min-height:44px;cursor:pointer}
 .lv-mobile{display:flex;flex-direction:column;padding:8px var(--pad) 20px;border-top:1px solid var(--linha);background:var(--papel)}
 .lv-mobile a:not(.btn){padding:12px 0;border-bottom:1px solid var(--linha);color:var(--grafite);text-decoration:none}

@@ -1,0 +1,165 @@
+{
+ "idioma": "ru",
+ "slug": "farmacia",
+ "ordem": 6,
+ "nome": "Farmácia",
+ "titulo": "Russo na farmácia: sintomas e remédios",
+ "h1": "Russo na farmácia: como explicar o sintoma e pedir o remédio",
+ "descricao": "Frases prontas em russo para explicar sintomas na farmácia, pedir um remédio e entender a dose, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Na farmácia você precisa dizer o que sente e entender como tomar o remédio. Estas frases ajudam a descrever o sintoma com clareza e a confirmar a dose. Em caso grave, procure um médico.",
+ "blocos": [
+  {
+   "titulo": "Dizendo o que você sente",
+   "frases": [
+    [
+     "У меня болит голова.",
+     "Estou com dor de cabeça."
+    ],
+    [
+     "У меня болит горло.",
+     "Estou com dor de garganta."
+    ],
+    [
+     "У меня температура.",
+     "Estou com febre."
+    ],
+    [
+     "У меня кашель.",
+     "Estou com tosse."
+    ],
+    [
+     "У меня болит живот.",
+     "Estou com dor de barriga."
+    ],
+    [
+     "Меня тошнит.",
+     "Estou enjoado."
+    ],
+    [
+     "У меня аллергия.",
+     "Estou com alergia."
+    ]
+   ]
+  },
+  {
+   "titulo": "Pedindo o remédio",
+   "frases": [
+    [
+     "У вас есть что-нибудь от головной боли?",
+     "Você tem algo para dor de cabeça?"
+    ],
+    [
+     "Для этого нужен рецепт?",
+     "Preciso de receita para isto?"
+    ],
+    [
+     "Это можно детям?",
+     "Isto é seguro para crianças?"
+    ],
+    [
+     "Я ищу солнцезащитный крем.",
+     "Estou procurando protetor solar."
+    ],
+    [
+     "Где пластыри?",
+     "Onde encontro curativos?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Entendendo a dose",
+   "frases": [
+    [
+     "Как часто это принимать?",
+     "De quanto em quanto tempo devo tomar?"
+    ],
+    [
+     "Принимайте по одной таблетке каждые восемь часов.",
+     "Tome um comprimido a cada oito horas."
+    ],
+    [
+     "Принимать во время еды?",
+     "Devo tomar junto com comida?"
+    ],
+    [
+     "От этого клонит в сон?",
+     "Isto dá sono?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Здравствуйте, чем могу помочь?",
+   "pt": "Oi, como posso ajudar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "У меня болит горло и небольшая температура.",
+   "pt": "Estou com dor de garganta e um pouco de febre."
+  },
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Давно?",
+   "pt": "Há quanto tempo você está assim?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Со вчерашнего дня. Нужен рецепт?",
+   "pt": "Desde ontem. Preciso de receita?"
+  },
+  {
+   "quem": "Farmacêutico",
+   "alvo": "Для этих пастилок не нужен. Принимайте по одной каждые три часа.",
+   "pt": "Não para estas pastilhas. Tome uma a cada três horas."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Спасибо. Принимать во время еды?",
+   "pt": "Obrigado. Devo tomar junto com comida?"
+  }
+ ],
+ "palavras": [
+  [
+   "рецепт",
+   "a receita médica"
+  ],
+  [
+   "фармацевт",
+   "o farmacêutico"
+  ],
+  [
+   "таблетка",
+   "o comprimido"
+  ],
+  [
+   "обезболивающее",
+   "o analgésico"
+  ],
+  [
+   "доза",
+   "a dose"
+  ],
+  [
+   "побочные эффекты",
+   "os efeitos colaterais"
+  ],
+  [
+   "пластырь",
+   "o curativo adesivo"
+  ],
+  [
+   "солнцезащитный крем",
+   "o protetor solar"
+  ],
+  [
+   "сироп",
+   "o xarope"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Температура» é febre",
+  "texto": "Em russo, у меня температура quer dizer «estou com febre», sem precisar de «alta». E a dor se diz com болит: у меня болит голова (minha cabeça dói), no plural болят зубы. Na Rússia muitos remédios saem sem receita, mas confirme com o farmacêutico."
+ }
+}

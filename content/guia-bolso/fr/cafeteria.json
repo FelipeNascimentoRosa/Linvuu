@@ -1,0 +1,153 @@
+{
+ "idioma": "fr",
+ "slug": "cafeteria",
+ "ordem": 5,
+ "nome": "Cafeteria",
+ "titulo": "Francês na cafeteria: pedir café e lanche",
+ "h1": "Francês na cafeteria: tamanho, tipo de leite e para viagem",
+ "descricao": "Frases prontas em francês para pedir café, escolher tamanho e leite, pedir um lanche e dizer se é para viagem, com tradução e áudio em cada frase. Grátis.",
+ "intro": "Na cafeteria o atendente fala rápido e faz várias perguntas em sequência: tamanho, leite, nome e se é para levar. Conhecer essas perguntas antes torna o pedido simples.",
+ "blocos": [
+  {
+   "titulo": "Fazendo o pedido",
+   "frases": [
+    [
+     "Je voudrais un café crème moyen, s'il vous plaît.",
+     "Eu queria um café com leite médio, por favor."
+    ],
+    [
+     "Un petit café noir, s'il vous plaît.",
+     "Um café preto pequeno, por favor."
+    ],
+    [
+     "Je peux l'avoir avec du lait d'avoine ?",
+     "Pode ser com leite de aveia?"
+    ],
+    [
+     "Un déca, s'il vous plaît.",
+     "Descafeinado, por favor."
+    ],
+    [
+     "Sans sucre, merci.",
+     "Sem açúcar, obrigado."
+    ],
+    [
+     "Je vais prendre aussi un croissant.",
+     "Pode me ver também um croissant?"
+    ]
+   ]
+  },
+  {
+   "titulo": "O que o atendente pergunta",
+   "frases": [
+    [
+     "Quelle taille ?",
+     "Qual tamanho você quer?"
+    ],
+    [
+     "Sur place ou à emporter ?",
+     "Para comer aqui ou para viagem?"
+    ],
+    [
+     "Vous pouvez me donner un prénom pour la commande ?",
+     "Pode me dizer um nome para o pedido?"
+    ],
+    [
+     "Et avec ceci ?",
+     "Vai querer mais alguma coisa?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Respostas rápidas",
+   "frases": [
+    [
+     "Sur place, s'il vous plaît.",
+     "Para comer aqui, por favor."
+    ],
+    [
+     "À emporter, s'il vous plaît.",
+     "Para viagem, por favor."
+    ],
+    [
+     "Ce sera tout, merci.",
+     "É só isso, obrigado."
+    ],
+    [
+     "Vous avez le wifi ?",
+     "Vocês têm Wi-Fi?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "Bonjour ! Qu'est-ce que je vous sers ?",
+   "pt": "Oi! O que vai ser?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Un café crème moyen avec du lait d'avoine, s'il vous plaît.",
+   "pt": "Um café com leite médio, com leite de aveia, por favor."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Bien sûr. Sur place ou à emporter ?",
+   "pt": "Claro. Para comer aqui ou para viagem?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "À emporter, s'il vous plaît.",
+   "pt": "Para viagem, por favor."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Vous pouvez me donner un prénom pour la commande ?",
+   "pt": "Pode me dizer um nome para o pedido?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ana. Ce sera tout, merci.",
+   "pt": "Ana. É só isso, obrigado."
+  }
+ ],
+ "palavras": [
+  [
+   "petit / moyen / grand",
+   "pequeno / médio / grande"
+  ],
+  [
+   "un déca",
+   "um descafeinado"
+  ],
+  [
+   "le lait d'avoine",
+   "o leite de aveia"
+  ],
+  [
+   "le lait entier",
+   "o leite integral"
+  ],
+  [
+   "le café glacé",
+   "o café gelado"
+  ],
+  [
+   "à emporter",
+   "para viagem"
+  ],
+  [
+   "sur place",
+   "para consumir aqui"
+  ],
+  [
+   "la viennoiserie",
+   "croissant, pão de chocolate e afins"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Un café» é um expresso",
+  "texto": "Pedir un café na França traz um expresso pequeno. Com leite, peça un café crème (ou un crème); um expresso com um pouco de leite é une noisette. E na hora de pedir, «je voudrais…» é o jeito educado; «je veux» soa como ordem."
+ }
+}

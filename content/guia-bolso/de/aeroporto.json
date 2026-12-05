@@ -1,0 +1,186 @@
+{
+ "idioma": "de",
+ "slug": "aeroporto",
+ "ordem": 1,
+ "nome": "Aeroporto",
+ "titulo": "Alemão no aeroporto: frases com áudio",
+ "h1": "Alemão no aeroporto: check-in, segurança e embarque",
+ "descricao": "Frases prontas em alemão para o check-in, a bagagem, a segurança e o portão de embarque, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Do balcão do check-in até a porta do avião, estas são as frases que você vai usar e ouvir. Toque no alto-falante para ouvir cada uma e repita em voz alta antes de viajar.",
+ "blocos": [
+  {
+   "titulo": "No check-in",
+   "frases": [
+    [
+     "Ich möchte für meinen Flug nach Berlin einchecken.",
+     "Eu gostaria de fazer o check-in do meu voo para Berlim."
+    ],
+    [
+     "Hier ist mein Reisepass.",
+     "Aqui está o meu passaporte."
+    ],
+    [
+     "Ich habe einen Koffer zum Aufgeben.",
+     "Tenho uma mala para despachar."
+    ],
+    [
+     "Kann ich das als Handgepäck mitnehmen?",
+     "Posso levar isto como bagagem de mão?"
+    ],
+    [
+     "Könnte ich einen Fensterplatz bekommen, bitte?",
+     "Poderia me dar um assento na janela, por favor?"
+    ],
+    [
+     "Könnte ich einen Platz am Gang bekommen, bitte?",
+     "Poderia me dar um assento no corredor, por favor?"
+    ],
+    [
+     "Ist der Flug pünktlich?",
+     "O voo está no horário?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Na segurança",
+   "frases": [
+    [
+     "Muss ich meine Schuhe ausziehen?",
+     "Preciso tirar os sapatos?"
+    ],
+    [
+     "Soll ich den Laptop aus der Tasche nehmen?",
+     "Devo tirar o notebook da mala?"
+    ],
+    [
+     "Ich habe nur Flüssigkeiten unter hundert Millilitern.",
+     "Só tenho líquidos com menos de cem mililitros."
+    ],
+    [
+     "Kann ich jetzt durchgehen?",
+     "Posso passar agora?"
+    ]
+   ]
+  },
+  {
+   "titulo": "No portão de embarque",
+   "frases": [
+    [
+     "Von welchem Gate geht der Flug?",
+     "De qual portão sai o voo?"
+    ],
+    [
+     "Wann beginnt das Boarding?",
+     "A que horas começa o embarque?"
+    ],
+    [
+     "Ist das die Schlange für Gruppe drei?",
+     "Esta é a fila do grupo três?"
+    ],
+    [
+     "Mein Flug hat Verspätung. Was soll ich tun?",
+     "Meu voo atrasou. O que eu devo fazer?"
+    ],
+    [
+     "Ich habe meinen Anschlussflug verpasst.",
+     "Perdi a minha conexão."
+    ]
+   ]
+  },
+  {
+   "titulo": "Na chegada",
+   "frases": [
+    [
+     "Wo ist die Gepäckausgabe?",
+     "Onde fica a esteira de bagagens?"
+    ],
+    [
+     "Mein Koffer ist nicht angekommen.",
+     "A minha mala não chegou."
+    ],
+    [
+     "Wo bekomme ich ein Taxi?",
+     "Onde eu pego um táxi?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "Guten Morgen. Wohin fliegen Sie heute?",
+   "pt": "Bom dia. Para onde você vai voar hoje?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Nach Berlin. Hier ist mein Reisepass.",
+   "pt": "Para Berlim. Aqui está o meu passaporte."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Danke. Möchten Sie Gepäck aufgeben?",
+   "pt": "Obrigado. Vai despachar alguma mala?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ja, nur einen Koffer. Könnte ich einen Fensterplatz bekommen, bitte?",
+   "pt": "Sim, só uma. Poderia me dar um assento na janela, por favor?"
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Natürlich. Hier ist Ihre Bordkarte. Das Boarding beginnt um neun Uhr vierzig an Gate zwölf.",
+   "pt": "Claro. Aqui está o seu cartão de embarque. O embarque começa às nove e quarenta no portão doze."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Vielen Dank.",
+   "pt": "Muito obrigado."
+  }
+ ],
+ "palavras": [
+  [
+   "die Bordkarte",
+   "o cartão de embarque"
+  ],
+  [
+   "das Gate",
+   "o portão"
+  ],
+  [
+   "das Handgepäck",
+   "a bagagem de mão"
+  ],
+  [
+   "das aufgegebene Gepäck",
+   "a mala despachada"
+  ],
+  [
+   "die Verspätung",
+   "o atraso"
+  ],
+  [
+   "annulliert, gestrichen",
+   "cancelado"
+  ],
+  [
+   "der Anschlussflug",
+   "o voo de conexão"
+  ],
+  [
+   "die Gepäckausgabe",
+   "a esteira de bagagens"
+  ],
+  [
+   "der Abflug",
+   "a partida"
+  ],
+  [
+   "die Ankunft",
+   "a chegada"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Verpassen» o voo, não «verlieren»",
+  "texto": "Para o voo ou trem que partiu sem você, o alemão usa verpassen: ich habe meinen Flug verpasst. Verlieren é perder algo que some (ich habe meinen Pass verloren). E Verspätung é atraso: o voo «tem atraso», der Flug hat Verspätung."
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "idioma": "it",
+ "slug": "pedir-informacao",
+ "ordem": 9,
+ "nome": "Pedir informação na rua",
+ "titulo": "Italiano para pedir informação na rua",
+ "h1": "Italiano para pedir informação: como chegar e entender a resposta",
+ "descricao": "Frases prontas em italiano para pedir informação na rua, perguntar como chegar a um lugar e entender as direções, com tradução e áudio em cada frase. Grátis.",
+ "intro": "Pedir informação é fácil; o difícil é entender a resposta. Por isso esta página traz também as frases que você vai ouvir de volta: vire à esquerda, siga em frente, fica do lado do banco.",
+ "blocos": [
+  {
+   "titulo": "Perguntando",
+   "frases": [
+    [
+     "Scusi, come arrivo alla stazione?",
+     "Com licença, como chego à estação?"
+    ],
+    [
+     "È lontano da qui?",
+     "É longe daqui?"
+    ],
+    [
+     "Ci si può andare a piedi?",
+     "Dá para ir a pé?"
+    ],
+    [
+     "C'è un supermercato qui vicino?",
+     "Tem um supermercado aqui perto?"
+    ],
+    [
+     "Me lo può mostrare sulla mappa?",
+     "Poderia me mostrar no mapa?"
+    ],
+    [
+     "Mi sono perso.",
+     "Estou perdido."
+    ]
+   ]
+  },
+  {
+   "titulo": "O que você vai ouvir",
+   "frases": [
+    [
+     "Vada sempre dritto.",
+     "Siga em frente."
+    ],
+    [
+     "Giri a sinistra all'angolo.",
+     "Vire à esquerda na esquina."
+    ],
+    [
+     "Giri a destra al semaforo.",
+     "Vire à direita no semáforo."
+    ],
+    [
+     "È sulla sua sinistra.",
+     "Fica à sua esquerda."
+    ],
+    [
+     "È accanto alla banca.",
+     "Fica do lado do banco."
+    ],
+    [
+     "È di fronte, dall'altra parte della strada.",
+     "Fica do outro lado da rua."
+    ],
+    [
+     "È a circa dieci minuti a piedi.",
+     "Fica a uns dez minutos a pé."
+    ]
+   ]
+  },
+  {
+   "titulo": "Confirmando",
+   "frases": [
+    [
+     "Quindi giro a sinistra e poi vado dritto?",
+     "Então eu viro à esquerda e depois sigo em frente?"
+    ],
+    [
+     "Scusi, può ripetere?",
+     "Desculpe, poderia repetir?"
+    ],
+    [
+     "Grazie mille per l'aiuto.",
+     "Obrigado pela ajuda."
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Você",
+   "alvo": "Scusi, come arrivo alla stazione?",
+   "pt": "Com licença, como chego à estação?"
+  },
+  {
+   "quem": "Pessoa",
+   "alvo": "Vada sempre dritto e giri a sinistra al semaforo.",
+   "pt": "Siga em frente e vire à esquerda no semáforo."
+  },
+  {
+   "quem": "Você",
+   "alvo": "È lontano da qui?",
+   "pt": "É longe daqui?"
+  },
+  {
+   "quem": "Pessoa",
+   "alvo": "No, è a circa cinque minuti a piedi. È accanto alla banca.",
+   "pt": "Não, fica a uns cinco minutos a pé. Fica do lado do banco."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Quindi giro a sinistra al semaforo. Grazie mille per l'aiuto!",
+   "pt": "Então eu viro à esquerda no semáforo. Obrigado pela ajuda!"
+  }
+ ],
+ "palavras": [
+  [
+   "a sinistra",
+   "à esquerda"
+  ],
+  [
+   "a destra",
+   "à direita"
+  ],
+  [
+   "sempre dritto",
+   "sempre em frente"
+  ],
+  [
+   "l'angolo",
+   "a esquina"
+  ],
+  [
+   "il semaforo",
+   "o semáforo"
+  ],
+  [
+   "l'isolato",
+   "o quarteirão"
+  ],
+  [
+   "le strisce pedonali",
+   "a faixa de pedestres"
+  ],
+  [
+   "a piedi",
+   "a pé"
+  ],
+  [
+   "di fronte a",
+   "em frente a"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Sinistra» é só esquerda",
+  "texto": "A sinistra quer dizer à esquerda, sem nada de sinistro. À direita é a destra, e em frente é sempre dritto. Cuidado com o parecido diritto: «diritto» também significa direito (de lei), mas na rua é reto."
+ }
+}

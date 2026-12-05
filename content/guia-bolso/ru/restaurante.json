@@ -1,0 +1,178 @@
+{
+ "idioma": "ru",
+ "slug": "restaurante",
+ "ordem": 4,
+ "nome": "Restaurante",
+ "titulo": "Russo no restaurante: como pedir e pagar",
+ "h1": "Russo no restaurante: pedir mesa, fazer o pedido e pagar a conta",
+ "descricao": "Frases prontas em russo para pedir mesa, fazer o pedido, falar de alergias e pedir a conta, com tradução em português e áudio em cada frase. Grátis.",
+ "intro": "Num restaurante a conversa segue sempre a mesma ordem: mesa, pedido, dúvidas sobre o prato e a conta. Com estas frases você passa por todas as etapas sem apontar para o cardápio.",
+ "blocos": [
+  {
+   "titulo": "Na entrada",
+   "frases": [
+    [
+     "Столик на двоих, пожалуйста.",
+     "Uma mesa para dois, por favor."
+    ],
+    [
+     "У вас забронировано?",
+     "Você tem reserva?"
+    ],
+    [
+     "У нас бронь на восемь часов.",
+     "Temos uma reserva para as oito."
+    ],
+    [
+     "Можно сесть на улице?",
+     "Podemos sentar lá fora?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Fazendo o pedido",
+   "frases": [
+    [
+     "Можно меню, пожалуйста?",
+     "Posso ver o cardápio, por favor?"
+    ],
+    [
+     "Что вы посоветуете?",
+     "O que você recomenda?"
+    ],
+    [
+     "Мне курицу, пожалуйста.",
+     "Vou querer o frango, por favor."
+    ],
+    [
+     "Можно стакан воды?",
+     "Pode me trazer um copo de água?"
+    ],
+    [
+     "Средней прожарки, пожалуйста.",
+     "Ao ponto, por favor."
+    ],
+    [
+     "Это подаётся с картошкой фри?",
+     "Isto vem com batata frita?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Alergias e restrições",
+   "frases": [
+    [
+     "У меня аллергия на арахис.",
+     "Sou alérgico a amendoim."
+    ],
+    [
+     "Здесь есть орехи?",
+     "Isto tem castanhas?"
+    ],
+    [
+     "Я вегетарианец.",
+     "Sou vegetariano."
+    ],
+    [
+     "Можно без лука?",
+     "Pode ser sem cebola?"
+    ]
+   ]
+  },
+  {
+   "titulo": "A conta",
+   "frases": [
+    [
+     "Счёт, пожалуйста.",
+     "Pode trazer a conta, por favor?"
+    ],
+    [
+     "Можно заплатить раздельно?",
+     "Podemos pagar separado?"
+    ],
+    [
+     "Чаевые включены?",
+     "A gorjeta está incluída?"
+    ],
+    [
+     "Можно оплатить картой?",
+     "Posso pagar com cartão?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Garçom",
+   "alvo": "Добрый вечер, вы готовы заказать?",
+   "pt": "Oi, vocês estão prontos para pedir?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Да. Что вы посоветуете?",
+   "pt": "Sim. O que você recomenda?"
+  },
+  {
+   "quem": "Garçom",
+   "alvo": "Лосось на гриле очень популярен.",
+   "pt": "O salmão grelhado sai muito."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Мне лосося, пожалуйста. У меня аллергия на арахис.",
+   "pt": "Vou querer o salmão, por favor. Sou alérgico a amendoim."
+  },
+  {
+   "quem": "Garçom",
+   "alvo": "Не беспокойтесь, арахиса там нет. Что будете пить?",
+   "pt": "Sem problema, não tem amendoim. Algo para beber?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Только воду, пожалуйста.",
+   "pt": "Só água, por favor."
+  }
+ ],
+ "palavras": [
+  [
+   "меню",
+   "o cardápio"
+  ],
+  [
+   "официант",
+   "o garçom"
+  ],
+  [
+   "закуска",
+   "a entrada"
+  ],
+  [
+   "горячее, основное блюдо",
+   "o prato principal"
+  ],
+  [
+   "десерт",
+   "a sobremesa"
+  ],
+  [
+   "счёт",
+   "a conta"
+  ],
+  [
+   "чаевые",
+   "a gorjeta"
+  ],
+  [
+   "с собой",
+   "para viagem"
+  ],
+  [
+   "бизнес-ланч",
+   "o almoço executivo"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Мне…» para pedir, sem verbo",
+  "texto": "No restaurante russo o pedido mais natural é мне + o prato: мне курицу (para mim, o frango), com o nome do prato no acusativo. Dizer я хочу soa direto demais. A gorjeta (чаевые) costuma ficar em torno de dez por cento, à parte da conta."
+ }
+}

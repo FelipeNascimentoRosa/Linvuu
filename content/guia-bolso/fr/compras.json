@@ -1,0 +1,169 @@
+{
+ "idioma": "fr",
+ "slug": "compras",
+ "ordem": 10,
+ "nome": "Compras em lojas",
+ "titulo": "Francês nas compras: tamanhos, preços e trocas",
+ "h1": "Francês nas compras: provar, perguntar o preço, pagar e trocar",
+ "descricao": "Frases prontas em francês para fazer compras: pedir tamanho, provar roupa, perguntar o preço, pagar e trocar um produto, com tradução e áudio. Grátis.",
+ "intro": "Numa loja você vai pedir ajuda, perguntar tamanho e preço, provar e pagar. Estas frases também servem para trocar ou devolver um produto, o que em francês tem palavras próprias.",
+ "blocos": [
+  {
+   "titulo": "Olhando e provando",
+   "frases": [
+    [
+     "Je regarde seulement, merci.",
+     "Só estou olhando, obrigado."
+    ],
+    [
+     "Vous l'avez en taille M ?",
+     "Vocês têm este no tamanho médio?"
+    ],
+    [
+     "Vous l'avez en noir ?",
+     "Vocês têm em preto?"
+    ],
+    [
+     "Je peux l'essayer ?",
+     "Posso provar isto?"
+    ],
+    [
+     "Où sont les cabines d'essayage ?",
+     "Onde ficam os provadores?"
+    ],
+    [
+     "C'est trop petit. Vous avez la taille au-dessus ?",
+     "Ficou pequeno. Vocês têm um tamanho maior?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Preço e pagamento",
+   "frases": [
+    [
+     "Combien ça coûte ?",
+     "Quanto custa isto?"
+    ],
+    [
+     "C'est en solde ?",
+     "Isto está em promoção?"
+    ],
+    [
+     "La TVA est comprise dans le prix ?",
+     "O imposto (TVA) está incluído no preço?"
+    ],
+    [
+     "Je le prends.",
+     "Vou levar."
+    ],
+    [
+     "Je peux payer par carte ?",
+     "Posso pagar com cartão?"
+    ],
+    [
+     "Je pourrais avoir un sac, s'il vous plaît ?",
+     "Pode me dar uma sacola, por favor?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Trocas e devoluções",
+   "frases": [
+    [
+     "Je voudrais rendre cet article.",
+     "Eu gostaria de devolver isto."
+    ],
+    [
+     "Je peux l'échanger contre une autre taille ?",
+     "Posso trocar por outro tamanho?"
+    ],
+    [
+     "Voici le ticket de caisse.",
+     "Aqui está o recibo."
+    ],
+    [
+     "Je peux être remboursé ?",
+     "Posso ter o dinheiro de volta?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Vendedora",
+   "alvo": "Bonjour ! Je peux vous aider ?",
+   "pt": "Oi! Posso ajudar a encontrar algo?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Oui. Vous avez cette veste en taille M ?",
+   "pt": "Sim. Vocês têm esta jaqueta no tamanho médio?"
+  },
+  {
+   "quem": "Vendedora",
+   "alvo": "Je regarde. Voilà.",
+   "pt": "Vou ver. Aqui está."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Je peux l'essayer ?",
+   "pt": "Posso provar?"
+  },
+  {
+   "quem": "Vendedora",
+   "alvo": "Bien sûr, les cabines sont là-bas.",
+   "pt": "Claro, os provadores ficam ali."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Elle me va bien. Je la prends.",
+   "pt": "Ficou bom. Vou levar."
+  }
+ ],
+ "palavras": [
+  [
+   "la taille",
+   "o tamanho (de roupa)"
+  ],
+  [
+   "la pointure",
+   "o número (de sapato)"
+  ],
+  [
+   "la cabine d'essayage",
+   "o provador"
+  ],
+  [
+   "les soldes",
+   "a liquidação"
+  ],
+  [
+   "le prix",
+   "o preço"
+  ],
+  [
+   "la TVA",
+   "o imposto sobre o consumo"
+  ],
+  [
+   "le ticket de caisse",
+   "o comprovante"
+  ],
+  [
+   "le remboursement",
+   "o reembolso"
+  ],
+  [
+   "échanger",
+   "trocar"
+  ],
+  [
+   "rendre",
+   "devolver"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Solde» é liquidação, e «la taille» só serve para roupa",
+  "texto": "En solde quer dizer em liquidação (as soldes têm datas fixas na França). Tamanho de roupa é la taille; de sapato é la pointure. E na França o imposto (TVA) já vem no preço da etiqueta."
+ }
+}

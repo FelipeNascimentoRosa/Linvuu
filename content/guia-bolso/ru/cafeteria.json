@@ -1,0 +1,153 @@
+{
+ "idioma": "ru",
+ "slug": "cafeteria",
+ "ordem": 5,
+ "nome": "Cafeteria",
+ "titulo": "Russo na cafeteria: pedir café e lanche",
+ "h1": "Russo na cafeteria: tamanho, tipo de leite e para viagem",
+ "descricao": "Frases prontas em russo para pedir café, escolher tamanho e leite, pedir um lanche e dizer se é para viagem, com tradução e áudio em cada frase. Grátis.",
+ "intro": "Na cafeteria o atendente fala rápido e faz várias perguntas em sequência: tamanho, leite, nome e se é para levar. Conhecer essas perguntas antes torna o pedido simples.",
+ "blocos": [
+  {
+   "titulo": "Fazendo o pedido",
+   "frases": [
+    [
+     "Средний латте, пожалуйста.",
+     "Um latte médio, por favor."
+    ],
+    [
+     "Маленький чёрный кофе, пожалуйста.",
+     "Um café preto pequeno, por favor."
+    ],
+    [
+     "Можно на овсяном молоке?",
+     "Pode ser com leite de aveia?"
+    ],
+    [
+     "Кофе без кофеина, пожалуйста.",
+     "Descafeinado, por favor."
+    ],
+    [
+     "Без сахара, спасибо.",
+     "Sem açúcar, obrigado."
+    ],
+    [
+     "И ещё круассан, пожалуйста.",
+     "Pode me ver também um croissant?"
+    ]
+   ]
+  },
+  {
+   "titulo": "O que o atendente pergunta",
+   "frases": [
+    [
+     "Какой размер?",
+     "Qual tamanho você quer?"
+    ],
+    [
+     "Здесь или с собой?",
+     "Para comer aqui ou para viagem?"
+    ],
+    [
+     "Как вас зовут? Для заказа.",
+     "Pode me dizer um nome para o pedido?"
+    ],
+    [
+     "Что-нибудь ещё?",
+     "Vai querer mais alguma coisa?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Respostas rápidas",
+   "frases": [
+    [
+     "Здесь, пожалуйста.",
+     "Para comer aqui, por favor."
+    ],
+    [
+     "С собой, пожалуйста.",
+     "Para viagem, por favor."
+    ],
+    [
+     "Это всё, спасибо.",
+     "É só isso, obrigado."
+    ],
+    [
+     "У вас есть вайфай?",
+     "Vocês têm Wi-Fi?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Atendente",
+   "alvo": "Здравствуйте! Что вам приготовить?",
+   "pt": "Oi! O que vai ser?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Средний латте на овсяном молоке, пожалуйста.",
+   "pt": "Um latte médio com leite de aveia, por favor."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Конечно. Здесь или с собой?",
+   "pt": "Claro. Para comer aqui ou para viagem?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "С собой, пожалуйста.",
+   "pt": "Para viagem, por favor."
+  },
+  {
+   "quem": "Atendente",
+   "alvo": "Как вас зовут? Для заказа.",
+   "pt": "Pode me dizer um nome para o pedido?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Ана. Это всё, спасибо.",
+   "pt": "Ana. É só isso, obrigado."
+  }
+ ],
+ "palavras": [
+  [
+   "маленький / средний / большой",
+   "pequeno / médio / grande"
+  ],
+  [
+   "без кофеина",
+   "descafeinado"
+  ],
+  [
+   "овсяное молоко",
+   "o leite de aveia"
+  ],
+  [
+   "цельное молоко",
+   "o leite integral"
+  ],
+  [
+   "холодный кофе",
+   "o café gelado"
+  ],
+  [
+   "с собой",
+   "para viagem"
+  ],
+  [
+   "здесь",
+   "para consumir aqui"
+  ],
+  [
+   "выпечка",
+   "os doces e salgados de padaria"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Кофе» é masculino",
+  "texto": "Mesmo terminando em -е, кофе é masculino na norma: чёрный кофе, мой кофе (na fala informal muita gente usa neutro, mas evite em texto formal). E o natural para «para viagem» é с собой, literalmente «consigo»."
+ }
+}

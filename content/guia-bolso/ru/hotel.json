@@ -1,0 +1,178 @@
+{
+ "idioma": "ru",
+ "slug": "hotel",
+ "ordem": 3,
+ "nome": "Hotel",
+ "titulo": "Russo no hotel: frases para a recepção",
+ "h1": "Russo no hotel: check-in, pedidos e problemas no quarto",
+ "descricao": "Frases prontas em russo para fazer o check-in, pedir algo à recepção, resolver problemas no quarto e fazer o check-out, com tradução e áudio. Grátis.",
+ "intro": "Na recepção de um hotel você vai confirmar a reserva, perguntar horários e, às vezes, pedir ajuda com o quarto. Estas frases cobrem a estadia inteira, da chegada à saída.",
+ "blocos": [
+  {
+   "titulo": "Na chegada",
+   "frases": [
+    [
+     "Здравствуйте, у меня бронь на имя Силва.",
+     "Olá, tenho uma reserva no nome de Silva."
+    ],
+    [
+     "Я хотел бы заселиться, пожалуйста.",
+     "Eu gostaria de fazer o check-in, por favor."
+    ],
+    [
+     "Во сколько нужно освободить номер?",
+     "A que horas é o check-out?"
+    ],
+    [
+     "Завтрак включён?",
+     "O café da manhã está incluído?"
+    ],
+    [
+     "Какой пароль от вайфая?",
+     "Qual é a senha do Wi-Fi?"
+    ],
+    [
+     "Можно оставить здесь багаж?",
+     "Posso deixar a minha bagagem aqui?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Pedidos",
+   "frases": [
+    [
+     "Можно ещё одно полотенце, пожалуйста?",
+     "Poderia me dar uma toalha extra, por favor?"
+    ],
+    [
+     "Вы можете вызвать мне такси?",
+     "Poderia chamar um táxi para mim?"
+    ],
+    [
+     "Здесь рядом есть аптека?",
+     "Tem uma farmácia aqui perto?"
+    ],
+    [
+     "Можно выехать попозже?",
+     "Posso fazer o check-out mais tarde?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Problemas no quarto",
+   "frases": [
+    [
+     "Кондиционер не работает.",
+     "O ar-condicionado não está funcionando."
+    ],
+    [
+     "Нет горячей воды.",
+     "Não tem água quente."
+    ],
+    [
+     "Я захлопнул дверь, а ключ остался в номере.",
+     "Fiquei trancado fora do quarto."
+    ],
+    [
+     "Моя карта-ключ не работает.",
+     "O meu cartão do quarto não funciona."
+    ],
+    [
+     "В номере очень шумно. Можно поменять номер?",
+     "O quarto é barulhento demais. Posso trocar de quarto?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Na saída",
+   "frases": [
+    [
+     "Я хотел бы выехать.",
+     "Eu gostaria de fazer o check-out."
+    ],
+    [
+     "Можно оплатить картой?",
+     "Posso pagar com cartão?"
+    ],
+    [
+     "Можно чек, пожалуйста?",
+     "Poderia me dar um recibo, por favor?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Recepção",
+   "alvo": "Добрый вечер. Чем могу помочь?",
+   "pt": "Boa noite. Como posso ajudar?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Здравствуйте, у меня бронь на имя Силва.",
+   "pt": "Olá, tenho uma reserva no nome de Silva."
+  },
+  {
+   "quem": "Recepção",
+   "alvo": "Да, три ночи. Можно ваш паспорт?",
+   "pt": "Sim, três noites. Posso ver o seu passaporte?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Вот, пожалуйста. Завтрак включён?",
+   "pt": "Aqui está. O café da manhã está incluído?"
+  },
+  {
+   "quem": "Recepção",
+   "alvo": "Да, с семи до десяти. Ваш номер на четвёртом этаже.",
+   "pt": "Sim, das sete às dez. O seu quarto fica no quarto andar."
+  },
+  {
+   "quem": "Você",
+   "alvo": "Отлично. Какой пароль от вайфая?",
+   "pt": "Ótimo. Qual é a senha do Wi-Fi?"
+  }
+ ],
+ "palavras": [
+  [
+   "бронь",
+   "a reserva"
+  ],
+  [
+   "ресепшен, стойка регистрации",
+   "a recepção"
+  ],
+  [
+   "карта-ключ",
+   "o cartão do quarto"
+  ],
+  [
+   "этаж",
+   "o andar"
+  ],
+  [
+   "полотенце",
+   "a toalha"
+  ],
+  [
+   "багаж",
+   "a bagagem"
+  ],
+  [
+   "чек",
+   "o recibo"
+  ],
+  [
+   "лифт",
+   "o elevador"
+  ],
+  [
+   "номер",
+   "o quarto de hotel"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Номер» é o quarto do hotel",
+  "texto": "No hotel, номер é o quarto (e também significa número). E os andares se contam de outro jeito: na Rússia o térreo já é o первый этаж, o primeiro andar. Por isso o «quarto andar» russo fica três lances de escada acima do térreo, o nosso terceiro andar."
+ }
+}

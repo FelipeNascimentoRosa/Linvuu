@@ -1,0 +1,169 @@
+{
+ "idioma": "fr",
+ "slug": "medico",
+ "ordem": 7,
+ "nome": "Médico e hospital",
+ "titulo": "Francês no médico: frases para a consulta",
+ "h1": "Francês no médico e no hospital: sintomas, dor e seguro",
+ "descricao": "Frases prontas em francês para marcar consulta, descrever a dor e os sintomas, falar do seguro e entender o médico, com tradução e áudio. Grátis.",
+ "intro": "Numa consulta você precisa dizer onde dói, desde quando e como é a dor, e entender as orientações. Leve também o número do seu seguro de viagem. Em emergência na França, ligue 112 (ou 15 para o SAMU).",
+ "blocos": [
+  {
+   "titulo": "Na recepção",
+   "frases": [
+    [
+     "Je voudrais prendre rendez-vous.",
+     "Eu gostaria de marcar uma consulta."
+    ],
+    [
+     "J'ai besoin de voir un médecin.",
+     "Preciso ver um médico."
+    ],
+    [
+     "J'ai une assurance voyage.",
+     "Tenho seguro de viagem."
+    ],
+    [
+     "Voici ma carte d'assurance.",
+     "Aqui está o cartão do meu seguro."
+    ],
+    [
+     "Il faut attendre combien de temps ?",
+     "Quanto tempo de espera?"
+    ]
+   ]
+  },
+  {
+   "titulo": "Descrevendo o problema",
+   "frases": [
+    [
+     "J'ai mal ici.",
+     "Dói aqui."
+    ],
+    [
+     "J'ai cette douleur depuis lundi.",
+     "Estou com esta dor desde segunda-feira."
+    ],
+    [
+     "C'est une douleur aiguë.",
+     "A dor é aguda, em pontada."
+    ],
+    [
+     "La douleur va et vient.",
+     "A dor vai e volta."
+    ],
+    [
+     "J'ai des vertiges.",
+     "Estou tonto."
+    ],
+    [
+     "J'ai du mal à respirer.",
+     "Não consigo respirar direito."
+    ],
+    [
+     "Je suis allergique à la pénicilline.",
+     "Sou alérgico a penicilina."
+    ],
+    [
+     "Je prends un traitement pour la tension.",
+     "Tomo remédio para pressão."
+    ]
+   ]
+  },
+  {
+   "titulo": "Entendendo o médico",
+   "frases": [
+    [
+     "Qu'est-ce que j'ai ?",
+     "O que eu tenho?"
+    ],
+    [
+     "C'est grave ?",
+     "É grave?"
+    ],
+    [
+     "Je dois faire des examens ?",
+     "Preciso fazer algum exame?"
+    ],
+    [
+     "Vous pouvez me l'écrire ?",
+     "Poderia escrever isso para mim?"
+    ]
+   ]
+  }
+ ],
+ "dialogo": [
+  {
+   "quem": "Médica",
+   "alvo": "Qu'est-ce qui vous amène ?",
+   "pt": "Qual parece ser o problema?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "J'ai mal au ventre. J'ai mal ici.",
+   "pt": "Estou com dor na barriga. Dói aqui."
+  },
+  {
+   "quem": "Médica",
+   "alvo": "Depuis quand ?",
+   "pt": "Há quanto tempo você está com isso?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Depuis hier soir. La douleur va et vient.",
+   "pt": "Desde ontem à noite. A dor vai e volta."
+  },
+  {
+   "quem": "Médica",
+   "alvo": "Vous êtes allergique à un médicament ?",
+   "pt": "Você é alérgico a algum remédio?"
+  },
+  {
+   "quem": "Você",
+   "alvo": "Oui, à la pénicilline.",
+   "pt": "Sim, a penicilina."
+  }
+ ],
+ "palavras": [
+  [
+   "le rendez-vous",
+   "a consulta marcada"
+  ],
+  [
+   "l'assurance",
+   "o seguro"
+  ],
+  [
+   "les urgences",
+   "o pronto-socorro"
+  ],
+  [
+   "les symptômes",
+   "os sintomas"
+  ],
+  [
+   "la douleur",
+   "a dor"
+  ],
+  [
+   "la tension",
+   "a pressão arterial"
+  ],
+  [
+   "l'examen, l'analyse",
+   "o exame"
+  ],
+  [
+   "le vertige",
+   "a tontura"
+  ],
+  [
+   "avoir mal",
+   "sentir dor"
+  ]
+ ],
+ "armadilha": {
+  "titulo": "«Rendez-vous» é consulta marcada",
+  "texto": "No médico, prendre rendez-vous é marcar consulta, sem nenhum sentido romântico. E a «consulta» em si é la consultation. Para pressão arterial, o francês diz la tension; j'ai de la tension significa «tenho pressão alta»."
+ }
+}
