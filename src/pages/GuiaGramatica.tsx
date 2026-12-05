@@ -1,3 +1,4 @@
+import { CABECALHO_EM_BRANCO, nomeDaTabela } from '../lib/tabelaAcessivel';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import '../materiais.css';
@@ -19,10 +20,10 @@ type Textos = (typeof TEXTOS_GUIA)[keyof typeof TEXTOS_GUIA];
 
 function Tabela({ t, lang, titulo }: { t: TabelaGuia; lang: string; titulo: string }) {
   return (
-    <div className="mat-tabela-caixa gg-tabela-caixa" role="region" aria-label={titulo} tabIndex={0}>
+    <div className="mat-tabela-caixa gg-tabela-caixa" role="region" aria-label={nomeDaTabela(titulo, t.cabecalho, 'Tabela')} tabIndex={0}>
       <table className="mat-tabela gg-tabela">
-        <caption>{titulo}</caption>
-        <thead><tr>{t.cabecalho.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead>
+        <caption>{titulo?.trim() || 'Tabela'}</caption>
+        <thead><tr>{t.cabecalho.map((c, i) => <th key={i} scope="col">{c || <span className="sr-only">{CABECALHO_EM_BRANCO}</span>}</th>)}</tr></thead>
         <tbody>{t.linhas.map((l, i) => <tr key={i}>{l.map((v, j) => <td key={j} lang={lang}>{v}</td>)}</tr>)}</tbody>
       </table>
     </div>
@@ -34,7 +35,7 @@ function Secao({ s, lang, legenda }: { s: SecaoGuia; lang: string; legenda: stri
     <div className="gg-bloco">
       {s.titulo && <h3 className="gg-h3">{s.titulo}</h3>}
       {s.paragrafos.map((p, i) => <p key={i} className="gg-p">{p}</p>)}
-      {(s.tabelas ?? []).map((t, i) => <Tabela key={i} t={t} lang={lang} titulo={s.titulo ?? s.legenda ?? legenda} />)}
+      {(s.tabelas ?? []).map((t, i) => <Tabela key={i} t={t} lang={lang} titulo={s.titulo || s.legenda || legenda} />)}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { CABECALHO_EM_BRANCO, nomeDaTabela } from '../lib/tabelaAcessivel';
 import { ALFABETO_DO_CURSO, DUVIDA_DO_CURSO, caminhoAlfabeto } from '../lib/materiaisRelacionados';
 import { Autoria } from '../components/Autoria';
 import { Fragment, useEffect, useState, type ReactElement } from 'react';
@@ -214,9 +215,9 @@ function Cena({ falas, lang, voz }: { falas: { quem: string; texto: string }[]; 
 
 function Tabela({ b, lang, voz, comAudio }: { b: Extract<BlocoLivro, { t: 'tabela' }>; lang: string; voz: string; comAudio: boolean }) {
   return (
-    <div className="lvr-tabela" role="region" tabIndex={0} aria-label={tx().tabela}>
+    <div className="lvr-tabela" role="region" tabIndex={0} aria-label={nomeDaTabela(undefined, b.cabecalho.map(plano), tx().tabela)}>
       <table>
-        <thead><tr>{b.cabecalho.map((h, i) => <th key={i} scope="col"><Inline s={h} lang={lang} /></th>)}</tr></thead>
+        <thead><tr>{b.cabecalho.map((h, i) => <th key={i} scope="col">{plano(h).trim() ? <Inline s={h} lang={lang} /> : <span className="sr-only">{CABECALHO_EM_BRANCO}</span>}</th>)}</tr></thead>
         <tbody>
           {b.linhas.map((l, r) => (
             <tr key={r}>

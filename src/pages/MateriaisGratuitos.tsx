@@ -1,3 +1,4 @@
+import { CABECALHO_EM_BRANCO, nomeDaTabela } from '../lib/tabelaAcessivel';
 import { DUVIDA_DO_CURSO } from '../lib/materiaisRelacionados';
 import { altDaFoto } from "../lib/fotosIdiomas";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
@@ -90,10 +91,10 @@ function ListaPalavras({ itens, lang }: { itens: Exemplo[]; lang: string }) {
 
 function Tabela({ b, lang }: { b: Extract<Bloco, { t: 'tabela' }>; lang: string }) {
   return (
-    <div className="mat-tabela-caixa" role="region" aria-label={b.titulo ?? 'Tabela'} tabIndex={0}>
+    <div className="mat-tabela-caixa" role="region" aria-label={nomeDaTabela(b.titulo, b.cabecalho, 'Tabela')} tabIndex={0}>
       <table className="mat-tabela">
         {b.titulo && <caption>{b.titulo}</caption>}
-        <thead><tr>{b.cabecalho.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+        <thead><tr>{b.cabecalho.map((c, i) => <th key={i} scope="col">{c || <span className="sr-only">{CABECALHO_EM_BRANCO}</span>}</th>)}</tr></thead>
         <tbody>{b.linhas.map((linha, i) => <tr key={i}>{linha.map((cel, j) => <td key={j}><Rico x={cel} lang={lang} /></td>)}</tr>)}</tbody>
       </table>
     </div>
