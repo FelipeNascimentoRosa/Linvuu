@@ -40,7 +40,7 @@ try {
         await page.keyboard.press('Home');
       }
       if (arquivo === 'gramatica') {
-        await page.locator('.topico').first().waitFor();
+        await page.waitForFunction(() => !document.querySelector('[data-prerender]') && document.querySelectorAll('.topico').length > 0, null, { timeout: 15000 });
         assert.ok(await page.locator('.topico').count() > 0, 'amostras de gramática carregam para visitante');
       }
       await page.evaluate(()=>document.fonts.ready);
