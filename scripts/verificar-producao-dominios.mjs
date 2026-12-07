@@ -63,6 +63,7 @@ for (const dominio of dominios) {
   const site = `https://${dominio}`;
   const lang = dominio === 'linvuu.com' ? 'en' : 'pt-BR';
   const outro = dominio === 'linvuu.com' ? 'https://linvuu.com.br' : 'https://linvuu.com';
+  const regexOutro = dominio === 'linvuu.com' ? /https?:\/\/linvuu\.com\.br\b/i : /https?:\/\/linvuu\.com(?!\.br)\b/i;
 
   // 1. Saúde e prontidão
   for (const rota of ['/healthz', '/readyz']) {
@@ -79,7 +80,7 @@ for (const dominio of dominios) {
   const rbTexto = await rb.text();
   const sitemaps = [...rbTexto.matchAll(/^Sitemap:\s*(\S+)/gim)].map((m) => m[1]);
   assert.deepEqual(sitemaps, [`${site}/sitemap.xml`], `${site}/robots.txt Sitemap deve ser só o próprio domínio`);
-  assert.ok(!rbTexto.includes(outro), `${site}/robots.txt não deve vazar referência a ${outro}`);
+  assert.doesNotMatch(rbTexto, regexOutro, `${site}/robots.txt não deve vazar referência a ${outro}`);
   for (const regra of ['User-agent: *', 'User-agent: Googlebot', 'Allow: /', 'Disallow: /conta$', 'Disallow: /api/', 'Disallow: /admin/']) {
     assert.ok(rbTexto.includes(regra), `${site}/robots.txt falta regra: ${regra}`);
   }
