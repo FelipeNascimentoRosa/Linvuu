@@ -1,7 +1,7 @@
 name: Monitorar producao (Vercel)
 
-# Verifica a producao nos dois dominios a cada 6 horas. So consulta URLs que respondem 200 OK:
-# /healthz, /readyz, /robots.txt, /sitemap.xml e /llms.txt (cada dominio com os seus).
+# Verifica a producao nos dois dominios a cada 6 horas, de forma separada por dominio:
+# /healthz, /readyz, /robots.txt, /sitemap.xml, /llms.txt, HTML (lang/canonical) e /.well-known/assetlinks.json.
 # Nao substitui monitoramento externo de disponibilidade; agendamentos do GitHub podem atrasar.
 on:
   schedule:
@@ -17,12 +17,13 @@ jobs:
       matrix:
         dominio: [linvuu.com.br, linvuu.com]
     steps:
-      - name: Verificar saude, robots, sitemap e llms.txt
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Verificar saude, robots, sitemap, llms.txt, HTML e assetlinks por dominio
         env:
           DOMINIO: ${{ matrix.dominio }}
-        run: |
-          for caminho in /healthz /readyz /robots.txt /sitemap.xml /llms.txt; do
-            codigo=$(curl -sS --max-time 90 --retry 2 --retry-delay 10 -o /dev/null -w '%{http_code}' "https://${DOMINIO}${caminho}")
-            echo "${DOMINIO}${caminho} -> ${codigo}"
-            [ "${codigo}" = "200" ] || exit 1
-          done
+        run: node scripts/verificar-producao-dominios.mjs "$DOMINIO"

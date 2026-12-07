@@ -4,7 +4,10 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
-import { rotaDoLink } from './linksApp';
+import { destinoDoLink } from './linksApp';
+import { LOCALE, lembrarLocale } from '../../i18n';
+
+let ultimoUrlTratado = '';
 
 /** O botão físico volta dentro do app; na raiz, minimiza sem forçar encerramento. */
 export function CicloAndroid({ painelAberto, fecharPainel }: { painelAberto: boolean; fecharPainel: () => void }) {
@@ -27,13 +30,23 @@ export function CicloAndroid({ painelAberto, fecharPainel }: { painelAberto: boo
     void listener.catch(() => {});
     return () => { void listener.then(h => h.remove()).catch(() => {}); };
   }, [nav, pathname, painelAberto, fecharPainel]);
-  // App Link (https://linvuu.com.br/curso/... ou /assinatura): abre a tela certa dentro do app, só para destinos conhecidos.
+  // App Link (https://linvuu.com.br/... ou https://linvuu.com/...): abre no idioma do domínio e na rota certa.
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const listener = App.addListener('appUrlOpen', ({ url }) => {
-      const destino = rotaDoLink(url);
-      if (destino) nav(destino);
-    });
+    const abrir = (url?: string) => {
+      if (!url || url === ultimoUrlTratado) return;
+      const alvo = destinoDoLink(url);
+      if (!alvo) return;
+      ultimoUrlTratado = url;
+      if (alvo.locale !== LOCALE.codigo) {
+        lembrarLocale(alvo.locale);
+        window.location.assign(alvo.caminhoCompleto);
+        return;
+      }
+      nav(alvo.rota);
+    };
+    void App.getLaunchUrl().then((r) => abrir(r?.url)).catch(() => {});
+    const listener = App.addListener('appUrlOpen', ({ url }) => abrir(url));
     void listener.catch(() => {});
     return () => { void listener.then(h => h.remove()).catch(() => {}); };
   }, [nav]);
