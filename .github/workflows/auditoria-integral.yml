@@ -191,7 +191,9 @@ jobs:
       # quem as confere antes do merge é o teste HTTP local (scripts/testar-http-seo.ts), no CI.
       - name: Buscar os sitemaps da branch de destino
         if: github.event_name == 'pull_request'
-        run: git fetch --depth=1 origin "${{ github.base_ref }}"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git fetch --depth=1 origin "$BASE_REF"
       - name: Rastrear cada URL existente dos dois sitemaps e links internos
         shell: bash
         env:

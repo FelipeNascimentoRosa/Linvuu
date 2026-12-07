@@ -26,8 +26,8 @@
             </intent-filter>
 
             <!-- App Links verificados: só os caminhos que o app sabe abrir. A verificação depende de /.well-known/assetlinks.json
-                 (server/assetlinks.ts), que só responde 200 com ANDROID_PLAY_SHA256 configurado na Vercel. Sem isso o Android
-                 simplesmente abre o link no navegador. -->
+                 (server/assetlinks.ts), que publica com.linvuu.app.teste na fase de testes e com.linvuu.app com ANDROID_PLAY_SHA256
+                 configurado na Vercel. Sem isso o Android simplesmente abre o link no navegador. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
