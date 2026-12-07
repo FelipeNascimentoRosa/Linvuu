@@ -65,3 +65,7 @@ npm run testar:seguranca
 
 ## 7. O que NÃO fazer
 Alterar rota, redirect, `robots`, `sitemap`, `vercel.json`, DNS, Cloudflare ou R2 durante a trava; ler auditorias datadas como estado atual; reportar `site:` do Google como estado do site; editar só `dia-*.json` derivado; tocar `CLAUDE.md` no meio de sessão produtiva sem ordem; imprimir valor de variável ou segredo.
+
+### Capacitor 9 e prévias de dependências
+
+O PR #763 misturou Android 9 com Core 8 e falhou em `npm ci`. A migração atualiza Core, Android, App e CLI em conjunto, com SDK Android 37 e Android mínimo 8.0 (API 26). O Dependabot passa a agrupar `@capacitor/*` em um único PR, incluindo versões maiores. A validação de entrega exige CI, APK e Preview da Vercel no mesmo commit.

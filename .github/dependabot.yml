@@ -6,7 +6,10 @@ updates:
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 5
     groups:
+      capacitor:
+        patterns: ['@capacitor/*']
       seguranca-e-patches:
+        exclude-patterns: ['@capacitor/*']
         update-types: [patch, minor]
   - package-ecosystem: github-actions
     directory: /
