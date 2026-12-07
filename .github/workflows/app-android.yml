@@ -32,8 +32,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Instalar SDK Android API 37
-        run: sdkmanager "platforms;android-37.0"
       - run: npm ci
       - name: Identificar versão e commit do APK
         shell: bash

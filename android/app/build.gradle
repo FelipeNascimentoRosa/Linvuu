@@ -33,6 +33,9 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    buildFeatures {
+        resValues = true
+    }
     signingConfigs {
         producao {
             if (producaoConfigurada) {
