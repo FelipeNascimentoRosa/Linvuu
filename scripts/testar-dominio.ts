@@ -37,6 +37,9 @@ const casos: [string, string, string, string | null][] = [
  ['linvuu.com','/brazilian-portuguese','','https://linvuu.com/curso/br'],
  ['linvuu.com','/materiais-gratuitos/alfabeto-russo','','https://linvuu.com.br/materiais-gratuitos/alfabeto-russo'],
  ['preview-abc.vercel.app','/es/curso/ru','',null],
+ ['linvuu.vercel.app','/','','https://linvuu.com.br/'],
+ ['linvuu.vercel.app','/cursos','x=1','https://linvuu.com.br/cursos?x=1'],
+ ['linvuu.vercel.app','/en/cursos','','https://linvuu.com/cursos'],
  ['localhost','/en/cursos','',null],
  ['linvuu.com','/en/cursos','','https://linvuu.com/cursos'],
  ['linvuu.com','/portugues','','https://linvuu.com/curso/br'],
@@ -55,9 +58,13 @@ const server=app.listen(0,'127.0.0.1');
 await new Promise<void>(r=>server.once('listening',r));
 const address=server.address(); assert(address && typeof address !== 'string');
 try {
- for(const [host,p,status,alvo] of [['www.linvuu.com','/cursos?x=1',301,'https://linvuu.com/cursos?x=1'],['linvuu.com','/livros/ru',301,'https://linvuu.com.br/livros/ru'],['linvuu.com.br','/curso/br',301,'https://linvuu.com/curso/br'],['linvuu.com.br','/es/curso/ru',301,'https://linvuu.com.br/curso/ru'],['linvuu.com.br','/en/curso/de',301,'https://linvuu.com/curso/de'],['linvuu.com.br','/curso/en',200,'']] as const){
+ for(const [host,p,status,alvo] of [['www.linvuu.com','/cursos?x=1',301,'https://linvuu.com/cursos?x=1'],['linvuu.vercel.app','/cursos?x=1',301,'https://linvuu.com.br/cursos?x=1'],['linvuu.com','/livros/ru',301,'https://linvuu.com.br/livros/ru'],['linvuu.com.br','/curso/br',301,'https://linvuu.com/curso/br'],['linvuu.com.br','/es/curso/ru',301,'https://linvuu.com.br/curso/ru'],['linvuu.com.br','/en/curso/de',301,'https://linvuu.com/curso/de'],['linvuu.com.br','/curso/en',200,'']] as const){
   const r=await fetch(`http://127.0.0.1:${address.port}${p}`,{headers:{'x-host-teste':host},redirect:'manual'});
   assert.equal(r.status,status); if(alvo) assert.equal(r.headers.get('location'),alvo); await r.arrayBuffer();
  }
+ const prev = await fetch(`http://127.0.0.1:${address.port}/`, { headers: { 'x-host-teste': 'preview-abc.vercel.app' }, redirect: 'manual' });
+ assert.equal(prev.status, 200);
+ assert.equal(prev.headers.get('x-robots-tag'), 'noindex, nofollow');
+ await prev.arrayBuffer();
 } finally {await new Promise<void>((r,reject)=>server.close(e=>e?reject(e):r()));}
 console.log(`Domínios: ${casos.length} regras e middleware HTTP conformes; disponibilidade testada separadamente.`);

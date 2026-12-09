@@ -95,7 +95,7 @@ export const AULAS_RUSSO: Record<'pt-BR' | 'en', TextoAulasRusso> = {
   },
   en: {
     titulo: 'Russian classes online, live with a teacher',
-    descricao: 'Russian classes by video call, at times arranged with you, plus the Linvuu Russian course between classes: grammar explained in English and audio throughout.',
+    descricao: 'Russian classes by video call, scheduled with you, plus the Linvuu Russian course between classes: grammar explained in English and audio throughout.',
     lead: 'A class is where Russian turns into conversation. The course is where the grammar and the audio live, lesson by lesson, so the time with the teacher goes on speaking instead of copying tables.',
     paraQuemTitulo: 'Who the classes are for',
     paraQuem: [

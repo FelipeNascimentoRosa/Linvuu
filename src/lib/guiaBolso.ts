@@ -54,7 +54,7 @@ export const contarFrases = (s: Pick<SituacaoBolso, 'blocos'>) => s.blocos.reduc
 
 export const TEXTOS_BOLSO = {
   hub: 'Guia de bolso',
-  hubTitulo: 'Guia de bolso de idiomas: frases prontas por situação',
+  hubTitulo: 'Guia de bolso de idiomas: frases por situação',
   hubDescricao: 'Frases prontas em vários idiomas para o aeroporto, o hotel, a farmácia, o restaurante e outras situações, com tradução e áudio em cada frase. Grátis.',
   hubH1: 'Guia de bolso: frases prontas para cada situação',
   hubLead: 'Escolha onde você está e leve as frases certas: tradução em português, áudio em cada uma e um diálogo de exemplo. Grátis, sem cadastro.',

@@ -32,7 +32,7 @@ export const CONTATO: Record<'pt-BR' | 'en', TextoContato> = {
     perfilRotulo: 'Perfil no LinkedIn',
     ariaCanais: 'Canais de contato',
     seoTitulo: 'Contato: fale com a Linvuu',
-    seoDescricao: 'Como falar com a Linvuu: dúvidas sobre os cursos, os livros e o seu acesso, por e-mail, WhatsApp e pelo LinkedIn dos autores.',
+    seoDescricao: 'Como falar com a Linvuu: tire dúvidas sobre os cursos de idiomas, os livros de gramática e o seu acesso por e-mail, WhatsApp ou LinkedIn dos autores.',
   },
   en: {
     titulo: 'Contact',
@@ -43,7 +43,7 @@ export const CONTATO: Record<'pt-BR' | 'en', TextoContato> = {
     perfilRotulo: 'LinkedIn profile',
     ariaCanais: 'Contact channels',
     seoTitulo: 'Contact Linvuu: e-mail, WhatsApp and LinkedIn',
-    seoDescricao: 'How to reach Linvuu: questions about the courses, the books or your account, by e-mail, WhatsApp or the authors on LinkedIn.',
+    seoDescricao: 'How to reach Linvuu: questions about the online language courses, grammar books or your account, by e-mail, WhatsApp or via the authors on LinkedIn.',
   },
 };
 

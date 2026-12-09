@@ -112,7 +112,7 @@ const TX = {
     pt: 'Português para estrangeiros · Brazilian Portuguese', ptNav: 'Português para estrangeiros', ptD: 'Curso de português do Brasil para estrangeiros, do A1 ao B1, com aulas explicadas em inglês. 62 aulas.',
     ementa: (n: number) => `As ${n} aulas do curso`, ant: (n: number) => `← Sessão ${n}`, seg: (n: number) => `Sessão ${n} →`,
     curso: (n: string) => `Curso de ${n.toLowerCase()} online, explicado em português`, cursoPrep: (n: string) => `${n}: curso para quem fala português`, cursoJ: (n: string) => `${n} para quem fala português`, inicio: 'Início',
-    aula: (a: number, t: string, n: string) => `Aula ${a}: ${t} · ${n}`, aulaD: (n: string, a: number, t: string, s: number, tot: number, lingua: string) => `${n}, aula ${a} (${t}), sessão ${s} de ${tot}: explicação em ${lingua}, áudio em cada frase e exercícios com correção.`,
+    aula: (a: number, t: string, n: string) => `Aula ${a}: ${t} · ${n}`, aulaD: (n: string, a: number, t: string, s: number, tot: number, lingua: string) => `${n}, aula ${a} (${t}), sessão ${s} de ${tot}: explicação em ${lingua}, áudio em cada frase e exercícios com correção grátis.`,
     sessao: (s: number, n: string) => `Sessão ${s} · ${n}`, dia: (n: number) => `Dia ${n}`, gram: 'Gramática', gramC: (n: string) => `Gramática: ${n.toLowerCase()}`, gramD: (n: string, lingua: string) => `Gramática de ${n.toLowerCase()} explicada em ${lingua}, tópico por tópico, com tabelas, exemplos e erros comuns.`, nao: 'Página não encontrada',
   },
   en: {
@@ -120,7 +120,7 @@ const TX = {
     pt: 'Brazilian Portuguese for English speakers, A1 to B1', ptNav: 'Brazilian Portuguese', ptD: 'Learn Brazilian Portuguese from zero to B1 in 62 lessons explained in English, with audio, dialogues, grammar and exercises.',
     ementa: (n: number) => `All ${n} lessons in the course`, ant: (n: number) => `← Session ${n}`, seg: (n: number) => `Session ${n} →`,
     curso: (n: string) => `Learn ${n} online, explained in English`, cursoPrep: (n: string) => `${n} course: English edition in preparation`, cursoJ: (n: string) => `${n} for English speakers`, inicio: 'Home',
-    aula: (a: number, t: string, n: string) => `Lesson ${a}: ${t} · ${n}`, aulaD: (n: string, a: number, t: string, s: number, tot: number, lingua: string) => `${n}, lesson ${a} (${t}), session ${s} of ${tot}: explained in ${lingua}, with audio for every sentence and exercises.`,
+    aula: (a: number, t: string, n: string) => `Lesson ${a}: ${t} · ${n}`, aulaD: (n: string, a: number, t: string, s: number, tot: number, lingua: string) => `${n}, lesson ${a} (${t}), session ${s} of ${tot}: explained in ${lingua}, with audio for every sentence and free practice.`,
     sessao: (s: number, n: string) => `Session ${s} · ${n}`, dia: (n: number) => `Day ${n}`, gram: 'Grammar', gramC: (n: string) => `${n} grammar for English speakers`, gramD: (n: string, lingua: string) => `${n} grammar explained in ${lingua}, topic by topic: tables, examples, common mistakes and a link to the lesson where you practise it.`, nao: 'Page not found',
   },
 } as const;
@@ -171,8 +171,8 @@ const SEO_EN = {
 const SEO_BR = {
   cursosT: 'Cursos de idiomas online explicados em português',
   cursosD: 'Cursos de inglês, espanhol, francês, italiano, alemão e russo explicados em português, em sessões de 30 minutos. Duas aulas grátis, sem cartão.',
-  assinaturaT: `Planos e preços: a partir de ${PRECO_ANUAL_PIX_MES} por mês`,
-  assinaturaD: `Aprenda idiomas com a Linvuu: mensal ${PRECO_MENSAL}, anual em até 12× de ${PRECO_ANUAL_MES} ou ${PRECO_ANUAL_PIX} no Pix, e Linvuu Plus. 2 aulas grátis.`,
+  assinaturaT: 'Planos Linvuu: 6 idiomas + livros, 2 aulas grátis',
+  assinaturaD: `Assine a Linvuu e estude 6 idiomas: mensal ${PRECO_MENSAL}, anual em até 12× de ${PRECO_ANUAL_MES} ou ${PRECO_ANUAL_PIX} no Pix, e Linvuu Plus. 2 aulas grátis, sem cartão.`,
   privT: 'Política de privacidade: dados, cookies e LGPD',
   privD: 'Quais dados a Linvuu coleta, para quê, por quanto tempo ficam guardados e como exercer os seus direitos de titular pela LGPD. Sem juridiquês.',
   termosT: 'Termos de uso do site e dos cursos',
@@ -228,18 +228,19 @@ const FECHOS_CAPITULO = [
   '. Leitura grátis, com áudio.',
   '. Leitura grátis, com áudio e tabelas.',
   '. Leitura grátis, com áudio, tabelas e exemplos.',
+  '. Leitura grátis online, com áudio, tabelas e exemplos práticos.',
 ];
-const FECHOS_CAPITULO_EN = ['. Free to read, with audio.', '. Free to read, with audio and tables.', '. Free to read, with audio, tables and examples.'];
+const FECHOS_CAPITULO_EN = ['. Free to read, with audio.', '. Free to read, with audio and tables.', '. Free to read, with audio, tables and examples.', '. Free to read online, with audio, tables and examples.'];
 function descricaoCapitulo(l: MetaLivro, c: CapituloLivro, en = false): string {
   const abre = en ? `${l.nome}, chapter ${c.n} of the Linvuu practical grammar: ${c.titulo}` : `${l.nome}, capítulo ${c.n} do livro de gramática prática da Coleção Linvuu: ${c.titulo}`;
   const fechos = en ? FECHOS_CAPITULO_EN : FECHOS_CAPITULO;
-  const d = abre + (fechos.find((f) => abre.length + f.length >= 120) ?? fechos[fechos.length - 1]);
-  return d.length > 160 ? `${abre.slice(0, 160 - fechos[0].length).replace(/[\s,:;]+\S*$/, '')}${fechos[0]}` : d;
+  const d = abre + (fechos.find((f) => abre.length + f.length >= 132 && abre.length + f.length <= 155) ?? fechos.find((f) => abre.length + f.length >= 132) ?? fechos[fechos.length - 1]);
+  return d.length > 155 ? `${abre.slice(0, 155 - fechos[0].length).replace(/[\s,:;]+\S*$/, '')}${fechos[0]}` : d;
 }
 /** Textos de SEO dos livros por domínio: .com.br em português (coleção inteira), .com em inglês (só o livro de português). */
 const LIVROS_SEO = {
   'pt-BR': { indiceT: 'Coleção Linvuu: livros de gramática', indiceD: LIVROS_DESCRICAO, colecao: 'Coleção Linvuu', livros: 'Livros', cap: 'Capítulo', capAbrev: 'cap.', por: 'Por', e: ' e ', sumario: 'Sumário', voltar: 'Voltar ao livro' },
-  en: { indiceT: 'Linvuu Collection: practical grammar books', indiceD: 'Practical Brazilian Portuguese grammar for English speakers, from zero to A2. Read the first two chapters free, with audio.', colecao: 'Linvuu Collection', livros: 'Books', cap: 'Chapter', capAbrev: 'ch.', por: 'By', e: ' and ', sumario: 'Contents', voltar: 'Back to the book' },
+  en: { indiceT: 'Linvuu Collection: practical grammar books', indiceD: 'Practical Brazilian Portuguese grammar book for English speakers, from zero to A2. Read the first two chapters free online, with audio in every sentence.', colecao: 'Linvuu Collection', livros: 'Books', cap: 'Chapter', capAbrev: 'ch.', por: 'By', e: ' and ', sumario: 'Contents', voltar: 'Back to the book' },
 } as const;
 
 export function metaDaRota(pathname: string, d: DadosMeta | null): MetaRota {
@@ -254,19 +255,19 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
   const ORG_ID = orgId(SITE);
   const tx = TX[loc.codigo];
   const ex = loc.explicacao;
-  if (p === '/') return { status: 200, caminho: '/', semMarca: true, ...HOME[loc.codigo], jsonld: [organizacao(SITE), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Linvuu', url: SITE, inLanguage: loc.codigo }, faqSchema(perguntasDaHome(loc.codigo))] };
+  if (p === '/') return { status: 200, caminho: '/', semMarca: true, ...HOME[loc.codigo], jsonld: [organizacao(SITE, loc.codigo), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Linvuu', url: SITE, inLanguage: loc.codigo }, faqSchema(perguntasDaHome(loc.codigo))] };
   // Livros: só em português (nos outros idiomas a página existe, mas não entra na busca).
   // /sobre existe nos dois idiomas desde 09/11/2026 — texto em src/lib/sobre.ts, indexável em pt-BR e em inglês.
   const livroBase = { em: ['pt-BR'] as Locale['codigo'][], semIndice: loc.codigo !== 'pt-BR' ? true : undefined };
-  if (p === '/sobre') { const s = SOBRE[loc.codigo]; return { status: 200, caminho: p, titulo: s.seoTitulo ?? s.titulo, descricao: s.seoDescricao ?? s.descricao, em: ['pt-BR', 'en'], jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: s.titulo, url: `${SITE}/sobre`, inLanguage: loc.codigo, mainEntity: { '@id': ORG_ID } }, organizacao(SITE), ...AUTORES.map((a) => pessoa(a, SITE))] }; }
+  if (p === '/sobre') { const s = SOBRE[loc.codigo]; return { status: 200, caminho: p, titulo: s.seoTitulo ?? s.titulo, descricao: s.seoDescricao ?? s.descricao, em: ['pt-BR', 'en'], jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: s.titulo, url: `${SITE}/sobre`, inLanguage: loc.codigo, mainEntity: { '@id': ORG_ID } }, organizacao(SITE, loc.codigo), ...AUTORES.map((a) => pessoa(a, SITE, loc.codigo))] }; }
   // /por-que-linvuu existe nos dois idiomas desde 09/11/2026, como o /sobre — texto em src/lib/porQue.ts.
-  if (p === '/por-que-linvuu') { const x = POR_QUE[loc.codigo]; return { status: 200, caminho: p, titulo: x.seoTitulo ?? x.titulo, descricao: x.seoDescricao ?? x.descricao, em: ['pt-BR', 'en'], jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: x.titulo, url: `${SITE}/por-que-linvuu`, inLanguage: loc.codigo, about: { '@id': ORG_ID } }, artigo({ url: `${SITE}/por-que-linvuu`, titulo: x.titulo, descricao: x.seoDescricao ?? x.descricao, codigo: loc.codigo, modificado: dataPagina(loc, p) }), organizacao(SITE)] }; }
+  if (p === '/por-que-linvuu') { const x = POR_QUE[loc.codigo]; return { status: 200, caminho: p, titulo: x.seoTitulo ?? x.titulo, descricao: x.seoDescricao ?? x.descricao, em: ['pt-BR', 'en'], jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: x.titulo, url: `${SITE}/por-que-linvuu`, inLanguage: loc.codigo, about: { '@id': ORG_ID } }, artigo({ url: `${SITE}/por-que-linvuu`, titulo: x.titulo, descricao: x.seoDescricao ?? x.descricao, codigo: loc.codigo, modificado: dataPagina(loc, p) }), organizacao(SITE, loc.codigo)] }; }
   // /contato existe nos dois idiomas desde 09/11/2026: texto em src/lib/institucional.ts (CONTATO).
   // Era a última página de confiança em português no domínio inglês (F1 do EN_AUDIT.md).
-  if (p === '/contato') { const c = CONTATO[loc.codigo]; return { status: 200, caminho: p, titulo: c.seoTitulo, descricao: c.seoDescricao, em: ['pt-BR', 'en'], jsonld: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: c.titulo, url: `${SITE}/contato`, inLanguage: loc.codigo, about: { '@id': ORG_ID } }, organizacao(SITE)] }; }
+  if (p === '/contato') { const c = CONTATO[loc.codigo]; return { status: 200, caminho: p, titulo: c.seoTitulo, descricao: c.seoDescricao, em: ['pt-BR', 'en'], jsonld: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: c.titulo, url: `${SITE}/contato`, inLanguage: loc.codigo, about: { '@id': ORG_ID } }, organizacao(SITE, loc.codigo)] }; }
   // Revisão espaçada (página de produto): só em português, como o baralho. Texto em src/lib/revisaoPublica.ts.
-  if (p === REVISAO_PUBLICA.caminho) return { status: 200, caminho: p, titulo: REVISAO_PUBLICA.seoTitulo, descricao: REVISAO_PUBLICA.descricao, ...livroBase, jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: REVISAO_PUBLICA.titulo, url: `${SITE}${REVISAO_PUBLICA.caminho}`, inLanguage: 'pt-BR', description: REVISAO_PUBLICA.descricao, about: { '@id': ORG_ID } }, organizacao(SITE)] };
-  if (p === '/ex-alunos-udemy') return { status: 200, caminho: p, titulo: EX_ALUNOS.titulo, descricao: EX_ALUNOS.descricao, ...livroBase, jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: EX_ALUNOS.titulo, url: `${SITE}/ex-alunos-udemy`, inLanguage: 'pt-BR', about: { '@id': ORG_ID } }, organizacao(SITE)] };
+  if (p === REVISAO_PUBLICA.caminho) return { status: 200, caminho: p, titulo: REVISAO_PUBLICA.seoTitulo, descricao: REVISAO_PUBLICA.descricao, ...livroBase, jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: REVISAO_PUBLICA.titulo, url: `${SITE}${REVISAO_PUBLICA.caminho}`, inLanguage: 'pt-BR', description: REVISAO_PUBLICA.descricao, about: { '@id': ORG_ID } }, organizacao(SITE, loc.codigo)] };
+  if (p === '/ex-alunos-udemy') return { status: 200, caminho: p, titulo: EX_ALUNOS.titulo, descricao: EX_ALUNOS.descricao, ...livroBase, jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: EX_ALUNOS.titulo, url: `${SITE}/ex-alunos-udemy`, inLanguage: 'pt-BR', about: { '@id': ORG_ID } }, organizacao(SITE, loc.codigo)] };
   // Livros: cada domínio tem a sua coleção (.com.br em português; .com em inglês, hoje só o livro de português).
   const ls = LIVROS_SEO[loc.codigo];
   const livroDominio = { em: [loc.codigo] as Locale['codigo'][] };
@@ -392,8 +393,13 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
     const aulas = d.indice[c.id]?.grupos?.length ?? 0;
     // Indexável só onde o curso existe de verdade: oferecido a esse público e com todas as aulas explicadas na língua dele.
     const oferecidoEm = (l: Locale) => c.status !== 'em-breve' && l.cursoOculto !== c.id && explicacaoCompleta(d, c.id, l.explicacao);
+    const tituloCurso = oferecidoEm(loc) || c.id === loc.cursoOculto
+      ? (c.id === 'br'
+        ? (loc.codigo === 'en' ? 'Brazilian Portuguese course online, zero to B1' : 'Português para estrangeiros: curso online (A1–B1)')
+        : (c.id === 'ru' && loc.codigo === 'pt-BR' ? 'Curso de russo online, zero ao B1: 2 aulas grátis' : tx.curso(c.nome)))
+      : tx.cursoPrep(c.nome);
     return {
-      status: 200, caminho: p, titulo: oferecidoEm(loc) || c.id === loc.cursoOculto ? (c.id === 'br' ? (loc.codigo === 'en' ? 'Learn Brazilian Portuguese online (A1–B1)' : 'Português para estrangeiros: curso online (A1–B1)') : tx.curso(c.nome)) : tx.cursoPrep(c.nome), descricao: DESC_SEO_CURSO[c.id]?.[loc.codigo] ?? c.descricao,
+      status: 200, caminho: p, titulo: tituloCurso, descricao: DESC_SEO_CURSO[c.id]?.[loc.codigo] ?? c.descricao,
       // o curso escrito para o próprio público deste idioma (ex.: inglês no site em inglês) não entra na busca;
       // nem o curso cuja edição neste idioma ainda está incompleta (prometeria explicações que não existem).
       semIndice: !oferecidoEm(loc) || undefined,
@@ -408,7 +414,7 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
           offers: [{ '@type': 'Offer', category: 'Subscription', price: (loc.codigo === 'en' ? CENTAVOS_USD.mensal : CENTAVOS.mensal) / 100, priceCurrency: PRECOS[loc.codigo].moeda, availability: 'https://schema.org/InStock', url: `${urlAbsolutaEm(loc.codigo, '/assinatura')}` }],
           hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT30M', courseSchedule: { '@type': 'Schedule', repeatFrequency: 'Daily', repeatCount: aulas * 4 } }],
         },
-        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: tx.inicio, item: `${urlAbsolutaEm(loc.codigo, '/')}` }, { '@type': 'ListItem', position: 2, name: loc.codigo === 'pt-BR' ? 'Livros' : tx.cursos, item: `${urlAbsolutaEm(loc.codigo, loc.codigo === 'pt-BR' ? '/livros' : '/cursos')}` }, { '@type': 'ListItem', position: 3, name: c.nome, item: url }] },
+        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: tx.inicio, item: `${urlAbsolutaEm(loc.codigo, '/')}` }, { '@type': 'ListItem', position: 2, name: tx.cursos, item: `${urlAbsolutaEm(loc.codigo, '/cursos')}` }, { '@type': 'ListItem', position: 3, name: c.nome, item: url }] },
         ...(oferecidoEm(loc) && aulas ? [{ '@context': 'https://schema.org' as const, '@type': 'FAQPage' as const, mainEntity: gerarPerguntasCurso(c.id, loc.codigo, (d.indice[c.id]?.grupos ?? []).map((g) => ({ ...g, titulo: tituloAula(c.id, g.aula, g.titulo) }))).map((q) => ({ '@type': 'Question' as const, name: q.pergunta, acceptedAnswer: { '@type': 'Answer' as const, text: q.resposta + (q.link ? ` ${q.link}` : '') } })) }] : []),
       ],
     };
@@ -602,7 +608,7 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
     const home = HOME[loc.codigo];
     corpo = cabeca(base === '/' ? vitrineDo(loc.codigo).titulo : (base === '/cursos' ? tx.cursos : home.titulo) ?? 'Linvuu · Idiomas para quem fala português', m.descricao ?? home.descricao ?? 'Cursos de inglês, espanhol, alemão, francês, italiano e russo para quem fala português.') + `<h2>${esc(tx.cursos)}</h2>` + li(vitrine.map((c) => `${a(`/curso/${c.id}`, c.nome)}: ${esc(c.descricao)} · ${a(`/gramatica/${c.id}`, tx.gramC(c.nome))}`))
     if (base === '/' && loc.codigo === 'pt-BR') { corpo += `<p>${a('/curso/de', 'Conhecer o curso de alemão')} · ${a('/curso/ru', 'Conhecer o curso de russo')} · ${a('/livros/de', 'Livro de alemão')} · ${a('/livros/es', 'Livro de espanhol')}</p><p>${esc(LIVROS_EM_PRODUCAO)}</p>${contrasteHtml(HOME_BR)}${autoriaHtml(HOME_BR)}<h2 id="planos">${esc(HOME_BR.planosTitulo)}</h2><p>${esc(HOME_BR.planosLead)}</p><ul><li>Mensal: ${esc(PRECO_MENSAL)}, com renovação automática.</li><li>Anual: ${esc(PRECO_ANUAL)} (em até 12× de ${esc(PRECO_ANUAL_MES)} no cartão) ou ${esc(PRECO_ANUAL_PIX)} no Pix, pagamento único.</li><li>Linvuu Plus: ${esc(PRECO_PLUS)} por mês.</li></ul>${planosNotasHtml(HOME_BR)}<p>${a('/assinatura', 'Ver todos os detalhes da assinatura')} · ${a('/cursos', HOME_BR.cta)}</p>`; }
-    if (base === '/' && loc.codigo !== 'pt-BR') { const g = COMECAR[loc.codigo] ?? COMECAR['pt-BR']; corpo += `${contrasteHtml(HOME_EN)}${autoriaHtml(HOME_EN)}<h2 id="planos">${esc(HOME_EN.planosTitulo)}</h2><p>${esc(HOME_EN.planosLead)}</p><ul><li>Monthly: ${esc(PRECOS.en.mensal)}, automatic renewal.</li><li>Annual: ${esc(PRECOS.en.anual)}, one-time payment.</li></ul>${planosNotasHtml(HOME_EN)}<p>${a('/cursos', HOME_EN.cta)} · ${a('/assinatura', 'See subscription details')}</p><h2>${esc(g.titulo)}</h2><p>${esc(g.lead)}</p><ol>${g.passos.map((x) => `<li><strong>${esc(x.t)}.</strong> ${esc(x.d)}</li>`).join('')}</ol><p>${esc(g.dica)}</p>`; corpo += `<h2>Prefer reading? There is a book.</h2><p>Read Linvuu’s Brazilian Portuguese grammar calmly and come back to the topics whenever you need it. ${a('/livros/br', 'See the book')}</p><p>${a('/materiais-gratuitos', 'Free materials: alphabet and pronunciation')}</p>`; }
+    if (base === '/' && loc.codigo !== 'pt-BR') { const g = COMECAR[loc.codigo] ?? COMECAR['pt-BR']; corpo += `${contrasteHtml(HOME_EN)}${autoriaHtml(HOME_EN)}<h2 id="planos">${esc(HOME_EN.planosTitulo)}</h2><p>${esc(HOME_EN.planosLead)}</p><ul><li>Monthly: ${esc(PRECOS.en.mensal)}, automatic renewal.</li><li>Annual: ${esc(PRECOS.en.anual)}, one-time payment.</li></ul>${planosNotasHtml(HOME_EN)}<p>${a('/cursos', HOME_EN.cta)} · ${a('/assinatura', 'See subscription details')} · ${a('/russo-online', 'Live Russian classes with a teacher')}</p><h2>${esc(g.titulo)}</h2><p>${esc(g.lead)}</p><ol>${g.passos.map((x) => `<li><strong>${esc(x.t)}.</strong> ${esc(x.d)}</li>`).join('')}</ol><p>${esc(g.dica)}</p>`; corpo += `<h2>Prefer reading? There is a book.</h2><p>Read Linvuu’s Brazilian Portuguese grammar calmly and come back to the topics whenever you need it. ${a('/livros/br', 'See the book')}</p><p>${a('/materiais-gratuitos', 'Free materials: alphabet and pronunciation')}</p>`; }
   } else {
     const ml = base.match(/^\/livros\/([^/]+)$/), mcl = base.match(/^\/livros\/([^/]+)\/capitulo\/(\d+)$/);
     const lx = LIVROS_SEO[loc.codigo];
@@ -812,8 +818,8 @@ const listaDeItens = (id: string, nome: string, itens: readonly { nome: string; 
 const dataPagina = (loc: Locale, p: string) => dataDe(loc.codigo === 'en' ? `/en${p}` : p);
 const orgId = (_site: string) => ORGANIZATION_ID;
 const autoresSchema = [{ '@id': AUTHOR_ID }, { '@id': 'https://linvuu.com.br/sobre#luiza' }] as const;
-const organizacao = (_site: string) => grafoInstitucional();
-const pessoa = (a: (typeof AUTORES)[number], SITE: string): WithContext<Person> => ({ '@context': 'https://schema.org', '@type': 'Person', '@id': a.id === 'felipe' ? AUTHOR_ID : `${SITE}/sobre#${a.id}`, name: a.nome, url: `${SITE}/sobre#${a.id}`, worksFor: { '@id': orgId(SITE) }, sameAs: [...a.links], knowsAbout: ['Matemática', 'Linguística', 'Ensino de idiomas', 'Inteligência artificial', 'Teoria dos números', 'Álgebra linear'] });
+const organizacao = (_site: string, codigo: Locale['codigo'] = 'pt-BR') => grafoInstitucional(codigo);
+const pessoa = (a: (typeof AUTORES)[number], SITE: string, codigo: Locale['codigo'] = 'pt-BR'): WithContext<Person> => ({ '@context': 'https://schema.org', '@type': 'Person', '@id': a.id === 'felipe' ? AUTHOR_ID : `${SITE}/sobre#${a.id}`, name: a.nome, url: `${SITE}/sobre#${a.id}`, worksFor: { '@id': orgId(SITE) }, sameAs: [...a.links], knowsAbout: codigo === 'en' ? ['Mathematics', 'Linguistics', 'Language teaching', 'Brazilian Portuguese grammar', 'Russian grammar', 'French grammar'] : ['Matemática', 'Linguística', 'Ensino de idiomas', 'Inteligência artificial', 'Teoria dos números', 'Álgebra linear'] });
 const naoEncontrada = (p: string, loc: Locale): MetaRota => ({ status: 404, caminho: p, titulo: TX[loc.codigo].nao, descricao: loc.codigo === 'en' ? SEO_EN.naoD : undefined, semIndice: true });
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -883,7 +889,7 @@ export function aplicarMeta(html: string, m: MetaRota, _site: string, d: DadosMe
   const twitterDescription = esc(m.descricao ?? DESC_PADRAO[loc.codigo]);
   out = out.replace('</head>', () => `<meta name="twitter:title" content="${twitterTitle}" /><meta name="twitter:description" content="${twitterDescription}" /><meta name="twitter:image" content="${esc(ogImg)}" />\n</head>`);
   const structured = [...(m.jsonld ?? [])];
-  if (!structured.some((j) => '@graph' in j)) structured.push(grafoInstitucional());
+  if (!structured.some((j) => '@graph' in j)) structured.push(grafoInstitucional(loc.codigo));
   if (structured.length) out = out.replace('</head>', () => structured.map((j) => `    <script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>\n`).join('') + '  </head>');
   const conteudo = conteudoRota(m, d, loc);
   if (conteudo) out = out.replace('<div id="root"></div>', () => `<div id="root">${semOfuscacaoDeEmail(conteudo)}</div>`);

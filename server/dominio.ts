@@ -31,7 +31,8 @@ export function baseDaRequisicao(req: Request, padrao: string): string {
 export function redirecionamentoDeDominio(host: string, caminho: string, consulta: string): string | null {
   const h = host.toLowerCase();
   const apex = h.replace(/^www\./, '');
-  if (apex !== HOST_BR && apex !== HOST_GLOBAL) return null;
+  const ehCloneVercel = apex === 'linvuu.vercel.app';
+  if (apex !== HOST_BR && apex !== HOST_GLOBAL && !ehCloneVercel) return null;
   const q = consulta ? `?${consulta}` : '';
   let p = caminho.length > 1 ? caminho.replace(/\/+$/, '') || '/' : caminho;
   const atual = `https://${h}${p}${q}`;
@@ -39,10 +40,10 @@ export function redirecionamentoDeDominio(host: string, caminho: string, consult
   if (prefixo) p = p.slice(3) || '/';
   // Endereços antigos do curso de português para estrangeiros.
   if (/^\/(portugues|brazilian-portuguese)$/.test(p)) p = '/curso/br';
-  let destino: 'br' | 'global' = prefixo === 'en' ? 'global' : apex === HOST_BR ? 'br' : 'global';
+  let destino: 'br' | 'global' = prefixo === 'en' ? 'global' : (apex === HOST_BR || ehCloneVercel) ? 'br' : 'global';
   if (indisponivelNoDominio(destino, p)) {
     const outro = destino === 'br' ? 'global' : 'br';
-    if (indisponivelNoDominio(outro, p)) return null;
+    if (indisponivelNoDominio(outro, p)) return ehCloneVercel ? `${SITE_URL}${p}${q}` : null;
     destino = outro;
   }
   const novo = `${destino === 'br' ? SITE_URL : SITE_GLOBAL_URL}${p}${q}`;
@@ -51,6 +52,10 @@ export function redirecionamentoDeDominio(host: string, caminho: string, consult
 
 export function registrarDominio(app: Express) {
   app.use((req: Request, res: Response, next: NextFunction) => {
+    const host = (req.hostname || '').toLowerCase();
+    if (host.endsWith('.vercel.app') && host !== 'linvuu.vercel.app') {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') { next(); return; }
     if (/^\/(api|audio|assets|healthz|\.well-known)(\/|$)/.test(req.path) || /\.[a-z0-9]{2,5}$/i.test(req.path)) { next(); return; }
     const q = req.originalUrl.indexOf('?');

@@ -35,6 +35,7 @@ export const SOBRE: Record<'pt-BR' | 'en', TextoSobre> = {
   'pt-BR': {
     titulo: 'Quem escreve a Linvuu',
     seoTitulo: 'Quem escreve a Linvuu: autores e método',
+    seoDescricao: 'Conheça Felipe e Luiza Nascimento Rosa, criadores da Linvuu: matemáticos e professores que ensinam 6 idiomas do zero ao B1 com áudio em cada frase.',
     descricao: 'A Linvuu é feita por Felipe Nascimento Rosa e Luiza Nascimento Rosa, matemáticos com experiência em linguística e ensino de idiomas. Autoria, origem e método.',
     kicker: 'Sobre a Linvuu',
     h1: 'Quem escreve a Linvuu',
@@ -61,7 +62,7 @@ export const SOBRE: Record<'pt-BR' | 'en', TextoSobre> = {
   en: {
     titulo: 'Who writes Linvuu',
     seoTitulo: 'Who writes Linvuu: the authors and the method',
-    seoDescricao: 'Linvuu is written by Felipe Nascimento Rosa and Luiza Nascimento Rosa: mathematicians with linguistics and teaching experience. Authorship, origin and method.',
+    seoDescricao: 'Meet Felipe and Luiza Nascimento Rosa, creators of Linvuu: mathematicians and teachers writing zero-to-B1 language courses with audio in every sentence.',
     descricao: 'Linvuu is written by Felipe Nascimento Rosa and Luiza Nascimento Rosa, mathematicians with experience in linguistics and language teaching. Authorship, origin and method.',
     kicker: 'About Linvuu',
     h1: 'Who writes Linvuu',

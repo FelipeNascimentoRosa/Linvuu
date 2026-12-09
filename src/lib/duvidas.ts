@@ -131,7 +131,7 @@ export const DUVIDAS: Duvida[] = [
     nomeIdioma: 'inglês',
     lang: 'en',
     slug: 'present-perfect',
-    titulo: 'Present perfect ou simple past: quando usar',
+    titulo: 'Present perfect vs. simple past em inglês',
     descricao: 'Present perfect ou simple past? A regra explicada para brasileiros, com yesterday, ever, already, yet, been e gone, exemplos e os erros mais comuns.',
     h1: 'Present perfect ou simple past: quando usar cada um?',
     resposta: 'Use o present perfect (have/has + particípio) para experiências sem dizer quando e para ações passadas com resultado agora: «I have been to Japan», «I have lost my keys». Se a frase diz quando aconteceu (yesterday, last week, in 2020, two days ago, When…?), use o simple past: «I went to Japan in 2020».',
