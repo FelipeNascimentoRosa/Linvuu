@@ -32,19 +32,39 @@ const SITE_GLOBAL = 'https://linvuu.com';
 const global = fs.readFileSync(path.join(raiz, 'content', 'sitemaps', 'com.xml'), 'utf8');
 for (const m of global.matchAll(/<loc>(.*?)<\/loc>/g)) { const p = m[1].slice(SITE_GLOBAL.length) || '/'; urls.push(`${SITE}${p === '/' ? '/en' : '/en' + p}`); }
 
-// 2) Data do último commit que tocou um ficheiro (cache por ficheiro).
+// 2) Data do último commit que tocou um ficheiro (cache por ficheiro), com fallback seguro sem .git.
+const temGit = fs.existsSync(path.join(raiz, '.git'));
+const lastmodPath = path.join(raiz, 'content', 'lastmod.json');
+const manifestoAnterior = (() => {
+  try { return JSON.parse(fs.readFileSync(lastmodPath, 'utf8')); } catch { return {}; }
+})();
 const cache = new Map();
 const dataDoFicheiro = (f) => {
   if (!cache.has(f)) {
     let d = null;
-    if (fs.existsSync(path.join(raiz, f))) {
-      const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: raiz, encoding: 'utf8' }).trim();
-      if (/^\d{4}-\d{2}-\d{2}$/.test(out)) d = out;
+    const full = path.join(raiz, f);
+    if (fs.existsSync(full)) {
+      if (temGit) {
+        try {
+          const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: raiz, encoding: 'utf8' }).trim();
+          if (/^\d{4}-\d{2}-\d{2}$/.test(out)) d = out;
+        } catch { /* sem git */ }
+      }
+      if (!d) {
+        d = fs.statSync(full).mtime.toISOString().slice(0, 10);
+      }
     }
     cache.set(f, d);
   }
   return cache.get(f);
 };
+
+const IDIOMAS_BOLSO_URL = { ingles: 'en', espanhol: 'es', frances: 'fr', italiano: 'it', alemao: 'de', russo: 'ru' };
+const lerRevisoes = (subpasta) => {
+  try { return JSON.parse(fs.readFileSync(path.join(raiz, 'content', subpasta, 'revisoes.json'), 'utf8')).revisoes ?? {}; } catch { return {}; }
+};
+const revGlossario = lerRevisoes('glossario');
+const revBolso = lerRevisoes('guia-bolso');
 
 // 3) Ficheiros-fonte de cada rota (caminhos relativos à raiz do repo).
 const TEXTO_LOCALE = { 'pt-BR': 'src/i18n/pt-BR.ts', en: 'src/i18n/en.ts' };
@@ -68,7 +88,8 @@ function fontesDaPagina(caminho, locale) {
     case '/sobre': return ['src/pages/Sobre.tsx', 'src/lib/sobre.ts'];
     case '/por-que-linvuu': return ['src/pages/PorQue.tsx', 'src/lib/porQue.ts'];
     case '/contato': return ['src/pages/Contato.tsx', 'src/lib/institucional.ts', 'src/config/contato.ts'];
-    case '/ex-alunos-udemy': return ['src/pages/ExAlunosUdemy.tsx'];
+    case '/ex-alunos-udemy': return ['src/pages/ExAlunosUdemy.tsx', 'src/lib/institucional.ts'];
+    case '/revisao': return ['src/lib/revisaoPublica.ts', 'src/pages/RevisaoPublica.tsx'];
     case '/materiais-gratuitos': return ['src/pages/MateriaisGratuitos.tsx', 'src/lib/materiais.ts'];
     case '/gramatica': return ['src/pages/Gramatica.tsx'];
     case '/russo-online': return ['src/pages/AulasRusso.tsx', ...['src/lib/aulasRusso.ts', 'src/config/aulas-russo.ts'].filter((f) => fs.existsSync(path.join(raiz, f)))];
@@ -76,6 +97,8 @@ function fontesDaPagina(caminho, locale) {
     case '/excluir-conta': return ['src/pages/ExcluirConta.tsx'];
     case '/portugues': return ['src/pages/Portugues.tsx', TEXTO_LOCALE[locale]];
     case '/livros': return ['src/pages/Livros.tsx', ...fs.readdirSync(path.join(raiz, 'content', 'livros')).sort().map((id) => `content/livros/${id}/sumario.json`)];
+    case '/glossario': return ['src/lib/glossario.ts', 'content/glossario/revisoes.json', ...fs.readdirSync(path.join(raiz, 'content', 'glossario')).filter((f) => f.endsWith('.json') && f !== 'revisoes.json').map((f) => `content/glossario/${f}`)];
+    case '/guia-de-bolso': return ['src/lib/guiaBolso.ts', 'content/guia-bolso/revisoes.json'];
   }
   let m;
   if ((m = caminho.match(/^\/curso\/([a-z]{2})\/dia\/(\d+)$/))) {
@@ -85,7 +108,20 @@ function fontesDaPagina(caminho, locale) {
   }
   if ((m = caminho.match(/^\/curso\/([a-z]{2})$/))) return ['content/cursos.json', 'content/indice.json', 'content/trilha.json', ...indiceL];
   if ((m = caminho.match(/^\/gramatica\/([a-z]{2})$/))) return [`content/gramatica/${m[1]}.json`, ...(L ? [`content/gramatica/${m[1]}.${L}.json`] : [])];
-  if ((m = caminho.match(/^\/gramatica\/([a-z]{2})\/[a-z0-9-]+$/))) return ['src/lib/duvidas.ts', 'src/pages/Duvida.tsx'];
+  if ((m = caminho.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/))) {
+    const arqGuia = `content/gramatica-paginas/${m[1]}/${m[2]}.json`;
+    return fs.existsSync(path.join(raiz, arqGuia)) ? [arqGuia, 'content/gramatica-paginas/indice.json'] : ['src/lib/duvidas.ts', 'src/pages/Duvida.tsx'];
+  }
+  if ((m = caminho.match(/^\/glossario\/([a-z]{2})$/))) return [`content/glossario/${m[1]}.json`, 'content/glossario/revisoes.json', 'src/lib/glossario.ts'];
+  if ((m = caminho.match(/^\/guia-de-bolso\/([a-z-]+)(?:\/([a-z0-9-]+))?$/))) {
+    const idBolso = IDIOMAS_BOLSO_URL[m[1]];
+    if (idBolso) {
+      if (m[2]) return [`content/guia-bolso/${idBolso}/${m[2]}.json`, 'content/guia-bolso/revisoes.json'];
+      const dirB = path.join(raiz, 'content', 'guia-bolso', idBolso);
+      const arqs = fs.existsSync(dirB) ? fs.readdirSync(dirB).filter((f) => f.endsWith('.json')).map((f) => `content/guia-bolso/${idBolso}/${f}`) : [];
+      return [...arqs, 'content/guia-bolso/revisoes.json', 'src/lib/guiaBolso.ts'];
+    }
+  }
   if ((m = caminho.match(/^\/livros\/([a-z]{2})\/capitulo\/(\d+)$/))) return [`content/livros/${m[1]}/cap-${pad(m[2], 2)}.json`];
   if ((m = caminho.match(/^\/livros\/([a-z]{2})$/))) return ['src/pages/Livros.tsx', `content/livros/${m[1]}/sumario.json`, `content/livros/${m[1]}/cap-01.json`, `content/livros/${m[1]}/cap-02.json`];
   if ((m = caminho.match(/^\/materiais-gratuitos\/alfabeto-(russo|alemao|frances|italiano|espanhol)$/))) return [`src/lib/alfabeto/${{ russo: 'ru', alemao: 'de', frances: 'fr', italiano: 'it', espanhol: 'es' }[m[1]]}.ts`, 'src/lib/alfabeto/base.ts'];
@@ -100,8 +136,28 @@ for (const u of urls) {
   const locale = completo === '/en' || completo.startsWith('/en/') ? 'en' : 'pt-BR';
   const caminho = locale === 'pt-BR' ? completo : completo.slice(3) || '/';
   const deps = fontes(caminho, locale);
+  if (!temGit && typeof manifestoAnterior[completo] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(manifestoAnterior[completo])) {
+    manifesto[completo] = manifestoAnterior[completo];
+    continue;
+  }
+  // Datas verificáveis de revisão humana (glossário / guia de bolso) têm precedência sobre mtime em ambientes sem .git
+  let dataRevisao = null;
+  if (!temGit) {
+    const mg = caminho.match(/^\/glossario(?:\/([a-z]{2}))?$/);
+    if (mg) {
+      if (mg[1]) dataRevisao = revGlossario[mg[1]]?.data ?? null;
+      else dataRevisao = Object.values(revGlossario).map((r) => r.data).filter(Boolean).sort().pop() ?? null;
+    }
+    const mb = caminho.match(/^\/guia-de-bolso(?:\/([a-z-]+)(?:\/([a-z0-9-]+))?)?$/);
+    if (mb) {
+      const idB = mb[1] ? IDIOMAS_BOLSO_URL[mb[1]] : null;
+      if (idB && mb[2]) dataRevisao = revBolso[`${idB}/${mb[2]}`]?.data ?? null;
+      else dataRevisao = Object.entries(revBolso).filter(([k]) => !idB || k.startsWith(`${idB}/`)).map(([, r]) => r.data).filter(Boolean).sort().pop() ?? null;
+    }
+  }
   const datas = (deps ?? []).map(dataDoFicheiro).filter(Boolean).sort();
-  if (datas.length) manifesto[completo] = datas[datas.length - 1];
+  if (dataRevisao && /^\d{4}-\d{2}-\d{2}$/.test(dataRevisao)) manifesto[completo] = dataRevisao;
+  else if (datas.length) manifesto[completo] = datas[datas.length - 1];
   else semFonte.push(completo);
 }
 const ordenado = Object.fromEntries(Object.entries(manifesto).sort(([a], [b]) => a.localeCompare(b)));

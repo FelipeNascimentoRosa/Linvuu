@@ -8,7 +8,7 @@ export const ALFABETO_DO_CURSO: Record<string, string> = {
 };
 export const DUVIDA_DO_CURSO: Record<string, { slug: string; titulo: string }> = {
   es: { slug: 'falsos-amigos', titulo: 'Falsos amigos do espanhol que enganam brasileiros' },
-  en: { slug: 'present-perfect', titulo: 'Present perfect ou simple past: quando usar' },
+  en: { slug: 'present-perfect', titulo: 'Present perfect vs. simple past em inglês' },
   de: { slug: 'der-die-das', titulo: 'Der, die ou das: como saber o gênero em alemão' },
 };
 export const caminhoAlfabeto = (slug: string) => `/materiais-gratuitos/${slug}`;

@@ -33,7 +33,7 @@ export const POR_QUE: Record<'pt-BR' | 'en', TextoPorQue> = {
   'pt-BR': {
     titulo: 'Por que estudar idiomas na Linvuu?',
     seoTitulo: 'Por que estudar idiomas online · 2 aulas grátis',
-    seoDescricao: 'Curso de idiomas online sem firula: imersão, gramática, exercícios e conversa quando fazem sentido. Áudio em cada frase, sessões de 30 minutos e 2 aulas grátis.',
+    seoDescricao: 'Curso de idiomas online sem firula: imersão, gramática explicada em português, áudio em cada frase, sessões de 30 minutos e as 2 primeiras aulas grátis.',
     descricao: 'Curso de idiomas online sem firula: você estuda o necessário, com áudio em cada frase, exercícios corrigidos na hora, sessões de 30 minutos e as 2 primeiras aulas grátis.',
     gancho: 'Promessa de marketing não ensina idioma. Estudar o que você precisa, na hora em que precisa, ensina.',
     lead: 'Diferentemente de outros aplicativos e de sites que vendem só marketing, a Linvuu não tem firula: é o que você precisa para construir uma base sólida e avançar com segurança no idioma.',
