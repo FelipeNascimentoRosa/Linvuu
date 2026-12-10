@@ -104,7 +104,6 @@ export default function HomeBrasileiros() {
         <span id="cursos" />
         <div className="br-section-head">
           <div><h2 id="titulo-livros">{ehCom ? 'Choose your language.' : 'Escolha seu idioma.'}</h2></div>
-          <p>{ehCom ? '2 full lessons free in every language.' : 'As 2 primeiras aulas são grátis em qualquer idioma.'}</p>
         </div>
         <div className="site-publico site-catalogo">
           <div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} foto />{c.id === 'ru' && <div className="catalogo-livro catalogo-livro-extra"><span>{ehCom ? 'Live classes' : 'Aulas ao vivo'}</span><Link to="/russo-online">{ehCom ? 'Live Russian lessons with a teacher' : 'Aulas de russo ao vivo, com professor'} <span aria-hidden="true">↗</span></Link></div>}</div>)}</div>
@@ -140,7 +139,6 @@ export default function HomeBrasileiros() {
         </details>
         <div className="br-why-acao">
           <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}/dia/1`} className="br-why-cta">{h("Fazer a primeira aula de")} {ehCom ? h(idioma.nome) : idioma.nome.toLowerCase()} <span aria-hidden="true">→</span></HomeCourseLink>
-          <span>{h("Grátis, sem cartão, no seu ritmo.")}</span>
           {idioma.id === 'ru' && <Link className="br-text-link" to="/russo-online">{h("Ver aulas ao vivo")}</Link>}
         </div>
       </section>

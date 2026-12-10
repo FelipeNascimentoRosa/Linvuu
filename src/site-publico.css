@@ -1,7 +1,6 @@
 /* Moldura pública; nenhuma regra altera a área de exercícios. */
 .site-publico{--r-control:var(--site-r-control);--r-card:var(--site-r-card);padding-top:32px;padding-bottom:72px}
 .site-publico .pagina-h1{font-family:var(--font-display);font-weight:500;font-size:clamp(40px,5vw,62px);line-height:1.08;letter-spacing:-.035em;color:var(--verde-floresta);margin:12px 0 22px}
-.site-eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--verde-floresta);margin:14px 0}
 .site-lead{font-size:20px;line-height:1.6;color:var(--fg-2);max-width:58ch;margin-bottom:28px}
 .site-intro{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:center;margin:36px 0 40px}
 .site-aside{background:var(--site-superficie-verde);border:1px solid var(--site-borda-cartao);padding:28px;border-radius:var(--site-r-card)}
