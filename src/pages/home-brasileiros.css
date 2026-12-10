@@ -161,7 +161,8 @@
 /* Home Salt & Cedar: cartão Paper (#F7F2E9) limpo sem mini-quiz poluído */
 .br-home-leve{--br-paper:var(--sc-mist);background:var(--br-paper)}
 .br-home-leve .br-hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(24px,5vw,68px);padding-block:clamp(36px,6vw,84px)}
-.br-home-leve .br-hero h1{max-width:19ch;text-wrap:balance}
+.br-home-leve .br-hero h1{position:relative;max-width:17ch;padding-left:clamp(18px,2.2vw,26px);font-size:clamp(38px,4.6vw,60px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.br-home-leve .br-hero h1::before{content:"";position:absolute;left:0;top:.14em;bottom:.12em;width:3px;border-radius:999px;background:linear-gradient(180deg,var(--papel-claro) 0%,var(--sc-gold) 55%,var(--sc-gold) 100%)}
 .br-home-leve .br-palco{margin:0;padding:clamp(20px,3vw,32px);border:0;border-radius:var(--site-r-card);background:var(--sc-paper);color:var(--grafite);box-shadow:var(--site-sombra-cena);min-width:0}
 .br-home-leve .br-pick{color:var(--verde-floresta);font-size:17px}
 .br-home-leve .br-abas button{color:var(--verde-floresta);border-color:var(--site-borda-controle);padding-inline:12px;font-size:14px}
@@ -235,6 +236,7 @@
 
 @media(max-width:700px){
   .br-home-leve .br-hero-in{padding-top:24px;padding-bottom:30px;gap:22px}
+  .br-home-leve .br-hero h1{padding-left:16px;font-size:clamp(34px,9.2vw,44px)}
   .br-hero-acoes{margin-top:18px;gap:4px 24px}
   .br-hero-link{padding:10px 2px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
   .br-hero-fino{margin-top:8px;font-size:14px;line-height:1.4}
@@ -290,7 +292,6 @@
 .hm-cab{max-width:680px;margin:0 auto 40px;text-align:center}
 .hm-cab h2{margin:10px 0 14px}
 .hm-cab>p:last-child{line-height:1.65;color:var(--site-texto-secundario);font-size:17px}
-.hm-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:750;color:var(--br-gold)}
 .hm-pilares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .hm-card{padding:26px 22px;border:1px solid var(--site-borda-cartao);border-radius:18px;background:var(--site-cartao)}
 .hm-num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--sc-mist);color:var(--br-green);font-weight:700;font-size:14px}
@@ -326,8 +327,7 @@
 @media(max-width:960px){.hm-pilares{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-aula,.hm-provas{grid-template-columns:1fr}}
 @media(max-width:560px){.hm-pilares{grid-template-columns:1fr}.hm-sec{padding-block:48px}.hm-fatos{justify-content:flex-start;gap:0 24px}}
 
-/* Desenho da home de 04/12/2026: selo, segunda frase do título em dourado e cartões com foto (a faixa de idiomas do hero saiu a pedido do Felipe). */
-.br-selo{display:block;width:fit-content;max-width:100%;justify-self:start;margin:0 0 18px;padding:7px 14px;border:1px solid var(--linha-sobre-marca);border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--sc-cream-soft)}
+/* Desenho da home de 04/12/2026: segunda frase do título em dourado e cartões com foto (selo e faixa de idiomas do hero removidos a pedido do Felipe). */
 .br-home-leve .br-hero h1 em{display:block;font-style:normal;color:var(--sc-gold)}
 .site-camadas .site-catalogo .curso-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .site-camadas .site-catalogo .lv-card-foto{padding:0}

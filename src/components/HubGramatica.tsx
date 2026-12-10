@@ -113,7 +113,6 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
       <section className="hg-abertura hg-com-foto" aria-labelledby="hg-h1">
         <img className="hg-foto" src="/idiomas/uk-towerbridge.jpg" alt={altDaFoto("uk-towerbridge", LOCALE.codigo === "en")} width={1200} height={520} fetchPriority="high" decoding="async" />
         <div className="hg-abertura-texto">
-          <p className="hg-olho">{x.olho}</p>
           <h1 id="hg-h1" className="pagina-h1">{h1}</h1>
           <p className="lead">{lead}</p>
           {guias.length > 0 && (

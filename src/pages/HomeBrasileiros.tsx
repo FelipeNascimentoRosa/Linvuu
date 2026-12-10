@@ -69,7 +69,6 @@ export default function HomeBrasileiros() {
     <section className="br-hero" aria-labelledby="br-h1">
       <div className="br-hero-in">
         <div className="br-hero-topo br-hero-topo-simples">
-          <p className="br-selo">{ehCom ? 'Complete method · zero to B1 · explained in English' : 'Método completo · do zero ao B1 · explicado em português'}</p>
           <h1 id="br-h1">{titulo1}{titulo2 && <> <em>{titulo2}</em></>}</h1>
           <div className="br-hero-acoes">
             <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}/dia/1`} className="br-hero-cta">{V.cta} <span aria-hidden="true">→</span></HomeCourseLink>
