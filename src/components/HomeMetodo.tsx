@@ -10,7 +10,7 @@ import { analytics } from '../lib/analytics';
 const TX = {
   'pt-BR': {
     fatos: ['Cerca de 30 minutos por sessão', 'Trilha do zero ao B1', 'Áudio em cada frase', '2 aulas grátis em cada idioma'],
-    metodoK: 'O método', metodoH: 'Quatro pilares. Um só caminho.',
+    metodoH: 'Quatro pilares. Um só caminho.',
     metodoL: 'Cada pilar existe porque é assim que adulto aprende idioma. A Linvuu junta os quatro em um só lugar.',
     pilares: [
       { t: 'Imersão', d: 'Frases reais com áudio em cada uma. Você ouve o idioma como ele é falado, desde o primeiro dia.' },
@@ -18,7 +18,7 @@ const TX = {
       { t: 'Conversação', d: 'Diálogos de situações reais em todas as aulas. Você usa o idioma desde a primeira sessão.' },
       { t: 'Gramática', d: 'Cada regra explicada em português, nascida de uma frase real. Você entende o porquê e não decora tabela.' },
     ],
-    aulaK: 'A rotina', aulaH: 'Como é uma aula',
+    aulaH: 'Como é uma aula',
     aulaL: 'Sessões de cerca de 30 minutos, em blocos curtos. A revisão, o áudio e o vocabulário acompanham o seu ritmo.',
     passos: [
       { t: 'Frases reais com áudio', d: 'A aula abre com um diálogo que acontece de verdade: na rua, no albergue, no mercado.' },
@@ -29,13 +29,13 @@ const TX = {
     trilhaT: 'A trilha', trilhaL: 'Sem pular etapa.',
     niveis: [['A1', 'Primeiras frases', 'Perguntar, responder, se apresentar.'], ['A2', 'Conversa cotidiana', 'Mercado, viagem, rotina, planos.'], ['B1', 'Independência', 'Opinar, contar histórias, negociar.']],
     trilhaN: 'De 14 a 28 capítulos de gramática por idioma, cada um com cena real, frases com áudio e a regra em português.',
-    provaK: 'A diferença', provaH: 'A regra nasce da frase',
+    provaH: 'A regra nasce da frase',
     provaL: 'Conteúdo real dos guias de gramática. Toque no alto-falante para ouvir a frase.',
     regra: 'A regra, em 30 segundos', ouvir: 'Ouvir a frase', ouvindo: 'Ouvindo…', erro: 'Não foi possível tocar o áudio agora. Tente novamente.', guia: 'Abrir o guia completo',
   },
   en: {
     fatos: ['About 30 minutes per session', 'A path from zero to B1', 'Audio on every sentence', '2 free lessons in every language'],
-    metodoK: 'The method', metodoH: 'Four pillars. One path.',
+    metodoH: 'Four pillars. One path.',
     metodoL: 'Each pillar is there because it is how adults actually learn a language. Linvuu puts all four in one place.',
     pilares: [
       { t: 'Immersion', d: 'Real sentences with audio on each one. You hear the language the way it is spoken, from day one.' },
@@ -43,7 +43,7 @@ const TX = {
       { t: 'Conversation', d: 'Dialogues from real situations in every lesson. You use the language from the first session.' },
       { t: 'Grammar', d: 'Every rule explained in English, born from a real sentence. You understand why instead of memorizing tables.' },
     ],
-    aulaK: 'The routine', aulaH: 'What a lesson looks like',
+    aulaH: 'What a lesson looks like',
     aulaL: 'Sessions of about 30 minutes, in short blocks. Review, audio and vocabulary follow your own pace.',
     passos: [
       { t: 'Real sentences with audio', d: 'The lesson opens with a dialogue that really happens: on the street, at the hostel, at the market.' },
@@ -54,7 +54,7 @@ const TX = {
     trilhaT: 'The path', trilhaL: 'No skipped steps.',
     niveis: [['A1', 'First sentences', 'Ask, answer, introduce yourself.'], ['A2', 'Everyday conversation', 'Market, travel, routine, plans.'], ['B1', 'Independence', 'Give opinions, tell stories, negotiate.']],
     trilhaN: 'Each grammar chapter has a real scene, sentences with audio and the rule explained in English.',
-    provaK: '', provaH: '', provaL: '', regra: '', ouvir: '', ouvindo: '', erro: '', guia: '',
+    provaH: '', provaL: '', regra: '', ouvir: '', ouvindo: '', erro: '', guia: '',
   },
 } as const;
 
@@ -103,7 +103,7 @@ export function HomeMetodo() {
 
       <div className="br-band br-band-paper">
         <section className="br-section br-motion-item hm-sec" id="metodo" aria-labelledby="hm-metodo">
-          <div className="hm-cab"><p className="hm-eyebrow">{x.metodoK}</p><h2 id="hm-metodo">{x.metodoH}</h2><p>{x.metodoL}</p></div>
+          <div className="hm-cab"><h2 id="hm-metodo">{x.metodoH}</h2><p>{x.metodoL}</p></div>
           <div className="hm-pilares">
             {x.pilares.map((p, i) => (
               <div className="hm-card" key={p.t}><span className="hm-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{p.t}</h3><p>{p.d}</p></div>
@@ -114,7 +114,7 @@ export function HomeMetodo() {
 
       <div className="br-band br-band-mist">
         <section className="br-section br-motion-item hm-sec" id="aula" aria-labelledby="hm-aula">
-          <div className="hm-cab"><p className="hm-eyebrow">{x.aulaK}</p><h2 id="hm-aula">{x.aulaH}</h2><p>{x.aulaL}</p></div>
+          <div className="hm-cab"><h2 id="hm-aula">{x.aulaH}</h2><p>{x.aulaL}</p></div>
           <div className="hm-aula">
             <ol className="hm-passos">
               {x.passos.map((p, i) => <li key={p.t}><span className="hm-passo-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><div><h3>{p.t}</h3><p>{p.d}</p></div></li>)}
@@ -131,7 +131,7 @@ export function HomeMetodo() {
       {pt && (
         <div className="br-band br-band-paper">
           <section className="br-section br-motion-item hm-sec" id="prova" aria-labelledby="hm-prova">
-            <div className="hm-cab"><p className="hm-eyebrow">{TX['pt-BR'].provaK}</p><h2 id="hm-prova">{TX['pt-BR'].provaH}</h2><p>{TX['pt-BR'].provaL}</p></div>
+            <div className="hm-cab"><h2 id="hm-prova">{TX['pt-BR'].provaH}</h2><p>{TX['pt-BR'].provaL}</p></div>
             <div className="hm-provas">{PROVAS.map((p) => <Prova key={p.lang} p={p} x={TX['pt-BR']} />)}</div>
           </section>
         </div>

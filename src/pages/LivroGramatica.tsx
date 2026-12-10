@@ -40,7 +40,6 @@ export default function LivroGramatica() {
     return (
       <div style={{ maxWidth: 1180, margin: '0 auto', padding: '16px 16px 0' }}>
         <aside className="lv-atencao" style={{ margin: '0 0 16px' }}>
-          <p className="lv-eyebrow">O livro faz parte do curso</p>
           <p>A gramática russa da Linvuu não é vendida avulsa. Ela está incluída na assinatura, {!APK && <>por {precosDo(LOCALE.codigo).mensal} por mês{precosDo(LOCALE.codigo).moeda === 'BRL' ? <>, ou no plano anual de 12 meses ({precosDo(LOCALE.codigo).anual} em até 12× de {precosDo(LOCALE.codigo).anualMes}, ou {precosDo(LOCALE.codigo).anualPix} no Pix).</> : '.'}</>} Quem tem acesso ativo pode ler o livro inteiro.</p>
           <p>Copiar, baixar, redistribuir ou compartilhar o conteúdo, total ou em parte, é proibido. Quem fizer isso perde o acesso ao curso.</p>
         </aside>
@@ -52,7 +51,6 @@ export default function LivroGramatica() {
   return (
     <main className="lv-folha" style={{ maxWidth: 760, margin: '0 auto', padding: '48px 20px' }}>
       {LOCALE.codigo !== 'pt-BR' && <p className="nota" lang={LOCALE.codigo}>{T.livro.indisponivelIdioma}</p>}
-      <p className="lv-eyebrow">Livro · Russo · A1–A2</p>
       <h1 className="lv-h1">A gramática russa que faltava para o estudante brasileiro.</h1>
       <p className="lv-lead">Quinze capítulos, do alfabeto ao quadro geral dos 6 casos, explicados em português, com exemplos em frases curtas, quadros-resumo e exercícios com gabarito. Pensada para quem tem dificuldade com gramática e quer entender a lógica das terminações, não só decorar tabelas.</p>
       {estado === 'carregando' && <p className="lv-nota">Carregando…</p>}
@@ -62,7 +60,6 @@ export default function LivroGramatica() {
       {estado === 'assinar' && (
         <>
       <aside className="lv-atencao" style={{ margin: '0 0 16px' }}>
-        <p className="lv-eyebrow">O livro faz parte do curso</p>
         <p>A gramática russa da Linvuu não é vendida avulsa. Ela está incluída na assinatura, {!APK && <>por {precosDo(LOCALE.codigo).mensal} por mês{precosDo(LOCALE.codigo).moeda === 'BRL' ? <>, ou no plano anual de 12 meses ({precosDo(LOCALE.codigo).anual} em até 12× de {precosDo(LOCALE.codigo).anualMes}, ou {precosDo(LOCALE.codigo).anualPix} no Pix).</> : '.'}</>} Quem tem acesso ativo pode ler o livro inteiro.</p>
         <p>Copiar, baixar, redistribuir ou compartilhar o conteúdo, total ou em parte, é proibido. Quem fizer isso perde o acesso ao curso.</p>
       </aside>

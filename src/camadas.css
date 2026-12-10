@@ -403,7 +403,6 @@ main.site-camadas{min-height:100vh}
 .gh-desc{font-size:14px;color:var(--fg-3);line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 /* Hub /gramatica no desenho do pacote de referência (src/components/HubGramatica.tsx). */
 .hg-abertura{padding:8px 0 28px;border-bottom:1px solid var(--linha);margin-bottom:8px}
-.hg-olho{margin:0 0 .5rem;font-size:13px;font-weight:700;letter-spacing:var(--track-eyebrow);text-transform:uppercase;color:var(--mat-ocre)}
 .hg-numeros{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;margin:1.4rem 0 0}
 .hg-numeros div{display:flex;flex-direction:column-reverse}
 .hg-numeros dd{margin:0;font-family:var(--font-display);font-size:1.9rem;font-weight:600;color:var(--mat-verde);line-height:1.1}
