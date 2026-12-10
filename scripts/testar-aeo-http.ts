@@ -35,7 +35,7 @@ const livroInternacional = '/livros/br';
 const orgId = 'https://linvuu.com.br/#organization';
 const evidencia: Record<string, unknown> = {};
 const totais: Record<string, { paginas: number; faqs: number; produtos: number; ofertas: number }> = {};
-let orgReferencia: No | undefined;
+const orgReferenciaPorDominio = new Map<string, No>();
 
 process.env.NODE_ENV = 'production';
 const { criarApp } = await import('../server/app.ts');
@@ -118,10 +118,11 @@ try {
       assert.equal(org['@id'], orgId, id);
       assert.equal(org.name, NOME_SITE, id);
       assert.equal(org.legalName, NOME_LEGAL_LINVUU, id);
-      assert.equal(org.logo, SITE_URL + '/brand/linvuu-logo.png', id);
-      assert.deepEqual(org.sameAs, [SITE_GLOBAL_URL, 'https://github.com/FelipeNascimentoRosa/Linvuu', ...REDES.map(rede => rede.url).filter(Boolean)], id);
-      if (!orgReferencia) orgReferencia = org;
-      assert.deepEqual(org, orgReferencia, id);
+      assert.equal(org.url, dominio, id);
+      assert.equal(org.logo, dominio + '/brand/linvuu-logo.png', id);
+      assert.deepEqual(org.sameAs, [en ? SITE_URL : SITE_GLOBAL_URL, 'https://github.com/FelipeNascimentoRosa/Linvuu', ...REDES.map(rede => rede.url).filter(Boolean)], id);
+      if (!orgReferenciaPorDominio.has(dominio)) orgReferenciaPorDominio.set(dominio, org);
+      assert.deepEqual(org, orgReferenciaPorDominio.get(dominio), id);
 
       const faqs = raizes.filter(no => no['@type'] === 'FAQPage');
       assert.equal(faqs.length, faqVisivel.length ? 1 : 0, id);
