@@ -4,7 +4,7 @@ import { Traco } from '../src/components/Traco.tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { aplicarMeta, carregarDadosMeta, metaDaRota } from '../src/lib/metaRota.ts';
-import { HOME_BR } from '../src/config/oferta-publica.ts';
+import { HOME_BR, HOME_EN } from '../src/config/oferta-publica.ts';
 // Vitrine de planos não lançados (removida do código em 05/11/2026): o texto não pode voltar ao HTML.
 const PLANOS_AVISO = 'Novos planos em preparação';
 import { CAPITULOS_GRATIS } from '../src/lib/livros.ts';
@@ -34,10 +34,10 @@ assert.ok(rpt.includes('<h1>Aulas de russo online, ao vivo com professor</h1>') 
 assert.ok(ren.includes('<h1>Russian classes online, live with a teacher</h1>') && ren.includes('"@type":"Service"') && ren.includes('"@type":"FAQPage"') && ren.includes('What do I study between classes?'));
 assert.ok(!/noindex/.test(rpt) && !/noindex/.test(ren), 'pt e en indexáveis');
 assert.ok(fs.readFileSync('content/sitemaps/br.xml', 'utf8').includes('/russo-online'));
-// 03/12/2026: título e descrição da home passaram a nomear os 4 pilares (imersão, repetição, conversação, gramática).
-assert.ok(html('/en').includes('<title>Linvuu: immersion, repetition, conversation, grammar</title>'), 'título da home em inglês com os 4 pilares');
+// Título e descrição da home em inglês nomeiam cursos online em inglês e listam os idiomas oferecidos no .com.
+assert.ok(html('/en').includes(`<title>${HOME_EN.tituloSeo}</title>`), 'título da home em inglês');
 assert.ok(!html('/en').includes('Brazilian learners'));
-assert.ok(html('/en').includes('conversation and grammar for Spanish, German, French, Russian and Brazilian Portuguese, explained in English'), 'a descrição lista os idiomas que o .com oferece');
+assert.ok(html('/en').includes('Spanish, German, French, Russian and Brazilian Portuguese') && html('/en').includes('in English'), 'a descrição lista os idiomas que o .com oferece');
 assert.ok(!html('/en').includes('Every explanation is in English'), 'a home em inglês não promete explicação em inglês onde ela não existe');
 assert.ok(!html('/en').includes('lessons explained in English'));
 assert.ok(!html('/assinatura').includes('name="robots" content="noindex"'));
