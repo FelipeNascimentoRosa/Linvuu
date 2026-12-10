@@ -89,10 +89,12 @@
 .site-camadas .chips{gap:8px;row-gap:10px}
 .site-camadas .chips a,.site-camadas .chips button{min-height:44px;display:inline-flex;align-items:center;line-height:1.4;white-space:normal}
 .site-camadas .lvr-topo{padding:24px 0 36px;border-bottom:1px solid var(--site-divisor);margin-bottom:40px}
-.site-camadas .lvr-cartao{border-radius:14px;border-color:var(--site-borda-cartao);background:var(--papel-claro)}
+.site-camadas .lvr-cartao{padding:16px;border:1px solid var(--site-borda-cartao);border-radius:14px;background:var(--papel-claro)}
 .site-camadas .lvr-livro-topo{padding:36px;background:var(--site-colecao);border-radius:20px;gap:40px;margin-top:28px}
-.site-camadas .lvr-sumario{border-color:var(--site-borda-cartao);border-radius:14px;overflow:hidden;background:var(--papel-claro)}
-.site-camadas .lvr-sumario>li+li{border-color:var(--site-divisor)}
+.site-camadas .lvr-sumario{border:1px solid var(--site-borda-cartao);border-radius:14px;overflow:hidden;background:var(--papel-claro)}
+.site-camadas .lvr-sumario>li{padding:16px 24px;border-bottom:1px solid var(--site-divisor)}
+.site-camadas .lvr-sumario>li:last-child{border-bottom:0}
+.site-camadas .lvr-sum-tag{text-align:right}
 .site-camadas .site-assinatura .lv-plano h3{font-family:var(--font-display);font-weight:500}
 .site-camadas > .conta{padding:56px 24px 88px;min-height:70vh}
 .site-camadas .conta-card{max-width:480px;padding:40px;border:1px solid var(--site-borda-cartao);border-radius:20px;box-shadow:var(--sombra-papel);gap:20px;background:var(--papel-claro)}
@@ -140,6 +142,8 @@
  .curso-card-capa{width:92px}
  .catalogo-livro{margin:0 24px}
  .site-camadas .lvr-livro-topo{padding:24px 20px;gap:26px}
+ .site-camadas .lvr-sumario>li{padding:14px 16px}
+ .site-camadas .lvr-sum-tag{text-align:left}
  .site-camadas .topico{padding:0 18px}
  .site-camadas .conta-card{padding:28px 22px}
  .site-camadas .conta-card h1{font-size:32px}
