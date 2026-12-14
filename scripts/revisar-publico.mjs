@@ -30,8 +30,12 @@ try {
       if (arquivo === 'home') {
         assert.equal(await page.locator('.br-resume').count(),0,'a abertura começa abaixo do cabeçalho, sem faixa de retomada');
         assert.equal(await page.locator('.br-hero .br-cta-linha, .br-hero .br-fine, .br-wave, .br-rabisco-aprender').count(),0,'home brasileira não repete ofertas nem exibe enfeites no áudio');
-        await page.getByRole('tab', {name:'Inglês', exact:true}).focus();
-        await page.keyboard.press('ArrowRight');
+        // O HTML pré-renderizado aparece antes da hidratação do React: repete a tecla até o manipulador existir.
+        for (let t=0; t<20 && await page.getByRole('tab', {name:'Espanhol', exact:true}).getAttribute('aria-selected') !== 'true'; t++) {
+          await page.getByRole('tab', {name:'Inglês', exact:true}).focus();
+          await page.keyboard.press('ArrowRight');
+          await page.waitForTimeout(250);
+        }
         assert.equal(await page.getByRole('tab', {name:'Espanhol', exact:true}).getAttribute('aria-selected'),'true');
         assert.match(await page.getByRole('tabpanel').innerText(),/Un café, por favor/);
         assert.equal(await page.getByRole('button', {name:'Ouça aqui e repita em Espanhol'}).count(),1);
@@ -173,7 +177,9 @@ try {
   assert.equal(await english.locator('html').getAttribute('lang'),'en');
   assert.equal(await english.locator('.br-resume, .br-hero .br-cta-linha, #br-aba-en').count(),0);
   assert.equal(await english.locator('.lv-nav').getByRole('link',{name:'Grammar',exact:true}).count(),0);
-  assert.equal(await english.getByRole('link',{name:'Contact us',exact:true}).first().getAttribute('href'),'/contato');
+  // O contato fica no rodapé (o menu do topo traz só navegação e oferta, desde o unslop de 10/12/2026).
+  assert.equal(await english.getByRole('contentinfo').getByRole('link',{name:'Contact',exact:true}).first().getAttribute('href'),'/contato');
+  assert.equal(await english.locator('.lv-nav').getByRole('link',{name:'Contact us',exact:true}).count(),0);
   await english.locator('#avaliacoes').waitFor();
   assert.equal(await english.locator('#avaliacoes .av-fonte').count(), 0, 'sem relatos importados da Udemy na vitrine do .com');
   assert.equal(await english.locator('#avaliacoes a[data-cta="avaliacao_entrar"]').count(), 1, 'CTA próprio para avaliar no .com');

@@ -284,18 +284,15 @@
   .br-metodo-grid{grid-template-columns:1fr}
 }
 
-/* Método na home (src/components/HomeMetodo.tsx): fatos, quatro pilares, como é uma aula e a prova com áudio. */
-.hm-fatos{list-style:none;margin:0;padding:18px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 44px;background:var(--sc-mist);border-block:1px solid var(--site-divisor);font-size:15px;font-weight:600;color:var(--br-green)}
-.hm-fatos li{display:flex;align-items:center;gap:10px;min-height:44px}
-.hm-fatos li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--br-gold);flex:none}
+/* Método na home (src/components/HomeMetodo.tsx): quatro pilares, como é uma aula e a prova com áudio. */
 .hm-sec{padding-block:72px}
-.hm-cab{max-width:680px;margin:0 auto 40px;text-align:center}
-.hm-cab h2{margin:10px 0 14px}
+.hm-cab{max-width:680px;margin:0 0 32px;text-align:left}
+.hm-cab h2{margin:0 0 12px}
 .hm-cab>p:last-child{line-height:1.65;color:var(--site-texto-secundario);font-size:17px}
 .hm-pilares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .hm-card{padding:26px 22px;border:1px solid var(--site-borda-cartao);border-radius:18px;background:var(--site-cartao)}
-.hm-num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--sc-mist);color:var(--br-green);font-weight:700;font-size:14px}
 .hm-card h3,.hm-passos h3,.hm-trilha h3{font-family:var(--font-display);font-weight:600;font-size:21px;letter-spacing:-.01em;margin:14px 0 8px}
+.hm-card h3{margin-top:0}
 .hm-card p,.hm-passos p{font-size:16px;line-height:1.6;color:var(--site-texto-secundario)}
 .hm-aula{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
 .hm-passos{list-style:none;margin:0;padding:0;display:grid;gap:26px}
@@ -325,7 +322,7 @@
 .hm-regra-t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:var(--br-gold)}
 .hm-fonte{font-size:13px;color:var(--site-texto-nota)}
 @media(max-width:960px){.hm-pilares{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-aula,.hm-provas{grid-template-columns:1fr}}
-@media(max-width:560px){.hm-pilares{grid-template-columns:1fr}.hm-sec{padding-block:48px}.hm-fatos{justify-content:flex-start;gap:0 24px}}
+@media(max-width:560px){.hm-pilares{grid-template-columns:1fr}.hm-sec{padding-block:48px}}
 
 /* Desenho da home de 04/12/2026: segunda frase do título em dourado e cartões com foto (selo e faixa de idiomas do hero removidos a pedido do Felipe). */
 .br-home-leve .br-hero h1 em{display:block;font-style:normal;color:var(--sc-gold)}

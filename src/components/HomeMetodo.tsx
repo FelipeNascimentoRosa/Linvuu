@@ -9,7 +9,6 @@ import { analytics } from '../lib/analytics';
 
 const TX = {
   'pt-BR': {
-    fatos: ['Cerca de 30 minutos por sessão', 'Trilha do zero ao B1', 'Áudio em cada frase', '2 aulas grátis em cada idioma'],
     metodoH: 'Quatro pilares. Um só caminho.',
     metodoL: 'Cada pilar existe porque é assim que adulto aprende idioma. A Linvuu junta os quatro em um só lugar.',
     pilares: [
@@ -34,7 +33,6 @@ const TX = {
     regra: 'A regra, em 30 segundos', ouvir: 'Ouvir a frase', ouvindo: 'Ouvindo…', erro: 'Não foi possível tocar o áudio agora. Tente novamente.', guia: 'Abrir o guia completo',
   },
   en: {
-    fatos: ['About 30 minutes per session', 'A path from zero to B1', 'Audio on every sentence', '2 free lessons in every language'],
     metodoH: 'Four pillars. One path.',
     metodoL: 'Each pillar is there because it is how adults actually learn a language. Linvuu puts all four in one place.',
     pilares: [
@@ -91,22 +89,18 @@ function Prova({ p, x }: { p: (typeof PROVAS)[number]; x: (typeof TX)['pt-BR'] }
   );
 }
 
-/** Fatos, pilares, aula e (só no .com.br) a prova com áudio. Vai logo depois do catálogo de idiomas. */
+/** Quatro pilares, aula e (só no .com.br) a prova com áudio. Vai logo depois do catálogo de idiomas. */
 export function HomeMetodo() {
   const pt = LOCALE.codigo === 'pt-BR';
   const x = TX[pt ? 'pt-BR' : 'en'];
   return (
     <>
-      <ul className="hm-fatos" aria-label={pt ? 'Em números' : 'At a glance'}>
-        {x.fatos.map((f) => <li key={f}>{f}</li>)}
-      </ul>
-
       <div className="br-band br-band-paper">
         <section className="br-section br-motion-item hm-sec" id="metodo" aria-labelledby="hm-metodo">
           <div className="hm-cab"><h2 id="hm-metodo">{x.metodoH}</h2><p>{x.metodoL}</p></div>
           <div className="hm-pilares">
-            {x.pilares.map((p, i) => (
-              <div className="hm-card" key={p.t}><span className="hm-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{p.t}</h3><p>{p.d}</p></div>
+            {x.pilares.map((p) => (
+              <div className="hm-card" key={p.t}><h3>{p.t}</h3><p>{p.d}</p></div>
             ))}
           </div>
         </section>

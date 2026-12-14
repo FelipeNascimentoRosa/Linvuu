@@ -21,7 +21,7 @@ export const HOME_BR: Vitrine = {
   descricao: 'Cursos de 6 idiomas do zero ao B1 explicados em português: inglês, espanhol, francês, italiano, alemão e russo com áudio. 2 aulas grátis, sem cartão.',
   lead: 'Você ouve frases reais, entende a lógica da regra em português e revisa antes de esquecer.',
   cta: 'Experimentar duas aulas grátis',
-  ctaFino: '2 aulas completas grátis em cada idioma e 2 capítulos por livro. Sem cartão.',
+  ctaFino: 'Sem cartão para começar.',
   contrasteTitulo: 'Por que você trava em apps comuns — e como a Linvuu resolve',
   contraste: [
     { t: 'Você ouve e entende a frase inteira', d: 'Em vez de traduzir palavras soltas, cada aula traz áudio nítido em todas as frases para treinar o ouvido desde o dia 1.' },
@@ -45,7 +45,7 @@ export const HOME_BR: Vitrine = {
   ],
   autoriaLink: 'História dos autores',
   planosTitulo: 'Um único acesso para todos os idiomas.',
-  planosLead: 'Teste 2 aulas de cada idioma e 2 capítulos de cada livro grátis. Reembolso integral em 7 dias.',
+  planosLead: 'Reembolso integral em 7 dias. Cancele quando quiser.',
   planosNotas: [
     'Anual (até 12× ou Pix) é pagamento único, sem renovação automática. Mensal e Plus cancelam em 2 cliques.',
     'Áudio neural em todas as frases para leitura constante e pronúncia nítida.',
@@ -59,7 +59,7 @@ export const HOME_EN: Vitrine = {
   descricao: 'Online courses in Spanish, German, French, Russian and Brazilian Portuguese, zero to B1 in English with audio in every sentence. 2 free lessons, no card.',
   lead: 'Hear real sentences, understand the rule from English, and review right before you forget.',
   cta: 'Try 2 lessons free',
-  ctaFino: 'First 2 full lessons free in every language. No credit card required.',
+  ctaFino: 'No credit card required.',
   contrasteTitulo: 'Why common language apps stall — and how Linvuu fixes it',
   contraste: [
     { t: 'You hear and understand the whole sentence', d: 'Instead of translating isolated words, every lesson includes clear audio on every sentence from day 1.' },
@@ -83,7 +83,7 @@ export const HOME_EN: Vitrine = {
   ],
   autoriaLink: 'Meet the authors',
   planosTitulo: 'One membership, every language.',
-  planosLead: 'Try the first 2 lessons of any course free. Every plan includes a 7-day full refund.',
+  planosLead: '7-day full refund. Cancel anytime.',
   planosNotas: [
     'Sentence audio uses neural synthesis tuned for clarity and steady pacing across the catalog.',
   ],
