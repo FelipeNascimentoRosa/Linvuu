@@ -7,8 +7,7 @@ import { useState } from 'react';
 import { OfertaAtual } from '../components/OfertaAtual';
 import { vitrineDo } from '../config/oferta-publica';
 import { Link } from 'react-router-dom';
-import { falar } from '../lib/audio';
-import { analytics } from '../lib/analytics';
+import { AMOSTRA_BR, useAudioDemo } from '../lib/useAudioDemo';
 import { usePageTitle } from '../lib/usePageTitle';
 import { CURSOS_ATIVOS, cursoComExplicacaoNoSite, coberturaNoSite } from '../lib/content';
 
@@ -26,7 +25,7 @@ const TODOS = [
   { id: 'fr', nome: 'Francês', oi: 'Bonjour', frase: 'Bonjour. Un café, s’il vous plaît.', lang: 'fr' },
   { id: 'it', nome: 'Italiano', oi: 'Ciao', frase: 'Buongiorno. Un caffè, per favore.', lang: 'it' },
   { id: 'de', nome: 'Alemão', oi: 'Hallo', frase: 'Guten Tag. Einen Kaffee, bitte.', lang: 'de' },
-  { id: 'br', nome: 'Português do Brasil', oi: 'Olá', frase: 'Oi, bom dia. Um café, por favor.', lang: 'pt-BR' },
+  { id: 'br', nome: 'Português do Brasil', oi: 'Olá', frase: AMOSTRA_BR, lang: 'pt-BR' },
   { id: 'ru', nome: 'Russo', oi: 'Привет', frase: 'Здравствуйте. Мне кофе, пожалуйста.', lang: 'ru' },
 ];
 // Cada público vê os cursos que não são a sua própria língua (em /en some o inglês; em / some o português para estrangeiros).
@@ -45,25 +44,15 @@ export default function HomeBrasileiros() {
   // A segunda frase do título vai em dourado, como no desenho (o texto é o mesmo; só muda a cor).
   const [titulo1, titulo2] = (() => { const m = V.titulo.match(/^(.*?[.!?])\s+(.+)$/); return m ? [m[1], m[2]] : [V.titulo, '']; })();
   const [idioma, setIdioma] = useState(principais[0] ?? idiomas[0]);
-  const [tocando, setTocando] = useState(false);
-  const [erro, setErro] = useState('');
-  const escolher = (id: string) => { const i = idiomas.find((x) => x.id === id); if (i && !tocando) { setIdioma(i); setErro(''); } };
+  const { tocando, erro, tocar } = useAudioDemo(idioma.id, 'hero');
+  const escolher = (id: string) => { const i = idiomas.find((x) => x.id === id); if (i) setIdioma(i); };
   const teclaAba = (e: React.KeyboardEvent) => {
     const n = principais.findIndex((i) => i.id === idioma.id); let alvo = -1;
     if (e.key === 'ArrowRight') alvo = (n + 1) % principais.length; else if (e.key === 'ArrowLeft') alvo = (n - 1 + principais.length) % principais.length;
     else if (e.key === 'Home') alvo = 0; else if (e.key === 'End') alvo = principais.length - 1;
-    if (alvo < 0 || tocando || principais.length === 0) return; e.preventDefault(); escolher(principais[alvo].id); document.getElementById(`br-aba-${principais[alvo].id}`)?.focus();
+    if (alvo < 0 || principais.length === 0) return; e.preventDefault(); escolher(principais[alvo].id); document.getElementById(`br-aba-${principais[alvo].id}`)?.focus();
   };
-  const ouvir = async () => {
-    setErro(''); setTocando(true);
-    try {
-      await falar(idioma.frase, idioma.lang);
-      void analytics.capture('audio_played', { page: 'home', study_language: idioma.id });
-    }
-    catch { setErro(h('Não foi possível tocar o áudio. Tente novamente.')); }
-    finally { setTocando(false); }
-  };
-
+  const ouvir = () => tocar(idioma.frase);
   return <div className="br-home br-home-leve">
     <div className="br-scroll-progresso" aria-hidden="true" />
     <section className="br-hero" aria-labelledby="br-h1">
@@ -83,11 +72,11 @@ export default function HomeBrasileiros() {
           </div>
           <div className="br-frase-painel" id="br-frase" role="tabpanel" aria-labelledby={`br-aba-${idioma.id}`}>
             <p className="br-frase" lang={idioma.lang} key={idioma.id}>{idioma.frase}</p>
-            <p className="br-nota">{h("Olá. Um café, por favor.")}</p>
+            <p className="br-nota">{idioma.id === 'br' ? 'Hi, good morning. A coffee, please.' : h('Olá. Um café, por favor.')}</p>
             <div className="br-som">
               <button className="br-ouvir" type="button" onClick={ouvir} disabled={tocando} aria-label={tocando ? undefined : `${h("Ouça aqui e repita em")} ${h(idioma.nome)}`}><span aria-hidden="true">▶</span> {tocando ? h("Ouvindo…") : h("Ouça aqui e repita")}</button>
             </div>
-            <p role="status" className="br-error">{erro}</p>
+            <p role="status" className="br-error">{erro && h('Não foi possível tocar o áudio. Tente novamente.')}</p>
             <p className="br-palco-prox">
               <HomeCourseLink to={`/curso/${idioma.id}`} className="br-text-link">
                 {ehCom ? `See the whole ${h(idioma.nome)} course` : `Ver o curso de ${idioma.nome.toLowerCase()}`} <span aria-hidden="true">→</span>

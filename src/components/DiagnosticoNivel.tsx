@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LOCALE } from '../i18n';
-import { falar } from '../lib/audio';
-import { analytics } from '../lib/analytics';
+import { AMOSTRA_BR, useAudioDemo } from '../lib/useAudioDemo';
 import { useDestinoSessao } from '../lib/useDestinoSessao';
 import { Newsletter } from './Newsletter';
 import s from './DiagnosticoNivel.module.css';
@@ -10,7 +9,7 @@ import s from './DiagnosticoNivel.module.css';
 type IdiomaDiag = 'en' | 'es' | 'de' | 'fr' | 'it' | 'ru' | 'br';
 type Questao = {
   pergunta: string;
-  audioFrase?: { texto: string; lang: string };
+  audioFrase?: string;
   opcoes: readonly string[];
   correta: number;
 };
@@ -29,7 +28,7 @@ const ROTEIROS_BR: Record<Exclude<IdiomaDiag, 'br'>, RoteiroDiag> = {
       'Ler o «e» final de palavras como «please» e «make» em vez de alongar a vogal anterior.',
     ],
     questoes: [
-      { pergunta: 'Ouça a frase. O que a pessoa pediu?', audioFrase: { texto: 'Hello. A coffee, please.', lang: 'en' }, opcoes: ['Um café, por favor', 'A conta, por favor', 'Uma mesa perto da janela'], correta: 0 },
+      { pergunta: 'Ouça a frase. O que a pessoa pediu?', audioFrase: 'Hello. A coffee, please.', opcoes: ['Um café, por favor', 'A conta, por favor', 'Uma mesa perto da janela'], correta: 0 },
       { pergunta: 'Como perguntar corretamente em inglês se a pessoa gosta de café?', opcoes: ['You like coffee?', 'Do you like coffee?', 'Likes you coffee?'], correta: 1 },
       { pergunta: 'Qual resposta evita o falso amigo «actually» (que brasileiros confundem com «atualmente»)?', opcoes: ['Na verdade / realmente', 'Hoje em dia / atualmente', 'Rápido / imediatamente'], correta: 0 },
     ],
@@ -41,7 +40,7 @@ const ROTEIROS_BR: Record<Exclude<IdiomaDiag, 'br'>, RoteiroDiag> = {
       'Confundir «muy» (antes de adjetivo/advérbio) com «mucho» (quantidade ou com verbo).',
     ],
     questoes: [
-      { pergunta: 'Ouça o cumprimento. Qual som o «h» inicial tem em espanhol?', audioFrase: { texto: 'Hola. Un café, por favor.', lang: 'es' }, opcoes: ['É mudo («ôla»)', 'Tem som forte de «r»', 'Soa como «rr» aspirado'], correta: 0 },
+      { pergunta: 'Ouça o cumprimento. Qual som o «h» inicial tem em espanhol?', audioFrase: 'Hola. Un café, por favor.', opcoes: ['É mudo («ôla»)', 'Tem som forte de «r»', 'Soa como «rr» aspirado'], correta: 0 },
       { pergunta: 'Como dizer «Eu gosto muito deste café»?', opcoes: ['Yo gusto mucho este café.', 'Me gusta mucho este café.', 'Me gusto muy este café.'], correta: 1 },
       { pergunta: 'Qual frase usa «muy» ou «mucho» corretamente?', opcoes: ['Hoy hace mucho calor.', 'Hoy hace muy calor.', 'Estoy mucho cansado.'], correta: 0 },
     ],
@@ -53,7 +52,7 @@ const ROTEIROS_BR: Record<Exclude<IdiomaDiag, 'br'>, RoteiroDiag> = {
       'Ler «ei» como «êi» em vez de «ái», ou «ie» como «iê» em vez de «i» longo.',
     ],
     questoes: [
-      { pergunta: 'Ouça o pedido. Por que «Tag» e «Kaffee» têm inicial maiúscula?', audioFrase: { texto: 'Guten Tag. Einen Kaffee, bitte.', lang: 'de' }, opcoes: ['Todo substantivo em alemão começa com maiúscula', 'Só palavras masculinas levam maiúscula', 'É regra apenas para cumprimentos'], correta: 0 },
+      { pergunta: 'Ouça o pedido. Por que «Tag» e «Kaffee» têm inicial maiúscula?', audioFrase: 'Guten Tag. Einen Kaffee, bitte.', opcoes: ['Todo substantivo em alemão começa com maiúscula', 'Só palavras masculinas levam maiúscula', 'É regra apenas para cumprimentos'], correta: 0 },
       { pergunta: 'Começando a frase com «Heute» (hoje), onde fica o verbo conjugado?', opcoes: ['Heute ich trinke Kaffee.', 'Heute trinke ich Kaffee.', 'Trinke heute Kaffee ich.'], correta: 1 },
       { pergunta: 'Como soa «ie» em alemão (como em «wie» = como)?', opcoes: ['«i» longo', '«ái»', '«ôi»'], correta: 0 },
     ],
@@ -65,7 +64,7 @@ const ROTEIROS_BR: Record<Exclude<IdiomaDiag, 'br'>, RoteiroDiag> = {
       'Ignorar o papel da ligação sonora (liaison) e das vogais nasais fechadas.',
     ],
     questoes: [
-      { pergunta: 'Ouça a frase. O que acontece com as últimas letras de «s’il vous plaît»?', audioFrase: { texto: 'Bonjour. Un café, s’il vous plaît.', lang: 'fr' }, opcoes: ['O «s» de vous e o «t» de plaît ficam mudos', 'Todas as consoantes finais soam fortes', 'O «r» de bonjour desaparece'], correta: 0 },
+      { pergunta: 'Ouça a frase. O que acontece com as últimas letras de «s’il vous plaît»?', audioFrase: 'Bonjour. Un café, s’il vous plaît.', opcoes: ['O «s» de vous e o «t» de plaît ficam mudos', 'Todas as consoantes finais soam fortes', 'O «r» de bonjour desaparece'], correta: 0 },
       { pergunta: 'Como negar educadamente com a estrutura padrão em francês?', opcoes: ['Je ne sais pas', 'Je pas sais', 'Je non sais'], correta: 0 },
       { pergunta: 'Em francês, «Je voudrais...» serve principalmente para:', opcoes: ['Pedir algo com educação («Eu gostaria...»)', 'Contar algo do passado distante', 'Dar uma ordem seca'], correta: 0 },
     ],
@@ -77,7 +76,7 @@ const ROTEIROS_BR: Record<Exclude<IdiomaDiag, 'br'>, RoteiroDiag> = {
       'Confiar em falsos cognatos com o português (como «prendere» e «salire»).',
     ],
     questoes: [
-      { pergunta: 'Ouça. Como soa «gi» em «Buongiorno»?', audioFrase: { texto: 'Buongiorno. Un caffè, per favore.', lang: 'it' }, opcoes: ['Suave como «dj»', 'Duro como «gu»', 'Igual a «rr»'], correta: 0 },
+      { pergunta: 'Ouça. Como soa «gi» em «Buongiorno»?', audioFrase: 'Buongiorno. Un caffè, per favore.', opcoes: ['Suave como «dj»', 'Duro como «gu»', 'Igual a «rr»'], correta: 0 },
       { pergunta: 'Para manter som duro de «k» antes de «e» ou «i» (como «o quê?»), escreve-se:', opcoes: ['ce', 'che', 'ge'], correta: 1 },
       { pergunta: 'Qual fórmula educada encaixa naturalmente ao pedir em um bar na Itália?', opcoes: ['Vorrei un caffè, per favore.', 'Prendo dare caffè.', 'Io piaccio questo caffè.'], correta: 0 },
     ],
@@ -89,7 +88,7 @@ const ROTEIROS_BR: Record<Exclude<IdiomaDiag, 'br'>, RoteiroDiag> = {
       'Ignorar a mudança de vogal átona («о» soando próximo de «a» quando fora da sílaba tônica).',
     ],
     questoes: [
-      { pergunta: 'Ouça a frase. Que som tem a letra cirílica «Р» em russo?', audioFrase: { texto: 'Здравствуйте. Мне кофе, пожалуйста.', lang: 'ru' }, opcoes: ['Som de «R» vibrante', 'Som de «P»', 'Fica muda'], correta: 0 },
+      { pergunta: 'Ouça a frase. Que som tem a letra cirílica «Р» em russo?', audioFrase: 'Здравствуйте. Мне кофе, пожалуйста.', opcoes: ['Som de «R» vibrante', 'Som de «P»', 'Fica muda'], correta: 0 },
       { pergunta: 'Na frase «Мне кофе, пожалуйста», «мне» significa:', opcoes: ['Para mim (caso dativo no pedido)', 'Meu nome é', 'Eu moro em'], correta: 0 },
       { pergunta: 'Em «Спасибо» (obrigado), a primeira sílaba átona com «o»:', opcoes: ['Não leva tônica — e «Спасибо» termina com «o» átono soando leve', 'Tem som nasal igual ao francês', 'Sempre vira «u» fechado'], correta: 0 },
     ],
@@ -104,7 +103,7 @@ const ROTEIROS_EN: Record<Exclude<IdiomaDiag, 'en' | 'it'>, RoteiroDiag> = {
       'Missing Brazilian palatalization («d/t» before «i/e» gliding to «dj/tch») and nasal vowels («ão», final «-m»).',
     ],
     questoes: [
-      { pergunta: 'Listen to the greeting. What happens to the «d» in «bom dia» across most of Brazil?', audioFrase: { texto: 'Oi, bom dia. Um café, por favor.', lang: 'pt-BR' }, opcoes: ['It glides smoothly toward «dj» («DJEE-ah»)', 'It drops completely', 'It turns into a hard Spanish «th»'], correta: 0 },
+      { pergunta: 'Listen to the greeting. What happens to the «d» in «bom dia» across most of Brazil?', audioFrase: AMOSTRA_BR, opcoes: ['It glides smoothly toward «dj» («DJEE-ah»)', 'It drops completely', 'It turns into a hard Spanish «th»'], correta: 0 },
       { pergunta: 'How do you express age naturally in Brazilian Portuguese?', opcoes: ['Eu sou 25 anos.', 'Eu tenho 25 anos.', 'Eu estou 25 anos.'], correta: 1 },
       { pergunta: 'Which distinction matters most between «ser» and «estar»?', opcoes: ['«ser» = lasting trait/origin · «estar» = temporary state/location', '«ser» = plural · «estar» = singular', 'Only Brazilian slang uses «estar»'], correta: 0 },
     ],
@@ -116,7 +115,7 @@ const ROTEIROS_EN: Record<Exclude<IdiomaDiag, 'en' | 'it'>, RoteiroDiag> = {
       'Treating «ser» and «estar» as interchangeable when describing location or state.',
     ],
     questoes: [
-      { pergunta: 'Listen to the phrase. How is initial «H» pronounced in «Hola»?', audioFrase: { texto: 'Hola. Un café, por favor.', lang: 'es' }, opcoes: ['Silent', 'Like English «h» in house', 'Rolled like «r»'], correta: 0 },
+      { pergunta: 'Listen to the phrase. How is initial «H» pronounced in «Hola»?', audioFrase: 'Hola. Un café, por favor.', opcoes: ['Silent', 'Like English «h» in house', 'Rolled like «r»'], correta: 0 },
       { pergunta: 'How do you say “I like this coffee” naturally?', opcoes: ['Yo gusto este café.', 'Me gusta este café.', 'Me gusto este café.'], correta: 1 },
       { pergunta: 'How do you ask “Where is the hotel?”?', opcoes: ['¿Dónde es el hotel?', '¿Dónde está el hotel?', '¿Dónde tiene el hotel?'], correta: 1 },
     ],
@@ -128,7 +127,7 @@ const ROTEIROS_EN: Record<Exclude<IdiomaDiag, 'en' | 'it'>, RoteiroDiag> = {
       'Mixing «ei» («eye») and «ie» («ee») vowel pairs while reading aloud.',
     ],
     questoes: [
-      { pergunta: 'Listen. Why are “Tag” and “Kaffee” capitalized mid-sentence?', audioFrase: { texto: 'Guten Tag. Einen Kaffee, bitte.', lang: 'de' }, opcoes: ['All nouns are capitalized in German', 'Only polite requests use capitals', 'Only masculine words are capitalized'], correta: 0 },
+      { pergunta: 'Listen. Why are “Tag” and “Kaffee” capitalized mid-sentence?', audioFrase: 'Guten Tag. Einen Kaffee, bitte.', opcoes: ['All nouns are capitalized in German', 'Only polite requests use capitals', 'Only masculine words are capitalized'], correta: 0 },
       { pergunta: 'When “Heute” (today) opens the sentence, which order is grammatical?', opcoes: ['Heute trinke ich Kaffee.', 'Heute ich trinke Kaffee.', 'Ich heute Kaffee trinke.'], correta: 0 },
       { pergunta: 'Which vowel pair sounds like English “ee” in “see”?', opcoes: ['ie', 'ei', 'eu'], correta: 0 },
     ],
@@ -140,7 +139,7 @@ const ROTEIROS_EN: Record<Exclude<IdiomaDiag, 'en' | 'it'>, RoteiroDiag> = {
       'Missing negative framing («ne ... pas») wrapped around the conjugated verb.',
     ],
     questoes: [
-      { pergunta: 'Listen. What happens to the ending letters in «s’il vous plaît»?', audioFrase: { texto: 'Bonjour. Un café, s’il vous plaît.', lang: 'fr' }, opcoes: ['Final «s» and «t» stay silent', 'Every ending consonant is stressed', 'Only «vous» drops the v'], correta: 0 },
+      { pergunta: 'Listen. What happens to the ending letters in «s’il vous plaît»?', audioFrase: 'Bonjour. Un café, s’il vous plaît.', opcoes: ['Final «s» and «t» stay silent', 'Every ending consonant is stressed', 'Only «vous» drops the v'], correta: 0 },
       { pergunta: 'How do you say “I don’t know” cleanly?', opcoes: ['Je ne sais pas', 'Je pas sais', 'Je non sais'], correta: 0 },
       { pergunta: 'What is «Je voudrais...» used for in cafés and shops?', opcoes: ['A polite “I would like…” request', 'A past-tense story', 'Plural greetings only'], correta: 0 },
     ],
@@ -152,7 +151,7 @@ const ROTEIROS_EN: Record<Exclude<IdiomaDiag, 'en' | 'it'>, RoteiroDiag> = {
       'Adding English-style dummy auxiliaries instead of relying on word endings (cases).',
     ],
     questoes: [
-      { pergunta: 'Listen. What sound does Cyrillic «Р» make?', audioFrase: { texto: 'Здравствуйте. Мне кофе, пожалуйста.', lang: 'ru' }, opcoes: ['Rolled “r”', 'English “p”', 'Silent'], correta: 0 },
+      { pergunta: 'Listen. What sound does Cyrillic «Р» make?', audioFrase: 'Здравствуйте. Мне кофе, пожалуйста.', opcoes: ['Rolled “r”', 'English “p”', 'Silent'], correta: 0 },
       { pergunta: 'Why does «Мне кофе, пожалуйста» work cleanly without a verb?', opcoes: ['«Мне» (“to me”, dative case) expresses the request directly', 'Verbs are forbidden in cafés', '«Кофе» is a verb here'], correta: 0 },
       { pergunta: 'What English sound matches Cyrillic «В»?', opcoes: ['“v” as in very', '“b” as in boy', '“w” as in water'], correta: 0 },
     ],
@@ -172,7 +171,7 @@ export function DiagnosticoNivel({ idiomaInicial }: { idiomaInicial?: string }) 
   const [objetivo, setObjetivo] = useState('');
   const [historico, setHistorico] = useState('');
   const [respostas, setRespostas] = useState<number[]>([]);
-  const [tocando, setTocando] = useState(false);
+  const { tocando, erro, tocar } = useAudioDemo(idioma, 'diagnostic', aberto ? etapa : -1);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const destino = useDestinoSessao();
 
@@ -215,15 +214,6 @@ export function DiagnosticoNivel({ idiomaInicial }: { idiomaInicial?: string }) 
   const acertos = roteiro.questoes.reduce((n, q, i) => n + (respostas[i] === q.correta ? 1 : 0), 0);
   const avancarParaAula2 = acertos >= 2 && historico !== historicos[0];
   const diaRecomendado = avancarParaAula2 ? 5 : 1;
-
-  const tocarAudio = async (texto: string, lang: string) => {
-    setTocando(true);
-    try {
-      await falar(texto, lang);
-      void analytics.capture('audio_played', { page: 'diagnostic', study_language: idioma });
-    } catch { /* fallback silencioso */ }
-    finally { setTocando(false); }
-  };
 
   return (
     <section className={s.faixa} aria-labelledby="diag-banner-title">
@@ -306,9 +296,10 @@ export function DiagnosticoNivel({ idiomaInicial }: { idiomaInicial?: string }) 
                 <p className={s.pergunta}>{q.pergunta}</p>
                 {q.audioFrase && (
                   <div className={s.audioLinha}>
-                    <button type="button" className={s.audioBtn} disabled={tocando} onClick={() => tocarAudio(q.audioFrase!.texto, q.audioFrase!.lang)}>
+                    <button type="button" className={s.audioBtn} disabled={tocando} onClick={() => tocar(q.audioFrase!)}>
                       <span aria-hidden="true">▶</span> {tocando ? (ehCom ? 'Playing…' : 'Ouvindo…') : (ehCom ? 'Play audio clip' : 'Ouvir frase')}
                     </button>
+                    {erro && <p role="alert">{ehCom ? 'The audio could not be played. Please try again.' : 'Não foi possível tocar o áudio. Tente novamente.'}</p>}
                   </div>
                 )}
                 <div className={s.grade}>

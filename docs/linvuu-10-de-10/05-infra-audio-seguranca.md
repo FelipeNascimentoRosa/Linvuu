@@ -42,3 +42,4 @@ Build Vercel sem aviso (hoje 7 avisos abertos); `npm run testar:seguranca`, `tes
 
 ### Demonstração pública de português brasileiro · 14/12/2026
 Na home do .com, o seletor enviava a etiqueta HTML pt-BR ao acervo. Os dois índices e a API retornavam 404. O MP3 público /audio/v2/br/5bb50adc.mp3 respondeu 200. Usar o identificador de curso br para reprodução e reservar pt-BR para HTML e síntese. Conferir também comparador e diagnóstico. Escopo restrito às amostras públicas.
+Teste de regressão local: node scripts/testar-demo-br.mjs (Playwright Chromium, ou CHROME_CHANNEL=chrome). Chrome a 390 × 844 confirmou o fim do mesmo MP3 público na abertura, no comparador e no diagnóstico, retomada após falha simulada e controle em inglês no .com.br. A medição de início distingue gravação e síntese. Safari físico e áudio privado fora do teste.
