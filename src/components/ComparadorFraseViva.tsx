@@ -1,8 +1,6 @@
-import { useState } from 'react';
 import { HomeCourseLink } from './HomeCourseLink';
 import { LOCALE } from '../i18n';
-import { falar } from '../lib/audio';
-import { analytics } from '../lib/analytics';
+import { AMOSTRA_BR, useAudioDemo } from '../lib/useAudioDemo';
 
 type ExemploMetodo = {
   id: string;
@@ -69,8 +67,8 @@ const EXEMPLOS_EN: readonly ExemploMetodo[] = [
     id: 'br',
     nome: 'Brazilian Portuguese',
     lang: 'pt-BR',
-    frase: 'Oi, tudo bem? Um café, por favor.',
-    traducao: 'Hi, how are you? A coffee, please.',
+    frase: AMOSTRA_BR,
+    traducao: 'Hi, good morning. A coffee, please.',
     regra: 'Spoken Brazilian Portuguese keeps «tô/estou» natural and uses clear word order with nasal vowel cues from day 1.',
   },
   {
@@ -117,17 +115,7 @@ export function ComparadorFraseViva({
   const ehCom = LOCALE.codigo !== 'pt-BR';
   const lista = ehCom ? EXEMPLOS_EN : EXEMPLOS_BR;
   const ex = lista.find((item) => item.id === idioma) ?? lista[0];
-  const [ouvindo, setOuvindo] = useState(false);
-
-  const tocar = async () => {
-    setOuvindo(true);
-    try {
-      await falar(ex.frase, ex.lang);
-      void analytics.capture('audio_played', { page: 'home', study_language: ex.id });
-    } catch { /* fallback silencioso */ }
-    finally { setOuvindo(false); }
-  };
-
+  const { tocando: ouvindo, erro, tocar } = useAudioDemo(ex.id, 'method');
   return (
     <div className="br-metodo">
       <div
@@ -167,7 +155,7 @@ export function ComparadorFraseViva({
           <button
             type="button"
             className="br-eng-ouvir"
-            onClick={tocar}
+            onClick={() => tocar(ex.frase)}
             disabled={ouvindo}
             aria-label={ouvindo ? undefined : (ehCom ? `Hear phrase in selected language (${ex.nome})` : `Ouvir frase no idioma escolhido (${ex.nome})`)}
           >
@@ -176,6 +164,7 @@ export function ComparadorFraseViva({
               ? (ehCom ? 'Playing…' : 'Ouvindo…')
               : (ehCom ? 'Hear phrase in selected language' : 'Ouvir frase no idioma escolhido')}
           </button>
+          {erro && <p role="alert">{ehCom ? 'The audio could not be played. Please try again.' : 'Não foi possível tocar o áudio. Tente novamente.'}</p>}
         </article>
 
         <article className="br-metodo-col">

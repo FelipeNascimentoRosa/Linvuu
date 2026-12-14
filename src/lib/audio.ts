@@ -87,7 +87,7 @@ export const parar = () => {
 // Referência viva da fala: no Chrome, uma fala sem referência pode ser coletada e nunca disparar onend.
 let falaAtual: SpeechSynthesisUtterance | null = null;
 /** true = a voz falou (ou o tempo-limite chegou); false = o navegador não tem voz ou recusou a fala. */
-const vozDoNavegador = (texto: string, idioma: string) => new Promise<boolean>((ok) => {
+const vozDoNavegador = (texto: string, idioma: string, aoIniciar: () => void) => new Promise<boolean>((ok) => {
   if (typeof speechSynthesis === 'undefined') return ok(false);
   const limpo = textoParaAudio(texto).replace(/[—…]/g, ' ');
   const u = new SpeechSynthesisUtterance(limpo);
@@ -100,6 +100,7 @@ const vozDoNavegador = (texto: string, idioma: string) => new Promise<boolean>((
   const fim = (falou = true) => { if (feito) return; feito = true; clearTimeout(teto); if (falaAtual === u) falaAtual = null; ok(falou); };
   const teto = setTimeout(() => fim(), Math.min(20000, 2500 + limpo.length * 110));
   u.onend = () => fim(); u.onerror = (e) => fim(e.error === 'canceled' || e.error === 'interrupted');
+  u.onstart = () => { if (!feito && falaAtual === u) aoIniciar(); };
   falaAtual = u;
   speechSynthesis.speak(u);
 });
@@ -174,20 +175,26 @@ async function tocar(texto: string, idioma: string, minha: number, aoComecar?: A
         a.onended = () => { clearTimeout(naoComecou); ok(); };
         a.onpause = () => { clearTimeout(naoComecou); ok(); };
         a.onerror = () => { clearTimeout(naoComecou); erro(new Error('sem arquivo')); };
-        a.play().then(() => { avisar('gravacao'); aoComecar?.('gravacao'); }).catch((e) => { clearTimeout(naoComecou); erro(e); });
+        a.play().then(() => { if (minha === cancelar) { avisar('gravacao'); aoComecar?.('gravacao'); } }).catch((e) => { clearTimeout(naoComecou); erro(e); });
       });
       return 'ok';
     } catch { if (minha !== cancelar) return 'cancelado'; falhouGravacao = true; }
   }
   avisar(falhouGravacao ? 'voz-por-falha' : 'voz-do-navegador');
-  aoComecar?.('voz-do-navegador');
-  const falou = await vozDoNavegador(texto, idioma);
+  const falou = await vozDoNavegador(texto, idioma, () => {
+    if (minha === cancelar) aoComecar?.('voz-do-navegador');
+  });
   return minha !== cancelar ? 'cancelado' : falou ? 'ok' : 'erro';
 }
 
-export async function falar(texto: string, idioma = 'ru', aoComecar?: AoComecar): Promise<ResultadoAudio> {
+export async function falar(texto: string, idioma = 'ru', aoComecar?: AoComecar, signal?: AbortSignal): Promise<ResultadoAudio> {
+  if (signal?.aborted) return 'cancelado';
   parar();
-  return tocar(texto, idioma, cancelar, aoComecar);
+  const minha = cancelar;
+  const interromper = () => { if (minha === cancelar) parar(); };
+  signal?.addEventListener('abort', interromper);
+  try { return await tocar(texto, idioma, minha, aoComecar); }
+  finally { signal?.removeEventListener('abort', interromper); }
 }
 
 export async function falarLista(textos: string[], idioma = 'ru') {

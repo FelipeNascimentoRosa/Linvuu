@@ -18,7 +18,7 @@ export function criarAnalytics(config:Config,store:Store,pedir:typeof fetch=fetc
   let id:string;try{id=store.getItem(ANALYTICS_ID)??'';if(!/^[a-f0-9-]{36}$/.test(id)){id=crypto.randomUUID();store.setItem(ANALYTICS_ID,id);}}catch{return false;}
   // Nunca aceitar URLs, texto livre, UIDs Firebase, respostas ou mensagens de erro.
   const properties:Record<string,unknown>={platform:config.platform,environment:config.environment,interface_language:typeof document==='undefined'?config.locale:document.documentElement.lang||config.locale,version:config.version,$process_person_profile:false,$geoip_disable:true};
-  if(typeof props.page==='string'&&['home','courses','course','lesson','grammar','account','login','signup','plans','privacy','terms'].includes(props.page))properties.page=props.page;
+  if(typeof props.page==='string'&&['home','courses','course','lesson','grammar','diagnostic','account','login','signup','plans','privacy','terms'].includes(props.page))properties.page=props.page;
   if(typeof props.study_language==='string'&&['en','es','fr','it','de','ru','br'].includes(props.study_language))properties.study_language=props.study_language;
   if(Number.isInteger(props.lesson)&&Number(props.lesson)>0&&Number(props.lesson)<=10000)properties.lesson=props.lesson;
   // Revisão espaçada: só a nota da lista fechada (Again/Hard/Good/Easy) e quantos blocos; nunca o bloco, a questão ou a resposta.
