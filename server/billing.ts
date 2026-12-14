@@ -105,11 +105,16 @@ function acesso(u: { uid: string; email?: string }, renovar = false): Promise<Ac
   // relê as duas origens (Stripe e Google Play).
   const p = (pode ? Promise.resolve(null) : lerRegistro(u.uid)).then((r) => acessoDoRegistro(r) ?? consultarAcesso(u));
   acessos.set(u.uid, { ate: t + ACESSO_MS, p });
-  p.catch(() => acessos.delete(u.uid));
+  void p.then(a => {
+    const item = acessos.get(u.uid);
+    if (item?.p !== p) return;
+    const fim = a.via === 'assinatura' ? a.cancelaEm : a.ate;
+    if (a.ativa && fim != null) item.ate = Math.min(item.ate, fim * 1000);
+  }, () => { if (acessos.get(u.uid)?.p === p) acessos.delete(u.uid); });
   return p;
 }
 
-/** Acesso = assinatura mensal ativa OU pacote de 3 meses pago (Pix e boleto só contam depois de pagos). Stripe é a fonte da verdade. */
+/** Acesso = assinatura mensal ativa OU pacote pago (Pix e boleto só contam depois de pagos). Stripe é a fonte da verdade. */
 async function consultarAcesso(u: { uid: string; email?: string }): Promise<Acesso> {
   // Duas origens, um acesso: assinatura do site (Stripe) OU do app (Google Play). Qualquer erro de consulta vira erro, nunca acesso.
   // Se uma origem falhar e a outra confirmar acesso, vale a confirmação; se nenhuma confirmar e alguma falhar, é erro.
@@ -299,6 +304,8 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
       // linvuu.com cobra em dólares (docs/PRECOS-DEFINIDOS.md): só mensal e anual, só cartão, sem código FUNDADORES.
       const dolar = perfilDaRequisicao(req) === 'global';
       if (dolar && !planoUsdValido(plano)) { res.status(400).json({ error: 'Plano indisponível neste site.' }); return; }
+      if ((plano === 'plus' && !process.env.STRIPE_PRICE_ID_PLUS) ||
+          (dolar && plano === 'mensal' && !process.env.STRIPE_PRICE_ID_USD)) { nao(res); return; }
       const pix = plano === 'anual-pix';
       const anual = plano === 'anual' || plano === 'anual-pix';
       const plus = plano === 'plus';
@@ -310,8 +317,8 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
       const medicao = validarMedicao(req.body?.medicao, req.ip, req.get('user-agent'));
       const c = await cliente(u, perfilDaRequisicao(req) === 'global' ? 'en' : 'pt-BR');
       // idioma do site (pt, en): o checkout do Stripe e a volta para o site ficam no mesmo idioma
-      const idioma = dolar || req.body?.idioma === 'en' ? ('en' as const) : null;
-      // volta para o idioma e para o domínio de onde veio (no .com o inglês não tem prefixo; no .com.br segue /en)
+      const idioma = dolar ? ('en' as const) : null;
+      // O domínio determina o idioma e a moeda também no retorno.
       const perfil = perfilDaRequisicao(req);
       const rota = (cod: 'pt-BR' | 'en') => caminhoNoPerfil(perfil, cod, '/assinatura');
       // Duplo clique (ou nova tentativa da rede) com o mesmo pedido em 10 minutos devolve a MESMA sessão, não abre outra.
@@ -360,6 +367,7 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
             line_items: [{ price: await preco(), quantity: 1 }],
             metadata: { plano: 'mensal', uid: u.uid, ...medicao, site: base },
           }, opcoes);
+      if (!s.url) { nao(res); return; }
       await registrarFunil('checkout_aberto', s.id);
       res.json({ url: s.url });
     } catch (e) { console.error('billing/checkout', e); res.status(500).json({ error: 'Não foi possível abrir o pagamento.' }); }
@@ -369,7 +377,7 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
     const u = await guarda(req, res); if (!u) return;
     if (!stripe) { nao(res); return; }
     try {
-      const idioma = req.body?.idioma === 'en' ? ('en' as const) : null;
+      const idioma = perfilDaRequisicao(req) === 'global' ? ('en' as const) : null;
       const s = await stripe!.billingPortal.sessions.create({ customer: await cliente(u, perfilDaRequisicao(req) === 'global' ? 'en' : 'pt-BR'), locale: idioma ?? 'pt-BR', return_url: `${urlBase(req)}${caminhoNoPerfil(perfilDaRequisicao(req), idioma ?? 'pt-BR', '/assinatura')}` });
       res.json({ url: s.url });
     } catch (e) { console.error('billing/portal', e); res.status(500).json({ error: 'Não foi possível abrir o portal.' }); }

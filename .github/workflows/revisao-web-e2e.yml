@@ -1,7 +1,7 @@
 name: Revisão espaçada Web (navegador real)
 on:
   pull_request:
-    paths: ['server.ts', 'server/**', 'package.json', 'package-lock.json', 'src/**', 'content/idiomas/ru/**', 'scripts/testar-revisao-e2e.mjs', 'scripts/testar-frases-e2e.mjs', 'content/gramatica-paginas/**', 'scripts/auditar-visual.mjs', '.github/workflows/revisao-web-e2e.yml']
+    paths: ['server.ts', 'server/**', 'package.json', 'package-lock.json', 'src/**', 'content/idiomas/ru/**', 'scripts/testar-revisao-e2e.mjs', 'scripts/testar-compra-*.mjs', 'scripts/testar-frases-e2e.mjs', 'content/gramatica-paginas/**', 'scripts/auditar-visual.mjs', '.github/workflows/revisao-web-e2e.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,10 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
+      - name: Validar checkout, confirmação e acesso BRL e USD com serviços simulados
+        run: |
+          node --experimental-test-module-mocks --import tsx scripts/testar-compra-http.mjs
+          node scripts/testar-compra-browser.mjs
       - name: Subir o site local
         run: |
           NODE_ENV=production PORT=3099 nohup npx tsx server.ts > /tmp/servidor.log 2>&1 &

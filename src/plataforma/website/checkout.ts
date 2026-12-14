@@ -32,10 +32,9 @@ export async function abrir(tipo: 'checkout' | 'portal', plano?: Plano) {
   if (!compraNoAppDisponivel()) throw new Error(T.erros.compraApp);
   const idioma = LOCALE.explicacao === 'pt' ? undefined : LOCALE.explicacao;
   const j = await chamar(tipo, 'POST', { ...(plano ? { plano } : {}), ...(idioma ? { idioma } : {}), ...(tipo === 'checkout' ? { medicao: medicao() } : {}) });
-  if (j.url) {
-    if (tipo === 'checkout') { void analytics.capture('checkout_started', { page: 'plans', billing_plan: plano }); metaPixel.checkout(); tiktokPixel.checkout(); }
-    window.location.href = j.url;
-  }
+  if (typeof j.url !== 'string' || !j.url.trim()) throw new Error(T.erros.pagamentoIndisponivel);
+  if (tipo === 'checkout') { void analytics.capture('checkout_started', { page: 'plans', billing_plan: plano }); metaPixel.checkout(); tiktokPixel.checkout(); }
+  window.location.href = j.url;
 }
 
 export { useAssinatura } from '../../lib/acesso';

@@ -14,7 +14,13 @@ const sessoes: Record<string, unknown>[] = [];
 const cancelados: string[] = [];
 const fake = {
   customers: { retrieve: async (id: string) => ({ id, metadata: { uid: id === 'cus_A' ? 'uid_A' : '' } }) },
+  invoicePayments: { list: async ({ payment }: { payment: { payment_intent: string } }) => {
+    const pi = payment.payment_intent;
+    const subscription = pi === 'pi_m' ? 'sub_1' : pi === 'pi_d' ? 'sub_2' : null;
+    return { data: subscription ? [{ invoice: { customer: 'cus_A', parent: { subscription_details: { subscription } } } }] : [] };
+  } },
   subscriptions: {
+    retrieve: async (id: string) => subs.find(s => s.id === id),
     list: async (p: { customer: string; status: string }) => ({ data: subs.filter((s) => s.customer === p.customer && (p.status === 'all' || s.status === p.status)) }),
     cancel: async (id: string) => { cancelados.push(id); const s = subs.find((x) => x.id === id)!; s.status = 'canceled'; return s; },
   },
@@ -90,6 +96,11 @@ ok('reembolso integral da mensal cancela a assinatura na hora');
 
 // 5. Disputa de mensalidade: cancela.
 subs.push({ id: 'sub_2', customer: 'cus_A', status: 'active' });
+await p.processarEvento('cus_A', evento('charge.refunded', cobrancas.ch_m));
+await p.processarEvento('cus_A', evento('charge.refunded', { ...cobrancas.ch_m, payment_intent: 'pi_avulso' }));
+assert.deepEqual(cancelados, ['sub_1']);
+assert.equal(acesso()?.via, 'assinatura');
+ok('estorno repetido ou avulso preserva a nova assinatura');
 cobrancas.ch_d = { id: 'ch_d', customer: 'cus_A', amount: 13900, amount_refunded: 0, refunded: false, payment_intent: 'pi_d' };
 await p.processarEvento('cus_A', evento('charge.dispute.created', { id: 'dp_1', charge: 'ch_d' }));
 assert.deepEqual(cancelados, ['sub_1', 'sub_2']);
