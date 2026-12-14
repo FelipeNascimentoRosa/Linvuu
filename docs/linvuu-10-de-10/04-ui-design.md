@@ -58,3 +58,4 @@ Chrome em 1440 × 900 e 390 × 844. Objetivo comercial: primeira aula iniciada p
 | FAQ | Boa separação por perguntas | Acordeões compactos | Preservar |
 | Convite final | Destino fixo mesmo após trocar o idioma | Erro persiste após longa rolagem | Manter idioma selecionado |
 | Newsletter e rodapé | Navegação agrupada | Colunas longas após o último convite | Manter fora do caminho de início |
+Validação local em Chrome: 320, 360, 375, 390, 412, 768, 1024 e 1440 px nos dois domínios, sem rolagem horizontal. A 375 × 667 a ação inicial termina em y=532 com aviso de cookies abaixo. A 320 × 568 é preciso rolar. Seleção por teclado e destinos da aula conferidos nos 6 idiomas BR e 5 EN. Auditor visual do projeto em 390 e 1440 sem ocorrências. home_escolher_idioma mede cliques nas abas, sem inferir início de aula.

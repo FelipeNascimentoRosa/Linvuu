@@ -17,12 +17,12 @@ export type Vitrine = {
 /** Home e planos do linvuu.com.br (português). `titulo` é o <h1>; `tituloSeo` e `descricao` vão para <title> e <meta>. */
 export const HOME_BR: Vitrine = {
   tituloSeo: 'Linvuu: cursos de idiomas online explicados em português',
-  titulo: 'Chega de colecionar apps. Comece a aprender de verdade.',
+  titulo: 'Ouça a frase. Entenda a lógica.',
   descricao: 'Cursos de 6 idiomas do zero ao B1 explicados em português: inglês, espanhol, francês, italiano, alemão e russo com áudio. 2 aulas grátis, sem cartão.',
-  lead: 'Você ouve frases reais, entende a lógica da regra em português e revisa antes de esquecer.',
+  lead: 'Pratique um dos seis idiomas com áudio e explicações em português.',
   cta: 'Experimentar duas aulas grátis',
   ctaFino: 'Sem cartão para começar.',
-  contrasteTitulo: 'Por que você trava em apps comuns — e como a Linvuu resolve',
+  contrasteTitulo: 'Como funciona na prática',
   contraste: [
     { t: 'Você ouve e entende a frase inteira', d: 'Em vez de traduzir palavras soltas, cada aula traz áudio nítido em todas as frases para treinar o ouvido desde o dia 1.' },
     { t: 'Você não esquece o que estudou ontem', d: 'O sistema identifica onde você errou e traz a revisão de volta pouco antes de a memória falhar — sem vidas perdidas nem joguinhos.' },
@@ -36,7 +36,7 @@ export const HOME_BR: Vitrine = {
     { ponto: 'Erros típicos', outros: 'Marca vermelho sem dizer o motivo.', linvuu: 'Mostra o hábito que causou o erro e a correção.' },
     { ponto: 'Memória', outros: 'Pontos, vidas e pressão diária.', linvuu: 'Revisão espaçada inteligente antes de você esquecer.' },
   ],
-  autoriaTitulo: 'Feito por professores, não por algoritmo.',
+  autoriaTitulo: 'Quem prepara suas aulas',
   autoriaLead: 'Material escrito e revisado por Felipe e Luiza Nascimento Rosa, matemáticos e professores de idiomas.',
   autoria: [
     { t: 'Olimpíada de São Petersburgo', d: 'Diploma de 1º grau na III Olimpíada Internacional da SPbGU (2022) e palestra oficial de preparo TRKI/TORFL.' },
@@ -55,12 +55,12 @@ export const HOME_BR: Vitrine = {
 /** Home e planos do linvuu.com (inglês). Mesma estrutura do .com.br; só a língua e o catálogo mudam. */
 export const HOME_EN: Vitrine = {
   tituloSeo: 'Linvuu: online language courses explained in English',
-  titulo: 'Stop collecting apps. Start learning for real.',
+  titulo: 'Hear the phrase. See how it works.',
   descricao: 'Online courses in Spanish, German, French, Russian and Brazilian Portuguese, zero to B1 in English with audio in every sentence. 2 free lessons, no card.',
-  lead: 'Hear real sentences, understand the rule from English, and review right before you forget.',
+  lead: 'Practice one of five languages with audio and explanations in English.',
   cta: 'Try 2 lessons free',
   ctaFino: 'No credit card required.',
-  contrasteTitulo: 'Why common language apps stall — and how Linvuu fixes it',
+  contrasteTitulo: 'Try the method',
   contraste: [
     { t: 'You hear and understand the whole sentence', d: 'Instead of translating isolated words, every lesson includes clear audio on every sentence from day 1.' },
     { t: 'You keep what you studied yesterday', d: 'The system pinpoints where you stumbled and brings the review back right before recall fades — zero lives or games.' },
@@ -74,7 +74,7 @@ export const HOME_EN: Vitrine = {
     { ponto: 'Common traps', outros: 'Red error sound without saying why.', linvuu: 'Shows the native habit and the fix.' },
     { ponto: 'Retention', outros: 'Hearts, XP points, daily discipline scores.', linvuu: 'Smart spaced repetition right before recall fades.' },
   ],
-  autoriaTitulo: 'Written by teachers, not engagement feeds.',
+  autoriaTitulo: 'Meet your teachers',
   autoriaLead: 'Courses authored by Felipe and Luiza Nascimento Rosa — mathematicians and language educators.',
   autoria: [
     { t: 'St. Petersburg Olympiad', d: 'First-degree diploma at SPbGU’s III International Olympiad (2022) and invited speaker at TRKI/TORFL prep.' },

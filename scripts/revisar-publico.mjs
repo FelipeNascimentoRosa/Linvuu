@@ -41,6 +41,10 @@ try {
         assert.equal(await page.getByRole('button', {name:'Ouça aqui e repita em Espanhol'}).count(),1);
         assert.equal(await page.locator('.catalogo-idioma').filter({has: page.getByRole('heading', {name: 'Espanhol', exact: true})}).locator('a[href="/curso/es"]').count(), 1);
         assert.equal(await page.locator('.catalogo-idioma').filter({has: page.getByRole('heading', {name: 'Espanhol', exact: true})}).locator('a[href="/livros/es"]').count(), 1);
+        for (const seletor of ['.br-hero .br-hero-cta', '.br-final .br-hero-cta']) {
+          assert.equal(await page.locator(seletor).getAttribute('href'), '/curso/es/dia/1');
+        }
+        assert.match(await page.locator('.br-hero .br-hero-cta').innerText(), /espanhol/i);
         await page.keyboard.press('Home');
       }
       if (arquivo === 'gramatica') {
@@ -184,6 +188,12 @@ try {
   assert.equal(await english.locator('#avaliacoes .av-fonte').count(), 0, 'sem relatos importados da Udemy na vitrine do .com');
   assert.equal(await english.locator('#avaliacoes a[data-cta="avaliacao_entrar"]').count(), 1, 'CTA próprio para avaliar no .com');
   await english.screenshot({path:'revisao-publica/desktop-global-home.png',fullPage:true});
+  await english.getByRole('tab', {name:'French', exact:true}).click();
+  await english.locator('#br-aba-fr[aria-selected="true"]').waitFor();
+  for (const seletor of ['.br-hero .br-hero-cta', '.br-final .br-hero-cta']) {
+    assert.equal(await english.locator(seletor).getAttribute('href'), '/curso/fr/dia/1');
+  }
+  assert.match(await english.locator('.br-hero .br-hero-cta').innerText(), /French/);
   await english.goto('https://linvuu.com/cursos');
   await english.getByRole('heading',{name:'Language courses',exact:true}).waitFor();
   assert.ok(await english.locator('.site-catalogo .catalogo-rabisco-fr').count());

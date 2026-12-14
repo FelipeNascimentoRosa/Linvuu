@@ -52,6 +52,9 @@ export default function HomeBrasileiros() {
     else if (e.key === 'Home') alvo = 0; else if (e.key === 'End') alvo = principais.length - 1;
     if (alvo < 0 || principais.length === 0) return; e.preventDefault(); escolher(principais[alvo].id); document.getElementById(`br-aba-${principais[alvo].id}`)?.focus();
   };
+  const nome = ehCom ? h(idioma.nome) : idioma.nome.toLowerCase();
+  const aula = `/curso/${idioma.id}/dia/1`;
+  const convite = ehCom ? `Try ${nome} free` : `Começar ${nome} grátis`;
   const ouvir = () => tocar(idioma.frase);
   return <div className="br-home br-home-leve">
     <div className="br-scroll-progresso" aria-hidden="true" />
@@ -59,30 +62,30 @@ export default function HomeBrasileiros() {
       <div className="br-hero-in">
         <div className="br-hero-topo br-hero-topo-simples">
           <h1 id="br-h1">{titulo1}{titulo2 && <> <em>{titulo2}</em></>}</h1>
-          <div className="br-hero-acoes">
-            <HomeCourseLink cta="home_comecar" to={`/curso/${idioma.id}/dia/1`} className="br-hero-cta">{V.cta} <span aria-hidden="true">→</span></HomeCourseLink>
-            <a className="br-hero-link" href="#idiomas">{h("Ver todos os cursos")}</a>
-          </div>
-          <p className="br-hero-fino">{V.ctaFino}</p>
+          <p className="br-lead">{V.lead}</p>
         </div>
         <div className="br-palco" id="experimente">
-          <p className="br-pick" id="br-pick-title">{h("Qual idioma você quer aprender?")}</p>
+          <p className="br-pick" id="br-pick-title">{ehCom ? "Choose a language" : "Escolha um idioma"}</p>
           <div className="br-abas" role="tablist" aria-labelledby="br-pick-title" onKeyDown={teclaAba}>
-            {principais.map((i) => <button key={i.id} type="button" role="tab" id={`br-aba-${i.id}`} aria-selected={i.id === idioma.id} aria-controls="br-frase" tabIndex={i.id === idioma.id ? 0 : -1} onClick={() => escolher(i.id)}>{h(i.nome)}</button>)}
+            {principais.map((i) => <button key={i.id} type="button" role="tab" data-cta="home_escolher_idioma" id={`br-aba-${i.id}`} aria-selected={i.id === idioma.id} aria-controls="br-frase" tabIndex={i.id === idioma.id ? 0 : -1} onClick={() => escolher(i.id)}>{h(i.nome)}</button>)}
           </div>
           <div className="br-frase-painel" id="br-frase" role="tabpanel" aria-labelledby={`br-aba-${idioma.id}`}>
             <p className="br-frase" lang={idioma.lang} key={idioma.id}>{idioma.frase}</p>
             <p className="br-nota">{idioma.id === 'br' ? 'Hi, good morning. A coffee, please.' : h('Olá. Um café, por favor.')}</p>
             <div className="br-som">
               <button className="br-ouvir" type="button" onClick={ouvir} disabled={tocando} aria-label={tocando ? undefined : `${h("Ouça aqui e repita em")} ${h(idioma.nome)}`}><span aria-hidden="true">▶</span> {tocando ? h("Ouvindo…") : h("Ouça aqui e repita")}</button>
+              <HomeCourseLink to={`/curso/${idioma.id}`} className="br-text-link">{ehCom ? 'View course' : 'Ver o curso'}</HomeCourseLink>
             </div>
             <p role="status" className="br-error">{erro && h('Não foi possível tocar o áudio. Tente novamente.')}</p>
-            <p className="br-palco-prox">
-              <HomeCourseLink to={`/curso/${idioma.id}`} className="br-text-link">
-                {ehCom ? `See the whole ${h(idioma.nome)} course` : `Ver o curso de ${idioma.nome.toLowerCase()}`} <span aria-hidden="true">→</span>
-              </HomeCourseLink>
-            </p>
+            <div className="br-palco-prox">
+              <HomeCourseLink cta="home_comecar" to={aula} className="br-hero-cta">{convite} <span aria-hidden="true">→</span></HomeCourseLink>
+              <p className="br-hero-fino">{ehCom ? 'First 2 lessons free. No credit card needed.' : '2 primeiras aulas grátis. Sem cartão.'}</p>
+            </div>
           </div>
+        </div>
+        <div className="br-hero-acoes">
+          <a className="br-hero-link" href="#idiomas">{h("Ver todos os cursos")}</a>
+          {import.meta.env.VITE_ALVO !== 'apk' && <a className="br-hero-link" href="#diagnostico">{ehCom ? 'Check my level (90s)' : 'Descobrir meu nível (90s)'}</a>}
         </div>
       </div>
     </section>
@@ -92,7 +95,7 @@ export default function HomeBrasileiros() {
       <section className="br-section br-motion-item" id="idiomas" aria-labelledby="titulo-livros">
         <span id="cursos" />
         <div className="br-section-head">
-          <div><h2 id="titulo-livros">{ehCom ? 'Choose your language.' : 'Escolha seu idioma.'}</h2></div>
+          <div><h2 id="titulo-livros">{ehCom ? 'Explore the courses' : 'Conheça os cursos'}</h2></div>
         </div>
         <div className="site-publico site-catalogo">
           <div className="curso-grid">{catalogo.map((c) => <div className="catalogo-idioma" key={c.id}><CursoCard curso={c} nivel={3} foto />{c.id === 'ru' && <div className="catalogo-livro catalogo-livro-extra"><span>{ehCom ? 'Live classes' : 'Aulas ao vivo'}</span><Link to="/russo-online">{ehCom ? 'Live Russian lessons with a teacher' : 'Aulas de russo ao vivo, com professor'} <span aria-hidden="true">↗</span></Link></div>}</div>)}</div>
@@ -109,8 +112,8 @@ export default function HomeBrasileiros() {
             <h2 id="br-why-title">{V.contrasteTitulo}</h2>
             <p className="br-why-lead">
               {ehCom
-                ? 'Online courses in Brazilian Portuguese, Spanish, German, French and Russian built for English speakers. No guessing games: you hear real sentences, understand the rule, and review before you forget.'
-                : 'Cursos online de inglês, espanhol, alemão, francês, italiano e russo pensados para falantes de português. Sem joguinhos de adivinhação: você ouve frases reais, entende a lógica da regra e revisa antes de esquecer.'}
+                ? 'Pick a language to hear a sentence and see the grammar behind it.'
+                : 'Escolha um idioma para ouvir uma frase e descobrir a regra que explica como ela funciona.'}
             </p>
           </div>
         </div>
@@ -142,13 +145,13 @@ export default function HomeBrasileiros() {
     <div className="br-band br-band-sand">
       <section className="br-book">
         <div>
-          <h2>{ehCom ? 'Prefer reading? There is a book.' : 'Prefere ler? Cada idioma tem um livro.'}</h2>
-          <p>{ehCom ? '2 free chapters in every Brazilian Portuguese & language guide.' : 'Leia os 2 primeiros capítulos de graça e consulte quando precisar.'}</p>
+          <h2>{ehCom ? 'Read in Brazilian Portuguese' : 'Prefere ler? Cada idioma tem um livro.'}</h2>
+          <p>{ehCom ? 'Read the first two chapters of our Brazilian Portuguese book for free.' : 'Leia os 2 primeiros capítulos de graça e consulte quando precisar.'}</p>
         </div>
-        <Link className="br-text-link" to="/livros">{ehCom ? 'See the book' : 'Ver os livros'} <span aria-hidden="true">→</span></Link>
+        <Link className="br-text-link" to="/livros">{ehCom ? 'Explore the book' : 'Ver os livros'} <span aria-hidden="true">→</span></Link>
       </section>
       <section className="br-section br-autoria br-motion-item" id="autoria" aria-labelledby="br-autoria-title">
-        <div className="br-section-head"><div><h2 id="br-autoria-title">{V.autoriaTitulo}</h2></div></div>
+        <div className="br-section-head"><div><h2 id="br-autoria-title">{V.autoriaTitulo}</h2><p>{V.autoriaLead}</p></div></div>
         <ul className="br-autoria-lista">{V.autoria.map((i) => <li key={i.t}><h3>{i.t}</h3><p>{i.d}</p></li>)}</ul>
         <Link className="br-text-link" to="/sobre">{V.autoriaLink} <span aria-hidden="true">→</span></Link>
       </section>
@@ -170,11 +173,10 @@ export default function HomeBrasileiros() {
       </section>
     </div>
 
-    {/* Faixa final, como no desenho: repete só o convite e o aviso de que não pede cartão (o mesmo texto do herói). */}
     <section className="br-final" aria-labelledby="br-final-t">
-      <h2 id="br-final-t">{ehCom ? 'Start learning for real.' : 'Comece a aprender de verdade.'}</h2>
+      <h2 id="br-final-t">{ehCom ? `Ready for your first ${nome} lesson?` : `Vamos à primeira aula de ${nome}?`}</h2>
       <p>{V.ctaFino}</p>
-      <HomeCourseLink cta="home_comecar" to={`/curso/${(principais[0] ?? idiomas[0]).id}/dia/1`} className="br-hero-cta">{V.cta} <span aria-hidden="true">→</span></HomeCourseLink>
+      <HomeCourseLink cta="home_comecar" to={aula} className="br-hero-cta">{V.cta} <span aria-hidden="true">→</span></HomeCourseLink>
     </section>
   </div>;
 }
