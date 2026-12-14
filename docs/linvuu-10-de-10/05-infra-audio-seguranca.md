@@ -39,3 +39,6 @@ Checkout mensal USD depende de `STRIPE_PRICE_ID_USD`; se quebrar, cheque `/ready
 
 ## 6. Critério de saída para 10/10
 Build Vercel sem aviso (hoje 7 avisos abertos); `npm run testar:seguranca`, `testar-audio-autorizacao.ts` e `gitleaks` verdes no CI; reprodução confirmada em web, Safari e APK por assinante real; 2FA ativo na Vercel e no Cloudflare; billing do Render conferido e encerrado; `/readyz` sem pendência.
+
+### Demonstração pública de português brasileiro · 14/12/2026
+Na home do .com, o seletor enviava a etiqueta HTML pt-BR ao acervo. Os dois índices e a API retornavam 404. O MP3 público /audio/v2/br/5bb50adc.mp3 respondeu 200. Usar o identificador de curso br para reprodução e reservar pt-BR para HTML e síntese. Conferir também comparador e diagnóstico. Escopo restrito às amostras públicas.
