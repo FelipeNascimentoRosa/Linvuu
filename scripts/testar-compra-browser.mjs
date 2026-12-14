@@ -15,6 +15,7 @@ try {
     const pedidos=[], erros=[];
     let ativa=false, via='assinatura', logado=false, consultas=0;
     p.on('pageerror',e=>{erros.push(e.message);console.error(e.message);});
+    await p.routeWebSocket('**/*', () => {});
     await p.route('**/*',async r=>{
       const u=new URL(r.request().url()), path=u.pathname;
       if(u.hostname!==host)return r.abort();
@@ -37,7 +38,12 @@ try {
       }
       if(path==='/pagamento-local')return r.fulfill({contentType:'text/html',body:'OK'});
       if(path.startsWith('/api/'))return r.fulfill({status:404,json:{}});
-      return r.continue({url:new URL(path+u.search,base).href});
+      // Preserva o host virtual no navegador também no Chromium do CI.
+      const local = new URL(base);
+      local.pathname = path;
+      local.search = u.search;
+      const response = await p.request.get(local.href, { maxRedirects: 0 });
+      await r.fulfill({ response });
     });
     const planos=br?['mensal','anual','anual-pix','plus']:['mensal','anual'];
     for(const plano of planos){
