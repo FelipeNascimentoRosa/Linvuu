@@ -12,6 +12,7 @@ assert.deepEqual(acessoDoRegistro(reg(ativa), t), ativa, 'acesso confirmado e fr
 assert.equal(acessoDoRegistro(reg(inativa), t), null, 'sem acesso no Stripe: reconsulta (pode haver Google Play)');
 assert.equal(acessoDoRegistro(reg(ativa, t - VALIDADE_REGISTRO_MS - 1), t), null, 'registro vencido: reconsulta');
 assert.equal(acessoDoRegistro(null, t), null);
+assert.equal(acessoDoRegistro(reg({ ...ativa, cancelaEm: t / 1000 }), t), null, 'reconsulta no instante do cancelamento');
 assert.equal(acessoDoRegistro({ uid: 'u' }, t), null);
 const pacote = { ativa: true, via: 'trimestral', status: 'paid', cancelaEm: null, ate: Math.floor(t / 1000) + 3600 } as const;
 assert.deepEqual(acessoDoRegistro(reg(pacote), t), pacote);

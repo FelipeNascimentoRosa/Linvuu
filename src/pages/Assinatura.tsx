@@ -38,6 +38,19 @@ export default function Assinatura() {
   // Retorno do Stripe não é confirmação de pagamento (Pix e boleto são assíncronos).
   useEffect(() => { if (params.get('ok') === '1') void analytics.capture('checkout_returned', { page: 'plans' }); }, [params]);
   useEffect(() => { void analytics.capture('view_pricing', { page: 'plans' }); }, []);
+  const voltou = params.get('ok') === '1';
+  const pendente = voltou && !!usuario && !a.ativa;
+  const tentativas = useRef(0);
+  useEffect(() => {
+    if (!voltou || !usuario) { tentativas.current = 0; return; }
+    if (a.ativa || a.carregando || tentativas.current >= 5) return;
+    // A consulta de status renova o cache no servidor após 10 s. Nunca reabre o checkout.
+    const timer = window.setTimeout(() => {
+      tentativas.current++;
+      a.recarregar();
+    }, 12_000);
+    return () => window.clearTimeout(timer);
+  }, [voltou, usuario, a.ativa, a.carregando, a.recarregar]);
   const [ocupado, setOcupado] = useState(false);
   const [erro, setErro] = useState('');
   const [meioAno, setMeioAno] = useState<'anual' | 'anual-pix'>('anual');
@@ -46,7 +59,7 @@ export default function Assinatura() {
   const pt = LOCALE.codigo === 'pt-BR';
   const brl = P.moeda === 'BRL';
   const pedido = params.get('plano') as Plano | null;
-  const auto = params.get('auto') === '1';
+  const auto = !voltou && params.get('auto') === '1';
   const autoDisparado = useRef(false);
   const escolhido0 = pedido && PLANOS.includes(pedido) && (brl || pedido === 'mensal' || pedido === 'anual') ? pedido : null; // no .com (dólares) só existem mensal e anual
   const escolhido = escolhido0;
@@ -86,9 +99,17 @@ export default function Assinatura() {
       <div id="oferta-atual" />
       {carregando || (usuario && a.carregando) ? <p className="resultado" role="status">{t.geral.carregando}</p> : (
         <div className="texto-legal lv-assinatura">
-          {params.get('ok') && !a.ativa && <p className="nota">{s.recebido} <button type="button" className="link-btn" onClick={a.recarregar}>{s.atualize}</button>.</p>}
+          {pendente && (
+            <section className="nota" role="status">
+              <h2>{pt ? 'Aguardando confirmação do pagamento' : 'Waiting for payment confirmation'}</h2>
+              <p>{pt ? 'Se você já pagou, não pague novamente. O acesso será liberado após a confirmação.' : 'If you already paid, please do not pay again. Access opens once payment is confirmed.'}</p>
+              <p>{s.recebido} <button type="button" className="link-btn" onClick={a.recarregar}>{s.atualize}</button>.</p>
+              <Link to="/contato">{pt ? 'Preciso de ajuda' : 'Contact support'}</Link>
+            </section>
+          )}
+          {voltou && !usuario && <Link className="btn btn-primary" to="/entrar?proximo=%2Fassinatura%3Fok%3D1">{pt ? 'Entrar para consultar meu acesso' : 'Sign in to check my access'}</Link>}
           {usuario && a.indisponivel && <p className="erro" role="alert">{s.indisponivel}</p>}
-          {usuario && escolhido && !a.ativa && (
+          {usuario && !voltou && escolhido && !a.ativa && (
             <div className="nota lv-assinatura-escolhido" role="status">
               <span>{s.escolhido(nomePlano[escolhido])}</span>
               <button type="button" className="btn btn-primary" onClick={() => ir('checkout', escolhido)} disabled={ocupado} data-cta="assinatura_continuar">{ocupado ? t.geral.abrindo : s.continuarPagamento}</button>
@@ -101,12 +122,15 @@ export default function Assinatura() {
               ) : (
                 <>
                   <p><strong>{s.ativa}</strong>{a.cancelaEm ? s.termina(data(a.cancelaEm)) : ''} {s.liberados}</p>
-                  <button type="button" className="btn btn-primary" onClick={() => ir('portal')} disabled={ocupado} data-cta="assinatura_gerenciar">{s.gerenciar}</button>
+                  {a.via === 'play' ? (
+                    <a href="https://play.google.com/store/account/subscriptions">{pt ? 'Gerenciar no Google Play' : 'Manage on Google Play'}</a>
+                  ) : <button type="button" className="btn btn-primary" onClick={() => ir('portal')} disabled={ocupado} data-cta="assinatura_gerenciar">{s.gerenciar}</button>}
                 </>
               )}
+              <p><Link className="btn btn-primary" to="/cursos">{pt ? 'Acessar meus cursos' : 'Go to my courses'}</Link></p>
               <p>{s.reembolso} <a href={`mailto:${emailOficial()}`}>{emailOficial()}</a>.</p>
             </>
-          ) : (
+          ) : voltou ? null : (
             <>
               <p>{s.intro(AULAS_GRATIS)}</p>
               <p><Link className="btn btn-ghost" to="/cursos">{pt ? 'Testar 2 aulas grátis, sem cartão' : 'Try 2 free lessons, no card'}</Link></p>

@@ -54,18 +54,34 @@ export function criarProcessadorCobranca(d: DepsCobranca) {
 
   /** Reembolso integral ou disputa de uma MENSALIDADE: cancela a assinatura já (pacotes são tratados no cálculo). */
   async function encerrarMensalDevolvida(clienteId: string, evento: Stripe.Event): Promise<void> {
+    if (evento.type !== 'charge.refunded' && evento.type !== 'charge.dispute.created') return;
     const ch = evento.type === 'charge.refunded'
       ? (evento.data.object as Stripe.Charge)
-      : await st().charges.retrieve(String((evento.data.object as Stripe.Dispute).charge));
+      : await st().charges.retrieve(typeof evento.data.object.charge === 'string' ? evento.data.object.charge : evento.data.object.charge.id);
     const integral = evento.type === 'charge.dispute.created' || ch.refunded || (ch.amount > 0 && ch.amount_refunded >= ch.amount);
     if (!integral) return;
     const pi = typeof ch.payment_intent === 'string' ? ch.payment_intent : ch.payment_intent?.id;
-    if (pi) {
-      const s = await st().checkout.sessions.list({ payment_intent: pi, limit: 1 });
-      if (s.data.some((x) => x.mode === 'payment' && PLANOS_PACOTE.includes(String(x.metadata?.plano)))) return;
+    if (!pi) return;
+    const s = await st().checkout.sessions.list({ payment_intent: pi, limit: 1 });
+    if (s.data.some((x) => x.mode === 'payment' && PLANOS_PACOTE.includes(String(x.metadata?.plano)))) return;
+    // Um cliente pode ter outra assinatura ativa quando chega o estorno antigo.
+    // Só a fatura paga por este PaymentIntent identifica a assinatura afetada.
+    const pagamentos = await st().invoicePayments.list({
+      payment: { type: 'payment_intent', payment_intent: pi },
+      expand: ['data.invoice'], limit: 2,
+    });
+    if (pagamentos.has_more || pagamentos.data.length !== 1) return;
+    const ref = pagamentos.data[0].invoice;
+    const fatura = typeof ref === 'string' ? await st().invoices.retrieve(ref) : ref;
+    if (fatura.deleted) return;
+    const cliente = typeof fatura.customer === 'string' ? fatura.customer : fatura.customer?.id;
+    const origem = fatura.parent?.subscription_details?.subscription;
+    if (!origem || cliente !== clienteId) return;
+    const sub = await st().subscriptions.retrieve(typeof origem === 'string' ? origem : origem.id);
+    const titular = typeof sub.customer === 'string' ? sub.customer : sub.customer.id;
+    if (titular === clienteId && (sub.status === 'active' || sub.status === 'trialing')) {
+      await st().subscriptions.cancel(sub.id, { invoice_now: false, prorate: false });
     }
-    const ativas = await st().subscriptions.list({ customer: clienteId, status: 'active', limit: 10 });
-    for (const sub of ativas.data) await st().subscriptions.cancel(sub.id, { invoice_now: false, prorate: false });
   }
 
   async function registrarConversao(uid: string, s: Stripe.Checkout.Session, quando: number): Promise<void> {

@@ -50,6 +50,7 @@ export async function liberarConversao(uid: string, pagamento: string): Promise<
 
 export const registroFresco = (r: Registro | null, agora = Date.now()): r is Registro & { acesso: Acesso } =>
   !!r?.acesso && typeof r.atualizadoEm === 'number' && agora - r.atualizadoEm < VALIDADE_REGISTRO_MS
+  && !(r.acesso.ativa && r.acesso.cancelaEm != null && r.acesso.cancelaEm * 1000 <= agora)
   // pacote que venceu depois da gravação não continua valendo
   && !(r.acesso.ativa && r.acesso.via === 'trimestral' && (r.acesso.ate ?? 0) * 1000 <= agora);
 
