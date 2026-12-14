@@ -39,3 +39,23 @@ Mesmo código com `VITE_ALVO=apk` (`npm run build:apk`, `tsconfig.apk.json`). Te
 
 ## 7. Critério de saída para 10/10
 `validar:design` verde; `auditar-visual.mjs` com 0 ocorrências nas páginas públicas dos dois domínios e nas telas do APK revisadas; Lighthouse CI (`lighthouserc.cjs`) dentro do limiar configurado; `rg -iw -e vuu -e pelmeni` retornando 0 fora de histórico; nenhuma seção vazia nem cartão desalinhado em 375 px e 1280 px.
+
+### Home 1.5 · revisão visual de 14/12/2026
+Chrome em 1440 × 900 e 390 × 844. Objetivo comercial: primeira aula iniciada por visita à home, separada por domínio e dispositivo. Acompanhar home_comecar e home_curso junto com lesson_started e practice_completed no mesmo universo de consentimento. Sem estimativa de ganho antes de medir.
+
+| Área | Desktop | Celular | Decisão |
+|---|---|---|---|
+| Cabeçalho | Marca, cursos e entrada reconhecíveis | Menu compacto | Preservar |
+| Abertura | Slogan sem método, última opção isolada | Ação antes da escolha e cookies sobre o áudio em inglês | Explicitar idioma de apoio, agrupar escolha, áudio e aula |
+| Cursos | Fotos distinguem cursos, grade internacional incompleta | Catálogo ocupa 4191 px no Brasil e 3386 px no internacional | Reduzir altura das fotos no celular, manter descrição e links |
+| Pilares e aula | Método e sequência em blocos sucessivos | Leitura longa até o próximo convite | Aproximar o acesso ao diagnóstico |
+| Gramática | Duas amostras no Brasil | Exemplos empilhados | Preservar material próprio de cada domínio |
+| Comparador | Repete chamada genérica | Texto longo antes da prática | Encurta a introdução e mantém seleção |
+| Diagnóstico | Ação pouco visível abaixo do método | Exige atravessar o catálogo | Atalho na abertura |
+| Livros e autoria | Oferta inglesa ambígua, autores pouco identificados | Leitura linear | Identificar livro e autores |
+| Planos | Duas opções em inglês deixam área ociosa | Cartões empilhados | Usar largura disponível, preservar valores |
+| Avaliações | Convite ocupa apenas a coluna esquerda | Largura suficiente | Equilibrar bloco sem inventar prova social |
+| FAQ | Boa separação por perguntas | Acordeões compactos | Preservar |
+| Convite final | Destino fixo mesmo após trocar o idioma | Erro persiste após longa rolagem | Manter idioma selecionado |
+| Newsletter e rodapé | Navegação agrupada | Colunas longas após o último convite | Manter fora do caminho de início |
+Validação local em Chrome: 320, 360, 375, 390, 412, 768, 1024 e 1440 px nos dois domínios, sem rolagem horizontal. A 375 × 667 a ação inicial termina em y=532 com aviso de cookies abaixo. A 320 × 568 é preciso rolar. Seleção por teclado e destinos da aula conferidos nos 6 idiomas BR e 5 EN. Auditor visual do projeto em 390 e 1440 sem ocorrências. home_escolher_idioma mede cliques nas abas, sem inferir início de aula.
