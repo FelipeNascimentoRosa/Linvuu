@@ -95,7 +95,8 @@ try {
       assert.equal(bruto.locale,usd?'en':'pt-BR');
       assert.equal(bruto.success_url,base+'?ok=1');
       assert.equal(bruto.cancel_url,base);
-      assert.equal(bruto.allow_promotion_codes,!usd);
+      assert.equal(bruto.allow_promotion_codes,host === 'linvuu.com.br' && plano === 'mensal',
+        'FUNDADORES só deve aparecer no plano mensal brasileiro');
       const item=bruto.line_items[0], pacote=plano.startsWith('anual');
       assert.equal(bruto.mode,pacote?'payment':'subscription');
       if(pacote){
