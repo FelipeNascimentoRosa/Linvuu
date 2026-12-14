@@ -322,8 +322,8 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
       const perfil = perfilDaRequisicao(req);
       const rota = (cod: 'pt-BR' | 'en') => caminhoNoPerfil(perfil, cod, '/assinatura');
       // Duplo clique (ou nova tentativa da rede) com o mesmo pedido em 10 minutos devolve a MESMA sessão, não abre outra.
-      const opcoes = { idempotencyKey: 'checkout-' + crypto.createHash('sha256').update(JSON.stringify([u.uid, plano, idioma, dolar, medicao, Math.floor(Date.now() / 600_000)])).digest('hex').slice(0, 40) };
-      const comum = { customer: c, locale: (idioma ?? 'pt-BR') as 'pt-BR' | 'en', success_url: `${base}${rota(idioma ?? 'pt-BR')}?ok=1`, cancel_url: `${base}${rota(idioma ?? 'pt-BR')}`, client_reference_id: u.uid, allow_promotion_codes: !dolar };
+      const opcoes = { idempotencyKey: (!dolar && plano !== 'mensal' ? 'checkout-sem-cupom-' : 'checkout-') + crypto.createHash('sha256').update(JSON.stringify([u.uid, plano, idioma, dolar, medicao, Math.floor(Date.now() / 600_000)])).digest('hex').slice(0, 40) };
+      const comum = { customer: c, locale: (idioma ?? 'pt-BR') as 'pt-BR' | 'en', success_url: `${base}${rota(idioma ?? 'pt-BR')}?ok=1`, cancel_url: `${base}${rota(idioma ?? 'pt-BR')}`, client_reference_id: u.uid, allow_promotion_codes: !dolar && plano === 'mensal' };
       const s = dolar
         ? (anual
           ? await stripe!.checkout.sessions.create({

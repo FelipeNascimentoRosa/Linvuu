@@ -47,3 +47,6 @@ Teste de regressão local: node scripts/testar-demo-br.mjs (Playwright Chromium,
 ### Validação de compra e acesso · 14/12/2026
 Escopo web BR e global. O retorno do checkout apenas inicia a consulta. A liberação exige estado ativo do servidor. Reembolso ou disputa deve atingir exclusivamente a assinatura da fatura correspondente. Verificar também o fim do acesso em cache. A prontidão pública verifica a mensal BR e só consulta USD e Plus quando seus identificadores existem. Um ok isolado não comprova os seis fluxos.
 Evidência local: scripts/testar-compra-http.mjs percorre as rotas Express com assinatura HMAC, Firebase, Stripe e R2 simulados. scripts/testar-compra-browser.mjs percorre as duas interfaces no Chromium, incluindo a volta pendente e a confirmação posterior. Os dois rodam em revisao-web-e2e.yml. Não comprovam habilitação dos meios na conta, credenciais, entrega de eventos externos, liquidação ou entrega de MP3 real ao assinante. No Stripe o tratamento de estorno recorrente precisa ler Invoice Payments, faturas e assinaturas. Sem vínculo único comprovado, não cancela assinatura por aproximação.
+
+### Checkout web · 14/12/2026
+FUNDADORES é anunciado apenas no mensal BR. Conferência de leitura na Stripe mostrou cupom sem restrição de produto. Restringir a entrada de códigos no Checkout ao mensal BR. Não comprova elegibilidade individual de ex-alunos.
