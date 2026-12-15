@@ -97,3 +97,68 @@
 .pilotoVarie{margin:0;font-size:17px;line-height:1.55;color:var(--fg-1)}
 .pilotoSolucao{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-size:18px;color:var(--verde-floresta)}
 .pilotoTroca{padding:1px 6px;border-radius:var(--site-r-control);background:var(--ok-bg);color:var(--ok);font-weight:700}
+
+/* Fase 2 — Direção Criativa (Pulse + Studio + Adventure), restrita ao piloto (.raizFase2) */
+.raizFase2 .etapa{background:var(--piloto-papel);border-color:var(--piloto-borda);box-shadow:0 10px 30px -18px rgba(16,63,66,.22)}
+.raizFase2 .barra{accent-color:var(--piloto-verde)}
+.trilhaFases{display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;margin:8px 0 0;padding:0}
+.trilhaItem{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--piloto-texto-2);opacity:.72}
+.trilhaPonto{width:20px;height:20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:1.5px solid var(--piloto-borda);background:var(--piloto-papel)}
+.trilhaAtiva{opacity:1;color:var(--piloto-texto)}
+.trilhaAtiva .trilhaPonto{background:var(--piloto-verde);border-color:var(--piloto-verde);color:var(--piloto-papel)}
+.trilhaFeita{opacity:.95;color:var(--piloto-texto)}
+.trilhaFeita .trilhaPonto{background:var(--piloto-menta-suave);border-color:var(--piloto-verde);color:var(--piloto-texto)}
+
+.ponteCena{margin:4px 0 0;padding:12px 14px;border-radius:var(--site-r-control);background:var(--piloto-menta-suave);border-left:3px solid var(--piloto-verde);font-size:15px;font-weight:600;color:var(--piloto-texto)}
+
+.cena{display:grid;gap:16px}
+.cenaTopo{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
+.cenaTitulo{margin:0;font-family:var(--font-display);font-size:clamp(20px,2.4vw,24px);color:var(--piloto-texto)}
+.cenaContexto{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--piloto-texto-2)}
+.cenaControles{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+
+.falaCard{display:grid;gap:12px;padding:18px;border-radius:var(--site-r-control);background:var(--piloto-papel-suave);border:1.5px solid var(--piloto-borda);transition:transform .2s ease,border-color .2s ease}
+.falaA{border-left:4px solid var(--piloto-verde)}
+.falaB{border-left:4px solid var(--piloto-ouro)}
+.falaAtiva{border-color:var(--piloto-verde);background:var(--piloto-menta-suave)}
+.falaMeta,.falaLinhaTopo{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.falaAutor{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--piloto-verde);color:var(--piloto-papel);font-size:12px;font-weight:700;letter-spacing:.02em}
+.falaB .falaAutor{background:var(--piloto-ouro-suave);color:var(--piloto-texto);border:1px solid var(--piloto-ouro)}
+.falaNum{font-size:13px;font-weight:600;color:var(--piloto-texto-2)}
+.falaBadge{margin:0;display:inline-block;width:fit-content;padding:3px 10px;border-radius:999px;background:var(--piloto-menta-suave);color:var(--piloto-texto);font-size:12px;font-weight:700}
+.falaTexto{margin:0;font-family:var(--font-display-cirilico);font-size:clamp(21px,2.6vw,26px);line-height:1.3;color:var(--piloto-texto);overflow-wrap:anywhere}
+.falaAcoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.falaTrad{margin:0;padding:10px 12px;border-radius:var(--site-r-control);background:var(--piloto-papel);border:1px solid var(--piloto-borda);font-size:16px;color:var(--piloto-texto-2)}
+.falaNav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:6px;border-top:1px solid var(--piloto-trilha)}
+.cenaLista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.falaLinha{display:grid;gap:10px;padding:14px;border-radius:var(--site-r-control);background:var(--piloto-papel-suave);border:1px solid var(--piloto-borda)}
+
+.transforma{display:grid;gap:12px;padding:16px;border-radius:var(--site-r-control);background:var(--piloto-ouro-suave);border:1.5px solid var(--piloto-ouro)}
+.transformaTopo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.transformaTag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--piloto-texto)}
+.transformaBotoes{display:flex;flex-wrap:wrap;gap:8px}
+.transformaChip{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--piloto-borda-forte);background:var(--piloto-papel);color:var(--piloto-texto);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:transform .1s ease,background-color .15s ease}
+.transformaChip:active{transform:translateY(1px)}
+.transformaChipOn{background:var(--piloto-verde);border-color:var(--piloto-verde);color:var(--piloto-papel)}
+.transformaFrase{margin:0;font-family:var(--font-display-cirilico);font-size:clamp(20px,2.4vw,24px);line-height:1.35;color:var(--piloto-texto)}
+
+.escutaGuiada{display:grid;gap:14px}
+.escutaBarra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.cartaoDestaque{display:grid;gap:14px;padding:20px;border-radius:var(--site-r-control);background:var(--piloto-papel-suave);border:1.5px solid var(--piloto-borda)}
+.palavraGrande{font-family:var(--font-display-cirilico);font-size:clamp(24px,3vw,30px);font-weight:600;color:var(--piloto-texto);overflow-wrap:anywhere}
+.cartaoResp{display:grid;gap:10px;padding-top:8px;border-top:1px solid var(--piloto-trilha)}
+
+.regraDetalhes{margin-top:8px}
+.regraExemplos{display:grid;gap:8px;margin-top:8px;padding:12px 14px;border-radius:var(--site-r-control);background:var(--piloto-papel-suave);border:1px solid var(--piloto-borda)}
+.regraExItem,.regraErroNota{margin:0;font-size:15px;line-height:1.5;color:var(--piloto-texto)}
+.regraErroNota{color:var(--piloto-coral-texto)}
+
+@media (max-width:520px){
+  .trilhaNome{display:none}
+  .trilhaAtiva .trilhaNome{display:inline}
+  .falaNav > button{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .falaCard,.transformaChip{transition:none}
+  .transformaChip:active{transform:none}
+}

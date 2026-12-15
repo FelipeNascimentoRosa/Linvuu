@@ -18,6 +18,19 @@ type Chaves = {
   progressoLabel: string;
   ouvirPedido: string; pararAudio: string; acertou: string; tenteDeNovo: string;
   conferirNova: string; fraseConstruida: string; semSomDica: string;
+  // Fase 2 — transição da abertura para a cena, escuta ativa, regra sob demanda e prática
+  faseAbertura: string; faseCena: string; faseEscuta: string; faseRegra: string; fasePratica: string; faseFala: string; faseFecho: string;
+  irParaCena: string; ponteParaCena: (frase: string) => string;
+  falaDe: (n: number, total: number) => string;
+  ouvirFala: string; ouvirDeNovo: string; ouvirCenaInteira: string; tocandoCena: (n: number, total: number) => string;
+  verTraducao: string; esconderTraducao: string; falaAnterior: string; proximaFala: string;
+  verDialogoInteiro: string; modoGuiado: string; fraseDaAbertura: string;
+  treinarVozOpcional: string; dialogoSemAudioDica: string; irParaPalavras: string;
+  palavraDe: (n: number, total: number) => string; palavraAnterior: string; proximaPalavra: string;
+  ouvirPalavra: string; verTodasPalavras: (n: number) => string; voltarUmaPorVez: string;
+  palavrasMarcadas: (n: number, total: number) => string;
+  verExemplosRegra: string; consultarRegra: string; irPrimeiroExercicio: string; irParaPratica: string;
+  audioIndisponivel: string; semAudioSeguir: string;
 };
 
 const PT: Chaves = {
@@ -37,6 +50,18 @@ const PT: Chaves = {
   progressoLabel: 'Progresso da sessão',
   ouvirPedido: 'Ouvir o pedido', pararAudio: 'Parar', acertou: 'Acertou!', tenteDeNovo: 'Quase lá.',
   conferirNova: 'Conferir a nova frase', fraseConstruida: 'Frase que você construiu', semSomDica: 'Em silêncio? Escolha direto abaixo.',
+  faseAbertura: 'Abertura', faseCena: 'Cena real', faseEscuta: 'Escuta ativa', faseRegra: 'Como funciona', fasePratica: 'Prática', faseFala: 'Sua vez', faseFecho: 'Fechamento',
+  irParaCena: 'Ouvir a cena no café', ponteParaCena: (f) => `Agora ouça «${f}» dentro da conversa real no café.`,
+  falaDe: (n, t) => `Fala ${n} de ${t}`,
+  ouvirFala: 'Ouvir esta fala', ouvirDeNovo: 'Ouvir de novo', ouvirCenaInteira: 'Ouvir a cena inteira', tocandoCena: (n, t) => `Ouvindo fala ${n} de ${t}`,
+  verTraducao: 'Mostrar tradução', esconderTraducao: 'Esconder tradução', falaAnterior: 'Fala anterior', proximaFala: 'Próxima fala',
+  verDialogoInteiro: 'Ver diálogo inteiro', modoGuiado: 'Uma fala por vez', fraseDaAbertura: 'Você acabou de montar esta frase na abertura.',
+  treinarVozOpcional: 'Treinar em voz alta (opcional)', dialogoSemAudioDica: 'Sem fones? Leia a fala, tente entender e só depois abra a tradução.', irParaPalavras: 'Ir para as palavras-chave',
+  palavraDe: (n, t) => `Palavra ${n} de ${t}`, palavraAnterior: 'Palavra anterior', proximaPalavra: 'Próxima palavra',
+  ouvirPalavra: 'Ouvir palavra', verTodasPalavras: (n) => `Ver todas as ${n} palavras`, voltarUmaPorVez: 'Estudar uma por vez',
+  palavrasMarcadas: (n, t) => `${n} de ${t} avaliadas`,
+  verExemplosRegra: 'Ver exemplos reais desta regra', consultarRegra: 'Consultar a regra e exemplos', irPrimeiroExercicio: 'Ir para o 1º exercício', irParaPratica: 'Praticar agora',
+  audioIndisponivel: 'Áudio indisponível — tente de novo ou siga em silêncio.', semAudioSeguir: 'Sem áudio? Leia a frase e tente responder mesmo assim.',
 };
 
 const EN: Chaves = {
@@ -56,6 +81,18 @@ const EN: Chaves = {
   progressoLabel: 'Session progress',
   ouvirPedido: 'Listen to the phrase', pararAudio: 'Stop', acertou: 'You got it!', tenteDeNovo: 'Try again.',
   conferirNova: 'Check your new sentence', fraseConstruida: 'Sentence you built', semSomDica: 'Studying silently? Pick directly below.',
+  faseAbertura: 'Opening', faseCena: 'Real scene', faseEscuta: 'Active listening', faseRegra: 'How it works', fasePratica: 'Practice', faseFala: 'Your turn', faseFecho: 'Wrap-up',
+  irParaCena: 'Hear the café scene', ponteParaCena: (f) => `Now hear «${f}» inside a real Brazilian café conversation.`,
+  falaDe: (n, t) => `Line ${n} of ${t}`,
+  ouvirFala: 'Listen to this line', ouvirDeNovo: 'Listen again', ouvirCenaInteira: 'Play full scene', tocandoCena: (n, t) => `Playing line ${n} of ${t}`,
+  verTraducao: 'Show translation', esconderTraducao: 'Hide translation', falaAnterior: 'Previous line', proximaFala: 'Next line',
+  verDialogoInteiro: 'View full dialogue', modoGuiado: 'One line at a time', fraseDaAbertura: 'You just built this phrase in the opening.',
+  treinarVozOpcional: 'Practise out loud (optional)', dialogoSemAudioDica: 'Studying silently? Read the line first, then check the translation.', irParaPalavras: 'Practise key words',
+  palavraDe: (n, t) => `Word ${n} of ${t}`, palavraAnterior: 'Previous word', proximaPalavra: 'Next word',
+  ouvirPalavra: 'Listen to word', verTodasPalavras: (n) => `View all ${n} words`, voltarUmaPorVez: 'One word at a time',
+  palavrasMarcadas: (n, t) => `${n} of ${t} rated`,
+  verExemplosRegra: 'See real examples of this rule', consultarRegra: 'Check rule & examples', irPrimeiroExercicio: 'Start first exercise', irParaPratica: 'Practise now',
+  audioIndisponivel: 'Audio unavailable — try again or continue silently.', semAudioSeguir: 'Studying silently? Read the prompt and try answering anyway.',
 };
 
 export const textosCiclos = (): Chaves => (LOCALE.codigo === 'en' ? EN : PT);

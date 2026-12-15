@@ -17,7 +17,7 @@ import { useAuth } from '../../lib/AuthContext';
 import { analytics } from '../../lib/analytics';
 import { textos } from '../../lib/textos';
 import { montarRoteiro, objetivoCurto, type Etapa } from '../../lib/aula/roteiro';
-import { pilotoAbertura, type PilotoAbertura } from '../../lib/aula/piloto541';
+import { pilotoAbertura, pilotoFase2, type PilotoAbertura } from '../../lib/aula/piloto541';
 import { palavrasComoExercicios } from '../../lib/aula/itensRevisaveis';
 import { SEM_REGISTRO, registrarSessao, type ResultadosSessao, type ResumoRegistro } from '../../lib/aula/registroFinal';
 import { gravarSalvoCiclos, lerSalvoCiclos } from '../../lib/aula/ciclosSalvo';
@@ -163,6 +163,304 @@ function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: Pilo
   );
 }
 
+
+type BlocoDialogo = Extract<import('../../lib/aulas').Bloco, { tipo: 'dialogo' }>;
+type BlocoGramatica = Extract<import('../../lib/aulas').Bloco, { tipo: 'gramatica' }>;
+
+function TrilhaFases({ etapa, C }: { etapa: Etapa; C: ReturnType<typeof textosCiclos> }) {
+  const fases: { id: string; rotulo: string }[] = [
+    { id: 'abertura', rotulo: C.faseAbertura },
+    { id: 'cena', rotulo: C.faseCena },
+    { id: 'escuta', rotulo: C.faseEscuta },
+    { id: 'regra', rotulo: C.faseRegra },
+    { id: 'pratica', rotulo: C.fasePratica },
+    { id: 'fala', rotulo: C.faseFala },
+    { id: 'fecho', rotulo: C.faseFecho },
+  ];
+  const ativa = (() => {
+    switch (etapa.tipo) {
+      case 'abertura': return 0;
+      case 'bloco': return etapa.bloco.tipo === 'dialogo' ? 1 : 3;
+      case 'escuta': return 2;
+      case 'passo':
+      case 'apoio': return 3;
+      case 'pratica': return etapa.rotulo === 'fala' ? 5 : 4;
+      case 'respiro': return 4;
+      case 'fala': return 5;
+      case 'fechamento': return 6;
+    }
+  })();
+  return (
+    <ol className={css.trilhaFases} aria-label={C.etapas}>
+      {fases.map((f, i) => (
+        <li key={f.id} className={`${css.trilhaItem} ${i === ativa ? css.trilhaAtiva : ''} ${i < ativa ? css.trilhaFeita : ''}`} aria-current={i === ativa ? 'step' : undefined}>
+          <span className={css.trilhaPonto} aria-hidden="true">{i < ativa ? '✓' : i + 1}</span>
+          <span className={css.trilhaNome}>{f.rotulo}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Assinatura Linvuu: frase real que muda uma peça com áudio verificado e destaque do trecho transformado. */
+function FraseTransformavel({ piloto, idioma }: { piloto: PilotoAbertura; idioma: string }) {
+  const C = textosCiclos();
+  const [variante, setVariante] = useState(0);
+  const [som, setSom] = useState<'parado' | 'carregando' | 'tocando' | 'erro'>('parado');
+  const ctrl = useRef<AbortController | null>(null);
+  useEffect(() => () => ctrl.current?.abort(), []);
+  const opcoes = useMemo(() => {
+    const lista = [{ texto: piloto.fraseCompleta, audio: piloto.audioPrincipal }];
+    if (piloto.modelo && piloto.modelo !== piloto.fraseCompleta) {
+      lista.push({ texto: piloto.modelo, audio: piloto.audioModelo || piloto.modelo });
+    }
+    return lista;
+  }, [piloto]);
+  const atual = opcoes[variante] ?? opcoes[0];
+  const ouvir = async () => {
+    if (som === 'tocando' || som === 'carregando') { ctrl.current?.abort(); parar(); setSom('parado'); return; }
+    const ac = new AbortController();
+    ctrl.current = ac;
+    setSom('carregando');
+    const r = await falar(atual.audio, idioma, () => { if (!ac.signal.aborted) setSom('tocando'); }, ac.signal).catch(() => 'erro');
+    if (!ac.signal.aborted) setSom(r === 'erro' ? 'erro' : 'parado');
+  };
+  if (opcoes.length < 2) return null;
+  return (
+    <div className={css.transforma} role="region" aria-label={C.fraseConstruida}>
+      <div className={css.transformaTopo}>
+        <span className={css.transformaTag}>{LOCALE.codigo === 'en' ? 'Swap one part' : 'Troque uma parte'}</span>
+        <div className={css.transformaBotoes} role="group" aria-label={LOCALE.codigo === 'en' ? 'Choose phrase variation' : 'Escolha a variação'}>
+          {opcoes.map((op, i) => (
+            <button key={op.texto} type="button" className={`${css.transformaChip} ${i === variante ? css.transformaChipOn : ''}`} aria-pressed={i === variante} lang={html(idioma)} onClick={() => { ctrl.current?.abort(); parar(); setSom('parado'); setVariante(i); }}>
+              {op.texto}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className={css.transformaFrase} lang={html(idioma)}>
+        {atual.texto.split(' ').map((w, i, arr) => {
+          const mudou = variante > 0 && !opcoes[0].texto.toLowerCase().includes(w.replace(/[.,!?]/g, '').toLowerCase());
+          return <Fragment key={i}>{mudou ? <mark className={css.pilotoTroca}>{w}</mark> : w}{i < arr.length - 1 ? ' ' : ''}</Fragment>;
+        })}
+      </p>
+      <div className={css.pilotoSomLinha}>
+        <button type="button" className={css.pilotoSomBtn} aria-busy={som === 'carregando' ? 'true' : undefined} aria-pressed={som === 'tocando'} data-erro={som === 'erro' ? 'true' : undefined} onClick={ouvir}>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
+          {som === 'tocando' ? C.pararAudio : C.ouvirFala}
+        </button>
+        {som === 'erro' && <span className={css.dica} role="status">{C.audioIndisponivel}</span>}
+      </div>
+    </div>
+  );
+}
+
+/** Cena interativa pós-abertura: uma fala por vez com áudio individual/sequencial, tradução ocultável e opção de ver tudo. */
+function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDialogo; idioma: string; piloto: PilotoAbertura | null; aoAvancar?: () => void }) {
+  const C = textosCiclos();
+  const [falaIdx, setFalaIdx] = useState(0);
+  const [completo, setCompleto] = useState(false);
+  const [tradAberta, setTradAberta] = useState<Record<number, boolean>>({});
+  const [somEstado, setSomEstado] = useState<'parado' | 'carregando' | 'tocando' | 'erro'>('parado');
+  const [tocandoCena, setTocandoCena] = useState<number | null>(null);
+  const ctrl = useRef<AbortController | null>(null);
+  useEffect(() => () => { ctrl.current?.abort(); parar(); }, []);
+
+  const linhas = bloco.linhas;
+  const atual = linhas[falaIdx];
+  const falantePrincipal = linhas[0]?.personagem;
+
+  const limparAudio = () => { ctrl.current?.abort(); parar(); setSomEstado('parado'); setTocandoCena(null); };
+
+  const ouvirLinha = async (i: number) => {
+    const l = linhas[i];
+    if (!l) return;
+    if (somEstado === 'tocando' || somEstado === 'carregando') { limparAudio(); return; }
+    const ac = new AbortController();
+    ctrl.current = ac;
+    setSomEstado('carregando');
+    setTocandoCena(i);
+    const r = await falar(l.audio ?? l.ru, idioma, () => { if (!ac.signal.aborted) setSomEstado('tocando'); }, ac.signal).catch(() => 'erro');
+    if (!ac.signal.aborted) { setSomEstado(r === 'erro' ? 'erro' : 'parado'); setTocandoCena(null); }
+  };
+
+  const ouvirCenaInteira = async () => {
+    if (tocandoCena !== null) { limparAudio(); return; }
+    const ac = new AbortController();
+    ctrl.current = ac;
+    for (let i = 0; i < linhas.length; i++) {
+      if (ac.signal.aborted) break;
+      setFalaIdx(i);
+      setTocandoCena(i);
+      setSomEstado('carregando');
+      const r = await falar(linhas[i].audio ?? linhas[i].ru, idioma, () => { if (!ac.signal.aborted) setSomEstado('tocando'); }, ac.signal).catch(() => 'erro');
+      if (ac.signal.aborted || r === 'erro') {
+        if (!ac.signal.aborted && r === 'erro') setSomEstado('erro');
+        break;
+      }
+    }
+    if (!ac.signal.aborted) { setSomEstado('parado'); setTocandoCena(null); }
+  };
+
+  const ehDaAbertura = (texto: string) => !!piloto && texto.toLowerCase().includes(piloto.fraseCompleta.toLowerCase());
+
+  return (
+    <div className={css.cena}>
+      <div className={css.cenaTopo}>
+        <div>
+          {bloco.titulo && <p className={css.cenaTitulo}>{bloco.titulo}</p>}
+          {bloco.contexto && <p className={css.cenaContexto}>{bloco.contexto}</p>}
+        </div>
+        <button type="button" className="btn btn-ghost" onClick={() => setCompleto((v) => !v)}>
+          {completo ? C.modoGuiado : C.verDialogoInteiro}
+        </button>
+      </div>
+
+      <div className={css.cenaControles}>
+        <button type="button" className={css.pilotoSomBtn} aria-busy={somEstado === 'carregando' ? 'true' : undefined} aria-pressed={tocandoCena !== null} data-erro={somEstado === 'erro' ? 'true' : undefined} onClick={ouvirCenaInteira}>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
+          {tocandoCena !== null ? C.tocandoCena(tocandoCena + 1, linhas.length) : C.ouvirCenaInteira}
+        </button>
+        <span className={css.dica} role={somEstado === 'erro' ? 'status' : undefined}>
+          {somEstado === 'erro' ? C.audioIndisponivel : C.dialogoSemAudioDica}
+        </span>
+      </div>
+
+      {!completo && atual ? (
+        <article className={`${css.falaCard} ${atual.personagem === falantePrincipal ? css.falaA : css.falaB}`}>
+          <div className={css.falaMeta}>
+            <span className={css.falaAutor}>{atual.personagem || C.faseCena}</span>
+            <span className={css.falaNum}>{C.falaDe(falaIdx + 1, linhas.length)}</span>
+          </div>
+          {ehDaAbertura(atual.ru) && <p className={css.falaBadge}>{C.fraseDaAbertura}</p>}
+          <p className={css.falaTexto} lang={html(idioma)}>{atual.ru}</p>
+          <div className={css.falaAcoes}>
+            <button type="button" className={css.pilotoSomBtn} aria-busy={tocandoCena === falaIdx && somEstado === 'carregando' ? 'true' : undefined} aria-pressed={tocandoCena === falaIdx && somEstado === 'tocando'} onClick={() => void ouvirLinha(falaIdx)}>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
+              {tocandoCena === falaIdx && somEstado === 'tocando' ? C.pararAudio : C.ouvirFala}
+            </button>
+            <button type="button" className={css.revelar} aria-expanded={!!tradAberta[falaIdx]} onClick={() => setTradAberta((t) => ({ ...t, [falaIdx]: !t[falaIdx] }))}>
+              {tradAberta[falaIdx] ? C.esconderTraducao : C.verTraducao}
+            </button>
+          </div>
+          {tradAberta[falaIdx] && <p className={css.falaTrad} role="status">{atual.pt}</p>}
+          <div className={css.falaNav}>
+            <button type="button" className="btn btn-ghost" disabled={falaIdx === 0} onClick={() => { limparAudio(); setFalaIdx((i) => Math.max(0, i - 1)); }}>{C.falaAnterior}</button>
+            {falaIdx < linhas.length - 1
+              ? <button type="button" className="btn btn-primary" onClick={() => { limparAudio(); setFalaIdx((i) => Math.min(linhas.length - 1, i + 1)); }}>{C.proximaFala}</button>
+              : aoAvancar && <button type="button" className="btn btn-primary" onClick={aoAvancar}>{C.irParaPalavras}</button>}
+          </div>
+        </article>
+      ) : (
+        <ul className={css.cenaLista}>
+          {linhas.map((l, i) => (
+            <li key={i} className={`${css.falaLinha} ${l.personagem === falantePrincipal ? css.falaA : css.falaB} ${tocandoCena === i ? css.falaAtiva : ''}`}>
+              <div className={css.falaLinhaTopo}>
+                <span className={css.falaAutor}>{l.personagem}</span>
+                {ehDaAbertura(l.ru) && <span className={css.falaBadge}>{C.fraseDaAbertura}</span>}
+              </div>
+              <p className={css.falaTexto} lang={html(idioma)}>{l.ru}</p>
+              <div className={css.falaAcoes}>
+                <button type="button" className={css.pilotoSomBtn} onClick={() => void ouvirLinha(i)}>
+                  {tocandoCena === i && somEstado === 'tocando' ? C.pararAudio : C.ouvirFala}
+                </button>
+                <button type="button" className={css.revelar} aria-expanded={!!tradAberta[i]} onClick={() => setTradAberta((t) => ({ ...t, [i]: !t[i] }))}>
+                  {tradAberta[i] ? C.esconderTraducao : C.verTraducao}
+                </button>
+              </div>
+              {tradAberta[i] && <p className={css.falaTrad}>{l.pt}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {piloto && <FraseTransformavel piloto={piloto} idioma={idioma} />}
+    </div>
+  );
+}
+
+/** Vocabulário guiado (1 palavra por vez) com opção de ver a grade completa. */
+function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
+  itens: Palavra[]; primeiro: number; idioma: string; notas: Record<number, boolean>; aoNota: (indice: number, ok: boolean) => void;
+}) {
+  const C = textosCiclos();
+  const [pos, setPos] = useState(0);
+  const [todas, setTodas] = useState(false);
+  const [aberto, setAberto] = useState(false);
+  const marcadas = itens.filter((_, k) => typeof notas[primeiro + k] === 'boolean').length;
+  const atual = itens[pos];
+
+  if (todas || !atual) {
+    return (
+      <>
+        <div className={css.escutaBarra}>
+          <span className={css.dica}>{C.palavrasMarcadas(marcadas, itens.length)}</span>
+          <button type="button" className="btn btn-ghost" onClick={() => setTodas(false)}>{C.voltarUmaPorVez}</button>
+        </div>
+        <ul className={css.cartoes}>
+          {itens.map((p, k) => <CartaoEvocacao key={p.ru} palavra={p} idioma={idioma} nota={notas[primeiro + k]} aoNota={(ok) => aoNota(primeiro + k, ok)} />)}
+        </ul>
+      </>
+    );
+  }
+
+  return (
+    <div className={css.escutaGuiada}>
+      <div className={css.escutaBarra}>
+        <span className={css.falaNum}>{C.palavraDe(pos + 1, itens.length)} · {C.palavrasMarcadas(marcadas, itens.length)}</span>
+        <button type="button" className="btn btn-ghost" onClick={() => setTodas(true)}>{C.verTodasPalavras(itens.length)}</button>
+      </div>
+      <div className={css.cartaoDestaque}>
+        <div className={css.termoLinha}>
+          <span className={css.palavraGrande} lang={html(idioma)}>{atual.ru}</span>
+          <Audio texto={atual.audio ?? atual.ru} idioma={idioma} />
+        </div>
+        {atual.translit && <p className={css.translit}>{atual.translit}</p>}
+        <button type="button" className={css.revelar} aria-expanded={aberto} onClick={() => setAberto((a) => !a)}>
+          {aberto ? C.esconder : C.revelar}
+        </button>
+        {aberto && (
+          <div role="status" aria-live="polite" className={css.cartaoResp}>
+            <p className={css.significado}>{atual.pt}</p>
+            <div className={css.nota} role="group" aria-label={`${C.comoFoi} ${atual.ru}`}>
+              <button type="button" aria-pressed={notas[primeiro + pos] === true} onClick={() => aoNota(primeiro + pos, true)}>{C.lembrei}</button>
+              <button type="button" data-rever="" aria-pressed={notas[primeiro + pos] === false} onClick={() => aoNota(primeiro + pos, false)}>{C.rever}</button>
+            </div>
+          </div>
+        )}
+        <div className={css.falaNav}>
+          <button type="button" className="btn btn-ghost" disabled={pos === 0} onClick={() => { setAberto(false); setPos((p) => Math.max(0, p - 1)); }}>{C.palavraAnterior}</button>
+          <button type="button" className="btn btn-primary" disabled={pos >= itens.length - 1} onClick={() => { setAberto(false); setPos((p) => Math.min(itens.length - 1, p + 1)); }}>{C.proximaPalavra}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Exemplos reais sob demanda no passo de gramática (sem obrigar a passar por um jogo antes). */
+function ExemplosGramaticaSobDemanda({ gramatica, idioma }: { gramatica: BlocoGramatica; idioma: string }) {
+  const C = textosCiclos();
+  const exemplos = gramatica.exemplos ?? [];
+  const erros = gramatica.erros ?? [];
+  if (!exemplos.length && !erros.length) return null;
+  return (
+    <details className={css.regraDetalhes}>
+      <summary className={`link ${css.mais}`}>{C.verExemplosRegra}</summary>
+      <div className={css.regraExemplos}>
+        {exemplos.slice(0, 4).map((ex, i) => (
+          <p key={i} className={css.regraExItem}>
+            <strong lang={html(idioma)}>{ex.ru}</strong> — {ex.pt}
+          </p>
+        ))}
+        {erros.slice(0, 2).map((er, i) => (
+          <p key={`e-${i}`} className={css.regraErroNota}>
+            {er.errado && <><s>{er.errado}</s> → </>}<strong>{er.certo}</strong>{er.motivo ? ` — ${er.motivo}` : ''}
+          </p>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 /** Aquecimento: até 3 itens de revisões que já venceram. Treino livre: não mexe na agenda (isso é da tela Revisão). */
 function Aquecimento({ idioma }: { idioma: string }) {
   const C = textosCiclos();
@@ -284,6 +582,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
   const [resultados, setResultados] = useState<ResultadosSessao>({ ex: inicial.ex, voc: inicial.voc });
   const [aberturaOk, setAberturaOk] = useState(() => !!inicial.aberturaOk);
   const piloto = useMemo(() => pilotoAbertura(idioma, dia, explicacao), [idioma, dia, explicacao]);
+  const fase2 = useMemo(() => pilotoFase2(idioma, dia, explicacao), [idioma, dia, explicacao]);
   const [completa, setCompleta] = useState(() => lerSessao(chave)?.completa ?? false);
   const [msgFim, setMsgFim] = useState<string | null>(null);
   const [voz, setVoz] = useState<boolean | null>(null);
@@ -361,11 +660,16 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
                 <p className={css.texto}><TextoComIdioma texto={piloto ? (etapa.objetivo ?? '') : resto} idioma={idioma} /></p>
               </details>
             )}
+            {fase2 && piloto && roteiro[idx + 1]?.tipo === 'bloco' && (roteiro[idx + 1] as Extract<Etapa, { tipo: 'bloco' }>).bloco.tipo === 'dialogo' && (
+              <p className={css.ponteCena}>{C.ponteParaCena(piloto.fraseCompleta)}</p>
+            )}
             <Aquecimento idioma={idioma} />
           </>
         );
       }
-      case 'escuta': return (
+      case 'escuta': return fase2 ? (
+        <EscutaGuiada key={idx} itens={etapa.itens} primeiro={etapa.primeiro} idioma={idioma} notas={resultados.voc} aoNota={notaPalavra} />
+      ) : (
         <>
           <p className={css.texto}>{C.escuteSub}</p>
           <ul className={css.cartoes}>
@@ -378,6 +682,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
           {etapa.contraste && <aside className={css.contraste} aria-label={C.contraste}><strong>{C.contraste}</strong><p><TextoComIdioma texto={etapa.contraste} idioma={idioma} /></p></aside>}
           <p className={css.texto}><TextoComIdioma texto={etapa.texto} idioma={idioma} /></p>
           <Narrar itens={[etapa.texto]} idioma={idioma} explicacao={explicacao} />
+          {fase2 && <ExemplosGramaticaSobDemanda gramatica={etapa.gramatica} idioma={idioma} />}
         </>
       );
       case 'apoio': return <Gramatica b={etapa.gramatica} idioma={idioma} explicacao={explicacao} parte="apoio" />;
@@ -401,7 +706,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
         </div>
       );
       case 'fala': return <><p className={css.texto}>{C.falaSub}</p><FalaDoBloco key={idx} etapa={etapa} idioma={idioma} /></>;
-      case 'bloco': return <Conteudo b={etapa.bloco} idioma={idioma} explicacao={explicacao} />;
+      case 'bloco': return fase2 && etapa.bloco.tipo === 'dialogo' ? <CenaInterativa key={idx} bloco={etapa.bloco} idioma={idioma} piloto={piloto} aoAvancar={() => setIdx(idx + 1)} /> : <Conteudo b={etapa.bloco} idioma={idioma} explicacao={explicacao} />;
       case 'fechamento': return (
         <>
           <Fechamento sessao={sessao} idioma={idioma} aula={aula} dia={dia} proximo={proximo} sessoesDaAula={sessoesDaAula} resultados={resultados} completa={completa} aoConcluir={concluir} msgFim={msgFim} frasePiloto={piloto && aberturaOk ? piloto.fraseCompleta : undefined} />
@@ -413,7 +718,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
 
   const ultima = idx === total - 1;
   return (
-    <div className={`sessao ${css.raiz}`}>
+    <div className={`sessao ${css.raiz} ${fase2 ? css.raizFase2 : ''}`}>
       <div className={css.progresso}>
         <div className={css.progressoLinha}>
           <strong>{C.etapa(idx + 1, total)}</strong>
@@ -422,6 +727,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
           </button>
         </div>
         <progress className={css.barra} max={total} value={idx + 1} aria-label={C.progressoLabel} />
+        {fase2 && <TrilhaFases etapa={etapa} C={C} />}
       </div>
       {voz === false && <p className="nota">{T.semVoz(nomeIdioma ?? idioma)}</p>}
       <div role="status">{provisorio && <p className="nota nota-audio">{provisorio === 'falha' ? T.provisorioFalha : T.provisorio}</p>}</div>
@@ -433,7 +739,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
       {etapa.tipo !== 'respiro' && (
         <div className="sessao-nav">
           <button type="button" className="btn btn-ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>{C.voltar}</button>
-          {!ultima && <button type="button" className="btn btn-primary" disabled={bloqueada} onClick={() => setIdx(idx + 1)}>{etapa.tipo === 'abertura' && roteiro[idx + 1]?.tipo === 'escuta' ? C.comecar : C.continuar}</button>}
+          {!ultima && <button type="button" className="btn btn-primary" disabled={bloqueada} onClick={() => setIdx(idx + 1)}>{fase2 && etapa.tipo === 'abertura' && roteiro[idx + 1]?.tipo === 'bloco' ? C.irParaCena : etapa.tipo === 'abertura' && roteiro[idx + 1]?.tipo === 'escuta' ? C.comecar : C.continuar}</button>}
         </div>
       )}
     </div>
