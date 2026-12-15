@@ -716,7 +716,7 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
       + (x.relatos && x.relatos.length ? `<h2>${esc(x.relatosTitulo || '')}</h2>` + li(x.relatos.map((r) => esc(`“${r.texto}” — ${r.nome}`))) + `<p>${esc(x.relatosFonte || '')}</p>` : '')
       + `<h2>${esc(x.faqTitulo)}</h2>` + x.faq.map((q) => `<h3>${esc(q.p)}</h3><p>${esc(q.r)}</p>`).join('')
       + `<h2>${esc(x.playlistTitulo)}</h2><p>${esc(x.playlist)} <a href="${esc(x.playlistUrl)}">${esc(x.playlistBotao)}</a></p>`
-      + `<h2>${esc(x.testeTitulo)}</h2><p>${esc(x.teste)} ${a('/curso/ru', x.testeLink)}</p><h2>${esc(x.ctaTitulo)}</h2><p>${esc(x.cta)}</p>`;
+      + `<h2>${esc(x.testeTitulo)}</h2><p>${esc(x.teste)} ${a('/curso/ru', x.testeLink)}</p><h2>${esc(x.ctaTitulo)}</h2><p>${esc(x.cta)} ${a('/contato', x.ctaAlternativa)}</p>`;
   }
   if (base === '/sobre') {
     // Texto inteiro na língua da página: é o que o Google lê sem executar JavaScript.

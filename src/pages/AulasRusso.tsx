@@ -31,13 +31,13 @@ export default function AulasRusso() {
         {t.faq.map((x) => <div key={x.p}><h3 className="lvr-h3">{x.p}</h3><p className="lvr-p">{x.r}</p></div>)}
         <h2 className="lvr-h2">{t.playlistTitulo}</h2>
         <p className="lvr-p">{t.playlist}</p>
-        <p><a className="btn btn-primary" href={t.playlistUrl} target="_blank" rel="noopener noreferrer">{t.playlistBotao}</a></p>
+        <p className="lvr-p"><a href={t.playlistUrl} target="_blank" rel="noopener noreferrer">{t.playlistBotao}</a></p>
         <h2 className="lvr-h2">{t.testeTitulo}</h2>
         <p className="lvr-p">{t.teste} <Link to="/curso/ru">{t.testeLink}</Link></p>
         <h2 className="lvr-h2">{t.ctaTitulo}</h2>
         <p className="lvr-p">{t.cta}</p>
         <p>{wa && <a className="btn btn-primary" href={wa} target="_blank" rel="noopener noreferrer">{t.ctaBotao}</a>}</p>
-        {cod === 'pt-BR' && <p className="lvr-p"><Link to="/contato">{t.ctaAlternativa}</Link></p>}
+        <p className="lvr-p"><Link to="/contato">{t.ctaAlternativa}</Link></p>
       </section>
     </div>
   );
