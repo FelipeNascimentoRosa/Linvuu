@@ -11,6 +11,7 @@ import { capituloRuDoLivro } from './gramatica-ru-livro.mjs';
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origem = process.argv[2];
 if (!origem || !fs.existsSync(path.join(origem, 'index.json'))) { console.error('Uso: node scripts/gramatica-paginas-importar.mjs <pasta content do pacote>'); process.exit(1); }
+const busca = JSON.parse(fs.readFileSync(path.join(raiz, 'scripts', 'gramatica-busca.json'), 'utf8'));
 const destino = path.join(raiz, 'content', 'gramatica-paginas');
 
 // Pasta do pacote → id do idioma no site. O livro de português para estrangeiros (br-en) é o curso `br`, em inglês, no .com.
@@ -119,10 +120,11 @@ for (const pasta of Object.keys(IDIOMA)) {
     const i2 = base.indexOf(': '); const partes = i2 > 0 ? [base.slice(i2 + 2), base.slice(0, i2)] : [];
     const limpa = partes.find((x) => x.length >= 18 && x.length + 3 + nome.length <= 51); // cauda ou cabeça inteira, sem cortar palavra
     // Tema que já tem dois-pontos («Genitivo I: o «de» e a negação») não ganha um segundo: vai com travessão.
-    const titulo = cap(fala ? curto(base, 51) : comNome.length <= 51 && !base.includes(': ') ? comNome : emDash.length <= 51 ? emDash : limpa ? `${limpa} — ${nome}` : curto(base, 51));
+    const seo = busca[`${id}/${slug}`];
+    const titulo = seo?.titulo ?? cap(fala ? curto(base, 51) : comNome.length <= 51 && !base.includes(': ') ? comNome : emDash.length <= 51 ? emDash : limpa ? `${limpa} — ${nome}` : curto(base, 51));
     let desc = (j.meta ?? '').replace(/\s+/g, ' ').trim() || `${base}.`;
     if (desc.length < 120) desc = (desc + SUFIXO[ingles ? 'en' : 'pt']).trim();
-    const descricao = palavraCorte(desc, 160);
+    const descricao = seo?.descricao ?? palavraCorte(desc, 160);
     const publico = {
       idioma: id, slug, num: j.num, nivel: j.level, titulo, h1, descricao,
       nomeIdioma: nome, lang: id === 'br' ? 'pt-BR' : id, emIngles: ingles,

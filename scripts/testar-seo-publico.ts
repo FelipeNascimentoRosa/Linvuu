@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Traco } from '../src/components/Traco.tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { aplicarMeta, carregarDadosMeta, metaDaRota } from '../src/lib/metaRota.ts';
+import { aplicarMeta, carregarDadosMeta, metaDaRota, metaParaNavegador } from '../src/lib/metaRota.ts';
+import { snippetsBusca } from '../src/config/snippetsBusca.ts';
 import { HOME_BR, HOME_EN } from '../src/config/oferta-publica.ts';
 // Vitrine de planos não lançados (removida do código em 05/11/2026): o texto não pode voltar ao HTML.
 const PLANOS_AVISO = 'Novos planos em preparação';
@@ -15,6 +16,19 @@ const dados = carregarDadosMeta(raiz);
 assert.ok(dados);
 const base = fs.readFileSync('index.html', 'utf8');
 const html = (url: string) => aplicarMeta(base, metaDaRota(url, dados), 'https://linvuu.com.br', dados);
+for (const [chave, texto] of Object.entries(snippetsBusca)) {
+  assert.ok(texto);
+  const rota = chave.replace(/^pt-BR\//, '/').replace(/^en\//, '/en/');
+  const m = metaDaRota(rota, dados);
+  const spa = metaParaNavegador(m, '', dados);
+  assert.equal(spa.status, 200, rota);
+  assert.equal(spa.noindex, false, rota);
+  assert.equal(spa.descricao, texto.descricao, rota);
+  assert.ok(spa.titulo?.startsWith(texto.titulo) && spa.titulo.length <= 60, rota);
+  const pagina = html(rota);
+  assert.ok(pagina.includes(`<title>${spa.titulo}</title>`), rota);
+  assert.ok(pagina.includes(`name="description" content="${spa.descricao}"`), rota);
+}
 const home = html('/');
 assert.ok(home.includes(`<h1>${HOME_BR.titulo}</h1>`));
 assert.ok(home.includes(HOME_BR.descricao));

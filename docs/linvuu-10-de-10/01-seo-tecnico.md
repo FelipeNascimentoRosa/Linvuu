@@ -69,3 +69,6 @@ O Search Console pode manter os avisos opcionais de `returnMethod` e `shippingDe
 - [Google Search Central — Product snippets](https://developers.google.com/search/docs/appearance/structured-data/product-snippet)
 
 Validação: `npm run lint`, `npm run build:website` e `node --import tsx scripts/testar-aeo-http.ts`.
+
+### 5.1 — 14/12/2026
+Revisar títulos e descrições em src/lib/metaRota.ts e fontes de texto para as 38 URLs com pelo menos 15 impressões no recorte fornecido do Search Console. Preservar conteúdo visível e rotas. Medir CTR por URL e posição após novo rastreamento.

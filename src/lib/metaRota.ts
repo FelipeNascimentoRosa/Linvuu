@@ -1,3 +1,4 @@
+import { snippetsBusca } from '../config/snippetsBusca.ts';
 import { perguntasDaHome } from './perguntasHome.ts';
 import { perguntasDaAssinatura } from './perguntasAssinatura.ts';
 import { gerarPerguntasCurso } from './perguntasCurso.ts';
@@ -47,7 +48,7 @@ export type DadosMeta = {
   cursos: CursoMeta[];
   indice: Record<string, { total: number; grupos?: { aula: number; titulo: string; nivel?: string; dias: [number, number] }[]; fonte?: string; tr?: Record<string, { g: Record<string, string>; aulas?: number[] }> }>;
 };
-export type MetaRota = { status: number; titulo?: string; /** título visível (h1) quando for diferente do título de busca — ver `fixas` */ h1?: string; descricao?: string; caminho: string; semIndice?: boolean; semSeguimento?: boolean; /** página-folha (aula/capítulo): o título não leva o sufixo « · Linvuu» */ semMarca?: boolean; jsonld?: (WithContext<Thing> | Graph)[]; locale?: Locale; /** idiomas em que a página existe (hreflang); padrão: todos os LOCALES */ em?: Locale['codigo'][] };
+export type MetaRota = { textoOriginal?: Pick<MetaRota, 'titulo' | 'descricao'>; status: number; titulo?: string; /** título visível (h1) quando for diferente do título de busca — ver `fixas` */ h1?: string; descricao?: string; caminho: string; semIndice?: boolean; semSeguimento?: boolean; /** página-folha (aula/capítulo): o título não leva o sufixo « · Linvuu» */ semMarca?: boolean; jsonld?: (WithContext<Thing> | Graph)[]; locale?: Locale; /** idiomas em que a página existe (hreflang); padrão: todos os LOCALES */ em?: Locale['codigo'][] };
 
 /**
  * Regra única de indexação de cursos (usada pelo servidor, por scripts/seo.mjs e pelos testes):
@@ -246,7 +247,12 @@ const LIVROS_SEO = {
 export function metaDaRota(pathname: string, d: DadosMeta | null): MetaRota {
   const loc = localeDoCaminho(pathname);
   const r = metaSemLocale(semPrefixo(pathname.replace(/\/+$/, '') || '/'), d, loc);
-  return { ...r, caminho: caminhoEm(loc.codigo, r.caminho), locale: loc };
+  const rota = { ...r, caminho: caminhoEm(loc.codigo, r.caminho), locale: loc };
+  const texto = snippetsBusca[loc.codigo + r.caminho];
+  if (!texto || r.status !== 200 || r.semIndice) return rota;
+  // Algumas rotas reutilizam os metadados no corpo do HTML inicial.
+  const textoOriginal = { titulo: r.titulo, descricao: r.descricao };
+  return { ...rota, ...texto, textoOriginal, semMarca: texto.titulo.includes('Linvuu') || texto.titulo.length + ' · Linvuu'.length > 60 };
 }
 
 function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
@@ -588,6 +594,7 @@ function menuPreRender(loc: Locale): string {
  * título, descrição e links reais. O React substitui tudo isto ao carregar, então o visitante não vê diferença.
  */
 export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): string {
+  if (m.textoOriginal) m = { ...m, ...m.textoOriginal };
   const tx = TX[loc.codigo];
   if (m.status === 404) {
     const msg = loc.codigo === 'en' ? 'This page does not exist.' : 'Esta página não existe.';

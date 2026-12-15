@@ -16,9 +16,9 @@ export type Vitrine = {
 
 /** Home e planos do linvuu.com.br (português). `titulo` é o <h1>; `tituloSeo` e `descricao` vão para <title> e <meta>. */
 export const HOME_BR: Vitrine = {
-  tituloSeo: 'Linvuu: cursos de idiomas online explicados em português',
+  tituloSeo: 'Linvuu: cursos de idiomas online com 2 aulas grátis',
   titulo: 'Ouça a frase. Entenda a lógica.',
-  descricao: 'Cursos de 6 idiomas do zero ao B1 explicados em português: inglês, espanhol, francês, italiano, alemão e russo com áudio. 2 aulas grátis, sem cartão.',
+  descricao: 'Aprenda um novo idioma do zero ao B1 com explicações em português e áudio em cada frase. Escolha entre 6 idiomas e faça 2 aulas grátis sem cartão.',
   lead: 'Pratique um dos seis idiomas com áudio e explicações em português.',
   cta: 'Experimentar duas aulas grátis',
   ctaFino: 'Sem cartão para começar.',
@@ -54,9 +54,9 @@ export const HOME_BR: Vitrine = {
 
 /** Home e planos do linvuu.com (inglês). Mesma estrutura do .com.br; só a língua e o catálogo mudam. */
 export const HOME_EN: Vitrine = {
-  tituloSeo: 'Linvuu: online language courses explained in English',
+  tituloSeo: 'Learn languages online in English: 2 free lessons',
   titulo: 'Hear the phrase. See how it works.',
-  descricao: 'Online courses in Spanish, German, French, Russian and Brazilian Portuguese, zero to B1 in English with audio in every sentence. 2 free lessons, no card.',
+  descricao: 'Learn Spanish, German, French, Russian and Brazilian Portuguese with explanations in English and audio for every sentence. Start free without a card.',
   lead: 'Practice one of five languages with audio and explanations in English.',
   cta: 'Try 2 lessons free',
   ctaFino: 'No credit card required.',
