@@ -311,6 +311,22 @@ a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
   --accent:#E8DCC8; --accent-dark:#E8DCC8; --on-accent:#142A21;
   --ok:#E8DCC8; --ok-bg:rgba(232,220,200,.14); --err:#F5B8AA; --err-bg:rgba(245,184,170,.14);
   --warn:#C9A77C; --warn-bg:rgba(201,167,124,.16);
+  --piloto-verde:#0C2E30;
+  --piloto-verde-escuro:#082022;
+  --piloto-papel:#152B2B;
+  --piloto-papel-suave:#1C3737;
+  --piloto-menta:#82EFBF;
+  --piloto-menta-suave:rgba(130,239,191,.16);
+  --piloto-ouro:#FFDB70;
+  --piloto-ouro-suave:rgba(255,219,112,.16);
+  --piloto-coral:#FFDBAD;
+  --piloto-coral-suave:rgba(255,219,173,.16);
+  --piloto-coral-texto:#FFDBAD;
+  --piloto-texto:#FFFAF0;
+  --piloto-texto-2:#CBE0DC;
+  --piloto-borda:rgba(255,250,240,.22);
+  --piloto-borda-forte:rgba(255,250,240,.52);
+  --piloto-trilha:rgba(255,250,240,.18);
 }
 .area-aluno[data-tema="escuro"] .passo{background:var(--sem-superficie-2);color:var(--sem-texto)}
 .area-aluno[data-tema="escuro"] .passo.feito{background:rgba(232,220,200,.14);border-color:var(--ok);color:var(--ok)}
