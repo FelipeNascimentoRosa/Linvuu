@@ -67,3 +67,4 @@
 }
 
 .gg:has(.dg) :is(.gg-sobre, .gg-quem) { text-transform: none; letter-spacing: normal; font-size: 15px; }
+.dg .dg-opcoes button:disabled { background: #c5d8d4; border-bottom-color: transparent; color: #375354; cursor: progress; }

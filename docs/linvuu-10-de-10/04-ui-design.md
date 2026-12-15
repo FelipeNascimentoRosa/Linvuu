@@ -62,3 +62,5 @@ Validação local em Chrome: 320, 360, 375, 390, 412, 768, 1024 e 1440 px nos do
 
 ### 5.4 — prática antes da teoria
 Piloto em dois guias públicos (in/on/at e possessivos em português brasileiro). Três escolhas contextualizadas, correção explicada e repetição oral voluntária. Preservar a leitura, a acessibilidade, os conteúdos pagos e as URLs. Avaliar em celular e desktop nos dois idiomas.
+
+O teste em produção detectou toque perdido no HTML estático antes da montagem do React. Manter o espaço das alternativas e sinalizar o estado desabilitado até a montagem. O teste deve clicar sem espera fixa.
