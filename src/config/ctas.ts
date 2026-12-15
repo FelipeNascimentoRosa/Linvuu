@@ -43,6 +43,9 @@ export const CTAS = [
   'fim_aula_livro',
   'avaliacao_entrar',
   'avaliacao_enviar',
+  'abertura_ouvir',
+  'abertura_acerto',
+  'abertura_transferencia',
 ] as const;
 export type Cta = (typeof CTAS)[number];
 export const ctaValido = (v: unknown): v is Cta => typeof v === 'string' && (CTAS as readonly string[]).includes(v);

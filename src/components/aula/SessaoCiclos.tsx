@@ -14,6 +14,7 @@ import { chaveSessao, lerSessao, salvarSessao } from '../../lib/progresso';
 import { EVENTO_VELOCIDADE_AUDIO, definirVelocidadeAudio, falar, lerVelocidadeAudio, parar, temMp3Publico, temVoz, type VelocidadeAudio } from '../../lib/audio';
 import { carregarAula } from '../../lib/content';
 import { useAuth } from '../../lib/AuthContext';
+import { analytics } from '../../lib/analytics';
 import { textos } from '../../lib/textos';
 import { montarRoteiro, objetivoCurto, type Etapa } from '../../lib/aula/roteiro';
 import { pilotoAbertura, type PilotoAbertura } from '../../lib/aula/piloto541';
@@ -88,6 +89,7 @@ function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: Pilo
   const [escolha, setEscolha] = useState(() => (jaAcertou ? piloto.resposta : ''));
   const [som, setSom] = useState<'parado' | 'carregando' | 'tocando' | 'erro'>('parado');
   const ctrl = useRef<AbortController | null>(null);
+  const mediu = useRef<{ som?: boolean; acerto?: boolean; transf?: boolean }>({});
   useEffect(() => () => ctrl.current?.abort(), []);
   const certo = escolha === piloto.resposta;
   const [inicio, fim] = piloto.frase.split('_');
@@ -96,6 +98,7 @@ function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: Pilo
     const ac = new AbortController();
     ctrl.current = ac;
     setSom('carregando');
+    if (!mediu.current.som) { mediu.current.som = true; void analytics.capture('audio_played', { study_language: idioma }); void analytics.capture('cta_clicked', { cta: 'abertura_ouvir', study_language: idioma, lesson: 1 }); }
     const r = await falar(piloto.audioPrincipal, idioma, () => { if (!ac.signal.aborted) setSom('tocando'); }, ac.signal).catch(() => 'erro');
     if (!ac.signal.aborted) setSom(r === 'erro' ? 'erro' : 'parado');
   };
@@ -127,7 +130,7 @@ function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: Pilo
               lang={html(idioma)}
               className={css.pilotoOpcao}
               aria-pressed={escolha === o}
-              onClick={() => { setEscolha(o); if (o === piloto.resposta) aoAcertar(); }}
+              onClick={() => { setEscolha(o); if (o === piloto.resposta) { if (!mediu.current.acerto) { mediu.current.acerto = true; void analytics.capture('cta_clicked', { cta: 'abertura_acerto', study_language: idioma, lesson: 1 }); } aoAcertar(); } }}
             >
               {o}
             </button>
@@ -144,7 +147,7 @@ function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: Pilo
       {certo && (
         <>
           <p className={css.pilotoVarie}>{piloto.varie}</p>
-          <details>
+          <details onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open && !mediu.current.transf) { mediu.current.transf = true; void analytics.capture('cta_clicked', { cta: 'abertura_transferencia', study_language: idioma, lesson: 1 }); } }}>
             <summary className={`link ${css.mais}`}>{C.conferirNova}</summary>
             <div className={css.pilotoSolucao}>
               <strong lang={html(idioma)}>{piloto.modelo.split(' ').map((w, i, arr) => {
