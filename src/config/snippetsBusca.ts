@@ -72,4 +72,8 @@ export const snippetsBusca: Partial<Record<string, { titulo: string; descricao: 
     titulo: 'Gramática inglesa em português: regras e exemplos',
     descricao: 'Escolha um tema de inglês, consulte tabelas e exemplos e veja os erros mais comuns de brasileiros. Encontre a aula para praticar cada regra.',
   },
+  'pt-BR/gramatica/de/der-die-das': {
+    titulo: 'Der, die ou das? Como escolher o artigo em alemão',
+    descricao: 'Veja quais terminações ajudam a prever o gênero de um substantivo alemão, confira as exceções e compare exemplos com der, die e das.',
+  },
 };
