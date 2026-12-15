@@ -2,13 +2,13 @@
 // Ordem da credencial:
 //   1. FIREBASE_SERVICE_ACCOUNT_JSON: o JSON da conta de serviço inteiro, numa variável de ambiente.
 //   2. GOOGLE_APPLICATION_CREDENTIALS: caminho de um arquivo JSON (Secret File na Vercel: /etc/secrets/...).
-// Sem nenhuma das duas, falha na hora com mensagem clara. Não tenta a credencial padrão do Google (ADC): na Vercel ela não
-// existe, a busca demora e o erro dela escapava do try/catch e derrubava o servidor inteiro.
-// A chave nunca é impressa nem enviada ao navegador.
+// Sem nenhuma das duas, falha na hora com mensagem clara.
 import fs from 'node:fs';
 import { cert, getApps, initializeApp, type App } from 'firebase-admin/app';
+import { initializeFirestore } from 'firebase-admin/firestore';
+import { ehCloudflareWorker } from './cf-fs';
 
-const projeto = process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID;
+const projetoAtual = () => process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID;
 
 function credencial() {
   const json = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
@@ -25,7 +25,11 @@ let app: App | null = null;
 /** Devolve o app do Firebase Admin, criando-o na primeira chamada. Lança erro se a credencial não existir. */
 export function firebaseAdmin(): App {
   if (app) return app;
-  app = getApps()[0] ?? initializeApp({ credential: credencial(), projectId: projeto });
+  const jaExiste = getApps()[0];
+  app = jaExiste ?? initializeApp({ credential: credencial(), projectId: projetoAtual() });
+  if (!jaExiste && ehCloudflareWorker()) {
+    initializeFirestore(app, { preferRest: true });
+  }
   return app;
 }
-export const projetoFirebase = projeto;
+export const projetoFirebase = projetoAtual();
