@@ -66,3 +66,27 @@
   .etapa{padding:var(--s-4)}
   .proximos a{width:100%}
 }
+
+/* Piloto 5.4.1: abertura interativa com situação real, som e transferência */
+.piloto{display:grid;gap:14px;padding:var(--s-4);border-radius:var(--site-r-control);background:var(--site-cartao);border:1.5px solid var(--verde-floresta)}
+.pilotoTopo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pilotoSit{margin:0;font-size:15px;font-weight:600;color:var(--fg-2)}
+.pilotoObj{margin:4px 0 0;font-family:var(--font-display);font-size:clamp(20px,2.5vw,24px);line-height:1.25;color:var(--verde-floresta)}
+.pilotoEstrela{width:52px;height:46px;flex-shrink:0;transition:transform .25s ease}
+.pilotoEstrelaFeliz{transform:scale(1.1) rotate(-4deg)}
+@media (prefers-reduced-motion:reduce){.pilotoEstrela{transition:none}.pilotoEstrelaFeliz{transform:none}}
+.pilotoFrase{margin:0;padding:12px 16px;border-radius:var(--site-r-control);background:var(--home-marfim-forte);font-family:var(--font-display-cirilico);font-size:22px;line-height:1.35;color:var(--verde-floresta)}
+.pilotoFrase strong{text-decoration:underline;text-underline-offset:4px}
+.pilotoSomLinha{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.pilotoSomBtn{min-height:44px;padding:8px 16px;display:inline-flex;align-items:center;gap:8px;border-radius:var(--r-pill);border:1.5px solid var(--verde-floresta);background:var(--site-cartao);color:var(--verde-floresta);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.pilotoSomBtn[aria-pressed="true"]{background:var(--verde-floresta);color:var(--papel-claro)}
+.pilotoOpcoes{display:flex;flex-wrap:wrap;gap:10px}
+.pilotoOpcao{min-height:44px;min-width:44px;padding:8px 18px;border-radius:var(--r-pill);border:1.5px solid var(--linha-forte);background:var(--site-cartao);color:var(--fg-1);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.pilotoOpcao:hover{border-color:var(--verde-floresta)}
+.pilotoOpcao[aria-pressed="true"]{border-color:var(--tijolo);background:var(--tijolo-claro);color:var(--tijolo)}
+@media (prefers-reduced-motion:reduce){.pilotoOpcao{transition:none}}
+.pilotoRetorno{margin:0;padding:12px 14px;border-radius:var(--site-r-control);font-size:16px;line-height:1.5}
+.pilotoErro{background:var(--tijolo-claro);color:var(--tijolo);border-left:3px solid var(--tijolo)}
+.pilotoOk{background:var(--ok-bg);color:var(--ok);border-left:3px solid var(--ok)}
+.pilotoVarie{margin:0;font-size:17px;line-height:1.55;color:var(--fg-1)}
+.pilotoSolucao{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-size:18px;color:var(--verde-floresta)}
