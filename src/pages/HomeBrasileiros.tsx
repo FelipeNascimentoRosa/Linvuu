@@ -20,13 +20,13 @@ import { ComparadorFraseViva } from '../components/ComparadorFraseViva';
 import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
 
 const TODOS = [
-  { id: 'en', nome: 'Inglês', oi: 'Hello', frase: 'Hello. A coffee, please.', lang: 'en' },
-  { id: 'es', nome: 'Espanhol', oi: 'Hola', frase: 'Hola. Un café, por favor.', lang: 'es' },
-  { id: 'fr', nome: 'Francês', oi: 'Bonjour', frase: 'Bonjour. Un café, s’il vous plaît.', lang: 'fr' },
-  { id: 'it', nome: 'Italiano', oi: 'Ciao', frase: 'Buongiorno. Un caffè, per favore.', lang: 'it' },
-  { id: 'de', nome: 'Alemão', oi: 'Hallo', frase: 'Guten Tag. Einen Kaffee, bitte.', lang: 'de' },
-  { id: 'br', nome: 'Português do Brasil', oi: 'Olá', frase: AMOSTRA_BR, lang: 'pt-BR' },
-  { id: 'ru', nome: 'Russo', oi: 'Привет', frase: 'Здравствуйте. Мне кофе, пожалуйста.', lang: 'ru' },
+  { id: 'en', nome: 'Inglês', oi: 'Hello', frase: 'Hello. A coffee, please.', lang: 'en', troca: 'Troque «coffee» por «tea» — a estrutura permanece.' },
+  { id: 'es', nome: 'Espanhol', oi: 'Hola', frase: 'Hola. Un café, por favor.', lang: 'es', troca: 'Troque «café» por «té» — a estrutura permanece.' },
+  { id: 'fr', nome: 'Francês', oi: 'Bonjour', frase: 'Bonjour. Un café, s’il vous plaît.', lang: 'fr', troca: 'Troque «café» por «thé» — a estrutura permanece.' },
+  { id: 'it', nome: 'Italiano', oi: 'Ciao', frase: 'Buongiorno. Un caffè, per favore.', lang: 'it', troca: 'Troque «caffè» por «tè» — a estrutura permanece.' },
+  { id: 'de', nome: 'Alemão', oi: 'Hallo', frase: 'Guten Tag. Einen Kaffee, bitte.', lang: 'de', troca: 'Troque «Kaffee» por «Tee» — a estrutura permanece.' },
+  { id: 'br', nome: 'Português do Brasil', oi: 'Olá', frase: AMOSTRA_BR, lang: 'pt-BR', troca: '' },
+  { id: 'ru', nome: 'Russo', oi: 'Привет', frase: 'Здравствуйте. Мне кофе, пожалуйста.', lang: 'ru', troca: 'Troque «кофе» por «чай» — a estrutura permanece.' },
 ];
 // Cada público vê os cursos que não são a sua própria língua (em /en some o inglês; em / some o português para estrangeiros).
 const idiomasDoSite = TODOS.filter((i) => i.id !== LOCALE.cursoOculto);
@@ -72,6 +72,7 @@ export default function HomeBrasileiros() {
           <div className="br-frase-painel" id="br-frase" role="tabpanel" aria-labelledby={`br-aba-${idioma.id}`}>
             <p className="br-frase" lang={idioma.lang} key={idioma.id}>{idioma.frase}</p>
             <p className="br-nota">{idioma.id === 'br' ? 'Hi, good morning. A coffee, please.' : h('Olá. Um café, por favor.')}</p>
+            {!ehCom && idioma.troca && <p className="br-troca-dica"><strong>Você sabe a frase. E quando muda uma palavra?</strong> {idioma.troca}</p>}
             <div className="br-som">
               <button className="br-ouvir" type="button" onClick={ouvir} disabled={tocando} aria-label={tocando ? undefined : `${h("Ouça aqui e repita em")} ${h(idioma.nome)}`}><span aria-hidden="true">▶</span> {tocando ? h("Ouvindo…") : h("Ouça aqui e repita")}</button>
               <HomeCourseLink to={`/curso/${idioma.id}`} className="br-text-link">{ehCom ? 'View course' : 'Ver o curso'}</HomeCourseLink>
