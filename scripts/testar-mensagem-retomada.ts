@@ -13,4 +13,7 @@ assert.equal(textoRetomada(1, 40).contagem, '1 de 40 sessão marcada');
 assert.equal(textoRetomada(7, 40).contagem, '7 de 40 sessões marcadas');
 assert.equal(textoRetomada(99, 40).contagem, '40 de 40 sessões marcadas', 'contagem nunca passa do total');
 assert.equal(textoRetomada(-3, 40).contagem, 'Nenhuma sessão marcada ainda');
-console.log('ok: mensagem de retomada sem promessa de domínio');
+const retornoMes = textoRetomada(3, 40, 30);
+assert.ok(!proibidas.test(retornoMes.frase + retornoMes.contagem));
+assert.match(retornoMes.frase, /mais de um mês/i);
+console.log('ok: mensagem de retomada sem promessa de domínio (+ retorno 30 dias)');

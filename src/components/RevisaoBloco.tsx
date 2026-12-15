@@ -29,6 +29,7 @@ export function RevisaoBloco({ idioma, itens, inicial, modo, espacado, revisaoEm
   const [feito, setFeito] = useState<{ nota: Nota; rotulo: string } | null>(null);
   const [aviso, setAviso] = useState('');
   const [mostrada, setMostrada] = useState('');
+  const [semPista, setSemPista] = useState(false);
   const regiao = useRef<HTMLElement>(null), titulo = useRef<HTMLHeadingElement>(null), pergunta = useRef<HTMLParagraphElement>(null), concluido = useRef(false), seguirBtn = useRef<HTMLButtonElement>(null);
   const agora = useMemo(() => Date.now(), []);
   const atual = v.fila[v.indice], ex = itens[atual];
@@ -54,10 +55,12 @@ export function RevisaoBloco({ idioma, itens, inicial, modo, espacado, revisaoEm
   const modeloVisivel = mostrada === chaveItem;
   const avaliarFala = (ok: boolean) => {
     if (v.resultado !== null) return;
+    const livre = ok && !modeloVisivel;
+    setSemPista(livre);
     editar({ resultado: ok ? 'ok' : 'erro', respostas: { ...v.respostas, [atual]: ok } });
-    setAviso(ok ? R.correta : `${R.incorreta}. ${R.voltaDepois}`);
+    setAviso(ok ? (livre ? `${R.correta}. ${R.semPista}` : R.correta) : `${R.incorreta}. ${R.voltaDepois}`);
   };
-  const seguir = () => { parar(); setAviso(''); mudar(avancarRevisao(v)); };
+  const seguir = () => { parar(); setAviso(''); setSemPista(false); mudar(avancarRevisao(v)); };
   const escolher = (nota: Nota) => {
     if (!previsoes || !liberadas.includes(nota) || feito) return;
     const ok = aoNota(nota, v, agora);
@@ -105,7 +108,7 @@ export function RevisaoBloco({ idioma, itens, inicial, modo, espacado, revisaoEm
             <div className="ex-fala">
               {v.resultado === null && !modeloVisivel && <button type="button" className="btn btn-ghost" aria-expanded={false} aria-controls="revisao-modelo" onClick={() => setMostrada(chaveItem)}>{R.mostrarModelo}</button>}
               <div id="revisao-modelo" role="status" aria-live="polite">{(modeloVisivel || v.resultado !== null) && <p className="ex-feedback livre"><span>{R.modelo}</span> <strong lang={ex.id.startsWith('vocab-') ? undefined : lingua}>{ex.respostaEsperada}</strong>{ex.explicacao && <small> {ex.explicacao}</small>}</p>}</div>
-              {modeloVisivel && v.resultado === null && (
+              {v.resultado === null && (
                 <div className="ex-autoavaliar" role="group" aria-label={R.comoFoi}>
                   <button type="button" className="btn btn-primary" onClick={() => avaliarFala(true)}>{R.acertei}</button>
                   <button type="button" className="btn btn-ghost" onClick={() => avaliarFala(false)}>{R.precisoRevisar}</button>
