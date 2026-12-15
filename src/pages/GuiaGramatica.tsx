@@ -1,3 +1,4 @@
+import DesafioGuia from '../components/DesafioGuia';
 import { CABECALHO_EM_BRANCO, nomeDaTabela, nomesUnicos } from '../lib/tabelaAcessivel';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
@@ -135,6 +136,7 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
           <p className="gg-sobre">{T.capitulo(g.num, g.nomeIdioma)}</p>
           <h1 className="pagina-h1">{g.h1}</h1>
           <p className="gg-meta"><span className="gg-nivel">{T.nivel} {g.nivel}</span><span>{T.autoria}</span></p>
+          <DesafioGuia key={g.slug} idioma={g.idioma} slug={g.slug} />
           <p className="lead gg-lead">{g.meta || g.descricao}</p>
         </header>
 
