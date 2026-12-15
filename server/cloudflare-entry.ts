@@ -1,5 +1,6 @@
 ﻿import { env } from 'cloudflare:workers';
 import { httpServerHandler } from 'cloudflare:node';
+// @ts-ignore gerado em build por scripts/preparar-cf.mjs
 import hotBundle from './cf-hot-content.json';
 import { configurarCloudflare, type CfAssetsBinding, type CfR2BucketBinding } from './cf-fs';
 import { criarApp } from './app';
