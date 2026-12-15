@@ -122,7 +122,7 @@ function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: Pilo
         {inicio}<strong>{certo ? piloto.resposta : '…'}</strong>{fim}
       </p>
       <div className={css.pilotoSomLinha}>
-        <button type="button" className={css.pilotoSomBtn} aria-pressed={som === 'tocando'} onClick={ouvir}>
+        <button type="button" className={css.pilotoSomBtn} aria-pressed={som === 'tocando'} data-erro={som === 'erro' ? 'true' : undefined} onClick={ouvir}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
           {som === 'tocando' ? C.pararAudio : C.ouvirPedido}
         </button>
@@ -157,7 +157,10 @@ function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: Pilo
           <details>
             <summary className={`link ${css.mais}`}>{C.conferirNova}</summary>
             <div className={css.pilotoSolucao}>
-              <strong lang={html(idioma)}>{piloto.modelo}</strong>
+              <strong lang={html(idioma)}>{piloto.modelo.split(' ').map((w, i, arr) => {
+                const mudou = !piloto.fraseCompleta.toLowerCase().includes(w.replace(/[.,!?]/g, '').toLowerCase());
+                return <Fragment key={i}>{mudou ? <mark className={css.pilotoTroca}>{w}</mark> : w}{i < arr.length - 1 ? ' ' : ''}</Fragment>;
+              })}</strong>
               {piloto.audioModelo && <Audio texto={piloto.audioModelo} idioma={idioma} />}
             </div>
           </details>

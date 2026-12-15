@@ -36,8 +36,11 @@
 .revelar:hover{border-color:var(--verde-floresta)}
 .nota{display:flex;flex-wrap:wrap;gap:10px}
 .nota button{min-height:44px;min-width:44px;padding:8px 18px;border-radius:var(--r-pill);border:1.5px solid var(--linha-forte);background:var(--site-cartao);color:var(--fg-1);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
-.nota button[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.nota button:focus-visible,.revelar:focus-visible,.pilotoSomBtn:focus-visible,.pilotoOpcao:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.nota button[aria-pressed="true"]{border-width:2px;border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.nota button[aria-pressed="true"]::before{content:"✓ "}
 .nota button[data-rever][aria-pressed="true"]{border-color:var(--tijolo);background:var(--tijolo-claro);color:var(--tijolo)}
+.nota button[data-rever][aria-pressed="true"]::before{content:"↺ "}
 
 .dica{margin:0;font-size:15px;color:var(--fg-2)}
 .feito{margin:0;padding:12px 16px;border-radius:var(--site-r-control);background:var(--ok-bg);color:var(--ok);font-weight:600}
@@ -75,18 +78,22 @@
 .pilotoEstrela{width:52px;height:46px;flex-shrink:0;transition:transform .25s ease}
 .pilotoEstrelaFeliz{transform:scale(1.1) rotate(-4deg)}
 @media (prefers-reduced-motion:reduce){.pilotoEstrela{transition:none}.pilotoEstrelaFeliz{transform:none}}
-.pilotoFrase{margin:0;padding:12px 16px;border-radius:var(--site-r-control);background:var(--home-marfim-forte);font-family:var(--font-display-cirilico);font-size:22px;line-height:1.35;color:var(--verde-floresta)}
+.pilotoFrase{margin:0;padding:12px 16px;border-radius:var(--site-r-control);background:var(--home-marfim-forte);font-family:var(--font-display-cirilico);font-size:22px;line-height:1.35;color:var(--verde-floresta);overflow-wrap:anywhere}
 .pilotoFrase strong{text-decoration:underline;text-underline-offset:4px}
 .pilotoSomLinha{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .pilotoSomBtn{min-height:44px;padding:8px 16px;display:inline-flex;align-items:center;gap:8px;border-radius:var(--r-pill);border:1.5px solid var(--verde-floresta);background:var(--site-cartao);color:var(--verde-floresta);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .pilotoSomBtn[aria-pressed="true"]{background:var(--verde-floresta);color:var(--papel-claro)}
+.pilotoSomBtn[aria-busy="true"]{opacity:.75;cursor:wait}
+.pilotoSomBtn[data-erro="true"]{border-color:var(--tijolo);color:var(--tijolo)}
 .pilotoOpcoes{display:flex;flex-wrap:wrap;gap:10px}
-.pilotoOpcao{min-height:44px;min-width:44px;padding:8px 18px;border-radius:var(--r-pill);border:1.5px solid var(--linha-forte);background:var(--site-cartao);color:var(--fg-1);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.pilotoOpcao{min-height:44px;min-width:44px;padding:8px 18px;border-radius:var(--r-pill);border:1.5px solid var(--linha-forte);background:var(--site-cartao);color:var(--fg-1);font:inherit;font-size:16px;font-weight:600;cursor:pointer;overflow-wrap:anywhere;transition:border-color .15s ease,background-color .15s ease}
 .pilotoOpcao:hover{border-color:var(--verde-floresta)}
-.pilotoOpcao[aria-pressed="true"]{border-color:var(--tijolo);background:var(--tijolo-claro);color:var(--tijolo)}
+.pilotoOpcao[aria-pressed="true"]{border-width:2px;border-color:var(--tijolo);background:var(--tijolo-claro);color:var(--tijolo)}
+.pilotoOpcao[aria-pressed="true"]::before{content:"✕ "}
 @media (prefers-reduced-motion:reduce){.pilotoOpcao{transition:none}}
 .pilotoRetorno{margin:0;padding:12px 14px;border-radius:var(--site-r-control);font-size:16px;line-height:1.5}
 .pilotoErro{background:var(--tijolo-claro);color:var(--tijolo);border-left:3px solid var(--tijolo)}
 .pilotoOk{background:var(--ok-bg);color:var(--ok);border-left:3px solid var(--ok)}
 .pilotoVarie{margin:0;font-size:17px;line-height:1.55;color:var(--fg-1)}
 .pilotoSolucao{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-size:18px;color:var(--verde-floresta)}
+.pilotoTroca{padding:1px 6px;border-radius:var(--site-r-control);background:var(--ok-bg);color:var(--ok);font-weight:700}
