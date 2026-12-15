@@ -739,7 +739,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
       {etapa.tipo !== 'respiro' && (
         <div className="sessao-nav">
           <button type="button" className="btn btn-ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>{C.voltar}</button>
-          {!ultima && <button type="button" className="btn btn-primary" disabled={bloqueada} onClick={() => setIdx(idx + 1)}>{fase2 && etapa.tipo === 'abertura' && roteiro[idx + 1]?.tipo === 'bloco' ? C.irParaCena : etapa.tipo === 'abertura' && roteiro[idx + 1]?.tipo === 'escuta' ? C.comecar : C.continuar}</button>}
+          {!ultima && <button type="button" className="btn btn-primary" disabled={bloqueada} onClick={() => setIdx(idx + 1)}>{etapa.tipo === 'abertura' && roteiro[idx + 1]?.tipo === 'escuta' ? C.comecar : C.continuar}</button>}
         </div>
       )}
     </div>
