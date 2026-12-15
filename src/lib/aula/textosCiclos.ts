@@ -16,6 +16,8 @@ type Chaves = {
   proxRev: string; revData: (d: string) => string; revPendente: (n: number, d: string) => string; revFalha: string; revSemArmazem: string; irRevisao: string;
   proxSessao: (n: number) => string; aula2: string; livro: (nome: string) => string; livroSub: string; tarefa: string; semConta: string;
   progressoLabel: string;
+  ouvirPedido: string; pararAudio: string; acertou: string; tenteDeNovo: string;
+  conferirNova: string; fraseConstruida: string; semSomDica: string;
 };
 
 const PT: Chaves = {
@@ -33,6 +35,8 @@ const PT: Chaves = {
   proxRev: 'Próxima revisão', revData: (d) => `Volta em ${d}.`, revPendente: (n, d) => `${n} ${n === 1 ? 'item para rever' : 'itens para rever'} na Revisão, hoje. Depois de corrigir, a primeira volta é em ${d}.`, revFalha: 'Não foi possível agendar a revisão neste aparelho. A sessão está salva.', revSemArmazem: 'Faça login para sincronizar a revisão entre aparelhos.', irRevisao: 'Abrir a Revisão',
   proxSessao: (n) => `Ir para a sessão ${n}`, aula2: 'Ir para a Aula 2 (grátis)', livro: (nome) => `Ler os 2 capítulos grátis do livro de ${nome}`, livroSub: 'A mesma matéria, em livro, com áudio.', tarefa: 'Para fazer fora daqui', semConta: 'Seu progresso fica salvo neste aparelho.',
   progressoLabel: 'Progresso da sessão',
+  ouvirPedido: 'Ouvir o pedido', pararAudio: 'Parar', acertou: 'Acertou!', tenteDeNovo: 'Quase lá.',
+  conferirNova: 'Conferir a nova frase', fraseConstruida: 'Frase que você construiu', semSomDica: 'Em silêncio? Escolha direto abaixo.',
 };
 
 const EN: Chaves = {
@@ -50,6 +54,8 @@ const EN: Chaves = {
   proxRev: 'Next review', revData: (d) => `Comes back on ${d}.`, revPendente: (n, d) => `${n} ${n === 1 ? 'item' : 'items'} to review in Review, today. Once corrected, the first return is on ${d}.`, revFalha: 'Could not schedule the review on this device. Your session is saved.', revSemArmazem: 'Sign in to sync your review across devices.', irRevisao: 'Open Review',
   proxSessao: (n) => `Go to session ${n}`, aula2: 'Go to Lesson 2 (free)', livro: (nome) => `Read the 2 free chapters of the ${nome} book`, livroSub: 'The same material, in book form, with audio.', tarefa: 'To do away from the screen', semConta: 'Your progress is saved on this device.',
   progressoLabel: 'Session progress',
+  ouvirPedido: 'Listen to the phrase', pararAudio: 'Stop', acertou: 'You got it!', tenteDeNovo: 'Try again.',
+  conferirNova: 'Check your new sentence', fraseConstruida: 'Sentence you built', semSomDica: 'Studying silently? Pick directly below.',
 };
 
 export const textosCiclos = (): Chaves => (LOCALE.codigo === 'en' ? EN : PT);

@@ -11,11 +11,12 @@ import type { Exercicio, Palavra, SessaoAula } from '../../lib/aulas';
 import { LOCALE } from '../../i18n';
 import { CAPITULOS_GRATIS, caminhoLivro, livroDoSite } from '../../lib/livros';
 import { chaveSessao, lerSessao, salvarSessao } from '../../lib/progresso';
-import { EVENTO_VELOCIDADE_AUDIO, definirVelocidadeAudio, lerVelocidadeAudio, parar, temMp3Publico, temVoz, type VelocidadeAudio } from '../../lib/audio';
+import { EVENTO_VELOCIDADE_AUDIO, definirVelocidadeAudio, falar, lerVelocidadeAudio, parar, temMp3Publico, temVoz, type VelocidadeAudio } from '../../lib/audio';
 import { carregarAula } from '../../lib/content';
 import { useAuth } from '../../lib/AuthContext';
 import { textos } from '../../lib/textos';
 import { montarRoteiro, objetivoCurto, type Etapa } from '../../lib/aula/roteiro';
+import { pilotoAbertura, type PilotoAbertura } from '../../lib/aula/piloto541';
 import { palavrasComoExercicios } from '../../lib/aula/itensRevisaveis';
 import { SEM_REGISTRO, registrarSessao, type ResultadosSessao, type ResumoRegistro } from '../../lib/aula/registroFinal';
 import { dataLonga, textosCiclos } from '../../lib/aula/textosCiclos';
@@ -32,12 +33,12 @@ export interface PropsSessaoCiclos {
 const html = (idioma: string) => (idioma === 'br' ? 'pt-BR' : idioma);
 
 /** Resultados e posição ficam no aparelho: recarregar a página não apaga o que o aluno já fez. */
-type Salvo = ResultadosSessao & { pos: number };
+type Salvo = ResultadosSessao & { pos: number; aberturaOk?: boolean };
 const chaveLocal = (c: string) => `linvuu:ciclos:v1:${c}`;
 function lerSalvo(c: string): Salvo {
   try {
     const v = JSON.parse(localStorage.getItem(chaveLocal(c)) ?? 'null');
-    if (v && typeof v === 'object') return { pos: Number.isInteger(v.pos) ? v.pos : 0, ex: v.ex && typeof v.ex === 'object' ? v.ex : {}, voc: v.voc && typeof v.voc === 'object' ? v.voc : {} };
+    if (v && typeof v === 'object') return { pos: Number.isInteger(v.pos) ? v.pos : 0, ex: v.ex && typeof v.ex === 'object' ? v.ex : {}, voc: v.voc && typeof v.voc === 'object' ? v.voc : {}, aberturaOk: !!v.aberturaOk };
   } catch { /* sem armazenamento: começa do zero */ }
   return { pos: 0, ex: {}, voc: {} };
 }
@@ -74,6 +75,98 @@ function CartaoEvocacao({ palavra, idioma, nota, aoNota }: { palavra: Palavra; i
         )}
       </div>
     </li>
+  );
+}
+
+
+function EstrelaPiloto({ feliz }: { feliz: boolean }) {
+  return (
+    <svg aria-hidden="true" className={`${css.pilotoEstrela} ${feliz ? css.pilotoEstrelaFeliz : ''}`} viewBox="0 0 100 90" fill="none">
+      <path d="M5 32l24 6M3 51l19-2M14 68l13-8" stroke="#72efc2" strokeWidth="4" strokeLinecap="round" />
+      <g transform="rotate(12 56 45)">
+        <path d="M52 9Q57 0 63 10L73 28L92 32Q101 34 94 42L80 56L82 76Q83 84 74 80L56 71L36 80Q27 84 29 74L32 55L19 41Q12 33 22 31L42 28Z" fill="#ffcd54" stroke="#fff2ac" strokeWidth="3" />
+        <path d={feliz ? 'M40 44q4-9 8 0M64 44q4-9 8 0' : 'M44 39v6M68 39v6'} stroke="#123637" strokeWidth="5" strokeLinecap="round" />
+        <path d="M50 51q6 9 13 0" stroke="#123637" strokeWidth="3" strokeLinecap="round" />
+        <path d="M36 50h5M72 50h5" stroke="#eb7945" strokeWidth="4" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
+function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: PilotoAbertura; idioma: string; jaAcertou: boolean; aoAcertar: () => void }) {
+  const C = textosCiclos();
+  const [escolha, setEscolha] = useState(() => (jaAcertou ? piloto.resposta : ''));
+  const [som, setSom] = useState<'parado' | 'tocando' | 'erro'>('parado');
+  const ctrl = useRef<AbortController | null>(null);
+  useEffect(() => () => ctrl.current?.abort(), []);
+  const certo = escolha === piloto.resposta;
+  const [inicio, fim] = piloto.frase.split('_');
+  const ouvir = async () => {
+    if (som === 'tocando') { ctrl.current?.abort(); setSom('parado'); return; }
+    const ac = new AbortController();
+    ctrl.current = ac;
+    setSom('tocando');
+    const r = await falar(piloto.audioPrincipal, idioma, undefined, ac.signal).catch(() => 'erro');
+    if (!ac.signal.aborted) setSom(r === 'erro' ? 'erro' : 'parado');
+  };
+  return (
+    <div className={css.piloto}>
+      <div className={css.pilotoTopo}>
+        <div>
+          <p className={css.pilotoSit}>{piloto.situacao}</p>
+          <p className={css.pilotoObj}>{piloto.objetivo}</p>
+        </div>
+        <EstrelaPiloto feliz={certo} />
+      </div>
+      <p className={css.pilotoFrase} lang={html(idioma)}>
+        {inicio}<strong>{certo ? piloto.resposta : '…'}</strong>{fim}
+      </p>
+      <div className={css.pilotoSomLinha}>
+        <button type="button" className={css.pilotoSomBtn} aria-pressed={som === 'tocando'} data-erro={som === 'erro' ? 'true' : undefined} onClick={ouvir}>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
+          {som === 'tocando' ? C.pararAudio : C.ouvirPedido}
+        </button>
+        <span className={css.dica}>{C.semSomDica}</span>
+      </div>
+      {!certo && (
+        <div className={css.pilotoOpcoes}>
+          {piloto.opcoes.map((o) => (
+            <button
+              key={o}
+              type="button"
+              lang={html(idioma)}
+              className={css.pilotoOpcao}
+              aria-pressed={escolha === o}
+              onClick={() => { setEscolha(o); if (o === piloto.resposta) aoAcertar(); }}
+            >
+              {o}
+            </button>
+          ))}
+        </div>
+      )}
+      <div role="status" aria-live="polite" aria-atomic="true">
+        {escolha && (
+          <p className={`${css.pilotoRetorno} ${certo ? css.pilotoOk : css.pilotoErro}`}>
+            <strong>{certo ? C.acertou : C.tenteDeNovo}</strong> {certo ? piloto.regra : (piloto.erros[escolha] ?? '')}
+          </p>
+        )}
+      </div>
+      {certo && (
+        <>
+          <p className={css.pilotoVarie}>{piloto.varie}</p>
+          <details>
+            <summary className={`link ${css.mais}`}>{C.conferirNova}</summary>
+            <div className={css.pilotoSolucao}>
+              <strong lang={html(idioma)}>{piloto.modelo.split(' ').map((w, i, arr) => {
+                const mudou = !piloto.fraseCompleta.toLowerCase().includes(w.replace(/[.,!?]/g, '').toLowerCase());
+                return <Fragment key={i}>{mudou ? <mark className={css.pilotoTroca}>{w}</mark> : w}{i < arr.length - 1 ? ' ' : ''}</Fragment>;
+              })}</strong>
+              {piloto.audioModelo && <Audio texto={piloto.audioModelo} idioma={idioma} />}
+            </div>
+          </details>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -124,8 +217,8 @@ function FalaDoBloco({ etapa, idioma }: { etapa: Extract<Etapa, { tipo: 'fala' }
   return <Exercicios itens={[ex]} idioma={idioma} autoavaliar />;
 }
 
-function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resultados, completa, aoConcluir, msgFim }: {
-  sessao: SessaoAula; idioma: string; aula: number; dia?: number; proximo?: string; sessoesDaAula?: number; resultados: ResultadosSessao; completa: boolean; aoConcluir: () => void; msgFim: string | null;
+function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resultados, completa, aoConcluir, msgFim, frasePiloto }: {
+  sessao: SessaoAula; idioma: string; aula: number; dia?: number; proximo?: string; sessoesDaAula?: number; resultados: ResultadosSessao; completa: boolean; aoConcluir: () => void; msgFim: string | null; frasePiloto?: string;
 }) {
   const C = textosCiclos();
   const [resumo, setResumo] = useState<ResumoRegistro | null>(null);
@@ -144,6 +237,7 @@ function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resulta
   const r = resumo ?? SEM_REGISTRO;
   return (
     <div className={css.fecho}>
+      {frasePiloto && <p className={css.revisao}><strong>{C.fraseConstruida}</strong><span lang={html(idioma)}>{frasePiloto}</span></p>}
       <p className={css.dica}>{C.fechoSub}</p>
       {(palavras.length > 0 || regras.length > 0) && (
         <ul className={css.chips} aria-label={C.palavrasRegras}>
@@ -194,6 +288,8 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
   const inicial = useMemo(() => lerSalvo(chave), [chave]);
   const [idx, setIdx] = useState(() => Math.max(0, Math.min(inicial.pos, total - 1)));
   const [resultados, setResultados] = useState<ResultadosSessao>({ ex: inicial.ex, voc: inicial.voc });
+  const [aberturaOk, setAberturaOk] = useState(() => !!inicial.aberturaOk);
+  const piloto = useMemo(() => pilotoAbertura(idioma, dia, explicacao), [idioma, dia, explicacao]);
   const [completa, setCompleta] = useState(() => lerSessao(chave)?.completa ?? false);
   const [msgFim, setMsgFim] = useState<string | null>(null);
   const [voz, setVoz] = useState<boolean | null>(null);
@@ -205,7 +301,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
   const etapa = roteiro[idx];
   const itensBloco: Exercicio[] = useMemo(() => { const b = sessao.blocos.find((x) => x.tipo === 'exercicios'); return b?.tipo === 'exercicios' ? b.itens : []; }, [sessao]);
 
-  useEffect(() => { gravarSalvo(chave, { pos: idx, ...resultados }); }, [chave, idx, resultados]);
+  useEffect(() => { gravarSalvo(chave, { pos: idx, ...resultados, aberturaOk }); }, [chave, idx, resultados, aberturaOk]);
   useEffect(() => { salvarSessao(chave, { bloco: 0, completa }); }, [chave, completa]);
   useEffect(() => { parar(); if (primeira.current) { primeira.current = false; return; } tituloRef.current?.focus(); window.scrollTo?.({ top: 0 }); }, [idx]);
   useEffect(() => { temVoz(idioma).then(setVoz); return () => parar(); }, [idioma]);
@@ -260,8 +356,17 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
         const { curto, resto } = etapa.objetivo ? objetivoCurto(etapa.objetivo) : { curto: C.semObjetivo(sessao.duracaoMin), resto: '' };
         return (
           <>
-            <p className={css.lead}><TextoComIdioma texto={curto} idioma={idioma} /></p>
-            {resto && <details><summary className={`link ${css.mais}`}>{LOCALE.codigo === 'en' ? 'Keep reading' : 'Continuar lendo'}</summary><p className={css.texto}><TextoComIdioma texto={resto} idioma={idioma} /></p></details>}
+            {piloto ? (
+              <AberturaPiloto piloto={piloto} idioma={idioma} jaAcertou={aberturaOk} aoAcertar={() => setAberturaOk(true)} />
+            ) : (
+              <p className={css.lead}><TextoComIdioma texto={curto} idioma={idioma} /></p>
+            )}
+            {(piloto ? etapa.objetivo : resto) && (
+              <details>
+                <summary className={`link ${css.mais}`}>{LOCALE.codigo === 'en' ? 'Keep reading' : 'Continuar lendo'}</summary>
+                <p className={css.texto}><TextoComIdioma texto={piloto ? (etapa.objetivo ?? '') : resto} idioma={idioma} /></p>
+              </details>
+            )}
             <Aquecimento idioma={idioma} />
           </>
         );
@@ -305,7 +410,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
       case 'bloco': return <Conteudo b={etapa.bloco} idioma={idioma} explicacao={explicacao} />;
       case 'fechamento': return (
         <>
-          <Fechamento sessao={sessao} idioma={idioma} aula={aula} dia={dia} proximo={proximo} sessoesDaAula={sessoesDaAula} resultados={resultados} completa={completa} aoConcluir={concluir} msgFim={msgFim} />
+          <Fechamento sessao={sessao} idioma={idioma} aula={aula} dia={dia} proximo={proximo} sessoesDaAula={sessoesDaAula} resultados={resultados} completa={completa} aoConcluir={concluir} msgFim={msgFim} frasePiloto={piloto && aberturaOk ? piloto.fraseCompleta : undefined} />
           {etapa.tarefa && <p className={css.tarefa}><strong>{C.tarefa}:</strong> {etapa.tarefa}</p>}
         </>
       );
