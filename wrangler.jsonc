@@ -1,0 +1,68 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "linvuu",
+  "account_id": "44f32f38da003c4209d6fcaf073720c8",
+  "main": "server/cloudflare-entry.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/*",
+      "!/assets/*",
+      "!/audio/*",
+      "!/brand/*",
+      "!/idiomas/*",
+      "!/livros/*.webp",
+      "!/favicon*"
+    ]
+  },
+  "r2_buckets": [
+    {
+      "binding": "CONTENT_BUCKET",
+      "bucket_name": "linvuu-content"
+    },
+    {
+      "binding": "AUDIO_BUCKET",
+      "bucket_name": "linvuu-audio"
+    }
+  ],
+  "vars": {
+    "NODE_ENV": "production",
+    "APP_URL": "https://linvuu.com.br",
+    "R2_ACCOUNT_ID": "44f32f38da003c4209d6fcaf073720c8",
+    "R2_BUCKET": "linvuu-audio"
+  },
+  "define": {
+    "__dirname": "\"/\"",
+    "__filename": "\"/worker.js\""
+  },
+  "routes": [
+    {
+      "pattern": "linvuu.com.br",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.linvuu.com.br",
+      "custom_domain": true
+    },
+    {
+      "pattern": "linvuu.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.linvuu.com",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": true
+}

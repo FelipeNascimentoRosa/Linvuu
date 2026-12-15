@@ -1,6 +1,7 @@
 // Leitura dos guias de gramática no servidor (fs). NUNCA importar isto no código do navegador: os JSON ficam fora do bundle.
 import fs from 'node:fs';
 import path from 'node:path';
+import { cfMemGet, ehCloudflareWorker } from '../../server/cf-fs.ts';
 import { idFrase, type Baralho, type CartaoFrase, type UnidadeBaralho } from './gramaticaBaralho.ts';
 import { caminhoGuia, inicialMaiuscula, sinal, TEXTOS_GUIA, type Guia, type ItemIndiceGuia, type SecaoGuia, type TabelaGuia } from './gramaticaGuias.ts';
 
@@ -13,7 +14,7 @@ export function indiceDosGuias(raiz: string | undefined): ItemIndiceGuia[] {
   if (!raiz) return [];
   let i = indices.get(raiz);
   if (!i) {
-    try { i = JSON.parse(fs.readFileSync(path.join(pasta(raiz), 'indice.json'), 'utf8')) as ItemIndiceGuia[]; } catch { i = []; }
+    try { const raw = ehCloudflareWorker() ? cfMemGet('content/gramatica-paginas/indice.json') : fs.readFileSync(path.join(pasta(raiz), 'indice.json'), 'utf8'); i = raw ? JSON.parse(raw) as ItemIndiceGuia[] : []; } catch { i = []; }
     indices.set(raiz, i);
   }
   return i;
@@ -26,7 +27,7 @@ export function guiaPor(raiz: string | undefined, idioma: string, slug: string):
   if (!indiceDosGuias(raiz).some((x) => x.idioma === idioma && x.slug === slug)) return null;
   const k = `${raiz}|${idioma}/${slug}`;
   if (!guias.has(k)) {
-    try { guias.set(k, JSON.parse(fs.readFileSync(path.join(pasta(raiz), idioma, `${slug}.json`), 'utf8')) as Guia); } catch { guias.set(k, null); }
+    try { const raw = ehCloudflareWorker() ? cfMemGet(`content/gramatica-paginas/${idioma}/${slug}.json`) : fs.readFileSync(path.join(pasta(raiz), idioma, `${slug}.json`), 'utf8'); guias.set(k, raw ? JSON.parse(raw) as Guia : null); } catch { guias.set(k, null); }
   }
   return guias.get(k) ?? null;
 }

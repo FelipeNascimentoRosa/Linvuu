@@ -12,6 +12,7 @@ import { COMECAR } from './comecar.ts';
 import { HOME_BR, HOME_EN, vitrineDo, type Vitrine } from '../config/oferta-publica.ts';
 import fs from 'node:fs';
 import path from 'node:path';
+import { cfMemExists, cfMemGet, cfMemReaddir, ehCloudflareWorker } from '../../server/cf-fs.ts';
 import { SESSOES_GRATIS, PRECO_MENSAL, PRECO_ANUAL, PRECO_ANUAL_MES, PRECO_ANUAL_PIX, PRECO_ANUAL_PIX_MES, PRECO_PLUS, CENTAVOS, CENTAVOS_USD, PRECOS, precoSchema } from '../config/planos.ts';
 import { LOCALES, Locale, caminhoEm, localeDoCaminho, localePadrao, semPrefixo, siteDoIdioma, urlAbsolutaEm } from '../i18n/locales.ts';
 import { emailOficial } from '../config/site.ts';
@@ -37,7 +38,7 @@ import { ALFABETOS, MATERIAIS_EN, CAMINHO_HUB as CAMINHO_MATERIAIS, DESCRICAO_HU
 // Vai como dateModified nos capítulos e gramáticas: os auditores claude-seo/GEO pediram data de atualização (13/11/2026).
 let LASTMOD: Record<string, string> | null = null;
 const dataDe = (chave: string): string | undefined => {
-  if (!LASTMOD) { try { LASTMOD = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'content', 'lastmod.json'), 'utf8')); } catch { LASTMOD = {}; } }
+  if (!LASTMOD) { try { const raw = ehCloudflareWorker() ? cfMemGet('content/lastmod.json') : fs.readFileSync(path.join(process.cwd(), 'content', 'lastmod.json'), 'utf8'); LASTMOD = raw ? JSON.parse(raw) : {}; } catch { LASTMOD = {}; } }
   return LASTMOD?.[chave];
 };
 
@@ -66,7 +67,9 @@ export function explicacaoCompleta(d: DadosMeta, id: string, explicacao: string)
 /** A gramática existe num idioma quando é o idioma-fonte do curso ou quando há o arquivo traduzido. */
 export function gramaticaExisteEm(d: DadosMeta, id: string, explicacao: string): boolean {
   if ((d.indice[id]?.fonte ?? 'pt') === explicacao) return true;
-  if (!d.raiz || !/^[a-z]{2}$/.test(id) || !fs.existsSync(path.join(d.raiz, 'content', 'gramatica', `${id}.${explicacao}.json`))) return false;
+  if (!d.raiz || !/^[a-z]{2}$/.test(id)) return false;
+  const gramRel = `content/gramatica/${id}.${explicacao}.json`;
+  if (!(ehCloudflareWorker() ? cfMemExists(gramRel) : fs.existsSync(path.join(d.raiz, gramRel)))) return false;
   // Gramática traduzida só vai ao Google com pelo menos METADE das aulas explicadas no idioma (ordem do Felipe,
   // 12/11/2026): abaixo disso a página é majoritariamente em outra língua — fica noindex e fora do sitemap.
   const ind = d.indice[id];
@@ -76,13 +79,14 @@ export function gramaticaExisteEm(d: DadosMeta, id: string, explicacao: string):
 
 export function carregarDadosMeta(raiz: string): DadosMeta | null {
   try {
-    const cursos = JSON.parse(fs.readFileSync(path.join(raiz, 'content', 'cursos.json'), 'utf8')).cursos;
-    const indice = JSON.parse(fs.readFileSync(path.join(raiz, 'content', 'indice.json'), 'utf8')).cursos;
-    // títulos traduzidos (content/indice.en.json) entram no índice de cada curso
+    const cf = ehCloudflareWorker();
+    const ler = (rel: string) => cf ? cfMemGet(rel) : (fs.existsSync(path.join(raiz, rel)) ? fs.readFileSync(path.join(raiz, rel), 'utf8') : null);
+    const cursos = JSON.parse(ler('content/cursos.json')!).cursos;
+    const indice = JSON.parse(ler('content/indice.json')!).cursos;
     for (const l of ['en']) {
-      const f = path.join(raiz, 'content', `indice.${l}.json`);
-      if (!fs.existsSync(f)) continue;
-      for (const [id, t] of Object.entries(JSON.parse(fs.readFileSync(f, 'utf8')) as Record<string, { g: Record<string, string>; aulas?: number[] }>)) if (indice[id]) (indice[id].tr ??= {})[l] = t;
+      const raw = ler(`content/indice.${l}.json`);
+      if (!raw) continue;
+      for (const [id, t] of Object.entries(JSON.parse(raw) as Record<string, { g: Record<string, string>; aulas?: number[] }>)) if (indice[id]) (indice[id].tr ??= {})[l] = t;
     }
     return { raiz, cursos, indice, livros: carregarLivros(raiz) };
   } catch {
@@ -93,16 +97,21 @@ export function carregarDadosMeta(raiz: string): DadosMeta | null {
 /** Sumário e capítulos de amostra de cada livro (content/livros/<idioma>/). */
 function carregarLivros(raiz: string): DadosMeta['livros'] {
   const out: DadosMeta['livros'] = {};
+  const cf = ehCloudflareWorker();
   for (const m of [...LIVROS_META, ...LIVROS_META_EN]) {
-    const dir = path.join(raiz, 'content', 'livros', m.id);
-    if (!fs.existsSync(dir)) continue;
+    const relDir = `content/livros/${m.id}`;
+    const lista = cf ? cfMemReaddir(relDir) : (fs.existsSync(path.join(raiz, relDir)) ? fs.readdirSync(path.join(raiz, relDir)) : null);
+    if (!lista || !lista.length) continue;
     const caps: Record<number, CapituloLivro> = {};
-    for (const f of fs.readdirSync(dir)) {
+    for (const f of lista) {
       const n = f.match(/^cap-(\d+)\.json$/)?.[1];
-      if (n && CAPITULOS_GRATIS.some((c) => c === Number(n))) caps[Number(n)] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      if (n && CAPITULOS_GRATIS.some((c) => c === Number(n))) {
+        const raw = cf ? cfMemGet(`${relDir}/${f}`) : fs.readFileSync(path.join(raiz, relDir, f), 'utf8');
+        if (raw) caps[Number(n)] = JSON.parse(raw);
+      }
     }
-    const fs0 = path.join(dir, 'sumario.json');
-    out[m.id] = { sumario: fs.existsSync(fs0) ? JSON.parse(fs.readFileSync(fs0, 'utf8')) : [], caps };
+    const rawSum = cf ? cfMemGet(`${relDir}/sumario.json`) : (fs.existsSync(path.join(raiz, relDir, 'sumario.json')) ? fs.readFileSync(path.join(raiz, relDir, 'sumario.json'), 'utf8') : null);
+    out[m.id] = { sumario: rawSum ? JSON.parse(rawSum) : [], caps };
   }
   return out;
 }

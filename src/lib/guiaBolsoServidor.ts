@@ -6,6 +6,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { cfMemGet, cfMemReaddir, ehCloudflareWorker } from '../../server/cf-fs.ts';
 import { caminhoBolso, contarFrases, IDIOMAS_BOLSO, TEXTOS_BOLSO, type IdiomaBolso, type ItemIndiceBolso, type RevisaoBolso, type SituacaoBolso } from './guiaBolso.ts';
 
 const pasta = (raiz: string) => path.join(raiz, 'content', 'guia-bolso');
@@ -24,7 +25,7 @@ export function lerSituacoes(raiz: string | undefined, idioma: string): Situacao
     const dir = path.join(pasta(raiz), idioma);
     let lista: SituacaoBolso[] = [];
     try {
-      lista = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as SituacaoBolso);
+      lista = ehCloudflareWorker() ? cfMemReaddir(`content/guia-bolso/${idioma}`).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(cfMemGet(`content/guia-bolso/${idioma}/${f}`)!) as SituacaoBolso) : fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as SituacaoBolso);
     } catch { lista = []; }
     cache.set(k, lista.sort((a, b) => a.ordem - b.ordem));
   }
@@ -35,7 +36,7 @@ export function lerRevisoesBolso(raiz: string | undefined): Record<string, Revis
   if (!raiz) return {};
   if (!revisoesLidas.has(raiz)) {
     let r: Record<string, RevisaoBolso> = {};
-    try { r = (JSON.parse(fs.readFileSync(path.join(pasta(raiz), 'revisoes.json'), 'utf8')) as { revisoes?: Record<string, RevisaoBolso> }).revisoes ?? {}; } catch { r = {}; }
+    try { const raw = ehCloudflareWorker() ? cfMemGet('content/guia-bolso/revisoes.json') : fs.readFileSync(path.join(pasta(raiz), 'revisoes.json'), 'utf8'); r = raw ? (JSON.parse(raw) as { revisoes?: Record<string, RevisaoBolso> }).revisoes ?? {} : {}; } catch { r = {}; }
     revisoesLidas.set(raiz, r);
   }
   return revisoesLidas.get(raiz)!;

@@ -6,6 +6,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { cfMemGet, ehCloudflareWorker } from '../../server/cf-fs.ts';
 import { IDIOMAS_GLOSSARIO, type Glossario, type ItemIndiceGlossario, type RevisaoGlossario } from './glossario.ts';
 
 const pasta = (raiz: string) => path.join(raiz, 'content', 'glossario');
@@ -22,7 +23,7 @@ export function lerGlossario(raiz: string | undefined, idioma: string): Glossari
   const k = `${raiz}|${idioma}`;
   if (!lidos.has(k)) {
     let g: Glossario | null = null;
-    try { g = JSON.parse(fs.readFileSync(path.join(pasta(raiz), `${idioma}.json`), 'utf8')) as Glossario; } catch { g = null; }
+    try { const raw = ehCloudflareWorker() ? cfMemGet(`content/glossario/${idioma}.json`) : fs.readFileSync(path.join(pasta(raiz), `${idioma}.json`), 'utf8'); g = raw ? JSON.parse(raw) as Glossario : null; } catch { g = null; }
     lidos.set(k, g);
   }
   return lidos.get(k) ?? null;
@@ -32,7 +33,7 @@ export function lerRevisoes(raiz: string | undefined): Record<string, RevisaoGlo
   if (!raiz) return {};
   if (!revisoesLidas.has(raiz)) {
     let r: Record<string, RevisaoGlossario> = {};
-    try { r = (JSON.parse(fs.readFileSync(path.join(pasta(raiz), 'revisoes.json'), 'utf8')) as { revisoes?: Record<string, RevisaoGlossario> }).revisoes ?? {}; } catch { r = {}; }
+    try { const raw = ehCloudflareWorker() ? cfMemGet('content/glossario/revisoes.json') : fs.readFileSync(path.join(pasta(raiz), 'revisoes.json'), 'utf8'); r = raw ? (JSON.parse(raw) as { revisoes?: Record<string, RevisaoGlossario> }).revisoes ?? {} : {}; } catch { r = {}; }
     revisoesLidas.set(raiz, r);
   }
   return revisoesLidas.get(raiz)!;

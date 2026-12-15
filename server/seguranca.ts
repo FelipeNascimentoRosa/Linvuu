@@ -1,3 +1,4 @@
+import { ehCloudflareWorker } from './cf-fs';
 // Segurança do servidor Express: cabeçalhos HTTP, Content-Security-Policy, limite de requisições e tratamento de erros.
 // Sem dependência extra: cada peça é pequena e está coberta por scripts/testar-seguranca.mjs.
 import type { Express, NextFunction, Request, Response } from 'express';
@@ -96,7 +97,7 @@ export function ipDoVisitante(req: Request): string {
 
 export function limitar(grupo: string, max: number, janelaMs: number) {
   const mapa = new Map<string, Janela>();
-  setInterval(() => { const t = Date.now(); for (const [k, v] of mapa) if (v.ate < t) mapa.delete(k); }, 60_000).unref();
+  if (!ehCloudflareWorker()) setInterval(() => { const t = Date.now(); for (const [k, v] of mapa) if (v.ate < t) mapa.delete(k); }, 60_000).unref();
   return (req: Request, res: Response, next: NextFunction) => {
     const t = Date.now();
     const chave = `${grupo}:${ipDoVisitante(req)}`;

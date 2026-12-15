@@ -2,6 +2,7 @@
 // o servidor confere o token, acha o cliente no Stripe pelo uid e responde se o acesso está ativo. O resultado fica gravado em
 // `acessos/{uid}` (server/acesso.ts), renovado pelo webhook a cada evento; a regra está em server/acesso-calculo.ts.
 import fs from 'node:fs';
+import { cfR2Exists, cfR2Get, ehCloudflareWorker } from './cf-fs';
 import path from 'node:path';
 import type { Express, Request, Response } from 'express';
 import Stripe from 'stripe';
@@ -92,7 +93,7 @@ export function registrarNotificacoesCobranca(app: Express) {
     invalidar: (clienteId, evento) => processarEvento(clienteId, evento),
   });
 }
-setInterval(() => { const t = Date.now(); for (const [k, v] of acessos) if (v.ate < t) acessos.delete(k); for (const [k, v] of renovou) if (t - v > 60_000) renovou.delete(k); }, 5 * 60_000).unref();
+if (!ehCloudflareWorker()) setInterval(() => { const t = Date.now(); for (const [k, v] of acessos) if (v.ate < t) acessos.delete(k); for (const [k, v] of renovou) if (t - v > 60_000) renovou.delete(k); }, 5 * 60_000).unref();
 /** Acesso com memória curta; `renovar` ignora a memória (tela de assinatura e volta do pagamento). */
 function acesso(u: { uid: string; email?: string }, renovar = false): Promise<Acesso> {
   const t = Date.now();
@@ -170,10 +171,14 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
     const l = linguaDaApi(req);
     if (!l || (l === 'pt' && idioma === 'br')) { res.status(404).json({ error: 'Content unavailable for this audience.' }); return; }
     const nome = `dia-${String(n).padStart(3, '0')}.json`;
-    const traduzido = /^en$/.test(l) ? path.join(process.cwd(), 'content', 'idiomas', idioma, l, nome) : '';
-    if (traduzido && idioma !== 'br' && !fs.existsSync(traduzido)) { res.status(404).json({ error: 'Lesson unavailable in English.' }); return; }
-    const arq = traduzido && fs.existsSync(traduzido) ? traduzido : path.join(process.cwd(), 'content', 'idiomas', idioma, nome);
-    if (!fs.existsSync(arq)) { res.status(404).json({ error: 'Aula não encontrada.' }); return; }
+    const cf = ehCloudflareWorker();
+    const relTrad = /^en$/.test(l) ? `content/idiomas/${idioma}/${l}/${nome}` : '';
+    const relOrig = `content/idiomas/${idioma}/${nome}`;
+    const temTrad = relTrad ? (cf ? await cfR2Exists(relTrad) : fs.existsSync(path.join(process.cwd(), relTrad))) : false;
+    if (relTrad && idioma !== 'br' && !temTrad) { res.status(404).json({ error: 'Lesson unavailable in English.' }); return; }
+    const relFinal = relTrad && temTrad ? relTrad : relOrig;
+    const temOrig = temTrad || (cf ? await cfR2Exists(relFinal) : fs.existsSync(path.join(process.cwd(), relFinal)));
+    if (!temOrig) { res.status(404).json({ error: 'Aula não encontrada.' }); return; }
     const livre = n <= 8 || (process.env.NODE_ENV !== 'production' && !cobrancaConfigurada());
     if (!livre) {
       const u = await guarda(req, res); if (!u) return;
@@ -181,7 +186,11 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
         if (!(await acesso(u)).ativa) { res.status(403).json({ error: 'Assinatura necessária.' }); return; }
       } catch (e) { console.error('aula', e); res.status(500).json({ error: 'Não foi possível verificar a assinatura.' }); return; }
     }
-    try { res.set('Cache-Control', 'private, no-store').type('json').send(fs.readFileSync(arq, 'utf8')); } catch (e) { console.error('aula/leitura', e); res.status(500).json({ error: 'Não foi possível abrir a aula.' }); }
+    try {
+      const body = cf ? await cfR2Get(relFinal) : fs.readFileSync(path.join(process.cwd(), relFinal), 'utf8');
+      if (!body) { res.status(404).json({ error: 'Aula não encontrada.' }); return; }
+      res.set('Cache-Control', 'private, no-store').type('json').send(body);
+    } catch (e) { console.error('aula/leitura', e); res.status(500).json({ error: 'Não foi possível abrir a aula.' }); }
   });
 
   // Resumo dos baralhos de frases de ouro (página /revisao): só existe em português. Antes de /:idioma, que capturaria «baralhos».
@@ -225,12 +234,16 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
     if (!/^[a-z]{2}$/.test(idioma)) { res.status(404).json({ error: 'Não encontrado.' }); return; }
     const l = linguaDaApi(req);
     if (!l || (l === 'pt' && idioma === 'br')) { res.status(404).json({ error: 'Content unavailable for this audience.' }); return; }
-    const traduzida = /^en$/.test(l) ? path.join(process.cwd(), 'content', 'gramatica', `${idioma}.${l}.json`) : '';
-    if (traduzida && idioma !== 'br' && !fs.existsSync(traduzida)) { res.status(404).json({ error: 'Grammar unavailable in English.' }); return; }
-    const arq = traduzida && fs.existsSync(traduzida) ? traduzida : path.join(process.cwd(), 'content', 'gramatica', `${idioma}.json`);
-    if (!fs.existsSync(arq)) { res.status(404).json({ error: 'Não encontrado.' }); return; }
+    const cf = ehCloudflareWorker();
+    const relTrad = /^en$/.test(l) ? `content/gramatica/${idioma}.${l}.json` : '';
+    const relOrig = `content/gramatica/${idioma}.json`;
+    const temTrad = relTrad ? (cf ? await cfR2Exists(relTrad) : fs.existsSync(path.join(process.cwd(), relTrad))) : false;
+    if (relTrad && idioma !== 'br' && !temTrad) { res.status(404).json({ error: 'Grammar unavailable in English.' }); return; }
+    const relFinal = relTrad && temTrad ? relTrad : relOrig;
+    const rawGram = cf ? await cfR2Get(relFinal) : (fs.existsSync(path.join(process.cwd(), relFinal)) ? fs.readFileSync(path.join(process.cwd(), relFinal), 'utf8') : null);
+    if (!rawGram) { res.status(404).json({ error: 'Não encontrado.' }); return; }
     let pacote: { categorias: string[]; topicos: { dia: number; categoria: string; explicacaoEm?: string }[] };
-    try { pacote = JSON.parse(fs.readFileSync(arq, 'utf8')); } catch (e) { console.error('gramatica/leitura', e); res.status(500).json({ error: 'Não foi possível abrir a gramática.' }); return; }
+    try { pacote = JSON.parse(rawGram); } catch (e) { console.error('gramatica/leitura', e); res.status(500).json({ error: 'Não foi possível abrir a gramática.' }); return; }
     let completo = process.env.NODE_ENV !== 'production' && !cobrancaConfigurada();
     if (!completo) {
       const u = await usuario(req);
@@ -395,7 +408,11 @@ export function registrarLivroProtegido(app: Express) {
     if (!a.ativa) { res.status(402).json({ error: 'Assinatura necessária.' }); return; }
     res.setHeader('Cache-Control', 'private, no-store');
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-    try { res.type('html').send(fs.readFileSync(path.join(raizDoProjeto(), 'server', 'conteudo', 'gramatica-ru.html'), 'utf8')); } catch (e) { console.error('livro/leitura', e); res.status(500).json({ error: 'Indisponível no momento.' }); }
+    try {
+      const html = ehCloudflareWorker() ? await cfR2Get('server/conteudo/gramatica-ru.html') : fs.readFileSync(path.join(raizDoProjeto(), 'server', 'conteudo', 'gramatica-ru.html'), 'utf8');
+      if (!html) { res.status(500).json({ error: 'Indisponível no momento.' }); return; }
+      res.type('html').send(html);
+    } catch (e) { console.error('livro/leitura', e); res.status(500).json({ error: 'Indisponível no momento.' }); }
   });
 }
 

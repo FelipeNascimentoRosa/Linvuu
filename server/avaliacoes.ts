@@ -1,3 +1,4 @@
+import { ehCloudflareWorker } from './cf-fs';
 // Avaliações de alunos. Coleção `avaliacoes/{dominio}_{uid}` no Firestore, gravada SÓ pelo servidor (Admin SDK):
 // as regras do Firestore continuam negando tudo ao navegador, então não existe escrita aberta nem nota falsa direto no banco.
 //  - POST /api/avaliacoes (exige login): o aluno precisa ter concluído pelo menos AULAS_MIN aulas. Nasce com status "pendente".
@@ -39,7 +40,7 @@ export async function atualizarCache(): Promise<void> {
 }
 
 export function registrarAvaliacoes(app: Express) {
-  if (projetoFirebase) { void atualizarCache(); setInterval(() => void atualizarCache(), 5 * 60_000).unref(); }
+  if (projetoFirebase && !ehCloudflareWorker()) { void atualizarCache(); setInterval(() => void atualizarCache(), 5 * 60_000).unref(); }
 
   app.get('/api/avaliacoes', async (req: Request, res: Response) => {
     if (!projetoFirebase) { res.json({ itens: [], total: 0, media: null, contadas: 0 }); return; }

@@ -33,12 +33,14 @@ import { SITE_URL } from '../src/config/site.ts';
 import { indisponivelNoDominio } from '../src/lib/disponibilidadeDominio.ts';
 import { baseDaRequisicao, noPerfilDe, perfilDaRequisicao, registrarDominio } from './dominio';
 import { raizDoProjeto } from './caminhos';
+import { cfAssetGet, cfMemGet, ehCloudflareWorker } from './cf-fs';
 
 const ROBOTS_PREVIEW = 'noindex, nofollow';
 
 function ehPreview(req: Request): boolean {
   const alvo = process.env.VERCEL_TARGET_ENV || process.env.VERCEL_ENV;
-  return (!!alvo && alvo !== 'production') || (req.hostname || '').toLowerCase().endsWith('.vercel.app');
+  const h = (req.hostname || '').toLowerCase();
+  return (!!alvo && alvo !== 'production') || h.endsWith('.vercel.app') || h.endsWith('.workers.dev');
 }
 
 /** Cria o app Express completo, pronto a servir (ou a ser exportado como handler). */
@@ -49,7 +51,7 @@ export function criarApp(): Express {
   // só é usada aqui para a URL base de desenvolvimento no checkout.
   const PORT: number = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
 
-  const producao = process.env.NODE_ENV === 'production';
+  const producao = process.env.NODE_ENV === 'production' || ehCloudflareWorker();
   if (producao && !credencialConfigurada()) console.error('[Linvuu] ATENÇÃO: Firebase Admin sem credencial. Login no servidor, progresso e áreas pagas ficam indisponíveis até definir FIREBASE_SERVICE_ACCOUNT_JSON.');
   registrarSeguranca(app, producao);
   app.use((req, res, next) => {
@@ -66,7 +68,7 @@ export function criarApp(): Express {
     next();
   });
   // HTML, JS, CSS e JSON comprimidos (o pacote principal cai para cerca de um quarto). MP3 já vem comprimido e fica de fora.
-  app.use(compression({ filter: (req, res) => !/\.mp3$/.test(req.path) && compression.filter(req, res) }));
+  if (!ehCloudflareWorker()) app.use(compression({ filter: (req, res) => !/\.mp3$/.test(req.path) && compression.filter(req, res) }));
   registrarNotificacoesCobranca(app);
   // Só a revisão aceita corpo grande (lote de até 50 blocos); o resto da API continua em 10 kB. Este parser vem antes do global.
   app.use('/api/progresso/revisao', express.json({ limit: LIMITE_CORPO_REVISAO }));
@@ -124,13 +126,25 @@ export function criarApp(): Express {
     app.get('/index.html', (req: Request, res: Response) => { const q = req.originalUrl.indexOf('?'); res.redirect(301, '/' + (q >= 0 ? req.originalUrl.slice(q) : '')); });
     // sitemap.xml e robots.txt: rota explícita ANTES do express.static e do catch-all. Saem do dist como arquivo puro, com o tipo certo, e nunca
     // viram o HTML da SPA (o Search Console recusa um sitemap que chega como text/html).
-    const arquivoEstatico = (nome: string, tipo: string) => (_req: Request, res: Response) => {
+    const arquivoEstatico = (nome: string, tipo: string) => async (_req: Request, res: Response) => {
+      if (ehCloudflareWorker()) {
+        const txt = await cfAssetGet(nome);
+        if (txt === null) { res.status(404).type('text/plain; charset=utf-8').send('Not found'); return; }
+        res.set({ 'Content-Type': tipo, 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' }).send(txt);
+        return;
+      }
       const arq = path.resolve(dirArquivos, nome);
       if (!fs.existsSync(arq)) { res.status(404).type('text/plain; charset=utf-8').send('Not found'); return; }
       res.set({ 'Content-Type': tipo, 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' }).send(fs.readFileSync(arq));
     };
     // Um sitemap por dominio (content/sitemaps/br.xml e com.xml, fora de public/), entregue so em /sitemap.xml conforme o Host.
     const sitemapDe = (nome: string) => (_req: Request, res: Response) => {
+      if (ehCloudflareWorker()) {
+        const xml = cfMemGet(`content/sitemaps/${nome}`);
+        if (xml === null) { res.status(404).type('text/plain; charset=utf-8').send('Not found'); return; }
+        res.set({ 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' }).send(xml);
+        return;
+      }
       const arq = path.resolve(raiz, 'content', 'sitemaps', nome);
       if (!fs.existsSync(arq)) { res.status(404).type('text/plain; charset=utf-8').send('Not found'); return; }
       res.set({ 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' }).send(fs.readFileSync(arq));
@@ -207,7 +221,7 @@ export function criarApp(): Express {
         return !q || Number.parseFloat(q.slice(2)) > 0;
       });
     };
-    app.use((req: Request, res: Response, next) => {
+    if (!ehCloudflareWorker()) app.use((req: Request, res: Response, next) => {
       if (req.method !== 'GET' && req.method !== 'HEAD') return next();
       if (req.headers.range) return next();
       const tipo = tiposPreComprimidos[path.extname(req.path).toLowerCase()];
@@ -235,7 +249,7 @@ export function criarApp(): Express {
         .pipe(res);
     });
     // index: false — a página inicial também passa pelo catch-all abaixo, que coloca as metatags (sem isso, «/» saía sem hreflang).
-    app.use(express.static(distDir, {
+    if (!ehCloudflareWorker()) app.use(express.static(distDir, {
       redirect: false, // /livros é também uma pasta de capas em dist/: sem isto o express responderia 301 para /livros/
       index: false,
       setHeaders: cabecalhosCache,
@@ -244,7 +258,8 @@ export function criarApp(): Express {
     let htmlBase: string | null = null;
     // A página de cada rota é carregada sob demanda (React.lazy): sem aviso, o navegador só descobre o módulo dela depois
     // de baixar e executar o JS principal. Aqui o HTML já pede esses módulos (modulepreload), em paralelo.
-    const manifesto = (() => { try { return JSON.parse(fs.readFileSync(path.join(dirArquivos, '.vite', 'manifest.json'), 'utf8')) as Record<string, { file: string; imports?: string[]; isEntry?: boolean }>; } catch { return null; } })();
+    let manifesto: Record<string, { file: string; imports?: string[]; isEntry?: boolean }> | null = ehCloudflareWorker() ? null : (() => { try { return JSON.parse(fs.readFileSync(path.join(dirArquivos, '.vite', 'manifest.json'), 'utf8')) as Record<string, { file: string; imports?: string[]; isEntry?: boolean }>; } catch { return null; } })();
+    let manifestoTentado = !ehCloudflareWorker();
     const PAGINAS: [RegExp, string][] = [
       [/^\/curso\/[a-z]{2}$/, 'src/plataforma/website/Curso.tsx'],
       [/^\/curso\/[a-z]{2}\/dia\/\d+$/, 'src/plataforma/website/Dia.tsx'],
@@ -263,7 +278,7 @@ export function criarApp(): Express {
       let links = preloadCache.get(chave);
       if (links === undefined) {
         const visto = new Set<string>(), arquivos: string[] = [];
-        const juntar = (k: string) => { const c = manifesto[k]; if (!c || visto.has(k) || c.isEntry) return; visto.add(k); arquivos.push(c.file); (c.imports ?? []).forEach(juntar); };
+        const juntar = (k: string) => { const c = manifesto?.[k]; if (!c || visto.has(k) || c.isEntry) return; visto.add(k); arquivos.push(c.file); (c.imports ?? []).forEach(juntar); };
         juntar(chave);
         links = arquivos.filter((f) => !html.includes(`/${f}"`)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`).join('');
         preloadCache.set(chave, links);
@@ -283,28 +298,34 @@ export function criarApp(): Express {
       res.redirect(301, req.path.replace(/\/+$/, '') + (q >= 0 ? req.originalUrl.slice(q) : ''));
     });
     const cachePreRender = new Map<string, string | null>();
-    const paginaPreRenderizada = (perfil: string, caminho: string): string | null => {
+    const paginaPreRenderizada = async (perfil: string, caminho: string): Promise<string | null> => {
       const chave = `${perfil}${caminho}`;
       if (!cachePreRender.has(chave)) {
-        const pasta = path.join(dirArquivos, 'prerender');
-        const arq = path.join(pasta, perfil, `${caminho === '/' ? 'index' : caminho}.html`);
-        const dentro = /^\/[\w/-]*$/.test(caminho) && !caminho.includes('..') && arq.startsWith(pasta + path.sep);
-        cachePreRender.set(chave, dentro && fs.existsSync(arq) ? fs.readFileSync(arq, 'utf8') : null);
+        const dentro = /^[\w/-]*$/.test(caminho) && !caminho.includes('..');
+        if (ehCloudflareWorker()) {
+          const rel = `prerender/${perfil}/${caminho === '/' ? 'index' : caminho.replace(/^\/+/, '')}.html`;
+          cachePreRender.set(chave, dentro ? await cfAssetGet(rel) : null);
+        } else {
+          const pasta = path.join(dirArquivos, 'prerender');
+          const arq = path.join(pasta, perfil, `${caminho === '/' ? 'index' : caminho}.html`);
+          cachePreRender.set(chave, dentro && arq.startsWith(pasta + path.sep) && fs.existsSync(arq) ? fs.readFileSync(arq, 'utf8') : null);
+        }
       }
       return cachePreRender.get(chave)!;
     };
-    app.get('/{*pagina}', (req: Request, res: Response) => {
-      // no-transform: a Cloudflare não reescreve o HTML (a ofuscação de e-mail do .com trocava todo mailto: por
-      // /cdn-cgi/l/email-protection, que responde 404 para robôs — 23 páginas no linkinator de 12/11/2026).
-      // A compressão continua: o middleware compression comprime aqui na origem.
+    app.get('/{*pagina}', async (req: Request, res: Response) => {
       res.setHeader('Cache-Control', 'no-cache, no-transform');
-      htmlBase ??= fs.readFileSync(path.join(dirArquivos, 'index.html'), 'utf8');
+      if (!manifestoTentado) {
+        manifestoTentado = true;
+        try { const raw = await cfAssetGet('.vite/manifest.json'); if (raw) manifesto = JSON.parse(raw); } catch { /* sem manifesto */ }
+      }
+      if (!htmlBase) {
+        htmlBase = ehCloudflareWorker() ? await cfAssetGet('index.html') : fs.readFileSync(path.join(dirArquivos, 'index.html'), 'utf8');
+      }
+      if (!htmlBase) { res.status(500).type('text/plain').send('index.html not found'); return; }
       res.vary('Host');
       const base = htmlBase;
-      // Perfil do domínio da requisição durante a montagem síncrona do HTML (a estrutura de endereços difere entre .com e .com.br).
-      // Página indexável pré-renderizada no build (scripts/prerender.mjs): o #root já leva o HTML real que a pessoa vê.
-      // Sem o arquivo, metaRota coloca o resumo do servidor, como antes. O <head> vem sempre de metaRota.
-      const real = paginaPreRenderizada(perfilDaRequisicao(req), req.path);
+      const real = await paginaPreRenderizada(perfilDaRequisicao(req), req.path);
       const baseDaPagina = real ? base.replace('<div id="root"></div>', () => `<div id="root">${real}</div>`) : base;
       const { m, html } = noPerfilDe(req, () => { const m = metaDaRota(req.path, dadosMeta); return { m, html: comPreloadDaRota(aplicarMeta(m.status === 200 ? baseDaPagina : base, m, SITE_URL, dadosMeta), req.path) }; });
       if (m.semSeguimento) res.set('X-Robots-Tag', 'noindex, nofollow');
