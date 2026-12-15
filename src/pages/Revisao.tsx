@@ -20,7 +20,8 @@ import { RevisaoBloco } from '../components/RevisaoBloco';
 import { Navegacao } from '../components/Navegacao';
 import Carregando from '../components/Carregando';
 import NaoEncontrada from './NaoEncontrada';
-import { useT } from '../i18n';
+import { LOCALE, useT } from '../i18n';
+import { caminhoFrases } from '../lib/gramaticaBaralho';
 
 type Estatisticas = { blocos: number; correcao: number } & Record<Nota, number>;
 const ZERO: Estatisticas = { blocos: 0, correcao: 0, again: 0, hard: 0, good: 0, easy: 0 };
@@ -49,6 +50,16 @@ export default function Revisao() {
   const cabecalho = useRef<HTMLHeadingElement>(null), proximoBtn = useRef<HTMLButtonElement>(null);
   const item = fila?.[pos];
   const cursoId = curso?.id ?? '';
+  const retornoMes = useMemo(() => {
+    if (!valido) return false;
+    const regs = armazemRevisao.ler(cursoId);
+    let ultimo = 0;
+    for (const r of regs) {
+      const t = Date.parse(r.espacado?.em ?? r.revisao?.em ?? r.pratica?.em ?? '');
+      if (Number.isFinite(t) && t > ultimo) ultimo = t;
+    }
+    return ultimo > 0 && (Date.now() - ultimo) >= 30 * 86_400_000;
+  }, [valido, cursoId, agenda.total]);
 
   useEffect(() => {
     if (!item || !valido) return;
@@ -109,12 +120,22 @@ export default function Revisao() {
           <>
             <h1 ref={cabecalho} tabIndex={-1} className="pagina-h1">{R.titulo}</h1>
             <p className="lead">{R.descricao}</p>
+            {retornoMes && <p className="revisao-retorno-mes" role="status">{R.retornoMes}</p>}
             {agenda.itens.length > 0 && <>
               <p><strong>{R.blocos(agenda.itens.length)}</strong></p>
               <button type="button" className="btn btn-primary" onClick={() => { setFila(agenda.itens); setPos(0); setStats(ZERO); setEsperas(SEM_ESPERAS); void analytics.capture('review_started', { study_language: cursoId, blocks: agenda.itens.length }); }}>{R.comecar}</button>
             </>}
             {agenda.itens.length === 0 && (assinatura.carregando ? <Carregando /> : <p>{agenda.total === 0 ? R.vazio : R.nada}</p>)}
             {agenda.itens.length === 0 && agenda.proxima && <p>{R.proxima(quandoRevisao(agenda.proxima))}</p>}
+            {agenda.itens.length === 0 && !agenda.proxima && !assinatura.carregando && (
+              <div className="revisao-tarefa-opcional">
+                <p>{R.tarefaOpcional}</p>
+                <p className="ex-acoes">
+                  {LOCALE.codigo === 'pt-BR' && <Link className="btn btn-primary" to={caminhoFrases(curso!.id)}>{R.tarefaFrases}</Link>}
+                  <Link className="btn btn-ghost" to={`/gramatica/${curso!.id}`}>{R.tarefaGramatica}</Link>
+                </p>
+              </div>
+            )}
             <p><Link className="btn btn-ghost" to={`/curso/${curso!.id}`}>{R.voltar}</Link></p>
           </>
         )}
