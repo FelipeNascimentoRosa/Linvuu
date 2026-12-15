@@ -96,17 +96,17 @@ function EstrelaPiloto({ feliz }: { feliz: boolean }) {
 function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: PilotoAbertura; idioma: string; jaAcertou: boolean; aoAcertar: () => void }) {
   const C = textosCiclos();
   const [escolha, setEscolha] = useState(() => (jaAcertou ? piloto.resposta : ''));
-  const [som, setSom] = useState<'parado' | 'tocando' | 'erro'>('parado');
+  const [som, setSom] = useState<'parado' | 'carregando' | 'tocando' | 'erro'>('parado');
   const ctrl = useRef<AbortController | null>(null);
   useEffect(() => () => ctrl.current?.abort(), []);
   const certo = escolha === piloto.resposta;
   const [inicio, fim] = piloto.frase.split('_');
   const ouvir = async () => {
-    if (som === 'tocando') { ctrl.current?.abort(); setSom('parado'); return; }
+    if (som === 'tocando' || som === 'carregando') { ctrl.current?.abort(); parar(); setSom('parado'); return; }
     const ac = new AbortController();
     ctrl.current = ac;
-    setSom('tocando');
-    const r = await falar(piloto.audioPrincipal, idioma, undefined, ac.signal).catch(() => 'erro');
+    setSom('carregando');
+    const r = await falar(piloto.audioPrincipal, idioma, () => { if (!ac.signal.aborted) setSom('tocando'); }, ac.signal).catch(() => 'erro');
     if (!ac.signal.aborted) setSom(r === 'erro' ? 'erro' : 'parado');
   };
   return (
@@ -122,11 +122,11 @@ function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: Pilo
         {inicio}<strong>{certo ? piloto.resposta : '…'}</strong>{fim}
       </p>
       <div className={css.pilotoSomLinha}>
-        <button type="button" className={css.pilotoSomBtn} aria-pressed={som === 'tocando'} data-erro={som === 'erro' ? 'true' : undefined} onClick={ouvir}>
+        <button type="button" className={css.pilotoSomBtn} aria-busy={som === 'carregando' ? 'true' : undefined} aria-pressed={som === 'tocando'} data-erro={som === 'erro' ? 'true' : undefined} onClick={ouvir}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
           {som === 'tocando' ? C.pararAudio : C.ouvirPedido}
         </button>
-        <span className={css.dica}>{C.semSomDica}</span>
+        <span className={css.dica} role={som === 'erro' ? 'status' : undefined}>{som === 'erro' ? (LOCALE.codigo === 'en' ? 'Audio unavailable — try again or continue silently.' : 'Áudio indisponível — tente de novo ou siga em silêncio.') : C.semSomDica}</span>
       </div>
       {!certo && (
         <div className={css.pilotoOpcoes}>
