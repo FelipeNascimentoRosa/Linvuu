@@ -19,13 +19,38 @@ import { HomeMetodo } from '../components/HomeMetodo';
 import { ComparadorFraseViva } from '../components/ComparadorFraseViva';
 import { DiagnosticoNivel } from '../components/DiagnosticoNivel';
 
-const TODOS = [
-  { id: 'en', nome: 'Inglês', oi: 'Hello', frase: 'Hello. A coffee, please.', lang: 'en', troca: 'Troque «coffee» por «tea» — a estrutura permanece.' },
-  { id: 'es', nome: 'Espanhol', oi: 'Hola', frase: 'Hola. Un café, por favor.', lang: 'es', troca: 'Troque «café» por «té» — a estrutura permanece.' },
+type VariacaoHome = { frase: string; traducao: string; destaque?: string };
+const TODOS: {
+  id: string; nome: string; oi: string; frase: string; lang: string; troca: string; variacoes?: readonly VariacaoHome[];
+}[] = [
+  {
+    id: 'en', nome: 'Inglês', oi: 'Hello', frase: 'Hello. A coffee, please.', lang: 'en',
+    troca: 'Troque uma peça e ouça como a frase muda mantendo a estrutura.',
+    variacoes: [
+      { frase: 'Hello. A coffee, please.', traducao: 'Olá. Um café, por favor.' },
+      { frase: 'Apple juice, please.', traducao: 'Suco de maçã, por favor.', destaque: 'Apple juice,' },
+      { frase: 'Water, please.', traducao: 'Água, por favor.', destaque: 'Water,' },
+    ],
+  },
+  {
+    id: 'es', nome: 'Espanhol', oi: 'Hola', frase: 'Hola. Un café, por favor.', lang: 'es',
+    troca: 'Troque a saudação e ouça a variação real.',
+    variacoes: [
+      { frase: 'Hola. Un café, por favor.', traducao: 'Olá. Um café, por favor.' },
+      { frase: 'Buenos días. Un café, por favor.', traducao: 'Bom dia. Um café, por favor.', destaque: 'Buenos días.' },
+    ],
+  },
   { id: 'fr', nome: 'Francês', oi: 'Bonjour', frase: 'Bonjour. Un café, s’il vous plaît.', lang: 'fr', troca: 'Troque «café» por «thé» — a estrutura permanece.' },
   { id: 'it', nome: 'Italiano', oi: 'Ciao', frase: 'Buongiorno. Un caffè, per favore.', lang: 'it', troca: 'Troque «caffè» por «tè» — a estrutura permanece.' },
   { id: 'de', nome: 'Alemão', oi: 'Hallo', frase: 'Guten Tag. Einen Kaffee, bitte.', lang: 'de', troca: 'Troque «Kaffee» por «Tee» — a estrutura permanece.' },
-  { id: 'br', nome: 'Português do Brasil', oi: 'Olá', frase: AMOSTRA_BR, lang: 'pt-BR', troca: '' },
+  {
+    id: 'br', nome: 'Português do Brasil', oi: 'Olá', frase: AMOSTRA_BR, lang: 'pt-BR',
+    troca: 'Swap a greeting and hear real Brazilian Portuguese.',
+    variacoes: [
+      { frase: AMOSTRA_BR, traducao: 'Hi, good morning. A coffee, please.' },
+      { frase: 'Bom dia!', traducao: 'Good morning!', destaque: 'Bom dia!' },
+    ],
+  },
   { id: 'ru', nome: 'Russo', oi: 'Привет', frase: 'Здравствуйте. Мне кофе, пожалуйста.', lang: 'ru', troca: 'Troque «кофе» por «чай» — a estrutura permanece.' },
 ];
 // Cada público vê os cursos que não são a sua própria língua (em /en some o inglês; em / some o português para estrangeiros).
@@ -44,8 +69,9 @@ export default function HomeBrasileiros() {
   // A segunda frase do título vai em dourado, como no desenho (o texto é o mesmo; só muda a cor).
   const [titulo1, titulo2] = (() => { const m = V.titulo.match(/^(.*?[.!?])\s+(.+)$/); return m ? [m[1], m[2]] : [V.titulo, '']; })();
   const [idioma, setIdioma] = useState(principais[0] ?? idiomas[0]);
+  const [varIdx, setVarIdx] = useState(0);
   const { tocando, erro, tocar } = useAudioDemo(idioma.id, 'hero');
-  const escolher = (id: string) => { const i = idiomas.find((x) => x.id === id); if (i) setIdioma(i); };
+  const escolher = (id: string) => { const i = idiomas.find((x) => x.id === id); if (i) { setIdioma(i); setVarIdx(0); } };
   const teclaAba = (e: React.KeyboardEvent) => {
     const n = principais.findIndex((i) => i.id === idioma.id); let alvo = -1;
     if (e.key === 'ArrowRight') alvo = (n + 1) % principais.length; else if (e.key === 'ArrowLeft') alvo = (n - 1 + principais.length) % principais.length;
@@ -55,7 +81,10 @@ export default function HomeBrasileiros() {
   const nome = ehCom ? h(idioma.nome) : idioma.nome.toLowerCase();
   const aula = `/curso/${idioma.id}/dia/1`;
   const convite = ehCom ? `Try ${nome} free` : `Começar ${nome} grátis`;
-  const ouvir = () => tocar(idioma.frase);
+  const variacao = idioma.variacoes?.[varIdx] ?? idioma.variacoes?.[0];
+  const fraseAtual = variacao?.frase ?? idioma.frase;
+  const traducaoAtual = variacao?.traducao ?? (idioma.id === 'br' ? 'Hi, good morning. A coffee, please.' : h('Olá. Um café, por favor.'));
+  const ouvir = () => tocar(fraseAtual);
   return <div className="br-home br-home-leve">
     <div className="br-scroll-progresso" aria-hidden="true" />
     <section className="br-hero" aria-labelledby="br-h1">
@@ -70,8 +99,21 @@ export default function HomeBrasileiros() {
             {principais.map((i) => <button key={i.id} type="button" role="tab" data-cta="home_escolher_idioma" id={`br-aba-${i.id}`} aria-selected={i.id === idioma.id} aria-controls="br-frase" tabIndex={i.id === idioma.id ? 0 : -1} onClick={() => escolher(i.id)}>{h(i.nome)}</button>)}
           </div>
           <div className="br-frase-painel" id="br-frase" role="tabpanel" aria-labelledby={`br-aba-${idioma.id}`}>
-            <p className="br-frase" lang={idioma.lang} key={idioma.id}>{idioma.frase}</p>
-            <p className="br-nota">{idioma.id === 'br' ? 'Hi, good morning. A coffee, please.' : h('Olá. Um café, por favor.')}</p>
+            <p className="br-frase" lang={idioma.lang} key={`${idioma.id}-${varIdx}`}>
+              {variacao?.destaque
+                ? fraseAtual.split(variacao.destaque).map((parte, idx, arr) => idx < arr.length - 1 ? <span key={idx}>{parte}<mark className="br-frase-mark">{variacao.destaque}</mark></span> : <span key={idx}>{parte}</span>)
+                : fraseAtual}
+            </p>
+            <p className="br-nota">{traducaoAtual}</p>
+            {idioma.variacoes && idioma.variacoes.length > 1 && (
+              <div className="br-var-pills" role="group" aria-label={ehCom ? 'Try changing a phrase' : 'Experimente mudar a frase'}>
+                {idioma.variacoes.map((v, k) => (
+                  <button key={v.frase} type="button" lang={idioma.lang} className={`br-var-pill ${k === varIdx ? 'on' : ''}`} aria-pressed={k === varIdx} onClick={() => setVarIdx(k)}>
+                    {v.frase}
+                  </button>
+                ))}
+              </div>
+            )}
             {!ehCom && idioma.troca && <p className="br-troca-dica"><strong>Você sabe a frase. E quando muda uma palavra?</strong> {idioma.troca}</p>}
             <div className="br-som">
               <button className="br-ouvir" type="button" onClick={ouvir} disabled={tocando} aria-label={tocando ? undefined : `${h("Ouça aqui e repita em")} ${h(idioma.nome)}`}><span aria-hidden="true">▶</span> {tocando ? h("Ouvindo…") : h("Ouça aqui e repita")}</button>
