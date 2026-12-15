@@ -167,6 +167,9 @@ a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
   --papel:var(--elev-1); --papel-claro:var(--elev-2); --grafite:#F3EFE6; --papel-escuro:var(--elev-2); --surface:var(--elev-2); --quente:var(--elev-2); --bg:var(--elev-1);
   --border:rgba(243,239,230,.18); --border-strong:rgba(243,239,230,.34); --linha:rgba(243,239,230,.18); --linha-forte:rgba(243,239,230,.34);
   --text:#FBF8F2; --muted:#C9D8D4; --faint:#9FB7B3; --ink:#FBF8F2;
+  --fg-1:#FBF8F2; --fg-2:#C9D8D4; --fg-3:#9FB7B3;
+  --verde-floresta:#E8DCC8; --site-cartao:var(--elev-2); --home-marfim-forte:var(--elev-1);
+  --tijolo:#F5B8AA; --tijolo-claro:rgba(245,184,170,.16);
   --btn-primary-bg:#E8DCC8; --btn-primary-fg:#142A21; --btn-primary-hover:#FBF8F2;
 }
 .area-aluno[data-recolhida]{grid-template-columns:56px minmax(0,1fr)}
@@ -311,7 +314,7 @@ a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
   --accent:#E8DCC8; --accent-dark:#E8DCC8; --on-accent:#142A21;
   --ok:#E8DCC8; --ok-bg:rgba(232,220,200,.14); --err:#F5B8AA; --err-bg:rgba(245,184,170,.14);
   --warn:#C9A77C; --warn-bg:rgba(201,167,124,.16);
-  --piloto-verde:#0C2E30;
+  --piloto-verde:#82EFBF;
   --piloto-verde-escuro:#082022;
   --piloto-papel:#152B2B;
   --piloto-papel-suave:#1C3737;
@@ -420,6 +423,7 @@ a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
 
 /* ===== Tema escuro da aula também no topo da página ===== */
 html[data-tema-aluno="escuro"] body{background:#142A21}
+html[data-tema-aluno="escuro"] .dia-titulo-idioma{color:#C9D8D4}
 html[data-tema-aluno="escuro"] .barra-topo,
 html[data-tema-aluno="escuro"] .lv-head,
 html[data-tema-aluno="escuro"] .lv-mobile{background:#1E3B2F;color:#FBF8F2;border-color:rgba(243,239,230,.18)}
