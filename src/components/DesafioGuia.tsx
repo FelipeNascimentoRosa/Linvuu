@@ -120,4 +120,3 @@ export default function DesafioGuia({ idioma, slug }: { idioma: string; slug: st
     </>}
   </section>;
 }
-
