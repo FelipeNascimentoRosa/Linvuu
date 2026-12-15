@@ -19,6 +19,7 @@ import { montarRoteiro, objetivoCurto, type Etapa } from '../../lib/aula/roteiro
 import { pilotoAbertura, type PilotoAbertura } from '../../lib/aula/piloto541';
 import { palavrasComoExercicios } from '../../lib/aula/itensRevisaveis';
 import { SEM_REGISTRO, registrarSessao, type ResultadosSessao, type ResumoRegistro } from '../../lib/aula/registroFinal';
+import { gravarSalvoCiclos, lerSalvoCiclos } from '../../lib/aula/ciclosSalvo';
 import { dataLonga, textosCiclos } from '../../lib/aula/textosCiclos';
 import { concluirDia } from '../AreaAluno';
 import { Audio, Conteudo, Exercicios, Gramatica, Narrar } from '../Sessao';
@@ -32,17 +33,6 @@ export interface PropsSessaoCiclos {
 
 const html = (idioma: string) => (idioma === 'br' ? 'pt-BR' : idioma);
 
-/** Resultados e posição ficam no aparelho: recarregar a página não apaga o que o aluno já fez. */
-type Salvo = ResultadosSessao & { pos: number; aberturaOk?: boolean };
-const chaveLocal = (c: string) => `linvuu:ciclos:v1:${c}`;
-function lerSalvo(c: string): Salvo {
-  try {
-    const v = JSON.parse(localStorage.getItem(chaveLocal(c)) ?? 'null');
-    if (v && typeof v === 'object') return { pos: Number.isInteger(v.pos) ? v.pos : 0, ex: v.ex && typeof v.ex === 'object' ? v.ex : {}, voc: v.voc && typeof v.voc === 'object' ? v.voc : {}, aberturaOk: !!v.aberturaOk };
-  } catch { /* sem armazenamento: começa do zero */ }
-  return { pos: 0, ex: {}, voc: {} };
-}
-function gravarSalvo(c: string, v: Salvo) { try { localStorage.setItem(chaveLocal(c), JSON.stringify(v)); } catch { /* cheio ou bloqueado */ } }
 
 /** Marca o trecho «entre aspas» (idioma estudado) com `lang`, para o leitor de tela trocar de voz. */
 function TextoComIdioma({ texto, idioma }: { texto: string; idioma: string }) {
@@ -285,7 +275,8 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
   const roteiro = useMemo(() => montarRoteiro(sessao), [sessao]);
   const total = roteiro.length;
   const chave = chaveSessao(idioma, aula, sessao.sessao);
-  const inicial = useMemo(() => lerSalvo(chave), [chave]);
+  const uidAtual = usuario?.uid ?? null;
+  const inicial = useMemo(() => lerSalvoCiclos(chave), [chave, uidAtual]);
   const [idx, setIdx] = useState(() => Math.max(0, Math.min(inicial.pos, total - 1)));
   const [resultados, setResultados] = useState<ResultadosSessao>({ ex: inicial.ex, voc: inicial.voc });
   const [aberturaOk, setAberturaOk] = useState(() => !!inicial.aberturaOk);
@@ -301,7 +292,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
   const etapa = roteiro[idx];
   const itensBloco: Exercicio[] = useMemo(() => { const b = sessao.blocos.find((x) => x.tipo === 'exercicios'); return b?.tipo === 'exercicios' ? b.itens : []; }, [sessao]);
 
-  useEffect(() => { gravarSalvo(chave, { pos: idx, ...resultados, aberturaOk }); }, [chave, idx, resultados, aberturaOk]);
+  useEffect(() => { gravarSalvoCiclos(chave, { pos: idx, ...resultados, aberturaOk }); }, [chave, uidAtual, idx, resultados, aberturaOk]);
   useEffect(() => { salvarSessao(chave, { bloco: 0, completa }); }, [chave, completa]);
   useEffect(() => { parar(); if (primeira.current) { primeira.current = false; return; } tituloRef.current?.focus(); window.scrollTo?.({ top: 0 }); }, [idx]);
   useEffect(() => { temVoz(idioma).then(setVoz); return () => parar(); }, [idioma]);
