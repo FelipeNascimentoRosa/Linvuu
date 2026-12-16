@@ -230,7 +230,5 @@ export function pilotoAbertura(idioma: string, dia: number | undefined, explicac
 
 /** Fase 2 — protótipo da aula depois da abertura, restrito aos dois pares piloto: /curso/en/dia/1 (pt) e /curso/br/dia/1 (en). */
 export function pilotoFase2(idioma: string, dia: number | undefined, explicacao: string | undefined): boolean {
-  if (dia !== 1) return false;
-  const exp = explicacao || (idioma === 'br' ? 'en' : 'pt');
-  return (idioma === 'en' && exp === 'pt') || (idioma === 'br' && exp === 'en');
+  return dia === 1 && !!pilotoAbertura(idioma, dia, explicacao);
 }

@@ -167,10 +167,10 @@ function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: Pilo
 type BlocoDialogo = Extract<import('../../lib/aulas').Bloco, { tipo: 'dialogo' }>;
 type BlocoGramatica = Extract<import('../../lib/aulas').Bloco, { tipo: 'gramatica' }>;
 
-function TrilhaFases({ etapa, C }: { etapa: Etapa; C: ReturnType<typeof textosCiclos> }) {
+function TrilhaFases({ etapa, idx, temDialogo, C }: { etapa: Etapa; idx: number; temDialogo: boolean; C: ReturnType<typeof textosCiclos> }) {
   const fases: { id: string; rotulo: string }[] = [
     { id: 'abertura', rotulo: C.faseAbertura },
-    { id: 'cena', rotulo: C.faseCena },
+    { id: 'cena', rotulo: temDialogo ? C.faseCena : (LOCALE.codigo === 'en' ? 'Sounds & letters' : 'Sons e letras') },
     { id: 'escuta', rotulo: C.faseEscuta },
     { id: 'regra', rotulo: C.faseRegra },
     { id: 'pratica', rotulo: C.fasePratica },
@@ -180,7 +180,7 @@ function TrilhaFases({ etapa, C }: { etapa: Etapa; C: ReturnType<typeof textosCi
   const ativa = (() => {
     switch (etapa.tipo) {
       case 'abertura': return 0;
-      case 'bloco': return etapa.bloco.tipo === 'dialogo' ? 1 : 3;
+      case 'bloco': return etapa.bloco.tipo === 'dialogo' || (etapa.bloco.tipo === 'alfabeto' && idx === 1) ? 1 : 3;
       case 'escuta': return 2;
       case 'passo':
       case 'apoio': return 3;
@@ -727,7 +727,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
           </button>
         </div>
         <progress className={css.barra} max={total} value={idx + 1} aria-label={C.progressoLabel} />
-        {fase2 && <TrilhaFases etapa={etapa} C={C} />}
+        {fase2 && <TrilhaFases etapa={etapa} idx={idx} temDialogo={roteiro.some((e) => e.tipo === 'bloco' && e.bloco.tipo === 'dialogo')} C={C} />}
       </div>
       {voz === false && <p className="nota">{T.semVoz(nomeIdioma ?? idioma)}</p>}
       <div role="status">{provisorio && <p className="nota nota-audio">{provisorio === 'falha' ? T.provisorioFalha : T.provisorio}</p>}</div>
