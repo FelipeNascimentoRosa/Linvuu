@@ -231,17 +231,28 @@ function TrilhaFases({ etapa, idx, temDialogo, C }: { etapa: Etapa; idx: number;
 /** Assinatura Linvuu: frase real que muda uma peça com áudio verificado e destaque do trecho transformado. */
 function FraseTransformavel({ piloto, idioma }: { piloto: PilotoAbertura; idioma: string }) {
   const C = textosCiclos();
+  const en = LOCALE.codigo === 'en';
   const [variante, setVariante] = useState(0);
   const [som, setSom] = useState<'parado' | 'carregando' | 'tocando' | 'erro'>('parado');
   const ctrl = useRef<AbortController | null>(null);
   useEffect(() => () => ctrl.current?.abort(), []);
   const opcoes = useMemo(() => {
-    const lista = [{ texto: piloto.fraseCompleta, audio: piloto.audioPrincipal }];
+    const lista = [{
+      rotulo: en ? "Before" : "Antes",
+      texto: piloto.fraseCompleta,
+      sentido: piloto.objetivo,
+      audio: piloto.audioPrincipal,
+    }];
     if (piloto.modelo && piloto.modelo !== piloto.fraseCompleta) {
-      lista.push({ texto: piloto.modelo, audio: piloto.audioModelo || piloto.modelo });
+      lista.push({
+        rotulo: en ? "After" : "Depois",
+        texto: piloto.modelo,
+        sentido: piloto.varie,
+        audio: piloto.audioModelo || piloto.modelo,
+      });
     }
     return lista;
-  }, [piloto]);
+  }, [piloto, en]);
   const atual = opcoes[variante] ?? opcoes[0];
   const ouvir = async () => {
     if (som === 'tocando' || som === 'carregando') { ctrl.current?.abort(); parar(); setSom('parado'); return; }
@@ -255,21 +266,32 @@ function FraseTransformavel({ piloto, idioma }: { piloto: PilotoAbertura; idioma
   return (
     <div className={css.transforma} role="region" aria-label={C.fraseConstruida}>
       <div className={css.transformaTopo}>
-        <span className={css.transformaTag}>{LOCALE.codigo === 'en' ? 'Swap one part' : 'Troque uma parte'}</span>
-        <div className={css.transformaBotoes} role="group" aria-label={LOCALE.codigo === 'en' ? 'Choose phrase variation' : 'Escolha a variação'}>
+        <span className={css.transformaTag}>{en ? 'Swap one part · see the shift' : 'Troque uma parte · veja o efeito'}</span>
+        <div className={css.transformaBotoes} role="group" aria-label={en ? 'Choose phrase variation' : 'Escolha a variação'}>
           {opcoes.map((op, i) => (
             <button key={op.texto} type="button" className={`${css.transformaChip} ${i === variante ? css.transformaChipOn : ''}`} aria-pressed={i === variante} lang={html(idioma)} onClick={() => { ctrl.current?.abort(); parar(); setSom('parado'); setVariante(i); }}>
-              {op.texto}
+              <span>{op.rotulo}: </span>{op.texto}
             </button>
           ))}
         </div>
       </div>
-      <p className={css.transformaFrase} lang={html(idioma)}>
-        {atual.texto.split(' ').map((w, i, arr) => {
-          const mudou = variante > 0 && !opcoes[0].texto.toLowerCase().includes(w.replace(/[.,!?]/g, '').toLowerCase());
-          return <Fragment key={i}>{mudou ? <mark className={css.pilotoTroca}>{w}</mark> : w}{i < arr.length - 1 ? ' ' : ''}</Fragment>;
-        })}
-      </p>
+      <div className={css.transformaComparacao}>
+        {variante > 0 && (
+          <p className={css.transformaAntes} lang={html(idioma)}>
+            <span className={css.transformaSelo}>{opcoes[0].rotulo}</span> {opcoes[0].texto}
+          </p>
+        )}
+        <p key={variante} className={`${css.transformaFrase} ${variante > 0 ? css.transformaDepois : ''}`} lang={html(idioma)}>
+          <span className={css.transformaSelo}>{atual.rotulo}</span>{' '}
+          {atual.texto.split(' ').map((w, i, arr) => {
+            const mudou = variante > 0 && !opcoes[0].texto.toLowerCase().includes(w.replace(/[.,!?]/g, '').toLowerCase());
+            return <Fragment key={i}>{mudou ? <mark className={`${css.pilotoTroca} ${css.transformaPalavraNova}`}>{w}</mark> : w}{i < arr.length - 1 ? ' ' : ''}</Fragment>;
+          })}
+        </p>
+        <p className={css.transformaSentido} role="status">
+          <strong>{en ? "Meaning shift:" : "Efeito no sentido:"}</strong> {atual.sentido}
+        </p>
+      </div>
       <div className={css.pilotoSomLinha}>
         <button type="button" className={css.pilotoSomBtn} aria-busy={som === 'carregando' ? 'true' : undefined} aria-pressed={som === 'tocando'} data-erro={som === 'erro' ? 'true' : undefined} onClick={ouvir}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>

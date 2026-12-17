@@ -280,3 +280,12 @@
 .sentidoBtnOk{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
 .sentidoBtnErro{border-color:var(--tijolo);background:var(--tijolo-claro);color:var(--tijolo)}
 @media (prefers-reduced-motion:reduce){.sentidoBtn{transition:none}}
+
+/* Lote 05: FraseTransformavel antes/depois e destaque animado da palavra transformada */
+.transformaComparacao{display:grid;gap:6px}
+.transformaAntes{margin:0;font-size:15px;color:var(--piloto-texto-2);text-decoration:line-through;opacity:.85}
+.transformaSelo{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--piloto-papel);border:1px solid var(--piloto-borda);font-family:var(--font-sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--piloto-texto);vertical-align:middle}
+.transformaSentido{margin:0;font-size:14px;line-height:1.45;color:var(--piloto-texto)}
+@media (prefers-reduced-motion:no-preference){
+  .transformaDepois .transformaPalavraNova{display:inline-block;animation:encaixe .28s ease-out}
+}
