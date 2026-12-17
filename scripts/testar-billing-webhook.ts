@@ -6,6 +6,11 @@ import { registrarSeguranca, registrarErros } from '../server/seguranca';
 
 // Nenhuma chamada ao Stripe nem pagamento real: assinaturas HMAC oficiais, transporte HTTP local.
 const stripe = new Stripe('sk_test_apenas_teste_local');
+// Reproduz o Worker, onde o provedor Web Crypto só aceita verificação assíncrona.
+const verificar = stripe.webhooks.constructEventAsync.bind(stripe.webhooks);
+stripe.webhooks.constructEvent = () => { throw new Error('Worker exige Web Crypto assíncrono'); };
+stripe.webhooks.constructEventAsync = (body, header, secret, tolerance, _provider, receivedAt) =>
+  verificar(body, header, secret, tolerance, Stripe.createSubtleCryptoProvider(), receivedAt);
 const segredo = 'whsec_apenas_teste_local';
 const cache = new Map([['cus_A', true], ['cus_B', true]]);
 const invalidados: string[] = [];
