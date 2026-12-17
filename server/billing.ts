@@ -2,7 +2,7 @@
 // o servidor confere o token, acha o cliente no Stripe pelo uid e responde se o acesso está ativo. O resultado fica gravado em
 // `acessos/{uid}` (server/acesso.ts), renovado pelo webhook a cada evento; a regra está em server/acesso-calculo.ts.
 import fs from 'node:fs';
-import { cfR2Exists, cfR2Get, ehCloudflareWorker } from './cf-fs';
+import { cfR2Exists, cfR2Get, cfTemAudioBucket, ehCloudflareWorker } from './cf-fs';
 import path from 'node:path';
 import type { Express, Request, Response } from 'express';
 import Stripe from 'stripe';
@@ -20,7 +20,7 @@ import { criarProcessadorCobranca } from './cobranca-eventos';
 import { CENTAVOS, CENTAVOS_USD } from '../src/config/planos.ts';
 import { caminhoNoPerfil } from '../src/i18n/locales.ts';
 import { perfilDaRequisicao } from './dominio';
-import { arquivoDoAudioPrivado, avisarSeSemAudioPrivado } from './audio-privado';
+import { arquivoDoAudioPrivado, avisarSeSemAudioPrivado, lerAudioDoBucketR2 } from './audio-privado';
 import { r2Configurado, urlDoAudioPrivadoR2 } from './audio-r2';
 import { criarRotaAudio } from './audio-rota';
 import { raizDoProjeto } from './caminhos';
@@ -295,6 +295,8 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
       } catch (e) { console.error('audio', e); res.status(500).json({ error: 'Não foi possível verificar a assinatura.' }); return false; }
       return true;
     },
+    audioBucketDisponivel: () => ehCloudflareWorker() && cfTemAudioBucket(),
+    buscarAudioBucket: lerAudioDoBucketR2,
     r2Configurado,
     buscarR2: urlDoAudioPrivadoR2,
     buscarDisco: arquivoDoAudioPrivado,
