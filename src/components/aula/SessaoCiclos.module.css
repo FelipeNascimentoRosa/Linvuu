@@ -269,3 +269,14 @@
 .falaAnteriorBtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--piloto-borda);background:var(--piloto-papel-suave);color:var(--piloto-texto-2);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
 .falaAnteriorPainel{display:grid;gap:6px;padding:12px 14px;border-radius:12px;background:var(--piloto-papel-suave);border:1px solid var(--piloto-borda)}
 .falaTradAnterior{margin:0;font-size:14px;color:var(--piloto-texto-2)}
+
+/* Lote 04: EscutaGuiada escolha de sentido e modo sem áudio */
+.escutaModoLinha{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.sentidoBloco{display:grid;gap:8px;padding-top:4px}
+.sentidoTitulo{margin:0;font-size:14px;font-weight:700;color:var(--piloto-texto)}
+.sentidoOpcoes{display:flex;flex-wrap:wrap;gap:8px}
+.sentidoBtn{min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--piloto-borda-forte);background:var(--piloto-papel);color:var(--piloto-texto);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-align:left;transition:border-color .15s ease,background-color .15s ease}
+.sentidoBtn:hover{border-color:var(--piloto-verde)}
+.sentidoBtnOk{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.sentidoBtnErro{border-color:var(--tijolo);background:var(--tijolo-claro);color:var(--tijolo)}
+@media (prefers-reduced-motion:reduce){.sentidoBtn{transition:none}}

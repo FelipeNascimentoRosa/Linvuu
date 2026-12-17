@@ -435,11 +435,36 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
   itens: Palavra[]; primeiro: number; idioma: string; notas: Record<number, boolean>; aoNota: (indice: number, ok: boolean) => void;
 }) {
   const C = textosCiclos();
+  const en = LOCALE.codigo === 'en';
   const [pos, setPos] = useState(0);
   const [todas, setTodas] = useState(false);
   const [aberto, setAberto] = useState(false);
+  const [semSom, setSemSom] = useState(false);
+  const [escolhaSentido, setEscolhaSentido] = useState<string | null>(null);
   const marcadas = itens.filter((_, k) => typeof notas[primeiro + k] === 'boolean').length;
   const atual = itens[pos];
+
+  // Opções determinísticas de sentido extraídas somente dos próprios itens do bloco (zero texto fabricado)
+  const opcoesSentido = useMemo(() => {
+    if (!atual || itens.length < 2) return [];
+    const distratores = itens
+      .filter((x, idx) => idx !== pos && x.pt && x.pt !== atual.pt)
+      .map((x) => x.pt)
+      .filter((v, i, a) => a.indexOf(v) === i)
+      .slice(0, 2);
+    if (!distratores.length) return [];
+    const lista = [atual.pt, ...distratores];
+    const rot = pos % lista.length;
+    return [...lista.slice(rot), ...lista.slice(0, rot)];
+  }, [itens, pos, atual]);
+
+  const acertouSentido = !!atual && escolhaSentido === atual.pt;
+
+  const trocarPos = (novo: number) => {
+    setAberto(false);
+    setEscolhaSentido(null);
+    setPos(novo);
+  };
 
   if (todas || !atual) {
     return (
@@ -464,9 +489,50 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
       <div className={css.cartaoDestaque}>
         <div className={css.termoLinha}>
           <span className={css.palavraGrande} lang={html(idioma)}>{atual.ru}</span>
-          <Audio texto={atual.audio ?? atual.ru} idioma={idioma} />
+          {!semSom && <Audio texto={atual.audio ?? atual.ru} idioma={idioma} />}
         </div>
         {atual.translit && <p className={css.translit}>{atual.translit}</p>}
+        <div className={css.escutaModoLinha}>
+          <button type="button" className={css.revelar} aria-pressed={semSom} onClick={() => setSemSom((s) => !s)}>
+            {semSom ? (en ? 'Use audio again' : 'Voltar a usar áudio') : (en ? 'Audio unavailable / silent mode' : 'Sem áudio / ler trecho')}
+          </button>
+          {semSom && (
+            <span className={css.dica} role="status">
+              {en ? 'Silent mode: read the phrase aloud and pick its meaning below.' : 'Modo sem áudio: leia o trecho em voz alta e escolha o sentido abaixo.'}
+            </span>
+          )}
+        </div>
+
+        {opcoesSentido.length >= 2 && (
+          <div className={css.sentidoBloco}>
+            <p className={css.sentidoTitulo}>{en ? 'Which meaning matches this item?' : 'Qual é o sentido deste trecho?'}</p>
+            <div className={css.sentidoOpcoes} role="group" aria-label={en ? 'Choose meaning' : 'Escolher sentido'}>
+              {opcoesSentido.map((op) => {
+                const sel = escolhaSentido === op;
+                const ok = sel && op === atual.pt;
+                return (
+                  <button
+                    key={op}
+                    type="button"
+                    className={`${css.sentidoBtn} ${ok ? css.sentidoBtnOk : sel ? css.sentidoBtnErro : ''}`}
+                    aria-pressed={sel}
+                    onClick={() => { setEscolhaSentido(op); if (op === atual.pt) setAberto(true); }}
+                  >
+                    {op}
+                  </button>
+                );
+              })}
+            </div>
+            {escolhaSentido && (
+              <p className={`${css.pilotoRetorno} ${acertouSentido ? css.pilotoOk : css.pilotoErro}`} role="status">
+                {acertouSentido
+                  ? (en ? 'You identified the answer. Repeat the phrase aloud and mark below.' : 'Você identificou a resposta. Repita o trecho e marque abaixo.')
+                  : (en ? 'Almost — that meaning belongs to another item. Try another option.' : 'Quase — esse sentido pertence a outro item. Tente outra opção.')}
+              </p>
+            )}
+          </div>
+        )}
+
         <button type="button" className={css.revelar} aria-expanded={aberto} onClick={() => setAberto((a) => !a)}>
           {aberto ? C.esconder : C.revelar}
         </button>
@@ -480,8 +546,8 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
           </div>
         )}
         <div className={css.falaNav}>
-          <button type="button" className="btn btn-ghost" disabled={pos === 0} onClick={() => { setAberto(false); setPos((p) => Math.max(0, p - 1)); }}>{C.palavraAnterior}</button>
-          <button type="button" className="btn btn-primary" disabled={pos >= itens.length - 1} onClick={() => { setAberto(false); setPos((p) => Math.min(itens.length - 1, p + 1)); }}>{C.proximaPalavra}</button>
+          <button type="button" className="btn btn-ghost" disabled={pos === 0} onClick={() => trocarPos(Math.max(0, pos - 1))}>{C.palavraAnterior}</button>
+          <button type="button" className="btn btn-primary" disabled={pos >= itens.length - 1} onClick={() => trocarPos(Math.min(itens.length - 1, pos + 1))}>{C.proximaPalavra}</button>
         </div>
       </div>
     </div>
