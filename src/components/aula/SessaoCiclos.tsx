@@ -17,7 +17,7 @@ import { carregarAula } from '../../lib/content';
 import { useAuth } from '../../lib/AuthContext';
 import { analytics } from '../../lib/analytics';
 import { textos } from '../../lib/textos';
-import { montarRoteiro, objetivoCurto, type Etapa } from '../../lib/aula/roteiro';
+import { montarRoteiro, objetivoCurto, primeiraEtapaPendente, type Etapa } from '../../lib/aula/roteiro';
 import { pilotoAbertura, pilotoFase2, type PilotoAbertura } from '../../lib/aula/piloto541';
 import { palavrasComoExercicios } from '../../lib/aula/itensRevisaveis';
 import { SEM_REGISTRO, registrarSessao, type ResultadosSessao, type ResumoRegistro } from '../../lib/aula/registroFinal';
@@ -690,7 +690,15 @@ function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resulta
           {regras.map((x) => <li key={x} className={css.regra}>{x}</li>)}
         </ul>
       )}
-      {r.total > 0 && <p className={css.texto}>{C.acertos(r.acertos, r.total)}</p>}
+      {r.total > 0 && (
+        <p className={css.texto}>
+          {r.acertos > 0
+            ? C.acertos(r.acertos, r.total)
+            : (LOCALE.codigo === 'en'
+              ? 'Session reviewed with support — try the next step without opening the answer.'
+              : 'Sessão percorrida com apoio — tente a próxima etapa sem abrir a resposta.')}
+        </p>
+      )}
       <div role="status" aria-live="polite">
         {resumo && r.gravado && (
           <p className={css.revisao}>
@@ -732,7 +740,11 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
   const chave = chaveSessao(idioma, aula, sessao.sessao);
   const uidAtual = usuario?.uid ?? null;
   const inicial = useMemo(() => lerSalvoCiclos(chave), [chave, uidAtual]);
-  const [idx, setIdx] = useState(() => Math.max(0, Math.min(inicial.pos, total - 1)));
+  const [idx, setIdx] = useState(() => {
+    if (inicial.pos > 0) return Math.max(0, Math.min(inicial.pos, total - 1));
+    const temProgresso = !!inicial.aberturaOk || Object.keys(inicial.ex).length > 0 || Object.keys(inicial.voc).length > 0;
+    return temProgresso ? primeiraEtapaPendente(roteiro, { ex: inicial.ex, voc: inicial.voc }, !!inicial.aberturaOk) : 0;
+  });
   const [resultados, setResultados] = useState<ResultadosSessao>({ ex: inicial.ex, voc: inicial.voc });
   const [aberturaOk, setAberturaOk] = useState(() => !!inicial.aberturaOk);
   const piloto = useMemo(() => pilotoAbertura(idioma, dia, explicacao), [idioma, dia, explicacao]);

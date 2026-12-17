@@ -184,3 +184,19 @@ export function objetivoCurto(texto: string, max = 220): { curto: string; resto:
   }
   return { curto, resto: frases.slice(i).join(' ') };
 }
+
+
+/** Lote 08: deriva o ponto de retorno da primeira atividade pendente sem perder prática livre. */
+export function primeiraEtapaPendente(
+  roteiro: Etapa[],
+  resultados: { ex: Record<number, boolean>; voc: Record<number, boolean> },
+  aberturaOk: boolean,
+): number {
+  for (let i = 0; i < roteiro.length; i++) {
+    const e = roteiro[i];
+    if (e.tipo === 'abertura' && !aberturaOk) return i;
+    if (e.tipo === 'pratica' && !e.indices.every((idx) => typeof resultados.ex[idx] === 'boolean')) return i;
+    if (e.tipo === 'escuta' && e.itens.some((_, k) => typeof resultados.voc[e.primeiro + k] !== 'boolean')) return i;
+  }
+  return Math.max(0, roteiro.length - 1);
+}
