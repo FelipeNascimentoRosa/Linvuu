@@ -284,8 +284,10 @@ function FraseTransformavel({ piloto, idioma }: { piloto: PilotoAbertura; idioma
 /** Cena interativa pós-abertura: uma fala por vez com áudio individual/sequencial, tradução ocultável e opção de ver tudo. */
 function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDialogo; idioma: string; piloto: PilotoAbertura | null; aoAvancar?: () => void }) {
   const C = textosCiclos();
+  const en = LOCALE.codigo === 'en';
   const [falaIdx, setFalaIdx] = useState(0);
   const [completo, setCompleto] = useState(false);
+  const [anteriorAberta, setAnteriorAberta] = useState(false);
   const [tradAberta, setTradAberta] = useState<Record<number, boolean>>({});
   const [somEstado, setSomEstado] = useState<'parado' | 'carregando' | 'tocando' | 'erro'>('parado');
   const [tocandoCena, setTocandoCena] = useState<number | null>(null);
@@ -294,6 +296,7 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
 
   const linhas = bloco.linhas;
   const atual = linhas[falaIdx];
+  const anterior = falaIdx > 0 ? linhas[falaIdx - 1] : null;
   const falantePrincipal = linhas[0]?.personagem;
 
   const limparAudio = () => { ctrl.current?.abort(); parar(); setSomEstado('parado'); setTocandoCena(null); };
@@ -329,13 +332,16 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
   };
 
   const ehDaAbertura = (texto: string) => !!piloto && texto.toLowerCase().includes(piloto.fraseCompleta.toLowerCase());
+  const ehFalanteB = (p?: string) => !!p && !!falantePrincipal && p !== falantePrincipal;
 
   return (
     <div className={css.cena}>
       <div className={css.cenaTopo}>
         <div>
           {bloco.titulo && <p className={css.cenaTitulo}>{bloco.titulo}</p>}
-          {bloco.contexto && <p className={css.cenaContexto}>{bloco.contexto}</p>}
+          <p className={css.cenaIntencao}>
+            {bloco.contexto || (en ? 'Follow each speaker and notice how the phrase shifts.' : 'Acompanhe quem fala e observe como a resposta muda na cena.')}
+          </p>
         </div>
         <button type="button" className="btn btn-ghost" onClick={() => setCompleto((v) => !v)}>
           {completo ? C.modoGuiado : C.verDialogoInteiro}
@@ -353,34 +359,54 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
       </div>
 
       {!completo && atual ? (
-        <article className={`${css.falaCard} ${atual.personagem === falantePrincipal ? css.falaA : css.falaB}`}>
-          <div className={css.falaMeta}>
-            <span className={css.falaAutor}>{atual.personagem || C.faseCena}</span>
-            <span className={css.falaNum}>{C.falaDe(falaIdx + 1, linhas.length)}</span>
-          </div>
-          {ehDaAbertura(atual.ru) && <p className={css.falaBadge}>{C.fraseDaAbertura}</p>}
-          <p className={css.falaTexto} lang={html(idioma)}>{atual.ru}</p>
-          <div className={css.falaAcoes}>
-            <button type="button" className={css.pilotoSomBtn} aria-busy={tocandoCena === falaIdx && somEstado === 'carregando' ? 'true' : undefined} aria-pressed={tocandoCena === falaIdx && somEstado === 'tocando'} onClick={() => void ouvirLinha(falaIdx)}>
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
-              {tocandoCena === falaIdx && somEstado === 'tocando' ? C.pararAudio : C.ouvirFala}
-            </button>
-            <button type="button" className={css.revelar} aria-expanded={!!tradAberta[falaIdx]} onClick={() => setTradAberta((t) => ({ ...t, [falaIdx]: !t[falaIdx] }))}>
-              {tradAberta[falaIdx] ? C.esconderTraducao : C.verTraducao}
-            </button>
-          </div>
-          {tradAberta[falaIdx] && <p className={css.falaTrad} role="status">{atual.pt}</p>}
-          <div className={css.falaNav}>
-            <button type="button" className="btn btn-ghost" disabled={falaIdx === 0} onClick={() => { limparAudio(); setFalaIdx((i) => Math.max(0, i - 1)); }}>{C.falaAnterior}</button>
-            {falaIdx < linhas.length - 1
-              ? <button type="button" className="btn btn-primary" onClick={() => { limparAudio(); setFalaIdx((i) => Math.min(linhas.length - 1, i + 1)); }}>{C.proximaFala}</button>
-              : aoAvancar && <button type="button" className="btn btn-primary" onClick={aoAvancar}>{C.irParaPalavras}</button>}
-          </div>
-        </article>
+        <div className={css.cenaPalco}>
+          {anterior && (
+            <div className={css.falaAnteriorWrap}>
+              <button type="button" className={css.falaAnteriorBtn} aria-expanded={anteriorAberta} onClick={() => setAnteriorAberta((v) => !v)}>
+                <span>{en ? `Previous turn (${anterior.personagem})` : `Fala anterior (${anterior.personagem})`}</span>
+                <span>{anteriorAberta ? (en ? 'Hide' : 'Recolher') : (en ? 'Review' : 'Rever')}</span>
+              </button>
+              {anteriorAberta && (
+                <div className={css.falaAnteriorPainel}>
+                  <p className={css.falaTextoAnterior} lang={html(idioma)}>{anterior.ru}</p>
+                  <p className={css.falaTradAnterior}>{anterior.pt}</p>
+                  <button type="button" className={css.revelar} onClick={() => void ouvirLinha(falaIdx - 1)}>
+                    {C.ouvirFala}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          <article className={`${css.falaCard} ${ehFalanteB(atual.personagem) ? `${css.falaB} ${css.falaPosB}` : `${css.falaA} ${css.falaPosA}`}`}>
+            <div className={css.falaMeta}>
+              <span className={css.falaAutor}>{atual.personagem || C.faseCena}</span>
+              <span className={css.falaNum}>{C.falaDe(falaIdx + 1, linhas.length)}</span>
+            </div>
+            {ehDaAbertura(atual.ru) && <p className={css.falaBadge}>{C.fraseDaAbertura}</p>}
+            <p className={css.falaTexto} lang={html(idioma)}>{atual.ru}</p>
+            <div className={css.falaAcoes}>
+              <button type="button" className={css.pilotoSomBtn} aria-busy={tocandoCena === falaIdx && somEstado === 'carregando' ? 'true' : undefined} aria-pressed={tocandoCena === falaIdx && somEstado === 'tocando'} onClick={() => void ouvirLinha(falaIdx)}>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
+                {tocandoCena === falaIdx && somEstado === 'tocando' ? C.pararAudio : C.ouvirFala}
+              </button>
+              <button type="button" className={css.revelar} aria-expanded={!!tradAberta[falaIdx]} onClick={() => setTradAberta((t) => ({ ...t, [falaIdx]: !t[falaIdx] }))}>
+                {tradAberta[falaIdx] ? C.esconderTraducao : C.verTraducao}
+              </button>
+            </div>
+            {tradAberta[falaIdx] && <p className={css.falaTrad} role="status">{atual.pt}</p>}
+            <div className={css.falaNav}>
+              <button type="button" className="btn btn-ghost" disabled={falaIdx === 0} onClick={() => { limparAudio(); setAnteriorAberta(false); setFalaIdx((i) => Math.max(0, i - 1)); }}>{C.falaAnterior}</button>
+              {falaIdx < linhas.length - 1
+                ? <button type="button" className="btn btn-primary" onClick={() => { limparAudio(); setAnteriorAberta(false); setFalaIdx((i) => Math.min(linhas.length - 1, i + 1)); }}>{C.proximaFala}</button>
+                : aoAvancar && <button type="button" className="btn btn-primary" onClick={aoAvancar}>{C.irParaPalavras}</button>}
+            </div>
+          </article>
+        </div>
       ) : (
         <ul className={css.cenaLista}>
           {linhas.map((l, i) => (
-            <li key={i} className={`${css.falaLinha} ${l.personagem === falantePrincipal ? css.falaA : css.falaB} ${tocandoCena === i ? css.falaAtiva : ''}`}>
+            <li key={i} className={`${css.falaLinha} ${ehFalanteB(l.personagem) ? css.falaB : css.falaA} ${tocandoCena === i ? css.falaAtiva : ''}`}>
               <div className={css.falaLinhaTopo}>
                 <span className={css.falaAutor}>{l.personagem}</span>
                 {ehDaAbertura(l.ru) && <span className={css.falaBadge}>{C.fraseDaAbertura}</span>}

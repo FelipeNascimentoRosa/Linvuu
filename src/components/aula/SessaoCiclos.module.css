@@ -255,3 +255,17 @@
   .ilustra{height:96px}
   .janela{max-width:180px}
 }
+
+/* Ficha 03: CenaInterativa com posição por interlocutor e fala anterior recolhível */
+.cenaIntencao{margin:4px 0 0;font-size:15px;line-height:1.45;font-weight:600;color:var(--piloto-texto-2)}
+.cenaPalco{display:grid;gap:10px}
+.falaPosA,.falaPosB{width:100%}
+@media (min-width:640px){
+  .falaPosA{max-width:88%;justify-self:start}
+  .falaPosB{max-width:88%;justify-self:end}
+}
+.falaTextoAnterior{margin:0;font-size:16px;line-height:1.35;color:var(--piloto-texto)}
+.falaAnteriorWrap{display:grid;gap:6px}
+.falaAnteriorBtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--piloto-borda);background:var(--piloto-papel-suave);color:var(--piloto-texto-2);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+.falaAnteriorPainel{display:grid;gap:6px;padding:12px 14px;border-radius:12px;background:var(--piloto-papel-suave);border:1px solid var(--piloto-borda)}
+.falaTradAnterior{margin:0;font-size:14px;color:var(--piloto-texto-2)}
