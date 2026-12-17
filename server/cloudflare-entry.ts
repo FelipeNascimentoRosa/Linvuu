@@ -16,6 +16,7 @@ configurarCloudflare(
   {
     ASSETS: cfEnv.ASSETS as CfAssetsBinding | undefined,
     CONTENT_BUCKET: cfEnv.CONTENT_BUCKET as CfR2BucketBinding | undefined,
+    AUDIO_BUCKET: cfEnv.AUDIO_BUCKET as CfR2BucketBinding | undefined,
   },
   hotBundle as { files: Record<string, string>; dirs: Record<string, string[]> },
 );
@@ -24,4 +25,3 @@ const app = criarApp();
 app.listen(3000);
 
 export default httpServerHandler({ port: 3000 });
-

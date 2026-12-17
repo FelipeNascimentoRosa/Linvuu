@@ -1,20 +1,31 @@
 ﻿// Camada de leitura para Cloudflare Workers: substitui leituras de disco (`fs`) por
 // 1) pacote em memória (`cf-hot-content.json`) para metadados síncronos de arranque,
 // 2) R2 (`CONTENT_BUCKET`) sob demanda com cache em memória para aulas/gramáticas/livros,
-// 3) Workers Static Assets (`ASSETS`) para `index.html`, `robots*.txt`, `llms*.txt`, `.vite/manifest.json` e prerender.
+// 3) Workers Static Assets (`ASSETS`) para `index.html`, `robots*.txt`, `llms*.txt`, `.vite/manifest.json` e prerender,
+// 4) R2 (`AUDIO_BUCKET`) para streaming direto de áudio privado sem expor URL pública ou copiar tudo em memória.
 
 export interface CfAssetsBinding {
   fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
 }
 
+export interface CfR2ObjectBody {
+  text(): Promise<string>;
+  body: ReadableStream<Uint8Array>;
+  size: number;
+  etag?: string;
+  httpEtag?: string;
+  range?: { offset: number; length: number };
+}
+
 export interface CfR2BucketBinding {
-  get(key: string): Promise<{ text(): Promise<string> } | null>;
-  head(key: string): Promise<unknown | null>;
+  get(key: string, options?: { range?: { offset?: number; length?: number; suffix?: number } }): Promise<CfR2ObjectBody | null>;
+  head(key: string): Promise<{ size: number; etag?: string; httpEtag?: string } | null>;
 }
 
 type CfBindings = {
   ASSETS?: CfAssetsBinding;
   CONTENT_BUCKET?: CfR2BucketBinding;
+  AUDIO_BUCKET?: CfR2BucketBinding;
 };
 
 type HotBundle = {
@@ -35,6 +46,14 @@ export function configurarCloudflare(b: CfBindings, hot?: HotBundle): void {
   (globalThis as { __CF_WORKER__?: boolean }).__CF_WORKER__ = true;
   bindings = b;
   if (hot) hotBundle = hot;
+}
+
+export function cfAudioBucket(): CfR2BucketBinding | undefined {
+  return bindings.AUDIO_BUCKET;
+}
+
+export function cfTemAudioBucket(): boolean {
+  return Boolean(bindings.AUDIO_BUCKET);
 }
 
 const norm = (p: string): string => p.replace(/\\/g, '/').replace(/^\/+/, '');
