@@ -1,3 +1,4 @@
+import { registrarPdf } from './livros-pdf';
 // Cobrança da Linvuu: Stripe (site) e Google Play via RevenueCat (app) são as fontes da verdade. O navegador manda o token de login (Firebase);
 // o servidor confere o token, acha o cliente no Stripe pelo uid e responde se o acesso está ativo. O resultado fica gravado em
 // `acessos/{uid}` (server/acesso.ts), renovado pelo webhook a cada evento; a regra está em server/acesso-calculo.ts.
@@ -401,13 +402,18 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
 
 /** Livro de gramática: só entrega o HTML para quem tem acesso ativo (assinatura ou pacote pago). Nunca fica em public/. */
 export function registrarLivroProtegido(app: Express) {
-  app.get('/api/livros/gramatica-ru', async (req: Request, res: Response) => {
-    if (!cobrancaConfigurada()) { res.status(503).json({ error: 'Indisponível no momento.' }); return; }
+  const autorizarLivro = async (req: Request, res: Response) => {
+    if (!cobrancaConfigurada()) { res.status(503).json({ error: 'Indisponível no momento.' }); return false; }
     const u = await usuario(req);
-    if (!u) { res.status(401).json({ error: 'Entre na sua conta.' }); return; }
+    if (!u) { res.status(401).json({ error: 'Entre na sua conta.' }); return false; }
     let a: Acesso;
-    try { a = await acesso(u); } catch (e) { console.error('livro', e); res.status(503).json({ error: 'Indisponível no momento.' }); return; }
-    if (!a.ativa) { res.status(402).json({ error: 'Assinatura necessária.' }); return; }
+    try { a = await acesso(u); } catch (e) { console.error('livro', e); res.status(503).json({ error: 'Indisponível no momento.' }); return false; }
+    if (!a.ativa) { res.status(402).json({ error: 'Assinatura necessária.' }); return false; }
+    return true;
+  };
+  registrarPdf(app, autorizarLivro);
+  app.get('/api/livros/gramatica-ru', async (req: Request, res: Response) => {
+    if (!await autorizarLivro(req, res)) return;
     res.setHeader('Cache-Control', 'private, no-store');
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     try {

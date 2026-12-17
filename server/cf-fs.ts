@@ -25,6 +25,7 @@ export interface CfR2BucketBinding {
 type CfBindings = {
   ASSETS?: CfAssetsBinding;
   CONTENT_BUCKET?: CfR2BucketBinding;
+  LIVROS_BUCKET?: CfR2BucketBinding;
   AUDIO_BUCKET?: CfR2BucketBinding;
 };
 
@@ -47,6 +48,8 @@ export function configurarCloudflare(b: CfBindings, hot?: HotBundle): void {
   bindings = b;
   if (hot) hotBundle = hot;
 }
+
+export const cfLivrosBucket = () => bindings.LIVROS_BUCKET;
 
 export function cfAudioBucket(): CfR2BucketBinding | undefined {
   return bindings.AUDIO_BUCKET;

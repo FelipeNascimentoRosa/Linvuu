@@ -27,6 +27,7 @@
     ]
   },
   "r2_buckets": [
+    { "binding": "LIVROS_BUCKET", "bucket_name": "linvuu-livros-pdf" },
     {
       "binding": "CONTENT_BUCKET",
       "bucket_name": "linvuu-content"

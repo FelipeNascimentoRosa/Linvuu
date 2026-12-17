@@ -69,6 +69,7 @@ try {
         if(status===200 && (path.startsWith('/api/aula/')||path.includes('livros/')))assert.match(res.headers['cache-control'],/no-store/);
         return res.headers['content-type']?.includes('json')?JSON.parse(data):null;
       }
+      const pdf='/api/livros/'+(usd?'br':'en')+'/pdf';
       const checkout='/api/billing/checkout', status='/api/billing/status', aula='/api/aula/'+idioma+'/', audio='/api/audio/'+idioma+'/00000000.mp3', livro='/api/livros/gramatica-ru';
       if(usd && ['anual-pix','plus'].includes(plano)){await api(checkout,400,{plano});continue;}
       await api(checkout,401,{plano},false);
@@ -83,7 +84,7 @@ try {
       await api(aula+'9',403);
       const antes=consultasR2;
       await api(audio,403);assert.equal(consultasR2,antes);
-      await api(livro,402);
+      await api(livro,402);await api(pdf,401,undefined,false);await api(pdf,402);
       const base='https://'+host+'/assinatura';
       await api(checkout,200,{plano});
       const primeira=chave;
@@ -115,7 +116,7 @@ try {
       const tipo=pacote?'checkout.session.async_payment_succeeded':'customer.subscription.updated';
       await evento(tipo,2);await evento(tipo,2);
       assert.equal((await api(status,200)).ativa,true);
-      await api(aula+'9',200);await api(audio,302);await api(livro,200);
+      await api(aula+'9',200);await api(audio,302);await api(livro,200);await api(pdf,503); // acesso ativo, sem binding local
       await api(checkout,409,{plano:'mensal'});
       if(!pacote){
         await api('/api/billing/portal',200,{});
@@ -128,7 +129,7 @@ try {
         sessao.payment_intent={id:charge.payment_intent,latest_charge:charge};
         await evento('charge.refunded',3,charge);
       }
-      await api(aula+'9',403);await api(audio,403);await api(livro,402);
+      await api(aula+'9',403);await api(audio,403);await api(livro,402);await api(pdf,402);
       console.log('OK',host,plano);
     }
   }
