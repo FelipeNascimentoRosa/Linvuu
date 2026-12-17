@@ -37,8 +37,8 @@ export function registrarWebhookCobranca(app: Express, deps: Dependencias) {
     }
     let evento: Stripe.Event;
     try {
-      // constructEvent também verifica o timestamp (tolerância padrão de 300 s).
-      evento = deps.stripe.webhooks.constructEvent(req.body, assinatura, segredo);
+      // Web Crypto no Worker exige a API assíncrona. Mantém a tolerância padrão de 300 s.
+      evento = await deps.stripe.webhooks.constructEventAsync(req.body, assinatura, segredo);
     } catch {
       res.status(400).json({ error: 'Assinatura inválida.' }); return;
     }
