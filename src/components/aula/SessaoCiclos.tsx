@@ -1,3 +1,4 @@
+import { opcoesDeSentido } from '../../lib/aula/sentidos';
 import { Janela } from './Janela';
 /** Player da aula em ciclos curtos (Web). Mesmo conteúdo da sessão, organizado em etapas pequenas:
  *  abertura → escuta ativa → [passo de teoria → exercícios] → séries → fala → fechamento conectado à revisão e ao livro.
@@ -472,20 +473,7 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
   const marcadas = itens.filter((_, k) => typeof notas[primeiro + k] === 'boolean').length;
   const atual = itens[pos];
 
-  // Opções determinísticas de sentido extraídas somente dos próprios itens do bloco (zero texto fabricado)
-  const opcoesSentido = useMemo(() => {
-    if (!atual || itens.length < 2) return [];
-    const distratores = itens
-      .filter((x, idx) => idx !== pos && x.pt && x.pt !== atual.pt)
-      .map((x) => x.pt)
-      .filter((v, i, a) => a.indexOf(v) === i)
-      .slice(0, 2);
-    if (!distratores.length) return [];
-    const lista = [atual.pt, ...distratores];
-    const rot = pos % lista.length;
-    return [...lista.slice(rot), ...lista.slice(0, rot)];
-  }, [itens, pos, atual]);
-
+  const opcoesSentido = useMemo(() => opcoesDeSentido(itens, pos, en), [itens, pos, en]);
   const acertouSentido = !!atual && escolhaSentido === atual.pt;
 
   const trocarPos = (novo: number) => {
@@ -531,7 +519,7 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
           )}
         </div>
 
-        {opcoesSentido.length >= 2 && (
+        {opcoesSentido.length >= 2 && (!aberto || acertouSentido) && (
           <div className={css.sentidoBloco}>
             <p className={css.sentidoTitulo}>{en ? 'Which meaning matches this item?' : 'Qual é o sentido deste trecho?'}</p>
             <div className={css.sentidoOpcoes} role="group" aria-label={en ? 'Choose meaning' : 'Escolher sentido'}>
@@ -542,8 +530,9 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
                   <button
                     key={op}
                     type="button"
-                    className={`${css.sentidoBtn} ${ok ? css.sentidoBtnOk : sel ? css.sentidoBtnErro : ''}`}
+                    className={`${css.sentidoBtn} ${ok ? css.sentidoBtnOk : sel ? css.sentidoBtnComparar : ''}`}
                     aria-pressed={sel}
+                    disabled={aberto && !sel}
                     onClick={() => { setEscolhaSentido(op); if (op === atual.pt) setAberto(true); }}
                   >
                     {op}
@@ -552,16 +541,16 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
               })}
             </div>
             {escolhaSentido && (
-              <p className={`${css.pilotoRetorno} ${acertouSentido ? css.pilotoOk : css.pilotoErro}`} role="status">
+              <p className={`${css.pilotoRetorno} ${acertouSentido ? css.pilotoOk : css.notaComparar}`} role="status">
                 {acertouSentido
-                  ? (en ? 'You identified the answer. Repeat the phrase aloud and mark below.' : 'Você identificou a resposta. Repita o trecho e marque abaixo.')
-                  : (en ? 'Almost — that meaning belongs to another item. Try another option.' : 'Quase — esse sentido pertence a outro item. Tente outra opção.')}
+                  ? (en ? 'That matches the lesson. Say it aloud, then rate your recall.' : 'É a tradução desta aula. Repita em voz alta e avalie o que lembrou.')
+                  : (en ? 'Choose again or reveal the translation used in this lesson.' : 'Tente outra opção ou confira a tradução usada nesta aula.')}
               </p>
             )}
           </div>
         )}
 
-        <button type="button" className={css.revelar} aria-expanded={aberto} onClick={() => setAberto((a) => !a)}>
+        <button type="button" className={css.revelar} aria-expanded={aberto} onClick={() => { setEscolhaSentido(null); setAberto((a) => !a); }}>
           {aberto ? C.esconder : C.revelar}
         </button>
         {aberto && (
