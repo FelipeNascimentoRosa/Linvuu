@@ -16,6 +16,7 @@ configurarCloudflare(
   {
     ASSETS: cfEnv.ASSETS as CfAssetsBinding | undefined,
     CONTENT_BUCKET: cfEnv.CONTENT_BUCKET as CfR2BucketBinding | undefined,
+    LIVROS_BUCKET: cfEnv.LIVROS_BUCKET as CfR2BucketBinding | undefined,
     AUDIO_BUCKET: cfEnv.AUDIO_BUCKET as CfR2BucketBinding | undefined,
   },
   hotBundle as { files: Record<string, string>; dirs: Record<string, string[]> },

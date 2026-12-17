@@ -116,3 +116,8 @@
 .lvr > section > p,.lvr-direitos{max-width:70ch} /* medida de leitura (detector: linha ≤ 80 caracteres) */
 
 .lvr-titulo-idioma{white-space:nowrap;font-family:var(--font-body);font-size:.45em;font-weight:600;letter-spacing:.02em;color:var(--grafite-80)}
+
+.lvr-pdf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:18px 0;border-block:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);font-size:1rem;line-height:1.5}
+.lvr-pdf strong{font-family:var(--lvr-serif);font-size:1.22rem}
+.lvr-pdf [role=status]:not(:empty){flex-basis:100%}
+.lvr-pdf [role=status]:empty{display:none}

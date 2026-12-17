@@ -1,3 +1,4 @@
+import { LivroPdf } from '../components/LivroPdf';
 import { CABECALHO_EM_BRANCO, nomeDaTabela, nomesUnicos } from '../lib/tabelaAcessivel';
 import { ALFABETO_DO_CURSO, DUVIDA_DO_CURSO, caminhoAlfabeto } from '../lib/materiaisRelacionados';
 import { Autoria } from '../components/Autoria';
@@ -146,6 +147,7 @@ export function LivroPagina() {
             <Link className="btn btn-primary" to={caminhoCapitulo(m.id, CAPITULOS_GRATIS[0])}>{t.lerCap1}</Link>
             <Link className="btn btn-ok" to={`/curso/${m.id}`}>{t.estudar(m.nome)}</Link>
           </div>
+          <LivroPdf id={m.id} />
         </div>
       </header>
       {LOCALE.codigo === 'pt-BR' && ALFABETO_DO_CURSO[m.id] && <p className="lvr-sub">Antes do capítulo 1, vale o <Link to={caminhoAlfabeto(ALFABETO_DO_CURSO[m.id])}>{`guia gratuito do alfabeto de ${m.nome.toLowerCase()}`}</Link>: letras e sons em uma página, com áudio.</p>}
