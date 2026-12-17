@@ -107,7 +107,7 @@ for (const u of urls) {
       // Fora do HTML pré-renderizado: avisos que dependem do visitante (cookies, sugestão de idioma).
       root.querySelectorAll('.analytics-consent, .sugestao-idioma, script, [data-sem-prerender]').forEach((e) => e.remove());
       // Sem ouvintes no HTML estático. O React substitui esses botões pelos ativos ao montar o guia.
-      root.querySelectorAll('.dg-opcoes button').forEach((botao) => { botao.disabled = true; });
+      root.querySelectorAll('.dg-opcoes button, [data-acerto] button').forEach((botao) => { botao.disabled = true; });
       return root.innerHTML;
     });
     const h1 = (html.match(/<h1[\s>]/g) || []).length;

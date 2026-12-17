@@ -75,6 +75,14 @@ export default function Dia() {
 
   const fase = aula && FASES.find((f) => f.id === aula.fase);
 
+  const primeira = dia === 1 && !!aula?.sessao;
+  const dadosAula = aula && (
+    <p className="dia-meta">
+      {aula.aula ? T.kickerAula(aula.aula.numero, aula.sessao?.sessao.replace('S', '') ?? '', aula.aula.sessoes, aula.sessao?.duracaoMin ?? 30) : T.kickerDia(dia, total, fase?.titulo ?? '', NIVEL_LABEL[aula.nivel])}
+      {aula.aula && <> · {aula.aula.titulo}</>}
+    </p>
+  );
+
   return (
     <div className="pagina pagina-aluno">
     <AreaAluno idioma={curso!.id} nome={curso!.nome} dia={dia}>
@@ -104,13 +112,10 @@ export default function Dia() {
             {/* O título vem primeiro; a posição na trilha vira uma linha abaixo dele (antes eram dois rótulos empilhados
                 acima do h1 — proibição «kicker-above-heading» do Impeccable, auditoria de 13/11/2026). */}
             <h1 className="pagina-h1">{aula.aula && aula.titulo.startsWith(`${aula.aula.titulo}: `) ? aula.titulo.slice(aula.aula.titulo.length + 2) : aula.titulo}{curso && <span className="dia-titulo-idioma">{` · ${curso.nome}`}</span>}</h1>
-            <p className="dia-meta">
-              {aula.aula ? T.kickerAula(aula.aula.numero, aula.sessao?.sessao.replace('S', '') ?? '', aula.aula.sessoes, aula.sessao?.duracaoMin ?? 30) : T.kickerDia(dia, total, fase?.titulo ?? '', NIVEL_LABEL[aula.nivel])}
-              {aula.aula && <> · {aula.aula.titulo}</>}
-            </p>
-            {telaLarga()
+            {!primeira && dadosAula}
+            {!primeira && telaLarga()
               ? <p className="lead">{aula.aula ? T.objetivoAula(aula.aula.objetivo) : T.objetivoDia(aula.objetivo)}</p>
-              : <details className="aa-objetivo"><summary>{T.objetivoRotulo}</summary><p>{aula.aula ? aula.aula.objetivo : T.objetivoDia(aula.objetivo)}</p></details>}
+              : <details className="aa-objetivo"><summary>{T.objetivoRotulo}</summary>{primeira && dadosAula}<p>{aula.aula ? aula.aula.objetivo : T.objetivoDia(aula.objetivo)}</p></details>}
             {aula.status !== 'publicada' && <span className={`pill pill-aula-${aula.status}`}>{STATUS_AULA[aula.status]}</span>}
           </header>
 
@@ -122,10 +127,10 @@ export default function Dia() {
 
           {aula.sessao ? (
             <>
-            {dia === 1 && (() => { const g = GUIA_SESSAO[LOCALE.codigo] ?? GUIA_SESSAO['pt-BR']; return (
+              <Sessao key={`${curso!.id}:${dia}`} nomeIdioma={LOCALE.codigo === 'en' ? curso!.nome : curso!.nome.toLowerCase()} explicacao={aula.idiomas.explicacaoEfetiva} sessao={aula.sessao} idioma={curso!.id} aula={aula.aula?.numero ?? dia} sessoesDaAula={aula.aula?.sessoes} dia={dia} proximo={dia < total ? destino(curso!.id, dia + 1) : undefined} />
+          {dia === 1 && (() => { const g = GUIA_SESSAO[LOCALE.codigo] ?? GUIA_SESSAO['pt-BR']; return (
               <details className="guia-sessao" open={(import.meta.env.VITE_ALVO === 'apk' || Capacitor.isNativePlatform()) && telaLarga()}><summary>{g.titulo}</summary><ol>{g.passos.map((x) => <li key={x}>{x}</li>)}</ol></details>
             ); })()}
-            <Sessao key={`${curso!.id}:${dia}`} nomeIdioma={LOCALE.codigo === 'en' ? curso!.nome : curso!.nome.toLowerCase()} explicacao={aula.idiomas.explicacaoEfetiva} sessao={aula.sessao} idioma={curso!.id} aula={aula.aula?.numero ?? dia} sessoesDaAula={aula.aula?.sessoes} dia={dia} proximo={dia < total ? destino(curso!.id, dia + 1) : undefined} />
             </>
           ) : (
             <div className="camadas">

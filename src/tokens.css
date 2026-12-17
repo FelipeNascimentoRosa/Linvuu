@@ -260,3 +260,10 @@
 --piloto-borda-forte:rgba(16,63,66,.48);
 --piloto-trilha:rgba(16,63,66,.14);
 }
+
+:root {
+  --cena-tinta:#103b3e; --cena-ceu:#8be1d6; --cena-menta:#89f4c6;
+  --cena-coral:#ff6b4b; --cena-mesa:#ffa270; --cena-sol:#ffda67;
+  --cena-nata:#fffaec; --cena-mel:#ffac26; --cena-sombra:#be4b34;
+  --cena-bosque:#154e49; --cena-lago:#2c9285;
+}

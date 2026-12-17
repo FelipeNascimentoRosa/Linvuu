@@ -548,3 +548,21 @@ main.site-camadas{min-height:100vh}
 .gb-armadilha{margin:1.6rem 0;padding:16px 20px;border-left:4px solid var(--ocre-claro);border-radius:12px;background:var(--site-cartao)}
 .gb-armadilha .pagina-h2{margin-top:0}
 .gb-continuar{margin:2rem 0}
+
+.site-camadas .area-aluno .aa-leitura:has(.sessao [data-acerto]) .dia-header{padding:0;margin:0 0 8px;border:0}
+.site-camadas .area-aluno .aa-leitura:has(.sessao [data-acerto]) .pagina-h1{font-size:22px;line-height:1.15}
+.site-camadas .area-aluno .aa-leitura:has(.sessao [data-acerto]) .dia-meta{margin:4px 0;font-size:14px}
+@media(max-width:900px){
+  .site-camadas .area-aluno .aa-leitura:has(.sessao [data-acerto]){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px}
+  .site-camadas .area-aluno .aa-leitura:has(.sessao [data-acerto]) > *{grid-column:1/-1}
+  .site-camadas .area-aluno .aa-leitura:has(.sessao [data-acerto]) > .navegacao{grid-column:1;margin:0;align-self:start}
+  .site-camadas .area-aluno .aa-leitura:has(.sessao [data-acerto]) > .dia-header{grid-column:2;margin:0}
+  .site-camadas .area-aluno .aa-leitura:has(.sessao [data-acerto]) .pagina-h1{font-size:18px}
+  .site-camadas .area-aluno .aa-leitura:has(.sessao [data-acerto]) .aa-objetivo{margin:0}
+}
+@media(max-width:600px){
+  .site-camadas .area-aluno[data-recolhida]:has(.sessao [data-acerto]) .aa-topo{padding-block:0}
+  .site-camadas .area-aluno[data-recolhida]:has(.sessao [data-acerto]) .aa-titulo strong{display:none}
+  .site-camadas .area-aluno .aa-leitura:has(.sessao [data-acerto]) .pagina-h1{margin-block:0}
+  .site-camadas .area-aluno .aa-leitura:has(.sessao [data-acerto]) .dia-titulo-idioma{display:none}
+}

@@ -1,3 +1,4 @@
+import { Janela } from './Janela';
 /** Player da aula em ciclos curtos (Web). Mesmo conteúdo da sessão, organizado em etapas pequenas:
  *  abertura → escuta ativa → [passo de teoria → exercícios] → séries → fala → fechamento conectado à revisão e ao livro.
  *
@@ -84,6 +85,10 @@ function EstrelaPiloto({ feliz }: { feliz: boolean }) {
   );
 }
 
+function normalizarTentativa(frase: string) {
+  return frase.normalize('NFC').toLowerCase().replace(/[.,!?¡¿]/g, '').trim().replace(/\s+/g, ' ');
+}
+
 function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: PilotoAbertura; idioma: string; jaAcertou: boolean; aoAcertar: () => void }) {
   const C = textosCiclos();
   const [escolha, setEscolha] = useState(() => (jaAcertou ? piloto.resposta : ''));
@@ -92,6 +97,12 @@ function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: Pilo
   const mediu = useRef<{ som?: boolean; acerto?: boolean; transf?: boolean }>({});
   useEffect(() => () => ctrl.current?.abort(), []);
   const certo = escolha === piloto.resposta;
+  const en = LOCALE.codigo === 'en';
+  const [tentativa, escrever] = useState('');
+  const [comparou, comparar] = useState(false);
+  const [consultou, consultar] = useState(false);
+  const coincide = comparou && normalizarTentativa(tentativa) === normalizarTentativa(piloto.modelo);
+  const retorno = useRef<HTMLParagraphElement>(null);
   const [inicio, fim] = piloto.frase.split('_');
   const ouvir = async () => {
     if (som === 'tocando' || som === 'carregando') { ctrl.current?.abort(); parar(); setSom('parado'); return; }
@@ -103,62 +114,77 @@ function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: Pilo
     if (!ac.signal.aborted) setSom(r === 'erro' ? 'erro' : 'parado');
   };
   return (
-    <div className={css.piloto}>
-      <div className={css.pilotoTopo}>
-        <div>
-          <p className={css.pilotoSit}>{piloto.situacao}</p>
-          <p className={css.pilotoObj}>{piloto.objetivo}</p>
+    <div className={css.piloto} data-acerto={certo}>
+      <div className={css.ilustra}><Janela idioma={idioma} mudou={coincide} /></div>
+      <div className={css.atividade}>
+        <div className={css.pilotoTopo}>
+          <div>
+            <p className={css.pilotoSit}>{piloto.situacao}</p>
+            <p className={css.pilotoObj}>{piloto.objetivo}</p>
+          </div>
+          <EstrelaPiloto feliz={certo} />
         </div>
-        <EstrelaPiloto feliz={certo} />
-      </div>
-      <p className={css.pilotoFrase} lang={html(idioma)}>
-        {inicio}<strong>{certo ? piloto.resposta : '…'}</strong>{fim}
-      </p>
-      <div className={css.pilotoSomLinha}>
-        <button type="button" className={css.pilotoSomBtn} aria-busy={som === 'carregando' ? 'true' : undefined} aria-pressed={som === 'tocando'} data-erro={som === 'erro' ? 'true' : undefined} onClick={ouvir}>
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
-          {som === 'tocando' ? C.pararAudio : C.ouvirPedido}
-        </button>
-        <span className={css.dica} role={som === 'erro' ? 'status' : undefined}>{som === 'erro' ? (LOCALE.codigo === 'en' ? 'Audio unavailable — try again or continue silently.' : 'Áudio indisponível — tente de novo ou siga em silêncio.') : C.semSomDica}</span>
-      </div>
-      {!certo && (
-        <div className={css.pilotoOpcoes}>
-          {piloto.opcoes.map((o) => (
-            <button
-              key={o}
-              type="button"
-              lang={html(idioma)}
-              className={css.pilotoOpcao}
-              aria-pressed={escolha === o}
-              onClick={() => { setEscolha(o); if (o === piloto.resposta) { if (!mediu.current.acerto) { mediu.current.acerto = true; void analytics.capture('cta_clicked', { cta: 'abertura_acerto', study_language: idioma, lesson: 1 }); } aoAcertar(); } }}
-            >
-              {o}
-            </button>
-          ))}
+        <p className={css.pilotoFrase} lang={html(idioma)}>
+          {inicio}<strong>{certo ? piloto.resposta : '…'}</strong>{fim}
+        </p>
+        <div className={css.pilotoSomLinha}>
+          <button type="button" className={css.pilotoSomBtn} aria-busy={som === 'carregando' ? 'true' : undefined} aria-pressed={som === 'tocando'} data-erro={som === 'erro' ? 'true' : undefined} onClick={ouvir}>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
+            {som === 'tocando' ? C.pararAudio : C.ouvirPedido}
+          </button>
+          <span className={css.dica} role={som === 'erro' ? 'status' : undefined}>{som === 'erro' ? (LOCALE.codigo === 'en' ? 'Audio unavailable — try again or continue silently.' : 'Áudio indisponível — tente de novo ou siga em silêncio.') : certo ? (en ? 'Listen again or try the next challenge.' : 'Ouça de novo ou tente a próxima.') : (en ? 'Or pick below' : 'Ou escolha abaixo')}</span>
         </div>
-      )}
-      <div role="status" aria-live="polite" aria-atomic="true">
-        {escolha && (
-          <p className={`${css.pilotoRetorno} ${certo ? css.pilotoOk : css.pilotoErro}`}>
-            <strong>{certo ? C.acertou : C.tenteDeNovo}</strong> {certo ? piloto.regra : (piloto.erros[escolha] ?? '')}
-          </p>
+        {!certo && (
+          <div className={css.pilotoOpcoes}>
+            {piloto.opcoes.map((o) => (
+              <button
+                key={o}
+                type="button"
+                lang={html(idioma)}
+                className={css.pilotoOpcao}
+                aria-pressed={escolha === o}
+                onClick={() => { setEscolha(o); if (o === piloto.resposta) { if (!mediu.current.acerto) { mediu.current.acerto = true; void analytics.capture('cta_clicked', { cta: 'abertura_acerto', study_language: idioma, lesson: 1 }); } aoAcertar(); requestAnimationFrame(() => retorno.current?.focus({ preventScroll: true })); } }}
+              >
+                {o}
+              </button>
+            ))}
+          </div>
+        )}
+        <div role="status" aria-live="polite" aria-atomic="true">
+          {escolha && (
+            <p ref={retorno} tabIndex={-1} className={`${css.pilotoRetorno} ${certo ? css.pilotoOk : css.pilotoErro}`}>
+              <strong>{certo ? C.acertou : C.tenteDeNovo}</strong> {certo ? piloto.regra : (piloto.erros[escolha] ?? '')}
+            </p>
+          )}
+        </div>
+        {certo && (
+          <>
+            <div className={css.mudanca}>
+              <b>{consultou ? (en ? 'Practise again' : 'Pratique de novo') : (en ? 'Your turn · from memory' : 'Sua vez · de memória')}</b>
+              <label htmlFor="nova-fala" className={css.pilotoVarie}>{piloto.varie}</label>
+              <form onSubmit={(e) => { e.preventDefault(); comparar(true); }}>
+                <input id="nova-fala" lang={html(idioma)} autoComplete="off" autoCorrect="off" spellCheck={false} maxLength={120}
+                  placeholder={en ? 'Say it or type it here' : 'Fale ou escreva aqui'} value={tentativa}
+                  onChange={(e) => { escrever(e.target.value); comparar(false); }} />
+                <button type="submit" disabled={!normalizarTentativa(tentativa)}>{en ? 'Check' : 'Verificar'}</button>
+              </form>
+              <div role="status">{comparou && (coincide
+                ? (en ? 'You matched the example!' : 'Você acertou a nova versão!')
+                : (en ? 'Different from our example. Try again or compare below.' : 'Ficou diferente do exemplo. Tente de novo ou compare abaixo.'))}</div>
+            </div>
+            <details onToggle={(e) => { if (e.currentTarget.open) consultar(true); if ((e.currentTarget as HTMLDetailsElement).open && !mediu.current.transf) { mediu.current.transf = true; void analytics.capture('cta_clicked', { cta: 'abertura_transferencia', study_language: idioma, lesson: 1 }); } }}>
+              <summary className={`link ${css.mais}`}>{C.conferirNova}</summary>
+              <div className={css.pilotoSolucao}>
+                <strong lang={html(idioma)}>{piloto.modelo.split(' ').map((w, i, arr) => {
+                  const mudou = !piloto.fraseCompleta.toLowerCase().includes(w.replace(/[.,!?]/g, '').toLowerCase());
+                  return <Fragment key={i}>{mudou ? <mark className={css.pilotoTroca}>{w}</mark> : w}{i < arr.length - 1 ? ' ' : ''}</Fragment>;
+                })}</strong>
+                {piloto.audioModelo && <Audio texto={piloto.audioModelo} idioma={idioma} />}
+              </div>
+            </details>
+          </>
         )}
       </div>
-      {certo && (
-        <>
-          <p className={css.pilotoVarie}>{piloto.varie}</p>
-          <details onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open && !mediu.current.transf) { mediu.current.transf = true; void analytics.capture('cta_clicked', { cta: 'abertura_transferencia', study_language: idioma, lesson: 1 }); } }}>
-            <summary className={`link ${css.mais}`}>{C.conferirNova}</summary>
-            <div className={css.pilotoSolucao}>
-              <strong lang={html(idioma)}>{piloto.modelo.split(' ').map((w, i, arr) => {
-                const mudou = !piloto.fraseCompleta.toLowerCase().includes(w.replace(/[.,!?]/g, '').toLowerCase());
-                return <Fragment key={i}>{mudou ? <mark className={css.pilotoTroca}>{w}</mark> : w}{i < arr.length - 1 ? ' ' : ''}</Fragment>;
-              })}</strong>
-              {piloto.audioModelo && <Audio texto={piloto.audioModelo} idioma={idioma} />}
-            </div>
-          </details>
-        </>
-      )}
     </div>
   );
 }
@@ -596,7 +622,9 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
 
   useEffect(() => { gravarSalvoCiclos(chave, { pos: idx, ...resultados, aberturaOk }); }, [chave, uidAtual, idx, resultados, aberturaOk]);
   useEffect(() => { salvarSessao(chave, { bloco: 0, completa }); }, [chave, completa]);
-  useEffect(() => { parar(); if (primeira.current) { primeira.current = false; return; } tituloRef.current?.focus(); window.scrollTo?.({ top: 0 }); }, [idx]);
+  useEffect(() => { parar(); if (primeira.current) { primeira.current = false; return; } tituloRef.current?.focus(); if (fase2) tituloRef.current?.closest('section')?.scrollIntoView({ block: 'start' });
+    else window.scrollTo?.({ top: 0 });
+  }, [idx, fase2]);
   useEffect(() => { temVoz(idioma).then(setVoz); return () => parar(); }, [idioma]);
   useEffect(() => {
     const ouvir = (e: Event) => { const f = (e as CustomEvent<string>).detail; setProvisorio(f === 'voz-do-navegador' ? 'ausente' : f === 'voz-por-falha' ? 'falha' : null); };
@@ -660,7 +688,7 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
                 <p className={css.texto}><TextoComIdioma texto={piloto ? (etapa.objetivo ?? '') : resto} idioma={idioma} /></p>
               </details>
             )}
-            {fase2 && piloto && roteiro[idx + 1]?.tipo === 'bloco' && (roteiro[idx + 1] as Extract<Etapa, { tipo: 'bloco' }>).bloco.tipo === 'dialogo' && (
+            {fase2 && piloto && aberturaOk && roteiro[idx + 1]?.tipo === 'bloco' && (roteiro[idx + 1] as Extract<Etapa, { tipo: 'bloco' }>).bloco.tipo === 'dialogo' && (
               <p className={css.ponteCena}>{C.ponteParaCena(piloto.fraseCompleta)}</p>
             )}
             <Aquecimento idioma={idioma} />
