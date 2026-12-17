@@ -1,3 +1,4 @@
+import { opcoesDeSentido } from '../../lib/aula/sentidos';
 import { Janela } from './Janela';
 /** Player da aula em ciclos curtos (Web). Mesmo conteúdo da sessão, organizado em etapas pequenas:
  *  abertura → escuta ativa → [passo de teoria → exercícios] → séries → fala → fechamento conectado à revisão e ao livro.
@@ -17,7 +18,7 @@ import { carregarAula } from '../../lib/content';
 import { useAuth } from '../../lib/AuthContext';
 import { analytics } from '../../lib/analytics';
 import { textos } from '../../lib/textos';
-import { montarRoteiro, objetivoCurto, type Etapa } from '../../lib/aula/roteiro';
+import { montarRoteiro, objetivoCurto, primeiraEtapaPendente, type Etapa } from '../../lib/aula/roteiro';
 import { pilotoAbertura, pilotoFase2, type PilotoAbertura } from '../../lib/aula/piloto541';
 import { palavrasComoExercicios } from '../../lib/aula/itensRevisaveis';
 import { SEM_REGISTRO, registrarSessao, type ResultadosSessao, type ResumoRegistro } from '../../lib/aula/registroFinal';
@@ -43,6 +44,7 @@ function TextoComIdioma({ texto, idioma }: { texto: string; idioma: string }) {
 
 function CartaoEvocacao({ palavra, idioma, nota, aoNota }: { palavra: Palavra; idioma: string; nota: boolean | undefined; aoNota: (ok: boolean) => void }) {
   const C = textosCiclos();
+  const en = LOCALE.codigo === 'en';
   const id = useId();
   const [aberto, setAberto] = useState(false);
   return (
@@ -52,6 +54,11 @@ function CartaoEvocacao({ palavra, idioma, nota, aoNota }: { palavra: Palavra; i
         <Audio texto={palavra.audio ?? palavra.ru} idioma={idioma} />
         {palavra.translit && <span className={css.translit}>{palavra.translit}</span>}
       </div>
+      {!aberto && (
+        <p className={css.evocacaoConvite}>
+          {en ? 'Try recalling the meaning before opening the answer.' : 'Tente lembrar o sentido antes de abrir a resposta.'}
+        </p>
+      )}
       <button type="button" className={css.revelar} aria-expanded={aberto} aria-controls={id} onClick={() => setAberto((a) => !a)}>
         {aberto ? C.esconder : C.revelar}<span className="sr-only">: {palavra.ru}</span>
       </button>
@@ -59,6 +66,7 @@ function CartaoEvocacao({ palavra, idioma, nota, aoNota }: { palavra: Palavra; i
         {aberto && (
           <>
             <p className={css.significado}>{palavra.pt}</p>
+            <p className={css.autoavaliacaoTag}>{en ? "Self-check (does not count as independent recall)" : "Autoavaliação (não conta como evocação independente)"}</p>
             <div className={css.nota} role="group" aria-label={`${C.comoFoi} ${palavra.ru}`}>
               <button type="button" aria-pressed={nota === true} onClick={() => aoNota(true)}>{C.lembrei}</button>
               <button type="button" data-rever="" aria-pressed={nota === false} onClick={() => aoNota(false)}>{C.rever}</button>
@@ -69,7 +77,6 @@ function CartaoEvocacao({ palavra, idioma, nota, aoNota }: { palavra: Palavra; i
     </li>
   );
 }
-
 
 function EstrelaPiloto({ feliz }: { feliz: boolean }) {
   return (
@@ -231,17 +238,28 @@ function TrilhaFases({ etapa, idx, temDialogo, C }: { etapa: Etapa; idx: number;
 /** Assinatura Linvuu: frase real que muda uma peça com áudio verificado e destaque do trecho transformado. */
 function FraseTransformavel({ piloto, idioma }: { piloto: PilotoAbertura; idioma: string }) {
   const C = textosCiclos();
+  const en = LOCALE.codigo === 'en';
   const [variante, setVariante] = useState(0);
   const [som, setSom] = useState<'parado' | 'carregando' | 'tocando' | 'erro'>('parado');
   const ctrl = useRef<AbortController | null>(null);
   useEffect(() => () => ctrl.current?.abort(), []);
   const opcoes = useMemo(() => {
-    const lista = [{ texto: piloto.fraseCompleta, audio: piloto.audioPrincipal }];
+    const lista = [{
+      rotulo: en ? "Before" : "Antes",
+      texto: piloto.fraseCompleta,
+      sentido: piloto.objetivo,
+      audio: piloto.audioPrincipal,
+    }];
     if (piloto.modelo && piloto.modelo !== piloto.fraseCompleta) {
-      lista.push({ texto: piloto.modelo, audio: piloto.audioModelo || piloto.modelo });
+      lista.push({
+        rotulo: en ? "After" : "Depois",
+        texto: piloto.modelo,
+        sentido: piloto.varie,
+        audio: piloto.audioModelo || piloto.modelo,
+      });
     }
     return lista;
-  }, [piloto]);
+  }, [piloto, en]);
   const atual = opcoes[variante] ?? opcoes[0];
   const ouvir = async () => {
     if (som === 'tocando' || som === 'carregando') { ctrl.current?.abort(); parar(); setSom('parado'); return; }
@@ -255,21 +273,32 @@ function FraseTransformavel({ piloto, idioma }: { piloto: PilotoAbertura; idioma
   return (
     <div className={css.transforma} role="region" aria-label={C.fraseConstruida}>
       <div className={css.transformaTopo}>
-        <span className={css.transformaTag}>{LOCALE.codigo === 'en' ? 'Swap one part' : 'Troque uma parte'}</span>
-        <div className={css.transformaBotoes} role="group" aria-label={LOCALE.codigo === 'en' ? 'Choose phrase variation' : 'Escolha a variação'}>
+        <span className={css.transformaTag}>{en ? 'Swap one part · see the shift' : 'Troque uma parte · veja o efeito'}</span>
+        <div className={css.transformaBotoes} role="group" aria-label={en ? 'Choose phrase variation' : 'Escolha a variação'}>
           {opcoes.map((op, i) => (
             <button key={op.texto} type="button" className={`${css.transformaChip} ${i === variante ? css.transformaChipOn : ''}`} aria-pressed={i === variante} lang={html(idioma)} onClick={() => { ctrl.current?.abort(); parar(); setSom('parado'); setVariante(i); }}>
-              {op.texto}
+              <span lang={LOCALE.codigo}>{op.rotulo}: </span>{op.texto}
             </button>
           ))}
         </div>
       </div>
-      <p className={css.transformaFrase} lang={html(idioma)}>
-        {atual.texto.split(' ').map((w, i, arr) => {
-          const mudou = variante > 0 && !opcoes[0].texto.toLowerCase().includes(w.replace(/[.,!?]/g, '').toLowerCase());
-          return <Fragment key={i}>{mudou ? <mark className={css.pilotoTroca}>{w}</mark> : w}{i < arr.length - 1 ? ' ' : ''}</Fragment>;
-        })}
-      </p>
+      <div className={css.transformaComparacao}>
+        {variante > 0 && (
+          <p className={css.transformaAntes} lang={html(idioma)}>
+            <span lang={LOCALE.codigo} className={css.transformaSelo}>{opcoes[0].rotulo}</span> {opcoes[0].texto}
+          </p>
+        )}
+        <p key={variante} className={`${css.transformaFrase} ${variante > 0 ? css.transformaDepois : ''}`} lang={html(idioma)}>
+          <span lang={LOCALE.codigo} className={css.transformaSelo}>{atual.rotulo}</span>{' '}
+          {atual.texto.split(' ').map((w, i, arr) => {
+            const mudou = variante > 0 && !opcoes[0].texto.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/).includes(w.replace(/[.,!?]/g, '').toLowerCase());
+            return <Fragment key={i}>{mudou ? <mark className={`${css.pilotoTroca} ${css.transformaPalavraNova}`}>{w}</mark> : w}{i < arr.length - 1 ? ' ' : ''}</Fragment>;
+          })}
+        </p>
+        <p className={css.transformaSentido} role="status">
+          <strong>{en ? "Meaning shift:" : "Efeito no sentido:"}</strong> {atual.sentido}
+        </p>
+      </div>
       <div className={css.pilotoSomLinha}>
         <button type="button" className={css.pilotoSomBtn} aria-busy={som === 'carregando' ? 'true' : undefined} aria-pressed={som === 'tocando'} data-erro={som === 'erro' ? 'true' : undefined} onClick={ouvir}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
@@ -284,8 +313,10 @@ function FraseTransformavel({ piloto, idioma }: { piloto: PilotoAbertura; idioma
 /** Cena interativa pós-abertura: uma fala por vez com áudio individual/sequencial, tradução ocultável e opção de ver tudo. */
 function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDialogo; idioma: string; piloto: PilotoAbertura | null; aoAvancar?: () => void }) {
   const C = textosCiclos();
+  const en = LOCALE.codigo === 'en';
   const [falaIdx, setFalaIdx] = useState(0);
   const [completo, setCompleto] = useState(false);
+  const [anteriorAberta, setAnteriorAberta] = useState(false);
   const [tradAberta, setTradAberta] = useState<Record<number, boolean>>({});
   const [somEstado, setSomEstado] = useState<'parado' | 'carregando' | 'tocando' | 'erro'>('parado');
   const [tocandoCena, setTocandoCena] = useState<number | null>(null);
@@ -294,6 +325,7 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
 
   const linhas = bloco.linhas;
   const atual = linhas[falaIdx];
+  const anterior = falaIdx > 0 ? linhas[falaIdx - 1] : null;
   const falantePrincipal = linhas[0]?.personagem;
 
   const limparAudio = () => { ctrl.current?.abort(); parar(); setSomEstado('parado'); setTocandoCena(null); };
@@ -329,13 +361,16 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
   };
 
   const ehDaAbertura = (texto: string) => !!piloto && texto.toLowerCase().includes(piloto.fraseCompleta.toLowerCase());
+  const ehFalanteB = (p?: string) => !!p && !!falantePrincipal && p !== falantePrincipal;
 
   return (
     <div className={css.cena}>
       <div className={css.cenaTopo}>
         <div>
           {bloco.titulo && <p className={css.cenaTitulo}>{bloco.titulo}</p>}
-          {bloco.contexto && <p className={css.cenaContexto}>{bloco.contexto}</p>}
+          <p className={css.cenaIntencao}>
+            {bloco.contexto || (en ? 'Follow each speaker and notice how the phrase shifts.' : 'Acompanhe quem fala e observe como a resposta muda na cena.')}
+          </p>
         </div>
         <button type="button" className="btn btn-ghost" onClick={() => setCompleto((v) => !v)}>
           {completo ? C.modoGuiado : C.verDialogoInteiro}
@@ -353,34 +388,54 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
       </div>
 
       {!completo && atual ? (
-        <article className={`${css.falaCard} ${atual.personagem === falantePrincipal ? css.falaA : css.falaB}`}>
-          <div className={css.falaMeta}>
-            <span className={css.falaAutor}>{atual.personagem || C.faseCena}</span>
-            <span className={css.falaNum}>{C.falaDe(falaIdx + 1, linhas.length)}</span>
-          </div>
-          {ehDaAbertura(atual.ru) && <p className={css.falaBadge}>{C.fraseDaAbertura}</p>}
-          <p className={css.falaTexto} lang={html(idioma)}>{atual.ru}</p>
-          <div className={css.falaAcoes}>
-            <button type="button" className={css.pilotoSomBtn} aria-busy={tocandoCena === falaIdx && somEstado === 'carregando' ? 'true' : undefined} aria-pressed={tocandoCena === falaIdx && somEstado === 'tocando'} onClick={() => void ouvirLinha(falaIdx)}>
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
-              {tocandoCena === falaIdx && somEstado === 'tocando' ? C.pararAudio : C.ouvirFala}
-            </button>
-            <button type="button" className={css.revelar} aria-expanded={!!tradAberta[falaIdx]} onClick={() => setTradAberta((t) => ({ ...t, [falaIdx]: !t[falaIdx] }))}>
-              {tradAberta[falaIdx] ? C.esconderTraducao : C.verTraducao}
-            </button>
-          </div>
-          {tradAberta[falaIdx] && <p className={css.falaTrad} role="status">{atual.pt}</p>}
-          <div className={css.falaNav}>
-            <button type="button" className="btn btn-ghost" disabled={falaIdx === 0} onClick={() => { limparAudio(); setFalaIdx((i) => Math.max(0, i - 1)); }}>{C.falaAnterior}</button>
-            {falaIdx < linhas.length - 1
-              ? <button type="button" className="btn btn-primary" onClick={() => { limparAudio(); setFalaIdx((i) => Math.min(linhas.length - 1, i + 1)); }}>{C.proximaFala}</button>
-              : aoAvancar && <button type="button" className="btn btn-primary" onClick={aoAvancar}>{C.irParaPalavras}</button>}
-          </div>
-        </article>
+        <div className={css.cenaPalco}>
+          {anterior && (
+            <div className={css.falaAnteriorWrap}>
+              <button type="button" className={css.falaAnteriorBtn} aria-expanded={anteriorAberta} onClick={() => setAnteriorAberta((v) => !v)}>
+                <span>{en ? `Previous turn (${anterior.personagem})` : `Fala anterior (${anterior.personagem})`}</span>
+                <span>{anteriorAberta ? (en ? 'Hide' : 'Recolher') : (en ? 'Review' : 'Rever')}</span>
+              </button>
+              {anteriorAberta && (
+                <div className={css.falaAnteriorPainel}>
+                  <p className={css.falaTextoAnterior} lang={html(idioma)}>{anterior.ru}</p>
+                  <p className={css.falaTradAnterior}>{anterior.pt}</p>
+                  <button type="button" className={css.revelar} onClick={() => void ouvirLinha(falaIdx - 1)}>
+                    {C.ouvirFala}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          <article className={`${css.falaCard} ${ehFalanteB(atual.personagem) ? `${css.falaB} ${css.falaPosB}` : `${css.falaA} ${css.falaPosA}`}`}>
+            <div className={css.falaMeta}>
+              <span className={css.falaAutor}>{atual.personagem || C.faseCena}</span>
+              <span className={css.falaNum}>{C.falaDe(falaIdx + 1, linhas.length)}</span>
+            </div>
+            {ehDaAbertura(atual.ru) && <p className={css.falaBadge}>{C.fraseDaAbertura}</p>}
+            <p className={css.falaTexto} lang={html(idioma)}>{atual.ru}</p>
+            <div className={css.falaAcoes}>
+              <button type="button" className={css.pilotoSomBtn} aria-busy={tocandoCena === falaIdx && somEstado === 'carregando' ? 'true' : undefined} aria-pressed={tocandoCena === falaIdx && somEstado === 'tocando'} onClick={() => void ouvirLinha(falaIdx)}>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
+                {tocandoCena === falaIdx && somEstado === 'tocando' ? C.pararAudio : C.ouvirFala}
+              </button>
+              <button type="button" className={css.revelar} aria-expanded={!!tradAberta[falaIdx]} onClick={() => setTradAberta((t) => ({ ...t, [falaIdx]: !t[falaIdx] }))}>
+                {tradAberta[falaIdx] ? C.esconderTraducao : C.verTraducao}
+              </button>
+            </div>
+            {tradAberta[falaIdx] && <p className={css.falaTrad} role="status">{atual.pt}</p>}
+            <div className={css.falaNav}>
+              <button type="button" className="btn btn-ghost" disabled={falaIdx === 0} onClick={() => { limparAudio(); setAnteriorAberta(false); setFalaIdx((i) => Math.max(0, i - 1)); }}>{C.falaAnterior}</button>
+              {falaIdx < linhas.length - 1
+                ? <button type="button" className="btn btn-primary" onClick={() => { limparAudio(); setAnteriorAberta(false); setFalaIdx((i) => Math.min(linhas.length - 1, i + 1)); }}>{C.proximaFala}</button>
+                : aoAvancar && <button type="button" className="btn btn-primary" onClick={aoAvancar}>{C.irParaPalavras}</button>}
+            </div>
+          </article>
+        </div>
       ) : (
         <ul className={css.cenaLista}>
           {linhas.map((l, i) => (
-            <li key={i} className={`${css.falaLinha} ${l.personagem === falantePrincipal ? css.falaA : css.falaB} ${tocandoCena === i ? css.falaAtiva : ''}`}>
+            <li key={i} className={`${css.falaLinha} ${ehFalanteB(l.personagem) ? css.falaB : css.falaA} ${tocandoCena === i ? css.falaAtiva : ''}`}>
               <div className={css.falaLinhaTopo}>
                 <span className={css.falaAutor}>{l.personagem}</span>
                 {ehDaAbertura(l.ru) && <span className={css.falaBadge}>{C.fraseDaAbertura}</span>}
@@ -409,11 +464,23 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
   itens: Palavra[]; primeiro: number; idioma: string; notas: Record<number, boolean>; aoNota: (indice: number, ok: boolean) => void;
 }) {
   const C = textosCiclos();
+  const en = LOCALE.codigo === 'en';
   const [pos, setPos] = useState(0);
   const [todas, setTodas] = useState(false);
   const [aberto, setAberto] = useState(false);
+  const [semSom, setSemSom] = useState(false);
+  const [escolhaSentido, setEscolhaSentido] = useState<string | null>(null);
   const marcadas = itens.filter((_, k) => typeof notas[primeiro + k] === 'boolean').length;
   const atual = itens[pos];
+
+  const opcoesSentido = useMemo(() => opcoesDeSentido(itens, pos, en), [itens, pos, en]);
+  const acertouSentido = !!atual && escolhaSentido === atual.pt;
+
+  const trocarPos = (novo: number) => {
+    setAberto(false);
+    setEscolhaSentido(null);
+    setPos(novo);
+  };
 
   if (todas || !atual) {
     return (
@@ -438,10 +505,52 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
       <div className={css.cartaoDestaque}>
         <div className={css.termoLinha}>
           <span className={css.palavraGrande} lang={html(idioma)}>{atual.ru}</span>
-          <Audio texto={atual.audio ?? atual.ru} idioma={idioma} />
+          {!semSom && <Audio texto={atual.audio ?? atual.ru} idioma={idioma} />}
         </div>
         {atual.translit && <p className={css.translit}>{atual.translit}</p>}
-        <button type="button" className={css.revelar} aria-expanded={aberto} onClick={() => setAberto((a) => !a)}>
+        <div className={css.escutaModoLinha}>
+          <button type="button" className={css.revelar} aria-pressed={semSom} onClick={() => setSemSom((s) => !s)}>
+            {semSom ? (en ? 'Use audio again' : 'Voltar a usar áudio') : (en ? 'Audio unavailable / silent mode' : 'Sem áudio / ler trecho')}
+          </button>
+          {semSom && (
+            <span className={css.dica} role="status">
+              {en ? 'Silent mode: read the phrase aloud and pick its meaning below.' : 'Modo sem áudio: leia o trecho em voz alta e escolha o sentido abaixo.'}
+            </span>
+          )}
+        </div>
+
+        {opcoesSentido.length >= 2 && (!aberto || acertouSentido) && (
+          <div className={css.sentidoBloco}>
+            <p className={css.sentidoTitulo}>{en ? 'Which meaning matches this item?' : 'Qual é o sentido deste trecho?'}</p>
+            <div className={css.sentidoOpcoes} role="group" aria-label={en ? 'Choose meaning' : 'Escolher sentido'}>
+              {opcoesSentido.map((op) => {
+                const sel = escolhaSentido === op;
+                const ok = sel && op === atual.pt;
+                return (
+                  <button
+                    key={op}
+                    type="button"
+                    className={`${css.sentidoBtn} ${ok ? css.sentidoBtnOk : sel ? css.sentidoBtnComparar : ''}`}
+                    aria-pressed={sel}
+                    disabled={aberto && !sel}
+                    onClick={() => { setEscolhaSentido(op); if (op === atual.pt) setAberto(true); }}
+                  >
+                    {op}
+                  </button>
+                );
+              })}
+            </div>
+            {escolhaSentido && (
+              <p className={`${css.pilotoRetorno} ${acertouSentido ? css.pilotoOk : css.notaComparar}`} role="status">
+                {acertouSentido
+                  ? (en ? 'That matches the lesson. Say it aloud, then rate your recall.' : 'É a tradução desta aula. Repita em voz alta e avalie o que lembrou.')
+                  : (en ? 'Choose again or reveal the translation used in this lesson.' : 'Tente outra opção ou confira a tradução usada nesta aula.')}
+              </p>
+            )}
+          </div>
+        )}
+
+        <button type="button" className={css.revelar} aria-expanded={aberto} onClick={() => { setEscolhaSentido(null); setAberto((a) => !a); }}>
           {aberto ? C.esconder : C.revelar}
         </button>
         {aberto && (
@@ -454,8 +563,8 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
           </div>
         )}
         <div className={css.falaNav}>
-          <button type="button" className="btn btn-ghost" disabled={pos === 0} onClick={() => { setAberto(false); setPos((p) => Math.max(0, p - 1)); }}>{C.palavraAnterior}</button>
-          <button type="button" className="btn btn-primary" disabled={pos >= itens.length - 1} onClick={() => { setAberto(false); setPos((p) => Math.min(itens.length - 1, p + 1)); }}>{C.proximaPalavra}</button>
+          <button type="button" className="btn btn-ghost" disabled={pos === 0} onClick={() => trocarPos(Math.max(0, pos - 1))}>{C.palavraAnterior}</button>
+          <button type="button" className="btn btn-primary" disabled={pos >= itens.length - 1} onClick={() => trocarPos(Math.min(itens.length - 1, pos + 1))}>{C.proximaPalavra}</button>
         </div>
       </div>
     </div>
@@ -526,12 +635,20 @@ function Aquecimento({ idioma }: { idioma: string }) {
 
 /** Bloco `producao` como fala autoavaliada. O botão de áudio do exemplo só aparece se existir MP3 para ele (sem MP3, sem botão). */
 function FalaDoBloco({ etapa, idioma }: { etapa: Extract<Etapa, { tipo: 'fala' }>; idioma: string }) {
+  const en = LOCALE.codigo === 'en';
   const modelo = etapa.bloco.exemplo ?? '';
   const [mp3, setMp3] = useState<boolean | null>(modelo ? null : false);
   useEffect(() => { if (modelo) void temMp3Publico(modelo, idioma).then(setMp3, () => setMp3(false)); }, [modelo, idioma]);
   if (mp3 === null) return null;
   const ex: Exercicio = { id: `fala-${etapa.indiceBloco}`, tipo: 'repeat', enunciado: etapa.bloco.enunciado, ...(mp3 ? { audio: modelo } : {}), respostaEsperada: modelo };
-  return <Exercicios itens={[ex]} idioma={idioma} autoavaliar />;
+  return (
+    <div className={css.falaBlocoWrap}>
+      <p className={css.autoavaliacaoTag} role="note">
+        {en ? 'Speaking self-check: say it aloud before opening the model (no automatic pronunciation score).' : 'Autoavaliação de fala: tente falar antes de abrir o modelo (sem pontuação automática de pronúncia).'}
+      </p>
+      <Exercicios itens={[ex]} idioma={idioma} autoavaliar />
+    </div>
+  );
 }
 
 function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resultados, completa, aoConcluir, msgFim, frasePiloto }: {
@@ -562,7 +679,15 @@ function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resulta
           {regras.map((x) => <li key={x} className={css.regra}>{x}</li>)}
         </ul>
       )}
-      {r.total > 0 && <p className={css.texto}>{C.acertos(r.acertos, r.total)}</p>}
+      {r.total > 0 && (
+        <p className={css.texto}>
+          {r.acertos > 0
+            ? C.acertos(r.acertos, r.total)
+            : (LOCALE.codigo === 'en'
+              ? 'Session reviewed with support — try the next step without opening the answer.'
+              : 'Sessão percorrida com apoio — tente a próxima etapa sem abrir a resposta.')}
+        </p>
+      )}
       <div role="status" aria-live="polite">
         {resumo && r.gravado && (
           <p className={css.revisao}>
@@ -595,7 +720,13 @@ function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resulta
   );
 }
 
-export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, explicacao, sessoesDaAula }: PropsSessaoCiclos) {
+export function SessaoCiclos(props: PropsSessaoCiclos) {
+  const { usuario } = useAuth();
+  // Remonte também os estados transitórios e as pistas quando a conta mudar.
+  return <CiclosDaConta key={JSON.stringify([usuario?.uid, props.idioma, props.aula, props.sessao.sessao])} {...props} />;
+}
+
+function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explicacao, sessoesDaAula }: PropsSessaoCiclos) {
   const C = textosCiclos();
   const T = textos(idioma);
   const { usuario } = useAuth();
@@ -604,7 +735,12 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
   const chave = chaveSessao(idioma, aula, sessao.sessao);
   const uidAtual = usuario?.uid ?? null;
   const inicial = useMemo(() => lerSalvoCiclos(chave), [chave, uidAtual]);
-  const [idx, setIdx] = useState(() => Math.max(0, Math.min(inicial.pos, total - 1)));
+  const [idx, setIdx] = useState(() => {
+    if (inicial.pos > 0) return Math.max(0, Math.min(inicial.pos, total - 1));
+    // Acertar a abertura não conclui o diálogo nem a transferência.
+    const temProgresso = Object.keys(inicial.ex).length > 0 || Object.keys(inicial.voc).length > 0;
+    return temProgresso ? primeiraEtapaPendente(roteiro, { ex: inicial.ex, voc: inicial.voc }, !!inicial.aberturaOk) : 0;
+  });
   const [resultados, setResultados] = useState<ResultadosSessao>({ ex: inicial.ex, voc: inicial.voc });
   const [aberturaOk, setAberturaOk] = useState(() => !!inicial.aberturaOk);
   const piloto = useMemo(() => pilotoAbertura(idioma, dia, explicacao), [idioma, dia, explicacao]);

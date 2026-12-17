@@ -30,7 +30,11 @@ jobs:
       - name: Validar checkout, confirmação e acesso BRL e USD com serviços simulados
         run: |
           node --experimental-test-module-mocks --import tsx scripts/testar-compra-http.mjs
+          node --experimental-test-module-mocks --import tsx scripts/testar-receita-real.mjs
+          node --import tsx scripts/testar-billing-diagnostico.ts
           node --import tsx scripts/testar-livros-pdf.ts
+          node --import tsx scripts/testar-g4-revisao-metricas.ts
+          node --import tsx scripts/testar-sentidos.ts
           node scripts/testar-compra-browser.mjs
       - name: Subir o site local
         run: |
