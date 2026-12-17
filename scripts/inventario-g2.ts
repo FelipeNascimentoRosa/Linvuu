@@ -2,7 +2,7 @@
 import path from 'node:path';
 
 const raiz = process.cwd();
-const outDir = path.resolve('C:/site/Linvuu-review/G2');
+const outDir = path.resolve(process.env.LINVUU_INVENTARIO_DIR || 'C:/site/Linvuu-review/G2');
 fs.mkdirSync(outDir, { recursive: true });
 
 const cursos = ['en', 'es', 'ru', 'de', 'fr', 'it', 'br'];
@@ -11,27 +11,46 @@ const linhas: string[] = ['categoria,chave,idioma,interface,status,detalhe'];
 // 1. MP3s públicos em public/audio/<idioma>/*.mp3
 const mp3PublicosSet = new Set<string>();
 const audioDir = path.join(raiz, 'public', 'audio');
-if (fs.existsSync(audioDir)) {
-  for (const idioma of fs.readdirSync(audioDir)) {
-    const pIdioma = path.join(audioDir, idioma);
-    if (!fs.statSync(pIdioma).isDirectory()) continue;
-    for (const arq of fs.readdirSync(pIdioma)) {
-      if (arq.endsWith('.mp3')) mp3PublicosSet.add(`${idioma}/${arq}`);
+const indexados = new Set<string>();
+let faltam = 0;
+let semIndice = 0;
+for (const prefixo of ['', 'v2/']) {
+  for (const idioma of [...cursos, 'pt']) {
+    const pasta = path.join(audioDir, prefixo, idioma);
+    const base = prefixo + idioma + '/';
+    const indice = path.join(pasta, 'index.json');
+    if (!fs.existsSync(indice)) {
+      semIndice++;
+      linhas.push(['indice', base, idioma, 'ambos', 'AUSENTE', 'index.json'].join(','));
+    }
+    for (const arq of fs.existsSync(pasta) ? fs.readdirSync(pasta) : []) {
+      if (arq.endsWith('.mp3')) mp3PublicosSet.add(base + arq);
+    }
+    if (!fs.existsSync(indice)) continue;
+    const hashes: unknown = JSON.parse(fs.readFileSync(indice, 'utf8'));
+    if (!Array.isArray(hashes)) throw new Error('Índice inválido ' + base);
+    for (const hash of hashes) {
+      if (!/^[0-9a-f]{8}$/.test(hash)) throw new Error('Hash inválido ' + base);
+      const chave = base + hash + '.mp3';
+      indexados.add(chave);
+      if (!mp3PublicosSet.has(chave)) {
+        faltam++;
+        linhas.push(['mp3-publico', chave, idioma, 'ambos', 'AUSENTE', 'index.json'].join(','));
+      }
     }
   }
 }
+const fora = [...mp3PublicosSet].filter(k => !indexados.has(k));
+for (const k of fora) linhas.push(['mp3-publico', k, k.split('/').at(-2), 'ambos', 'SEM_INDICE', 'verificar uso direto'].join(','));
 
 // 2. Manifesto de áudios privados
 const manifestoPath = path.join(raiz, 'content', 'audio-privado-manifesto.json');
 let totalManifestoPrivado = 0;
 if (fs.existsSync(manifestoPath)) {
-  const man = JSON.parse(fs.readFileSync(manifestoPath, 'utf8')) as unknown;
-  if (Array.isArray(man)) totalManifestoPrivado = man.length;
-  else if (man && typeof man === 'object') {
-    for (const v of Object.values(man as Record<string, unknown>)) {
-      if (Array.isArray(v)) totalManifestoPrivado += v.length;
-      else if (v && typeof v === 'object') totalManifestoPrivado += Object.keys(v).length;
-    }
+  const man = JSON.parse(fs.readFileSync(manifestoPath, 'utf8'));
+  for (const hashes of Object.values(man.idiomas)) {
+    if (!Array.isArray(hashes)) throw new Error('Manifesto inválido');
+    totalManifestoPrivado += hashes.length;
   }
   linhas.push(`manifesto,audio-privado-manifesto.json,todos,ambos,OK,${totalManifestoPrivado} entradas no manifesto`);
 }
@@ -131,9 +150,10 @@ const resumo = `# G2 — Inventário local de conteúdo, MP3s, guias e livros
 - **Dias-fonte em \`content/idiomas/\`:** ${totalDias}
 - **Dias traduzidos para EN em \`content/idiomas/*/en/\`:** ${totalDiasEn}
 - **MP3s públicos em \`public/audio/\`:** ${mp3PublicosSet.size}
-- **Referências a MP3s públicos verificadas:** ${refsPub} (quebradas: ${refsPubQuebradas})
+- **Índices de aula v1 e v2** — ${indexados.size} caminhos distintos, ${faltam} ausentes, ${fora.length} MP3s fora dos índices, ${semIndice} índices ausentes. Materiais avulsos excluídos.
+- **URLs públicas literais verificadas:** ${refsPub} (quebradas: ${refsPubQuebradas})
 - **Entradas no \`content/audio-privado-manifesto.json\`:** ${totalManifestoPrivado}
-- **Referências a MP3s privados (\`/api/audio/\`) indisponíveis localmente (armazenados em \`linvuu-audio\` R2):** ${refsPrivIndisponiveis}
+- **URLs literais de MP3s privados (\`/api/audio/\`) (existência remota não verificada):** ${refsPrivIndisponiveis}
 - **Guias (\`content/gramatica/\` + \`content/gramatica-paginas/\`):** ${totalGuias} + ${totalGramPag}
 - **Livros (\`content/livros/\`, \`content/livros-privado/\`, \`public/livros/*.webp\`):** ${totalLivros} / ${totalLivrosPriv} / ${capasLivros}
 - **Colisões de chave:** ${colisoes.length}
