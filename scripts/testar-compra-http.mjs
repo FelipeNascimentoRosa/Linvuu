@@ -41,7 +41,7 @@ substituir('../server/acesso.ts',{
 });
 substituir('../server/funil.ts',{registrarFunil:async()=>{}});
 substituir('../server/conversoes.ts',{validarMedicao:()=>({}),enviarCompra:async()=>0});
-substituir('../server/audio-privado.ts',{arquivoDoAudioPrivado:()=>null,avisarSeSemAudioPrivado:()=>{}});
+substituir('../server/audio-privado.ts',{arquivoDoAudioPrivado:()=>null,avisarSeSemAudioPrivado:()=>{},lerAudioDoBucketR2:async()=>null});
 substituir('../server/audio-r2.ts',{r2Configurado:()=>true,urlDoAudioPrivadoR2:async()=>{consultasR2++;return 'https://r2.test/audio';}});
 const {registrarCobranca,registrarNotificacoesCobranca,registrarLivroProtegido}=await import('../server/billing.ts');
 const app=express();

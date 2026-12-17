@@ -115,6 +115,7 @@ await (async () => {
     // 2. Anônimo não lê bucket (401)
     const rAnon = await fetch(`${base}/api/audio/es/0a1b2c3d.mp3`);
     assert.equal(rAnon.status, 401);
+    assert.equal(rAnon.headers.get('cache-control'), 'private, no-store');
     assert.equal(totalLeituras(), antesInv);
 
     // 3. Autenticado sem assinatura não lê bucket (403)
@@ -130,6 +131,8 @@ await (async () => {
     assert.equal(rOk.headers.get('accept-ranges'), 'bytes');
     assert.equal(rOk.headers.get('location'), null);
     assert.deepEqual(new Uint8Array(await rOk.arrayBuffer()), mp3FicticioV2);
+
+    assert.equal(totalLeituras() - antesInv, 1);
 
     // 5. Fallback para v1 quando v2 não existe
     const rV1 = await fetch(`${base}/api/audio/es/11223344.mp3`, { headers: { 'x-test-uid': 'uid-assinante-1' } });

@@ -16,6 +16,7 @@ type DependenciasAudio = {
 /** O armazenamento só é consultado depois da autenticação e da autorização. */
 export function criarRotaAudio(deps: DependenciasAudio) {
   return async (req: Request, res: Response): Promise<void> => {
+    res.set('Cache-Control', 'private, no-store');
     const idioma = String(req.params.idioma), arquivo = String(req.params.arquivo);
     if (!/^[a-z]{2}$/.test(idioma) || !/^[0-9a-f]{8}\.mp3$/.test(arquivo)) { res.status(404).end(); return; }
     const bucket = Boolean(deps.audioBucketDisponivel?.() && deps.buscarAudioBucket);
@@ -31,7 +32,6 @@ export function criarRotaAudio(deps: DependenciasAudio) {
         return;
       }
       if (!resultado) { res.status(404).end(); return; }
-      res.set('Cache-Control', 'private, no-store');
       if (resultado.status === 416) {
         res.status(416).set('Content-Range', `bytes */${resultado.totalSize}`).end();
         return;

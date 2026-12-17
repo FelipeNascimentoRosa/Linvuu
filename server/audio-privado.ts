@@ -75,11 +75,22 @@ export async function lerAudioDoBucketR2(
   const faixa = analisarCabecalhoRange(rangeHeader);
   for (const variante of ['v2', 'v1'] as const) {
     const chave = chaveAudioR2(variante, idioma, arquivo);
+    // A reprodução pelo app pede o MP3 inteiro. Evite um HEAD extra por variante.
+    if (faixa.tipo === 'completa') {
+      const obj = await bucket.get(chave);
+      if (!obj) continue;
+      return {
+        status: 200,
+        stream: Readable.fromWeb(obj.body as unknown as import('node:stream/web').ReadableStream),
+        contentLength: obj.size,
+        etag: obj.httpEtag ?? obj.etag,
+      };
+    }
     const meta = await bucket.head(chave);
     if (!meta) continue;
 
     const total = meta.size;
-    if (faixa.tipo === 'invalida') return { status: 416, totalSize: total };
+    if (faixa.tipo === 'invalida' || !total) return { status: 416, totalSize: total };
 
     if (faixa.tipo === 'faixa') {
       if (total <= 0) return { status: 416, totalSize: 0 };
@@ -108,16 +119,6 @@ export async function lerAudioDoBucketR2(
         etag: obj.httpEtag ?? obj.etag ?? meta.httpEtag ?? meta.etag,
       };
     }
-
-    const obj = await bucket.get(chave);
-    if (!obj) return null;
-    const stream = Readable.fromWeb(obj.body as unknown as import('node:stream/web').ReadableStream);
-    return {
-      status: 200,
-      stream,
-      contentLength: obj.size ?? total,
-      etag: obj.httpEtag ?? obj.etag ?? meta.httpEtag ?? meta.etag,
-    };
   }
   return null;
 }
