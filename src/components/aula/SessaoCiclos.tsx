@@ -43,6 +43,7 @@ function TextoComIdioma({ texto, idioma }: { texto: string; idioma: string }) {
 
 function CartaoEvocacao({ palavra, idioma, nota, aoNota }: { palavra: Palavra; idioma: string; nota: boolean | undefined; aoNota: (ok: boolean) => void }) {
   const C = textosCiclos();
+  const en = LOCALE.codigo === 'en';
   const id = useId();
   const [aberto, setAberto] = useState(false);
   return (
@@ -52,6 +53,11 @@ function CartaoEvocacao({ palavra, idioma, nota, aoNota }: { palavra: Palavra; i
         <Audio texto={palavra.audio ?? palavra.ru} idioma={idioma} />
         {palavra.translit && <span className={css.translit}>{palavra.translit}</span>}
       </div>
+      {!aberto && (
+        <p className={css.evocacaoConvite}>
+          {en ? 'Try recalling the meaning before opening the answer.' : 'Tente lembrar o sentido antes de abrir a resposta.'}
+        </p>
+      )}
       <button type="button" className={css.revelar} aria-expanded={aberto} aria-controls={id} onClick={() => setAberto((a) => !a)}>
         {aberto ? C.esconder : C.revelar}<span className="sr-only">: {palavra.ru}</span>
       </button>
@@ -59,6 +65,7 @@ function CartaoEvocacao({ palavra, idioma, nota, aoNota }: { palavra: Palavra; i
         {aberto && (
           <>
             <p className={css.significado}>{palavra.pt}</p>
+            <p className={css.autoavaliacaoTag}>{en ? "Self-check (does not count as independent recall)" : "Autoavaliação (não conta como evocação independente)"}</p>
             <div className={css.nota} role="group" aria-label={`${C.comoFoi} ${palavra.ru}`}>
               <button type="button" aria-pressed={nota === true} onClick={() => aoNota(true)}>{C.lembrei}</button>
               <button type="button" data-rever="" aria-pressed={nota === false} onClick={() => aoNota(false)}>{C.rever}</button>
@@ -69,7 +76,6 @@ function CartaoEvocacao({ palavra, idioma, nota, aoNota }: { palavra: Palavra; i
     </li>
   );
 }
-
 
 function EstrelaPiloto({ feliz }: { feliz: boolean }) {
   return (
@@ -640,12 +646,20 @@ function Aquecimento({ idioma }: { idioma: string }) {
 
 /** Bloco `producao` como fala autoavaliada. O botão de áudio do exemplo só aparece se existir MP3 para ele (sem MP3, sem botão). */
 function FalaDoBloco({ etapa, idioma }: { etapa: Extract<Etapa, { tipo: 'fala' }>; idioma: string }) {
+  const en = LOCALE.codigo === 'en';
   const modelo = etapa.bloco.exemplo ?? '';
   const [mp3, setMp3] = useState<boolean | null>(modelo ? null : false);
   useEffect(() => { if (modelo) void temMp3Publico(modelo, idioma).then(setMp3, () => setMp3(false)); }, [modelo, idioma]);
   if (mp3 === null) return null;
   const ex: Exercicio = { id: `fala-${etapa.indiceBloco}`, tipo: 'repeat', enunciado: etapa.bloco.enunciado, ...(mp3 ? { audio: modelo } : {}), respostaEsperada: modelo };
-  return <Exercicios itens={[ex]} idioma={idioma} autoavaliar />;
+  return (
+    <div className={css.falaBlocoWrap}>
+      <p className={css.autoavaliacaoTag} role="note">
+        {en ? 'Speaking self-check: say it aloud before opening the model (no automatic pronunciation score).' : 'Autoavaliação de fala: tente falar antes de abrir o modelo (sem pontuação automática de pronúncia).'}
+      </p>
+      <Exercicios itens={[ex]} idioma={idioma} autoavaliar />
+    </div>
+  );
 }
 
 function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resultados, completa, aoConcluir, msgFim, frasePiloto }: {

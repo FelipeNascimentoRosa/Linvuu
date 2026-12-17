@@ -289,3 +289,8 @@
 @media (prefers-reduced-motion:no-preference){
   .transformaDepois .transformaPalavraNova{display:inline-block;animation:encaixe .28s ease-out}
 }
+
+/* Lote 06: CartaoEvocacao tentar antes da pista + Autoavaliação explícita */
+.evocacaoConvite{margin:0;font-size:13px;color:var(--piloto-texto-2)}
+.autoavaliacaoTag{margin:4px 0 6px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--piloto-texto-2)}
+.falaBlocoWrap{display:grid;gap:8px}
