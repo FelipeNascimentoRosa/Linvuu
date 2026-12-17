@@ -36,6 +36,13 @@ export function AreaAluno({ idioma, nome, dia, children }: { idioma: string; nom
   const [concluidos, setConcluidos] = useState<number[]>([]);
   // No celular a trilha começa recolhida, para a aula aparecer primeiro.
   const [recolhida, setRecolhida] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 900);
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const pequena = window.matchMedia('(max-width: 900px)');
+    const ajustar = () => setRecolhida(pequena.matches);
+    pequena.addEventListener('change', ajustar);
+    return () => pequena.removeEventListener('change', ajustar);
+  }, []);
   const [busca, setBusca] = useState('');
   const [abertos, setAbertos] = useState<Record<number, boolean>>({});
   const [tema, setTema] = useState<Tema>(lerTema);

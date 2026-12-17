@@ -64,3 +64,6 @@ Validação local em Chrome: 320, 360, 375, 390, 412, 768, 1024 e 1440 px nos do
 Piloto em dois guias públicos (in/on/at e possessivos em português brasileiro). Três escolhas contextualizadas, correção explicada e repetição oral voluntária. Preservar a leitura, a acessibilidade, os conteúdos pagos e as URLs. Avaliar em celular e desktop nos dois idiomas.
 
 O teste em produção detectou toque perdido no HTML estático antes da montagem do React. Manter o espaço das alternativas e sinalizar o estado desabilitado até a montagem. O teste deve clicar sem espera fixa.
+
+### 17/12/26 — Primeira conversa
+Direção aprovada por Felipe. Prioridade para situação real, recuperação sem pista e retorno visual na sessão 1. Conferir áudio, progressão, telas estreitas e troca de largura.

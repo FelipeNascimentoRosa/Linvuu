@@ -162,3 +162,96 @@
   .falaCard,.transformaChip{transition:none}
   .transformaChip:active{transform:none}
 }
+/* Cena de abertura. As cores da ilustração são fixas nos dois temas. */
+.raizFase2 {
+  --tinta:var(--cena-tinta); --ceu:var(--cena-ceu); --menta:var(--cena-menta);
+  --coral:var(--cena-coral); --mesa:var(--cena-mesa); --sol:var(--cena-sol);
+  --nata:var(--cena-nata); --mel:var(--cena-mel); --sombra:var(--cena-sombra);
+  --bosque:var(--cena-bosque); --lago:var(--cena-lago);
+  min-width:0;
+}
+.raizFase2 .etapa{scroll-margin-top:88px;min-width:0}
+.raizFase2 .etapa:has(.piloto){padding:0;border:0;box-shadow:none;background:transparent;grid-template-columns:minmax(0,1fr)}
+.etapa:has(.piloto) > :is(.titulo,.meta){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.raizFase2 .piloto{display:grid;grid-template-columns:38% minmax(0,1fr);gap:0;background:var(--tinta);color:var(--nata);padding:0;border:0;overflow:hidden;border-radius:24px}
+.ilustra{background:var(--ceu);position:relative;overflow:hidden}
+.janela{position:absolute;inset:0;width:100%;height:100%}
+.atividade{padding:clamp(18px,2.3vw,32px);display:grid;align-content:center;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.atividade .pilotoSit,.atividade .dica{color:var(--menta);font-size:15px;line-height:1.3}
+.atividade .pilotoObj{font-size:clamp(24px,2.3vw,34px);color:var(--nata);line-height:1.12;margin:8px 0 0;text-wrap:balance}
+.atividade .pilotoFrase{font-size:clamp(24px,2.2vw,32px);color:var(--nata);background:none;padding:0}
+.atividade .pilotoFrase strong{color:var(--sol);display:inline-block;min-width:1.6em;text-align:center}
+.atividade .pilotoSomBtn,.mudanca button{background:var(--menta);color:var(--tinta);border:0;border-radius:12px;font-size:16px;min-height:46px;padding:8px 14px;font-weight:700;cursor:pointer}
+.atividade .pilotoSomBtn[aria-pressed=true]{color:var(--tinta);background:var(--sol)}
+.atividade .pilotoSomLinha .dica{flex:1 1 120px;font-size:14px;color:var(--nata)}
+.atividade .pilotoOpcoes{gap:8px}
+.atividade .pilotoOpcao{border:0;border-radius:12px;flex:1;padding:10px 8px;min-height:48px;background:var(--nata);color:var(--tinta);font-size:18px;font-weight:700}
+.atividade .pilotoOpcao[aria-pressed=true]{background:var(--mesa);color:var(--tinta)}
+.atividade :focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.atividade .pilotoOk{background:var(--menta);color:var(--tinta);border:0}
+.atividade .pilotoErro{background:var(--sol);color:var(--tinta);border:0}
+.atividade [role=status]:empty{display:none}
+.atividade .mais,.mudanca b{color:var(--menta)}
+.atividade .pilotoSolucao{background:var(--nata);color:var(--tinta);border-radius:10px;padding:10px}
+.mudanca{display:grid;gap:8px}
+.mudanca .pilotoVarie{color:var(--nata);line-height:1.3}
+.mudanca form{display:flex;flex-wrap:wrap;gap:8px}
+.mudanca input{flex:1 1 140px;min-width:0;border:0;border-radius:10px;font:inherit;background:var(--nata);color:var(--tinta);padding:10px}
+.mudanca input::placeholder{color:var(--tinta);opacity:.8}
+.mudanca button:disabled{opacity:.65;cursor:default}
+.raizFase2 .cena{gap:12px}
+.raizFase2 .falaCard{background:var(--tinta);color:var(--nata);border:0;border-radius:22px 22px 22px 4px}
+.raizFase2 .falaB{background:var(--bosque);border-radius:22px 22px 4px 22px}
+.falaCard .falaAutor{background:var(--sol);color:var(--tinta)}
+.falaCard :is(.falaTexto,.falaNum){color:var(--nata)}
+.falaCard .falaTexto{font-size:clamp(26px,3vw,36px)}
+.raizFase2 .falaCard button{background:var(--nata);color:var(--tinta);border:0;border-radius:12px}
+.raizFase2 .falaCard .falaNav button:last-child{background:var(--menta)}
+@media(hover:hover){.atividade .pilotoOpcao:hover,.atividade .pilotoSomBtn:hover{background:var(--sol);color:var(--tinta)}}
+@media(prefers-reduced-motion:no-preference){
+  .piloto[data-acerto=true] .pilotoFrase strong,.mudanca{animation:encaixe .3s ease-out}
+  .atividade button:active{transform:translateY(2px)}
+  .janela circle{transition:transform .45s ease}
+  .piloto[data-acerto=true] .janela circle{transform:translateY(-12px)}
+}
+@keyframes encaixe{from{transform:translateY(7px);opacity:.35}}
+@media(max-width:1150px){
+  .raizFase2 .piloto{grid-template-columns:minmax(0,1fr)}
+  .ilustra{height:clamp(128px,35vw,178px);background:linear-gradient(var(--ceu) 72%,var(--mesa) 72%)}
+  .janela{max-width:340px;left:50%;transform:translateX(-50%)}
+  .atividade{gap:12px}
+  .atividade .pilotoEstrela{width:40px}
+}
+@media(max-width:600px){
+  .ilustra{height:126px}
+  .janela{max-width:236px}
+  .raizFase2 .progressoLinha{font-size:14px;align-items:center}
+  .raizFase2 .trilhaFases{display:none}
+  .raizFase2 .progressoLinha button{font-size:13px;padding:4px 8px}
+  .atividade{padding:15px}
+  .atividade .pilotoOpcao{font-size:16px}
+}
+@media(max-width:1150px){
+  .ilustra{height:154px}
+  .janela{max-width:286px;overflow:visible}
+}
+@media(max-width:600px){
+  .ilustra{height:108px}
+  .janela{max-width:194px}
+  .raizFase2:has(.piloto){gap:10px}
+  .atividade{gap:10px}
+  .atividade .pilotoObj{font-size:22px}
+  .atividade .pilotoSit{font-size:14px}
+  .atividade .pilotoSomLinha .dica{flex:1 1 72px;font-size:13px}
+  .atividade .pilotoSomBtn{font-size:14px;padding:8px 10px}
+  .atividade .pilotoOpcoes{gap:5px}
+  .atividade .pilotoOpcao{padding:8px 4px}
+}
+.atividade button:disabled{opacity:.65}
+@media(max-width:360px){
+  .atividade .pilotoSomLinha .dica:not([role]){display:none}
+  .atividade .pilotoEstrela{display:none}
+  .atividade{padding:12px;gap:8px}
+  .ilustra{height:96px}
+  .janela{max-width:180px}
+}
