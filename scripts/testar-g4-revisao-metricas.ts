@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { montarRoteiro, primeiraEtapaPendente } from '../src/lib/aula/roteiro.ts';
 import type { SessaoAula } from '../src/lib/aulas.ts';
 
@@ -78,4 +78,3 @@ assert.equal(coorte.comRetorno7d, 1);
 assert.equal(coorte.sintetico, true);
 
 console.log('OK: G4 (Lotes 07/08 ponto de retorno, Lote 09 relógio controlado sem duplicação, Lote 10 cálculo de coorte sintética) verificado.');
-

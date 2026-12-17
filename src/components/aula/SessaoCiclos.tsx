@@ -277,7 +277,7 @@ function FraseTransformavel({ piloto, idioma }: { piloto: PilotoAbertura; idioma
         <div className={css.transformaBotoes} role="group" aria-label={en ? 'Choose phrase variation' : 'Escolha a variação'}>
           {opcoes.map((op, i) => (
             <button key={op.texto} type="button" className={`${css.transformaChip} ${i === variante ? css.transformaChipOn : ''}`} aria-pressed={i === variante} lang={html(idioma)} onClick={() => { ctrl.current?.abort(); parar(); setSom('parado'); setVariante(i); }}>
-              <span>{op.rotulo}: </span>{op.texto}
+              <span lang={LOCALE.codigo}>{op.rotulo}: </span>{op.texto}
             </button>
           ))}
         </div>
@@ -285,13 +285,13 @@ function FraseTransformavel({ piloto, idioma }: { piloto: PilotoAbertura; idioma
       <div className={css.transformaComparacao}>
         {variante > 0 && (
           <p className={css.transformaAntes} lang={html(idioma)}>
-            <span className={css.transformaSelo}>{opcoes[0].rotulo}</span> {opcoes[0].texto}
+            <span lang={LOCALE.codigo} className={css.transformaSelo}>{opcoes[0].rotulo}</span> {opcoes[0].texto}
           </p>
         )}
         <p key={variante} className={`${css.transformaFrase} ${variante > 0 ? css.transformaDepois : ''}`} lang={html(idioma)}>
-          <span className={css.transformaSelo}>{atual.rotulo}</span>{' '}
+          <span lang={LOCALE.codigo} className={css.transformaSelo}>{atual.rotulo}</span>{' '}
           {atual.texto.split(' ').map((w, i, arr) => {
-            const mudou = variante > 0 && !opcoes[0].texto.toLowerCase().includes(w.replace(/[.,!?]/g, '').toLowerCase());
+            const mudou = variante > 0 && !opcoes[0].texto.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/).includes(w.replace(/[.,!?]/g, '').toLowerCase());
             return <Fragment key={i}>{mudou ? <mark className={`${css.pilotoTroca} ${css.transformaPalavraNova}`}>{w}</mark> : w}{i < arr.length - 1 ? ' ' : ''}</Fragment>;
           })}
         </p>
@@ -720,7 +720,13 @@ function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resulta
   );
 }
 
-export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, explicacao, sessoesDaAula }: PropsSessaoCiclos) {
+export function SessaoCiclos(props: PropsSessaoCiclos) {
+  const { usuario } = useAuth();
+  // Remonte também os estados transitórios e as pistas quando a conta mudar.
+  return <CiclosDaConta key={JSON.stringify([usuario?.uid, props.idioma, props.aula, props.sessao.sessao])} {...props} />;
+}
+
+function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explicacao, sessoesDaAula }: PropsSessaoCiclos) {
   const C = textosCiclos();
   const T = textos(idioma);
   const { usuario } = useAuth();
@@ -731,7 +737,8 @@ export function SessaoCiclos({ sessao, idioma, aula, dia, proximo, nomeIdioma, e
   const inicial = useMemo(() => lerSalvoCiclos(chave), [chave, uidAtual]);
   const [idx, setIdx] = useState(() => {
     if (inicial.pos > 0) return Math.max(0, Math.min(inicial.pos, total - 1));
-    const temProgresso = !!inicial.aberturaOk || Object.keys(inicial.ex).length > 0 || Object.keys(inicial.voc).length > 0;
+    // Acertar a abertura não conclui o diálogo nem a transferência.
+    const temProgresso = Object.keys(inicial.ex).length > 0 || Object.keys(inicial.voc).length > 0;
     return temProgresso ? primeiraEtapaPendente(roteiro, { ex: inicial.ex, voc: inicial.voc }, !!inicial.aberturaOk) : 0;
   });
   const [resultados, setResultados] = useState<ResultadosSessao>({ ex: inicial.ex, voc: inicial.voc });

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Diagnóstico de dependências de cobrança usando APENAS NOMES de variáveis.
  * Nunca lê, armazena ou imprime valores de segredos.
  */

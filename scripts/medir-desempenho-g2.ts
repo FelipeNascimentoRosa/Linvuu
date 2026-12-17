@@ -1,9 +1,9 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 
 const raiz = process.cwd();
-const outDir = path.resolve('C:/site/Linvuu-review/G2');
+const outDir = path.resolve(process.env.LINVUU_RELATORIOS || '.relatorios/G2');
 fs.mkdirSync(outDir, { recursive: true });
 
 // Pega um MP3 público real

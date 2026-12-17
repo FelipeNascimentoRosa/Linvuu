@@ -1,8 +1,8 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 
 const raiz = process.cwd();
-const outDir = path.resolve(process.env.LINVUU_INVENTARIO_DIR || 'C:/site/Linvuu-review/G2');
+const outDir = path.resolve(process.env.LINVUU_INVENTARIO_DIR || process.env.LINVUU_RELATORIOS || '.relatorios/G2');
 fs.mkdirSync(outDir, { recursive: true });
 
 const cursos = ['en', 'es', 'ru', 'de', 'fr', 'it', 'br'];

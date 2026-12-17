@@ -228,7 +228,7 @@ export function pilotoAbertura(idioma: string, dia: number | undefined, explicac
   return PILOTOS_541[`${idioma}:${exp}`] ?? null;
 }
 
-/** Fase 2 — protótipo da aula depois da abertura, restrito aos dois pares piloto: /curso/en/dia/1 (pt) e /curso/br/dia/1 (en). */
+/** Fase 2 da Aula 1 para os pares com abertura disponível. */
 export function pilotoFase2(idioma: string, dia: number | undefined, explicacao: string | undefined): boolean {
   return dia === 1 && !!pilotoAbertura(idioma, dia, explicacao);
 }

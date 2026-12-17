@@ -1,4 +1,4 @@
-﻿// node --experimental-test-module-mocks --import tsx scripts/testar-receita-real.mjs
+// node --experimental-test-module-mocks --import tsx scripts/testar-receita-real.mjs
 // Prova ponta-a-ponta dos Passos 1, 2, 3 e 4 contra os handlers REAIS de server/billing.ts + G1 (AUDIO_BUCKET).
 import { mock } from 'node:test';
 import assert from 'node:assert/strict';
@@ -98,7 +98,19 @@ const { configurarCloudflare } = await import('../server/cf-fs.ts');
 const mp3PagoV2 = new Uint8Array([0x49, 0x44, 0x33, 0x04, 0x10, 0x20, 0x30, 0x40, 0x50, 0x60]);
 let leiturasAudioBucket = 0;
 
+const { livrosPdf } = await import('../server/livros-catalogo.ts');
+let leiturasPdf = 0;
+const consultarPdf = uid => httpReq('linvuu.com.br', '/api/livros/ru/pdf', { uid, headers: { range: 'bytes=0-4' } });
 configurarCloudflare({
+  LIVROS_BUCKET: {
+    get: async (key, { range }) => {
+      leiturasPdf++;
+      const livro = livrosPdf.find(l => l.id === 'ru');
+      assert.equal(key, livro.key);
+      assert.deepEqual(range, { offset: 0, length: 5 });
+      return { size: livro.bytes, range, body: new ReadableStream({ start(c) { c.enqueue(Buffer.from('%PDF-')); c.close(); } }) };
+    },
+  },
   CONTENT_BUCKET: {
     head: async (k) => (k === 'server/conteudo/gramatica-ru.html' ? { size: 42 } : null),
     get: async (k) => {
@@ -190,6 +202,7 @@ try {
     delete process.env[caso.env];
     const r = await httpReq(caso.host, '/api/billing/checkout', { uid: 'u_passo1_preco', body: { plano: caso.plano } });
     assert.equal(r.status, 503, `Ausência de ${caso.env} em ${caso.host} (${caso.plano}) deve retornar 503`);
+    assert.equal(chamadasCheckoutCreate, chamadasAntes);
     process.env[caso.env] = prev;
   }
 
@@ -244,6 +257,7 @@ try {
   assert.equal((await httpReq('linvuu.com.br', audioUrl, { uid: uidAluno })).status, 403);
   assert.equal(leiturasAudioBucket, leiturasAntes);
   assert.equal((await httpReq('linvuu.com.br', '/api/livros/gramatica-ru', { uid: uidAluno })).status, 402);
+  assert.equal((await consultarPdf(uidAluno)).status, 402);
 
   async function mandarWebhook(eventoObj, assinaturaFalsa = false) {
     const payload = JSON.stringify(eventoObj);
@@ -263,6 +277,7 @@ try {
   pagamentosPorCustomer.get(cusAluno)[0].payment_intent = { id: 'pi_pix_1', latest_charge: { created: agoraSec, amount: 50000, amount_refunded: 0, refunded: false, disputed: false } };
   assert.equal((await mandarWebhook({ id: 'evt_pix_ok', type: 'checkout.session.async_payment_succeeded', data: { object: { id: 'cs_pix_1', customer: cusAluno, payment_status: 'paid', payment_intent: 'pi_pix_1' } } })).status, 200);
 
+  assert.equal(conversoesEnviadas.length, 1);
   const convAntes = conversoesEnviadas.length;
   assert.equal((await mandarWebhook({ id: 'evt_pix_ok', type: 'checkout.session.async_payment_succeeded', data: { object: { id: 'cs_pix_1', customer: cusAluno, payment_status: 'paid', payment_intent: 'pi_pix_1' } } })).status, 200);
   assert.equal(conversoesEnviadas.length, convAntes);
@@ -282,11 +297,13 @@ try {
 
   assert.equal((await httpReq('linvuu.com.br', audioUrl, { uid: uidAluno, headers: { Range: 'bytes=99-120' } })).status, 416);
   assert.equal((await httpReq('linvuu.com.br', '/api/livros/gramatica-ru', { uid: uidAluno })).status, 200);
+  assert.equal((await consultarPdf(uidAluno)).status, 206);
 
   const leiturasAntesConta2 = leiturasAudioBucket;
   assert.equal((await httpReq('linvuu.com.br', audioUrl, { uid: uidSegundaConta })).status, 403);
   assert.equal(leiturasAudioBucket, leiturasAntesConta2);
   assert.equal((await httpReq('linvuu.com.br', '/api/livros/gramatica-ru', { uid: uidSegundaConta })).status, 402);
+  assert.equal((await consultarPdf(uidSegundaConta)).status, 402);
 
   // Estorno revoga acesso, áudio e livro
   pagamentosPorCustomer.get(cusAluno)[0].payment_intent.latest_charge.refunded = true;
@@ -295,15 +312,35 @@ try {
   assert.equal((await httpReq('linvuu.com.br', '/api/billing/status', { uid: uidAluno })).json.ativa, false);
   assert.equal((await httpReq('linvuu.com.br', audioUrl, { uid: uidAluno })).status, 403);
   assert.equal((await httpReq('linvuu.com.br', '/api/livros/gramatica-ru', { uid: uidAluno })).status, 402);
+  assert.equal((await consultarPdf(uidAluno)).status, 402);
+
+  assert.equal(leiturasPdf, 1);
+  // Confirmação atrasada após estorno não deve reabrir o acesso.
+  const statusAluno = async () => (await httpReq('linvuu.com.br', '/api/billing/status', { uid: uidAluno })).json.ativa;
+  assert.equal((await mandarWebhook({ id: 'evt_pix_tardio', type: 'checkout.session.async_payment_succeeded',
+    data: { object: { id: 'cs_pix_1', customer: cusAluno, payment_status: 'paid', payment_intent: 'pi_pix_1' } } })).status, 200);
+  assert.equal(await statusAluno(), false);
+  assert.equal((await httpReq('linvuu.com.br', audioUrl, { uid: uidAluno })).status, 403);
+
+  // Cancelamento seguido por evento antigo de ativação.
+  const assinatura = (id, type, status) => mandarWebhook({ id, type, data: { object: { id: 'sub_cancel', customer: cusAluno, status } } });
+  assinaturasPorCustomer.set(cusAluno, [{ id: 'sub_cancel', status: 'active' }]);
+  assert.equal((await assinatura('evt_ativa', 'customer.subscription.created', 'active')).status, 200);
+  assert.equal(await statusAluno(), true);
+  assinaturasPorCustomer.set(cusAluno, [{ id: 'sub_cancel', status: 'canceled' }]);
+  assert.equal((await assinatura('evt_cancel', 'customer.subscription.deleted', 'canceled')).status, 200);
+  assert.equal(await statusAluno(), false);
+  assert.equal((await assinatura('evt_atrasado', 'customer.subscription.updated', 'active')).status, 200);
+  assert.equal(await statusAluno(), false);
 
   // Assinatura mensal ativa -> disputa -> revogação
   assinaturasPorCustomer.set(cusAluno, [{ id: 'sub_1', status: 'active' }]);
   assert.equal((await mandarWebhook({ id: 'evt_sub_ok', type: 'customer.subscription.created', data: { object: { id: 'sub_1', customer: cusAluno, status: 'active' } } })).status, 200);
   assert.equal((await httpReq('linvuu.com.br', '/api/billing/status', { uid: uidAluno })).json.ativa, true);
-  assert.equal((await mandarWebhook({ id: 'evt_sub_disputa', type: 'charge.dispute.created', data: { object: { id: 'dp_1', charge: 'ch_sub_1', customer: cusAluno } } })).status, 200);
+  assert.equal((await mandarWebhook({ id: 'evt_sub_disputa', type: 'charge.dispute.created', data: { object: { id: 'dp_1', charge: 'ch_sub_1' } } })).status, 200);
   assert.equal((await httpReq('linvuu.com.br', '/api/billing/status', { uid: uidAluno })).json.ativa, false);
 
-  console.log('OK: Passos 1, 2, 3 e 4 validados integralmente contra os handlers reais de server/billing.ts + G1 AUDIO_BUCKET.');
+  console.log('OK: handlers de cobrança e acesso com dependências simuladas.');
 } finally {
   server.close();
 }

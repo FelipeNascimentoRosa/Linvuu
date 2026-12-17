@@ -312,7 +312,7 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
 
   app.post('/api/billing/checkout', async (req: Request, res: Response) => {
     const u = await guarda(req, res); if (!u) return;
-    if (!stripe) { nao(res); return; }
+    if (!stripe || !process.env.STRIPE_WEBHOOK_SECRET) { nao(res); return; }
     try {
       const base = urlBase(req);
       const plano = req.body?.plano;
@@ -321,6 +321,7 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
       const dolar = perfilDaRequisicao(req) === 'global';
       if (dolar && !planoUsdValido(plano)) { res.status(400).json({ error: 'Plano indisponível neste site.' }); return; }
       if ((plano === 'plus' && !process.env.STRIPE_PRICE_ID_PLUS) ||
+          (!dolar && plano === 'mensal' && !process.env.STRIPE_PRICE_ID) ||
           (dolar && plano === 'mensal' && !process.env.STRIPE_PRICE_ID_USD)) { nao(res); return; }
       const pix = plano === 'anual-pix';
       const anual = plano === 'anual' || plano === 'anual-pix';
