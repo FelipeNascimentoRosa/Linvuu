@@ -1,3 +1,4 @@
+import { useDificuldade } from './Memoria';
 import { temMp3Publico } from '../../lib/audio';
 import { useEffect, useRef, useState } from 'react';
 import { laboratorio, respostas, type Experimento } from '../../lib/aula/laboratorio';
@@ -31,6 +32,7 @@ export function Laboratorio({idioma, dia, en}: {idioma:string; dia:number; en:bo
 }
 
 function Jogo({lab, idioma, en}: {lab:Experimento; idioma:string; en:boolean}) {
+  const dificuldade = useDificuldade('lab');
   const [pos, mudar] = useState(0);
   const [semente, variar] = useState(0);
   const [ordem, iniciar] = useState<number[]>([]);
@@ -109,6 +111,7 @@ function Jogo({lab, idioma, en}: {lab:Experimento; idioma:string; en:boolean}) {
       <p aria-live="polite" lang={lab.tipo==='pessoa' && idioma!=='ru'?lang:undefined}>{pergunta}</p>
       <div className={css.respostas}>
         {[...opcoes.slice(deslocar),...opcoes.slice(0,deslocar)].map(op=><button key={op} type="button" lang={lang} disabled={ok} aria-pressed={tentativa===op} onClick={()=>{
+          if (!tentativa && op !== certa) dificuldade(indice, opcoes.indexOf(op));
           escolher(op);
           if(op!==certa&&!erros.includes(indice)) anotar([...erros,indice]);
         }}>{op}</button>)}

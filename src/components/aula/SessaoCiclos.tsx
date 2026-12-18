@@ -1,3 +1,4 @@
+import { Memoria, Retomada, useDificuldade } from './Memoria';
 import { Laboratorio } from './Laboratorio';
 import { Retrato } from './Retrato';
 import { Disco, Oficina, useEstudio } from './PraticaAtiva';
@@ -101,6 +102,7 @@ function normalizarTentativa(frase: string) {
 
 function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: PilotoAbertura; idioma: string; jaAcertou: boolean; aoAcertar: () => void }) {
   const C = textosCiclos();
+  const dificuldade = useDificuldade('abertura');
   const [escolha, setEscolha] = useState(() => (jaAcertou ? piloto.resposta : ''));
   const mediu = useRef<{ som?: boolean; acerto?: boolean; transf?: boolean }>({});
   const certo = escolha === piloto.resposta;
@@ -157,7 +159,7 @@ function AberturaPiloto({ piloto, idioma, jaAcertou, aoAcertar }: { piloto: Pilo
                 lang={html(idioma)}
                 className={css.pilotoOpcao}
                 aria-pressed={escolha === o}
-                onClick={() => { encerrar(); setEscolha(o); if (o === piloto.resposta) { if (!mediu.current.acerto) { mediu.current.acerto = true; void analytics.capture('cta_clicked', { cta: 'abertura_acerto', study_language: idioma, lesson: 1 }); } aoAcertar(); requestAnimationFrame(() => retorno.current?.focus({ preventScroll: true })); } }}
+                onClick={() => { encerrar(); if (!escolha && o !== piloto.resposta) dificuldade(0, piloto.opcoes.indexOf(o)); setEscolha(o); if (o === piloto.resposta) { if (!mediu.current.acerto) { mediu.current.acerto = true; void analytics.capture('cta_clicked', { cta: 'abertura_acerto', study_language: idioma, lesson: 1 }); } aoAcertar(); requestAnimationFrame(() => retorno.current?.focus({ preventScroll: true })); } }}
               >
                 {o}
               </button>
@@ -324,6 +326,7 @@ function FraseTransformavel({ piloto, idioma }: { piloto: PilotoAbertura; idioma
 function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDialogo; idioma: string; piloto: PilotoAbertura | null; aoAvancar?: () => void }) {
   const C = textosCiclos();
   const en = LOCALE.codigo === 'en';
+  const dificuldade = useDificuldade('dialogo');
   const [falaIdx, setFalaIdx] = useState(0);
   const [completo, setCompleto] = useState(false);
   const [anteriorAberta, setAnteriorAberta] = useState(false);
@@ -482,7 +485,7 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
                 </div>
                 {opcoes.map(i => (
                   <button key={falaIdx + '-' + i} type="button" lang={html(idioma)} data-tentativa={erro === i}
-                    onClick={() => { if (i === falaIdx + 1) ir(i, true); else { limparAudio(); errar(i); } }}>
+                    onClick={() => { if (i === falaIdx + 1) ir(i, true); else { limparAudio(); if (erro === null) dificuldade(falaIdx+1, i); errar(i); } }}>
                     {linhas[i].ru}
                   </button>
                 ))}
@@ -537,6 +540,7 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
   const [todas, setTodas] = useState(false);
   const [aberto, setAberto] = useState(false);
   const [semSom, setSemSom] = useState(false);
+  const dificuldade = useDificuldade('escuta');
   const [escolhaSentido, setEscolhaSentido] = useState<string | null>(null);
   const marcadas = itens.filter((_, k) => typeof notas[primeiro + k] === 'boolean').length;
   const atual = itens[pos];
@@ -578,6 +582,7 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
     encerrar();
     setEscolhaSentido(op);
     if (op !== atual.pt) {
+      if (!escolhaSentido && !consultada) dificuldade(pos, itens.findIndex(item => item.pt === op));
       agendar(f => f.includes(pos) ? f : [...f, pos]);
       recuperar(r => r.filter(n => n !== pos));
       return;
@@ -1014,6 +1019,7 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
 
   const ultima = idx === total - 1;
   return (
+    <Memoria idioma={idioma} dia={dia} etapa={idx} explicacao={explicacao}>
     <div className={`sessao ${css.raiz} ${cenaAtiva ? css.raizFase2 : ''}`}>
       <div className={css.progresso}>
         <div className={css.progressoLinha}>
@@ -1030,6 +1036,7 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
       <section className={css.etapa} aria-labelledby="etapa-titulo">
         {meta && <p className={css.meta}>{meta}</p>}
         <h2 id="etapa-titulo" ref={tituloRef} tabIndex={-1} className={css.titulo}>{titulo}</h2>
+        <Retomada />
         {corpo}
       </section>
       {etapa.tipo !== 'respiro' && (
@@ -1039,5 +1046,6 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
         </div>
       )}
     </div>
+    </Memoria>
   );
 }
