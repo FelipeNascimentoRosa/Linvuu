@@ -295,3 +295,35 @@
 .evocacaoConvite{margin:0;font-size:13px;color:var(--piloto-texto-2)}
 .autoavaliacaoTag{margin:4px 0 6px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--piloto-texto-2)}
 .falaBlocoWrap{display:grid;gap:8px}
+
+/* Aula 1 */
+.cafeteria,.estudio{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 41%}
+.balao{position:absolute;bottom:16px;left:5%;max-width:90%;background:var(--nata);color:var(--tinta);border-radius:4px 18px 18px 18px;padding:9px 14px;font-weight:750;box-shadow:0 3px 14px var(--cena-balao)}
+.estudio{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:radial-gradient(ellipse at top left,var(--cena-luz),var(--cena-fundo) 75%);color:var(--nata)}
+.disco{width:min(76%,224px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(var(--cena-sulco) 0 1px,transparent 1px 4px),repeating-conic-gradient(var(--cena-vinil),var(--cena-reflexo) 35deg,var(--cena-vinil) 68deg 180deg);box-shadow:0 0 0 4px var(--cena-borda),0 12px 24px var(--cena-sombra)}
+.disco span{display:grid;place-items:center;border-radius:50%;width:39%;aspect-ratio:1;background:var(--sol);color:var(--tinta);font:bold italic 32px Georgia,serif}
+.estudio[data-pausa=true] strong{color:var(--menta)}
+@media(prefers-reduced-motion:no-preference){
+  .disco{animation:girarDisco 3s linear infinite}
+  .estudio[data-pausa=true] .disco{animation-play-state:paused}
+}
+@keyframes girarDisco{to{transform:rotate(360deg)}}
+.atividade .repetir,.oficina>button{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:var(--menta);border:1px solid currentColor;border-radius:12px;min-height:46px;font:inherit;font-size:15px;font-weight:700;padding:6px 12px;cursor:pointer}
+.atividade .repetir[aria-pressed=true],.oficina div button{background:var(--sol);color:var(--tinta);border-color:transparent}
+.oficina>button{border:none;padding:0}
+.oficina div{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px}
+.oficina div button{min-width:44px;box-shadow:0 3px var(--cena-peca)}
+.oficina div button:last-child{background:transparent;color:var(--nata);box-shadow:none;text-decoration:underline}
+.oficina button:focus-visible,.repetir:focus-visible{outline:2px solid var(--nata);outline-offset:2px}
+@media(max-width:1150px){
+  .cafeteria{object-position:50% 2%}
+  .piloto[data-cafe=true] .ilustra{height:clamp(122px,40vw,202px)}
+  .balao{left:12px;bottom:10px;font-size:14px;padding:6px 10px}
+  .estudio{flex-direction:row;gap:24px}
+  .disco{width:auto;height:76%}
+}
+@media(max-width:600px){
+  .atividade .pilotoSomLinha{gap:8px}
+  .atividade .pilotoSomLinha .dica:not([role]){display:none}
+  .atividade .repetir{padding:6px 9px;font-size:14px}
+}
