@@ -406,6 +406,6 @@
   .radio .play{width:60px}
   .mix button{padding:6px 10px;font-size:14px}
   .onda{gap:2px}
-  .sentidoOpcoes .sentidoBtn{flex-basis:80px;padding:8px}
+  .sentidoOpcoes .sentidoBtn{flex-basis:100%;padding:8px 12px;min-height:44px;text-align:left;line-height:1.25}
   .escutaGuiada .cartaoDestaque{padding:8px}
 }

@@ -548,10 +548,15 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
   const painel = useRef<HTMLDivElement>(null);
   const { som, ouvir, alternar, encerrar, repetindo } = useEstudio(atual?.audio ?? atual?.ru ?? '', idioma, () => marcarOuvido(true));
   const tocando = som === 'tocando' || som === 'carregando' || som === 'pausa';
+  const [inicioLista] = useState(() => Math.floor(Math.random() * 6));
   const opcoesSentido = useMemo(() => {
-    const opcoes = opcoesDeSentido(itens, pos, en);
-    return revisando ? [...opcoes.slice(1), ...opcoes.slice(0, 1)] : opcoes;
-  }, [itens, pos, en, revisando]);
+    const inicio = (inicioLista + pos * 2) % itens.length;
+    const banco = [...itens.slice(inicio), ...itens.slice(0, inicio)];
+    const opcoes = opcoesDeSentido(banco, banco.indexOf(atual), en);
+    if (!opcoes.length) return [];
+    const rotacao = (opcoes.indexOf(atual.pt) + inicioLista + pos + (revisando ? 1 : 0)) % opcoes.length;
+    return [...opcoes.slice(rotacao), ...opcoes.slice(0, rotacao)];
+  }, [itens, atual, pos, en, revisando, inicioLista]);
   const acertouSentido = !!atual && escolhaSentido === atual.pt;
   const mostrar = aberto || semSom;
   const contraste = itens.find(item => item.pt === escolhaSentido);
