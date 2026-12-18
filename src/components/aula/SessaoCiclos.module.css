@@ -327,3 +327,42 @@
   .atividade .pilotoSomLinha .dica:not([role]){display:none}
   .atividade .repetir{padding:6px 9px;font-size:14px}
 }
+
+/* 06.2 */
+.cenaPalco .falaCard{scroll-margin-top:94px;min-width:0;width:100%;max-width:100%;gap:10px;overflow-wrap:anywhere}
+.retrato{width:60px;height:60px;border-radius:50%;flex:none}
+.falaMeta .falaNum{margin-left:auto}
+.falaCard .falaMeta .falaAutor{font-size:16px;background:none;color:var(--nata);padding:0;border:none}
+.roteiro{display:flex;gap:4px}
+.roteiro i{flex:1;height:5px;border-radius:6px;background:var(--lago)}
+.roteiro i[data-feita=true]{background:var(--menta)}
+.roteiro i[data-atual=true]{background:var(--sol)}
+.replica{display:grid;gap:8px;background:var(--nata);color:var(--tinta);padding:14px;border-radius:18px 18px 4px 18px;margin-top:6px}
+.papel{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.papel .retrato{width:48px;height:48px}
+.papel b{font-size:14px}
+.papel p{margin:0;font:600 20px/1.25 var(--font-display)}
+.raizFase2 .falaCard .replica button{background:var(--menta);border:1px solid var(--tinta);box-shadow:0 3px var(--tinta);font:600 17px/1.3 var(--font-display-cirilico);text-align:left;padding:12px 14px;min-height:48px;cursor:pointer;overflow-wrap:anywhere;white-space:normal}
+.raizFase2 .falaCard .replica button:is(:hover,[data-tentativa=true]){background:var(--sol)}
+.raizFase2 .falaCard .replica button:focus-visible{outline:3px solid var(--cena-luz);outline-offset:2px}
+.resultado:empty{display:none}
+.resultado,.saldo{font-size:15px;line-height:1.4;color:var(--menta);margin:0}
+.replica .resultado{color:var(--tinta);padding-top:4px}
+@media(prefers-reduced-motion:no-preference){
+  .falaCard .falaTexto{animation:entradaFala .26s ease-out}
+}
+@keyframes entradaFala{from{transform:translateY(7px);opacity:.5}}
+@media(min-width:900px){
+  .cenaPalco .falaCard:has(.replica){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:22px;align-items:center}
+  .falaCard:has(.replica)>*{grid-column:1}
+  .falaCard:has(.replica) :is(.roteiro,.falaNav){grid-column:1/-1}
+  .falaCard:has(.replica) .replica{grid-column:2;grid-row:2/span 6;margin:0}
+}
+@media(max-width:600px){
+  .cenaPalco .falaCard{padding:13px;gap:9px}
+  .cenaPalco .falaCard .falaTexto{font-size:23px}
+  .cenaPalco .falaAcoes{gap:6px}
+  .raizFase2 .falaCard .falaAcoes button{font-size:14px;padding:7px 9px;min-height:44px}
+  .replica{padding:10px}
+  .retrato{width:46px;height:46px}
+}
