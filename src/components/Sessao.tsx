@@ -1,3 +1,4 @@
+import { Memoria, Retomada } from './aula/Memoria';
 import { Laboratorio } from './aula/Laboratorio';
 import { nomeDaTabela } from '../lib/tabelaAcessivel';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -467,6 +468,7 @@ export function Sessao({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
   }, []);
 
   return (
+    <Memoria idioma={idioma} dia={compacta ? undefined : dia} etapa={idx} explicacao={explicacao}>
     <div className={`sessao${compacta ? " app-sessao" : ""}`}>
       {compacta && <div className="app-etapa-progresso"><span>{T.bloco(idx + 1, total, b.min)}</span><strong>{completa ? total : idx + 1}/{total}</strong><progress max={total} value={completa ? total : idx} aria-label={T.blocosSessao} /></div>}
       {voz === false && <p className="nota">{T.semVoz(nomeIdioma ?? idioma)}</p>}
@@ -486,6 +488,7 @@ export function Sessao({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
       </div>
       <div className="bloco">
         <div className="bloco-topo"><h2 ref={tituloEtapa} className={compacta ? "app-etapa-titulo" : undefined} tabIndex={-1}>{T.rotuloBloco[b.tipo]}</h2><span>{T.bloco(idx + 1, total, b.min)}</span></div>
+        <Retomada />
         {!compacta && dia && b.tipo === 'gramatica' && sessao.blocos.findIndex(x => x.tipo === 'gramatica') === idx &&
           (!explicacao || explicacao === 'pt' || explicacao === 'en') &&
           <Laboratorio key={idx} idioma={idioma} dia={dia} en={(explicacao || (idioma === 'br' ? 'en' : 'pt')) === 'en'} />}
@@ -539,5 +542,6 @@ export function Sessao({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
         </aside>
       )}
     </div>
+    </Memoria>
   );
 }
