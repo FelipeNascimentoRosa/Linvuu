@@ -298,9 +298,9 @@
 
 /* Aula 1 */
 .cafeteria,.estudio{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 41%}
-.balao{position:absolute;bottom:16px;left:5%;max-width:90%;background:var(--nata);color:var(--tinta);border-radius:4px 18px 18px 18px;padding:9px 14px;font-weight:750;box-shadow:0 3px 14px #23190545}
-.estudio{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:radial-gradient(ellipse at top left,#593a85,#1c1735 75%);color:var(--nata)}
-.disco{width:min(76%,224px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(#ffffff12 0 1px,transparent 1px 4px),repeating-conic-gradient(#161227,#584d72 35deg,#151223 68deg 180deg);box-shadow:0 0 0 4px #130f22,0 12px 24px #0c081970}
+.balao{position:absolute;bottom:16px;left:5%;max-width:90%;background:var(--nata);color:var(--tinta);border-radius:4px 18px 18px 18px;padding:9px 14px;font-weight:750;box-shadow:0 3px 14px var(--cena-balao)}
+.estudio{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:radial-gradient(ellipse at top left,var(--cena-luz),var(--cena-fundo) 75%);color:var(--nata)}
+.disco{width:min(76%,224px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(var(--cena-sulco) 0 1px,transparent 1px 4px),repeating-conic-gradient(var(--cena-vinil),var(--cena-reflexo) 35deg,var(--cena-vinil) 68deg 180deg);box-shadow:0 0 0 4px var(--cena-borda),0 12px 24px var(--cena-sombra)}
 .disco span{display:grid;place-items:center;border-radius:50%;width:39%;aspect-ratio:1;background:var(--sol);color:var(--tinta);font:bold italic 32px Georgia,serif}
 .estudio[data-pausa=true] strong{color:var(--menta)}
 @media(prefers-reduced-motion:no-preference){
@@ -312,7 +312,7 @@
 .atividade .repetir[aria-pressed=true],.oficina div button{background:var(--sol);color:var(--tinta);border-color:transparent}
 .oficina>button{border:none;padding:0}
 .oficina div{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px}
-.oficina div button{min-width:44px;box-shadow:0 3px #bc862e}
+.oficina div button{min-width:44px;box-shadow:0 3px var(--cena-peca)}
 .oficina div button:last-child{background:transparent;color:var(--nata);box-shadow:none;text-decoration:underline}
 .oficina button:focus-visible,.repetir:focus-visible{outline:2px solid var(--nata);outline-offset:2px}
 @media(max-width:1150px){
