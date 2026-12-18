@@ -332,7 +332,7 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
   const ctrl = useRef<AbortController | null>(null);
   useEffect(() => () => { ctrl.current?.abort(); parar(); }, []);
 
-  const linhas = bloco.linhas;
+  const linhas = bloco.linhas.map((l: BlocoDialogo['linhas'][number] & { en?: string }) => ({ ...l, pt: l.en || l.pt }));
   const atual = linhas[falaIdx];
   const anterior = falaIdx > 0 ? linhas[falaIdx - 1] : null;
   const [erro, errar] = useState<number | null>(null);
@@ -346,8 +346,8 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
     limpar(linhas[i].ru) !== limpar(destino.ru) && limpar(linhas[i].pt) !== limpar(destino.pt)) : [];
   const mesmoPapel = outras.filter(i => linhas[i].personagem === destino.personagem);
   const banco = mesmoPapel.length ? mesmoPapel : outras;
-  const alternativa = banco[falaIdx % banco.length];
-  const opcoes = [falaIdx + 1, alternativa];
+  const alternativa = banco.length ? banco[falaIdx % banco.length] : undefined;
+  const opcoes = alternativa === undefined ? [] : [falaIdx + 1, alternativa];
   if ((falaIdx + (destino?.ru.length ?? 0)) % 2 === 0) opcoes.reverse();
   function ir(i: number, acertou = false) {
     limparAudio();
@@ -495,7 +495,7 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
               <button type="button" className="btn btn-ghost" disabled={falaIdx === 0} onClick={() => ir(falaIdx - 1)}>{C.falaAnterior}</button>
               {falaIdx < linhas.length - 1
                 ? <button type="button" className="btn btn-primary" onClick={() => ir(falaIdx + 1)}>{C.proximaFala}</button>
-                : aoAvancar && <button type="button" className="btn btn-primary" onClick={aoAvancar}>{en ? 'Continue to listening' : 'Ir para a escuta'}</button>}
+                : aoAvancar && <button type="button" className="btn btn-primary" onClick={aoAvancar}>{en ? 'Next activity' : 'Próxima atividade'}</button>}
             </div>
           </article>
         </div>
@@ -821,6 +821,8 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
   const tituloRef = useRef<HTMLHeadingElement>(null);
   const primeira = useRef(true);
   const etapa = roteiro[idx];
+  const cenaAtiva = fase2 || (etapa?.tipo === 'bloco' && etapa.bloco.tipo === 'dialogo' &&
+    ((idioma === 'de' && dia === 4) || (idioma === 'ru' && (dia === 2 || dia === 3))));
   const itensBloco: Exercicio[] = useMemo(() => { const b = sessao.blocos.find((x) => x.tipo === 'exercicios'); return b?.tipo === 'exercicios' ? b.itens : []; }, [sessao]);
 
   useEffect(() => { gravarSalvoCiclos(chave, { pos: idx, ...resultados, aberturaOk }); }, [chave, uidAtual, idx, resultados, aberturaOk]);
@@ -937,7 +939,7 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
         </div>
       );
       case 'fala': return <><p className={css.texto}>{C.falaSub}</p><FalaDoBloco key={idx} etapa={etapa} idioma={idioma} /></>;
-      case 'bloco': return fase2 && etapa.bloco.tipo === 'dialogo' ? <CenaInterativa key={idx} bloco={etapa.bloco} idioma={idioma} piloto={piloto} aoAvancar={() => setIdx(idx + 1)} /> : <Conteudo b={etapa.bloco} idioma={idioma} explicacao={explicacao} />;
+      case 'bloco': return cenaAtiva && etapa.bloco.tipo === 'dialogo' ? <CenaInterativa key={idx} bloco={etapa.bloco} idioma={idioma} piloto={piloto} aoAvancar={() => setIdx(idx + 1)} /> : <Conteudo b={etapa.bloco} idioma={idioma} explicacao={explicacao} />;
       case 'fechamento': return (
         <>
           <Fechamento sessao={sessao} idioma={idioma} aula={aula} dia={dia} proximo={proximo} sessoesDaAula={sessoesDaAula} resultados={resultados} completa={completa} aoConcluir={concluir} msgFim={msgFim} frasePiloto={piloto && aberturaOk ? piloto.fraseCompleta : undefined} />
@@ -949,7 +951,7 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
 
   const ultima = idx === total - 1;
   return (
-    <div className={`sessao ${css.raiz} ${fase2 ? css.raizFase2 : ''}`}>
+    <div className={`sessao ${css.raiz} ${cenaAtiva ? css.raizFase2 : ''}`}>
       <div className={css.progresso}>
         <div className={css.progressoLinha}>
           <strong>{C.etapa(idx + 1, total)}</strong>
