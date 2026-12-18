@@ -1,3 +1,4 @@
+import { Retrato } from './Retrato';
 import { Disco, Oficina, useEstudio } from './PraticaAtiva';
 import { opcoesDeSentido } from '../../lib/aula/sentidos';
 import { Janela } from './Janela';
@@ -331,9 +332,35 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
   const ctrl = useRef<AbortController | null>(null);
   useEffect(() => () => { ctrl.current?.abort(); parar(); }, []);
 
-  const linhas = bloco.linhas;
+  const linhas = bloco.linhas.map((l: BlocoDialogo['linhas'][number] & { en?: string }) => ({ ...l, pt: l.en || l.pt }));
   const atual = linhas[falaIdx];
   const anterior = falaIdx > 0 ? linhas[falaIdx - 1] : null;
+  const [erro, errar] = useState<number | null>(null);
+  const [escolhidas, registrar] = useState<number[]>([]);
+  const [acerto, confirmar] = useState(false);
+  const cartao = useRef<HTMLElement>(null);
+  const destino = linhas[falaIdx + 1];
+  const limpar = (t: string) => t.toLowerCase().normalize('NFC').replace(/[\s\p{P}]/gu, '');
+  const outras = destino && destino.pt && destino.ru ? linhas.map((_, i) => i).filter(i =>
+    i !== falaIdx && linhas[i].pt && linhas[i].ru &&
+    limpar(linhas[i].ru) !== limpar(destino.ru) && limpar(linhas[i].pt) !== limpar(destino.pt)) : [];
+  const mesmoPapel = outras.filter(i => linhas[i].personagem === destino.personagem);
+  const banco = mesmoPapel.length ? mesmoPapel : outras;
+  const alternativa = banco.length ? banco[falaIdx % banco.length] : undefined;
+  const opcoes = alternativa === undefined ? [] : [falaIdx + 1, alternativa];
+  if ((falaIdx + (destino?.ru.length ?? 0)) % 2 === 0) opcoes.reverse();
+  function ir(i: number, acertou = false) {
+    limparAudio();
+    setAnteriorAberta(false);
+    errar(null);
+    confirmar(acertou);
+    if (acertou) registrar(prev => prev.includes(i) ? prev : [...prev, i]);
+    setFalaIdx(i);
+    requestAnimationFrame(() => {
+      cartao.current?.focus({ preventScroll: true });
+      cartao.current?.scrollIntoView({ block: 'start' });
+    });
+  }
   const falantePrincipal = linhas[0]?.personagem;
 
   const limparAudio = () => { ctrl.current?.abort(); parar(); setSomEstado('parado'); setTocandoCena(null); };
@@ -354,15 +381,21 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
     if (tocandoCena !== null) { limparAudio(); return; }
     const ac = new AbortController();
     ctrl.current = ac;
+    errar(null);
+    confirmar(false);
+    setAnteriorAberta(false);
     for (let i = 0; i < linhas.length; i++) {
       if (ac.signal.aborted) break;
       setFalaIdx(i);
       setTocandoCena(i);
       setSomEstado('carregando');
       const r = await falar(linhas[i].audio ?? linhas[i].ru, idioma, () => { if (!ac.signal.aborted) setSomEstado('tocando'); }, ac.signal).catch(() => 'erro');
-      if (ac.signal.aborted || r === 'erro') {
-        if (!ac.signal.aborted && r === 'erro') setSomEstado('erro');
-        break;
+      if (ac.signal.aborted || r !== 'ok') {
+        if (!ac.signal.aborted) {
+          setSomEstado(r === 'erro' ? 'erro' : 'parado');
+          setTocandoCena(null);
+        }
+        return;
       }
     }
     if (!ac.signal.aborted) { setSomEstado('parado'); setTocandoCena(null); }
@@ -380,7 +413,7 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
             {bloco.contexto || (en ? 'Follow each speaker and notice how the phrase shifts.' : 'Acompanhe quem fala e observe como a resposta muda na cena.')}
           </p>
         </div>
-        <button type="button" className="btn btn-ghost" onClick={() => setCompleto((v) => !v)}>
+        <button type="button" className="btn btn-ghost" onClick={() => { limparAudio(); setCompleto((v) => !v); }}>
           {completo ? C.modoGuiado : C.verDialogoInteiro}
         </button>
       </div>
@@ -415,13 +448,20 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
             </div>
           )}
 
-          <article className={`${css.falaCard} ${ehFalanteB(atual.personagem) ? `${css.falaB} ${css.falaPosB}` : `${css.falaA} ${css.falaPosA}`}`}>
+          <article ref={cartao} tabIndex={-1} aria-label={atual.personagem + " " + atual.ru} className={`${css.falaCard} ${ehFalanteB(atual.personagem) ? `${css.falaB} ${css.falaPosB}` : `${css.falaA} ${css.falaPosA}`}`}>
+            <div className={css.roteiro} aria-hidden="true">
+              {linhas.map((_, i) => <i key={i} data-atual={i === falaIdx} data-feita={escolhidas.includes(i)} />)}
+            </div>
             <div className={css.falaMeta}>
+              <Retrato nome={atual.personagem ?? ''} />
               <span className={css.falaAutor}>{atual.personagem || C.faseCena}</span>
               <span className={css.falaNum}>{C.falaDe(falaIdx + 1, linhas.length)}</span>
             </div>
             {ehDaAbertura(atual.ru) && <p className={css.falaBadge}>{C.fraseDaAbertura}</p>}
-            <p className={css.falaTexto} lang={html(idioma)}>{atual.ru}</p>
+            <div role="status" className={css.resultado}>
+              {acerto && (en ? '✓ That matches. Say it out loud.' : '✓ É isso! Agora diga em voz alta.')}
+            </div>
+            <p key={falaIdx} className={css.falaTexto} lang={html(idioma)}>{atual.ru}</p>
             <div className={css.falaAcoes}>
               <button type="button" className={css.pilotoSomBtn} aria-busy={tocandoCena === falaIdx && somEstado === 'carregando' ? 'true' : undefined} aria-pressed={tocandoCena === falaIdx && somEstado === 'tocando'} onClick={() => void ouvirLinha(falaIdx)}>
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></svg>
@@ -432,11 +472,30 @@ function CenaInterativa({ bloco, idioma, piloto, aoAvancar }: { bloco: BlocoDial
               </button>
             </div>
             {tradAberta[falaIdx] && <p className={css.falaTrad} role="status">{atual.pt}</p>}
+            {destino && alternativa !== undefined && (
+              <section className={css.replica} aria-label={en ? 'Your turn' : 'Sua vez'}>
+                <div className={css.papel}>
+                  <Retrato nome={destino.personagem ?? ''} />
+                  <div><b>{en ? 'Speak as ' : 'Fale como '}{destino.personagem}</b>
+                    <p>{destino.pt}</p></div>
+                </div>
+                {opcoes.map(i => (
+                  <button key={falaIdx + '-' + i} type="button" lang={html(idioma)} data-tentativa={erro === i}
+                    onClick={() => { if (i === falaIdx + 1) ir(i, true); else { limparAudio(); errar(i); } }}>
+                    {linhas[i].ru}
+                  </button>
+                ))}
+                <div role="status" className={css.resultado}>{erro !== null && (
+                  <>{en ? 'That means ' : 'Você disse '}<strong>“{linhas[erro].pt}”</strong> {en ? 'Try the other line.' : 'Tente a outra fala.'}</>
+                )}</div>
+              </section>
+            )}
+            {!destino && <p className={css.saldo}>{en ? 'Scene complete' : 'Fim da cena'} · {en ? 'Lines you chose' : 'Falas que você escolheu'} {escolhidas.length}/{linhas.length - 1}</p>}
             <div className={css.falaNav}>
-              <button type="button" className="btn btn-ghost" disabled={falaIdx === 0} onClick={() => { limparAudio(); setAnteriorAberta(false); setFalaIdx((i) => Math.max(0, i - 1)); }}>{C.falaAnterior}</button>
+              <button type="button" className="btn btn-ghost" disabled={falaIdx === 0} onClick={() => ir(falaIdx - 1)}>{C.falaAnterior}</button>
               {falaIdx < linhas.length - 1
-                ? <button type="button" className="btn btn-primary" onClick={() => { limparAudio(); setAnteriorAberta(false); setFalaIdx((i) => Math.min(linhas.length - 1, i + 1)); }}>{C.proximaFala}</button>
-                : aoAvancar && <button type="button" className="btn btn-primary" onClick={aoAvancar}>{C.irParaPalavras}</button>}
+                ? <button type="button" className="btn btn-primary" onClick={() => ir(falaIdx + 1)}>{C.proximaFala}</button>
+                : aoAvancar && <button type="button" className="btn btn-primary" onClick={aoAvancar}>{en ? 'Next activity' : 'Próxima atividade'}</button>}
             </div>
           </article>
         </div>
@@ -762,6 +821,8 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
   const tituloRef = useRef<HTMLHeadingElement>(null);
   const primeira = useRef(true);
   const etapa = roteiro[idx];
+  const cenaAtiva = fase2 || (etapa?.tipo === 'bloco' && etapa.bloco.tipo === 'dialogo' &&
+    ((idioma === 'de' && dia === 4) || (idioma === 'ru' && (dia === 2 || dia === 3))));
   const itensBloco: Exercicio[] = useMemo(() => { const b = sessao.blocos.find((x) => x.tipo === 'exercicios'); return b?.tipo === 'exercicios' ? b.itens : []; }, [sessao]);
 
   useEffect(() => { gravarSalvoCiclos(chave, { pos: idx, ...resultados, aberturaOk }); }, [chave, uidAtual, idx, resultados, aberturaOk]);
@@ -878,7 +939,7 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
         </div>
       );
       case 'fala': return <><p className={css.texto}>{C.falaSub}</p><FalaDoBloco key={idx} etapa={etapa} idioma={idioma} /></>;
-      case 'bloco': return fase2 && etapa.bloco.tipo === 'dialogo' ? <CenaInterativa key={idx} bloco={etapa.bloco} idioma={idioma} piloto={piloto} aoAvancar={() => setIdx(idx + 1)} /> : <Conteudo b={etapa.bloco} idioma={idioma} explicacao={explicacao} />;
+      case 'bloco': return cenaAtiva && etapa.bloco.tipo === 'dialogo' ? <CenaInterativa key={idx} bloco={etapa.bloco} idioma={idioma} piloto={piloto} aoAvancar={() => setIdx(idx + 1)} /> : <Conteudo b={etapa.bloco} idioma={idioma} explicacao={explicacao} />;
       case 'fechamento': return (
         <>
           <Fechamento sessao={sessao} idioma={idioma} aula={aula} dia={dia} proximo={proximo} sessoesDaAula={sessoesDaAula} resultados={resultados} completa={completa} aoConcluir={concluir} msgFim={msgFim} frasePiloto={piloto && aberturaOk ? piloto.fraseCompleta : undefined} />
@@ -890,7 +951,7 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
 
   const ultima = idx === total - 1;
   return (
-    <div className={`sessao ${css.raiz} ${fase2 ? css.raizFase2 : ''}`}>
+    <div className={`sessao ${css.raiz} ${cenaAtiva ? css.raizFase2 : ''}`}>
       <div className={css.progresso}>
         <div className={css.progressoLinha}>
           <strong>{C.etapa(idx + 1, total)}</strong>
