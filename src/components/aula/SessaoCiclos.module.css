@@ -316,6 +316,7 @@
 .oficina div button:last-child{background:transparent;color:var(--nata);box-shadow:none;text-decoration:underline}
 .oficina button:focus-visible,.repetir:focus-visible{outline:2px solid var(--nata);outline-offset:2px}
 @media(max-width:1150px){
+  .cafeteria{object-position:50% 2%}
   .piloto[data-cafe=true] .ilustra{height:clamp(122px,40vw,202px)}
   .balao{left:12px;bottom:10px;font-size:14px;padding:6px 10px}
   .estudio{flex-direction:row;gap:24px}
