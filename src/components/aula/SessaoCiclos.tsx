@@ -540,14 +540,48 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
   const marcadas = itens.filter((_, k) => typeof notas[primeiro + k] === 'boolean').length;
   const atual = itens[pos];
 
-  const opcoesSentido = useMemo(() => opcoesDeSentido(itens, pos, en), [itens, pos, en]);
+  const [ouviu, marcarOuvido] = useState(false);
+  const [fila, agendar] = useState<number[]>([]);
+  const [consultada, consultarAntes] = useState(false);
+  const [revisando, revisar] = useState(false);
+  const [recuperadas, recuperar] = useState<number[]>([]);
+  const painel = useRef<HTMLDivElement>(null);
+  const { som, ouvir, alternar, encerrar, repetindo } = useEstudio(atual?.audio ?? atual?.ru ?? '', idioma, () => marcarOuvido(true));
+  const tocando = som === 'tocando' || som === 'carregando' || som === 'pausa';
+  const opcoesSentido = useMemo(() => {
+    const opcoes = opcoesDeSentido(itens, pos, en);
+    return revisando ? [...opcoes.slice(1), ...opcoes.slice(0, 1)] : opcoes;
+  }, [itens, pos, en, revisando]);
   const acertouSentido = !!atual && escolhaSentido === atual.pt;
-
-  const trocarPos = (novo: number) => {
+  const mostrar = aberto || semSom;
+  const contraste = itens.find(item => item.pt === escolhaSentido);
+  const trocarPos = (novo: number, revisao = false) => {
+    encerrar();
+    revisar(revisao);
+    consultarAntes(false);
+    marcarOuvido(false);
     setAberto(false);
     setEscolhaSentido(null);
     setPos(novo);
+    requestAnimationFrame(() => {
+      painel.current?.focus({ preventScroll: true });
+      painel.current?.scrollIntoView({ block: 'start' });
+    });
   };
+  function escolher(op: string) {
+    encerrar();
+    setEscolhaSentido(op);
+    if (op !== atual.pt) {
+      agendar(f => f.includes(pos) ? f : [...f, pos]);
+      recuperar(r => r.filter(n => n !== pos));
+      return;
+    }
+    setAberto(true);
+    if (revisando && !escolhaSentido && !consultada) {
+      agendar(f => f.filter(n => n !== pos));
+      recuperar(r => r.includes(pos) ? r : [...r, pos]);
+    }
+  }
 
   if (todas || !atual) {
     return (
@@ -567,23 +601,33 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
     <div className={css.escutaGuiada}>
       <div className={css.escutaBarra}>
         <span className={css.falaNum}>{C.palavraDe(pos + 1, itens.length)} · {C.palavrasMarcadas(marcadas, itens.length)}</span>
-        <button type="button" className="btn btn-ghost" onClick={() => setTodas(true)}>{C.verTodasPalavras(itens.length)}</button>
+        <button type="button" className="btn btn-ghost" onClick={() => { encerrar(); consultarAntes(true); setTodas(true); }}>{C.verTodasPalavras(itens.length)}</button>
       </div>
-      <div className={css.cartaoDestaque}>
-        <div className={css.termoLinha}>
-          <span className={css.palavraGrande} lang={html(idioma)}>{atual.ru}</span>
-          {!semSom && <Audio texto={atual.audio ?? atual.ru} idioma={idioma} />}
-        </div>
-        {atual.translit && <p className={css.translit}>{atual.translit}</p>}
-        <div className={css.escutaModoLinha}>
-          <button type="button" className={css.revelar} aria-pressed={semSom} onClick={() => setSemSom((s) => !s)}>
-            {semSom ? (en ? 'Use audio again' : 'Voltar a usar áudio') : (en ? 'Audio unavailable / silent mode' : 'Sem áudio / ler trecho')}
-          </button>
-          {semSom && (
-            <span className={css.dica} role="status">
-              {en ? 'Silent mode: read the phrase aloud and pick its meaning below.' : 'Modo sem áudio: leia o trecho em voz alta e escolha o sentido abaixo.'}
-            </span>
-          )}
+      <div className={css.cartaoDestaque} ref={painel} tabIndex={-1} aria-label={C.palavraDe(pos + 1, itens.length)} role="group">
+        <div className={css.radio} data-som={som}>
+          <div className={css.faixas} aria-hidden="true">
+            {itens.map((_, i) => <i key={i} data-atual={i === pos} data-marcada={notas[primeiro+i] !== undefined} />)}
+          </div>
+          <div className={css.mesaSom}>
+            {!semSom && <button type="button" className={css.play} onClick={ouvir} aria-label={tocando ? C.pararAudio : en ? 'Play sound' : 'Ouvir som'}>
+              <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d={tocando ? 'M7 7H25V25H7Z' : 'M9 4L28 16L9 28Z'} /></svg>
+            </button>}
+            <div className={css.sinal}>
+              <b>{revisando ? (en ? 'Second round' : 'Segunda rodada') : semSom ? (en ? 'Reading' : 'Leitura') : som === 'pausa' ? (en ? 'Your turn' : 'Sua vez') : som === 'carregando' ? (en ? 'Loading…' : 'Carregando…') : som === 'tocando' ? (en ? 'Listen' : 'Escute') : ouviu ? (en ? 'Play again' : 'Ouvir de novo') : (en ? 'Press play' : 'Toque para ouvir')}</b>
+              {mostrar ? <div lang={html(idioma)}>{atual.ru}</div> :
+                <div className={css.onda} aria-hidden="true">{[18,32,48,26,14,34,54,38,28,46,19,12,25,40,50,36,18,34,20,10].map((h,i) => <i key={i} style={{height:h, animationDelay: '-' + (i % 7) * 93 + 'ms'}} />)}</div>}
+              {mostrar && atual.translit && <span>{atual.translit}</span>}
+            </div>
+          </div>
+          <div className={css.mix}>
+            {!semSom && <button type="button" aria-pressed={repetindo} onClick={alternar}>
+              <span aria-hidden="true">↻ </span>{repetindo ? (en ? 'End loop' : 'Parar ciclo') : (en ? 'Loop' : 'Repetir')}
+            </button>}
+            <button type="button" aria-pressed={semSom} onClick={() => { encerrar(); setSemSom(s => !s); }}>
+              {semSom ? (en ? 'Use audio again' : 'Voltar a usar áudio') : (en ? 'Read instead' : 'Ler sem áudio')}
+            </button>
+          </div>
+          {som === 'erro' && <span role="status">{en ? 'Audio unavailable. Try again or read instead.' : 'Áudio indisponível. Tente de novo ou leia sem áudio.'}</span>}
         </div>
 
         {opcoesSentido.length >= 2 && (!aberto || acertouSentido) && (
@@ -599,8 +643,8 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
                     type="button"
                     className={`${css.sentidoBtn} ${ok ? css.sentidoBtnOk : sel ? css.sentidoBtnComparar : ''}`}
                     aria-pressed={sel}
-                    disabled={aberto && !sel}
-                    onClick={() => { setEscolhaSentido(op); if (op === atual.pt) setAberto(true); }}
+                    disabled={aberto || (!ouviu && !semSom)}
+                    onClick={() => escolher(op)}
                   >
                     {op}
                   </button>
@@ -611,13 +655,13 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
               <p className={`${css.pilotoRetorno} ${acertouSentido ? css.pilotoOk : css.notaComparar}`} role="status">
                 {acertouSentido
                   ? (en ? 'That matches the lesson. Say it aloud, then rate your recall.' : 'É a tradução desta aula. Repita em voz alta e avalie o que lembrou.')
-                  : (en ? 'Choose again or reveal the translation used in this lesson.' : 'Tente outra opção ou confira a tradução usada nesta aula.')}
+                  : <>{en ? 'You chose ' : 'Você escolheu '}<strong lang={html(idioma)}>{contraste?.ru}</strong> ({escolhaSentido}). {en ? 'Try again. This one will return in round two.' : 'Tente de novo. Este desafio volta na segunda rodada.'}</>}
               </p>
             )}
           </div>
         )}
 
-        <button type="button" className={css.revelar} aria-expanded={aberto} onClick={() => { setEscolhaSentido(null); setAberto((a) => !a); }}>
+        <button type="button" className={css.revelar} aria-expanded={aberto} onClick={() => { encerrar(); consultarAntes(true); setEscolhaSentido(null); setAberto((a) => !a); }}>
           {aberto ? C.esconder : C.revelar}
         </button>
         {aberto && (
@@ -629,6 +673,12 @@ function EscutaGuiada({ itens, primeiro, idioma, notas, aoNota }: {
             </div>
           </div>
         )}
+        {(fila.length > 0 || recuperadas.length > 0) && <div className={css.revanche}>
+          <span role="status">{en ? 'Second round' : 'Segunda rodada'} · {en ? 'Cleared' : 'Recuperadas'} {recuperadas.length}/{fila.length + recuperadas.length}</span>
+          {fila.length > 0 && <button type="button" onClick={() => trocarPos(fila.find(n => n !== pos) ?? fila[0], true)}>
+            {en ? 'Retry missed items' : 'Rever erros'} ({fila.length})
+          </button>}
+        </div>}
         <div className={css.falaNav}>
           <button type="button" className="btn btn-ghost" disabled={pos === 0} onClick={() => trocarPos(Math.max(0, pos - 1))}>{C.palavraAnterior}</button>
           <button type="button" className="btn btn-primary" disabled={pos >= itens.length - 1} onClick={() => trocarPos(Math.min(itens.length - 1, pos + 1))}>{C.proximaPalavra}</button>
