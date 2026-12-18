@@ -55,6 +55,10 @@ for(const par of Object.keys(PILOTOS_541)){
         assert(q,par+' '+JSON.stringify(m));
         assert(q.pedido && q.correta && q.opcoes.length>=2);
         assert.equal(q.opcoes.filter(x=>x===q.correta).length,1);
+        if(m.tipo==='abertura'){
+          assert(!q.opcoes.some(op=>op.includes('Water juice')));
+          assert.equal(q.correta, nivel%2?PILOTOS_541[par].modelo:PILOTOS_541[par].resposta);
+        }
         total++;
       }
     };

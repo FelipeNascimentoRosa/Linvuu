@@ -95,6 +95,7 @@ function Rodada({chave,dia,etapa,idioma,en}:Contexto & {dia:number}){
       <small>{origem} · {t('Dia','Day')} {m.dia} · {motivo}</small>
       <p>{questao.inversa?t('O que significa?','What does this mean?'):t('Tente dizer antes de escolher.','Say it before choosing.')}</p>
       <strong lang={questao.inversa?lang:undefined}>{questao.pedido}</strong>
+      {questao.lacuna && <strong lang={lang}>{questao.lacuna}</strong>}
       <div className={css.opcoes}>
         {opcoes.map(op=><button type="button" key={op} lang={questao.inversa?undefined:lang} disabled={!!resposta}
           aria-pressed={op===resposta} data-certa={!!resposta && op===questao.correta}
@@ -102,8 +103,9 @@ function Rodada({chave,dia,etapa,idioma,en}:Contexto & {dia:number}){
       </div>
       {resposta?<div role="status">
         <b>{correta?t('Acertou!','Correct!'):t('Resposta correta','Correct answer')+' · '+questao.correta}</b>
+        {!correta && questao.erros?.[resposta] && <p>{questao.erros[resposta]}</p>}
         <p>{(m.tipo==='dialogo'||m.tipo==='escuta') && t('Compare com ','Compare with ')}{questao.detalhe}</p>
-        {salva && correta && <div className={css.trilha} aria-hidden="true">{[0,...intervalos].map((n,i)=><span key={n} data-feita={i<=m.nivel}>{i===0?t('Hoje','Today'):'+'+n+'d'}</span>)}</div>}
+        {salva && correta && <div className={css.trilha} aria-label={t('Etapas concluídas: ','Completed stages: ')+(m.nivel+1)+'/5'} role="img">{[0,...intervalos].map((n,i)=><span key={n} data-feita={i<=m.nivel}>{i<=m.nivel?'✓':i+1}</span>)}</div>}
         <small>{!salva?t('A agenda não foi atualizada.','Schedule unchanged.'):!correta?t('Volta em 10 minutos.','Back in 10 minutes.'):!dias?t('Ciclo de revisão concluído.','Review cycle complete.'):dias===1?t('Volta em 24 horas.','Back in 24 hours.'):t('Volta em '+dias+' dias.','Back in '+dias+' days.')}</small>
         <button type="button" onClick={proxima}>{indice+1<fila.length?t('Próxima revisão','Next review'):t('Voltar à aula','Back to lesson')}</button>
       </div>:<button type="button" className={css.adiar} onClick={()=>{aplicar('depois');proxima();}}>{t('Adiar 30 minutos','Snooze for 30 minutes')}</button>}

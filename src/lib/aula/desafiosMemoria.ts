@@ -4,7 +4,7 @@ import { montarRoteiro } from './roteiro';
 import type { Marca } from './memoria';
 import type { SessaoAula } from '../aulas';
 
-type Pergunta = { pedido:string; correta:string; opcoes:string[]; detalhe:string; inversa?:boolean };
+type Pergunta = { lacuna?:string; erros?:Record<string,string>; pedido:string; correta:string; opcoes:string[]; detalhe:string; inversa?:boolean };
 const horarios = {
   pt: ['São 8h. Você cumprimenta a recepcionista do hotel.', 'São 20h. Você chega à festa e cumprimenta o anfitrião.', 'Você apaga a luz e se despede até amanhã.'],
   en: ['It is 8 am. Greet the hotel receptionist.', 'It is 8 pm. You arrive at a party. Greet the host.', 'You switch off the light and say good night.'],
@@ -16,7 +16,12 @@ export function pergunta(m:Marca, idioma:string, en:boolean, sessao?:SessaoAula)
   if(m.tipo==='abertura'){
     const p=pilotoAbertura(idioma,m.dia,en?'en':'pt');
     if(!p) return null;
-    return {pedido:p.situacao + " " + p.objetivo, correta:p.frase.replace('_',p.resposta), opcoes:p.opcoes.map(x=>p.frase.replace('_',x)), detalhe:p.regra};
+    if(m.nivel%2) return {
+      pedido:t('Antes, você usou “','Previously you used “')+p.fraseCompleta+'”. '+p.varie, correta:p.modelo, opcoes:[p.fraseCompleta,p.modelo],
+      detalhe:p.fraseCompleta+' → '+p.modelo,
+    };
+    return {pedido:p.situacao+' '+p.objetivo, lacuna:p.frase.replace('_','___'),
+      correta:p.resposta, opcoes:[...p.opcoes], erros:p.erros, detalhe:p.regra};
   }
   if(m.tipo==='lab'){
     const lab=laboratorio(idioma,m.dia,en);
