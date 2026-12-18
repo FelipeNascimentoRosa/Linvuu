@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { temMp3Publico } from '../../lib/audio';
+import { useEffect, useRef, useState } from 'react';
 import { laboratorio, respostas, type Experimento } from '../../lib/aula/laboratorio';
 import { useEstudio } from './PraticaAtiva';
 import css from './Laboratorio.module.css';
@@ -31,6 +32,7 @@ export function Laboratorio({idioma, dia, en}: {idioma:string; dia:number; en:bo
 
 function Jogo({lab, idioma, en}: {lab:Experimento; idioma:string; en:boolean}) {
   const [pos, mudar] = useState(0);
+  const [semente, variar] = useState(0);
   const [ordem, iniciar] = useState<number[]>([]);
   const [rodada, avancar] = useState(0);
   const [tentativa, escolher] = useState('');
@@ -43,13 +45,32 @@ function Jogo({lab, idioma, en}: {lab:Experimento; idioma:string; en:boolean}) {
   const [,frase,efeito,pergunta,certa] = lab.linhas[indice];
   const [antes,alvo,depois] = frase.split('|');
   const texto = frase.replaceAll('|','');
-  const {som,ouvir,encerrar} = useEstudio(texto.replaceAll('́',''),idioma,()=>{});
+  const [gravacao, definir] = useState<{frase:string; audio:string}>();
+  const audio = gravacao?.frase === texto ? gravacao.audio : '';
+  useEffect(() => {
+    if (desafio) return;
+    let ativo = true;
+    const simples = texto.replace(/[¡!.?]/g, '').trim();
+    const opcoes = [texto, simples, simples.toLowerCase()];
+    if (lab.tipo === 'artigo') opcoes.push(simples.split(' ')[1]);
+    void (async () => {
+      for (const opcao of new Set(opcoes)) {
+        if (!ativo) return;
+        if (await temMp3Publico(opcao, idioma)) {
+          if (ativo) definir({frase:texto, audio:opcao});
+          return;
+        }
+      }
+    })();
+    return () => { ativo = false; };
+  }, [texto, idioma, desafio, lab.tipo]);
+  const {som,ouvir,encerrar} = useEstudio(audio,idioma,()=>{});
   const ok = tentativa === certa;
   const tocando = som==='tocando'||som==='carregando';
   const t = (pt:string,ing:string)=>en?ing:pt;
   const opcoes = respostas(lab,indice);
-  const deslocar = (rodada + 1) % opcoes.length;
-  const comparacao = lab.linhas.find(l=>l[4]===tentativa);
+  const deslocar = (opcoes.indexOf(certa) + rodada + semente) % opcoes.length;
+  const comparacao = lab.linhas.find(l=>lab.tipo==='artigo' ? l[4].split(' ')[0]===tentativa.split(' ')[0] : l[4]===tentativa);
   function trocar() {
     encerrar();
     escolher('');
@@ -57,6 +78,7 @@ function Jogo({lab, idioma, en}: {lab:Experimento; idioma:string; en:boolean}) {
   }
   function comecar(lista:number[]) {
     trocar();
+    variar(Math.floor(Math.random()*6));
     iniciar(lista);
     avancar(0);
     anotar([]);
@@ -76,7 +98,7 @@ function Jogo({lab, idioma, en}: {lab:Experimento; idioma:string; en:boolean}) {
         <p>{efeito}</p>
       </div>
       <div className={css.rodape}>
-        <button type="button" aria-pressed={tocando} onClick={ouvir}>{tocando?t('Parar','Stop'):t('Ouvir','Listen')}</button>
+        {audio && <button type="button" aria-pressed={tocando} onClick={ouvir}>{tocando?t('Parar','Stop'):lab.tipo==='artigo' && !audio.includes(' ')?t('Ouvir palavra','Listen to word'):t('Ouvir','Listen')}</button>}
         <button type="button" onClick={()=>comecar([(pos+1)%3,(pos+2)%3,pos])}>{t('Testar sem pistas','Try without hints')} →</button>
       </div>
       {som==='erro' && <p role="status">{t('Áudio indisponível. Você pode continuar lendo.','Audio unavailable. You can keep reading.')}</p>}
@@ -92,7 +114,7 @@ function Jogo({lab, idioma, en}: {lab:Experimento; idioma:string; en:boolean}) {
         }}>{op}</button>)}
       </div>
       <div role="status">
-        {ok ? <strong>✓ {t('Acertou!','Correct!')} <span lang={lang}>{certa}</span></strong> : tentativa && <span>{lab.tipo==='hora' ? comparacao?.[2] : lab.tipo==='acento' ? t('A força está na outra sílaba.','The stress is on the other syllable.') : lab.tipo==='artigo'? t('Esse artigo não acompanha o substantivo aqui.','That article does not match this noun here.') : <><span lang={lang}>{comparacao?.[1].replaceAll('|','')}</span> · {comparacao?.[2]}</>} {t('Tente de novo.','Try again.')}</span>}
+        {ok ? <strong>✓ {t('Acertou!','Correct!')} <span lang={lang}>{lab.tipo==='pessoa' && idioma!=='ru' ? pergunta.replace('___',certa).replace(/ \([^)]+\)/,'') : certa}</span></strong> : tentativa && <span>{lab.tipo==='hora' ? comparacao?.[2] : lab.tipo==='acento' ? t('A força está na outra sílaba.','The stress is on the other syllable.') : <><span lang={lang}>{comparacao?.[1].replaceAll('|','')}</span> · {comparacao?.[2]}</>} {t('Tente de novo.','Try again.')}</span>}
       </div>
       {ok && <button type="button" onClick={()=>{trocar();avancar(rodada+1);}}>{rodada+1===ordem.length?t('Ver resultado','See results'):t('Próximo desafio','Next challenge')} →</button>}
     </div>}

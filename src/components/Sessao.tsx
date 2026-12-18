@@ -1,3 +1,4 @@
+import { Laboratorio } from './aula/Laboratorio';
 import { nomeDaTabela } from '../lib/tabelaAcessivel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -485,6 +486,9 @@ export function Sessao({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
       </div>
       <div className="bloco">
         <div className="bloco-topo"><h2 ref={tituloEtapa} className={compacta ? "app-etapa-titulo" : undefined} tabIndex={-1}>{T.rotuloBloco[b.tipo]}</h2><span>{T.bloco(idx + 1, total, b.min)}</span></div>
+        {!compacta && dia && b.tipo === 'gramatica' && sessao.blocos.findIndex(x => x.tipo === 'gramatica') === idx &&
+          (!explicacao || explicacao === 'pt' || explicacao === 'en') &&
+          <Laboratorio key={idx} idioma={idioma} dia={dia} en={(explicacao || (idioma === 'br' ? 'en' : 'pt')) === 'en'} />}
         <Conteudo key={idx} b={b} idioma={idioma} explicacao={explicacao} ponto={{ idioma, aula, sessao: sessao.sessao, bloco: idx + 1 }} />
       </div>
       <div className="sessao-nav">
