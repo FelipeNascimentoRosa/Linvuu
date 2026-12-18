@@ -1,3 +1,4 @@
+import { Laboratorio } from './Laboratorio';
 import { Retrato } from './Retrato';
 import { Disco, Oficina, useEstudio } from './PraticaAtiva';
 import { opcoesDeSentido } from '../../lib/aula/sentidos';
@@ -876,6 +877,9 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
   const tituloRef = useRef<HTMLHeadingElement>(null);
   const primeira = useRef(true);
   const etapa = roteiro[idx];
+  const experimento = dia && (explicacao === 'en' || explicacao === 'pt' || !explicacao)
+    ? <Laboratorio key={idx} dia={dia} idioma={idioma} en={(explicacao || (idioma === 'br' ? 'en' : 'pt')) === 'en'} />
+    : null;
   const cenaAtiva = fase2 || (etapa?.tipo === 'bloco' && etapa.bloco.tipo === 'dialogo' &&
     ((idioma === 'de' && dia === 4) || (idioma === 'ru' && (dia === 2 || dia === 3))));
   const itensBloco: Exercicio[] = useMemo(() => { const b = sessao.blocos.find((x) => x.tipo === 'exercicios'); return b?.tipo === 'exercicios' ? b.itens : []; }, [sessao]);
@@ -956,7 +960,10 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
         );
       }
       case 'escuta': return fase2 ? (
+        <>
         <EscutaGuiada key={idx} itens={etapa.itens} primeiro={etapa.primeiro} idioma={idioma} notas={resultados.voc} aoNota={notaPalavra} />
+        {etapa.n === 1 && (idioma === 'de' || idioma === 'es') && experimento}
+        </>
       ) : (
         <>
           <p className={css.texto}>{C.escuteSub}</p>
@@ -967,6 +974,7 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
       );
       case 'passo': return (
         <>
+          {etapa.n === 1 && roteiro.findIndex(e => e.tipo === 'passo') === idx && experimento}
           {etapa.contraste && <aside className={css.contraste} aria-label={C.contraste}><strong>{C.contraste}</strong><p><TextoComIdioma texto={etapa.contraste} idioma={idioma} /></p></aside>}
           <p className={css.texto}><TextoComIdioma texto={etapa.texto} idioma={idioma} /></p>
           <Narrar itens={[etapa.texto]} idioma={idioma} explicacao={explicacao} />
