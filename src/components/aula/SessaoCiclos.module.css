@@ -366,3 +366,46 @@
   .replica{padding:10px}
   .retrato{width:46px;height:46px}
 }
+
+/* Estúdio de escuta */
+.escutaGuiada .cartaoDestaque{padding:12px;gap:10px;scroll-margin-top:92px;min-width:0;border-radius:22px}
+.radio{background:radial-gradient(ellipse at top right,var(--cena-luz),var(--cena-fundo) 82%);color:var(--nata);display:grid;gap:14px;border-radius:18px;padding:18px;overflow-wrap:anywhere;min-width:0}
+.faixas,.mix,.mesaSom,.onda,.revanche{display:flex;align-items:center}
+.faixas{gap:4px}
+.faixas i{height:5px;flex:1;background:var(--cena-reflexo);border-radius:5px}
+.faixas i[data-marcada=true]{background:var(--menta)}
+.faixas i[data-atual=true]{background:var(--sol)}
+.mesaSom{gap:18px;min-height:98px}
+.radio button,.revanche button{font:inherit;font-weight:700;cursor:pointer;border:0;min-height:44px}
+.radio .play{display:grid;place-items:center;width:78px;aspect-ratio:1;border-radius:50%;background:var(--sol);color:var(--cena-fundo);box-shadow:0 5px var(--cena-peca);flex:none}
+.radio .play:active{transform:translateY(3px);box-shadow:none}
+.sinal{flex:1;min-width:0}
+.sinal b{display:block;font-size:14px;letter-spacing:.04em;color:var(--menta)}
+.sinal div[lang]{font:600 clamp(25px,3vw,36px)/1.2 var(--font-display-cirilico);margin:4px 0}
+.onda{gap:4px;height:58px;max-width:380px}
+.onda i{flex:1;background:var(--menta);border-radius:8px}
+.onda i:nth-child(3n){background:var(--sol)}
+@media(prefers-reduced-motion:no-preference){
+  .radio[data-som=tocando] .onda i{animation:pulso .52s ease-in-out infinite alternate}
+  .radio[data-som=carregando] .play{animation:carregarSom .7s ease-in-out infinite alternate}
+}
+@keyframes pulso{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
+@keyframes carregarSom{to{opacity:.65}}
+.mix,.revanche{flex-wrap:wrap;gap:8px}
+.mix button{padding:7px 14px;border-radius:22px;border:1px solid var(--nata);background:transparent;color:var(--nata);font-size:15px}
+.mix button[aria-pressed=true]{background:var(--menta);color:var(--tinta)}
+.radio button:focus-visible{outline:3px solid var(--nata);outline-offset:3px}
+.revanche{background:var(--tinta);color:var(--nata);padding:12px;border-radius:12px;justify-content:space-between}
+.revanche button{border-radius:10px;padding:8px 12px;background:var(--sol);color:var(--tinta)}
+.sentidoOpcoes .sentidoBtn{flex:1 1 110px;min-height:50px;text-align:center;font-size:16px;overflow-wrap:anywhere}
+.sentidoOpcoes .sentidoBtn:disabled{opacity:.78;cursor:default}
+.sentidoOpcoes .sentidoBtnOk:disabled{opacity:1;background:var(--menta);color:var(--tinta)}
+@media(max-width:600px){
+  .radio{padding:12px;gap:10px}
+  .mesaSom{gap:12px;min-height:82px}
+  .radio .play{width:60px}
+  .mix button{padding:6px 10px;font-size:14px}
+  .onda{gap:2px}
+  .sentidoOpcoes .sentidoBtn{flex-basis:100%;padding:8px 12px;min-height:44px;text-align:left;line-height:1.25}
+  .escutaGuiada .cartaoDestaque{padding:8px}
+}
