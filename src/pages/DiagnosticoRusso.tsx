@@ -94,6 +94,7 @@ export default function DiagnosticoRusso() {
           {lacunas.map(x => <p key={x.tema}><a href={'/gramatica/ru/' + x.guia}>{x.tema}</a> · {historico[itens.indexOf(x)] === 'pulei' ? 'Sem tentativa' : 'Rever'}<br/>{x.motivo}</p>)}
         </details>
       </> : <p>{completo ? 'Você acertou toda a amostra. Agora explique em russo por que perdeu o trem e como remarcou uma consulta, sem olhar os exemplos.' : 'Você acertou as questões respondidas. Continue para testar as próximas habilidades.'}</p>}
+      <p><a href="#escuta-russo">Testar minha escuta sem ler a frase</a></p>
       {!completo && <button className="btn btn-primary" onClick={() => ir('questao')}>Retomar diagnóstico</button>}
       {mensagem && <p><a href={mensagem} target="_blank" rel="noopener noreferrer">Consultar horários com Felipe pelo WhatsApp</a></p>}
       <button className="ru-link" onClick={() => { salvar([]); ir('inicio'); }}>Recomeçar do zero</button>

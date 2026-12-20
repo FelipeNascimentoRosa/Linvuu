@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { LOCALE } from '../i18n';
 
-type Estado = 'parado' | 'gravando' | 'pronto';
+type Estado = 'pedindo' | 'parado' | 'gravando' | 'pronto';
 const LIMITE_SEG = 20;
 
 /** Gravador local no navegador (MediaRecorder API): nada sai do aparelho; o aluno compara a própria fala com o modelo. */
-export function GravadorVoz({ idioma }: { idioma: string }) {
+export function GravadorVoz({ idioma, aoUsar }: { idioma: string; aoUsar?: (ativo: boolean) => void }) {
   const suportado = typeof window !== 'undefined' && typeof MediaRecorder !== 'undefined' && !!navigator.mediaDevices?.getUserMedia;
   const pt = LOCALE.codigo === 'pt-BR';
   const [estado, setEstado] = useState<Estado>('parado');
@@ -14,6 +14,11 @@ export function GravadorVoz({ idioma }: { idioma: string }) {
   const [tocando, setTocando] = useState(false);
   const [erro, setErro] = useState('');
 
+  const geracao = useRef(0);
+  const gravacao = useRef<string | null>(null);
+  useEffect(() => {
+    aoUsar?.(estado === 'pedindo' || estado === 'gravando' || tocando);
+  }, [aoUsar, estado, tocando]);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -43,13 +48,14 @@ export function GravadorVoz({ idioma }: { idioma: string }) {
 
   useEffect(() => {
     return () => {
+      geracao.current++;
       limparTimer();
       try { if (recorderRef.current?.state === 'recording') recorderRef.current.stop(); } catch { /* encerrado */ }
       pararTracks();
       pararReproducao();
-      if (url) URL.revokeObjectURL(url);
+      if (gravacao.current) URL.revokeObjectURL(gravacao.current);
     };
-  }, [url]);
+  }, []);
 
   if (!suportado) return null;
 
@@ -64,23 +70,28 @@ export function GravadorVoz({ idioma }: { idioma: string }) {
   };
 
   const iniciar = async () => {
+    const token = ++geracao.current;
+    setEstado('pedindo');
     setErro('');
     pararReproducao();
-    if (url) { URL.revokeObjectURL(url); setUrl(null); }
+    if (url) { URL.revokeObjectURL(url); gravacao.current = null; setUrl(null); }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (token !== geracao.current) { stream.getTracks().forEach(t => t.stop()); return; }
       streamRef.current = stream;
       const rec = new MediaRecorder(stream);
       recorderRef.current = rec;
       chunksRef.current = [];
       rec.ondataavailable = (ev) => { if (ev.data.size > 0) chunksRef.current.push(ev.data); };
       rec.onstop = () => {
+        if (token !== geracao.current) return;
         limparTimer();
         pararTracks();
         const blob = new Blob(chunksRef.current, { type: rec.mimeType || 'audio/webm' });
         chunksRef.current = [];
         if (blob.size > 0) {
-          setUrl(URL.createObjectURL(blob));
+          gravacao.current = URL.createObjectURL(blob);
+          setUrl(gravacao.current);
           setEstado('pronto');
         } else {
           setEstado('parado');
@@ -96,6 +107,7 @@ export function GravadorVoz({ idioma }: { idioma: string }) {
         });
       }, 1000);
     } catch {
+      if (token !== geracao.current) return;
       pararTracks();
       setEstado('parado');
       setErro(pt
@@ -120,7 +132,7 @@ export function GravadorVoz({ idioma }: { idioma: string }) {
 
   return (
     <div className="gravador-voz" data-idioma={idioma}>
-      {estado !== 'gravando' ? (
+      {estado === 'pedindo' ? <span role="status">{pt ? 'Aguardando permissão do microfone…' : 'Waiting for microphone permission…'}</span> : estado !== 'gravando' ? (
         <button type="button" className="btn btn-ghost gravador-btn" onClick={() => void iniciar()}>
           {url
             ? (pt ? 'Regravar minha voz' : 'Record again')
