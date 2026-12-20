@@ -152,3 +152,16 @@
 .ponte-opcoes button{border:1px solid currentColor;border-radius:10px;flex:auto}
 .ponte-opcoes button[aria-pressed=true]{text-decoration:line-through}
 .ponte-pular{border:0;text-decoration:underline;text-underline-offset:4px;margin-top:10px}
+
+/* Página brasileira de aulas ao vivo */
+.ru-aula{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:48px}
+.ru-aula .lvr-topo{margin:0}
+.ru-preco strong{display:block;font-size:1.75rem;line-height:1.4}
+.ru-placa{background:var(--verde-900);color:var(--papel-claro);padding:clamp(20px,3vw,40px);border-radius:20px;line-height:1.5;min-width:0}
+.ru-placa h2{color:inherit;font-size:clamp(22px,2.3vw,32px);line-height:1.13;margin:16px 0}
+.ru-placa>strong{display:block;text-align:center;font-size:clamp(22px,4vw,44px);letter-spacing:.055em;border:3px double currentColor;padding:12px 0;border-radius:6px}
+.ru-placa small{display:block;color:var(--verde-200);font-size:15px}
+.ru-placa summary,.ru-mais summary{cursor:pointer;font-weight:700;padding:14px 0}
+.ru-placa a,.ru-placa p{color:inherit}
+.ru-placa a{display:block;padding:16px 0;text-decoration:underline;text-underline-offset:4px;border-top:1px solid var(--verde-700)}
+@media(max-width:850px){.ru-aula{grid-template-columns:100%}.ru-aula .btn{white-space:normal;max-width:100%}}

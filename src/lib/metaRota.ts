@@ -710,6 +710,7 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
     // responde à consulta medida em inglês («russian classes near me», 120 impressões e 0 cliques em 10/11/2026).
     const x = AULAS_RUSSO[loc.codigo === 'en' ? 'en' : 'pt-BR'];
     corpo = cabeca(x.titulo, x.lead)
+      + (x.oferta ? `<p>${esc(x.oferta.preco)} · ${esc(x.oferta.inclui)}</p><p>${esc(x.oferta.livro)} · ${a('/livros/ru/capitulo/1', 'Ler o primeiro capítulo grátis')}</p>` : '')
       + `<h2>${esc(x.paraQuemTitulo)}</h2>` + li(x.paraQuem.map((s) => esc(s)))
       + (x.credenciais.length ? `<h2>${esc(x.quemTitulo)}</h2>` + li(x.credenciais.map((s) => esc(s))) : '')
       + `<h2>${esc(x.comoTitulo)}</h2>` + li(x.como.map((s) => esc(s)))
