@@ -1,3 +1,4 @@
+import DiagnosticoRusso from './DiagnosticoRusso';
 import { Link } from 'react-router-dom';
 import '../livros.css';
 import { LOCALE } from '../i18n';
@@ -20,6 +21,7 @@ export default function AulasRusso() {
         <p className="lead">{t.lead}</p>
         {t.oferta && <p className="ru-preco"><strong>{t.oferta.preco}</strong>{t.oferta.inclui}</p>}
         {wa && <p><a className="btn btn-primary" href={wa} target="_blank" rel="noopener noreferrer">{t.ctaBotao}</a></p>}
+        {t.oferta && <a href="#diagnostico-russo">Fazer o diagnóstico gratuito de russo</a>}
       </header>
       {t.oferta && <section className="ru-placa" aria-labelledby="ru-ler">
         <small>Do livro da Linvuu · Capítulo 1</small>
@@ -33,6 +35,7 @@ export default function AulasRusso() {
         <small>{t.oferta.livro}</small>
       </section>}
       </div>
+      {t.oferta && <DiagnosticoRusso />}
       <section className="lvr-artigo" aria-label={t.comoTitulo}>
         <h2 className="lvr-h2" style={{ marginTop: 0 }}>{t.paraQuemTitulo}</h2>
         <ul>{t.paraQuem.map((c) => <li key={c} className="lvr-p">{c}</li>)}</ul>
