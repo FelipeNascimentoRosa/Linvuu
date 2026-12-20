@@ -8,3 +8,6 @@ O estado de navegação da SPA contém somente código de idioma e modo. A prát
 
 ## Verificação
 Node scripts/testar-biblioteca.mjs em 390 px para apoio, 1440 px para variação e 320 px para pular. Sete cursos, dois domínios simulados. Contadores com consentimento são ponte_tentativa, ponte_continuar e ponte_pular. São ações agregadas e não um indicador de fluência. O conteúdo novo é uma proposta editorial sem revisão linguística humana independente.
+
+### Primeiro toque durante a abertura
+Na validação em produção o primeiro toque rápido podia coincidir com a limpeza de áudio durante a inicialização da conta. Escopo da correção em src/components/EntradaLivro.tsx e scripts/testar-biblioteca.mjs. Isolar a reprodução pública, conservar o cancelamento por navegação e por troca de botão. Não alterar a revogação de mídia privada.
