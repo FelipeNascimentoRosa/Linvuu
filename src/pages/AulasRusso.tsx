@@ -1,3 +1,4 @@
+import CasosRusso from './CasosRusso';
 import EscutaRusso from './EscutaRusso';
 import DiagnosticoRusso from './DiagnosticoRusso';
 import { Link } from 'react-router-dom';
@@ -35,10 +36,11 @@ export default function AulasRusso() {
         <a href="/livros/ru/capitulo/1">Ler o primeiro capítulo grátis →</a>
         <a href="/materiais-gratuitos/alfabeto-russo#ler-cirilico">Jogar com o alfabeto russo →</a>
         <a href="#escuta-russo">Treinar a escuta e a pronúncia →</a>
+        <a href="#casos-russos">Praticar os seis casos russos →</a>
         <small>{t.oferta.livro}</small>
       </section>}
       </div>
-      {t.oferta && <><DiagnosticoRusso /><EscutaRusso /></>}
+      {t.oferta && <><DiagnosticoRusso /><EscutaRusso /><CasosRusso /></>}
       <section className="lvr-artigo" aria-label={t.comoTitulo}>
         <h2 className="lvr-h2" style={{ marginTop: 0 }}>{t.paraQuemTitulo}</h2>
         <ul>{t.paraQuem.map((c) => <li key={c} className="lvr-p">{c}</li>)}</ul>
