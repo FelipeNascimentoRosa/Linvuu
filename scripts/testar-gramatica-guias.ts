@@ -16,6 +16,7 @@ import { caminhoGuia, type Guia, type ItemIndiceGuia } from '../src/lib/gramatic
 import { indisponivelNoDominio } from '../src/lib/disponibilidadeDominio.ts';
 
 const raiz = process.cwd();
+const busca = JSON.parse(fs.readFileSync(path.join(raiz, 'scripts/gramatica-busca.json'), 'utf8'));
 const dir = path.join(raiz, 'content', 'gramatica-paginas');
 const d = carregarDadosMeta(raiz);
 assert.ok(d, 'dados de meta carregados');
@@ -56,6 +57,10 @@ for (const it of indice) {
   assert.equal(g.idioma, it.idioma, `${k}: idioma`); assert.equal(g.slug, it.slug, `${k}: slug no arquivo`);
   assert.ok(g.titulo.length + 9 >= 30 && g.titulo.length + 9 <= 60, `${k}: título com ${g.titulo.length + 9} caracteres com « · Linvuu» (faixa 30–60): ${g.titulo}`);
   assert.ok(g.descricao.length >= 120 && g.descricao.length <= 160, `${k}: descrição com ${g.descricao.length} caracteres`);
+  if (busca[k]?.meta) {
+    assert.equal(g.meta, busca[k].meta, k);
+    assert.equal(g.h1, busca[k].h1, k);
+  }
   assert.ok(g.h1.length > 10, `${k}: h1`);
   assert.equal(g.emIngles, it.idioma === 'br', `${k}: só o curso br é em inglês`);
   assert.ok(g.palavras >= 300, `${k}: ${g.palavras} palavras públicas (mínimo 300)`);

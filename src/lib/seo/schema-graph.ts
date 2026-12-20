@@ -14,7 +14,7 @@ export function grafoInstitucional(codigo: 'pt-BR' | 'en' = 'pt-BR'): Graph {
     '@type': 'EducationalOrganization', '@id': ORGANIZATION_ID,
     name: NOME_SITE, legalName: NOME_LEGAL_LINVUU, url: site, logo: `${site}/brand/linvuu-logo.png`,
     email: en ? 'contato@linvuu.com' : EMAIL_CONTATO_BR,
-    sameAs: [outroSite, 'https://github.com/FelipeNascimentoRosa/Linvuu', ...REDES.map((rede) => rede.url).filter(Boolean)],
+    sameAs: [outroSite, ...REDES.map((rede) => rede.url).filter(Boolean)],
     address: { '@type': 'PostalAddress', addressLocality: 'São José dos Campos', addressRegion: 'SP', addressCountry: 'BR' },
     founder: [{ '@id': AUTHOR_ID }, { '@id': `${site}/sobre#luiza` }],
   };

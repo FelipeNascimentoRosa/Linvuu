@@ -1,0 +1,2 @@
+# Lote 04 — Busca e entrada nos guias
+Escopo em scripts/gramatica-busca.json, scripts/gramatica-paginas-importar.mjs, cinco JSONs de content/gramatica-paginas, src/lib/seo/schema-graph.ts, scripts/testar-aeo-http.ts e scripts/testar-gramatica-guias.ts. Respostas diretas nos quatro guias brasileiros e no guia de português para falantes de inglês já priorizados no lote 7.2. Preservar títulos de busca, rotas e sitemaps. Retirar o repositório privado do perfil público.

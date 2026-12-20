@@ -120,7 +120,7 @@ try {
       assert.equal(org.legalName, NOME_LEGAL_LINVUU, id);
       assert.equal(org.url, dominio, id);
       assert.equal(org.logo, dominio + '/brand/linvuu-logo.png', id);
-      assert.deepEqual(org.sameAs, [en ? SITE_URL : SITE_GLOBAL_URL, 'https://github.com/FelipeNascimentoRosa/Linvuu', ...REDES.map(rede => rede.url).filter(Boolean)], id);
+      assert.deepEqual(org.sameAs, [en ? SITE_URL : SITE_GLOBAL_URL, ...REDES.map(rede => rede.url).filter(Boolean)], id);
       if (!orgReferenciaPorDominio.has(dominio)) orgReferenciaPorDominio.set(dominio, org);
       assert.deepEqual(org, orgReferenciaPorDominio.get(dominio), id);
 
