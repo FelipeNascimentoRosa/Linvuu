@@ -43,6 +43,7 @@ const producao: Record<string, [string,string,string]> = {
 
 export function EntradaLivro({ id }: { id: string }) {
   const a = amostras[id];
+  const [modo, definirModo] = useState<'apoio'|'variar'>('apoio');
   const [etapa, mudar] = useState<'escolha'|'falar'|'modelo'|'fim'>('escolha');
   const [n, passo] = useState(0);
   const [escolha, escolher] = useState('');
@@ -85,10 +86,10 @@ export function EntradaLivro({ id }: { id: string }) {
           <p>{en ? 'How did it go before you saw the example?' : 'Como foi antes de ver o exemplo?'}</p>
           <div className="lvr-retorno">{[true,false].map(sozinho => <button key={String(sozinho)} className="btn btn-ghost" type="button" onClick={() => {
             medir(sozinho ? 'livro_sem_ajuda' : 'livro_com_ajuda');
-            mudar('fim'); foco.current?.focus();
+            definirModo(sozinho ? 'variar' : 'apoio'); mudar('fim'); foco.current?.focus();
           }}>{sozinho ? (en ? 'I said it' : 'Consegui falar') : (en ? 'I needed the example' : 'Precisei do exemplo')}</button>)}</div>
         </> : <div className="lvr-retorno">
-          <Link className="btn btn-ghost" data-cta="livro_aula" to={'/curso/'+id+'/dia/1'}>{en ? 'Start lesson 1 free →' : 'Fazer a aula 1 grátis →'}</Link>
+          <Link className="btn btn-ghost" data-cta="livro_aula" state={{ livro: id, modo }} to={'/curso/'+id+'/dia/1'}>{modo === 'apoio' ? (en ? 'Lesson 1 with a hint →' : 'Aula 1 com pista →') : (en ? 'Try a new version in lesson 1 →' : 'Variar a frase na aula 1 →')}</Link>
           <button type="button" className="btn btn-ghost" onClick={() => { passo(0); mudar('escolha'); foco.current?.focus(); }}>{en ? 'Try again' : 'Praticar outra vez'}</button>
         </div>}
       </>}
