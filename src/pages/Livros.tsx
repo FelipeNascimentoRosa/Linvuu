@@ -5,6 +5,7 @@ import { Autoria } from '../components/Autoria';
 import { Fragment, useEffect, useState, type ReactElement } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import '../livros.css';
+import { EntradaLivro, amostras } from '../components/EntradaLivro';
 import { LOCALE } from '../i18n';
 import { usePageTitle } from '../lib/usePageTitle';
 import { falar, falarLista, parar } from '../lib/audio';
@@ -87,22 +88,25 @@ export function LivrosIndice() {
     <div className="pagina lvr">
       <header className="lvr-topo">
         <h1 className="pagina-h1">{t.indiceH1}</h1>
-        <p className="lead">{t.indiceLead(autoresTexto())}</p>
-        {t.producao && <p>{t.producao}</p>}
+        <p className="lead">{LOCALE.codigo === 'pt-BR' ? 'Escolha um idioma, ouça duas expressões e teste o que entendeu. Os dois primeiros capítulos são grátis.' : t.indiceLead(autoresTexto())}</p>
+        {LOCALE.codigo !== 'pt-BR' && t.producao && <p>{t.producao}</p>}
       </header>
       {/* Os livros vêm antes da explicação de para quem são: antes, a primeira tela era só texto e os cartões ficavam abaixo da dobra. */}
-      <ul className="lvr-grade">
+      <ul className={LOCALE.codigo === 'pt-BR' ? "lvr-grade lvr-escolha" : "lvr-grade"}>
         {livrosDoSite(LOCALE.codigo).map((m) => (
           <li key={m.id}>
-            <Link to={caminhoLivro(m.id)} className="lvr-cartao">
+            <Link to={caminhoLivro(m.id)} className="lvr-cartao" data-cta="livro_escolher">
               <Capa m={m} />
               <h2>{m.nome}</h2>
-              <p>{t.cartao}</p>
+              {amostras[m.id] ? <>
+                <p>{amostras[m.id].chamada}</p>
+                <strong>{m.id === 'br' ? 'Listen and try →' : 'Ouvir e praticar →'}</strong>
+              </> : <p>{t.cartao}</p>}
             </Link>
           </li>
         ))}
       </ul>
-      <section aria-labelledby="livros-pergunta"><h2 id="livros-pergunta">{t.paraQuemT}</h2><p>{t.paraQuem}</p><Autoria /></section>
+      <section aria-labelledby="livros-pergunta"><h2 id="livros-pergunta">{t.paraQuemT}</h2><p>{t.paraQuem}</p><Autoria />{LOCALE.codigo === 'pt-BR' && t.producao && <p>{t.producao}</p>}</section>
       <p className="lvr-rodape"><Link to="/sobre">{t.quemEscreve}</Link></p>
     </div>
   );
@@ -136,15 +140,16 @@ export function LivroPagina() {
   return (
     <div className="pagina lvr">
       <nav className="lvr-trilha" aria-label={t.trilha}><Link to="/livros">{t.livros}</Link><span aria-hidden="true"> › </span><span>{m.nome}</span></nav>
-      <header className="lvr-livro-topo">
+      <header className="lvr-livro-topo lvr-com-treino">
         <Capa m={m} tamanho={900} topo />
         <div>
           <h1 className="pagina-h1">{t.titulo(m.nome)}</h1>
+          {<EntradaLivro key={m.id} id={m.id} />}
           <p className="lvr-info">{t.volume}</p>
           <p className="lead">{m.descricao}</p>
           <p className="lvr-autoria">{t.por(autoresTexto())} <Link to="/sobre">{t.sobreAutores}</Link></p>
           <div className="lv-hero-botoes">
-            <Link className="btn btn-primary" to={caminhoCapitulo(m.id, CAPITULOS_GRATIS[0])}>{t.lerCap1}</Link>
+            <Link className="btn btn-primary" data-cta="livro_capitulo" to={caminhoCapitulo(m.id, CAPITULOS_GRATIS[0])}>{t.lerCap1}</Link>
             <Link className="btn btn-ok" to={`/curso/${m.id}`}>{t.estudar(m.nome)}</Link>
           </div>
           <LivroPdf id={m.id} />

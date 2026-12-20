@@ -96,3 +96,12 @@ assert.equal(data.get(ANALYTICS_CHOICE),'no');
   assert.doesNotMatch(JSON.stringify(ev),/texto secreto livre|leak@example/);
 }
 console.log('ok: opt-in próprio, recusa/revogação, ID rotativo, payload mínimo, sem storage/rede bloqueiam sem quebrar o app');
+
+assert.deepEqual(rotaAnalytics('/livros'), {page:'books'});
+assert.deepEqual(rotaAnalytics('/materiais-gratuitos'), {page:'materials'});
+for (const id of ['en','fr','it','de','ru','es','br']) {
+  assert.deepEqual(rotaAnalytics('/livros/'+id), {page:'book',study_language:id});
+  assert.deepEqual(rotaAnalytics('/livros/'+id+'/capitulo/1'), {page:'book_sample',study_language:id});
+}
+assert.equal(rotaAnalytics('/livros/ru?token=secret'), null);
+assert.equal(rotaAnalytics('/livros/br/capitulo/3'), null);

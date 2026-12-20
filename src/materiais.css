@@ -115,3 +115,6 @@
 @media (prefers-reduced-motion:no-preference){
   .mat-opcao,.mat-ouvir{transition:background-color .15s,border-color .15s}
 }
+.mat-livros{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 32px}
+.mat-livros h2{width:100%;font-size:1.25rem;margin:0 0 6px}
+.mat-livros .btn{flex:1 1 120px;min-height:46px}
