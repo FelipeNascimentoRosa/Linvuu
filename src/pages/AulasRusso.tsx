@@ -32,6 +32,7 @@ export default function AulasRusso() {
           <p>O <b lang="ru">Р</b> tem som de R, o <b lang="ru">С</b> soa como o S de “sapo” e o <b lang="ru">Н</b> tem som de N. Leia de novo, com a força na última sílaba. <b lang="ru">Рестора́н</b> significa “restaurante”.</p>
         </details>
         <a href="/livros/ru/capitulo/1">Ler o primeiro capítulo grátis →</a>
+        <a href="/materiais-gratuitos/alfabeto-russo#ler-cirilico">Jogar com o alfabeto russo →</a>
         <small>{t.oferta.livro}</small>
       </section>}
       </div>

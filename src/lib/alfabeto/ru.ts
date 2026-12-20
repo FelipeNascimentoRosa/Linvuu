@@ -76,13 +76,13 @@ const blocos: Bloco[] = [
   { t: "h3", x: "Formas novas e sons novos: Ж Ц Ч Ш Щ Ы" },
   { t: "p", x: "Seis letras têm sons que o português não tem exatamente. As aproximações abaixo servem para começar; ouça o áudio e repita." },
   { t: "cartoes", itens: doGrupo("novo") },
-  { t: "nota", titulo: "Duras e suaves", x: "Ж, Ш e Ц são sempre duras. Ч e Щ são sempre suaves. Isso vale em qualquer palavra e tem duas consequências para a leitura. Depois de Ж, Ш e Ц a letra И soa como Ы (ци'рк se lê tsyrk; жи'ть, jyt’). E, com acento, a letra Е depois delas soa só “ê”, sem o “i” (це'нтр se lê tsentr; ше'сть, shest’)." },
+  { t: "nota", titulo: "Duras e suaves", x: "Na pronúncia padrão, Ж, Ш e Ц normalmente representam consoantes duras. Ч e Щ representam consoantes suaves. Veja duas consequências para a leitura. Depois de Ж, Ш e Ц a letra И soa como Ы (ци'рк se lê tsyrk; жи'ть, jyt’). E, com acento, a letra Е depois delas soa só “ê”, sem o “i” (це'нтр se lê tsentr; ше'сть, shest’)." },
   { t: "h3", x: "Os dois sinais sem som: Ь e Ъ" },
   { t: "p", x: "Não são letras de som, mas mudam como as vizinhas são lidas." },
   { t: "cartoes", itens: doGrupo("sinal") },
 
-  { t: "h", x: "Vogais duras e brandas" },
-  { t: "p", x: "As dez vogais costumam ser apresentadas em cinco pares de escrita. Em geral, Я, Ё, Ю, Е e И indicam que a consoante anterior é suave. Depois de consoante, isso não significa acrescentar um “i” separado: compare ма e мя, ouvindo a diferença na consoante. No início da palavra e depois de vogal, Ь ou Ъ, Я, Ё, Ю e Е geralmente representam um som de “i” breve seguido de vogal. Há consoantes sempre duras ou sempre suaves, vistas acima." },
+  { t: "h", x: "Dez letras vocálicas em cinco pares" },
+  { t: "p", x: "Em português, usamos cinco letras básicas para escrever as vogais. Em russo, usamos dez. A quantidade de letras é diferente da quantidade de sons. Os cinco pares ajudam a prever a pronúncia da consoante anterior. Em geral, Я, Ё, Ю, Е e И indicam que a consoante anterior é suave. Depois de consoante, isso não significa acrescentar um “i” separado: compare ма e мя, ouvindo a diferença na consoante. No início da palavra e depois de vogal, Ь ou Ъ, Я, Ё, Ю e Е geralmente representam um som de “i” breve seguido de vogal. Há consoantes sempre duras ou sempre suaves, vistas acima." },
   { t: "tabela", cabecalho: ["Dura", "Branda", "Exemplo"], linhas: [["А (a)", "Я (ia)", "ма — мя"], ["О (o)", "Ё (iô)", "мо — мё"], ["У (u)", "Ю (iu)", "му — мю"], ["Э (é)", "Е (iê)", "мэ — ме"], ["Ы (y)", "И (i)", "мы — ми"]] },
 
   { t: "h", x: "Duas regras para ler direito" },
@@ -121,7 +121,7 @@ const exercicios = [
   Q("ru-13", "Como se lê esta palavra?", "stól", ["stou", "stót", "stór"], "O Л é sempre “l”, nunca “u”. E ele não ensurdece no fim da palavra.", "сто'л"),
   Q("ru-14", "O que significa esta placa?", "saída", ["entrada", "banheiro", "loja"], "ВЫ'ХОД é saída; ВХО'Д é entrada.", "ВЫ'ХОД"),
   Q("ru-15", "O que significa esta placa?", "farmácia", ["banco", "hotel", "correio"], "АПТЕ'КА é farmácia.", "АПТЕ'КА"),
-  Q("ru-16", "Qual é o par de vogal dura e vogal branda correto?", "О e Ё", ["А e Ю", "У e Я", "Э e И"], "Os pares são А–Я, О–Ё, У–Ю, Э–Е e Ы–И."),
+  Q("ru-16", "Qual é um dos cinco pares de letras vocálicas?", "О e Ё", ["А e Ю", "У e Я", "Э e И"], "Os pares são А–Я, О–Ё, У–Ю, Э–Е e Ы–И."),
 ];
 
 export const RUSSO: Alfabeto = {

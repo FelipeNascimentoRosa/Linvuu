@@ -1,3 +1,4 @@
+import OficinaCirilico from './OficinaCirilico';
 import { CABECALHO_EM_BRANCO, nomeDaTabela } from '../lib/tabelaAcessivel';
 import { DUVIDA_DO_CURSO } from '../lib/materiaisRelacionados';
 import { altDaFoto } from "../lib/fotosIdiomas";
@@ -302,6 +303,7 @@ export function AlfabetoPagina() {
           <p className="mat-meta">Cerca de {a.minutos} minutos · Com áudio · Sem cadastro</p>
           <ParaPortugues />
         </header>
+        {a.id === 'ru' && <OficinaCirilico />}
         {a.id !== 'ru' && <nav className="mat-sumario" aria-label="Nesta página">
           <ol>{secoes.map((s) => <li key={s.id}><a href={`#${s.id}`}><Rico x={s.texto} lang={a.lang} /></a></li>)}<li><a href="#mat-teste">Teste rápido</a></li></ol>
         </nav>}
