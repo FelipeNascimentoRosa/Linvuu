@@ -230,6 +230,10 @@ export function MateriaisIndice() {
         <h1 className="pagina-h1">{en ? HUB_EN.h1 : 'Materiais gratuitos'}</h1>
         <p className="lead">{en ? HUB_EN.lead : LEAD_HUB}</p>
       </header>
+      {!en && <nav aria-label="Praticar por idioma" className="mat-livros">
+        <h2>Em qual idioma você quer ouvir e responder?</h2>
+        {['ru','de','fr','en','it','es'].map((id,i) => <Link key={id} className="btn btn-ghost" data-cta="material_livro" to={'/livros/'+id}>{['Russo','Alemão','Francês','Inglês','Italiano','Espanhol'][i]} →</Link>)}
+      </nav>}
       <ul className="mat-grade">
         {(en ? MATERIAIS_EN.map((id) => ALFABETOS.find((a) => a.id === id) ?? { id: 'br', slug: '', idioma: 'Portuguese' }) : ALFABETOS).map((a, i) => (
           <li key={a.id} className="mat-cartao" data-tom="verde">

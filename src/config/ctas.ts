@@ -43,6 +43,7 @@ export const CTAS = [
   'fim_aula_livro',
   'avaliacao_entrar',
   'avaliacao_enviar',
+  'livro_escolher', 'livro_tentativa', 'livro_acerto', 'livro_concluido', 'livro_audio', 'livro_capitulo', 'material_livro',
   'abertura_ouvir',
   'abertura_acerto',
   'abertura_transferencia',
