@@ -191,3 +191,23 @@
 .ru-lab .ru-retorno{padding:12px 0 12px 14px}
 .ru-ouvir{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px}
 .ru-lab .gravador-voz{max-width:100%;margin-bottom:16px}
+
+.caso-ru{--caso-pad:clamp(18px,3vw,34px);overflow:hidden}
+.caso-topo{margin:calc(-1 * var(--caso-pad)) calc(-1 * var(--caso-pad)) 1em;padding:var(--caso-pad);background:var(--verde-900);color:var(--papel-claro)}
+.caso-topo h2{color:inherit;margin-bottom:0;scroll-margin-top:220px}
+.caso-topo ol{display:flex;gap:12px;list-style:none;padding:0;margin:14px 0;flex-wrap:wrap}
+.caso-topo li{font-size:16px;border-bottom:2px solid var(--verde-700);padding:6px 0}
+.caso-topo li[aria-current]{border-color:var(--ocre-claro);font-weight:700}
+.caso-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 10px}
+.caso-menu button{display:grid;gap:4px;text-align:left;background:transparent;color:inherit;border:1px solid currentColor;border-radius:12px;font:inherit;padding:14px;cursor:pointer}
+.caso-menu span,.caso-frase,.caso-ru .ru-escolha button[lang=ru]{font-family:var(--font-display-cirilico);font-size:clamp(21px,2.5vw,26px);line-height:1.35}
+.caso-menu button:hover,.caso-ru .ru-escolha .caso-certa{background:var(--verde-900);color:var(--papel-claro)}
+.caso-ru .ru-escolha .caso-erro{border:2px dashed currentColor}
+.caso-ru .ru-escolha button{flex-basis:180px}
+.caso-pt{font-size:21px}
+.caso-ru mark{background:var(--ocre-claro);color:var(--verde-900);font-weight:700;border-radius:3px}
+.caso-ru .caso-linha .caso-frase{margin:4px 0 12px;font-size:clamp(23px,2.3vw,30px);line-height:1.3}
+.caso-linha span{white-space:nowrap}
+.caso-linha{margin-top:14px}
+.caso-linha small{display:inline-block}
+@media(max-width:520px){.caso-menu{grid-template-columns:1fr}.caso-topo ol{gap:8px}.caso-topo li{font-size:14px}}

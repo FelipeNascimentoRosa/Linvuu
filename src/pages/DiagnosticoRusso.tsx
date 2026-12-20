@@ -89,6 +89,7 @@ export default function DiagnosticoRusso() {
         <p>{prioridade.motivo}</p>
         <p><strong>Pratique agora. </strong>{pratica}</p>
         {prioridade.guia === 'alfabeto-russo' && <p><a href="/materiais-gratuitos/alfabeto-russo#ler-cirilico">Treinar letras com áudio →</a></p>}
+        {/singular|plural/.test(prioridade.tema) && <p><a href="#casos-russos">Treinar singular e plural no simulador dos casos</a></p>}
         <a href={'/gramatica/ru/' + prioridade.guia}>Abrir guia de revisão →</a>
         <details><summary>Revisar erros e questões puladas ({lacunas.length})</summary>
           {lacunas.map(x => <p key={x.tema}><a href={'/gramatica/ru/' + x.guia}>{x.tema}</a> · {historico[itens.indexOf(x)] === 'pulei' ? 'Sem tentativa' : 'Rever'}<br/>{x.motivo}</p>)}
