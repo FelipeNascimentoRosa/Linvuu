@@ -86,6 +86,7 @@ export default function OficinaCirilico() {
           <button className="btn btn-primary" onClick={() => avancar(0, erros)}>Rever só as pendências ({erros.length})</button>
         </> : <p>Agora experimente ler sem ajuda. Na placa <b lang="ru">ВЫХОД ИЗ МЕТРО</b>, procure as duas palavras que você aprendeu.</p>}
         <details><summary>Desvendar ВЫХОД ИЗ МЕТРО</summary><p><span lang="ru">Вы́ход из метро́</span> significa saída do metrô. A palavra <span lang="ru">из</span> indica de onde você sai.</p></details>
+        <p><a href="/russo-online#escuta-russo">Treinar pronúncia e escuta →</a></p>
         <p><Link to="/curso/ru/dia/1">Praticar na primeira aula de russo →</Link></p>
         <p><a href="/russo-online#diagnostico-russo">Fazer o diagnóstico de russo</a></p>
         <button className="mat-cir-link" onClick={() => avancar(0, [])}>Jogar desde o começo</button>
