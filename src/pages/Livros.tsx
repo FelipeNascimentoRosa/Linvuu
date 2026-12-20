@@ -98,9 +98,9 @@ export function LivrosIndice() {
             <Link to={caminhoLivro(m.id)} className="lvr-cartao" data-cta="livro_escolher">
               <Capa m={m} />
               <h2>{m.nome}</h2>
-              {LOCALE.codigo === 'pt-BR' && amostras[m.id] ? <>
+              {amostras[m.id] ? <>
                 <p>{amostras[m.id].chamada}</p>
-                <strong>Ouvir e praticar →</strong>
+                <strong>{m.id === 'br' ? 'Listen and try →' : 'Ouvir e praticar →'}</strong>
               </> : <p>{t.cartao}</p>}
             </Link>
           </li>
@@ -140,11 +140,11 @@ export function LivroPagina() {
   return (
     <div className="pagina lvr">
       <nav className="lvr-trilha" aria-label={t.trilha}><Link to="/livros">{t.livros}</Link><span aria-hidden="true"> › </span><span>{m.nome}</span></nav>
-      <header className={LOCALE.codigo === 'pt-BR' ? "lvr-livro-topo lvr-com-treino" : "lvr-livro-topo"}>
+      <header className="lvr-livro-topo lvr-com-treino">
         <Capa m={m} tamanho={900} topo />
         <div>
           <h1 className="pagina-h1">{t.titulo(m.nome)}</h1>
-          {LOCALE.codigo === 'pt-BR' && <EntradaLivro key={m.id} id={m.id} />}
+          {<EntradaLivro key={m.id} id={m.id} />}
           <p className="lvr-info">{t.volume}</p>
           <p className="lead">{m.descricao}</p>
           <p className="lvr-autoria">{t.por(autoresTexto())} <Link to="/sobre">{t.sobreAutores}</Link></p>
