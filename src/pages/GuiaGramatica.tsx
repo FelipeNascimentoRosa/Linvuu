@@ -138,6 +138,7 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
           <p className="gg-meta"><span className="gg-nivel">{T.nivel} {g.nivel}</span><span>{T.autoria}</span></p>
           {g.idioma === 'ru' && /^(caso-|genitivo-|plural-possessivos-)/.test(g.slug) &&
             <p><a href="/russo-online#casos-russos">Praticar no simulador dos seis casos →</a></p>}
+          {g.idioma === 'ru' && !g.emIngles && <p><a href="/curso/ru#trilha-russo">Praticar na trilha de russo →</a></p>}
           <DesafioGuia key={g.slug} idioma={g.idioma} slug={g.slug} />
           <p className="lead gg-lead">{g.meta || g.descricao}</p>
         </header>

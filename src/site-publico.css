@@ -45,3 +45,40 @@
 .curso-materiais-lista li{display:grid;gap:2px}
 .curso-materiais-lista a{font-weight:600}
 .curso-materiais-lista span{color:var(--site-texto-secundario);font-size:15px}
+
+/* Trilha brasileira de russo */
+.tr-ru{scroll-margin-top:96px;max-width:860px;background:var(--bg-elevado);border:1px solid var(--verde-700);border-radius:22px;overflow:hidden;margin:32px 0}
+.tr-ru header,.tr-miolo{padding:clamp(16px,3vw,32px)}
+.tr-ru header{background:var(--verde-900);color:var(--papel-claro)}
+.tr-ru header h2{color:inherit;font-family:var(--font-display);font-weight:500;font-size:clamp(27px,3vw,38px);line-height:1.12;margin:18px 0 4px;scroll-margin-top:202px}
+.tr-linha,.tr-marcas,.tr-voz,.tr-referencias,.tr-opcoes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tr-linha,.tr-voz,.tr-referencias{justify-content:space-between}
+.tr-linha{font-size:16px}
+.tr-marcas{flex-wrap:nowrap;gap:5px;margin:16px 0}
+.tr-marcas span{flex:1;height:6px;border:1px solid var(--verde-200);border-radius:6px}
+.tr-marcas .feita{background:var(--verde-200)}
+.tr-marcas .atual{background:var(--ocre-claro);height:11px}
+.tr-ru summary,.tr-repetir{cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:11px 0}
+.tr-ru ol{padding-left:24px;line-height:1.6}
+.tr-ru li[aria-current]{color:var(--ocre-claro);font-weight:700}
+.tr-miolo{font-size:18px;line-height:1.5;overflow-wrap:anywhere}
+.tr-voz strong,.tr-modelo{display:block;font-family:var(--font-display-cirilico);font-size:clamp(26px,3vw,36px);line-height:1.25}
+.tr-voz span{display:block}
+.tr-referencias{border-block:1px solid var(--verde-200);padding:8px 0;margin:18px 0}
+.tr-referencias a{padding:8px 0;font-size:16px;text-underline-offset:4px}
+.tr-miolo h3{font-size:clamp(20px,2.4vw,26px);line-height:1.3;margin:6px 0 16px}
+.tr-miolo button:not(.btn){background:none;color:inherit;border:1px solid currentColor;border-radius:12px;font:inherit;min-height:46px;padding:9px 14px;cursor:pointer}
+.tr-opcoes{align-items:stretch}
+.tr-opcoes button:not(.btn){flex:1 1 142px;min-width:0;overflow-wrap:anywhere;font-size:21px;font-family:var(--font-display-cirilico)}
+.tr-miolo button.tr-sim,.tr-miolo button:not(.btn):enabled:hover{background:var(--verde-900);color:var(--papel-claro)}
+.tr-miolo button.tr-nao{border:2px dashed currentColor}
+.tr-nota{margin:20px 0;padding:0 0 0 14px;border-left:4px solid currentColor;scroll-margin-top:112px}
+.tr-miolo .btn{white-space:normal;max-width:100%}
+.tr-repetir{display:block;margin:8px 0}
+.tr-conquista{border-left:4px solid var(--ocre-claro);padding:4px 12px;font-weight:700}
+.tr-miolo>p{margin:14px 0}
+@media(max-width:580px){.tr-opcoes button:not(.btn){flex-basis:100%}}
+.tr-rodape{display:block;margin-top:22px;line-height:1.4}
+.tr-ru :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.tr-nota{animation:tr-aparecer .2s ease-out}}
+@keyframes tr-aparecer{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}

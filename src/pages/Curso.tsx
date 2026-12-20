@@ -1,3 +1,4 @@
+import TrilhaRusso from './TrilhaRusso';
 import { useDestinoSessao } from '../lib/useDestinoSessao';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { DIAS, FASES, coberturaNoSite, fonteDoCurso, diaDoCurso, gruposDoCurso, inicioDoNivel, NIVEL_CURTO, NIVEL_LABEL, STATUS_AULA, getCurso, statusDoCurso } from '../lib/content';
@@ -70,6 +71,7 @@ export default function Curso() {
             {stats && <span>{t.cursoPagina.noAr(stats.publicadas, stats.total)}</span>}
           </div>
           {website && retomar}
+          {website && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="#trilha-russo" className="link-gramatica">Trilha gratuita · do alfabeto ao genitivo</a></p>}
           {/* Link secundário depois do botão principal: o primeiro passo (começar a aula grátis) sobe na dobra do celular. */}
           {curso.id === 'ru' && <p className="curso-aovivo"><Link to="/russo-online" className="link-gramatica">{LOCALE.codigo === 'pt-BR' ? 'Prefere aulas de russo ao vivo, com professor?' : 'Prefer live Russian lessons with a teacher?'}</Link></p>}
           {website && <CartaoRevisaoSite idioma={curso.id} />}
@@ -81,6 +83,7 @@ export default function Curso() {
         </figure>}
       </header>
 
+      {website && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <TrilhaRusso />}
       {website && <DiagnosticoNivel idiomaInicial={curso.id} />}
       {website && (
         <section className="curso-diferencial" aria-labelledby="curso-dif-title">
