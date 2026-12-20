@@ -1,6 +1,6 @@
 // Página «Aulas de russo online com professores» (/russo-online): uma só fonte para a tela, o <head> e o HTML do servidor.
 // Só entra aqui o que tem documento: diploma e certificados de russo da Universidade Estatal de São Petersburgo e o perfil
-// público do LinkedIn (só o que diz respeito ao russo; nunca citar outra escola ou instituto). Valores e horários não são anunciados: são combinados no contato.
+// público do LinkedIn (só o que diz respeito ao russo; nunca citar outra escola ou instituto). A oferta semanal vale somente no Brasil.
 import { whatsappUrl } from './contato.ts';
 import { SPOTIFY_PERFIL } from './social.ts';
 
@@ -8,11 +8,11 @@ export type TextoAulasRusso = {
   titulo: string;
   descricao: string;
   lead: string;
+  oferta?: { preco: string; inclui: string; livro: string };
   /** Para quem as aulas servem: público real, sem promessa que a página não cumpre. */
   paraQuemTitulo: string;
   paraQuem: string[];
-  /** Perguntas frequentes: cada resposta é um facto verificável do produto (curso, formato, agenda). Preço, horário e
-   * duração nunca aparecem aqui — são combinados no contato, como diz o topo deste arquivo. */
+  /** Perguntas frequentes: cada resposta é um facto verificável do produto (curso, formato, agenda). */
   faqTitulo: string;
   faq: { p: string; r: string }[];
   quemTitulo: string;
@@ -39,9 +39,14 @@ export type TextoAulasRusso = {
 
 export const AULAS_RUSSO: Record<'pt-BR' | 'en', TextoAulasRusso> = {
   'pt-BR': {
-    titulo: 'Aulas de russo online, ao vivo com professor',
-    descricao: 'Aulas de russo por videochamada, em horários combinados com você, e o curso de russo da Linvuu entre as aulas: gramática explicada e áudio em cada frase.',
-    lead: 'Pratique russo por videochamada e receba correções de pronúncia enquanto fala. Comece pelo alfabeto cirílico ou trabalhe uma meta específica, como conversar em viagem ou se preparar para o TRKI.',
+    titulo: 'Aulas de russo online com Felipe Rosa',
+    descricao: 'Aprenda russo em português com Felipe Nascimento Rosa. Uma aula ao vivo por semana por R$ 250 por mês, com livro completo da Linvuu e sem taxa de matrícula.',
+    lead: 'Uma aula ao vivo por semana, por videochamada. Você pratica a conversa, recebe correções de pronúncia e aprende a montar suas próprias frases em russo.',
+    oferta: {
+      preco: 'R$ 250 por mês',
+      inclui: 'Livro completo incluído · Sem taxa de matrícula',
+      livro: 'Gramática russa A1–A2, de Felipe Nascimento Rosa e Luiza Nascimento Rosa',
+    },
     paraQuemTitulo: 'Para quem são as aulas',
     paraQuem: [
       'Quem começa do zero: o alfabeto cirílico é a primeira coisa que o curso ensina, e a aula segue a mesma ordem: você não precisa chegar sabendo nada.',
@@ -52,16 +57,16 @@ export const AULAS_RUSSO: Record<'pt-BR' | 'en', TextoAulasRusso> = {
     faqTitulo: 'Perguntas frequentes',
     faq: [
       { p: 'Preciso saber o alfabeto cirílico antes da primeira aula?', r: 'Não. O alfabeto é a primeira aula do curso de russo da Linvuu, com áudio em cada letra, e as aulas seguem a mesma sequência.' },
-      { p: 'Como os horários são combinados?', r: 'Diretamente com a gente: você diz o seu fuso horário e os dias que funcionam, e fechamos a agenda. Horário e valor não ficam fixos nesta página porque dependem da frequência que você quer.' },
+      { p: 'Como os horários são combinados?', r: 'Envie ao Felipe os dias e horários em que você pode estudar e seu fuso horário. Ele confirma a disponibilidade pelo WhatsApp.' },
       { p: 'O que eu estudo entre as aulas?', r: 'O curso de russo da Linvuu: 78 aulas e 312 sessões, gramática explicada passo a passo, áudio em cada frase e exercícios com correção. As duas primeiras aulas são grátis, sem cartão.' },
       { p: 'A aula é a mesma coisa que o curso?', r: 'Não. O curso é o que você estuda sozinho, com áudio e exercícios. A aula é ao vivo, por videochamada, e trabalha o que você estudou: pronúncia, conversa e as dúvidas que só um professor resolve.' },
       { p: 'Onde as aulas acontecem?', r: 'Online, por videochamada, de onde você estiver. Não há sala nem deslocamento: basta uma conexão e onde anotar.' },
     ],
-    quemTitulo: 'Conheça Felipe Rosa',
+    quemTitulo: 'Conheça Felipe Nascimento Rosa',
     credenciais: [
-      'Felipe Rosa: vencedor (diploma de 1º grau) da III Olimpíada Internacional Online de Russo como Língua Estrangeira da Universidade Estatal de São Petersburgo (SPbGU), em 25/11/2022.',
-      'Felipe Rosa: participou da série de master classes «Preparação para o TRKI, de B2 a C2» (24 horas) do Centro de Testes de Língua da SPbGU, em junho de 2021.',
-      'Felipe Rosa: apresentou a palestra «Preparação para o TRKI (TORFL) usando plataforma EAD» no seminário on-line da SPbGU, em 26/06/2021.',
+      'Vencedor (diploma de 1º grau) da III Olimpíada Internacional Online de Russo como Língua Estrangeira da Universidade Estatal de São Petersburgo (SPbGU), em 25/11/2022.',
+      'Participou da série de master classes «Preparação para o TRKI, de B2 a C2» (24 horas) do Centro de Testes de Língua da SPbGU, em junho de 2021.',
+      'Apresentou a palestra «Preparação para o TRKI (TORFL) usando plataforma EAD» no seminário on-line da SPbGU, em 26/06/2021.',
     ],
     relatosTitulo: 'O que alunos dizem sobre o curso de russo na Udemy',
     relatosFonte: 'Avaliações de 5 estrelas do curso «Russo para Brasileiros: do Zero ao A2» na Udemy (nota média 4,74, 72 avaliações, em 07/11/2026). Textos exatamente como publicados; nomes abreviados.',
@@ -85,12 +90,12 @@ export const AULAS_RUSSO: Record<'pt-BR' | 'en', TextoAulasRusso> = {
       'Entre as aulas você continua no curso de russo da Linvuu, e a aula seguinte começa onde a anterior parou.',
     ],
     testeTitulo: 'Quer conhecer o curso antes de conversar?',
-    teste: 'Faça as duas primeiras aulas do curso por conta própria, grátis e sem cartão. Para aulas ao vivo, combine horários e valores com o professor.',
+    teste: 'Faça as duas primeiras aulas do curso por conta própria, grátis e sem cartão. Essa opção é para estudo independente.',
     testeLink: 'Conhecer o curso de russo',
     ctaTitulo: 'Vamos combinar sua aula?',
     cta: 'Diga o que já consegue fazer em russo, o que gostaria de praticar e em quais dias e horários pode estudar. Inclua seu fuso horário.',
-    ctaBotao: 'Consultar horários e valores no WhatsApp',
-    ctaMensagem: 'Olá! Tenho interesse nas aulas de russo ao vivo da Linvuu. Quais são os horários e valores para o meu nível?',
+    ctaBotao: 'Ver horários no WhatsApp',
+    ctaMensagem: 'Olá, Felipe! Tenho interesse na aula semanal de russo por R$ 250 por mês, com o livro incluído. Quais horários estão disponíveis?',
     ctaAlternativa: 'Prefere e-mail? Veja os canais de contato.',
   },
   en: {
