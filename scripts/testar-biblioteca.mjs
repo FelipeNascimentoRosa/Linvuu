@@ -6,6 +6,36 @@ const server = await createServer({server:{host:'127.0.0.1',port:5215,hmr:false,
 await server.listen();
 const b = await chromium.launch({args:['--host-resolver-rules=MAP linvuu.com 127.0.0.1','--no-proxy-server']});
 try {
+  // Simula uma primeira resolução de conta lenta, sem login nem rede externa.
+  {
+    const page=await b.newPage();
+    const base=server.resolvedUrls.local[0];
+    const mp3=[];
+    page.on('request',r=>{if(r.url().includes('.mp3'))mp3.push(r.url())});
+    await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+    await page.route('**/src/components/EntradaLivro.tsx*',async r=>{
+      const res=await r.fetch();
+      const js=await res.text();
+      const body=js.replace(/import\s*\{\s*useAuth\s*\}\s*from\s*["'][^"']+["'];?/,`function useAuth(){
+        const [carregando, mudar]=useState(true);
+        window.contaPronta=()=>mudar(false);
+        return {carregando};
+      }`);
+      await r.fulfill({response:res,body});
+    });
+    await page.goto(base+'livros/ru',{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'Recusar',exact:true}).first().click();
+    const ouvir=page.locator('.lvr-par button:last-child');
+    await ouvir.first().click();
+    await ouvir.last().click();
+    assert.equal(mp3.length,0);
+    await page.evaluate(()=>window.contaPronta());
+    await page.getByText('Reproduzindo…').waitFor();
+    assert.equal(mp3.length,1);
+    assert.ok(mp3[0].endsWith('/6479142f.mp3'));
+    await page.close();
+    console.log('OK: primeiro toque aguardou a conta e prevaleceu o último pedido');
+  }
   for(const en of [true,false]) for(const width of [390,1440,320]){
     const base=en?server.resolvedUrls.local[0].replace("127.0.0.1","linvuu.com"):server.resolvedUrls.local[0];
     const p=await b.newPage({viewport:{width,height:900}});

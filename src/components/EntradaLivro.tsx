@@ -1,5 +1,6 @@
 import { registrarCta } from '../lib/cta';
 import { ctaValido } from '../config/ctas';
+import { useAuth } from '../lib/AuthContext';
 import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { falar } from '../lib/audio';
@@ -47,32 +48,41 @@ export function EntradaLivro({ id }: { id: string }) {
   const [etapa, mudar] = useState<'escolha'|'falar'|'modelo'|'fim'>('escolha');
   const [n, passo] = useState(0);
   const [escolha, escolher] = useState('');
+  const { carregando } = useAuth();
+  const [pedido, solicitar] = useState<{ texto: string } | null>(null);
   const [som, estado] = useState('');
-  const audio = useRef<AbortController | null>(null);
+
   const foco = useRef<HTMLHeadingElement>(null);
-  useEffect(() => () => audio.current?.abort(), []);
-  if (!a) return null;
-  const [pergunta, certa, motivo, dica] = a.passos[n];
+
   const en = id === 'br';
-  const [tarefa, pista, exemplo] = producao[id];
-  const ok = escolha === certa;
-  function medir(cta: 'livro_sem_ajuda'|'livro_com_ajuda'|'livro_acerto'|'livro_audio'|'livro_concluido') {
+
+  function medir(cta: 'livro_sem_ajuda'|'livro_com_ajuda'|'livro_acerto'|'livro_concluido') {
     void analytics.capture('cta_clicked', { cta, page: 'book', study_language: id });
   }
   function contar(acao: 'inicio'|'exemplo') {
     const chave = 'livro_' + acao + '_' + id;
     if (analytics.choice() === 'yes' && ctaValido(chave)) registrarCta(chave);
   }
-  async function ouvir(texto: string) {
-    audio.current?.abort();
+  // A primeira resolução de auth interrompe o player compartilhado. Só iniciar depois dela.
+  // Um segundo toque substitui o pedido, e a saída da tela aborta o som em curso.
+  useEffect(() => {
+    if (!pedido || carregando) return;
     const controle = new AbortController();
-    audio.current = controle;
-    estado(en ? 'Loading…' : 'Carregando áudio…');
-    const resultado = await falar(texto, id, fonte => {
-      if (!controle.signal.aborted) { estado(fonte === 'gravacao' ? (en ? 'Playing…' : 'Reproduzindo…') : (en ? 'Browser voice' : 'Voz do navegador')); medir('livro_audio'); }
-    }, controle.signal).catch(() => 'erro');
-    if (!controle.signal.aborted) estado(resultado === 'erro' ? (en ? 'Audio unavailable. Try again or keep reading.' : 'Não foi possível ouvir. Tente de novo ou continue lendo.') : '');
-  }
+    void falar(pedido.texto, id, fonte => {
+      if (controle.signal.aborted) return;
+      estado(fonte === 'gravacao' ? (en ? 'Playing…' : 'Reproduzindo…') : (en ? 'Browser voice' : 'Voz do navegador'));
+      void analytics.capture('cta_clicked', { cta: 'livro_audio', page: 'book', study_language: id });
+    }, controle.signal).catch(() => 'erro').then(resultado => {
+      if (controle.signal.aborted) return;
+      estado(resultado === 'erro' ? (en ? 'Audio unavailable. Try again or keep reading.' : 'Não foi possível ouvir. Tente de novo ou continue lendo.') : '');
+      solicitar(null);
+    });
+    return () => controle.abort();
+  }, [pedido, carregando, en, id]);
+  if (!a) return null;
+  const [pergunta, certa, motivo, dica] = a.passos[n];
+  const [tarefa, pista, exemplo] = producao[id];
+  const ok = escolha === certa;
   return <section className="lvr-treino" aria-labelledby="treino-livro">
     <div className="lvr-etapa"><span>{en ? 'Try it free' : 'Experimente grátis'}</span><span>{etapa === 'escolha' ? n + 1 : 3} / 3</span></div>
     <h2 id="treino-livro" ref={foco} tabIndex={-1}>{etapa === 'escolha' ? pergunta : tarefa}</h2>
@@ -100,12 +110,12 @@ export function EntradaLivro({ id }: { id: string }) {
         escolher(o);
         if (o === certa) medir(n ? 'livro_concluido' : 'livro_acerto');
       }}><span lang={en ? 'pt-BR' : id}>{o}</span>{escolha === o && (ok ? ' ✓' : ' ×')}</button>
-      <button type="button" aria-label={(en ? 'Listen to ' : 'Ouvir ') + o} onClick={() => void ouvir(o)}>▶ {en ? 'Listen' : 'Ouvir'}</button>
+      <button type="button" aria-label={(en ? 'Listen to ' : 'Ouvir ') + o} onClick={() => { estado(en ? 'Loading…' : 'Carregando áudio…'); solicitar({ texto: o }); }}>▶ {en ? 'Listen' : 'Ouvir'}</button>
     </div>)}
     <small role="status">{som}</small>
     <div aria-live="polite">{escolha && <p><strong>{ok ? (en ? 'Correct. ' : 'Acertou. ') : (en ? 'Try again. ' : 'Tente de novo. ')}</strong>{ok ? motivo : dica}</p>}</div>
     {ok && <button type="button" className="btn btn-ghost" onClick={() => {
-      audio.current?.abort(); estado(''); escolher(''); if (n) mudar('falar'); else passo(1); foco.current?.focus();
+      solicitar(null); estado(''); escolher(''); if (n) mudar('falar'); else passo(1); foco.current?.focus();
     }}>{n ? (en ? 'Speak without choices →' : 'Agora sem alternativas →') : (en ? 'Next situation →' : 'Agora troque a situação →')}</button>}
     </>}
   </section>;
