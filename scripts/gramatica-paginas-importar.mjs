@@ -126,9 +126,9 @@ for (const pasta of Object.keys(IDIOMA)) {
     if (desc.length < 120) desc = (desc + SUFIXO[ingles ? 'en' : 'pt']).trim();
     const descricao = seo?.descricao ?? palavraCorte(desc, 160);
     const publico = {
-      idioma: id, slug, num: j.num, nivel: j.level, titulo, h1, descricao,
+      idioma: id, slug, num: j.num, nivel: j.level, titulo, h1: seo?.h1 ?? h1, descricao,
       nomeIdioma: nome, lang: id === 'br' ? 'pt-BR' : id, emIngles: ingles,
-      meta: j.meta ?? '',
+      meta: seo?.meta ?? j.meta ?? '',
       cena: j.cena ?? null, // diálogo + tradução
       secoes: Array.isArray(j.secoes) ? {} : Object.fromEntries(Object.entries(j.secoes ?? {}).map(([k, v]) => [k, RS(v)])),
       em30: R(j.em30).map(espacaRotulo), porDentro: (j.porDentro ?? []).map(RS), frases: limpaFrases(j.frases ?? []),
