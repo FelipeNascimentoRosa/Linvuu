@@ -35,6 +35,7 @@ export default function AulasRusso() {
         </details>
         <a href="/livros/ru/capitulo/1">Ler o primeiro capítulo grátis →</a>
         <a href="/materiais-gratuitos/alfabeto-russo#ler-cirilico">Jogar com o alfabeto russo →</a>
+        <a href="/curso/ru#trilha-russo">Estudar na trilha de 12 etapas →</a>
         <a href="#escuta-russo">Treinar a escuta e a pronúncia →</a>
         <a href="#casos-russos">Praticar os seis casos russos →</a>
         <small>{t.oferta.livro}</small>
