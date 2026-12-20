@@ -1,6 +1,6 @@
 import { useDestinoSessao } from '../lib/useDestinoSessao';
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Link, useLocation, useNavigationType, useParams } from 'react-router-dom';
 import { Aula, FASES, NIVEL_LABEL, STATUS_AULA, carregarAula, getCurso, statusDoCurso, aulaTraduzida, fonteDoCurso, explicacaoDoCurso } from '../lib/content';
 import { Navegacao } from '../components/Navegacao';
 import Carregando from '../components/Carregando';
@@ -28,9 +28,18 @@ const nomeNoTitulo = (id: string, nome: string) => (id === 'br' ? (LOCALE.codigo
 /** No celular, o objetivo e o guia ficam recolhidos para a aula começar logo na primeira tela. */
 const telaLarga = () => typeof window === 'undefined' || window.matchMedia('(min-width: 901px)').matches;
 
+const PonteLivro = lazy(() => import('../components/PonteLivro'));
+
 export default function Dia() {
   const destino = useDestinoSessao();
   const { id, n } = useParams();
+  const { key, state } = useLocation();
+  const navegacao = useNavigationType();
+  const [encerrada, encerrar] = useState<string | null>(null);
+  const modo = navegacao === 'PUSH' && key !== encerrada && n === '1' && state?.livro === id
+    && (state?.modo === 'apoio' || state?.modo === 'variar')
+    && (LOCALE.codigo === 'en' ? id === 'br' : ['en','es','de','fr','it','ru'].includes(id ?? ''))
+    ? state.modo : null;
   const curso = getCurso(id);
   const T = textos(curso?.id);
   const t = useT();
@@ -106,7 +115,16 @@ export default function Dia() {
           página já montou e este estado é local, fora do Suspense de App.tsx. */}
       {!aula && !erro && !semEdicao && !indisponivelIdioma && !bloqueado && <Carregando />}
 
-      {aula && (
+      {aula && modo && primeira && <Suspense fallback={<Carregando />}>
+        <PonteLivro key={key} id={curso!.id} modo={modo} seguir={() => {
+          encerrar(key);
+          requestAnimationFrame(() => {
+            const h = document.querySelector<HTMLElement>('.dia-header h1');
+            if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({block:'center'}); }
+          });
+        }} />
+      </Suspense>}
+      {aula && !(modo && primeira) && (
         <>
           <header className="dia-header">
             {/* O título vem primeiro; a posição na trilha vira uma linha abaixo dele (antes eram dois rótulos empilhados

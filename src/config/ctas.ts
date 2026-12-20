@@ -43,6 +43,7 @@ export const CTAS = [
   'fim_aula_livro',
   'avaliacao_entrar',
   'avaliacao_enviar',
+  'ponte_tentativa', 'ponte_continuar', 'ponte_pular',
   'livro_inicio_en', 'livro_inicio_de', 'livro_inicio_es', 'livro_inicio_fr', 'livro_inicio_ru', 'livro_inicio_it', 'livro_inicio_br',
   'livro_exemplo_en', 'livro_exemplo_de', 'livro_exemplo_es', 'livro_exemplo_fr', 'livro_exemplo_ru', 'livro_exemplo_it', 'livro_exemplo_br',
   'livro_sem_ajuda', 'livro_com_ajuda', 'livro_aula',

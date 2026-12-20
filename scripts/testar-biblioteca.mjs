@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
+const respostas={ru:['Стул','стул'],en:['For here','to go'],de:['der','das'],es:['veintiuno','veintiún'],fr:['vin','pain'],it:['stai','sta'],br:['e','de']};
 const server = await createServer({server:{host:'127.0.0.1',port:5215,hmr:false,allowedHosts:['linvuu.com']}});
 await server.listen();
 const b = await chromium.launch({args:['--host-resolver-rules=MAP linvuu.com 127.0.0.1','--no-proxy-server']});
@@ -44,7 +45,31 @@ try {
       if(en||id==='ru') await photo('modelo');
       await box.locator('.lvr-retorno button').nth(width===390?1:0).click();
       assert.equal(await box.locator('a').getAttribute('href'),'/curso/'+id+'/dia/1');
-      await box.locator('button').click();
+      await box.locator('a').click();
+      const ponte=p.locator('.ponte-livro');
+      await ponte.waitFor();
+      const apoio=width===390;
+      assert.equal(await ponte.getAttribute('data-modo'),apoio?'apoio':'variar');
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      if(id==='ru'||en)await photo('ponte');
+      const opcao=ponte.locator('.ponte-opcoes button');
+      if(width!==320){
+        const certa=respostas[id][Number(apoio)];
+        const errada=(await opcao.allTextContents()).findIndex(t=>t!==certa);
+        assert.notEqual(errada,-1);
+        await opcao.nth(errada).click();
+        await ponte.getByText(en?'Try again.':'Tente de novo.').waitFor();
+        await ponte.getByRole('button',{name:certa,exact:true}).click();
+        await ponte.getByText(en?'That works.':'Acertou.').waitFor();
+      }
+      await ponte.locator('[data-seguir]').click();
+      await p.locator('.dia-header h1').waitFor();
+      assert.equal(await ponte.count(),0);
+      if(consent)assert.equal(totais.filter(t=>t==='ponte_continuar').length,Object.keys(en?{br:1}:{ru:1,en:0,de:0,it:1,fr:1,es:1}).indexOf(id)+1);
+      else assert.ok(!totais.some(t=>t.startsWith('ponte_')));
+      await p.goBack({waitUntil:'commit'});
+      await box.waitFor();
+      if(await box.locator('a').count())await box.locator('button').click();
       assert.equal(await choices.count(),2);
       for(const tipo of ['inicio','exemplo'])assert.equal(totais.filter(t=>t==='livro_'+tipo+'_'+id).length,consent?1:0);
       await p.goBack({waitUntil:'commit'});
