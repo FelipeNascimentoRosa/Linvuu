@@ -33,6 +33,15 @@ for (const f of [
   if (fs.existsSync(path.join(RAIZ, f))) addFile(f);
 }
 
+// Somente nomes: permite validar a disponibilidade antes do login sem consultar o R2.
+const idiomas = 'content/idiomas';
+dirs[idiomas] = fs.readdirSync(idiomas).filter(id => /^[a-z]{2}$/.test(id));
+for (const id of dirs[idiomas]) {
+  for (const dir of [idiomas + '/' + id, idiomas + '/' + id + '/en']) {
+    dirs[dir] = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^dia-\d{3}\.json$/.test(f)) : [];
+  }
+}
+
 // Livros: apenas sumario.json e capítulos grátis (cap-01, cap-02)
 const livrosDir = path.join(RAIZ, 'content', 'livros');
 if (fs.existsSync(livrosDir)) {

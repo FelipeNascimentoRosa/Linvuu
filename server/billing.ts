@@ -3,7 +3,7 @@ import { registrarPdf } from './livros-pdf';
 // o servidor confere o token, acha o cliente no Stripe pelo uid e responde se o acesso está ativo. O resultado fica gravado em
 // `acessos/{uid}` (server/acesso.ts), renovado pelo webhook a cada evento; a regra está em server/acesso-calculo.ts.
 import fs from 'node:fs';
-import { cfR2Exists, cfR2Get, cfTemAudioBucket, ehCloudflareWorker } from './cf-fs';
+import { cfMemReaddir, cfR2Get, cfTemAudioBucket, ehCloudflareWorker } from './cf-fs';
 import path from 'node:path';
 import type { Express, Request, Response } from 'express';
 import Stripe from 'stripe';
@@ -143,6 +143,20 @@ async function consultarStripe(u: { uid: string; email?: string }): Promise<Aces
   return eventos.acessoDoCliente(u.uid, await cliente(u));
 }
 
+// Apenas o curso br tem original em ingles. Nunca substituir traducao ausente por portugues.
+async function lerConteudo(cf: boolean, traducao: string, original: string, idioma: string) {
+  const ler = (rel: string) => {
+    if (cf) return cfR2Get(rel);
+    const arquivo = path.join(process.cwd(), rel);
+    return fs.existsSync(arquivo) ? fs.readFileSync(arquivo, 'utf8') : null;
+  };
+  if (traducao) {
+    const texto = await ler(traducao);
+    if (texto !== null || idioma !== 'br') return texto;
+  }
+  return ler(original);
+}
+
 export function registrarCobranca(app: Express, urlBase: (req: Request) => string) {
   avisarSeSemAudioPrivado();
   const nao = (res: Response) => res.status(503).json({ error: 'Pagamento ainda não configurado.' });
@@ -175,11 +189,14 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
     const cf = ehCloudflareWorker();
     const relTrad = /^en$/.test(l) ? `content/idiomas/${idioma}/${l}/${nome}` : '';
     const relOrig = `content/idiomas/${idioma}/${nome}`;
-    const temTrad = relTrad ? (cf ? await cfR2Exists(relTrad) : fs.existsSync(path.join(process.cwd(), relTrad))) : false;
-    if (relTrad && idioma !== 'br' && !temTrad) { res.status(404).json({ error: 'Lesson unavailable in English.' }); return; }
-    const relFinal = relTrad && temTrad ? relTrad : relOrig;
-    const temOrig = temTrad || (cf ? await cfR2Exists(relFinal) : fs.existsSync(path.join(process.cwd(), relFinal)));
-    if (!temOrig) { res.status(404).json({ error: 'Aula não encontrada.' }); return; }
+    // Compatibilidade com bundles anteriores que ainda nao trazem o indice de arquivos.
+    const indexado = cf && cfMemReaddir('content/idiomas').length > 0;
+    const existe = (rel: string) => cf
+      ? !indexado || cfMemReaddir(rel.slice(0, rel.lastIndexOf('/'))).includes(nome)
+      : fs.existsSync(path.join(process.cwd(), rel));
+    const traduzida = relTrad && existe(relTrad) ? relTrad : '';
+    if (relTrad && !traduzida && idioma !== 'br') { res.status(404).json({ error: 'Lesson unavailable in English.' }); return; }
+    if (!traduzida && !existe(relOrig)) { res.status(404).json({ error: 'Aula não encontrada.' }); return; }
     const livre = n <= 8 || (process.env.NODE_ENV !== 'production' && !cobrancaConfigurada());
     if (!livre) {
       const u = await guarda(req, res); if (!u) return;
@@ -188,7 +205,8 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
       } catch (e) { console.error('aula', e); res.status(500).json({ error: 'Não foi possível verificar a assinatura.' }); return; }
     }
     try {
-      const body = cf ? await cfR2Get(relFinal) : fs.readFileSync(path.join(process.cwd(), relFinal), 'utf8');
+      const body = await lerConteudo(cf, traduzida, relOrig, idioma);
+      if (body === null && relTrad && idioma !== 'br') { res.status(404).json({ error: 'Lesson unavailable in English.' }); return; }
       if (!body) { res.status(404).json({ error: 'Aula não encontrada.' }); return; }
       res.set('Cache-Control', 'private, no-store').type('json').send(body);
     } catch (e) { console.error('aula/leitura', e); res.status(500).json({ error: 'Não foi possível abrir a aula.' }); }
@@ -238,10 +256,8 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
     const cf = ehCloudflareWorker();
     const relTrad = /^en$/.test(l) ? `content/gramatica/${idioma}.${l}.json` : '';
     const relOrig = `content/gramatica/${idioma}.json`;
-    const temTrad = relTrad ? (cf ? await cfR2Exists(relTrad) : fs.existsSync(path.join(process.cwd(), relTrad))) : false;
-    if (relTrad && idioma !== 'br' && !temTrad) { res.status(404).json({ error: 'Grammar unavailable in English.' }); return; }
-    const relFinal = relTrad && temTrad ? relTrad : relOrig;
-    const rawGram = cf ? await cfR2Get(relFinal) : (fs.existsSync(path.join(process.cwd(), relFinal)) ? fs.readFileSync(path.join(process.cwd(), relFinal), 'utf8') : null);
+    const rawGram = await lerConteudo(cf, relTrad, relOrig, idioma);
+    if (rawGram === null && relTrad && idioma !== 'br') { res.status(404).json({ error: 'Grammar unavailable in English.' }); return; }
     if (!rawGram) { res.status(404).json({ error: 'Não encontrado.' }); return; }
     let pacote: { categorias: string[]; topicos: { dia: number; categoria: string; explicacaoEm?: string }[] };
     try { pacote = JSON.parse(rawGram); } catch (e) { console.error('gramatica/leitura', e); res.status(500).json({ error: 'Não foi possível abrir a gramática.' }); return; }

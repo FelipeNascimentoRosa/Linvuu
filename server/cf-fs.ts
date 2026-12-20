@@ -36,7 +36,14 @@ type HotBundle = {
 
 let bindings: CfBindings = {};
 let hotBundle: HotBundle = { files: {}, dirs: {} };
-const r2Cache = new Map<string, string | null>();
+// Por instancia. Somente texto do acervo, nunca resposta HTTP ou decisao de acesso.
+const limiteTexto = 8 * 1024 * 1024;
+const r2Cache = new Map<string, { texto: string | null; expira: number; peso: number }>();
+let pesoTotal = 0;
+function remover(k: string) {
+  pesoTotal -= r2Cache.get(k)?.peso ?? 0;
+  r2Cache.delete(k);
+}
 const assetCache = new Map<string, string | null>();
 
 export const ehCloudflareWorker = (): boolean =>
@@ -45,6 +52,8 @@ export const ehCloudflareWorker = (): boolean =>
 
 export function configurarCloudflare(b: CfBindings, hot?: HotBundle): void {
   (globalThis as { __CF_WORKER__?: boolean }).__CF_WORKER__ = true;
+  r2Cache.clear();
+  pesoTotal = 0;
   bindings = b;
   if (hot) hotBundle = hot;
 }
@@ -77,26 +86,28 @@ export function cfMemReaddir(relDir: string): string[] {
 
 export async function cfR2Get(relPath: string): Promise<string | null> {
   const k = norm(relPath);
-  if (r2Cache.has(k)) return r2Cache.get(k)!;
   const mem = cfMemGet(k);
-  if (mem !== null && mem !== '') {
-    r2Cache.set(k, mem);
-    return mem;
-  }
+  if (mem) return mem;
   if (!bindings.CONTENT_BUCKET) return null;
+  const item = r2Cache.get(k);
+  if (item && item.expira > Date.now()) {
+    r2Cache.delete(k);
+    r2Cache.set(k, item);
+    return item.texto;
+  }
   const obj = await bindings.CONTENT_BUCKET.get(k);
-  const txt = obj ? await obj.text() : null;
-  r2Cache.set(k, txt);
-  return txt;
-}
-
-export async function cfR2Exists(relPath: string): Promise<boolean> {
-  const k = norm(relPath);
-  if (cfMemExists(k)) return true;
-  if (r2Cache.has(k)) return r2Cache.get(k) !== null;
-  if (!bindings.CONTENT_BUCKET) return false;
-  const h = await bindings.CONTENT_BUCKET.head(k);
-  return h !== null;
+  const texto = obj ? await obj.text() : null;
+  // Estimativa UTF-16. Recalcular depois do await pois outra leitura pode ter terminado.
+  const peso = 2 * (k.length + (texto?.length ?? 0));
+  remover(k);
+  if (peso <= limiteTexto) {
+    while (r2Cache.size >= 256 || pesoTotal + peso > limiteTexto) {
+      remover(r2Cache.keys().next().value!);
+    }
+    pesoTotal += peso;
+    r2Cache.set(k, { texto, peso, expira: Date.now() + (texto === null ? 30_000 : 900_000) });
+  }
+  return texto;
 }
 
 export async function cfAssetGet(relPath: string): Promise<string | null> {
