@@ -1,0 +1,23 @@
+.bibru {margin: 2rem 0; line-height: 1.55; scroll-margin-top: 6rem; overflow-wrap:anywhere}
+.bibru header {background:var(--verde-900);color:var(--ocre-claro);padding:clamp(1rem,4vw,2rem);border-radius:1.4rem}
+.bibru header small {font-weight:700;letter-spacing:.04em;color:var(--ocre-claro)}
+.bibru header h2 {font: 700 clamp(1.65rem,5vw,2.5rem)/1.15 var(--font-display);margin:.5rem 0;color:inherit}
+.bibru header div,.bibru footer {display:flex;flex-wrap:wrap;gap:.6rem;margin:.85rem 0}
+.bibru input {flex:1 1 12rem;min-width:0;padding:.85rem;border:none;background:var(--ocre-claro);color:var(--verde-900);font:inherit;border-radius:.7rem}
+.bibru button {font:inherit;color:inherit;background:transparent;cursor:pointer;border:1px solid currentColor;border-radius:2rem;padding:.4rem .8rem;min-height:44px;margin:0 .35rem .4rem 0}
+.bibru button:hover,.bibru .bibru-som button {background:var(--ocre-claro);color:var(--verde-900)}
+.bibru :focus-visible {outline:3px double currentColor;outline-offset:3px}
+.bibru input:focus-visible {outline-color:var(--ocre-claro)}
+.bibru [role=status]:not(:empty){padding:1rem}
+.bibru summary {cursor:pointer;padding:.85rem .2rem;font-weight:650}
+.bibru summary:hover {text-decoration:underline}
+.bibru-grupo,.bibru-item {border-bottom:1px solid var(--verde-200);scroll-margin-top:6rem}
+.bibru-grupo>summary {font-size:1.14rem}
+.bibru-grupo>summary span {float:right;font-variant-numeric:tabular-nums}
+.bibru-item {padding:0 clamp(.5rem,2vw,1.25rem)}
+.bibru-item p {margin:.65rem 0;max-width:65ch}
+.bibru-som {padding:1rem;background:var(--verde-900);color:var(--ocre-claro);border-radius:1rem}
+.bibru-som b {font:600 1.55rem/1.4 var(--font-display-cirilico)}
+.bibru .bibru-som button {margin:.65rem 0 0}
+.bibru footer {justify-content:space-between}
+.bibru a {color:inherit;text-decoration:underline;text-underline-offset:.18em}

@@ -153,6 +153,7 @@ export function LivroPagina() {
             <Link className="btn btn-ok" to={`/curso/${m.id}`}>{t.estudar(m.nome)}</Link>
           </div>
           {m.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="/curso/ru#trilha-russo">Praticar com o livro na trilha de 12 etapas →</a></p>}
+          {m.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="/gramatica/ru#biblioteca-russo">Biblioteca gratuita de dúvidas de russo →</a></p>}
           <LivroPdf id={m.id} />
         </div>
       </header>
@@ -292,6 +293,7 @@ export function LivroCapitulo() {
             <p className="lvr-info">{t.capInfo(m.nome, cap.n, cap.nivel, minutosDeLeitura(cap), autoresTexto())}</p>
           </header>
           {m.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="/curso/ru#trilha-russo">Continuar na trilha de russo →</a></p>}
+          {m.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="/gramatica/ru#biblioteca-russo">Biblioteca gratuita de dúvidas de russo →</a></p>}
           <Blocos c={cap} />
           <footer className="lvr-fim">
             <h2 className="lvr-h2">{t.continue}</h2>
