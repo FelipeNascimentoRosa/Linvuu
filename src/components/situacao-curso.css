@@ -1,15 +1,15 @@
 .lv-cena{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(18px,4vw,56px);align-items:center;margin:2rem auto;max-width:1120px;scroll-margin-top:96px;line-height:1.48;overflow-wrap:anywhere}
 .br-home .lv-cena{width:calc(100% - 40px);margin-block:clamp(28px,6vw,72px)}
 .lv-cena>div{min-width:0}
-.lv-cena .lv-cena-intro h2{font:650 clamp(1.85rem,3.4vw,2.9rem)/1.06 var(--font-display);margin:1rem 0;letter-spacing:-.03em;text-wrap:balance}
+.lv-cena .lv-cena-intro h2{font:650 clamp(1.85rem,3.4vw,2.9rem)/1.06 var(--font-display);margin:1.5rem 0 .5rem;letter-spacing:-.03em;text-wrap:balance}
 .lv-cena p{font-size:1rem;line-height:1.5;margin:.7rem 0 0;color:inherit}
 .lv-cena select,.lv-cena button{font:inherit;cursor:pointer;min-height:44px;border:1px solid currentColor;color:inherit;background:transparent;padding:.55rem .85rem;border-radius:2rem}
 .lv-cena select{margin-left:.7rem;font-weight:600;max-width:100%;background:var(--papel-claro);color:var(--grafite)}
-.lv-cena-escolhas,.lv-cena-acoes{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.1rem 0}
+.lv-cena-escolhas,.lv-cena-acoes{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0 1rem}
 .lv-cena-escolhas button[aria-pressed=true],.lv-cena-pratica{background:var(--verde-900);color:#fffaf1}
 .lv-cena-pratica{border-radius:1.5rem;padding:clamp(1rem,3vw,2rem);box-shadow:var(--site-sombra-cena)}
 .lv-cena-pratica small{font-size:.9rem;font-weight:700;color:var(--ocre-claro)}
-.lv-cena .lv-cena-pratica h3{color:inherit;font:600 clamp(1.3rem,2vw,1.7rem)/1.23 var(--font-display);margin:.7rem 0 1rem}
+.lv-cena .lv-cena-pratica h3{color:inherit;font:600 clamp(1.3rem,2vw,1.7rem)/1.23 var(--font-display);margin:1.35rem 0 .6rem}
 .lv-cena-pratica button{display:flex;align-items:center;gap:.75rem;border-radius:.85rem;border-color:#ffffff70;text-align:left;margin:.5rem 0;width:100%;font-size:1.05rem}
 .lv-cena-pratica button span{font-weight:700;color:var(--ocre-claro)}
 .lv-cena-pratica button:hover:not(:disabled),.lv-cena-pratica button[aria-pressed=true]{border-color:var(--ocre-claro);background:#ffffff1c}
