@@ -31,6 +31,8 @@ export const CTAS = [
   'assinatura_continuar',
   'assinatura_gerenciar',
   'sessao_ver_planos',
+  'amostra_retomar',
+  'amostra_comparar',
   'revisao_web',
   'frases_web',
   'guia_frases',

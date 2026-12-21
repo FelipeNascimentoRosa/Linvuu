@@ -334,7 +334,12 @@ export function criarApp(): Express {
       const servido = ehPreview(req)
         ? html.replace(/<meta name="robots"[^>]*>/g, '').replace('</head>', `<meta name="robots" content="${ROBOTS_PREVIEW}" />\n</head>`)
         : html;
-      res.status(m.status).type('html').send(servido);
+      // Só a configuração pública de captura do navegador. Nunca usar chaves de administração.
+      const projeto = process.env.VITE_POSTHOG_TOKEN?.trim() ?? '';
+      const destino = process.env.VITE_POSTHOG_HOST?.trim().replace(/\/$/, '') ?? '';
+      const captura = /^phc_[A-Za-z0-9_-]{10,128}$/.test(projeto) && ['https://us.i.posthog.com','https://eu.i.posthog.com'].includes(destino);
+      const pagina = captura && !ehPreview(req) ? servido.replace('</head>', '<meta name="linvuu-analytics" content="'+projeto+'" data-host="'+destino+'"></head>') : servido;
+      res.status(m.status).type('html').send(pagina);
     });
   }
 

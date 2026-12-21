@@ -18,6 +18,7 @@ export function criarAnalytics(config:Config,store:Store,pedir:typeof fetch=fetc
   let id:string;try{id=store.getItem(ANALYTICS_ID)??'';if(!/^[a-f0-9-]{36}$/.test(id)){id=crypto.randomUUID();store.setItem(ANALYTICS_ID,id);}}catch{return false;}
   // Nunca aceitar URLs, texto livre, UIDs Firebase, respostas ou mensagens de erro.
   const properties:Record<string,unknown>={platform:config.platform,environment:config.environment,interface_language:typeof document==='undefined'?config.locale:document.documentElement.lang||config.locale,version:config.version,$process_person_profile:false,$geoip_disable:true};
+  if((event==='view_pricing'||event==='select_plan') && (props.plan_highlight==='mensal'||props.plan_highlight==='anual'))properties.plan_highlight=props.plan_highlight;
   if(typeof props.page==='string'&&['materials','books','book','book_sample','home','courses','course','lesson','grammar','diagnostic','account','login','signup','plans','privacy','terms'].includes(props.page))properties.page=props.page;
   if(typeof props.study_language==='string'&&['en','es','fr','it','de','ru','br'].includes(props.study_language))properties.study_language=props.study_language;
   if(Number.isInteger(props.lesson)&&Number(props.lesson)>0&&Number(props.lesson)<=10000)properties.lesson=props.lesson;
@@ -41,7 +42,8 @@ export function criarAnalytics(config:Config,store:Store,pedir:typeof fetch=fetc
 const env=(import.meta.env??{}) as Record<string,string|undefined>;
 const apk=env.VITE_ALVO==='apk';
 const storage:Store={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v),removeItem:k=>localStorage.removeItem(k)};
-export const analytics=criarAnalytics({token:env.VITE_POSTHOG_TOKEN??'',host:env.VITE_POSTHOG_HOST??'',platform:apk?'android':'web',environment:apk||env.VITE_ANALYTICS_ENV==='test'?'test':'production',locale:typeof document==='undefined'?'pt-BR':document.documentElement.lang||'pt-BR',version:env.VITE_APK_BUILD_ID??'web'},storage);
+const publica = !apk && typeof document!=='undefined' ? document.querySelector<HTMLMetaElement>('meta[name="linvuu-analytics"]') : null;
+export const analytics=criarAnalytics({token:publica?.content || env.VITE_POSTHOG_TOKEN || '',host:publica?.dataset.host || env.VITE_POSTHOG_HOST || '',platform:apk?'android':'web',environment:apk||env.VITE_ANALYTICS_ENV==='test'?'test':'production',locale:typeof document==='undefined'?'pt-BR':document.documentElement.lang||'pt-BR',version:env.VITE_APK_BUILD_ID??'web'},storage);
 export function rotaAnalytics(path:string){
  const pages:Record<string,string>={'/materiais-gratuitos':'materials','/livros':'books','/':'home','/cursos':'courses','/gramatica':'grammar','/conta':'account','/assinatura':'plans','/entrar':'login','/cadastro':'signup','/privacidade':'privacy','/termos':'terms'};
  const book=path.match(/^\/livros\/(en|es|fr|it|de|ru|br)(?:\/capitulo\/([12]))?\/?$/);

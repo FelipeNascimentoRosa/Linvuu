@@ -16,7 +16,8 @@ import { useAuth } from '../lib/AuthContext';
 import { analytics } from '../lib/analytics';
 import { APK } from '../plataforma';
 import { concluirDia } from './AreaAluno';
-import { Newsletter } from './Newsletter';
+import { ContinuidadeGratis } from './ContinuidadeGratis';
+import { SESSOES_GRATIS } from '../config/planos';
 import { GravadorVoz } from './GravadorVoz';
 /** Onde o bloco está: idioma, aula, sessão ("S3") e posição do bloco (a partir de 1). */
 type PontoDoBloco = { idioma: string; aula: number; sessao: string; bloco: number };
@@ -411,7 +412,7 @@ export function Conteudo({ b, idioma, explicacao, ponto }: { b: Bloco; idioma: s
   }
 }
 
-export function Sessao({ sessao, idioma, aula, dia, proximo, nomeIdioma, explicacao, compacta = false }: { compacta?: boolean; sessao: SessaoAula; idioma: string; aula: number; dia?: number; proximo?: string; nomeIdioma?: string; explicacao?: string }) {
+export function Sessao({ mostrarOferta = false, sessao, idioma, aula, dia, proximo, nomeIdioma, explicacao, compacta = false }: { mostrarOferta?: boolean; compacta?: boolean; sessao: SessaoAula; idioma: string; aula: number; dia?: number; proximo?: string; nomeIdioma?: string; explicacao?: string }) {
   const T = textos(idioma);
   const { usuario } = useAuth();
   const [msgFim, setMsgFim] = useState<string | null>(null);
@@ -429,6 +430,7 @@ export function Sessao({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
   const exerciciosSessao = sessao.blocos.reduce((n, x) => n + (x.tipo === 'exercicios' ? x.itens.length : 0), 0);
   const chave = chaveSessao(idioma, aula, sessao.sessao);
   const total = sessao.blocos.length;
+  const fimGratis = !APK && !compacta && dia === SESSOES_GRATIS && mostrarOferta;
   const [idx, setIdx] = useState(() => Math.min(lerSessao(chave)?.bloco ?? 0, total - 1));
   const [completa, setCompleta] = useState(() => lerSessao(chave)?.completa ?? false);
   const [voz, setVoz] = useState<boolean | null>(null);
@@ -500,7 +502,7 @@ export function Sessao({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
           ? <button type="button" className="btn btn-primary" onClick={() => setIdx(idx + 1)}>{T.continuar}</button>
           : <button type="button" className="btn btn-primary" onClick={concluir}>{completa ? T.concluida : T.concluir}</button>}
       </div>
-      {idx === total - 1 && (completa || proximo) && (
+      {idx === total - 1 && !fimGratis && (completa || proximo) && (
         <p className="concluida" role="status">{completa && (msgFim ?? T.concluidaNav)} {proximo && <Link to={proximo} className="btn btn-primary concluida-prox">{T.proxSessao}</Link>}</p>
       )}
       {idx === total - 1 && completa && (
@@ -519,28 +521,10 @@ export function Sessao({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
           )}
         </section>
       )}
-      {!APK && idx === total - 1 && (dia === 4 || dia === 8) && (
-        <aside className="sessao-captura" aria-labelledby="sessao-captura-t">
-          <h3 id="sessao-captura-t">
-            {LOCALE.codigo === 'pt-BR'
-              ? (dia === 4 ? 'Gostou da aula 1? Receba o resumo e o plano de estudo por e-mail.' : 'Você concluiu as 2 aulas grátis.')
-              : (dia === 4 ? 'Finished lesson 1? Get the lesson summary and study plan by e-mail.' : 'You completed the 2 free lessons.')}
-          </h3>
-          <p className="sessao-captura-sub">
-            {LOCALE.codigo === 'pt-BR'
-              ? (dia === 4 ? 'Enviamos as regras principais da aula e um lembrete para você continuar no seu ritmo.' : 'Receba o resumo das aulas grátis por e-mail ou veja os planos para liberar todo o curso.')
-              : (dia === 4 ? 'Get the key grammar takeaways and a simple study plan to keep going at your pace.' : 'Get the free lessons summary by e-mail or compare plans to unlock the full course.')}
-          </p>
-          <Newsletter origem={dia === 4 ? 'fim-aula-1' : 'fim-aula-2'} />
-          {dia === 8 && (
-            <p className="sessao-captura-cta">
-              <Link to="/assinatura" className="btn btn-ghost" data-cta="sessao_ver_planos">
-                {LOCALE.codigo === 'pt-BR' ? 'Ver planos e preços' : 'See plans and pricing'}
-              </Link>
-            </p>
-          )}
-        </aside>
-      )}
+      {fimGratis && completa && idx === total - 1 && <>
+        <p className="concluida" role="status">{msgFim ?? T.concluidaNav}</p>
+        <ContinuidadeGratis idioma={idioma} />
+      </>}
     </div>
     </Memoria>
   );
