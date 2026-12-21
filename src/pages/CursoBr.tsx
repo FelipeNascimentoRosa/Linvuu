@@ -1,3 +1,5 @@
+import { SituacaoCurso } from '../components/SituacaoCurso';
+import { chamadaCurso } from '../lib/situacoes';
 import { useDestinoSessao } from '../lib/useDestinoSessao';
 import { Link } from 'react-router-dom';
 import { gruposDoCurso, statusDoCurso, coberturaDoCurso } from '../lib/content';
@@ -34,7 +36,7 @@ export default function CursoBr() {
         <div>
           <h1 className="pagina-h1">Brazilian Portuguese course for English speakers</h1>
           <p className="curso-nativo" lang="pt-BR">{c.h1b}</p>
-          <p className="lead">{c.lead(grupos.length || 62)}</p>
+          <p className="lead">{import.meta.env.VITE_ALVO !== 'apk' ? chamadaCurso('br',true) : c.lead(grupos.length || 62)}</p>
           <div className="curso-fatos">
             <span>{c.sessoes(stats?.total ?? 248)}</span><span>{c.doZero}</span><span>{c.gratis(SESSOES_GRATIS)}</span>
             <Link to="/gramatica/br" className="link-gramatica">{t.cursoPagina.gramatica(c.h1)}</Link>
@@ -42,6 +44,7 @@ export default function CursoBr() {
           {ret && <CursoRetomar ret={ret} feitos={feitos} />}
         </div>
       </header>
+      {import.meta.env.VITE_ALVO !== 'apk' && !feitos.size && <SituacaoCurso id="br" nome="Brazilian Portuguese" />}
       {import.meta.env.VITE_ALVO !== 'apk' && <DiagnosticoNivel idiomaInicial="br" />}
       <section aria-labelledby="course-introduction"><h2 id="course-introduction">{APRESENTACOES_CURSO_EN.br.titulo}</h2>{APRESENTACOES_CURSO_EN.br.paragrafos.map((p) => <p key={p}>{p}</p>)}</section>
       {import.meta.env.VITE_ALVO !== 'apk' && <section aria-labelledby="br-livro" className="curso-materiais">

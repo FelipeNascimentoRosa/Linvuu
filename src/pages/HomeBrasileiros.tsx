@@ -1,3 +1,4 @@
+import { SituacaoCurso } from '../components/SituacaoCurso';
 import { perguntasDaHome } from '../lib/perguntasHome';
 import { HomeCourseLink } from '../components/HomeCourseLink';
 import { CursoCard } from '../components/CursoCard';
@@ -127,13 +128,14 @@ export default function HomeBrasileiros() {
           </div>
         </div>
         <div className="br-hero-acoes">
+          {import.meta.env.VITE_ALVO !== 'apk' && <a className="br-hero-link" href="#sua-vez">{ehCom?'Try a real situation':'Testar uma situação real'}</a>}
           <a className="br-hero-link" href="#idiomas">{h("Ver todos os cursos")}</a>
           {import.meta.env.VITE_ALVO !== 'apk' && <a className="br-hero-link" href="#diagnostico">{ehCom ? 'Check my level (90s)' : 'Descobrir meu nível (90s)'}</a>}
         </div>
       </div>
     </section>
 
-    {/* O catálogo vem logo depois do topo: quem quer começar escolhe o idioma sem rolar por três seções antes. */}
+    {import.meta.env.VITE_ALVO !== 'apk' && <SituacaoCurso key={idioma.id} id={idioma.id} nome={nome} idiomas={principais.map(i=>({id:i.id,nome:h(i.nome)}))} escolher={escolher} />}
     <div className="br-band br-band-paper">
       <section className="br-section br-motion-item" id="idiomas" aria-labelledby="titulo-livros">
         <span id="cursos" />
