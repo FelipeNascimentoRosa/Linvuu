@@ -87,3 +87,8 @@ export const SOBRE: Record<'pt-BR' | 'en', TextoSobre> = {
     ctaOu: 'or write to',
   },
 };
+
+export function papelDocente(id: string, codigo:'pt-BR'|'en'){
+  if (id==='luiza') return codigo==='en' ? 'English teacher and co-author' : 'Professora de inglês e coautora';
+  return codigo==='en' ? 'Russian teacher and co-author' : 'Professor de russo e coautor';
+}

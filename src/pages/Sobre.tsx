@@ -1,3 +1,4 @@
+import { papelDocente } from '../lib/sobre';
 import { Link } from 'react-router-dom';
 import '../livros.css';
 import { emailOficial } from '../config/site';
@@ -25,7 +26,7 @@ export default function Sobre() {
           {AUTORES.map((a) => (
             <li key={a.id} id={a.id} className="lvr-cena" style={{ margin: 0 }}>
               <h3 className="lvr-h3" style={{ margin: '0 0 6px' }}>{a.nome}</h3>
-              <p className="lvr-p" style={{ margin: 0, fontSize: 16 }}>{s.autorPapel}</p>
+              <p className="lvr-p" style={{ margin: 0, fontSize: 16 }}>{papelDocente(a.id, LOCALE.codigo)}. {s.autorPapel}</p>
               <p className="lvr-p" style={{ margin: '8px 0 0', fontSize: 15 }}><a href={a.links[0]} rel="me noopener" target="_blank">LinkedIn</a> · <a href={a.links[1]} rel="me noopener" target="_blank">Facebook</a></p>
             </li>
           ))}

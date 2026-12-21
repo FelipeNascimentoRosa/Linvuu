@@ -1,9 +1,10 @@
+import { papelDocente } from './sobre.ts';
 import { snippetsBusca } from '../config/snippetsBusca.ts';
 import { perguntasDaHome } from './perguntasHome.ts';
 import { perguntasDaAssinatura } from './perguntasAssinatura.ts';
 import { gerarPerguntasCurso } from './perguntasCurso.ts';
-import type { Article, FAQPage, Graph, ItemList, Offer, Product, PropertyValue, Thing, WithContext, Person, MerchantReturnPolicy } from 'schema-dts';
-import { AUTHOR_ID, ORGANIZATION_ID, grafoInstitucional } from './seo/schema-graph.ts';
+import type { Article, FAQPage, Graph, ItemList, Offer, Product, PropertyValue, Thing, WithContext, MerchantReturnPolicy } from 'schema-dts';
+import { AUTHOR_ID, COAUTHOR_ID, ORGANIZATION_ID, grafoInstitucional } from './seo/schema-graph.ts';
 // Título, descrição e endereço de cada rota, para o servidor entregar o HTML já com as metatags certas
 // (o WhatsApp, o Facebook e outros robôs não executam JavaScript; sem isto, todo link mostraria o texto da página inicial).
 // Vale para os dois idiomas do site: português (.com.br) e inglês (.com).
@@ -270,11 +271,11 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
   const ORG_ID = orgId(SITE);
   const tx = TX[loc.codigo];
   const ex = loc.explicacao;
-  if (p === '/') return { status: 200, caminho: '/', semMarca: true, ...HOME[loc.codigo], jsonld: [organizacao(SITE, loc.codigo), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Linvuu', url: SITE, inLanguage: loc.codigo }, faqSchema(perguntasDaHome(loc.codigo))] };
+  if (p === '/') return { status: 200, caminho: '/', semMarca: true, ...HOME[loc.codigo], jsonld: [organizacao(SITE, loc.codigo), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE+'/#website', publisher: { '@id': ORG_ID }, name: 'Linvuu', url: SITE, inLanguage: loc.codigo }, faqSchema(perguntasDaHome(loc.codigo))] };
   // Livros: só em português (nos outros idiomas a página existe, mas não entra na busca).
   // /sobre existe nos dois idiomas desde 09/11/2026 — texto em src/lib/sobre.ts, indexável em pt-BR e em inglês.
   const livroBase = { em: ['pt-BR'] as Locale['codigo'][], semIndice: loc.codigo !== 'pt-BR' ? true : undefined };
-  if (p === '/sobre') { const s = SOBRE[loc.codigo]; return { status: 200, caminho: p, titulo: s.seoTitulo ?? s.titulo, descricao: s.seoDescricao ?? s.descricao, em: ['pt-BR', 'en'], jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: s.titulo, url: `${SITE}/sobre`, inLanguage: loc.codigo, mainEntity: { '@id': ORG_ID } }, organizacao(SITE, loc.codigo), ...AUTORES.map((a) => pessoa(a, SITE, loc.codigo))] }; }
+  if (p === '/sobre') { const s = SOBRE[loc.codigo]; return { status: 200, caminho: p, titulo: s.seoTitulo ?? s.titulo, descricao: s.seoDescricao ?? s.descricao, em: ['pt-BR', 'en'], jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: s.titulo, url: `${SITE}/sobre`, inLanguage: loc.codigo, mainEntity: { '@id': ORG_ID } }, organizacao(SITE, loc.codigo)] }; }
   // /por-que-linvuu existe nos dois idiomas desde 09/11/2026, como o /sobre — texto em src/lib/porQue.ts.
   if (p === '/por-que-linvuu') { const x = POR_QUE[loc.codigo]; return { status: 200, caminho: p, titulo: x.seoTitulo ?? x.titulo, descricao: x.seoDescricao ?? x.descricao, em: ['pt-BR', 'en'], jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: x.titulo, url: `${SITE}/por-que-linvuu`, inLanguage: loc.codigo, about: { '@id': ORG_ID } }, artigo({ url: `${SITE}/por-que-linvuu`, titulo: x.titulo, descricao: x.seoDescricao ?? x.descricao, codigo: loc.codigo, modificado: dataPagina(loc, p) }), organizacao(SITE, loc.codigo)] }; }
   // /contato existe nos dois idiomas desde 09/11/2026: texto em src/lib/institucional.ts (CONTATO).
@@ -321,7 +322,7 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
       const url = `${SITE}${p}`;
       const codigo = g.emIngles ? 'en' : 'pt-BR';
       return { status: 200, caminho: p, titulo: g.titulo, h1: g.h1, descricao: g.descricao, em: [codigo], jsonld: [
-        { ...artigo({ url, titulo: g.h1, descricao: g.descricao, codigo, modificado: dataPagina(loc, p) }), about: { '@type': 'Thing', name: T.hub(inicialMaiuscula(g.nomeIdioma)) }, isAccessibleForFree: true, educationalLevel: g.nivel, isPartOf: { '@type': 'Book', name: T.livro(g.nomeIdioma), url: `${SITE}/livros/${g.idioma}` } },
+        { ...artigo({ url, titulo: g.h1, descricao: g.descricao, codigo, modificado: dataPagina(loc, p) }), about: { '@type': 'Thing', name: T.hub(inicialMaiuscula(g.nomeIdioma)) }, isAccessibleForFree: true, educationalLevel: g.nivel, isPartOf: { '@type': 'Book', '@id': SITE+'/livros/'+g.idioma+'#livro', name: T.livro(g.nomeIdioma), url: `${SITE}/livros/${g.idioma}` } },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: tx.inicio, item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: T.hub(inicialMaiuscula(g.nomeIdioma)), item: `${SITE}/gramatica/${g.idioma}` }, { '@type': 'ListItem', position: 3, name: g.h1, item: url }] },
       ] };
     }
@@ -338,9 +339,9 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
     const url = `${SITE}/livros/${l.id}`;
     const caps = Object.values(d?.livros[l.id]?.caps ?? {}).sort((a, b) => a.n - b.n);
     return { status: 200, caminho: p, titulo: tituloLivro(l), descricao: l.descricao, ...livroDominio, jsonld: [
-      { '@context': 'https://schema.org', '@type': 'Book', '@id': `${url}#livro`, name: tituloLivro(l), url, inLanguage: loc.codigo, bookFormat: 'https://schema.org/EBook', about: l.nome, image: `${SITE}/livros/${l.id}-a1-a2-v1-900.webp`, educationalLevel: 'A1–A2 (CEFR)', author: AUTORES.map((a) => ({ '@type': 'Person', '@id': a.id === 'felipe' ? AUTHOR_ID : `${SITE}/sobre#${a.id}`, name: a.nome, url: `${SITE}/sobre#${a.id}` })), publisher: { '@id': ORG_ID }, description: l.descricao, hasPart: caps.map((c) => ({ '@type': 'Chapter', name: `${ls.cap} ${c.n}: ${c.titulo}`, position: c.n, url: `${url}/capitulo/${c.n}`, isAccessibleForFree: true })) },
+      { '@context': 'https://schema.org', '@type': 'Book', '@id': `${url}#livro`, name: tituloLivro(l), url, inLanguage: loc.codigo, isAccessibleForFree: false, bookFormat: 'https://schema.org/EBook', about: l.nome, image: `${SITE}/livros/${l.id}-a1-a2-v1-900.webp`, educationalLevel: 'A1–A2 (CEFR)', author: AUTORES.map((a) => ({ '@type': 'Person', '@id': a.id === 'felipe' ? AUTHOR_ID : COAUTHOR_ID, name: a.nome, url: `${SITE}/sobre#${a.id}` })), publisher: { '@id': ORG_ID }, description: l.descricao, hasPart: caps.map((c) => ({ '@type': 'Chapter', name: `${ls.cap} ${c.n}: ${c.titulo}`, position: c.n, url: `${url}/capitulo/${c.n}`, isAccessibleForFree: true })) },
       // Product: o livro completo vem com o plano pago (os capítulos 1 e 2 são grátis, já no Book/Chapter). Ofertas = as do plano, na moeda do domínio.
-      { '@context': 'https://schema.org', '@type': 'Product', '@id': `${url}#produto`, name: tituloLivro(l), description: l.descricao, url, image: `${SITE}/livros/${l.id}-a1-a2-v1-900.webp`, brand: { '@type': 'Brand', name: 'Linvuu' }, category: loc.codigo === 'en' ? 'Language learning book' : 'Livro de idiomas', additionalProperty: acessoDigital(loc.codigo === 'en'), offers: ofertasAssinatura(loc.codigo === 'en', SITE) } satisfies WithContext<Product>,
+      { '@context': 'https://schema.org', '@type': 'Product', '@id': `${url}#produto`, name: (loc.codigo === 'en' ? 'Linvuu subscription with ' : 'Assinatura Linvuu com ') + tituloLivro(l), description: l.descricao, url, image: `${SITE}/livros/${l.id}-a1-a2-v1-900.webp`, brand: { '@type': 'Brand', name: 'Linvuu' }, category: loc.codigo === 'en' ? 'Language learning book' : 'Livro de idiomas', additionalProperty: acessoDigital(loc.codigo === 'en'), offers: ofertasAssinatura(loc.codigo === 'en', SITE) } satisfies WithContext<Product>,
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: ls.livros, item: `${SITE}/livros` }, { '@type': 'ListItem', position: 2, name: l.nome, item: url }] },
     ] };
   }
@@ -354,7 +355,7 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
     // (auditoria de 11/11/2026 §5). O nível CEFR do capítulo entra no título: é o que a pessoa procura.
     const tituloCapitulo = `${l.curto ?? l.nome}, ${ls.capAbrev} ${c.n}: ${c.titulo.split(':')[0]}${c.nivel ? ` (${c.nivel.toUpperCase()})` : ''}`;
     return { status: 200, caminho: p, titulo: tituloCapitulo.length < 35 ? `${tituloCapitulo} · Linvuu` : tituloCapitulo, semMarca: true, descricao: descricaoCapitulo(l, c, loc.codigo === 'en'), ...livroDominio, jsonld: [
-      { '@context': 'https://schema.org', '@type': 'Chapter', name: `${ls.cap} ${c.n}: ${c.titulo}`, position: c.n, url, inLanguage: loc.codigo, isAccessibleForFree: true, educationalLevel: c.nivel || undefined, timeRequired: `PT${minutosDeLeitura(c)}M`, dateModified: dataDe(`/livros/${l.id}/capitulo/${c.n}`), isPartOf: { '@type': 'Book', name: tituloLivro(l), url: `${SITE}/livros/${l.id}` }, author: AUTORES.map((a) => ({ '@type': 'Person', '@id': a.id === 'felipe' ? AUTHOR_ID : `${SITE}/sobre#${a.id}`, name: a.nome, url: `${SITE}/sobre#${a.id}` })), publisher: { '@id': ORG_ID } },
+      { '@context': 'https://schema.org', '@type': 'Chapter', name: `${ls.cap} ${c.n}: ${c.titulo}`, position: c.n, url, inLanguage: loc.codigo, isAccessibleForFree: true, educationalLevel: c.nivel || undefined, timeRequired: `PT${minutosDeLeitura(c)}M`, dateModified: dataDe(`/livros/${l.id}/capitulo/${c.n}`), isPartOf: { '@type': 'Book', '@id': SITE+'/livros/'+l.id+'#livro', name: tituloLivro(l), url: `${SITE}/livros/${l.id}` }, author: AUTORES.map((a) => ({ '@type': 'Person', '@id': a.id === 'felipe' ? AUTHOR_ID : COAUTHOR_ID, name: a.nome, url: `${SITE}/sobre#${a.id}` })), publisher: { '@id': ORG_ID } },
       artigo({ url, titulo: `${ls.cap} ${c.n}: ${c.titulo}`, descricao: descricaoCapitulo(l, c, loc.codigo === 'en'), codigo: loc.codigo, modificado: dataPagina(loc, p) }),
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: ls.livros, item: `${SITE}/livros` }, { '@type': 'ListItem', position: 2, name: l.nome, item: `${SITE}/livros/${l.id}` }, { '@type': 'ListItem', position: 3, name: `${ls.cap} ${c.n}`, item: url }] },
     ] };
@@ -379,7 +380,23 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
   if (fixas[p]) {
     const jsonld: (WithContext<Thing> | Graph)[] = [];
     if (p === '/cursos') jsonld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: loc.codigo === 'en' ? 'Home' : 'Início', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: loc.codigo === 'en' ? 'Courses' : 'Cursos', item: `${SITE}/cursos` }] });
-    if (p === '/cursos' && d) jsonld.push({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: d.cursos.filter((c) => c.status !== 'em-breve' && c.id !== loc.cursoOculto && explicacaoCompleta(d, c.id, loc.explicacao)).map((c, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Course', author: autoresSchema, name: c.nome, description: c.descricao, url: `${urlAbsolutaEm(loc.codigo, `/curso/${c.id}`)}`, provider: { '@id': ORG_ID, '@type': 'EducationalOrganization', name: 'Linvuu' } } })) });
+    if (p === '/cursos' && d) {
+      const lista = d.cursos.filter(c => c.status !== 'em-breve' && c.id !== loc.cursoOculto && explicacaoCompleta(d, c.id, loc.explicacao))
+        .sort((a,b)=>loc.ordem.indexOf(a.id)-loc.ordem.indexOf(b.id));
+      jsonld.push({
+        '@context':'https://schema.org', '@type':'ItemList', '@id':SITE+'/cursos#catalogo',
+        name:tx.cursos, numberOfItems:lista.length,
+        itemListElement:lista.map((curso,i)=>{
+          const c = {...curso,...curso.i18n?.[loc.codigo]};
+          const url = urlAbsolutaEm(loc.codigo, '/curso/'+c.id);
+          return { '@type':'ListItem' as const, position:i+1, url, item:{
+            '@type':'Course' as const, '@id':url+'#curso', name:tx.cursoJ(c.nome), description:c.descricao,
+            url, inLanguage:loc.codigo, author:autoresSchema,
+            provider:{'@id':ORG_ID,'@type':'EducationalOrganization' as const,name:'Linvuu'}
+          }};
+        })
+      });
+    }
     if (p === '/assinatura') {
       const en = loc.codigo === 'en';
       jsonld.push(
@@ -420,14 +437,14 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
       semIndice: !oferecidoEm(loc) || undefined,
       em: LOCALES.filter(oferecidoEm).map((l) => l.codigo),
       jsonld: [
-        // Dados de curso do Google (Course info): provedor, oferta (2 aulas grátis, depois assinatura) e instância online no ritmo do aluno.
+        // O curso integra a assinatura mensal do catálogo. A primeira sessão é uma amostra gratuita.
         {
-          '@context': 'https://schema.org', '@type': 'Course', author: autoresSchema, name: tx.cursoJ(c.nome), description: c.descricao, inLanguage: loc.codigo, url,
+          '@context': 'https://schema.org', '@type': 'Course', '@id': url+'#curso', hasPart: { '@id': url+'/dia/1#sessao' }, author: autoresSchema, name: tx.cursoJ(c.nome), description: c.descricao, inLanguage: loc.codigo, url,
           teaches: c.id === 'br' ? 'Brazilian Portuguese' : c.nome, educationalLevel: 'A1–B1 (CEFR)', isAccessibleForFree: false,
-          ...(aulas ? { coursePrerequisites: 'None', timeRequired: `PT${aulas * 2}H` } : {}),
+          ...(aulas ? { coursePrerequisites: loc.codigo === 'en' ? 'None' : 'Nenhum', timeRequired: `PT${aulas * 2}H` } : {}),
           provider: { '@type': 'EducationalOrganization', '@id': ORG_ID, name: 'Linvuu', url: SITE, logo: `${SITE}/brand/linvuu-logo.png` },
-          offers: [{ '@type': 'Offer', category: 'Subscription', price: (loc.codigo === 'en' ? CENTAVOS_USD.mensal : CENTAVOS.mensal) / 100, priceCurrency: PRECOS[loc.codigo].moeda, availability: 'https://schema.org/InStock', url: `${urlAbsolutaEm(loc.codigo, '/assinatura')}` }],
-          hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT30M', courseSchedule: { '@type': 'Schedule', repeatFrequency: 'Daily', repeatCount: aulas * 4 } }],
+          offers: [ofertaMensal(loc.codigo === 'en', SITE)],
+          hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT30M', courseSchedule: { '@type': 'Schedule', repeatFrequency: 'P1D', repeatCount: aulas * 4 } }],
         },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: tx.inicio, item: `${urlAbsolutaEm(loc.codigo, '/')}` }, { '@type': 'ListItem', position: 2, name: tx.cursos, item: `${urlAbsolutaEm(loc.codigo, '/cursos')}` }, { '@type': 'ListItem', position: 3, name: c.nome, item: url }] },
         ...(oferecidoEm(loc) && aulas ? [{ '@context': 'https://schema.org' as const, '@type': 'FAQPage' as const, mainEntity: gerarPerguntasCurso(c.id, loc.codigo, (d.indice[c.id]?.grupos ?? []).map((g) => ({ ...g, titulo: tituloAula(c.id, g.aula, g.titulo) }))).map((q) => ({ '@type': 'Question' as const, name: q.pergunta, acceptedAnswer: { '@type': 'Answer' as const, text: q.resposta + (q.link ? ` ${q.link}` : '') } })) }] : []),
@@ -483,9 +500,9 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
       em: primeira ? LOCALES.filter(emPrimeira).map((l) => l.codigo) : undefined,
       // Sessão grátis: dados de recurso educacional, sempre gratuito (as demais são por assinatura e não ganham marcação de gratuidade)
       jsonld: n <= SESSOES_GRATIS ? [{
-        '@context': 'https://schema.org', '@type': 'LearningResource', author: autoresSchema, name: tx.aula(g.aula, t, c.nome), description: descAula, url: `${urlAbsolutaEm(loc.codigo, p)}`,
+        '@context': 'https://schema.org', '@type': 'LearningResource', '@id': SITE+p+'#sessao', author: autoresSchema, name: tx.aula(g.aula, t, c.nome), description: descAula, url: `${urlAbsolutaEm(loc.codigo, p)}`,
         inLanguage: loc.codigo, learningResourceType: 'Lesson', educationalLevel: 'A1 (CEFR)', teaches: c.nome, timeRequired: 'PT30M', isAccessibleForFree: true,
-        isPartOf: { '@type': 'Course', name: tx.cursoJ(c.nome), url: `${urlAbsolutaEm(loc.codigo, `/curso/${c.id}`)}` }, provider: { '@id': ORG_ID },
+        isPartOf: { '@type': 'Course', '@id': SITE+'/curso/'+c.id+'#curso', name: tx.cursoJ(c.nome), url: `${urlAbsolutaEm(loc.codigo, `/curso/${c.id}`)}` }, provider: { '@id': ORG_ID },
       }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: tx.inicio, item: `${urlAbsolutaEm(loc.codigo, '/')}` }, { '@type': 'ListItem', position: 2, name: c.nome, item: `${urlAbsolutaEm(loc.codigo, `/curso/${c.id}`)}` }, { '@type': 'ListItem', position: 3, name: tx.sessao(n, c.nome), item: `${urlAbsolutaEm(loc.codigo, p)}` }] }] : undefined };
   }
@@ -572,7 +589,7 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
       status: 200, caminho: p, titulo: titGram, h1: tx.gramC(c.nome), descricao: descGram, semIndice: !gramEm(loc) || undefined, em: LOCALES.filter(gramEm).map((l) => l.codigo),
       jsonld: [
         // A página de gramática é o recurso de referência do curso: tópicos e tabelas cuja descrição nomeia a língua real das explicações.
-        { '@context': 'https://schema.org', '@type': 'LearningResource', author: autoresSchema, name: titGram, description: descGram, url, inLanguage: loc.codigo, learningResourceType: 'Grammar reference', teaches: c.nome, dateModified: dataDe(loc.codigo === 'en' ? `/en${p}` : p), isPartOf: { '@type': 'Course', name: tx.cursoJ(c.nome), url: cursoUrl }, provider: { '@id': ORG_ID } },
+        { '@context': 'https://schema.org', '@type': 'LearningResource', author: autoresSchema, name: titGram, description: descGram, url, inLanguage: loc.codigo, learningResourceType: 'Grammar reference', teaches: c.nome, dateModified: dataDe(loc.codigo === 'en' ? `/en${p}` : p), isPartOf: { '@type': 'Course', '@id': cursoUrl+'#curso', name: tx.cursoJ(c.nome), url: cursoUrl }, provider: { '@id': ORG_ID } },
         artigo({ url, titulo: titGram, descricao: descGram, codigo: loc.codigo, modificado: dataPagina(loc, p) }),
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: tx.inicio, item: `${urlAbsolutaEm(loc.codigo, '/')}` }, { '@type': 'ListItem', position: 2, name: c.nome, item: cursoUrl }, { '@type': 'ListItem', position: 3, name: titGram, item: url }] },
       ],
@@ -723,7 +740,7 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
     // Texto inteiro na língua da página: é o que o Google lê sem executar JavaScript.
     const s = SOBRE[loc.codigo];
     corpo = cabeca(s.titulo, s.descricao) + `<p>${esc(s.lead)}</p><h2 id="sobre-autores">${esc(s.autoresTitulo)}</h2>`
-      + AUTORES.map((x) => `<h3 id="${x.id}">${esc(x.nome)}</h3><p>${esc(s.autorPapel)} ${x.links.map((u) => `<a href="${esc(u)}" rel="me">${/linkedin/.test(u) ? 'LinkedIn' : 'Facebook'}</a>`).join(' · ')}</p>`).join('')
+      + AUTORES.map((x) => `<h3 id="${x.id}">${esc(x.nome)}</h3><p>${esc(papelDocente(x.id, loc.codigo))}. ${esc(s.autorPapel)} ${x.links.map((u) => `<a href="${esc(u)}" rel="me">${/linkedin/.test(u) ? 'LinkedIn' : 'Facebook'}</a>`).join(' · ')}</p>`).join('')
       + `<p>${esc(s.bio)}</p><h2>${esc(s.origemTitulo)}</h2><p>${esc(s.origem)}</p><h2>${esc(s.metodoTitulo)}</h2>`
       + s.metodo.map((x) => `<p><strong>${esc(x.titulo)}</strong> ${esc(x.texto)}</p>`).join('')
       + `<h2>${esc(s.audioTitulo)}</h2><p>${esc(s.audio)}</p><h2>${esc(s.ctaTitulo)}</h2><p>${a('/livros', s.ctaLivros)}, ${a('/cursos', s.ctaCursos)} ${esc(s.ctaOu)} <a href="mailto:${emailOficial()}">${emailOficial()}</a>.</p>`;
@@ -809,6 +826,17 @@ const politicaReembolso = (en: boolean, site: string): MerchantReturnPolicy => (
 
 /** Ofertas do plano pago no domínio da página: moeda e preços do próprio domínio (BRL no .com.br, USD no .com), lidos de planos.ts.
  *  A mesma lista serve ao Product de /assinatura e ao Product de cada livro (o livro inteiro vem com o plano). */
+function ofertaMensal(en:boolean, site:string):Offer {
+  const price = precoSchema(en ? CENTAVOS_USD.mensal : CENTAVOS.mensal);
+  const priceCurrency = PRECOS[en ? 'en' : 'pt-BR'].moeda;
+  return {
+    '@type':'Offer', '@id':site+'/assinatura#mensal', category:'Subscription',
+    name:en ? 'Monthly' : 'Mensal', price, priceCurrency, url:site+'/assinatura',
+    description:en ? 'Monthly access to all five courses.' : 'Acesso mensal aos seis cursos.',
+    availability:'https://schema.org/InStock', seller:{'@id':ORGANIZATION_ID},
+    priceSpecification:{'@type':'UnitPriceSpecification', price, priceCurrency, billingDuration:'P1M', unitCode:'MON'},
+  };
+}
 const ofertasAssinatura = (en: boolean, site: string): Offer[] => (en
   ? [['Monthly', precoSchema(CENTAVOS_USD.mensal)], ['Annual', precoSchema(CENTAVOS_USD.anual)]]
   : [
@@ -817,7 +845,7 @@ const ofertasAssinatura = (en: boolean, site: string): Offer[] => (en
       ['Anual Pix', precoSchema(CENTAVOS['anual-pix'])],
       ['Linvuu Plus', precoSchema(CENTAVOS.plus)],
     ]
-).map(([name, price]) => ({ '@type': 'Offer' as const, name, price, priceCurrency: PRECOS[en ? 'en' : 'pt-BR'].moeda, availability: 'https://schema.org/InStock', url: `${site}/assinatura`, hasMerchantReturnPolicy: politicaReembolso(en, site) }));
+).map(([name, price], i) => ({ ...(i===0 ? ofertaMensal(en,site) : {}), '@type': 'Offer' as const, name, price, priceCurrency: PRECOS[en ? 'en' : 'pt-BR'].moeda, availability: 'https://schema.org/InStock', url: `${site}/assinatura`, hasMerchantReturnPolicy: politicaReembolso(en, site) }));
 /** Article das páginas editoriais (gramática, capítulo de livro, guia de alfabeto, "por que estudar"). `dateModified` só com data
  *  verificável (content/lastmod.json, gerado do git): sem data no manifesto, o campo some, nunca é inventado. */
 const artigo = (o: { url: string; titulo: string; descricao: string; codigo: string; modificado?: string }): WithContext<Article> => ({
@@ -834,9 +862,8 @@ const listaDeItens = (id: string, nome: string, itens: readonly { nome: string; 
 /** Data da última mudança da página no domínio dela (o manifesto guarda o .com com o prefixo /en do esquema antigo). */
 const dataPagina = (loc: Locale, p: string) => dataDe(loc.codigo === 'en' ? `/en${p}` : p);
 const orgId = (_site: string) => ORGANIZATION_ID;
-const autoresSchema = [{ '@id': AUTHOR_ID }, { '@id': 'https://linvuu.com.br/sobre#luiza' }] as const;
+const autoresSchema = [{ '@id': AUTHOR_ID }, { '@id': COAUTHOR_ID }] as const;
 const organizacao = (_site: string, codigo: Locale['codigo'] = 'pt-BR') => grafoInstitucional(codigo);
-const pessoa = (a: (typeof AUTORES)[number], SITE: string, codigo: Locale['codigo'] = 'pt-BR'): WithContext<Person> => ({ '@context': 'https://schema.org', '@type': 'Person', '@id': a.id === 'felipe' ? AUTHOR_ID : `${SITE}/sobre#${a.id}`, name: a.nome, url: `${SITE}/sobre#${a.id}`, worksFor: { '@id': orgId(SITE) }, sameAs: [...a.links], knowsAbout: codigo === 'en' ? ['Mathematics', 'Linguistics', 'Language teaching', 'Brazilian Portuguese grammar', 'Russian grammar', 'French grammar'] : ['Matemática', 'Linguística', 'Ensino de idiomas', 'Inteligência artificial', 'Teoria dos números', 'Álgebra linear'] });
 const naoEncontrada = (p: string, loc: Locale): MetaRota => ({ status: 404, caminho: p, titulo: TX[loc.codigo].nao, descricao: loc.codigo === 'en' ? SEO_EN.naoD : undefined, semIndice: true });
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
