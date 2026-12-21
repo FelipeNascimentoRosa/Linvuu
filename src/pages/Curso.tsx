@@ -1,3 +1,5 @@
+import { SituacaoCurso } from '../components/SituacaoCurso';
+import { chamadaCurso } from '../lib/situacoes';
 import TrilhaRusso from './TrilhaRusso';
 import { useDestinoSessao } from '../lib/useDestinoSessao';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
@@ -65,7 +67,7 @@ export default function Curso() {
           {/* h1 com a busca (curso de X para quem fala a língua do site); o nome nativo fica como linha de apoio (13/11/2026). */}
           <h1 className="pagina-h1">{LOCALE.codigo === 'pt-BR' ? `Curso de ${curso.nome.toLowerCase()} para quem fala português` : `${curso.nome} course for English speakers`}</h1>
           {curso.nomeNativo !== curso.nome && <p className="curso-nativo" lang={curso.id === 'br' ? 'pt-BR' : curso.id}>{curso.nomeNativo}</p>}
-          <p className="lead">{curso.descricao}</p>
+          <p className="lead">{(website && chamadaCurso(curso.id, LOCALE.codigo === 'en')) || curso.descricao}</p>
           <div className="curso-fatos">
             {t.cursoPagina.fatos.map((f) => <span key={f}>{f}</span>)}
             {stats && <span>{t.cursoPagina.noAr(stats.publicadas, stats.total)}</span>}
@@ -83,6 +85,7 @@ export default function Curso() {
           <figcaption><span>Coleção Linvuu · A1–A2</span><strong>Seu livro para ler, ouvir e voltar quando precisar.</strong><Link to={livro.link?.startsWith('/livros/') ? livro.link : '/livros'}>Ler 2 capítulos grátis</Link></figcaption>
         </figure>}
       </header>
+      {website && !feitos.size && !inicio && <SituacaoCurso key={curso.id} id={curso.id} nome={curso.nome} />}
 
       {website && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <TrilhaRusso />}
       {website && <DiagnosticoNivel idiomaInicial={curso.id} />}

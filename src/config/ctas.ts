@@ -7,6 +7,8 @@ export const CTAS = [
   'home_comecar',
   'home_escolher_idioma',
   'home_curso',
+  'cena_aula',
+  'cena_planos',
   'home_plano',
   'pagina_comecar',
   'header_comecar',

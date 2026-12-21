@@ -1,3 +1,4 @@
+import { chamadaCurso } from '../lib/situacoes';
 import { fotoWebp } from '../lib/fotoWebp';
 import { Link } from 'react-router-dom';
 import { altDaFoto } from "../lib/fotosIdiomas";
@@ -96,7 +97,7 @@ export function CursoCard({ curso, nivel = 3, catalogoRascunho = false, foto = f
         </div>
       </div>
 
-      <p className="curso-card-desc">{cardBr?.descricao ?? curso.descricao}</p>
+      <p className="curso-card-desc">{(!apk && chamadaCurso(curso.id,!ehBr)) || cardBr?.descricao || curso.descricao}</p>
 
       <span className="lv-card-meta">{cardBr?.meta ?? metaPadrao}</span>
 
