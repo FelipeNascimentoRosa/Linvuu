@@ -1,3 +1,5 @@
+import { papelDocente } from '../sobre.ts';
+import { AUTORES } from '../livros.ts';
 import { REDES } from '../../config/social.ts';
 import { EMAIL_CONTATO_BR, NOME_LEGAL_LINVUU, NOME_SITE, SITE_GLOBAL_URL, SITE_URL } from '../../config/site.ts';
 import type { EducationalOrganization, Graph, Person } from 'schema-dts';
@@ -5,6 +7,8 @@ import type { EducationalOrganization, Graph, Person } from 'schema-dts';
 /** Identificadores absolutos persistentes, compartilhados pelos dois domínios. */
 export const ORGANIZATION_ID = 'https://linvuu.com.br/#organization';
 export const AUTHOR_ID = 'https://linvuu.com.br/#author';
+
+export const COAUTHOR_ID = 'https://linvuu.com.br/sobre#luiza';
 
 export function grafoInstitucional(codigo: 'pt-BR' | 'en' = 'pt-BR'): Graph {
   const en = codigo === 'en';
@@ -16,12 +20,13 @@ export function grafoInstitucional(codigo: 'pt-BR' | 'en' = 'pt-BR'): Graph {
     email: en ? 'contato@linvuu.com' : EMAIL_CONTATO_BR,
     sameAs: [outroSite, ...REDES.map((rede) => rede.url).filter(Boolean)],
     address: { '@type': 'PostalAddress', addressLocality: 'São José dos Campos', addressRegion: 'SP', addressCountry: 'BR' },
-    founder: [{ '@id': AUTHOR_ID }, { '@id': `${site}/sobre#luiza` }],
+    founder: [{ '@id': AUTHOR_ID }, { '@id': COAUTHOR_ID }],
   };
-  const author: Person = {
-    '@type': 'Person', '@id': AUTHOR_ID, name: 'Felipe Nascimento Rosa',
-    jobTitle: en ? 'Language teacher and course author' : 'Professor de idiomas e autor de material didático',
+  const authors: Person[] = AUTORES.map(a=>({
+    '@type': 'Person', '@id': a.id === 'felipe' ? AUTHOR_ID : COAUTHOR_ID,
+    name: a.nome, url: site + '/sobre#' + a.id, sameAs: [...a.links],
+    jobTitle: papelDocente(a.id, codigo),
     affiliation: { '@id': ORGANIZATION_ID },
-  };
-  return { '@context': 'https://schema.org', '@graph': [organization, author] };
+  }));
+  return { '@context': 'https://schema.org', '@graph': [organization, ...authors] };
 }
