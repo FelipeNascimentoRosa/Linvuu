@@ -1,3 +1,4 @@
+import { guiasRu } from '../lib/guiasRu';
 import { useEffect, useRef, useState } from 'react';
 import { bibliotecaRu, buscarRu, capitulosRu, destinosRu, temasRu } from '../lib/bibliotecaRu';
 import './BibliotecaRu.css';
@@ -69,6 +70,10 @@ export function BibliotecaRu() {
       {busca && <button type="button" onClick={()=>mudar('')}>Limpar</button>}</div>
       {['Depois do alfabeto','Ы','Verbo ser','Casos','Movimento'].map(t=><button type="button" key={t} onClick={()=>mudar(t)}>{t}</button>)}
     </header>
+    {!ativa && <details className="bibru-grupo" id="guias-russo" open>
+      <summary>Guias com exercícios <span>{guiasRu.length}</span></summary>
+      <ul>{guiasRu.map(g=><li key={g.slug}><a href={'/gramatica/ru/'+g.slug}>{g.titulo}</a></li>)}</ul>
+    </details>}
     <div role="status">{ativa && (resultados.length ? resultados.length === 1 ? '1 pergunta encontrada' : resultados.length + ' perguntas encontradas' : 'Nenhum resultado. Tente uma palavra, como “alfabeto” ou “idade”.')}</div>
     {temasRu.map((tema,i)=>{
       const itens = resultados.filter(q=>q.tema===i);
