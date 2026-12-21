@@ -1,3 +1,5 @@
+import { guiasRu } from '../lib/guiasRu';
+import { LOCALE } from '../i18n';
 import DesafioGuia from '../components/DesafioGuia';
 import { CABECALHO_EM_BRANCO, nomeDaTabela, nomesUnicos } from '../lib/tabelaAcessivel';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -111,6 +113,7 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
   }
   const T = TEXTOS_GUIA[g.emIngles ? 'en' : 'pt-BR'];
   const lang = g.lang;
+  const entrada = g.idioma === 'ru' && !g.emIngles && LOCALE.codigo === 'pt-BR' ? guiasRu.find(x=>x.slug===g.slug) : undefined;
   const nomesTabelas = (() => {
     const secoes: [SecaoGuia, string][] = [];
     if (g.secoes.armadilha) secoes.push([g.secoes.armadilha, T.armadilha]);
@@ -136,11 +139,20 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
           <p className="gg-sobre">{T.capitulo(g.num, g.nomeIdioma)}</p>
           <h1 className="pagina-h1">{g.h1}</h1>
           <p className="gg-meta"><span className="gg-nivel">{T.nivel} {g.nivel}</span><span>{T.autoria}</span></p>
+          {entrada && <section className="ru-entrada" aria-labelledby="ru-pergunta">
+            <h2 id="ru-pergunta">{entrada.titulo}</h2>
+            <p className="gg-p">{entrada.intro}</p>
+            <p className="gg-p">{entrada.contraste}</p>
+            <p className="gg-p"><strong lang="ru">{entrada.pergunta.exemplo}</strong> · {entrada.pergunta.traducao}</p>
+            <audio controls preload="none" src={entrada.pergunta.audio} aria-label="Ouvir o exemplo em russo" style={{maxWidth:'100%'}} />
+            <DesafioGuia key={g.slug} idioma="ru" slug={g.slug} praticaRu={entrada} />
+            <p><a href={'/gramatica/ru#duvida-ru-'+entrada.id}>Revisar com outra pergunta →</a></p>
+          </section>}
           {g.idioma === 'ru' && /^(caso-|genitivo-|plural-possessivos-)/.test(g.slug) &&
             <p><a href="/russo-online#casos-russos">Praticar no simulador dos seis casos →</a></p>}
           {g.idioma === 'ru' && !g.emIngles && <p><a href="/curso/ru#trilha-russo">Praticar na trilha de russo →</a></p>}
           {g.idioma === 'ru' && !g.emIngles && <p><a href="/gramatica/ru#biblioteca-russo">Biblioteca gratuita de dúvidas de russo →</a></p>}
-          <DesafioGuia key={g.slug} idioma={g.idioma} slug={g.slug} />
+          {!entrada && <DesafioGuia key={g.slug} idioma={g.idioma} slug={g.slug} />}
           <p className="lead gg-lead">{g.meta || g.descricao}</p>
         </header>
 

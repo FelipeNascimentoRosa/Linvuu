@@ -21,3 +21,7 @@
 .bibru .bibru-som button {margin:.65rem 0 0}
 .bibru footer {justify-content:space-between}
 .bibru a {color:inherit;text-decoration:underline;text-underline-offset:.18em}
+
+#guias-russo {scroll-margin-top:7rem}
+#guias-russo ul {margin:0 0 1rem;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.35rem 1rem}
+#guias-russo a {display:block;padding:.6rem .2rem;min-height:44px}

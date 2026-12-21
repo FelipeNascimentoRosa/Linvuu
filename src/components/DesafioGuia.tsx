@@ -53,8 +53,8 @@ function Estrela({ feliz }: { feliz: boolean }) {
   </svg>;
 }
 
-export default function DesafioGuia({ idioma, slug }: { idioma: string; slug: string }) {
-  const jogo = desafios[idioma + '/' + slug];
+export default function DesafioGuia({ idioma, slug, praticaRu }: { idioma: string; slug: string; praticaRu?: Desafio }) {
+  const jogo = praticaRu ?? desafios[idioma + '/' + slug];
   const en = idioma === 'br';
   const [i, mudar] = useState(0);
   const [escolha, escolher] = useState('');
@@ -68,7 +68,7 @@ export default function DesafioGuia({ idioma, slug }: { idioma: string; slug: st
   const certo = escolha === r.resposta;
   const ultima = i === jogo.rodadas.length - 1;
   const [inicio, fim] = r.frase.split('_');
-  const palavra = inicio ? r.resposta : r.resposta[0].toUpperCase() + r.resposta.slice(1);
+  const palavra = inicio || praticaRu ? r.resposta : r.resposta[0].toUpperCase() + r.resposta.slice(1);
   const audio = jogo.soPalavra ? r.resposta : inicio + palavra + fim;
   async function escutar() {
     if (som === 'tocando') { controle.current?.abort(); tocar('parado'); return; }
@@ -95,28 +95,29 @@ export default function DesafioGuia({ idioma, slug }: { idioma: string; slug: st
       <h2 id="dg-titulo" ref={titulo} tabIndex={-1}>{r.objetivo}</h2>
       <Estrela feliz={certo}/>
     </div>
-    <div className="dg-frase" lang={en ? 'pt-BR' : 'en'}>{inicio}<strong>{certo ? palavra : '…'}</strong>{fim}</div>
-    {!certo && <div className="dg-opcoes">{jogo.opcoes.map(o => <button key={o} type="button" lang={en ? 'pt-BR' : 'en'} aria-pressed={escolha === o}
+    <div className="dg-frase" lang={praticaRu ? 'ru' : en ? 'pt-BR' : 'en'}>{inicio}<strong>{certo ? palavra : '…'}</strong>{fim}</div>
+    {!certo && <div className="dg-opcoes">{jogo.opcoes.map(o => <button key={o} type="button" lang={praticaRu ? 'ru' : en ? 'pt-BR' : 'en'} aria-pressed={escolha === o}
       onClick={() => { escolher(o); if (o === r.resposta) requestAnimationFrame(() => ouvir.current?.focus({ preventScroll: true })); }}>{o}</button>)}</div>}
     <div role="status" aria-live="polite" aria-atomic="true">
       {escolha && <div className="dg-retorno" key={escolha}>
-        <b>{certo ? (ultima ? (en ? 'All three complete!' : 'Três frases completas!') : (en ? 'You got it!' : 'Acertou!')) : (en ? 'Try again.' : 'Tente de novo.')}</b> {certo ? r.regra : r.dica}
+        <b>{certo ? (ultima ? (praticaRu ? 'Duas frases completas!' : en ? 'All three complete!' : 'Três frases completas!') : (en ? 'You got it!' : 'Acertou!')) : (en ? 'Try again.' : 'Tente de novo.')}</b> {certo ? r.regra : r.dica}
       </div>}
     </div>
     {certo && <>
       <div className="dg-acoes">
-        <button type="button" ref={ouvir} onClick={escutar}>
+        {!praticaRu && <button type="button" ref={ouvir} onClick={escutar}>
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>
           {som === 'tocando' ? (en ? 'Stop' : 'Parar') : en ? 'Listen' : jogo.soPalavra ? 'Ouvir ' + palavra : 'Ouvir frase'}
-        </button>
-        <button type="button" onClick={avancar}>{ultima ? (en ? 'Play again' : 'Refazer') : (en ? 'Next →' : 'Próxima →')}</button>
+        </button>}
+        <button type="button" ref={praticaRu ? ouvir : undefined} onClick={avancar}>{ultima ? (en ? 'Play again' : 'Refazer') : (en ? 'Next →' : 'Próxima →')}</button>
       </div>
       {som === 'erro' && <div role="alert">{en ? 'Audio unavailable. Try again.' : 'Áudio indisponível. Tente novamente.'}</div>}
       <div className="dg-varie">{r.varie}</div>
       <details key={r.frase}><summary>{en ? 'Check your new sentence' : 'Conferir a nova frase'}</summary>
-        <strong lang={en ? 'pt-BR' : 'en'}>{r.modelo}</strong>
+        <strong lang={praticaRu ? 'ru' : en ? 'pt-BR' : 'en'}>{r.modelo}</strong>
       </details>
-      {ultima && <Link className="dg-curso" to={'/curso/' + idioma + '/dia/1'}>{en ? 'Start your first free Portuguese lesson →' : 'Começar a primeira aula grátis de inglês →'}</Link>}
+      {ultima && praticaRu && <a className="dg-curso" href="/gramatica/ru#guias-russo">Escolher outro guia →</a>}
+      {ultima && !praticaRu && <Link className="dg-curso" to={'/curso/' + idioma + '/dia/1'}>{en ? 'Start your first free Portuguese lesson →' : 'Começar a primeira aula grátis de inglês →'}</Link>}
     </>}
   </section>;
 }
