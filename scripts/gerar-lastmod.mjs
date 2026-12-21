@@ -23,7 +23,14 @@ const SITE = 'https://linvuu.com.br';
 
 // 1) Regenera o sitemap com o gerador oficial e lê a lista de URLs dele —
 //    a lista de rotas tem uma única fonte (scripts/seo.mjs), sem duplicar regras.
-execFileSync('node', [path.join(raiz, 'scripts', 'seo.mjs')], { stdio: 'inherit' });
+// Para a revisão editorial, --saida grava somente a proposta, sem tocar nos XMLs.
+const saida = process.argv.includes('--saida') ? process.argv[process.argv.indexOf('--saida')+1] : null;
+if (process.argv.includes('--saida') && (!saida || fs.existsSync(saida))) throw new Error('Escolha um arquivo novo para --saida.');
+const repo = saida && process.env.LINVUU_HISTORICO ? process.env.LINVUU_HISTORICO : raiz;
+const git = (...args) => execFileSync('git', args, {cwd:repo,encoding:'utf8'}).trim();
+if (git('rev-parse','--is-shallow-repository') !== 'false') throw new Error('Histórico incompleto. Use um clone completo para calcular lastmod.');
+if (repo !== raiz && git('rev-parse','HEAD') !== execFileSync('git',['rev-parse','HEAD'],{cwd:raiz,encoding:'utf8'}).trim()) throw new Error('Histórico de outra revisão.');
+if (!saida) execFileSync('node', [path.join(raiz, 'scripts', 'seo.mjs')], { stdio: 'inherit' });
 const sitemap = fs.readFileSync(path.join(raiz, 'content', 'sitemaps', 'br.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 // Sitemap do .com (inglês). Até 12/11/2026 este gerador lia só o sitemap.xml do .com.br, e o sitemap do .com
@@ -32,27 +39,15 @@ const SITE_GLOBAL = 'https://linvuu.com';
 const global = fs.readFileSync(path.join(raiz, 'content', 'sitemaps', 'com.xml'), 'utf8');
 for (const m of global.matchAll(/<loc>(.*?)<\/loc>/g)) { const p = m[1].slice(SITE_GLOBAL.length) || '/'; urls.push(`${SITE}${p === '/' ? '/en' : '/en' + p}`); }
 
-// 2) Data do último commit que tocou um ficheiro (cache por ficheiro), com fallback seguro sem .git.
-const temGit = fs.existsSync(path.join(raiz, '.git'));
-const lastmodPath = path.join(raiz, 'content', 'lastmod.json');
-const manifestoAnterior = (() => {
-  try { return JSON.parse(fs.readFileSync(lastmodPath, 'utf8')); } catch { return {}; }
-})();
+// 2) Data do último commit que tocou um ficheiro (cache por ficheiro), sem usar datas do sistema de arquivos.
 const cache = new Map();
 const dataDoFicheiro = (f) => {
   if (!cache.has(f)) {
     let d = null;
     const full = path.join(raiz, f);
     if (fs.existsSync(full)) {
-      if (temGit) {
-        try {
-          const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: raiz, encoding: 'utf8' }).trim();
-          if (/^\d{4}-\d{2}-\d{2}$/.test(out)) d = out;
-        } catch { /* sem git */ }
-      }
-      if (!d) {
-        d = fs.statSync(full).mtime.toISOString().slice(0, 10);
-      }
+      const out = git('log','-1','--format=%cs','--',f);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(out)) d = out;
     }
     cache.set(f, d);
   }
@@ -60,13 +55,6 @@ const dataDoFicheiro = (f) => {
 };
 
 const IDIOMAS_BOLSO_URL = { ingles: 'en', espanhol: 'es', frances: 'fr', italiano: 'it', alemao: 'de', russo: 'ru' };
-const lerRevisoes = (subpasta) => {
-  try { return JSON.parse(fs.readFileSync(path.join(raiz, 'content', subpasta, 'revisoes.json'), 'utf8')).revisoes ?? {}; } catch { return {}; }
-};
-const revGlossario = lerRevisoes('glossario');
-const revBolso = lerRevisoes('guia-bolso');
-
-// 3) Ficheiros-fonte de cada rota (caminhos relativos à raiz do repo).
 const TEXTO_LOCALE = { 'pt-BR': 'src/i18n/pt-BR.ts', en: 'src/i18n/en.ts' };
 const pad = (n, t) => String(n).padStart(t, '0');
 // O <head> de toda rota (título, descrição, idioma, canonical, hreflang) é gerado no servidor por estes arquivos:
@@ -76,7 +64,15 @@ const CABECA = ['server/metaRota.ts', 'server/dominio.ts', 'src/i18n/locales.ts'
 // TODAS as páginas com a mesma data (os auditores claude-seo e marketingskills viram «lastmod idêntico» em 83% das URLs);
 // o Google pede a data da última mudança significativa do conteúdo principal, não do modelo.
 function fontes(caminho, locale) {
-  return fontesDaPagina(caminho, locale);
+  const deps = fontesDaPagina(caminho, locale);
+  if (locale==='pt-BR' && caminho==='/gramatica/ru') return [...deps,'src/lib/bibliotecaRu.ts','src/lib/guiasRu.ts'];
+  if (locale==='pt-BR' && caminho==='/curso/ru') return [...deps,'src/lib/trilhaRusso.ts'];
+  if (locale==='pt-BR' && caminho.startsWith('/gramatica/ru/') && deps?.[0]?.startsWith('content/gramatica-paginas/')) {
+    const slug = caminho.split('/').at(-1);
+    const exercicios = ['alfabeto-russo','caso-instrumental','plural-possessivos-e-adjetivos-nos-6-casos','genitivo-o-de-e-a-negacao','aspecto-verbal-e-reflexivos','verbos-de-movimento-e-prefixos','passado-e-futuro','genitivo-plural-numeros-e-preposicoes'];
+    if (exercicios.includes(slug)) return [...deps,'src/lib/guiasRu.ts'];
+  }
+  return deps;
 }
 function fontesDaPagina(caminho, locale) {
   const L = locale === 'pt-BR' ? null : locale; // 'en' | 'es' | null
@@ -110,7 +106,7 @@ function fontesDaPagina(caminho, locale) {
   if ((m = caminho.match(/^\/gramatica\/([a-z]{2})$/))) return [`content/gramatica/${m[1]}.json`, ...(L ? [`content/gramatica/${m[1]}.${L}.json`] : [])];
   if ((m = caminho.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/))) {
     const arqGuia = `content/gramatica-paginas/${m[1]}/${m[2]}.json`;
-    return fs.existsSync(path.join(raiz, arqGuia)) ? [arqGuia, 'content/gramatica-paginas/indice.json'] : ['src/lib/duvidas.ts', 'src/pages/Duvida.tsx'];
+    return fs.existsSync(path.join(raiz, arqGuia)) ? [arqGuia] : ['src/lib/duvidas.ts', 'src/pages/Duvida.tsx'];
   }
   if ((m = caminho.match(/^\/glossario\/([a-z]{2})$/))) return [`content/glossario/${m[1]}.json`, 'content/glossario/revisoes.json', 'src/lib/glossario.ts'];
   if ((m = caminho.match(/^\/guia-de-bolso\/([a-z-]+)(?:\/([a-z0-9-]+))?$/))) {
@@ -136,31 +132,12 @@ for (const u of urls) {
   const locale = completo === '/en' || completo.startsWith('/en/') ? 'en' : 'pt-BR';
   const caminho = locale === 'pt-BR' ? completo : completo.slice(3) || '/';
   const deps = fontes(caminho, locale);
-  if (!temGit && typeof manifestoAnterior[completo] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(manifestoAnterior[completo])) {
-    manifesto[completo] = manifestoAnterior[completo];
-    continue;
-  }
-  // Datas verificáveis de revisão humana (glossário / guia de bolso) têm precedência sobre mtime em ambientes sem .git
-  let dataRevisao = null;
-  if (!temGit) {
-    const mg = caminho.match(/^\/glossario(?:\/([a-z]{2}))?$/);
-    if (mg) {
-      if (mg[1]) dataRevisao = revGlossario[mg[1]]?.data ?? null;
-      else dataRevisao = Object.values(revGlossario).map((r) => r.data).filter(Boolean).sort().pop() ?? null;
-    }
-    const mb = caminho.match(/^\/guia-de-bolso(?:\/([a-z-]+)(?:\/([a-z0-9-]+))?)?$/);
-    if (mb) {
-      const idB = mb[1] ? IDIOMAS_BOLSO_URL[mb[1]] : null;
-      if (idB && mb[2]) dataRevisao = revBolso[`${idB}/${mb[2]}`]?.data ?? null;
-      else dataRevisao = Object.entries(revBolso).filter(([k]) => !idB || k.startsWith(`${idB}/`)).map(([, r]) => r.data).filter(Boolean).sort().pop() ?? null;
-    }
-  }
+
   const datas = (deps ?? []).map(dataDoFicheiro).filter(Boolean).sort();
-  if (dataRevisao && /^\d{4}-\d{2}-\d{2}$/.test(dataRevisao)) manifesto[completo] = dataRevisao;
-  else if (datas.length) manifesto[completo] = datas[datas.length - 1];
+  if (datas.length) manifesto[completo] = datas[datas.length - 1];
   else semFonte.push(completo);
 }
 const ordenado = Object.fromEntries(Object.entries(manifesto).sort(([a], [b]) => a.localeCompare(b)));
-fs.writeFileSync(path.join(raiz, 'content', 'lastmod.json'), JSON.stringify(ordenado, null, 2) + '\n');
+fs.writeFileSync(saida || path.join(raiz, 'content', 'lastmod.json'), JSON.stringify(ordenado, null, 2) + '\n');
 console.log(`lastmod: ${Object.keys(ordenado).length} de ${urls.length} endereços com data verificável`);
 if (semFonte.length) console.log(`sem lastmod (sem fonte datablável): ${semFonte.join(', ')}`);

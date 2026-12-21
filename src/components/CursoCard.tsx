@@ -1,3 +1,4 @@
+import { fotoWebp } from '../lib/fotoWebp';
 import { Link } from 'react-router-dom';
 import { altDaFoto } from "../lib/fotosIdiomas";
 import { Curso, coberturaNoSite, statusDoCurso } from '../lib/content';
@@ -65,7 +66,7 @@ export function CursoCard({ curso, nivel = 3, catalogoRascunho = false, foto = f
       {/* Foto de referência do idioma (a mesma do hub de gramática), 640×400, com a faixa do nível, como no desenho da home de 04/12/2026. */}
       {foto && !catalogoRascunho && (
         <div className="curso-card-foto">
-          <img src={`/idiomas/${curso.id}.jpg`} alt={altDaFoto(curso.id, !ehBr)} width={640} height={400} loading="lazy" decoding="async" />
+          <picture style={{display:"contents"}}><source type="image/webp" srcSet={fotoWebp(curso.id)} /><img src={`/idiomas/${curso.id}.jpg`} alt={altDaFoto(curso.id, !ehBr)} width={640} height={400} loading="lazy" decoding="async" /></picture>
           <span className="curso-card-nivel">A1 → B1</span>
         </div>
       )}

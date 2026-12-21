@@ -261,6 +261,8 @@ export function criarApp(): Express {
     let manifesto: Record<string, { file: string; imports?: string[]; isEntry?: boolean }> | null = ehCloudflareWorker() ? null : (() => { try { return JSON.parse(fs.readFileSync(path.join(dirArquivos, '.vite', 'manifest.json'), 'utf8')) as Record<string, { file: string; imports?: string[]; isEntry?: boolean }>; } catch { return null; } })();
     let manifestoTentado = !ehCloudflareWorker();
     const PAGINAS: [RegExp, string][] = [
+      [/^\/gramatica\/[a-z]{2}\/[a-z0-9-]+$/, 'src/pages/Duvida.tsx'],
+      [/^\/materiais-gratuitos(?:\/[a-z0-9-]+)?$/, 'src/pages/MateriaisGratuitos.tsx'],
       [/^\/curso\/[a-z]{2}$/, 'src/plataforma/website/Curso.tsx'],
       [/^\/curso\/[a-z]{2}\/dia\/\d+$/, 'src/plataforma/website/Dia.tsx'],
       [/^\/assinatura$/, 'src/plataforma/website/Assinatura.tsx'],
