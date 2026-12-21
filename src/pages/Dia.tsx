@@ -1,3 +1,4 @@
+import { SESSOES_GRATIS } from '../config/planos';
 import { useDestinoSessao } from '../lib/useDestinoSessao';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigationType, useParams } from 'react-router-dom';
@@ -52,6 +53,7 @@ export default function Dia() {
   const [erro, setErro] = useState(false);
   const [indisponivelIdioma, setIndisponivelIdioma] = useState(false);
   const ass = useAssinatura();
+  const fimGratis = import.meta.env.VITE_ALVO !== 'apk' && dia === SESSOES_GRATIS && !ass.carregando && !ass.ativa && !ass.indisponivel;
   const semEdicao = valido && import.meta.env.VITE_ALVO !== 'apk' && !aulaTraduzida(curso!.id, Math.ceil(dia / SESSOES_POR_AULA), LOCALE.explicacao);
   const bloqueado = !semEdicao && !gratis(dia) && !ass.ativa && !import.meta.env.DEV;
   const decidindo = !semEdicao && !gratis(dia) && ass.carregando && !import.meta.env.DEV;
@@ -145,7 +147,7 @@ export default function Dia() {
 
           {aula.sessao ? (
             <>
-              <Sessao key={`${curso!.id}:${dia}`} nomeIdioma={LOCALE.codigo === 'en' ? curso!.nome : curso!.nome.toLowerCase()} explicacao={aula.idiomas.explicacaoEfetiva} sessao={aula.sessao} idioma={curso!.id} aula={aula.aula?.numero ?? dia} sessoesDaAula={aula.aula?.sessoes} dia={dia} proximo={dia < total ? destino(curso!.id, dia + 1) : undefined} />
+              <Sessao mostrarOferta={fimGratis} key={`${curso!.id}:${dia}`} nomeIdioma={LOCALE.codigo === 'en' ? curso!.nome : curso!.nome.toLowerCase()} explicacao={aula.idiomas.explicacaoEfetiva} sessao={aula.sessao} idioma={curso!.id} aula={aula.aula?.numero ?? dia} sessoesDaAula={aula.aula?.sessoes} dia={dia} proximo={dia < total ? destino(curso!.id, dia + 1) : undefined} />
           {dia === 1 && (() => { const g = GUIA_SESSAO[LOCALE.codigo] ?? GUIA_SESSAO['pt-BR']; return (
               <details className="guia-sessao" open={(import.meta.env.VITE_ALVO === 'apk' || Capacitor.isNativePlatform()) && telaLarga()}><summary>{g.titulo}</summary><ol>{g.passos.map((x) => <li key={x}>{x}</li>)}</ol></details>
             ); })()}
@@ -166,7 +168,7 @@ export default function Dia() {
           <nav className="dia-nav aa-nav" aria-label={T.navDias}>
             {dia > 1 ? <Link to={destino(curso!.id, dia - 1)}>{T.anterior(dia - 1)}</Link> : <span />}
             <MarcarDia idioma={curso!.id} dia={dia} />
-            {dia < total ? <Link to={destino(curso!.id, dia + 1)}>{T.seguinte(dia + 1)}</Link> : <span />}
+            {fimGratis ? <Link to="/assinatura" state={{amostra:curso!.id}} data-cta="sessao_ver_planos">{LOCALE.codigo==='en'?'See plans':'Ver planos'}</Link> : dia < total ? <Link to={destino(curso!.id, dia + 1)}>{T.seguinte(dia + 1)}</Link> : <span />}
           </nav>
         </>
       )}

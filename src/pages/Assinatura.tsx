@@ -1,10 +1,12 @@
+import { cursoDaAmostra } from '../components/ContinuidadeGratis';
+import { destaqueConsentido } from '../lib/experimentoPlanos';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { perguntasDaAssinatura } from '../lib/perguntasAssinatura';
 import { Autoria } from '../components/Autoria';
 import { vitrineDo } from '../config/oferta-publica';
 import { LIVROS_EM_PRODUCAO } from '../lib/livros';
 import { homeText } from '../i18n/home';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import type { Plano } from '../lib/assinatura';
 import { Navegacao } from '../components/Navegacao';
 import { useAuth } from '../lib/AuthContext';
@@ -13,13 +15,22 @@ import { AULAS_GRATIS, precosDo, FUNDADORES } from '../config/planos';
 import { emailOficial } from '../config/site';
 import { usePageTitle } from '../lib/usePageTitle';
 import { data, LOCALE, useT } from '../i18n';
-import { analytics } from '../lib/analytics';
+import { analytics, EVENTO_CONSENTIMENTO } from '../lib/analytics';
 import { Avaliacoes } from '../components/Avaliacoes';
 import '../site-publico.css';
 
 export default function Assinatura() {
   const t = useT();
   const s = t.assinatura;
+  const origem = cursoDaAmostra(useLocation().state?.amostra);
+  const [destaque, alterarDestaque] = useState<ReturnType<typeof destaqueConsentido>>();
+  useEffect(()=>{
+    const aplicar = () => alterarDestaque(destaqueConsentido());
+    aplicar();
+    window.addEventListener(EVENTO_CONSENTIMENTO,aplicar);
+    window.addEventListener('storage',aplicar);
+    return ()=>{window.removeEventListener(EVENTO_CONSENTIMENTO,aplicar);window.removeEventListener('storage',aplicar);};
+  },[]);
   const V = vitrineDo(LOCALE.codigo);
   const faq = perguntasDaAssinatura(LOCALE.codigo);
   const email = emailOficial();
@@ -37,7 +48,7 @@ export default function Assinatura() {
   const [params, setParams] = useSearchParams();
   // Retorno do Stripe não é confirmação de pagamento (Pix e boleto são assíncronos).
   useEffect(() => { if (params.get('ok') === '1') void analytics.capture('checkout_returned', { page: 'plans' }); }, [params]);
-  useEffect(() => { void analytics.capture('view_pricing', { page: 'plans' }); }, []);
+
   const voltou = params.get('ok') === '1';
   const pendente = voltou && !!usuario && !a.ativa;
   const tentativas = useRef(0);
@@ -63,6 +74,14 @@ export default function Assinatura() {
   const autoDisparado = useRef(false);
   const escolhido0 = pedido && PLANOS.includes(pedido) && (brl || pedido === 'mensal' || pedido === 'anual') ? pedido : null; // no .com (dólares) só existem mensal e anual
   const escolhido = escolhido0;
+  const pronto = !carregando && (!usuario || !a.carregando) && !a.ativa && !a.indisponivel && !voltou;
+  const variante = pronto && !escolhido ? destaque : undefined;
+  const visto = useRef(false);
+  useEffect(()=>{
+    if(!pronto || visto.current || !analytics.configured() || analytics.choice()!=='yes' || (!escolhido && !variante)) return;
+    visto.current=true;
+    void analytics.capture('view_pricing',{page:'plans',study_language:origem?.id,plan_highlight:variante});
+  },[pronto,origem?.id,variante]);
   useEffect(() => {
     if (escolhido === 'anual' || escolhido === 'anual-pix') setMeioAno(escolhido);
   }, [escolhido]);
@@ -82,7 +101,7 @@ export default function Assinatura() {
   }, [usuario, carregando, a.carregando, a.ativa, a.indisponivel, escolhido, auto, params, setParams]);
   const nomePlano: Record<Plano, string> = { mensal: s.mensal, anual: s.anoBtn, 'anual-pix': s.anoPixBtn, plus: s.plusBtn };
   const ir = async (t: 'checkout' | 'portal', plano?: Plano) => {
-    if (t === 'checkout') void analytics.capture('select_plan', { page: 'plans', billing_plan: plano });
+    if (t === 'checkout') void analytics.capture('select_plan', { page: 'plans', billing_plan: plano, study_language:origem?.id, plan_highlight:variante });
     // Visitante: vê os preços, mas o pagamento exige conta. O plano escolhido volta marcado com auto=1 para abrir o checkout logo após o login.
     if (!usuario) { nav(`/cadastro?proximo=${encodeURIComponent(`/assinatura?plano=${plano ?? 'mensal'}&auto=1`)}`); return; }
     setOcupado(true); setErro('');
@@ -132,22 +151,19 @@ export default function Assinatura() {
             </>
           ) : voltou ? null : (
             <>
-              <p>{s.intro(AULAS_GRATIS)}</p>
-              <p><Link className="btn btn-ghost" to="/cursos">{pt ? 'Testar 2 aulas grátis, sem cartão' : 'Try 2 free lessons, no card'}</Link></p>
+              {origem ? <div className="nota">
+                <strong>{origem.nome} · {pt?'Aula 3':'Lesson 3'} · {origem.titulo}</strong>
+                <p>{pt?'Todos os planos liberam esta aula após a confirmação do pagamento. As duas primeiras continuam grátis.':'Every plan unlocks this lesson after payment is confirmed. The first two lessons stay free.'}</p>
+                <a href="#opcoes-planos" data-cta="amostra_comparar">{pt?'Comparar preços':'Compare prices'}</a> · <Link data-cta="amostra_retomar" to={'/curso/'+origem.id}>{pt?'Voltar ao curso':'Back to course'}</Link>
+              </div> : <p>{s.intro(AULAS_GRATIS)}</p>}
+              {!origem && <p><Link className="btn btn-ghost" to="/cursos">{pt ? 'Testar 2 aulas grátis, sem cartão' : 'Try 2 free lessons, no card'}</Link></p>}
               {!usuario && <p className="nota lv-assinatura-conta">{s.semConta} <Link to="/entrar?proximo=/assinatura">{s.jaTemConta}</Link></p>}
-              <h2 className="pagina-h2">{pt ? 'Como escolher um plano da Linvuu?' : 'How can I choose a Linvuu plan?'}</h2>
-              <p>{pt ? 'Você pode experimentar as duas primeiras aulas de cada curso gratuitamente antes de assinar. Os planos Mensal e Linvuu Plus renovam todo mês e podem ser cancelados em 2 cliques dentro da conta, enquanto o plano Anual é pagamento único (em até 12× no cartão ou à vista no Pix) — sem renovação surpresa.' : 'You can try the first two lessons of each course for free before subscribing. Plans give you access to the platform content, and you can compare the available prices below. The monthly plan renews automatically; the annual plan is a one-time payment for twelve months.'}</p>
-              <Autoria />
-              <div className="tabela-rolagem" role="region" tabIndex={0} aria-label={pt ? 'Comparação dos planos' : 'Plan comparison'}><table className="tabela"><caption>{pt ? 'Comparação dos planos' : 'Plan comparison'}</caption><thead><tr><th scope="col">{pt ? 'Plano' : 'Plan'}</th><th scope="col">{pt ? 'Preço' : 'Price'}</th></tr></thead><tbody>
-                <tr><th scope="row">{s.mensal}</th><td>{pt ? `${P.mensal}/mês` : `${P.mensal}/month`}</td></tr>
-                <tr><th scope="row">{s.dozeMeses}</th><td>{brl ? `${P.anual} (até 12× de ${P.anualMes}) ou ${P.anualPix} no Pix` : P.anual}</td></tr>
-                {brl && <tr><th scope="row">{s.plusTitulo}</th><td>{P.plus}/mês</td></tr>}
-              </tbody></table></div>
               <h2 className="pagina-h2">{V.planosTitulo}</h2>
               <p>{V.planosLead}</p>
               {/* Três cartões no .com.br (Mensal, Anual, Linvuu Plus) e dois no .com (Monthly, Annual), todos com mesma altura. */}
-              <div className={`lv-planos lv-planos-${brl ? 3 : 2}`}>
-                <div className={`lv-plano ${escolhido === 'mensal' ? 'lv-plano-escolhido' : ''}`}>
+              <div id="opcoes-planos" style={{scrollMarginTop:96}} className={`lv-planos lv-planos-${brl ? 3 : 2}`}>
+                <div className={`lv-plano ${variante === 'mensal' ? 'lv-plano-dest' : ''} ${escolhido === 'mensal' ? 'lv-plano-escolhido' : ''}`}>
+                  {variante==='mensal' && <span className="lv-plano-selo">{pt?'Mês a mês':'Month to month'}</span>}
                   <h3>{s.mensal}</h3>
                   <p className="lv-plano-preco">{P.mensal}<span>{s.porMes}</span></p>
                   <p>{s.mensalTxt}</p>
@@ -155,8 +171,8 @@ export default function Assinatura() {
                   <button type="button" className="btn btn-primary" onClick={() => ir('checkout', 'mensal')} disabled={ocupado} data-cta="assinatura_mensal">{ocupado ? t.geral.abrindo : s.assinarBtn}</button>
                   <p className="lv-garantia"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg><span>{s.garantiaMensal}</span></p>
                 </div>
-                <div className={`lv-plano lv-plano-dest ${escolhido === 'anual' || escolhido === 'anual-pix' ? 'lv-plano-escolhido' : ''}`}>
-                  <span className="lv-plano-selo">{s.menorPrecoMes}</span>
+                <div className={`lv-plano ${variante === 'mensal' ? '' : 'lv-plano-dest'} ${escolhido === 'anual' || escolhido === 'anual-pix' ? 'lv-plano-escolhido' : ''}`}>
+                  {variante!=='mensal' && <span className="lv-plano-selo">{s.menorPrecoMes}</span>}
                   <h3>{s.dozeMeses}</h3>
                   {brl && (
                     <div className="lv-meio" role="radiogroup" aria-label="Forma de pagamento anual">
@@ -181,6 +197,14 @@ export default function Assinatura() {
                   </div>
                 )}
               </div>
+              <h2 className="pagina-h2">{pt ? 'Como escolher um plano da Linvuu?' : 'How can I choose a Linvuu plan?'}</h2>
+              <p>{pt ? 'Você pode experimentar as duas primeiras aulas de cada curso gratuitamente antes de assinar. Os planos Mensal e Linvuu Plus renovam todo mês e podem ser cancelados em 2 cliques dentro da conta, enquanto o plano Anual é pagamento único (em até 12× no cartão ou à vista no Pix) — sem renovação surpresa.' : 'You can try the first two lessons of each course for free before subscribing. Plans give you access to the platform content, and you can compare the available prices below. The monthly plan renews automatically; the annual plan is a one-time payment for twelve months.'}</p>
+              <Autoria />
+              <div className="tabela-rolagem" role="region" tabIndex={0} aria-label={pt ? 'Comparação dos planos' : 'Plan comparison'}><table className="tabela"><caption>{pt ? 'Comparação dos planos' : 'Plan comparison'}</caption><thead><tr><th scope="col">{pt ? 'Plano' : 'Plan'}</th><th scope="col">{pt ? 'Preço' : 'Price'}</th></tr></thead><tbody>
+                <tr><th scope="row">{s.mensal}</th><td>{pt ? `${P.mensal}/mês` : `${P.mensal}/month`}</td></tr>
+                <tr><th scope="row">{s.dozeMeses}</th><td>{brl ? `${P.anual} (até 12× de ${P.anualMes}) ou ${P.anualPix} no Pix` : P.anual}</td></tr>
+                {brl && <tr><th scope="row">{s.plusTitulo}</th><td>{P.plus}/mês</td></tr>}
+              </tbody></table></div>
               <section className="lv-anti-armadilha" aria-labelledby="selo-anti-armadilha-t">
                 <h3 id="selo-anti-armadilha-t">{pt ? 'Selo Zero Armadilha de Cancelamento' : 'No-Trap Cancellation Guarantee'}</h3>
                 <ul>

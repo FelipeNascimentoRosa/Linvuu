@@ -1,0 +1,11 @@
+.lv-continua{display:grid;gap:.85rem;max-width:42rem;margin:1.25rem auto;padding:clamp(1rem,4vw,1.8rem);background:var(--papel-claro);color:var(--grafite);border:1px solid var(--verde-200);border-radius:1.25rem;line-height:1.5;overflow-wrap:anywhere}
+.lv-continua p,.lv-continua h3{margin:0}
+.lv-continua h3{font:650 1.55rem/1.2 var(--font-display);margin-top:.55rem}
+.lv-continua progress{width:100%;height:.8rem;accent-color:var(--verde-900)}
+.lv-continua .btn{white-space:normal;min-height:48px;text-align:center}
+.lv-continua-link,.lv-continua summary{display:block;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;min-height:44px;padding:.55rem 0;color:inherit}
+.lv-continua summary{display:list-item}
+.lv-continua>details{border-top:1px solid var(--verde-200)}
+.lv-continua .news-linha{flex-wrap:wrap}
+.lv-continua .news-linha input{min-width:0;max-width:100%}
+.lv-continua>*{min-width:0}

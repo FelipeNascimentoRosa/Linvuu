@@ -1,3 +1,4 @@
+import { gruposDoCurso } from '../../lib/content';
 import { Memoria, Retomada, useDificuldade } from './Memoria';
 import { Laboratorio } from './Laboratorio';
 import { Retrato } from './Retrato';
@@ -795,6 +796,7 @@ function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resulta
   const regras = sessao.blocos.flatMap((x) => (x.tipo === 'gramatica' ? [x.titulo] : [])).slice(0, 3);
   const numeroSessao = Number(/^S(\d+)$/.exec(sessao.sessao)?.[1] ?? 0);
   const ultimaDaAula = !!sessoesDaAula && numeroSessao === sessoesDaAula;
+  const seguinte = ultimaDaAula && aula===1 ? gruposDoCurso(idioma).find(g=>g.aula===2) : undefined;
   const livro = livroDoSite(idioma, LOCALE.codigo);
   const r = resumo ?? SEM_REGISTRO;
   return (
@@ -831,6 +833,7 @@ function Fechamento({ sessao, idioma, aula, dia, proximo, sessoesDaAula, resulta
         : (
           <div className={css.proximos}>
             <p className={css.feito} role="status">{msgFim ?? C.concluida}</p>
+            {seguinte && proximo && <p className={css.texto}>{LOCALE.codigo==='en'?'Next free lesson':'Próxima aula grátis'} · <strong>{seguinte.titulo}</strong></p>}
             {proximo && (
               <Link to={proximo} className="btn btn-primary" data-cta={ultimaDaAula ? 'fim_aula_proxima' : 'fim_sessao_proxima'}>
                 {ultimaDaAula ? C.aula2 : C.proxSessao(numeroSessao + 1)}
