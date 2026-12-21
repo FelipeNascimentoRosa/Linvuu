@@ -1,3 +1,4 @@
+import { fotoWebp } from '../lib/fotoWebp';
 import OficinaCirilico from './OficinaCirilico';
 import { CABECALHO_EM_BRANCO, nomeDaTabela } from '../lib/tabelaAcessivel';
 import { DUVIDA_DO_CURSO } from '../lib/materiaisRelacionados';
@@ -241,7 +242,7 @@ export function MateriaisIndice() {
         {(en ? MATERIAIS_EN.map((id) => ALFABETOS.find((a) => a.id === id) ?? { id: 'br', slug: '', idioma: 'Portuguese' }) : ALFABETOS).map((a, i) => (
           <li key={a.id} className="mat-cartao" data-tom="verde">
             <Link to={en ? caminhoAulaGratis(a.id) : caminhoAlfabeto(a.slug)} className="mat-cartao-link">
-              <span className="mat-cartao-arte"><img src={`/idiomas/${a.id}.jpg`} alt={altDaFoto(a.id, en)} width={640} height={400} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} decoding="async" /></span>
+              <span className="mat-cartao-arte"><picture style={{display:"contents"}}><source type="image/webp" srcSet={fotoWebp(a.id)} /><img src={`/idiomas/${a.id}.jpg`} alt={altDaFoto(a.id, en)} width={640} height={400} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} decoding="async" /></picture></span>
               <span className="mat-cartao-corpo">
                 <h2>{en ? `${HUB_EN.idioma[a.id]} first session` : `Alfabeto ${a.idioma.charAt(0).toUpperCase() + a.idioma.slice(1)}`}</h2>
                 <span className="mat-cartao-sub">{en ? HUB_EN.sub : SUB_GUIA[a.id] ?? 'Letras, sons e áudio em uma página'}</span>
@@ -254,7 +255,7 @@ export function MateriaisIndice() {
         {glossario.length > 0 && (
           <li className="mat-cartao" data-tom="verde">
             <Link to="/glossario" className="mat-cartao-link">
-              <span className="mat-cartao-arte"><img src="/idiomas/uk-towerbridge.jpg" alt={altDaFoto("uk-towerbridge", en)} width={1200} height={520} loading="lazy" decoding="async" /></span>
+              <span className="mat-cartao-arte"><picture style={{display:"contents"}}><source type="image/webp" srcSet={fotoWebp("uk-towerbridge")} /><img src="/idiomas/uk-towerbridge.jpg" alt={altDaFoto("uk-towerbridge", en)} width={1200} height={520} loading="lazy" decoding="async" /></picture></span>
               <span className="mat-cartao-corpo">
                 <h2>{en ? 'Portuguese glossary' : 'Glossário por idioma'}</h2>
                 <span className="mat-cartao-sub">{en ? `${totalGlossario.toLocaleString('en')} words grouped by topic, with the English translation next to each one.` : `${totalGlossario.toLocaleString('pt-BR')} palavras de ${glossario.length} idiomas, agrupadas por assunto, com a tradução ao lado.`}</span>
@@ -266,7 +267,7 @@ export function MateriaisIndice() {
         {bolso.length > 0 && (
           <li className="mat-cartao" data-tom="verde">
             <Link to={caminhoBolso()} className="mat-cartao-link">
-              <span className="mat-cartao-arte"><img src="/idiomas/en.jpg" alt={altDaFoto('en', en)} width={640} height={400} loading="lazy" decoding="async" /></span>
+              <span className="mat-cartao-arte"><picture style={{display:"contents"}}><source type="image/webp" srcSet={fotoWebp("en")} /><img src="/idiomas/en.jpg" alt={altDaFoto('en', en)} width={640} height={400} loading="lazy" decoding="async" /></picture></span>
               <span className="mat-cartao-corpo">
                 <h2>Guia de bolso</h2>
                 <span className="mat-cartao-sub">{`${bolso.length} situações com frases prontas (aeroporto, hotel, farmácia…), tradução e áudio em cada frase.`}</span>

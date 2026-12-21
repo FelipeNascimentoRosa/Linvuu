@@ -1,3 +1,4 @@
+import { fotoWebp } from '../lib/fotoWebp';
 import { useEffect, useState } from 'react';
 import { altDaFoto } from "../lib/fotosIdiomas";
 import { LOCALE } from "../i18n";
@@ -111,7 +112,7 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
   return (
     <>
       <section className="hg-abertura hg-com-foto" aria-labelledby="hg-h1">
-        <img className="hg-foto" src="/idiomas/uk-towerbridge.jpg" alt={altDaFoto("uk-towerbridge", LOCALE.codigo === "en")} width={1200} height={520} fetchPriority="high" decoding="async" />
+        <picture style={{display:"contents"}}><source type="image/webp" srcSet={fotoWebp("uk-towerbridge")} /><img className="hg-foto" src="/idiomas/uk-towerbridge.jpg" alt={altDaFoto("uk-towerbridge", LOCALE.codigo === "en")} width={1200} height={520} fetchPriority="high" decoding="async" /></picture>
         <div className="hg-abertura-texto">
           <h1 id="hg-h1" className="pagina-h1">{h1}</h1>
           <p className="lead">{lead}</p>
@@ -139,7 +140,7 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
               <li key={id}>
                 <Link to={`/gramatica/${id}`}>
                   <span className="hg-capa">
-                    <img src={`/idiomas/${id}.jpg`} alt={altDaFoto(id, LOCALE.codigo === "en")} width={640} height={400} loading="lazy" decoding="async" />
+                    <picture style={{display:"contents"}}><source type="image/webp" srcSet={fotoWebp(id)} /><img src={`/idiomas/${id}.jpg`} alt={altDaFoto(id, LOCALE.codigo === "en")} width={640} height={400} loading="lazy" decoding="async" /></picture>
                     <span className="hg-capa-texto">
                       <strong>{c.nome}</strong>
                       <span>{l.length ? x.card(l.length, niveis(l).join(' · ')) : x.cardSem}</span>

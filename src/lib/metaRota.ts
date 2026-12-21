@@ -605,19 +605,19 @@ function menuPreRender(loc: Locale): string {
 export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): string {
   if (m.textoOriginal) m = { ...m, ...m.textoOriginal };
   const tx = TX[loc.codigo];
+  const nome = (c: CursoMeta) => ({ ...c, ...(c.i18n?.[loc.codigo] ?? {}) });
+  const visiveis = (d?.cursos ?? []).filter((c) => c.status !== 'em-breve' && c.id !== loc.cursoOculto).map(nome);
+  // Vitrine do domínio: no .com só entram cursos com aulas explicadas em inglês (mesma regra do site em React: cursoComExplicacaoNoSite).
+  const vitrine = loc.codigo === 'pt-BR' ? visiveis : visiveis.filter((c) => c.id !== 'it' && ((d?.indice[c.id]?.fonte ?? 'pt') === loc.explicacao || (d?.indice[c.id]?.tr?.[loc.explicacao]?.aulas?.length ?? 0) > 0));
   if (m.status === 404) {
     const msg = loc.codigo === 'en' ? 'This page does not exist.' : 'Esta página não existe.';
-    return `<main data-prerender><h1>${esc(tx.nao)}</h1><p>${msg}</p><p><a href="/">${esc(tx.inicio)}</a> · <a href="/cursos">${esc(tx.cursos)}</a></p></main>`;
+    return `<main data-prerender><h1>${esc(tx.nao)}</h1><p>${msg}</p><p><a href="/">${esc(tx.inicio)}</a> · <a href="/cursos">${esc(tx.cursos)}</a></p><nav><ul>${vitrine.map(c=>`<li><a href="/curso/${esc(c.id)}">${esc(c.nome)}</a></li>`).join('')}</ul><a href="/gramatica">${loc.codigo === 'en' ? 'Grammar' : 'Gramática'}</a></nav></main>`;
   }
   if (m.status !== 200 || m.semIndice) return '';
   // /livros só existe no .com.br: no .com o link vai direto para lá (sem o 301 entre domínios).
   const a = (href: string, texto: string) => `<a href="${esc(href === '/livros' && loc.codigo === 'en' ? `${SITE_BR}/livros` : caminhoEm(loc.codigo, href))}">${esc(texto)}</a>`;
   const li = (itens: string[]) => (itens.length ? `<ul>${itens.map((i) => `<li>${i}</li>`).join('')}</ul>` : '');
   const cabeca = (t: string, desc?: string) => `<h1>${esc(t)}</h1>${desc ? `<p>${esc(desc)}</p>` : ''}`;
-  const nome = (c: CursoMeta) => ({ ...c, ...(c.i18n?.[loc.codigo] ?? {}) });
-  const visiveis = (d?.cursos ?? []).filter((c) => c.status !== 'em-breve' && c.id !== loc.cursoOculto).map(nome);
-  // Vitrine do domínio: no .com só entram cursos com aulas explicadas em inglês (mesma regra do site em React: cursoComExplicacaoNoSite).
-  const vitrine = loc.codigo === 'pt-BR' ? visiveis : visiveis.filter((c) => c.id !== 'it' && ((d?.indice[c.id]?.fonte ?? 'pt') === loc.explicacao || (d?.indice[c.id]?.tr?.[loc.explicacao]?.aulas?.length ?? 0) > 0));
   const base = semPrefixo(m.caminho);
   let corpo = '';
   if (base === '/' || base === '/cursos') {
