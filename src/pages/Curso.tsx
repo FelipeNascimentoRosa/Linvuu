@@ -72,6 +72,7 @@ export default function Curso() {
           </div>
           {website && retomar}
           {website && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="#trilha-russo" className="link-gramatica">Trilha gratuita · do alfabeto ao genitivo</a></p>}
+          {website && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="/gramatica/ru#biblioteca-russo" className="link-gramatica">Biblioteca gratuita de dúvidas de russo →</a></p>}
           {/* Link secundário depois do botão principal: o primeiro passo (começar a aula grátis) sobe na dobra do celular. */}
           {curso.id === 'ru' && <p className="curso-aovivo"><Link to="/russo-online" className="link-gramatica">{LOCALE.codigo === 'pt-BR' ? 'Prefere aulas de russo ao vivo, com professor?' : 'Prefer live Russian lessons with a teacher?'}</Link></p>}
           {website && <CartaoRevisaoSite idioma={curso.id} />}

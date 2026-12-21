@@ -1,3 +1,4 @@
+import { BibliotecaRu } from './BibliotecaRu';
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Navegacao } from '../components/Navegacao';
@@ -83,6 +84,7 @@ export default function Gramatica() {
       <p className="lead">{g.lead}</p>
       {curso.id === 'ru' && <p className="gram-curso"><Link to="/russo-online">{LOCALE.codigo === 'pt-BR' ? 'Aulas de russo ao vivo, com professor' : 'Live Russian lessons with a teacher'}</Link></p>}
       {curso.id !== LOCALE.cursoOculto && <p className="gram-curso"><Link to={`/curso/${curso.id}`}>{LOCALE.codigo === 'pt-BR' ? `Praticar no curso de ${curso.nome.toLowerCase()}, com áudio em cada frase` : `Practise in the ${curso.nome} course, with audio for every sentence`}</Link></p>}
+      {!APK && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <BibliotecaRu />}
       {!APK && curso.id !== LOCALE.cursoOculto && <PraticaGramatica idioma={curso.id} />}
       <div className="chips" role="group" aria-label={g.idioma}>
         {IDIOMAS.map((k) => <Fragment key={k}>{linkGram(k, getCurso(k)?.nome, k === curso.id ? 'chip on' : 'chip', k === curso.id)}</Fragment>)}
