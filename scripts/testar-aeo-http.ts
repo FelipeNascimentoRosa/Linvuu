@@ -97,6 +97,14 @@ try {
           : rota === '/assinatura' ? '[aria-labelledby="faq-assinatura"] h3'
           : rota === '/russo-online' ? '.lvr-artigo h3'
           : '[aria-labelledby="curso-perguntas"] h3';
+        if (rota.startsWith('/gramatica/')) {
+          doc.querySelectorAll(seletor).forEach((h,i)=>{
+            const id = 'faq-'+(i+1);
+            if (!doc.getElementById(id)?.contains(h) || h.querySelector('a')?.getAttribute('href') !== '#'+id) {
+              throw Error(rota+'#'+id);
+            }
+          });
+        }
         const faqVisivel = rota === '/'
           ? [...doc.querySelectorAll('#faq details')].map(item => textos.par(item.querySelector('summary'), item.querySelector('p')))
           : [...doc.querySelectorAll(seletor)].map(titulo => textos.par(titulo, titulo.nextElementSibling));

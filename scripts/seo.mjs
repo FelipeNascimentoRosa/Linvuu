@@ -144,7 +144,33 @@ console.log(`sitemap .com.br: ${linhasBr.length} endereços (pt-BR) · sitemap .
 // cada domínio mantém sua política estrita de livros (.com só /livros/br; .com.br só os 6 livros em português).
 // Preços lidos exclusivamente de src/config/planos.ts; links em Markdown, como exige a regra llms-txt.
 {
-  const GEO_VERSAO = '2026-12-03 (Lote Mestre R0)';
+  const GEO_VERSAO = '2026-12-22';
+  const { tsImport } = await import('tsx/esm/api');
+  const { perguntasDaHome } = await tsImport('../src/lib/perguntasHome.ts', import.meta.url);
+  const { praticas } = await tsImport('../src/lib/guiasPratica.ts', import.meta.url);
+  const faqHome = (loc, site) => perguntasDaHome(loc).map(([q,a]) =>
+    '- ' + md(q, site + '/#faq') + ' ' + a).join('\n');
+
+  // Só o resumo e as respostas já publicados em cada domínio. Não exportar gabaritos ou aulas.
+  const respostas = (loc, site, completo = false) => {
+    const en = loc === 'en';
+    const titulo = en ? '## Grammar questions with audio practice' : '## Gramática com áudio e exercícios';
+    const itens = GUIAS.flatMap(g => {
+      const chave = g.idioma + '/' + g.slug;
+      const p = praticas[chave];
+      const rota = '/gramatica/' + chave;
+      if (!p || !noSitemap(loc, rota)) return [];
+      const url = site + rota;
+      const idioma = nomes[g.idioma][en ? 'en' : 'pt'];
+      const rotulo = idioma + ' · ' + g.titulo;
+      if (!completo) return ['- ' + md(rotulo, url)];
+      return [['### ' + md(rotulo, url), p.resposta,
+        ...p.faq.map(([q,a], i) => '- ' + md(q, url + '#faq-' + (i+1)) + ' ' + a),
+        md(en ? 'Listen and practise' : 'Ouvir e praticar', url + '#pratica-guia')
+      ].join('\n\n')];
+    });
+    return [titulo, ...itens].join(completo ? '\n\n' : '\n');
+  };
   const planos = fs.readFileSync(path.join(raiz, 'src', 'config', 'planos.ts'), 'utf8');
   const centavos = (nome) => Object.fromEntries([...planos.match(new RegExp(`export const ${nome} = \\{([^}]*)\\}`))[1].matchAll(/'?([\w-]+)'?:\s*(\d+)/g)].map(([, k, v]) => [k, Number(v)]));
   const BRL = centavos('CENTAVOS'), USD = centavos('CENTAVOS_USD');
@@ -211,10 +237,10 @@ ${BOLSO.length ? `- ${md('Guia de bolso', `${SITE_BR}/guia-de-bolso`)}: frases p
 - Linvuu Plus: ${real(BRL.plus)} por mês, renovação automática.
 - Reembolso integral em até 7 dias.
 
+${respostas('pt-BR', SITE_BR)}
+
 ## Perguntas frequentes
-- Preciso saber alguma coisa para começar? Não. É possível começar do zero, com explicações em português.
-- Como posso conhecer as aulas? As duas primeiras aulas de cada curso são gratuitas.
-- Quanto tempo preciso reservar? As sessões são organizadas para cerca de 30 minutos e podem ser estudadas no próprio ritmo.
+${faqHome('pt-BR', SITE_BR)}
 
 ## Quem escreve
 - ${md('Autores', `${SITE_BR}/sobre`)}
@@ -259,10 +285,10 @@ ${livrosDe('en', SITE_GLOBAL, true).join('\n')}
 - Annual: ${dolar(USD.anual)}, one-time payment for 12 months.
 - Full refund within 7 days.
 
+${respostas('en', SITE_GLOBAL)}
+
 ## Frequently asked questions
-- Can I start from zero? Yes. The courses introduce the language step by step.
-- How can I try the lessons? The first two lessons of each course are free.
-- How much time should I set aside? Sessions are designed for about 30 minutes and can be studied at your own pace.
+${faqHome('en', SITE_GLOBAL)}
 
 ## About
 - ${md('Authors', `${SITE_GLOBAL}/sobre`)}
@@ -296,6 +322,6 @@ ${livrosDe('en', SITE_GLOBAL, true).join('\n')}
     for (const x of GUIAS.filter((g) => (g.idioma === 'br') === ingles)) (por[x.idioma] ??= []).push(x);
     return Object.entries(por).map(([id, l]) => `## ${nomes[id]?.[ingles ? 'en' : 'pt'] ?? id}\n${l.map((x) => `- ${md(x.titulo, `${site}/gramatica/${x.idioma}/${x.slug}`)} (${x.nivel}): ${x.descricao}`).join('\n')}`).join('\n\n');
   };
-  fs.writeFileSync(path.join(raiz, 'public', 'llms-full.txt'), `${br}\n# Ementas dos cursos\n\n${catalogoCompleto('pt-BR', SITE_BR, false)}\n${GUIAS.some((g) => g.idioma !== 'br') ? `\n# Guias de gramática (um por capítulo dos livros)\n\n${guiasLlms(SITE_BR, false)}\n` : ''}`);
-  fs.writeFileSync(path.join(raiz, 'public', 'llms-full-global.txt'), `${gl}\n# Course syllabuses\n\n${catalogoCompleto('en', SITE_GLOBAL, true)}\n${GUIAS.some((g) => g.idioma === 'br') ? `\n# Grammar guides (one per book chapter)\n\n${guiasLlms(SITE_GLOBAL, true)}\n` : ''}`);
+  fs.writeFileSync(path.join(raiz, 'public', 'llms-full.txt'), `${br.replace(respostas('pt-BR', SITE_BR), respostas('pt-BR', SITE_BR, true))}\n# Ementas dos cursos\n\n${catalogoCompleto('pt-BR', SITE_BR, false)}\n${GUIAS.some((g) => g.idioma !== 'br') ? `\n# Guias de gramática (um por capítulo dos livros)\n\n${guiasLlms(SITE_BR, false)}\n` : ''}`);
+  fs.writeFileSync(path.join(raiz, 'public', 'llms-full-global.txt'), `${gl.replace(respostas('en', SITE_GLOBAL), respostas('en', SITE_GLOBAL, true))}\n# Course syllabuses\n\n${catalogoCompleto('en', SITE_GLOBAL, true)}\n${GUIAS.some((g) => g.idioma === 'br') ? `\n# Grammar guides (one per book chapter)\n\n${guiasLlms(SITE_GLOBAL, true)}\n` : ''}`);
 }

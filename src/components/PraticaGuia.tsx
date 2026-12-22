@@ -67,7 +67,8 @@ export default function PraticaGuia({ p, idioma }: { p: Pratica; idioma: string 
     <p className="gg-p"><Link to={'/curso/'+idioma+'/dia/'+((p.aula-1)*4+1)}>{en?'Practise in lesson ':'Praticar na aula '}{p.aula} · {p.aula===1?'grátis':en?'subscription required':'assinatura'} →</Link></p>
     <section id="guia-faq" aria-labelledby="pg-faq">
       <h2 id="pg-faq" className="gg-h2">{en?'Common questions':'Dúvidas frequentes'}</h2>
-      {p.faq.map(([q,a])=><div key={q}><h3>{q}</h3><p className="gg-p">{a}</p></div>)}
+      {p.faq.map(([q,a],i)=><div key={q} className="pg-resposta" id={'faq-'+(i+1)}>
+        <h3><a href={'#faq-'+(i+1)}>{q}</a></h3><p className="gg-p">{a}</p></div>)}
     </section>
   </section>;
 }
