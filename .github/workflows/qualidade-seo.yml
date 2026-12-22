@@ -55,6 +55,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
+      - name: Instalar dependências do gerador de SEO
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Compilar parser oficial sem alterar o site
         run: |
           cmake -S scripts/google-robots -B "$RUNNER_TEMP/linvuu-robots" -DGOOGLE_ROBOTS_DIR="$GITHUB_WORKSPACE/.ci-seo-deps/google-robotstxt" -DABSEIL_DIR="$GITHUB_WORKSPACE/.ci-seo-deps/abseil" -DCMAKE_BUILD_TYPE=Release
@@ -64,7 +66,7 @@ jobs:
           GOOGLE_ROBOTS_BIN: ${{ runner.temp }}/linvuu-robots/linvuu-google-robots
         run: |
           node scripts/seo.mjs
-          git diff --exit-code -- public/robots.txt public/robots-global.txt content/sitemaps/br.xml content/sitemaps/com.xml
+          git diff --exit-code -- public/robots.txt public/robots-global.txt content/sitemaps/br.xml content/sitemaps/com.xml public/llms*.txt
           node scripts/testar-robots-google.mjs
 
   paridade-head:
