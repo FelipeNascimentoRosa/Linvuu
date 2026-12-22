@@ -11,3 +11,7 @@
 .pg-jogo button:hover { background: var(--ocre-claro); }
 .pg-jogo button:focus-visible { outline: 3px solid currentColor; outline-offset: -5px; }
 .pg-sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+
+.pg-resposta { scroll-margin-top: 6rem; }
+.pg-resposta h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.pg-resposta:target { border-inline-start: .25rem solid currentColor; padding-inline-start: 1rem; }

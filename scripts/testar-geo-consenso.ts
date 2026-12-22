@@ -1,3 +1,5 @@
+import { praticas } from '../src/lib/guiasPratica.ts';
+import { perguntasDaHome } from '../src/lib/perguntasHome.ts';
 // Validação em CI do Lote 3 (GEO fundacional):
 // - GEO-07 / GEO-08: /llms.txt e /llms-full.txt versionados, com política estrita de livros por domínio
 //   (.com só /livros/br; .com.br só os 6 livros em português);
@@ -107,7 +109,20 @@ try {
     const llmsFull = await get(host, '/llms-full.txt');
     assert.equal(llms.status, 200, `${host}/llms.txt`);
     assert.equal(llmsFull.status, 200, `${host}/llms-full.txt`);
-    assert.ok(/2026-12-03 \(Lote Mestre R0\)/.test(llms.corpo), `${host}/llms.txt traz versão`);
+    for (const mapa of [llms.corpo,llmsFull.corpo]) {
+      assert.ok(mapa.includes('2026-12-22'));
+      for (const [q,a] of perguntasDaHome(ehGlobal?'en':'pt-BR')) assert.ok(mapa.includes('['+q+']('+site+'/#faq) '+a),q);
+    }
+    for (const [chave,p] of Object.entries(praticas)) {
+      assert.ok(p);
+      const local = chave.startsWith('br/') === ehGlobal;
+      const url = site+'/gramatica/'+chave;
+      assert.equal(llms.corpo.includes(url+')'),local,chave);
+      assert.equal(llmsFull.corpo.includes(p.resposta),local,chave);
+      for (const [i,[q,a]] of p.faq.entries()) {
+        assert.equal(llmsFull.corpo.includes('['+q+']('+url+'#faq-'+(i+1)+') '+a),local,q);
+      }
+    }
     assert.ok(llms.corpo.includes(`${site}/llms-full.txt`), `${host}/llms.txt aponta para llms-full.txt`);
 
     const tituloResumo = ehGlobal ? 'Citable summary' : 'Resumo citável';
