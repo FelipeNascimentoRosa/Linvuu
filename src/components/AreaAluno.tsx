@@ -1,3 +1,4 @@
+import Ritmo from './Ritmo';
 import { useDestinoSessao } from '../lib/useDestinoSessao';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -204,6 +205,7 @@ export function AreaAluno({ idioma, nome, dia, children }: { idioma: string; nom
             </div>
 
             <CartaoRevisaoSite idioma={idioma} />
+            <Ritmo idioma={idioma} />
 
             <div className="aa-linha-acoes">
               <div className="aa-tema" role="group" aria-label={T.tema} data-ativo={tema}>

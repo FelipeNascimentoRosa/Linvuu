@@ -17,6 +17,7 @@ const RevisaoPublica = lazyPre(() => import('./pages/RevisaoPublica'));
 const Assinatura = lazyPre(() => import('@plataforma/Assinatura'));
 const Legal = lazyPre(() => import('@plataforma/Legal').then((m) => ({ default: m.Legal })));
 const Gramatica = lazyPre(() => import('./pages/Gramatica'));
+const Verbete = lazyPre(() => import('./pages/Verbete'));
 const Glossario = lazyPre(() => import('./pages/Glossario'));
 // Guia de bolso (frases por situação): só no site, em português; no APK a rota redireciona.
 const GuiaBolso = lazyPre(() => import('./pages/GuiaBolso'));
@@ -114,6 +115,7 @@ export default function App() {
           <Route path="/entrar" element={<Conta modo="entrar" />} />
           <Route path="/cadastro" element={<Conta modo="cadastro" />} />
           <Route path="/glossario" element={NATIVO ? <Navigate to="/" replace /> : <Glossario />} />
+          <Route path="/glossario/:idioma/:termo" element={NATIVO ? <Navigate to="/" replace /> : <Verbete />} />
           <Route path="/glossario/:idioma" element={NATIVO ? <Navigate to="/" replace /> : <Glossario />} />
           <Route path="/guia-de-bolso" element={NATIVO ? <Navigate to="/" replace /> : <GuiaBolso />} />
           <Route path="/guia-de-bolso/:idioma" element={NATIVO ? <Navigate to="/" replace /> : <GuiaBolso />} />

@@ -76,3 +76,10 @@ Promise.all([carregarTraducoes().catch(() => undefined), esperarPrimeiraPintura(
     </BrowserRouter>
   </ErroGeral>
 ));
+
+if(import.meta.env.PROD && import.meta.env.VITE_ALVO!=='apk' && 'serviceWorker' in navigator){
+  const iniciar=()=>void navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>undefined);
+  if(document.readyState==='complete') iniciar();
+  else window.addEventListener('load',iniciar,{once:true});
+  window.addEventListener('appinstalled',()=>void import('./lib/analytics').then(({analytics})=>analytics.capture('pwa_installed')));
+}

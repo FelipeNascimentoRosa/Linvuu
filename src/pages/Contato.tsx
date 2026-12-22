@@ -31,6 +31,9 @@ export default function Contato() {
           ))}
         </ul>
 
+        <h2 id="equipes" className="lvr-h2">{LOCALE.codigo==='en'?'Language learning for teams':'Idiomas para equipes'}</h2>
+        <p className="lvr-p">{LOCALE.codigo==='en'?'Tell us your team size, languages and learning goals. We will discuss options before any commitment.':'Informe o tamanho da equipe, os idiomas e o objetivo de aprendizagem para conversarmos sobre uma proposta.'}</p>
+        <a className="btn btn-primary" href={LOCALE.codigo==='en'?'mailto:contato@linvuu.com?subject=Team%20enquiry':'mailto:contato@linvuu.com.br?subject=Proposta%20para%20equipes'}>{LOCALE.codigo==='en'?'Discuss team options':'Consultar proposta'}</a>
         <h2 id="linkedin" className="lvr-h2">LinkedIn</h2>
         <p className="lvr-p">{c.autoresNota}</p>
         <ul className="lvr-grade contato-grade">

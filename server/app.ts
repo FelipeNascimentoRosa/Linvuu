@@ -137,6 +137,8 @@ export function criarApp(): Express {
       if (!fs.existsSync(arq)) { res.status(404).type('text/plain; charset=utf-8').send('Not found'); return; }
       res.set({ 'Content-Type': tipo, 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' }).send(fs.readFileSync(arq));
     };
+    app.get('/sw.js', arquivoEstatico('sw.js', 'application/javascript; charset=utf-8'));
+    app.get('/linvuu.webmanifest', arquivoEstatico('linvuu.webmanifest', 'application/manifest+json; charset=utf-8'));
     // Um sitemap por dominio (content/sitemaps/br.xml e com.xml, fora de public/), entregue so em /sitemap.xml conforme o Host.
     const sitemapDe = (nome: string) => (_req: Request, res: Response) => {
       if (ehCloudflareWorker()) {
@@ -154,7 +156,23 @@ export function criarApp(): Express {
     const robotsBr = arquivoEstatico('robots.txt', 'text/plain; charset=utf-8');
     const robotsGlobal = arquivoEstatico('robots-global.txt', 'text/plain; charset=utf-8');
     const eGlobal = (req: Request) => perfilDaRequisicao(req) === 'global';
-    // Unico endereco publico de sitemap: /sitemap.xml, com o XML do proprio Host (e o que o Search Console tem enviado nos dois dominios).
+    // Recortes do mesmo XML canônico, sem inventar datas ou misturar idiomas.
+    for(const secao of ['glossario','gramatica','guia-de-bolso']){
+      app.get('/'+secao+'.xml',(req:Request,res:Response)=>{
+        const nome=eGlobal(req)?'com.xml':'br.xml';
+        const rel='content/sitemaps/'+nome;
+        const origem=ehCloudflareWorker()?cfMemGet(rel):fs.readFileSync(path.resolve(raiz,rel),'utf8');
+        if(!origem){res.sendStatus(404);return}
+        const urls=Array.from(origem.matchAll(/<url>[\s\S]*?<\/url>/g),m=>m[0])
+          .filter(item=>{const loc=item.match(/<loc>([^<]+)<\/loc>/)?.[1];if(!loc)return false;
+            const p=new URL(loc).pathname;return p==='/'+secao||p.startsWith('/'+secao+'/')});
+        res.vary('Host');
+        if(!urls.length){res.sendStatus(404);return}
+        res.set({'Cache-Control':'public, max-age=3600','Content-Type':'application/xml; charset=utf-8'})
+          .send(origem.slice(0,origem.indexOf('<url>'))+urls.join('\n')+'\n</urlset>\n');
+      });
+    }
+    // Sitemap principal: /sitemap.xml, com o XML do proprio Host (e o que o Search Console tem enviado nos dois dominios).
     app.get('/sitemap.xml', (req: Request, res: Response) => { res.vary('Host'); (eGlobal(req) ? sitemapGlobal : sitemapBr)(req, res); });
     // Arquivos auxiliares internos e sidecars .br nao sao paginas publicas.
     // Sem esta guarda, o middleware Brotli/express.static abaixo expoe a mesma

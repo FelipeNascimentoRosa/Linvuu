@@ -1,0 +1,10 @@
+.verbete{max-width:43rem;margin:auto;padding:2rem 1rem;line-height:1.6;overflow-wrap:anywhere}
+.verbete-som{display:grid;gap:.4rem;border-radius:1.2rem;padding:1.4rem;background:var(--verde-900);color:var(--papel-claro)}
+.verbete-som strong{font:700 2.4rem var(--font-display)}
+.verbete audio{width:100%;margin-top:.6rem}
+.verbete h2{margin:1.35rem 0 .5rem}
+.verbete p{margin:.8rem 0}
+.verbete summary{cursor:pointer;padding:.8rem 0;font-weight:700}
+.verbete details{border-block:1px solid var(--verde-200)}
+.verbete nav{display:flex;gap:1rem;flex-wrap:wrap;margin-block:1.5rem}
+.verbete nav a{padding-block:.6rem}

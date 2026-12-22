@@ -60,7 +60,10 @@ for (const x of GUIAS) grupos.push({ p: `/gramatica/${x.idioma}/${x.slug}`, em: 
 grupos.push({ p: '/gramatica', em: todos(), anot: todos() });
 // Glossário (src/lib/glossario.ts): só entram os idiomas com revisão humana válida (trava G12, scripts/glossario-gate.mjs).
 // Os em português ficam no .com.br e o do curso `br` (em inglês) no .com; o hub entra nos domínios que têm ao menos um idioma publicado.
+const {tsImport}=await import('tsx/esm/api');
+const {verbetes}=await tsImport('../src/lib/verbetes.ts',import.meta.url);
 const GLOSSARIOS = glossariosPublicados(raiz);
+for(const v of verbetes) if(GLOSSARIOS.includes(v.id)) grupos.push({p:v.rota,em:[v.en?'en':'pt-BR'],rev:'2026-12-22'});
 for (const id of GLOSSARIOS) grupos.push({ p: `/glossario/${id}`, em: [id === 'br' ? 'en' : 'pt-BR'] });
 // O hub de cada domínio lista conteúdo diferente (português no .com.br, só o curso `br` no .com): grupos separados, sem hreflang entre eles.
 if (GLOSSARIOS.some((id) => id !== 'br')) grupos.push({ p: '/glossario', em: ['pt-BR'] });
@@ -117,7 +120,7 @@ for (const g of grupos) for (const c of g.em) {
   const anot = g.anot ?? g.em;
   const pares = anot.filter((idioma) => g.em.includes(idioma));
   const alt = pares.length > 1 ? [...pares.map((idioma) => `\n    <xhtml:link rel="alternate" hreflang="${idioma}" href="${url(idioma, g.p)}" />`), `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url(alvoPadrao({ ...g, anot: pares }), g.p)}" />`].join('') : '';
-  const lm = manifestoLastmod[chaveLastmod(c, g.p)];
+  const lm = g.rev ?? manifestoLastmod[chaveLastmod(c, g.p)];
   const data = typeof lm === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(lm) ? `\n    <lastmod>${lm}</lastmod>` : '';
   (LOCALES.find((x) => x.c === c).site === SITE_BR ? linhasBr : linhasGlobal).push(`  <url><loc>${url(c, g.p)}</loc>${data}${alt}\n  </url>`);
 }
@@ -145,7 +148,6 @@ console.log(`sitemap .com.br: ${linhasBr.length} endereços (pt-BR) · sitemap .
 // Preços lidos exclusivamente de src/config/planos.ts; links em Markdown, como exige a regra llms-txt.
 {
   const GEO_VERSAO = '2026-12-22';
-  const { tsImport } = await import('tsx/esm/api');
   const { perguntasDaHome } = await tsImport('../src/lib/perguntasHome.ts', import.meta.url);
   const { praticas } = await tsImport('../src/lib/guiasPratica.ts', import.meta.url);
   const faqHome = (loc, site) => perguntasDaHome(loc).map(([q,a]) =>

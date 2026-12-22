@@ -1,3 +1,4 @@
+import {verbetes} from '../lib/verbetes';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Navegacao } from '../components/Navegacao';
@@ -123,6 +124,10 @@ function Idioma({ idioma }: { idioma: string }) {
       <nav className="gl-assuntos" aria-label={x.categorias}>
         <ul>{g.groups.map((s, i) => <li key={s.cat}><a href={`#assunto-${i + 1}`}>{s.cat}</a></li>)}</ul>
       </nav>
+      <section className="gl-grupo">
+        <h2 className="pagina-h2">{LOCALE.codigo==='en'?'Listen and practise':'Ouça e pratique'}</h2>
+        <ul>{verbetes.filter(v=>v.id===idioma).map(v=><li key={v.rota}><Link to={v.rota}>{v.palavra} · {v.tr}</Link></li>)}</ul>
+      </section>
       {grupos.map((s) => (
         <section key={s.i} aria-labelledby={`assunto-${s.i + 1}`} className="gl-grupo">
           <h2 id={`assunto-${s.i + 1}`} className="pagina-h2">{s.cat}</h2>
