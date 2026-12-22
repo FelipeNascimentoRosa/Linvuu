@@ -93,7 +93,8 @@ try {
             return [this.normalizar(pergunta?.textContent), this.normalizar(resposta?.textContent)];
           },
         };
-        const seletor = rota === '/assinatura' ? '[aria-labelledby="faq-assinatura"] h3'
+        const seletor = rota.startsWith('/gramatica/') ? '#guia-faq h3'
+          : rota === '/assinatura' ? '[aria-labelledby="faq-assinatura"] h3'
           : rota === '/russo-online' ? '.lvr-artigo h3'
           : '[aria-labelledby="curso-perguntas"] h3';
         const faqVisivel = rota === '/'

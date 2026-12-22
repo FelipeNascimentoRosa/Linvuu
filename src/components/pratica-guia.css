@@ -1,0 +1,13 @@
+.pg-treino { scroll-margin-top: 6rem; overflow-wrap: anywhere; }
+.pg-treino table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.pg-treino :is(th,td) { text-align: left; padding: .5rem .25rem; border-bottom: 1px solid var(--verde-200); }
+.pg-treino button { cursor: pointer; color: inherit; background: transparent; border: 0; font: inherit; min-height: 44px; overflow-wrap: anywhere; }
+.pg-treino td button { display: flex; gap: .5rem; align-items: center; width: 100%; text-align: left; font-weight: 600; }
+.pg-treino td button:is(:hover,[aria-pressed=true]) { text-decoration: underline; }
+.pg-treino .pg-jogo { margin: 1.5rem 0; padding: clamp(1rem,4vw,2rem); border-radius: 1rem; background: var(--verde-900); color: var(--papel-claro); line-height: 1.5; }
+.pg-jogo h3 { color: inherit; font-size: 1rem; }
+.pg-jogo .pg-frase { margin: 1rem 0; font-size: 1.35rem; }
+.pg-jogo button { background: var(--papel-claro); color: var(--verde-900); padding: .65rem 1.1rem; border-radius: .6rem; margin: .5rem .5rem 0 0; font-weight: 700; }
+.pg-jogo button:hover { background: var(--ocre-claro); }
+.pg-jogo button:focus-visible { outline: 3px solid currentColor; outline-offset: -5px; }
+.pg-sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }

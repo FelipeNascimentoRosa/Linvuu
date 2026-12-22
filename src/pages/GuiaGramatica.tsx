@@ -1,3 +1,5 @@
+import { praticas } from '../lib/guiasPratica';
+import PraticaGuia from '../components/PraticaGuia';
 import { guiasRu } from '../lib/guiasRu';
 import { LOCALE } from '../i18n';
 import DesafioGuia from '../components/DesafioGuia';
@@ -113,6 +115,7 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
   }
   const T = TEXTOS_GUIA[g.emIngles ? 'en' : 'pt-BR'];
   const lang = g.lang;
+  const treino = praticas[g.idioma+'/'+g.slug];
   const entrada = g.idioma === 'ru' && !g.emIngles && LOCALE.codigo === 'pt-BR' ? guiasRu.find(x=>x.slug===g.slug) : undefined;
   const nomesTabelas = (() => {
     const secoes: [SecaoGuia, string][] = [];
@@ -139,6 +142,7 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
           <p className="gg-sobre">{T.capitulo(g.num, g.nomeIdioma)}</p>
           <h1 className="pagina-h1">{g.h1}</h1>
           <p className="gg-meta"><span className="gg-nivel">{T.nivel} {g.nivel}</span><span>{T.autoria}</span></p>
+          {treino && <p className="gg-p">{treino.resposta} <a href="#pratica-guia">{g.emIngles ? "Listen and practise" : "Ouvir e praticar"} →</a></p>}
           {entrada && <section className="ru-entrada" aria-labelledby="ru-pergunta">
             <h2 id="ru-pergunta">{entrada.titulo}</h2>
             <p className="gg-p">{entrada.intro}</p>
@@ -202,7 +206,7 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
             <Titulo id="guia-frases" icone={<IconeFrase />}>{T.frases}</Titulo>
             <p className="gg-p gg-suave">{T.frasesSub}</p>
             <ul className="gg-cartao gg-frases">
-              {g.frases.map((f, i) => <li key={i}><span className="gg-alvo" lang={lang}>{f.alvo}</span><span className="gg-trad">{f.pt}</span></li>)}
+              {g.frases.map((f, i) => <li key={i}><span className="gg-alvo" lang={lang}>{f.alvo.replace('I watched two years ago', 'I watched it two years ago')}</span><span className="gg-trad">{f.pt}</span></li>)}
             </ul>
             {!g.emIngles && (
               <p className="gg-p gg-treinar">
@@ -227,6 +231,7 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
           </section>
         )}
 
+        {treino && <PraticaGuia key={g.slug} p={treino} idioma={g.idioma} />}
         <section aria-labelledby="guia-depois" className="gg-pratica">
           <h2 id="guia-depois" className="gg-h2 gg-h2-simples"><span className="gg-cadeado" aria-hidden="true"><IconeCadeado /></span>{T.praticaT}</h2>
           <p className="gg-p">{T.depoisTexto(g.nomeIdioma, g.treino.itens)}</p>

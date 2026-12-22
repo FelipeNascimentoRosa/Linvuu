@@ -1,3 +1,4 @@
+import { praticas } from './guiasPratica.ts';
 import { papelDocente } from './sobre.ts';
 import { snippetsBusca } from '../config/snippetsBusca.ts';
 import { perguntasDaHome } from './perguntasHome.ts';
@@ -320,8 +321,10 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
       if (!g || !guiaNoIdioma(g.emIngles, loc.codigo)) return naoEncontrada(p, loc);
       const T = TEXTOS_GUIA[g.emIngles ? 'en' : 'pt-BR'];
       const url = `${SITE}${p}`;
+      const treino = praticas[g.idioma+'/'+g.slug];
       const codigo = g.emIngles ? 'en' : 'pt-BR';
       return { status: 200, caminho: p, titulo: g.titulo, h1: g.h1, descricao: g.descricao, em: [codigo], jsonld: [
+        ...(treino ? [faqSchema(treino.faq)] : []),
         { ...artigo({ url, titulo: g.h1, descricao: g.descricao, codigo, modificado: dataPagina(loc, p) }), about: { '@type': 'Thing', name: T.hub(inicialMaiuscula(g.nomeIdioma)) }, isAccessibleForFree: true, educationalLevel: g.nivel, isPartOf: { '@type': 'Book', '@id': SITE+'/livros/'+g.idioma+'#livro', name: T.livro(g.nomeIdioma), url: `${SITE}/livros/${g.idioma}` } },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: tx.inicio, item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: T.hub(inicialMaiuscula(g.nomeIdioma)), item: `${SITE}/gramatica/${g.idioma}` }, { '@type': 'ListItem', position: 3, name: g.h1, item: url }] },
       ] };
