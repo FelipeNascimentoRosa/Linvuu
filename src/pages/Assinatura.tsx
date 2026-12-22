@@ -1,3 +1,4 @@
+import Ritmo from '../components/Ritmo';
 import { cursoDaAmostra } from '../components/ContinuidadeGratis';
 import { destaqueConsentido } from '../lib/experimentoPlanos';
 import { Fragment, useEffect, useRef, useState } from 'react';
@@ -116,6 +117,7 @@ export default function Assinatura() {
       {/* h1 com a intenção de quem chega aqui: preço (auditoria seo-skills/marketingskills, 13/11/2026). */}
       <h1 className="pagina-h1">{pt ? 'Planos e preços da Linvuu' : 'Linvuu pricing'}</h1>
       <div id="oferta-atual" />
+      {usuario && <Ritmo />}
       {carregando || (usuario && a.carregando) ? <p className="resultado" role="status">{t.geral.carregando}</p> : (
         <div className="texto-legal lv-assinatura">
           {pendente && (
@@ -241,6 +243,7 @@ export default function Assinatura() {
           )}
           {erro && <p className="erro" role="alert">{erro}</p>}
           <Avaliacoes />
+          <p><Link to="/contato#equipes">{pt ? 'Consultar opções para equipes' : 'Ask about learning as a team'}</Link></p>
           <p><Link to="/termos">{s.termos}</Link></p>
         </div>
       )}

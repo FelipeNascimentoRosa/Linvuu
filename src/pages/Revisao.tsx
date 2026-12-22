@@ -1,3 +1,4 @@
+import {registrarPratica} from '../lib/ritmo';
 import { itensRevisaveis } from '../lib/aula/itensRevisaveis';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -89,6 +90,7 @@ export default function Revisao() {
     const atual = achar(cursoId, item);
     if (!atual?.revisao) return false;
     const ok = !!armazemRevisao.gravar({ ...atual, espacado: registrarAvaliacao(atual.espacado ?? null, atual.revisao.em, nota, agora) });
+    if (ok) registrarPratica();
     if (ok) void analytics.capture('review_rated', { study_language: cursoId, rating: nota });
     return ok;
   }, [item, cursoId]);

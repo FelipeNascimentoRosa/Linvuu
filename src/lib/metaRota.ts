@@ -1,3 +1,4 @@
+import {verbeteDaRota,verbetes} from './verbetes.ts';
 import { praticas } from './guiasPratica.ts';
 import { papelDocente } from './sobre.ts';
 import { snippetsBusca } from '../config/snippetsBusca.ts';
@@ -510,6 +511,13 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
         { '@type': 'ListItem', position: 1, name: tx.inicio, item: `${urlAbsolutaEm(loc.codigo, '/')}` }, { '@type': 'ListItem', position: 2, name: c.nome, item: `${urlAbsolutaEm(loc.codigo, `/curso/${c.id}`)}` }, { '@type': 'ListItem', position: 3, name: tx.sessao(n, c.nome), item: `${urlAbsolutaEm(loc.codigo, p)}` }] }] : undefined };
   }
   // Glossário (src/lib/glossario.ts). TRAVA G12: só existe o idioma com revisão humana registrada; sem ela a rota é 404 e fora do sitemap.
+  const termo = verbeteDaRota(p,loc.codigo==='en');
+  if(termo){
+    if(!glossarioPublico(d?.raiz,termo.id)) return naoEncontrada(p,loc);
+    return {status:200,caminho:p,titulo:termo.titulo,h1:termo.titulo,descricao:termo.descricao,em:[loc.codigo],jsonld:[
+      {'@context':'https://schema.org','@type':'DefinedTerm',name:termo.palavra,description:termo.tr,url:SITE+p,inDefinedTermSet:SITE+'/glossario/'+termo.id}
+    ]};
+  }
   const gl = p.match(/^\/glossario(?:\/([a-z]{2}))?$/);
   if (gl) {
     const TG = TEXTOS_GLOSSARIO[loc.codigo === 'en' ? 'en' : 'pt-BR'];
@@ -676,11 +684,13 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
         corpo = cabeca(m.h1 ?? TEXTOS_BOLSO.hubH1, TEXTOS_BOLSO.hubLead) + li(itens.map((x) => `<a href="${caminhoBolso(x.idioma, x.slug)}">${esc(x.titulo)}</a>: ${esc(x.descricao)}`));
       }
     }
+    const v=verbeteDaRota(base,loc.codigo==='en');
+    if(v&&m.status===200&&!corpo)corpo=cabeca(v.titulo,v.tr)+'<audio controls preload="none" src="'+v.audio+'"></audio>'+li([v.f1,v.t1,v.dica,v.f2,v.t2].map(esc))+'<a href="/curso/'+v.id+'/dia/'+v.dia+'">'+(v.en?'Lesson ':'Aula ')+Math.ceil(v.dia/4)+'</a><a href="/glossario/'+v.id+'">'+esc(v.grupo)+'</a>';
     const mgl = base.match(/^\/glossario(?:\/([a-z]{2}))?$/);
     if (mgl && m.status === 200 && !corpo) {
       const TG = TEXTOS_GLOSSARIO[loc.codigo === 'en' ? 'en' : 'pt-BR'];
       const g = mgl[1] ? glossarioPublico(d?.raiz, mgl[1]) : null;
-      if (g) corpo = cabeca(g.title, undefined) + glossarioParaHtml(g, TG);
+      if (g) corpo = cabeca(g.title, undefined) + glossarioParaHtml(g, TG)+li(verbetes.filter(x=>x.id===mgl[1]).map(x=>'<a href="'+x.rota+'">'+esc(x.palavra)+'</a>'));
       else if (!mgl[1]) { const pub = indiceDosGlossarios(d?.raiz).filter((x) => glossarioNoIdioma(x.idioma, loc.codigo)); corpo = cabeca(TG.hubH1, TG.hubLead) + `<p>${esc(TG.resumo(pub.reduce((n, x) => n + x.palavras, 0), pub.reduce((n, x) => n + x.grupos, 0), pub.length))}</p>` + li(indiceDosGlossarios(d?.raiz).filter((x) => glossarioNoIdioma(x.idioma, loc.codigo)).map((x) => `<a href="${caminhoGlossario(x.idioma)}">${esc(x.nome)}</a>: ${esc(TG.guias(x.palavras))} · ${esc(TG.assuntosDe(x.grupos))}`)) + (pub[0]?.assuntos?.length ? `<p>${esc(TG.assuntos)}: ${esc(pub[0].assuntos.join(' · '))}</p>` : '') + `<h2>${esc(TG.comoTitulo)}</h2><ol>${TG.como.map((c) => `<li>${esc(c)}</li>`).join('')}</ol><p><a href="/gramatica">${esc(TG.gramatica)}</a> · <a href="/cursos">${esc(TG.aulas)}</a></p>`; }
     }
     const md = base.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/);

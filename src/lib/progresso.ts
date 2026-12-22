@@ -1,3 +1,4 @@
+import {registrarPratica} from './ritmo';
 import { analytics } from './analytics';
 import { registrarSessaoSemana } from './metaSemanal';
 import { trocarUsuarioProgresso, usuarioDoProgresso } from './usuarioProgresso';
@@ -37,6 +38,7 @@ export const marcarDia = (idioma: string, dia: number, feito: boolean, registrar
     const k = `${idioma}:${dia}`;
     if (feito) s.add(k); else s.delete(k);
     localStorage.setItem(chaveLocal(CHAVE_DIAS), JSON.stringify([...s]));
+    if(feito&&!jaFeito&&registrar)registrarPratica();
     if(feito&&!jaFeito&&registrar)void analytics.capture('lesson_completed',{study_language:idioma,lesson:dia});
     if(feito&&!jaFeito)registrarSessaoSemana(idioma,dia);
     if (registrar && usuarioDoProgresso()) registrarPendenciaDia(idioma, dia, feito);
