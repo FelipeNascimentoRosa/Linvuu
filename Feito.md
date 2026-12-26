@@ -9,3 +9,7 @@ Leia este registro antes de planejar ou editar. Atualize com data, evidências, 
 ## Prioridade comercial internacional
 
 Captura do Search Console enviada por Felipe em 26/12/2026, linvuu.com, Web, filtro de três meses. 691 impressões, 2 cliques, CTR 0,3%, posição média 43,5. O gráfico visível começa em 05/11. Priorizar visibilidade por consulta e página. No trabalho de aquisição, separar .com de .com.br e comparar páginas elegíveis, indexadas, consultas, países, posição, impressões, CTR, início de aula e pagamento. Verificar se há demanda em inglês para as páginas oferecidas, com atenção ao português brasileiro. Não extrapolar o mercado mundial como impressões possíveis nem atribuir a causa ao design sem evidência.
+
+### 26/12/2026 — Frente internacional antecipada do lote 27, PR #838
+
+Inspeção Google confirmou indexação e canonical de /curso/br, /gramatica/ru e /gramatica/br/sounds-and-spelling. Exportação de 14/12 orientou os três destinos. Curso brasileiro ligado a quatro guias, francês com entrada B1 e russo com os seis casos. Verificar publicação no PR e Worker. Comparar os 28 dias posteriores por página e consulta quando o conector voltar a fornecer desempenho. Sem alteração de sitemap. Não considerar o lote 27 completo.

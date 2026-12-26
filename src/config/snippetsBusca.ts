@@ -1,16 +1,16 @@
 // Textos de busca independentes do H1 e do resumo visível.
 export const snippetsBusca: Partial<Record<string, { titulo: string; descricao: string }>> = {
   'en/curso/br': {
-    titulo: 'Brazilian Portuguese online course: 2 free lessons',
-    descricao: 'Learn Brazilian Portuguese from beginner level to B1 with explanations in English. Hear dialogues, practise pronunciation and learn when to use ser or estar.',
+    titulo: 'Brazilian Portuguese online course: A1 to B1',
+    descricao: 'Learn Brazilian Portuguese in 62 lessons with audio and explanations in English. Try two free lessons or start with pronunciation, ser vs estar and por vs para.',
   },
   'en/gramatica/ru': {
-    titulo: 'Russian grammar in English: rules and examples',
-    descricao: 'Explore Russian grammar one topic at a time. Compare forms in tables, check examples and find the lesson where you can practise each rule.',
+    titulo: 'Russian grammar: 6 cases with examples',
+    descricao: 'See one Russian noun change across all six cases. Compare endings, read English translations and practise with an audio quiz.',
   },
   'en/curso/fr': {
-    titulo: 'Online French course for beginners: 2 free lessons',
-    descricao: 'Start French with explanations in English and audio for every sentence. Practise pronunciation and grammar from your first lesson through B1.',
+    titulo: 'Online French course: beginner to intermediate B1',
+    descricao: 'Start French at A1 or explore 24 intermediate B1 lessons. Compare past tenses with examples in English. The first two lessons are free.',
   },
   'pt-BR/cursos': {
     titulo: 'Cursos de idiomas: escolha entre 6 opções online',

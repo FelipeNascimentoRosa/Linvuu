@@ -85,6 +85,12 @@ export default function Curso() {
           <figcaption><span>Coleção Linvuu · A1–A2</span><strong>Seu livro para ler, ouvir e voltar quando precisar.</strong><Link to={livro.link?.startsWith('/livros/') ? livro.link : '/livros'}>Ler 2 capítulos grátis</Link></figcaption>
         </figure>}
       </header>
+      {website && LOCALE.codigo === 'en' && curso.id === 'fr' && !feitos.size && !inicio && <section aria-labelledby="fr-intermediate">
+        <h2 className="pagina-h2" id="fr-intermediate">Ready for intermediate French?</h2>
+        <p lang="fr">Quand je suis arrivé, le train était déjà parti.</p>
+        <p>When I arrived, the train had already left. Which happened first? The train left. French marks that earlier event with <i lang="fr">était parti</i>, the plus-que-parfait.</p>
+        <p><a href="#nivel-b1">Explore the 24 B1 lessons starting at lesson 39</a> (subscription required). Still working on the past tense? <a href="#nivel-a2">Review the A2 syllabus</a>.</p>
+      </section>}
       {website && !feitos.size && !inicio && <SituacaoCurso key={curso.id} id={curso.id} nome={curso.nome} />}
 
       {website && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <TrilhaRusso />}

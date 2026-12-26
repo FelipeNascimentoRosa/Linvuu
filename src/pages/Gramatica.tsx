@@ -81,7 +81,25 @@ export default function Gramatica() {
     <div className="pagina">
       <Navegacao pai={`/curso/${curso.id}`} trilha={[{ rotulo: t.geral.inicio, para: '/' }, { rotulo: curso.nome, para: `/curso/${curso.id}` }, { rotulo: t.nav.gramatica }]} />
       <h1 className="pagina-h1">{g.titulo(curso.nome)}</h1>
-      <p className="lead">{g.lead}</p>
+      {!APK && LOCALE.codigo === 'en' && curso.id === 'ru' ? <section aria-labelledby="ru-cases">
+        <h2 className="pagina-h2" id="ru-cases">The six Russian cases with one noun</h2>
+        <p>Start with the job of the word. In each sentence below, <i lang="ru">кни́га</i> means “book”. Its ending tells you how it fits into the sentence.</p>
+        <ol className="curso-materiais-lista">
+          {[
+            ['Nominative', 'subject', 'Кни́га лежи́т на столе́.', 'The book is on the table.'],
+            ['Accusative', 'direct object', 'Я чита́ю кни́гу.', 'I’m reading a book.'],
+            ['Genitive', 'absence', 'У меня́ нет кни́ги.', 'I don’t have the book.'],
+            ['Dative', 'recipient of attention', 'Я уделя́ю вре́мя кни́ге.', 'I devote time to the book.'],
+            ['Instrumental', 'what you have with you', 'Я сижу́ с кни́гой.', 'I’m sitting with a book.'],
+            ['Prepositional', 'topic', 'Мы говори́м о кни́ге.', 'We’re talking about the book.'],
+          ].map(([name, role, example, meaning]) => <li key={name}>
+            <strong>{name} · {role}</strong>
+            <span lang="ru">{example.split(/(кни́г[а-я]+)/i).map((part, index) => index === 1 ? <b key={index}>{part}</b> : part)}</span>
+            <span>{meaning}</span>
+          </li>)}
+        </ol>
+        <p>Notice that <i lang="ru">кни́ге</i> appears twice. The ending alone cannot tell you the case. Look for the verb or preposition first. Try the listening question below, or <Link to="/curso/ru/dia/1">start Russian lesson 1</Link>.</p>
+      </section> : <p className="lead">{g.lead}</p>}
       {curso.id === 'ru' && <p className="gram-curso"><Link to="/russo-online">{LOCALE.codigo === 'pt-BR' ? 'Aulas de russo ao vivo, com professor' : 'Live Russian lessons with a teacher'}</Link></p>}
       {curso.id !== LOCALE.cursoOculto && <p className="gram-curso"><Link to={`/curso/${curso.id}`}>{LOCALE.codigo === 'pt-BR' ? `Praticar no curso de ${curso.nome.toLowerCase()}, com áudio em cada frase` : `Practise in the ${curso.nome} course, with audio for every sentence`}</Link></p>}
       {!APK && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <BibliotecaRu />}
