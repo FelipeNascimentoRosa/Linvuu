@@ -21,7 +21,7 @@ export default function Ritmo({idioma}:{idioma?:string}){
   if(!idioma&&!melhor)return null;
   return <section className="lv-ritmo">
     <strong>{en?'Study streak':'Dias seguidos'} · {atual}</strong>
-    <p>{en?'Best on this device':'Recorde neste dispositivo'} · {melhor}</p>
+    <p>{en?'Best streak':'Melhor sequência'} · {melhor}</p>
     <div>{marcos.map(n=><span key={n} data-ok={melhor>=n}>{melhor>=n?'✓ ':''}{n} {en?'days':'dias'}</span>)}</div>
     <small>{en?'Finish a session or rate a review card to count the day.':'Conclua uma sessão ou avalie um cartão de revisão para contar o dia.'}</small>
     {pausa!==null&&pausa>=3&&<p><Link to="/revisao">{en?'Welcome back. Review one phrase':'Que bom ter você de volta. Revise uma frase'}</Link></p>}

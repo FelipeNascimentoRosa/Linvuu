@@ -872,6 +872,11 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
     const temProgresso = Object.keys(inicial.ex).length > 0 || Object.keys(inicial.voc).length > 0;
     return temProgresso ? primeiraEtapaPendente(roteiro, { ex: inicial.ex, voc: inicial.voc }, !!inicial.aberturaOk) : 0;
   });
+  useEffect(()=>{
+    const retomar=()=>setIdx(i=>Math.max(i,Math.min(total-1,lerSalvoCiclos(chave).pos)));
+    window.addEventListener('linvuu:retomada',retomar);
+    return ()=>window.removeEventListener('linvuu:retomada',retomar);
+  },[chave,total,uidAtual]);
   const [resultados, setResultados] = useState<ResultadosSessao>({ ex: inicial.ex, voc: inicial.voc });
   const [aberturaOk, setAberturaOk] = useState(() => !!inicial.aberturaOk);
   const piloto = useMemo(() => pilotoAbertura(idioma, dia, explicacao), [idioma, dia, explicacao]);

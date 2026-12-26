@@ -377,6 +377,11 @@ function SessaoConteudo({ sessao, idioma, aula, dia, proximo, nomeIdioma, explic
   };
   const chave = chaveSessao(idioma, aula, sessao.sessao);
   const total = sessao.blocos.length;
+  useEffect(()=>{
+    const retomar=()=>setIdx(i=>Math.max(i,Math.min(total-1,lerSessao(chave)?.bloco??0)));
+    window.addEventListener('linvuu:retomada',retomar);
+    return ()=>window.removeEventListener('linvuu:retomada',retomar);
+  },[chave,total]);
   const corrigiveis=sessao.blocos.flatMap(b=>b.tipo==='exercicios'?b.itens:[]).filter(e=>e.tipo!=='repeat'&&e.tipo!=='producao').length;
   const blocosCorrigidos=sessao.blocos.map((b,i)=>b.tipo==='exercicios'&&b.itens.some(e=>e.tipo!=='repeat'&&e.tipo!=='producao')?i:-1).filter(i=>i>=0);
   const [praticas,setPraticas]=useState<Record<number,Pratica>>(()=>Object.fromEntries(blocosCorrigidos.flatMap(i=>{const bloco=sessao.blocos[i];const p=lerPratica(`${chave}:bloco:${i}`,bloco.tipo==='exercicios'?assinaturaExercicios(bloco.itens):undefined);return p&&bloco.tipo==='exercicios'&&p.total===bloco.itens.filter(e=>e.tipo!=='repeat'&&e.tipo!=='producao').length?[[i,p]]:[];})));
