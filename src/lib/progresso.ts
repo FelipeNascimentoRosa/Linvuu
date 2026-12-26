@@ -20,7 +20,15 @@ const ler = (): Record<string, ProgressoSessao> => {
 export const chaveSessao = (idioma: string, aula: number, sessao: string) => `${idioma}:${aula}:${sessao}`;
 export const lerSessao = (k: string): ProgressoSessao | undefined => ler()[k];
 export const salvarSessao = (k: string, p: Omit<ProgressoSessao, 'em'>) => {
-  try { localStorage.setItem(chaveLocal(CHAVE), JSON.stringify({ ...ler(), [k]: { ...p, em: new Date().toISOString() } })); } catch { /* navegador sem armazenamento */ }
+  try {
+    if(p.bloco>0){
+      const chave=chaveLocal('linvuu:blocos:v1')+':'+k;
+      if(p.bloco>Number(localStorage.getItem(chave)||0)){
+        localStorage.setItem(chave,String(p.bloco));
+        window.dispatchEvent(new Event('linvuu:pratica-local'));
+      }
+    }
+    localStorage.setItem(chaveLocal(CHAVE), JSON.stringify({ ...ler(), [k]: { ...p, em: new Date().toISOString() } })); } catch { /* navegador sem armazenamento */ }
 };
 
 // Dias concluídos (botão "Marcar como concluída"), também guardados neste navegador.

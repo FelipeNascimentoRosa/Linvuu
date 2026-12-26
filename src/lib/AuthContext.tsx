@@ -56,6 +56,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => { cancelado = true; parar(); };
   }, []);
 
+  useEffect(() => {
+    if (!usuario?.uid) return;
+    let vivo=true, parar=()=>{};
+    void import('./diarioConta').then(m=>{if(vivo)parar=m.conectarDiario(usuario.uid)}).catch(()=>{});
+    return ()=>{vivo=false;parar()};
+  },[usuario?.uid]);
   const valor = useMemo<Ctx>(() => ({
     usuario, carregando, configurado: authConfigurado,
     entrarComGoogle: async () => {

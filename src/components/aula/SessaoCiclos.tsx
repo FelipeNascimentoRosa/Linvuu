@@ -867,11 +867,22 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
   const uidAtual = usuario?.uid ?? null;
   const inicial = useMemo(() => lerSalvoCiclos(chave), [chave, uidAtual]);
   const [idx, setIdx] = useState(() => {
-    if (inicial.pos > 0) return Math.max(0, Math.min(inicial.pos, total - 1));
+    const bloco=lerSessao(chave)?.bloco??0;
+    const retomada=bloco>0?roteiro.findIndex(e=>'indiceBloco' in e&&e.indiceBloco===bloco):-1;
+    if (inicial.pos > 0 || retomada>0) return Math.max(retomada, Math.min(inicial.pos, total - 1));
     // Acertar a abertura não conclui o diálogo nem a transferência.
     const temProgresso = Object.keys(inicial.ex).length > 0 || Object.keys(inicial.voc).length > 0;
     return temProgresso ? primeiraEtapaPendente(roteiro, { ex: inicial.ex, voc: inicial.voc }, !!inicial.aberturaOk) : 0;
   });
+  useEffect(()=>{
+    const retomar=()=>{
+      const bloco=lerSessao(chave)?.bloco??0;
+      const destino=bloco>0?roteiro.findIndex(e=>'indiceBloco' in e&&e.indiceBloco===bloco):-1;
+      setIdx(i=>Math.max(i,destino,Math.min(total-1,lerSalvoCiclos(chave).pos)));
+    };
+    window.addEventListener('linvuu:retomada',retomar);
+    return ()=>window.removeEventListener('linvuu:retomada',retomar);
+  },[chave,total,uidAtual,roteiro]);
   const [resultados, setResultados] = useState<ResultadosSessao>({ ex: inicial.ex, voc: inicial.voc });
   const [aberturaOk, setAberturaOk] = useState(() => !!inicial.aberturaOk);
   const piloto = useMemo(() => pilotoAbertura(idioma, dia, explicacao), [idioma, dia, explicacao]);
@@ -893,7 +904,7 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
   const itensBloco: Exercicio[] = useMemo(() => { const b = sessao.blocos.find((x) => x.tipo === 'exercicios'); return b?.tipo === 'exercicios' ? b.itens : []; }, [sessao]);
 
   useEffect(() => { gravarSalvoCiclos(chave, { pos: idx, ...resultados, aberturaOk }); }, [chave, uidAtual, idx, resultados, aberturaOk]);
-  useEffect(() => { salvarSessao(chave, { bloco: 0, completa }); }, [chave, completa]);
+  useEffect(() => { salvarSessao(chave, { bloco: Math.max(lerSessao(chave)?.bloco??0, etapa && 'indiceBloco' in etapa ? etapa.indiceBloco : 0), completa }); }, [chave, completa, etapa]);
   useEffect(() => { parar(); if (primeira.current) { primeira.current = false; return; } tituloRef.current?.focus(); if (fase2) tituloRef.current?.closest('section')?.scrollIntoView({ block: 'start' });
     else window.scrollTo?.({ top: 0 });
   }, [idx, fase2]);

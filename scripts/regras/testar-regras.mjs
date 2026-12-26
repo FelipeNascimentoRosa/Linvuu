@@ -29,6 +29,11 @@ async function zerar() {
   });
 }
 
+for(const db of [ana(),bruno(),visitante()]){
+ const ref=doc(db,'users/ana-uid/progresso/diario');
+ await assertFails(getDoc(ref));
+ await assertFails(setDoc(ref,{diasPraticados:Array(401).fill('2026-12-26')}));
+}
 console.log('Cadastro (create em users/{uid})');
 await zerar(); await env.withSecurityRulesDisabled(async (c) => { await deleteDoc(doc(c.firestore(), 'users/ana-uid')); });
 await assertSucceeds(setDoc(doc(ana(), 'users/ana-uid'), perfil())); ok('cadastro válido do próprio usuário');

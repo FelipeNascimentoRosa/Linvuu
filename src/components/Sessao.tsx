@@ -430,6 +430,11 @@ export function Sessao({ mostrarOferta = false, sessao, idioma, aula, dia, proxi
   const exerciciosSessao = sessao.blocos.reduce((n, x) => n + (x.tipo === 'exercicios' ? x.itens.length : 0), 0);
   const chave = chaveSessao(idioma, aula, sessao.sessao);
   const total = sessao.blocos.length;
+  useEffect(()=>{
+    const retomar=()=>setIdx(i=>Math.max(i,Math.min(total-1,lerSessao(chave)?.bloco??0)));
+    window.addEventListener('linvuu:retomada',retomar);
+    return ()=>window.removeEventListener('linvuu:retomada',retomar);
+  },[chave,total]);
   const fimGratis = !APK && !compacta && dia === SESSOES_GRATIS && mostrarOferta;
   const [idx, setIdx] = useState(() => Math.min(lerSessao(chave)?.bloco ?? 0, total - 1));
   const [completa, setCompleta] = useState(() => lerSessao(chave)?.completa ?? false);

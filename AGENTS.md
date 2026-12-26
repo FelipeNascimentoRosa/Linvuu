@@ -1,3 +1,5 @@
+**Antes de qualquer tarefa, leia Feito.md na raiz do repositório. Atualize o registro ao entregar.**
+
 # Linvuu — instruções comuns para agentes
 
 **ENTRADA ÚNICA:** [`docs/linvuu-10-de-10/00-INDICE.md`](docs/linvuu-10-de-10/00-INDICE.md) — estado real (Vercel, Cloudflare, R2, GSC), tabela "mexer em X → ler Y", 6 manuais e o prompt de ativação. Leia o índice e só o manual da sua tarefa. `PAINEL.md`, `docs/CONTINUIDADE-2026-10-27.md`, `docs/ESTADO-ATUAL.md` e `docs/COORDENACAO-IA.md` foram **removidos em 25/11/2026** (falavam de Render); só o histórico do Git os guarda.

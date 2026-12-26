@@ -28,6 +28,8 @@ export function lerSalvoCiclos(c: string): SalvoCiclos {
 
 export function gravarSalvoCiclos(c: string, v: SalvoCiclos): void {
   try {
-    localStorage.setItem(chaveLocalCiclos(c), JSON.stringify(v));
+    const anterior=lerSalvoCiclos(c);
+    localStorage.setItem(chaveLocalCiclos(c), JSON.stringify({...v,pos:Math.max(v.pos,anterior.pos)}));
+    if(v.pos>anterior.pos)window.dispatchEvent(new Event('linvuu:pratica-local'));
   } catch { /* cheio ou bloqueado */ }
 }

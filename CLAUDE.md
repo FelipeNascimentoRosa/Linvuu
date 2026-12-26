@@ -1,3 +1,5 @@
+**Antes de qualquer tarefa, leia Feito.md na raiz do repositório. Atualize o registro ao entregar.**
+
 # CLAUDE.md — Linvuu
 
 > **Entrada única: [`docs/linvuu-10-de-10/00-INDICE.md`](docs/linvuu-10-de-10/00-INDICE.md)** (estado real, tabela "mexer em X → ler Y", 6 manuais). Este arquivo guarda só regras permanentes. Em conflito, **este arquivo manda nas regras; o índice e os manuais mandam nos fatos**. `PAINEL.md`, `docs/CONTINUIDADE-*`, `docs/ESTADO-ATUAL.md`, `docs/historico/` e `_para_apagar/` foram removidos em 25/11/2026 (falavam de Render).

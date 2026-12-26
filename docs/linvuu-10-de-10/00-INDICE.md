@@ -1,3 +1,5 @@
+**Antes de qualquer tarefa, leia Feito.md na raiz do repositório. Atualize o registro ao entregar.**
+
 # Linvuu 10/10 — índice, roteamento e prompt de ativação
 
 > Fonte única de entrada para qualquer IA ou conta (Claude, Codex, Gemini/Antigravity, DeepSeek). Substitui a leitura em cadeia de `PAINEL.md`, `CONTINUIDADE`, `ESTADO-ATUAL` e `COORDENACAO-IA`, **removidos em 25/11/2026** (falavam de Render; só o histórico do Git os guarda). Base: `main` em `c1737c48` (PRs #643, #644, #645), 25/11/2026. Antes de afirmar estado, meça ao vivo.

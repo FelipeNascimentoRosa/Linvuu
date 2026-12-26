@@ -1,3 +1,5 @@
+**Antes de qualquer tarefa, leia Feito.md na raiz do repositório. Atualize o registro ao entregar.**
+
 # Linvuu — instruções para DeepSeek v4.1
 
 **OBRIGATÓRIO, nesta ordem**, antes de qualquer linha de código:

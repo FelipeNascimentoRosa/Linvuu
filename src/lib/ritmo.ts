@@ -14,8 +14,9 @@ export function registrarPratica(){
   const dias=historico(),hoje=diaCivil();
   if(dias.includes(hoje))return;
   try{
-    localStorage.setItem(chave(),JSON.stringify([...dias.filter(d=>d<hoje),hoje]));
+    localStorage.setItem(chave(),JSON.stringify([...dias.filter(d=>d<hoje&&d>=hoje-399),hoje]));
     window.dispatchEvent(new Event(EVENTO_RITMO));
+    window.dispatchEvent(new Event('linvuu:pratica-local'));
   }catch{/* A aula continua sem armazenamento. */}
 }
 export function ritmo(dias=historico(),hoje=diaCivil()){
@@ -23,5 +24,6 @@ export function ritmo(dias=historico(),hoje=diaCivil()){
   let atual=0,melhor=0;
   lista.forEach((d,i)=>{atual=i>0&&lista[i-1]===d-1?atual+1:1;melhor=Math.max(melhor,atual)});
   const pausa=lista.length?hoje-lista[lista.length-1]:null;
+  if(arguments.length===0)try{melhor=Math.max(melhor,Number(localStorage.getItem(chave()+':melhor'))||0)}catch{}
   return {atual:pausa!==null&&pausa<=1?atual:0,melhor,pausa};
 }

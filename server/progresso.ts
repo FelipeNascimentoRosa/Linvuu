@@ -1,3 +1,4 @@
+import { civil, fundirDiario, isoDia } from '../src/lib/diario';
 // Progresso das aulas na conta do aluno (users/{uid}.licoesCompletas, formato "idioma:dia").
 // Só o servidor escreve esse campo (as regras do Firestore não deixam o navegador alterá-lo).
 import type { Express, Request, Response } from 'express';
@@ -15,6 +16,32 @@ function db() {
 }
 
 export function registrarProgresso(app: Express) {
+  app.post('/api/progresso/diario', async (req, res) => {
+    res.set('Cache-Control','private, no-store');
+    if (!projeto) { res.sendStatus(503); return; }
+    const u=await usuario(req);
+    if(!u){res.sendStatus(401);return;}
+    const {dias,posicoes,fuso}=req.body??{};
+    try {
+      if(typeof fuso!=='string'||!fuso||fuso.length>80||!Array.isArray(dias)||dias.length>400||
+         !posicoes||typeof posicoes!=='object'||Array.isArray(posicoes)||Object.keys(posicoes).length>100)throw Error();
+      const hoje=civil(fuso);
+      if(dias.some(d=>typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>isoDia(hoje)||isoDia(Date.parse(d)/86400000)!==d))throw Error();
+      fundirDiario({},dias,posicoes,fuso);
+    } catch {res.sendStatus(400);return;}
+    try {
+      const banco=db(), ref=banco.collection('users').doc(u.uid).collection('progresso').doc('diario');
+      const resultado=await banco.runTransaction(async tx=>{
+        const antes=(await tx.get(ref)).data()??{};
+        const novo=fundirDiario(antes,dias,posicoes,fuso);
+        const mudou=novo.fuso!==antes.fuso||novo.diasPraticados.join()!==antes.diasPraticados?.join()||
+          Object.keys(posicoes).some(k=>novo.posicoes[k]!==antes.posicoes?.[k]);
+        if(mudou)tx.set(ref,novo);
+        return {...novo,novosMarcos:novo.marcosAlcancados.filter(m=>!antes.marcosAlcancados?.includes(m))};
+      });
+      res.json(resultado);
+    } catch {res.sendStatus(503);}
+  });
   app.get('/api/progresso', async (req: Request, res: Response) => {
     if (!projeto) { res.status(503).json({ error: 'Indisponível no momento.' }); return; }
     const u = await usuario(req);
