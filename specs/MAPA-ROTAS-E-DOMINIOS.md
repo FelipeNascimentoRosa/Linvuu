@@ -122,6 +122,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/glossario/ru/utro` | sim | — | — |
 | `/gramatica` | sim | sim | en ↔ pt-BR |
 | `/gramatica/br` | — | sim | — |
+| `/gramatica/br/a-gente-vs-nos` | — | sim | — |
 | `/gramatica/br/comparing-instructions-por-and-para` | — | sim | — |
 | `/gramatica/br/connecting-ideas-future-and-personal-infinitive` | — | sim | — |
 | `/gramatica/br/essential-irregular-verbs-and-modals` | — | sim | — |
@@ -137,6 +138,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/br/simple-past` | — | sim | — |
 | `/gramatica/br/sounds-and-spelling` | — | sim | — |
 | `/gramatica/de` | sim | sim | en ↔ pt-BR |
+| `/gramatica/de/accusative-vs-dative-in` | — | sim | — |
 | `/gramatica/de/adjetivos-e-terminacoes` | sim | — | — |
 | `/gramatica/de/dativo` | sim | — | — |
 | `/gramatica/de/der-die-das` | sim | — | — |
@@ -208,11 +210,13 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/es/preterito-perfecto-e-indefinido` | sim | — | — |
 | `/gramatica/es/pronomes-de-objeto-e-imperativo` | sim | — | — |
 | `/gramatica/es/pronomes-ser-estar-e-artigos` | sim | — | — |
+| `/gramatica/es/saber-vs-conocer` | — | sim | — |
 | `/gramatica/es/sons-e-ortografia-do-espanhol` | sim | — | — |
 | `/gramatica/es/verbos-reflexivos-e-rotina` | sim | — | — |
 | `/gramatica/fr` | sim | sim | en ↔ pt-BR |
 | `/gramatica/fr/adjetivos-e-comparacao` | sim | — | — |
 | `/gramatica/fr/conectores-relativos-e-condicional` | sim | — | — |
+| `/gramatica/fr/depuis-vs-pendant` | — | sim | — |
 | `/gramatica/fr/futuro-pronomes-complemento-y-e-en` | sim | — | — |
 | `/gramatica/fr/genero-artigos-e-plural` | sim | — | — |
 | `/gramatica/fr/imparfait-ou-passe-compose` | sim | — | — |
@@ -254,6 +258,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/ru/horas-idade-comparativos-e-conectores` | sim | — | — |
 | `/gramatica/ru/passado-e-futuro` | sim | — | — |
 | `/gramatica/ru/plural-possessivos-e-adjetivos-nos-6-casos` | sim | — | — |
+| `/gramatica/ru/v-shkolu-vs-v-shkole` | — | sim | — |
 | `/gramatica/ru/verbos-de-movimento-e-prefixos` | sim | — | — |
 | `/gramatica/ru/verbos-no-presente` | sim | — | — |
 | `/guia-de-bolso` | sim | — | — |

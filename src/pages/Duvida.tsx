@@ -1,3 +1,5 @@
+import EnglishQuestion from './EnglishQuestion';
+import { questionAt } from '../lib/englishQuestions';
 import { CABECALHO_EM_BRANCO, nomeDaTabela } from '../lib/tabelaAcessivel';
 import { lazy, Suspense } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -29,6 +31,8 @@ function Tabela({ t, lang }: { t: TabelaDuvida; lang: string }) {
 
 export default function Duvida() {
   const { id = '', slug = '' } = useParams();
+  const question = questionAt('/gramatica/'+id+'/'+slug);
+  if (question) return LOCALE.codigo === 'en' ? <EnglishQuestion key={question.path} q={question} /> : <NaoEncontrada />;
   if (!duvidaPor(id, slug)) return <Suspense fallback={null}><GuiaGramatica idioma={id} slug={slug} /></Suspense>;
   return <DuvidaCurada id={id} slug={slug} />;
 }
