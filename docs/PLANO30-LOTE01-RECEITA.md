@@ -23,7 +23,7 @@ Testes adicionais: lint web/APK, segurança, navegador de compra e build/prerend
 
 `node --import tsx scripts/relatorio-cfo.ts --key-file <arquivo-local> --out <relatorio.md>`
 
-Conta Linvuu validada, modo live, apenas GET, sem PII ou credenciais no relatório. Os resultados separam .com.br, .com e não atribuídos; valores em BRL e USD nunca são somados. Anual avulso não é MRR recorrente. O relatório distingue caixa de vendas, taxas e movimentação total do saldo Stripe. Limite de 10.000 registros por consulta; ultrapassá-lo interrompe o relatório em vez de publicar totais incompletos.
+Conta Linvuu validada, modo live, apenas GET, sem PII ou credenciais no relatório. Os resultados separam .com.br, .com e não atribuídos; valores em BRL e USD nunca são somados. Anual avulso não é MRR recorrente. O relatório distingue caixa de vendas, taxas e movimentação total do saldo Stripe. Ao atingir 10.000 registros em qualquer consulta, o relatório é interrompido em vez de publicar totais possivelmente incompletos.
 
 Descontos recorrentes especiais, base histórica de churn, custos de infraestrutura/IA e projeção de LTV exigem dados próprios. Denominador zero é “não aplicável”. Documentar ausências; não extrapolar indicadores comerciais de testes.
 

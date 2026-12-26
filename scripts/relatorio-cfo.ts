@@ -17,6 +17,11 @@ const site = (url: string | undefined): Dominio => url === 'https://linvuu.com.b
 const id = (v: unknown): string | null => typeof v === 'string' ? v : v && typeof v === 'object' && 'id' in v ? String(v.id) : null;
 const dinheiro = (n: number) => (n / 100).toFixed(2);
 let etapa = 'conta';
+export function exigirListasCompletas(listas: readonly (readonly unknown[])[]) {
+  // autoPagingToArray para ao atingir limit; não avisa que há páginas restantes.
+  // Mesmo no caso exato de 10.000, exigir reconciliação em vez de assumir total.
+  if (listas.some(lista => lista.length >= 10_000)) throw new Error('limite-de-paginacao');
+}
 
 async function executar() {
   // Todas as operações abaixo são GET. Sem criação de cliente, cobrança ou evento.
@@ -34,6 +39,7 @@ async function executar() {
     stripe.charges.list({ limit: 100 }).autoPagingToArray({ limit: 10_000 }),
     stripe.refunds.list({ limit: 100 }).autoPagingToArray({ limit: 10_000 }),
   ]);
+  exigirListasCompletas([subs, sessoes, movimentos, cobrancas, reembolsos]);
   etapa = 'agregacao';
   const dominios: Dominio[] = ['linvuu.com.br', 'linvuu.com', 'nao-atribuido'];
   const porSub = new Map<string, Dominio>();
