@@ -3,7 +3,7 @@ description: "Instruções de trabalho e coordenação da Linvuu para todas as t
 alwaysApply: true
 ---
 # Linvuu — Cursor
-Primeira leitura antes de qualquer mudança: `docs/linvuu-10-de-10/00-INDICE.md` (entrada única: estado real, trava ativa, roteamento). Os docs datados de Render (PAINEL, CONTINUIDADE) foram removidos em 25/11/2026. Não presumir que Claude, ChatGPT, Gemini e Cursor tenham memória compartilhada; sincronizar via GitHub main/PRs/checks.
+Antes de qualquer tarefa leia Feito.md na raiz. Depois consulte `docs/linvuu-10-de-10/00-INDICE.md` (entrada única: estado real, trava ativa, roteamento). Os docs datados de Render (PAINEL, CONTINUIDADE) foram removidos em 25/11/2026. Não presumir que Claude, ChatGPT, Gemini e Cursor tenham memória compartilhada; sincronizar via GitHub main/PRs/checks.
 O documento normativo compartilhado é `AGENTS.md`. Leia-o por inteiro antes de propor ou alterar arquivos.
 Leia também as regras locais do diretório afetado (`.claude/rules/`).
 

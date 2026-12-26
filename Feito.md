@@ -4,7 +4,7 @@ Leia este registro antes de planejar ou editar. Atualize com data, evidências, 
 
 - 01 — PRs #833 e #834 integrados. Pagamento e entrega publicados nos dois domínios. Compra externa de teste ainda pendente.
 - 02 — PR #835 integrado. Worker f2ce176d-69bb-491f-8021-4fc673f455ec. Licenças nos sete PDFs e isolamento do pacote. O repositório principal público ainda expõe fontes pagas.
-- 03 — Em desenvolvimento. Sincronizar prática, retomada e migração de visitante. Não inferir datas por conclusões antigas.
+- 03 — PR #837. Prática diária por fuso, 400 dias, marcos 7/30/90 e retomada por conta. No teste com Firestore emulado e login simulado, celular e desktop recuperaram sete dias e posição 4. O aparelho Android físico ainda não foi validado. Consulte o PR e a Cloudflare para o estado da publicação.
 
 ## Prioridade comercial internacional
 

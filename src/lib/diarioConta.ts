@@ -97,6 +97,7 @@ export function conectarDiario(uid:string){
       const unidos=[...new Set([...datas(chave),...d.diasPraticados.map(x=>Date.parse(x)/86400000)])].sort((a,b)=>a-b).slice(-400);
       localStorage.setItem(chave,JSON.stringify(unidos));
       localStorage.setItem(chave+':melhor',String(d.melhorSequencia));
+      let avancou=false;
       const progresso='linvuu:progresso:v1:uid:'+uid;
       const sessoes=ler(progresso)??{};
       let alterado=false;
@@ -110,11 +111,11 @@ export function conectarDiario(uid:string){
           continue;
         }
         const atual=ler(base+k);
-        if(sessaoValida.test(k)&&pos>(atual?.pos??0))localStorage.setItem(base+k,JSON.stringify({...atual,pos}));
+        if(sessaoValida.test(k)&&pos>(atual?.pos??0)){avancou=true;localStorage.setItem(base+k,JSON.stringify({...atual,pos}))}
       }
       if(alterado)localStorage.setItem(progresso,JSON.stringify(sessoes));
       window.dispatchEvent(new Event(EVENTO_RITMO));
-      window.dispatchEvent(new Event('linvuu:retomada'));
+      if(avancou||alterado)window.dispatchEvent(new Event('linvuu:retomada'));
       for(const milestone of d.novosMarcos)void analytics.capture('streak_milestone_reached',{milestone,domain:dominio()});
     }
     void analytics.capture('cross_device_sync_completed',{domain:dominio()});
