@@ -70,7 +70,7 @@ export function verificacoesProducao(): Verificacao[] {
       const preco = process.env.STRIPE_PRICE_ID;
       if (!chave || !preco || !process.env.STRIPE_PRICE_ID_PLUS || !process.env.STRIPE_PRICE_ID_USD || !/^price_[a-zA-Z0-9]+$/.test(preco)) {
         // Diagnóstico do log: só a categoria, nunca o valor da variável.
-        console.error(`[Linvuu] prontidao stripe etapa=config categoria=${!chave || !preco ? 'variavel-ausente' : 'formato-preco'}`);
+        console.error(`[Linvuu] prontidao stripe etapa=config categoria=${!chave || !preco || !process.env.STRIPE_PRICE_ID_PLUS || !process.env.STRIPE_PRICE_ID_USD ? 'variavel-ausente' : 'formato-preco'}`);
         throw new Error('configuracao');
       }
       // Somente GET: verifica a chave e o preço configurado, sem criar cliente ou cobrança.

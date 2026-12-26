@@ -76,10 +76,10 @@ jobs:
         run: node --import tsx scripts/testar-audio-autorizacao.ts
       - name: Testar rota assetlinks (nunca publica fingerprint inventado)
         run: node --import tsx scripts/testar-assetlinks.ts
-      - name: Garantir que o checkout valida preços sem criar produtos no Stripe real
-        run: node --import tsx scripts/testar-contrato-billing.ts
       - name: Homologação financeira local nos dois domínios (sem cobranças)
         run: node --import tsx scripts/testar-homologacao-cfo.ts
+      - name: Garantir que o checkout valida preços sem criar produtos no Stripe real
+        run: node --import tsx scripts/testar-contrato-billing.ts
       - name: Testar notificações Stripe assinadas sem cobranças reais
         run: node --import tsx scripts/testar-billing-webhook.ts
       - name: Política de acesso pago (início na confirmação, soma de pacotes, reembolso, disputa, compra duplicada)
@@ -159,3 +159,5 @@ jobs:
           for i in 1 2 3; do npm audit --omit=dev --audit-level=high && exit 0; echo "tentativa $i falhou"; sleep 20; done; exit 1
       - name: Teste de segurança do servidor (cabeçalhos, API fechada, limite de uso)
         run: npm run testar:seguranca
+
+

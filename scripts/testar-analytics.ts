@@ -106,3 +106,18 @@ for (const id of ['en','fr','it','de','ru','es','br']) {
 }
 assert.equal(rotaAnalytics('/livros/ru?token=secret'), null);
 assert.equal(rotaAnalytics('/livros/br/capitulo/3'), null);
+{
+  const retorno = criarAnalytics(cfg, store, send);
+  retorno.choose('yes');
+  await retorno.capture('purchase_verified_client', { page: 'plans', domain: 'linvuu.com', currency: 'USD', billing_plan: 'anual', session_id: 'cs_secreto', uid: 'privado', email: 'privado@example.com' });
+  const evento = JSON.parse(String(calls.at(-1)!.init.body));
+  assert.equal(evento.event, 'purchase_verified_client');
+  assert.equal(evento.properties.domain, 'linvuu.com');
+  assert.equal(evento.properties.currency, 'USD');
+  assert.equal(evento.properties.billing_plan, 'anual');
+  assert.doesNotMatch(JSON.stringify(evento), /cs_secreto|privado|session_id/);
+  retorno.choose('no');
+  const n = calls.length;
+  await retorno.capture('purchase_verified_client', { domain: 'linvuu.com' });
+  assert.equal(calls.length, n);
+}

@@ -85,7 +85,7 @@ function cliente(u: { uid: string; email?: string }, idiomaEmails?: 'pt-BR' | 'e
 // Cada sessão paga e cada áudio pago perguntam se o acesso está ativo. Sem memória, eram 3 chamadas ao Stripe por arquivo
 // de áudio (dezenas por sessão), o que estoura o limite da API e deixa o site lento. A resposta vale 60 segundos por pessoa.
 const ACESSO_MS = 60_000;
-const acessos = new Map<string, { ate: number; registroEm?: number; p: Promise<Acesso> }>();
+const acessos = new Map<string, { ate: number; versaoRegistro: string | null; p: Promise<Acesso> }>();
 const renovou = new Map<string, number>();
 /** Registra antes de express.json: a assinatura Stripe depende dos bytes originais. */
 export function registrarNotificacoesCobranca(app: Express) {
@@ -103,15 +103,16 @@ async function acesso(u: { uid: string; email?: string }, renovar = false): Prom
   // Sempre consulte o registro compartilhado antes da memória local: o estorno
   // pode ter chegado a outro Worker. Falha de leitura exige consultar a origem.
   const registro = await lerRegistro(u.uid);
+  const versaoRegistro = registro ? JSON.stringify([registro.atualizadoEm, registro.acesso]) : null;
   const m = acessos.get(u.uid);
   // «renovar» ignora a memória, mas no máximo uma vez a cada 10 s por pessoa (cada renovação custa 2 chamadas ao Stripe).
   const pode = renovar && t - (renovou.get(u.uid) ?? 0) > 10_000;
-  if (m && m.ate > t && !pode && registro?.atualizadoEm != null && registro.atualizadoEm === m.registroEm) return m.p;
+  if (m && m.ate > t && !pode && versaoRegistro !== null && versaoRegistro === m.versaoRegistro) return m.p;
   if (pode) renovou.set(u.uid, t);
   // Registro gravado pelo webhook (vale para todas as instâncias) só como atalho para «tem acesso»; sem acesso, vencido ou «renovar»,
   // relê as duas origens (Stripe e Google Play).
   const p = Promise.resolve(pode ? null : registro).then((r) => acessoDoRegistro(r) ?? consultarAcesso(u));
-  acessos.set(u.uid, { ate: t + ACESSO_MS, registroEm: registro?.atualizadoEm, p });
+  acessos.set(u.uid, { ate: t + ACESSO_MS, versaoRegistro, p });
   void p.then(a => {
     const item = acessos.get(u.uid);
     if (item?.p !== p) return;
@@ -428,7 +429,10 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
       const pago = sessao.payment_status === 'paid';
       const ativa = pago && (await acesso(u, true)).ativa;
       res.json({ pago, ativa, plano: sessao.metadata?.plano, moeda: sessao.currency });
-    } catch { res.status(503).json({ error: 'Não foi possível confirmar o pagamento.' }); }
+    } catch (erro) {
+      const inexistente = (erro as { code?: string })?.code === 'resource_missing';
+      res.status(inexistente ? 404 : 503).json({ error: inexistente ? 'Sessão indisponível.' : 'Não foi possível confirmar o pagamento.' });
+    }
   });
 
   app.post('/api/billing/portal', async (req: Request, res: Response) => {

@@ -346,7 +346,7 @@ try {
   // Outro Worker já processou o estorno. Este processo ainda tem acesso em memória;
   // uma requisição de áudio deve observar o registro novo sem visitar /status.
   registrosPorUid.set(uidAluno, { ...registrosPorUid.get(uidAluno),
-    atualizadoEm: Date.now() + 1, acesso: { ativa: false, via: null, status: null, ate: null, cancelaEm: null } });
+    acesso: { ativa: false, via: null, status: null, ate: null, cancelaEm: null } });
   assert.equal((await httpReq('linvuu.com.br', audioUrl, { uid: uidAluno })).status, 403, 'revogação em outro Worker invalida memória local');
   assert.equal((await mandarWebhook({ id: 'evt_refund', type: 'charge.refunded', data: { object: { id: 'ch_1', customer: cusAluno, payment_intent: 'pi_pix_1', amount: 50000, amount_refunded: 50000, refunded: true } } })).status, 200);
   assert.equal((await httpReq('linvuu.com.br', '/api/billing/status', { uid: uidAluno })).json.ativa, false);
