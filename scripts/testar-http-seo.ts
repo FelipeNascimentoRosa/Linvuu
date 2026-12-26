@@ -1,3 +1,4 @@
+import { questions } from '../src/lib/englishQuestions.ts';
 import assert from 'node:assert/strict';
 import { redirecionamentoDeDominio } from '../server/dominio.ts';
 import { spawn } from 'node:child_process';
@@ -163,7 +164,7 @@ try {
       })));
       entradas.set(loc, new Set());
     }
-    assert.equal(urls.size, host.endsWith('.br') ? 232 : 54, host); // +42 e +8 verbetes // 57 e 30 antes dos 110 guias de gramática (96 no .com.br, 14 no .com); +15 guias de russo e /revisao (03/12); +7 no .com.br (hub e 6 glossários) e +2 no .com (hub e glossário br) em 03/12; +14 no .com.br (Guia de bolso: hub, inglês e 12 situações) em 04/12
+    assert.equal(urls.size, host.endsWith('.br') ? 232 : 59, host); // +42 e +8 verbetes // 57 e 30 antes dos 110 guias de gramática (96 no .com.br, 14 no .com); +15 guias de russo e /revisao (03/12); +7 no .com.br (hub e 6 glossários) e +2 no .com (hub e glossário br) em 03/12; +14 no .com.br (Guia de bolso: hub, inglês e 12 situações) em 04/12
     let pares = 0;
     for (const [loc, xml] of urls) {
       if (xml.size) {
@@ -180,6 +181,18 @@ try {
       }
       for (const destino of links.get(loc)!) {
         if (destino !== loc) entradas.get(destino)?.add(loc);
+      }
+    }
+    assert.equal(questions.length, 5);
+    for (const q of questions) {
+      const url = 'https://' + host + q.path;
+      assert.equal(urls.has(url), host === 'linvuu.com', url);
+      if (host === 'linvuu.com') {
+        const id = q.path.split('/')[2];
+        for (const section of ['curso', 'gramatica']) {
+          const source = 'https://' + host + '/' + section + '/' + id;
+          assert.ok(entradas.get(url)?.has(source), source + ' -> ' + url);
+        }
       }
     }
     assert.equal(pares, 24, host);
