@@ -36,7 +36,7 @@ export default function CursoBr() {
         <div>
           <h1 className="pagina-h1">Brazilian Portuguese course for English speakers</h1>
           <p className="curso-nativo" lang="pt-BR">{c.h1b}</p>
-          <p className="lead">{import.meta.env.VITE_ALVO !== 'apk' ? chamadaCurso('br',true) : c.lead(grupos.length || 62)}</p>
+          <p className="lead">{import.meta.env.VITE_ALVO !== 'apk' ? `Learn Brazilian Portuguese online from zero to B1 in 62 lessons. Each lesson has four sessions, so the first two lessons give you eight free sessions. ${chamadaCurso('br',true)}` : c.lead(grupos.length || 62)}</p>
           <div className="curso-fatos">
             <span>{c.sessoes(stats?.total ?? 248)}</span><span>{c.doZero}</span><span>{c.gratis(SESSOES_GRATIS)}</span>
             <Link to="/gramatica/br" className="link-gramatica">{t.cursoPagina.gramatica(c.h1)}</Link>
@@ -46,6 +46,15 @@ export default function CursoBr() {
       </header>
       {import.meta.env.VITE_ALVO !== 'apk' && !feitos.size && <SituacaoCurso id="br" nome="Brazilian Portuguese" />}
       {import.meta.env.VITE_ALVO !== 'apk' && <DiagnosticoNivel idiomaInicial="br" />}
+      {import.meta.env.VITE_ALVO !== 'apk' && <section aria-labelledby="br-shortcuts" className="curso-materiais">
+        <h2 id="br-shortcuts" className="pagina-h2">Which part of Brazilian Portuguese trips you up?</h2>
+        <ul className="curso-materiais-lista">
+          <li><Link to="/gramatica/br/sounds-and-spelling">How do you pronounce pão?</Link><span>Compare <i lang="pt-BR">pão</i> (bread) with <i lang="pt-BR">pau</i> (stick). In the first word, air also flows through your nose.</span></li>
+          <li><Link to="/gramatica/br/ser-or-estar-and-there-is">Ser vs estar</Link><span><i lang="pt-BR">Ela é quieta</i> describes her personality. <i lang="pt-BR">Ela está quieta</i> tells you how she is acting right now.</span></li>
+          <li><Link to="/gramatica/br/comparing-instructions-por-and-para">Por vs para</Link><span><i lang="pt-BR">Comprei flores para Ana</i> tells you who gets the flowers. <i lang="pt-BR">Paguei pelas flores</i> tells you what I paid for. Here, <i lang="pt-BR">por + as</i> becomes <i lang="pt-BR">pelas</i>.</span></li>
+          <li><Link to="/gramatica/br/imperfect-or-simple-past">When do you use the imperfect?</Link><span><i lang="pt-BR">Eu estudava quando ela chegou.</i> I was studying when she arrived. The ongoing action sets the scene for the arrival.</span></li>
+        </ul>
+      </section>}
       <section aria-labelledby="course-introduction"><h2 id="course-introduction">{APRESENTACOES_CURSO_EN.br.titulo}</h2>{APRESENTACOES_CURSO_EN.br.paragrafos.map((p) => <p key={p}>{p}</p>)}</section>
       {import.meta.env.VITE_ALVO !== 'apk' && <section aria-labelledby="br-livro" className="curso-materiais">
         <h2 id="br-livro" className="pagina-h2">Read the Brazilian Portuguese book free</h2>
