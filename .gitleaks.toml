@@ -5,8 +5,7 @@ useDefault = true
 # Autorizado por Felipe em 18/11/2026: exemplos de token truncados na DOCUMENTACAO de duas skills de terceiros
 # (firebase-apk-scanner / trailofbits e seo / claude-seo). Sao ilustracoes de vulnerabilidade, nao credenciais.
 # Escopo: somente estes 2 arquivos; qualquer outro caminho continua varrido.
-# Formato [allowlist] porque o gitleaks 8.21.2 do CI nao le [[allowlists]] (so a partir da 8.25).
-[allowlist]
+[[allowlists]]
 description = "Tokens de exemplo na documentacao de skills de terceiros (2 arquivos)"
 paths = [
   '''^\.claude/skills/firebase-apk-scanner/references/vulnerabilities\.md$''',

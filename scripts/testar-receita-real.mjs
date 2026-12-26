@@ -105,7 +105,7 @@ const { configurarCloudflare } = await import('../server/cf-fs.ts');
 const mp3PagoV2 = new Uint8Array([0x49, 0x44, 0x33, 0x04, 0x10, 0x20, 0x30, 0x40, 0x50, 0x60]);
 let leiturasAudioBucket = 0;
 
-const { livrosPdf } = await import('../server/livros-catalogo.ts');
+import livrosPdf from '../server/licencas-pdf.json' with { type: 'json' };
 let leiturasPdf = 0;
 const consultarPdf = uid => httpReq('linvuu.com.br', '/api/livros/ru/pdf', { uid, headers: { range: 'bytes=0-4' } });
 configurarCloudflare({
