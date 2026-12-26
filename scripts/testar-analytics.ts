@@ -5,6 +5,7 @@ const calls:{url:string;init:RequestInit}[]=[];
 const send=(async(url:unknown,init:RequestInit)=>{calls.push({url:String(url),init});return new Response('{}',{status:200});}) as typeof fetch;
 const cfg={token:'phc_fixture_not_a_real_token',host:'https://us.i.posthog.com',platform:'web' as const,environment:'test' as const,locale:'pt-BR',version:'test'};
 const a=criarAnalytics(cfg,store,send);
+await a.capture('purchase_verified_client',{page:'plans',domain:'linvuu.com',currency:'USD'});assert.equal(calls.length,0);
 await a.capture('page_viewed',{page:'home'});assert.equal(calls.length,0);assert.equal(data.has(ANALYTICS_ID),false);
 // O consentimento antigo de medição não autoriza este fornecedor.
 data.set('linvuu:medicao:v1','sim');await a.capture('page_viewed');assert.equal(calls.length,0);
@@ -105,3 +106,18 @@ for (const id of ['en','fr','it','de','ru','es','br']) {
 }
 assert.equal(rotaAnalytics('/livros/ru?token=secret'), null);
 assert.equal(rotaAnalytics('/livros/br/capitulo/3'), null);
+{
+  const retorno = criarAnalytics(cfg, store, send);
+  retorno.choose('yes');
+  await retorno.capture('purchase_verified_client', { page: 'plans', domain: 'linvuu.com', currency: 'USD', billing_plan: 'anual', session_id: 'cs_secreto', uid: 'privado', email: 'privado@example.com' });
+  const evento = JSON.parse(String(calls.at(-1)!.init.body));
+  assert.equal(evento.event, 'purchase_verified_client');
+  assert.equal(evento.properties.domain, 'linvuu.com');
+  assert.equal(evento.properties.currency, 'USD');
+  assert.equal(evento.properties.billing_plan, 'anual');
+  assert.doesNotMatch(JSON.stringify(evento), /cs_secreto|privado|session_id/);
+  retorno.choose('no');
+  const n = calls.length;
+  await retorno.capture('purchase_verified_client', { domain: 'linvuu.com' });
+  assert.equal(calls.length, n);
+}

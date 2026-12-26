@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { criarVerificadorProntidao } from '../server/prontidao';
+import { criarVerificadorProntidao, verificacoesProducao } from '../server/prontidao';
+import { configurarCloudflare, type CfR2BucketBinding } from '../server/cf-fs';
 
 let chamadas = 0;
 let agora = 1000;
@@ -40,3 +41,19 @@ assert.equal(iniciou, 1, 'dependencia que ignora cancelamento nao acumula trabal
 liberar();
 await new Promise((resolve) => setTimeout(resolve, 0));
 console.log('prontidao: cache, concorrencia, timeout e redacao verificados sem servicos reais.');
+const entrega = verificacoesProducao().find(v => v.nome === 'entrega')!;
+const sinal = new AbortController().signal;
+configurarCloudflare({});
+await assert.rejects(entrega.verificar(sinal));
+const bucket = { get: async () => null, head: async () => null } as CfR2BucketBinding;
+configurarCloudflare({ CONTENT_BUCKET: bucket, AUDIO_BUCKET: bucket });
+await assert.rejects(entrega.verificar(sinal), 'livros são necessários');
+configurarCloudflare({ CONTENT_BUCKET: bucket, AUDIO_BUCKET: bucket, LIVROS_BUCKET: bucket });
+await entrega.verificar(sinal);
+const antigo = { ...process.env };
+process.env.STRIPE_SECRET_KEY = 'teste';
+process.env.STRIPE_PRICE_ID = 'price_teste';
+delete process.env.STRIPE_PRICE_ID_USD;
+await assert.rejects(verificacoesProducao().find(v => v.nome === 'stripe')!.verificar(sinal), 'mensal USD ausente não pode aprovar os dois sites');
+process.env = antigo;
+console.log('prontidao: três bindings e preço USD obrigatório verificados.');

@@ -22,6 +22,7 @@ Object.assign(process.env, {
 const realStripe = new Stripe('sk_test_receita_real');
 let ultimoCheckoutParams = null;
 let chamadasCheckoutCreate = 0;
+let sessaoRetorno = null;
 
 const registrosPorUid = new Map();
 const pagamentosPorCustomer = new Map();
@@ -53,6 +54,7 @@ const stripeMock = {
   },
   checkout: {
     sessions: {
+      retrieve: async () => sessaoRetorno,
       list: ({ customer, payment_intent }) => {
         if (payment_intent) {
           const achadas = [...pagamentosPorCustomer.values()].flat().filter((s) => s.payment_intent?.id === payment_intent);
@@ -76,6 +78,11 @@ const stripeMock = {
 
 mock.module('stripe', { defaultExport: class { constructor() { return stripeMock; } } });
 const substituir = (mod, namedExports) => mock.module(mod, { namedExports });
+const recibos = new Set();
+substituir('../server/webhook-recibos.ts', { recibosWebhook: {
+  reservar: async id => recibos.has(id) ? { estado: 'concluido' } : { estado: 'processar', dono: id },
+  concluir: async id => { recibos.add(id); }, liberar: async () => {},
+} });
 substituir('firebase-admin/auth', { getAuth: () => ({ verifyIdToken: async (tok) => ({ uid: tok, email: `${tok}@linvuu.test` }) }) });
 substituir('../server/firebase-admin.ts', { firebaseAdmin: () => ({}), projetoFirebase: 'demo-local' });
 substituir('../server/play.ts', { consultarPlay: async () => null, playConfigurado: () => false });
@@ -105,8 +112,8 @@ configurarCloudflare({
   LIVROS_BUCKET: {
     get: async (key, { range }) => {
       leiturasPdf++;
-      const livro = livrosPdf.find(l => l.id === 'ru');
-      assert.equal(key, livro.key);
+      const livro = livrosPdf.find(l => l.key === key);
+      assert.ok(livro && ['ru', 'br'].includes(livro.id));
       assert.deepEqual(range, { offset: 0, length: 5 });
       return { size: livro.bytes, range, body: new ReadableStream({ start(c) { c.enqueue(Buffer.from('%PDF-')); c.close(); } }) };
     },
@@ -114,6 +121,9 @@ configurarCloudflare({
   CONTENT_BUCKET: {
     head: async (k) => (k === 'server/conteudo/gramatica-ru.html' ? { size: 42 } : null),
     get: async (k) => {
+      if (/^content\/idiomas\/ru\/(en\/)?dia-009\.json$/.test(k)) {
+        return { text: async () => JSON.stringify({ idioma: 'ru', explicacaoEm: k.includes('/en/') ? 'en' : 'pt', dia: 9 }) };
+      }
       if (k !== 'server/conteudo/gramatica-ru.html') return null;
       const html = '<html><body><h1>Gramatica Russa</h1></body></html>';
       return {
@@ -231,7 +241,7 @@ try {
     assert.equal(ultimoCheckoutParams.client_reference_id, uid);
     assert.equal(ultimoCheckoutParams.metadata.uid, uid);
     assert.equal(ultimoCheckoutParams.metadata.site, `https://${esp.host}`);
-    assert.equal(ultimoCheckoutParams.success_url, `https://${esp.host}/assinatura?ok=1`);
+    assert.equal(ultimoCheckoutParams.success_url, `https://${esp.host}/assinatura?ok=1&session_id={CHECKOUT_SESSION_ID}`);
     assert.equal(ultimoCheckoutParams.cancel_url, `https://${esp.host}/assinatura`);
     assert.equal(ultimoCheckoutParams.allow_promotion_codes, esp.promo);
     const li = ultimoCheckoutParams.line_items[0];
@@ -253,6 +263,10 @@ try {
   const audioUrl = '/api/audio/en/0a1b2c3d.mp3';
 
   assert.equal((await httpReq('linvuu.com.br', '/api/billing/status', { uid: uidAluno })).json.ativa, false);
+  for (const host of ['linvuu.com.br', 'linvuu.com']) {
+    assert.equal((await httpReq(host, '/api/aula/ru/9')).status, 401);
+    assert.equal((await httpReq(host, '/api/aula/ru/9', { uid: uidAluno })).status, 403);
+  }
   const leiturasAntes = leiturasAudioBucket;
   assert.equal((await httpReq('linvuu.com.br', audioUrl, { uid: uidAluno })).status, 403);
   assert.equal(leiturasAudioBucket, leiturasAntes);
@@ -298,6 +312,27 @@ try {
   assert.equal((await httpReq('linvuu.com.br', audioUrl, { uid: uidAluno, headers: { Range: 'bytes=99-120' } })).status, 416);
   assert.equal((await httpReq('linvuu.com.br', '/api/livros/gramatica-ru', { uid: uidAluno })).status, 200);
   assert.equal((await consultarPdf(uidAluno)).status, 206);
+  for (const host of ['linvuu.com.br', 'linvuu.com']) {
+    sessaoRetorno = { customer: cusAluno, client_reference_id: uidAluno, payment_status: 'paid', currency: host.endsWith('.br') ? 'brl' : 'usd', metadata: { site: `https://${host}`, plano: 'anual' } };
+    const rota = '/api/billing/confirmacao?session_id=cs_test_retorno';
+    assert.equal((await httpReq(host, rota)).status, 401);
+    assert.equal((await httpReq(host, rota, { uid: uidSegundaConta })).status, 404);
+    assert.equal((await httpReq(host, rota, { uid: uidAluno })).json.pago, true);
+    assert.equal((await httpReq(host, rota, { uid: uidAluno })).json.ativa, true);
+    const outro = host.endsWith('.br') ? 'linvuu.com' : 'linvuu.com.br';
+    assert.equal((await httpReq(outro, rota, { uid: uidAluno })).status, 404);
+    sessaoRetorno.payment_status = 'unpaid';
+    assert.equal((await httpReq(host, rota, { uid: uidAluno })).json.pago, false);
+    assert.equal((await httpReq(host, rota, { uid: uidAluno })).json.ativa, false);
+  }
+  for (const host of ['linvuu.com.br', 'linvuu.com']) {
+    const aula = await httpReq(host, '/api/aula/ru/9', { uid: uidAluno });
+    assert.equal(aula.status, 200);
+    assert.equal(aula.json.explicacaoEm, host.endsWith('.br') ? 'pt' : 'en');
+    assert.equal(aula.headers['cache-control'], 'private, no-store');
+  }
+  assert.equal((await httpReq('linvuu.com', '/api/livros/br/pdf', { uid: uidAluno, headers: { range: 'bytes=0-4' } })).status, 206);
+  assert.equal((await httpReq('linvuu.com', audioUrl, { uid: uidAluno, headers: { range: 'bytes=0-4' } })).status, 206);
 
   const leiturasAntesConta2 = leiturasAudioBucket;
   assert.equal((await httpReq('linvuu.com.br', audioUrl, { uid: uidSegundaConta })).status, 403);
@@ -308,13 +343,23 @@ try {
   // Estorno revoga acesso, áudio e livro
   pagamentosPorCustomer.get(cusAluno)[0].payment_intent.latest_charge.refunded = true;
   pagamentosPorCustomer.get(cusAluno)[0].payment_intent.latest_charge.amount_refunded = 50000;
+  // Outro Worker já processou o estorno. Este processo ainda tem acesso em memória;
+  // uma requisição de áudio deve observar o registro novo sem visitar /status.
+  registrosPorUid.set(uidAluno, { ...registrosPorUid.get(uidAluno),
+    acesso: { ativa: false, via: null, status: null, ate: null, cancelaEm: null } });
+  assert.equal((await httpReq('linvuu.com.br', audioUrl, { uid: uidAluno })).status, 403, 'revogação em outro Worker invalida memória local');
   assert.equal((await mandarWebhook({ id: 'evt_refund', type: 'charge.refunded', data: { object: { id: 'ch_1', customer: cusAluno, payment_intent: 'pi_pix_1', amount: 50000, amount_refunded: 50000, refunded: true } } })).status, 200);
   assert.equal((await httpReq('linvuu.com.br', '/api/billing/status', { uid: uidAluno })).json.ativa, false);
   assert.equal((await httpReq('linvuu.com.br', audioUrl, { uid: uidAluno })).status, 403);
   assert.equal((await httpReq('linvuu.com.br', '/api/livros/gramatica-ru', { uid: uidAluno })).status, 402);
   assert.equal((await consultarPdf(uidAluno)).status, 402);
 
-  assert.equal(leiturasPdf, 1);
+  assert.equal(leiturasPdf, 2);
+  for (const host of ['linvuu.com.br', 'linvuu.com']) {
+    assert.equal((await httpReq(host, '/api/aula/ru/9', { uid: uidAluno })).status, 403);
+  }
+  assert.equal((await httpReq('linvuu.com', '/api/livros/br/pdf', { uid: uidAluno })).status, 402);
+  assert.equal((await httpReq('linvuu.com', audioUrl, { uid: uidAluno })).status, 403);
   // Confirmação atrasada após estorno não deve reabrir o acesso.
   const statusAluno = async () => (await httpReq('linvuu.com.br', '/api/billing/status', { uid: uidAluno })).json.ativa;
   assert.equal((await mandarWebhook({ id: 'evt_pix_tardio', type: 'checkout.session.async_payment_succeeded',

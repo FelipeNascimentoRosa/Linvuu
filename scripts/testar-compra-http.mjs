@@ -31,6 +31,9 @@ const fake = {
   billingPortal: { sessions: {create: async params => { portal=params;return {url:'https://billing.stripe.test/local'}; }} },
 };
 mock.module('stripe',{defaultExport:class { constructor(){ return fake; } }});
+mock.module('../server/webhook-recibos.ts', { namedExports: { recibosWebhook: {
+  reservar: async id => ({ estado: 'processar', dono: id }), concluir: async () => {}, liberar: async () => {},
+} } });
 const substituir = (nome,namedExports) => mock.module(nome,{namedExports});
 substituir('firebase-admin/auth',{getAuth:()=>({verifyIdToken:async uid=>({uid})})});
 substituir('../server/firebase-admin.ts',{firebaseAdmin:()=>({}),projetoFirebase:'demo-local'});
@@ -94,7 +97,7 @@ try {
       assert.equal(bruto.client_reference_id,uid);
       assert.equal(bruto.metadata.plano,plano);
       assert.equal(bruto.locale,usd?'en':'pt-BR');
-      assert.equal(bruto.success_url,base+'?ok=1');
+      assert.equal(bruto.success_url,base+'?ok=1&session_id={CHECKOUT_SESSION_ID}');
       assert.equal(bruto.cancel_url,base);
       assert.equal(bruto.allow_promotion_codes,host === 'linvuu.com.br' && plano === 'mensal',
         'FUNDADORES só deve aparecer no plano mensal brasileiro');

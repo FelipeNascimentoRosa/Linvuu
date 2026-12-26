@@ -59,6 +59,7 @@ export function configurarCloudflare(b: CfBindings, hot?: HotBundle): void {
 }
 
 export const cfLivrosBucket = () => bindings.LIVROS_BUCKET;
+export const cfContentBucket = () => bindings.CONTENT_BUCKET;
 
 export function cfAudioBucket(): CfR2BucketBinding | undefined {
   return bindings.AUDIO_BUCKET;

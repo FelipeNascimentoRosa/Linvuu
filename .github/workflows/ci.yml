@@ -76,6 +76,8 @@ jobs:
         run: node --import tsx scripts/testar-audio-autorizacao.ts
       - name: Testar rota assetlinks (nunca publica fingerprint inventado)
         run: node --import tsx scripts/testar-assetlinks.ts
+      - name: Homologação financeira local nos dois domínios (sem cobranças)
+        run: node --import tsx scripts/testar-homologacao-cfo.ts
       - name: Garantir que o checkout valida preços sem criar produtos no Stripe real
         run: node --import tsx scripts/testar-contrato-billing.ts
       - name: Testar notificações Stripe assinadas sem cobranças reais

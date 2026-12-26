@@ -20,6 +20,7 @@ async function chamar(caminho: string, metodo: 'GET' | 'POST', corpo?: object) {
 }
 
 export type Plano = 'mensal' | 'anual' | 'anual-pix' | 'plus';
+export const confirmarRetorno = (sessao: string) => chamar(`confirmacao?session_id=${encodeURIComponent(sessao)}`, 'GET');
 
 const cookie = (nome: string) => document.cookie.split('; ').find((c) => c.startsWith(nome + '='))?.slice(nome.length + 1);
 /** O que a compra leva para a medição feita no servidor: só o que a pessoa autorizou (análise e/ou publicidade). */
