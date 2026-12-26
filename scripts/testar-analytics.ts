@@ -5,6 +5,7 @@ const calls:{url:string;init:RequestInit}[]=[];
 const send=(async(url:unknown,init:RequestInit)=>{calls.push({url:String(url),init});return new Response('{}',{status:200});}) as typeof fetch;
 const cfg={token:'phc_fixture_not_a_real_token',host:'https://us.i.posthog.com',platform:'web' as const,environment:'test' as const,locale:'pt-BR',version:'test'};
 const a=criarAnalytics(cfg,store,send);
+await a.capture('purchase_verified_client',{page:'plans',domain:'linvuu.com',currency:'USD'});assert.equal(calls.length,0);
 await a.capture('page_viewed',{page:'home'});assert.equal(calls.length,0);assert.equal(data.has(ANALYTICS_ID),false);
 // O consentimento antigo de medição não autoriza este fornecedor.
 data.set('linvuu:medicao:v1','sim');await a.capture('page_viewed');assert.equal(calls.length,0);

@@ -3,6 +3,7 @@
 // Falha em `invalidar` responde 500: o Stripe repete a entrega.
 import express, { type Express } from 'express';
 import Stripe from 'stripe';
+import type { RecibosWebhook } from './webhook-recibos';
 
 export const EVENTOS_COBRANCA = [
   'checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.async_payment_failed',
@@ -20,9 +21,10 @@ type Dependencias = {
   invalidar: (clienteId: string, evento: Stripe.Event) => void | Promise<void>;
   // Injetável nos testes; em produção usa o relógio real para expirar recibos.
   agora?: () => number;
+  recibos?: RecibosWebhook;
 };
 
-/** A ausência de banco não exige recibos duráveis: repetir invalidação é seguro. */
+/** Em produção a reserva durável impede processamento simultâneo entre Workers. */
 export function registrarWebhookCobranca(app: Express, deps: Dependencias) {
   const recebidos = new Map<string, number>();
   const agora = deps.agora ?? Date.now;
@@ -46,7 +48,14 @@ export function registrarWebhookCobranca(app: Express, deps: Dependencias) {
     const t = agora();
     for (const [id, ate] of recebidos) if (ate <= t) recebidos.delete(id);
     if ((recebidos.get(evento.id) ?? 0) > t) { res.json({ received: true }); return; }
+    let dono: string | undefined;
     try {
+      if (deps.recibos) {
+        const reserva = await deps.recibos.reservar(evento.id);
+        if (reserva.estado === 'concluido') { res.json({ received: true }); return; }
+        if (reserva.estado === 'ocupado') { res.status(503).json({ error: 'Notificação em processamento.' }); return; }
+        dono = reserva.dono;
+      }
       const objeto = evento.data.object as Objeto;
       let cliente = typeof objeto.customer === 'string' ? objeto.customer : objeto.customer?.id;
       // Disputas referenciam a cobrança; elas não trazem customer diretamente.
@@ -56,11 +65,15 @@ export function registrarWebhookCobranca(app: Express, deps: Dependencias) {
         cliente = typeof charge.customer === 'string' ? charge.customer : charge.customer?.id;
       }
       if (cliente) await deps.invalidar(cliente, evento);
+      if (dono) await deps.recibos!.concluir(evento.id, dono);
       // Guarda só após processar; falhas transitórias voltam 500 para o Stripe tentar novamente.
       if (recebidos.size >= 10_000) recebidos.delete(recebidos.keys().next().value!);
       recebidos.set(evento.id, t + prazo);
       res.json({ received: true });
     } catch {
+      if (dono) {
+        try { await deps.recibos!.liberar(evento.id, dono); } catch { /* a reserva expira e permite retry */ }
+      }
       // Sem payload, dados pessoais, chaves ou objetos Stripe nos logs.
       console.error('[Linvuu] Não foi possível processar notificação Stripe.');
       res.status(500).json({ error: 'Não foi possível processar a notificação.' });

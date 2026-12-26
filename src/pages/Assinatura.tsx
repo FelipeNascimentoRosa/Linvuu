@@ -11,7 +11,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import type { Plano } from '../lib/assinatura';
 import { Navegacao } from '../components/Navegacao';
 import { useAuth } from '../lib/AuthContext';
-import { abrir, useAssinatura } from '../lib/assinatura';
+import { abrir, useAssinatura, confirmarRetorno } from '../lib/assinatura';
 import { AULAS_GRATIS, precosDo, FUNDADORES } from '../config/planos';
 import { emailOficial } from '../config/site';
 import { usePageTitle } from '../lib/usePageTitle';
@@ -51,6 +51,21 @@ export default function Assinatura() {
   useEffect(() => { if (params.get('ok') === '1') void analytics.capture('checkout_returned', { page: 'plans' }); }, [params]);
 
   const voltou = params.get('ok') === '1';
+  const sessaoRetorno = params.get('session_id');
+  const compraMedida = useRef<string | null>(null);
+  useEffect(() => {
+    if (!voltou || !sessaoRetorno || !usuario || !a.ativa || analytics.choice() !== 'yes' || compraMedida.current === sessaoRetorno) return;
+    let vivo = true;
+    void confirmarRetorno(sessaoRetorno).then(async r => {
+      if (!vivo || !r.pago || !r.ativa || compraMedida.current === sessaoRetorno) return;
+      compraMedida.current = sessaoRetorno;
+      // Não enviar o identificador da sessão ou do usuário. Evento de diagnóstico
+      // do retorno; receita e conversão única continuam sendo medidas no servidor.
+      await analytics.capture('purchase_verified_client', { page: 'plans', billing_plan: r.plano,
+        domain: LOCALE.codigo === 'pt-BR' ? 'linvuu.com.br' : 'linvuu.com', currency: r.moeda?.toUpperCase() });
+    }).catch(() => {});
+    return () => { vivo = false; };
+  }, [voltou, sessaoRetorno, usuario, a.ativa]);
   const pendente = voltou && !!usuario && !a.ativa;
   const tentativas = useRef(0);
   useEffect(() => {

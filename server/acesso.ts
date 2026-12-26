@@ -29,7 +29,24 @@ export async function lerRegistro(uid: string): Promise<Registro | null> {
 }
 
 export async function gravarRegistro(uid: string, dados: Omit<Partial<Registro>, 'uid'>): Promise<void> {
-  try { await db().collection(COLECAO).doc(uid).set({ ...dados, uid }, { merge: true }); } catch (e) { avisar(e); }
+  // Uma confirmação financeira só termina após persistir o direito. Deixar o erro
+  // chegar ao webhook produz 500 e permite uma nova entrega da Stripe.
+  try {
+    const banco = db();
+    const ref = banco.collection(COLECAO).doc(uid);
+    if (dados.pagamentos) {
+      // Eventos distintos do mesmo pagamento também podem chegar fora de ordem.
+      // Preserve a primeira confirmação paga sem perder pagamentos concorrentes.
+      await banco.runTransaction(async tx => {
+        const atuais = (await tx.get(ref)).data()?.pagamentos ?? {};
+        const pagamentos = { ...dados.pagamentos };
+        for (const id of Object.keys(pagamentos)) {
+          if (Number.isFinite(atuais[id])) pagamentos[id] = Math.min(atuais[id], pagamentos[id]);
+        }
+        tx.set(ref, { ...dados, pagamentos, uid }, { merge: true });
+      });
+    } else await ref.set({ ...dados, uid }, { merge: true });
+  } catch { throw new Error('registro-acesso-indisponivel'); }
 }
 
 /** Reserva o envio de uma conversão (uma vez por pagamento, mesmo com eventos repetidos em paralelo). */

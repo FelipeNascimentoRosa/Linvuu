@@ -11,6 +11,7 @@ import { getAuth } from 'firebase-admin/auth';
 import { firebaseAdmin } from './firebase-admin';
 import { consultarPlay, playConfigurado } from './play';
 import { registrarWebhookCobranca } from './billing-webhook';
+import { recibosWebhook } from './webhook-recibos';
 import { precoMensalObrigatorio, precoMensalUsdObrigatorio, precoPlusObrigatorio, planoSiteValido, planoUsdValido } from './billing-contrato';
 import crypto from 'node:crypto';
 import { podeComprar, type Acesso } from './acesso-calculo';
@@ -84,29 +85,33 @@ function cliente(u: { uid: string; email?: string }, idiomaEmails?: 'pt-BR' | 'e
 // Cada sessão paga e cada áudio pago perguntam se o acesso está ativo. Sem memória, eram 3 chamadas ao Stripe por arquivo
 // de áudio (dezenas por sessão), o que estoura o limite da API e deixa o site lento. A resposta vale 60 segundos por pessoa.
 const ACESSO_MS = 60_000;
-const acessos = new Map<string, { ate: number; p: Promise<Acesso> }>();
+const acessos = new Map<string, { ate: number; registroEm?: number; p: Promise<Acesso> }>();
 const renovou = new Map<string, number>();
 /** Registra antes de express.json: a assinatura Stripe depende dos bytes originais. */
 export function registrarNotificacoesCobranca(app: Express) {
   registrarWebhookCobranca(app, {
     stripe,
     segredo: () => process.env.STRIPE_WEBHOOK_SECRET,
+    recibos: recibosWebhook,
     invalidar: (clienteId, evento) => processarEvento(clienteId, evento),
   });
 }
 if (!ehCloudflareWorker()) setInterval(() => { const t = Date.now(); for (const [k, v] of acessos) if (v.ate < t) acessos.delete(k); for (const [k, v] of renovou) if (t - v > 60_000) renovou.delete(k); }, 5 * 60_000).unref();
 /** Acesso com memória curta; `renovar` ignora a memória (tela de assinatura e volta do pagamento). */
-function acesso(u: { uid: string; email?: string }, renovar = false): Promise<Acesso> {
+async function acesso(u: { uid: string; email?: string }, renovar = false): Promise<Acesso> {
   const t = Date.now();
+  // Sempre consulte o registro compartilhado antes da memória local: o estorno
+  // pode ter chegado a outro Worker. Falha de leitura exige consultar a origem.
+  const registro = await lerRegistro(u.uid);
   const m = acessos.get(u.uid);
   // «renovar» ignora a memória, mas no máximo uma vez a cada 10 s por pessoa (cada renovação custa 2 chamadas ao Stripe).
   const pode = renovar && t - (renovou.get(u.uid) ?? 0) > 10_000;
-  if (m && m.ate > t && !pode) return m.p;
+  if (m && m.ate > t && !pode && registro?.atualizadoEm != null && registro.atualizadoEm === m.registroEm) return m.p;
   if (pode) renovou.set(u.uid, t);
   // Registro gravado pelo webhook (vale para todas as instâncias) só como atalho para «tem acesso»; sem acesso, vencido ou «renovar»,
   // relê as duas origens (Stripe e Google Play).
-  const p = (pode ? Promise.resolve(null) : lerRegistro(u.uid)).then((r) => acessoDoRegistro(r) ?? consultarAcesso(u));
-  acessos.set(u.uid, { ate: t + ACESSO_MS, p });
+  const p = Promise.resolve(pode ? null : registro).then((r) => acessoDoRegistro(r) ?? consultarAcesso(u));
+  acessos.set(u.uid, { ate: t + ACESSO_MS, registroEm: registro?.atualizadoEm, p });
   void p.then(a => {
     const item = acessos.get(u.uid);
     if (item?.p !== p) return;
@@ -356,24 +361,24 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
       const rota = (cod: 'pt-BR' | 'en') => caminhoNoPerfil(perfil, cod, '/assinatura');
       // Duplo clique (ou nova tentativa da rede) com o mesmo pedido em 10 minutos devolve a MESMA sessão, não abre outra.
       const opcoes = { idempotencyKey: (!dolar && plano !== 'mensal' ? 'checkout-sem-cupom-' : 'checkout-') + crypto.createHash('sha256').update(JSON.stringify([u.uid, plano, idioma, dolar, medicao, Math.floor(Date.now() / 600_000)])).digest('hex').slice(0, 40) };
-      const comum = { customer: c, locale: (idioma ?? 'pt-BR') as 'pt-BR' | 'en', success_url: `${base}${rota(idioma ?? 'pt-BR')}?ok=1`, cancel_url: `${base}${rota(idioma ?? 'pt-BR')}`, client_reference_id: u.uid, allow_promotion_codes: !dolar && plano === 'mensal' };
+      const comum = { customer: c, locale: (idioma ?? 'pt-BR') as 'pt-BR' | 'en', success_url: `${base}${rota(idioma ?? 'pt-BR')}?ok=1&session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${base}${rota(idioma ?? 'pt-BR')}`, client_reference_id: u.uid, allow_promotion_codes: !dolar && plano === 'mensal' };
       const s = dolar
         ? (anual
           ? await stripe!.checkout.sessions.create({
-              ...comum, mode: 'payment', // sem lista fixa: o Stripe oferece, em USD, os meios que a conta tem ativos (cartão, Apple/Google Pay, Link, PayPal...)
+              ...comum, mode: 'payment', payment_intent_data: { metadata: { uid: u.uid, site: base, plano } }, // sem lista fixa: o Stripe oferece, em USD, os meios que a conta tem ativos (cartão, Apple/Google Pay, Link, PayPal...)
               line_items: [{ quantity: 1, price_data: { currency: 'usd', unit_amount: CENTAVOS_USD.anual, product_data: { name: 'Linvuu: 12 months of access' } } }],
               metadata: { plano: 'anual', uid: u.uid, ...medicao, site: base },
               custom_text: { submit: { message: 'One payment, no automatic renewal, with a full refund within 7 days.' } },
             }, opcoes)
           : await stripe!.checkout.sessions.create({
-              ...comum, mode: 'subscription',
+              ...comum, mode: 'subscription', subscription_data: { metadata: { uid: u.uid, site: base, plano } },
               custom_text: { submit: { message: 'Full refund within 7 days. Cancel any time, no penalty.' } },
               line_items: [{ price: precoMensalUsdObrigatorio(process.env.STRIPE_PRICE_ID_USD), quantity: 1 }],
               metadata: { plano: 'mensal', uid: u.uid, ...medicao, site: base },
             }, opcoes))
         : pix
         ? await stripe!.checkout.sessions.create({
-            ...comum, mode: 'payment', allowed_payment_method_types: ['pix'],
+            ...comum, mode: 'payment', payment_intent_data: { metadata: { uid: u.uid, site: base, plano } }, allowed_payment_method_types: ['pix'],
             payment_method_options: { pix: { expires_after_seconds: 86400 } },
             line_items: [{ quantity: 1, price_data: { currency: 'brl', unit_amount: CENTAVOS['anual-pix'], product_data: { name: 'Linvuu: 12 meses de acesso (Pix)' } } }],
             metadata: { plano, uid: u.uid, ...medicao, site: base },
@@ -381,7 +386,7 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
           }, opcoes)
         : pacote
         ? await stripe!.checkout.sessions.create({
-            ...comum, mode: 'payment', allowed_payment_method_types: ['card', 'boleto'],
+            ...comum, mode: 'payment', payment_intent_data: { metadata: { uid: u.uid, site: base, plano } }, allowed_payment_method_types: ['card', 'boleto'],
             payment_method_options: { boleto: { expires_after_days: 3 }, card: { installments: { enabled: true } } },
             line_items: [{ quantity: 1, price_data: { currency: 'brl', unit_amount: CENTAVOS.anual, product_data: { name: 'Linvuu: 12 meses de acesso' } } }],
             metadata: { plano: 'anual', uid: u.uid, ...medicao, site: base },
@@ -389,13 +394,13 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
           }, opcoes)
         : plus
         ? await stripe!.checkout.sessions.create({
-            ...comum, mode: 'subscription',
+            ...comum, mode: 'subscription', subscription_data: { metadata: { uid: u.uid, site: base, plano } },
             custom_text: { submit: { message: 'Linvuu Plus: acesso completo e encontro mensal ao vivo em grupo. Reembolso em até 7 dias; cancele quando quiser.' } },
             line_items: [{ price: precoPlusObrigatorio(process.env.STRIPE_PRICE_ID_PLUS), quantity: 1 }],
             metadata: { plano: 'plus', uid: u.uid, ...medicao, site: base },
           }, opcoes)
         : await stripe!.checkout.sessions.create({
-            ...comum, mode: 'subscription',
+            ...comum, mode: 'subscription', subscription_data: { metadata: { uid: u.uid, site: base, plano } },
             custom_text: { submit: { message: 'Reembolso integral em até 7 dias. Cancele quando quiser, sem multa.' } },
             line_items: [{ price: await preco(), quantity: 1 }],
             metadata: { plano: 'mensal', uid: u.uid, ...medicao, site: base },
@@ -404,6 +409,26 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
       await registrarFunil('checkout_aberto', s.id);
       res.json({ url: s.url });
     } catch (e) { console.error('billing/checkout', e); res.status(500).json({ error: 'Não foi possível abrir o pagamento.' }); }
+  });
+
+  // O retorno do navegador não prova pagamento. Consulte a sessão no servidor e
+  // confira titular, domínio e acesso antes de permitir a confirmação analítica.
+  app.get('/api/billing/confirmacao', async (req: Request, res: Response) => {
+    res.set('Cache-Control', 'private, no-store');
+    const u = await guarda(req, res); if (!u) return;
+    if (!stripe) { nao(res); return; }
+    const id = String(req.query.session_id ?? '');
+    if (!/^cs_(test_|live_)?[A-Za-z0-9_]{4,200}$/.test(id)) { res.status(400).json({ error: 'Sessão inválida.' }); return; }
+    try {
+      const sessao = await stripe.checkout.sessions.retrieve(id);
+      const titular = typeof sessao.customer === 'string' ? sessao.customer : sessao.customer?.id;
+      if (sessao.client_reference_id !== u.uid || titular !== await cliente(u) || sessao.metadata?.site !== urlBase(req)) {
+        res.status(404).json({ error: 'Sessão indisponível.' }); return;
+      }
+      const pago = sessao.payment_status === 'paid';
+      const ativa = pago && (await acesso(u, true)).ativa;
+      res.json({ pago, ativa, plano: sessao.metadata?.plano, moeda: sessao.currency });
+    } catch { res.status(503).json({ error: 'Não foi possível confirmar o pagamento.' }); }
   });
 
   app.post('/api/billing/portal', async (req: Request, res: Response) => {
@@ -440,5 +465,3 @@ export function registrarLivroProtegido(app: Express) {
     } catch (e) { console.error('livro/leitura', e); res.status(500).json({ error: 'Indisponível no momento.' }); }
   });
 }
-
-

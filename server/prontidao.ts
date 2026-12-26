@@ -1,6 +1,7 @@
 import { CENTAVOS, CENTAVOS_USD } from '../src/config/planos.ts';
 import type { Express } from 'express';
 import { firebaseAdmin, projetoFirebase } from './firebase-admin';
+import { cfAudioBucket, cfContentBucket, cfLivrosBucket, ehCloudflareWorker } from './cf-fs';
 
 type Verificacao = { nome: string; verificar: (signal: AbortSignal) => Promise<void> };
 type Resultado = { ok: boolean; checkedAt: string };
@@ -38,10 +39,18 @@ export function criarVerificadorProntidao(verificacoes: Verificacao[], opcoes: {
   };
 }
 
-function verificacoesProducao(): Verificacao[] {
+export function verificacoesProducao(): Verificacao[] {
   return [
     { nome: 'configuracao', verificar: async () => {
       if (process.env.APP_URL !== 'https://linvuu.com.br' || !process.env.STRIPE_WEBHOOK_SECRET) throw new Error('configuracao');
+    } },
+    { nome: 'entrega', verificar: async () => {
+      if (!ehCloudflareWorker()) return;
+      // Só valida os bindings, sem consultar arquivos pagos a pedido de visitantes.
+      // Integridade dos objetos é comprovada pela homologação autenticada.
+      for (const bucket of [cfContentBucket(), cfAudioBucket(), cfLivrosBucket()]) {
+        if (typeof bucket?.get !== 'function' || typeof bucket?.head !== 'function') throw new Error('entrega');
+      }
     } },
     { nome: 'firebase', verificar: async (signal) => {
       if (!projetoFirebase || !/^[a-z][a-z0-9-]+$/.test(projetoFirebase)) throw new Error('projeto');
@@ -59,7 +68,7 @@ function verificacoesProducao(): Verificacao[] {
     { nome: 'stripe', verificar: async (signal) => {
       const chave = process.env.STRIPE_SECRET_KEY;
       const preco = process.env.STRIPE_PRICE_ID;
-      if (!chave || !preco || !/^price_[a-zA-Z0-9]+$/.test(preco)) {
+      if (!chave || !preco || !process.env.STRIPE_PRICE_ID_PLUS || !process.env.STRIPE_PRICE_ID_USD || !/^price_[a-zA-Z0-9]+$/.test(preco)) {
         // Diagnóstico do log: só a categoria, nunca o valor da variável.
         console.error(`[Linvuu] prontidao stripe etapa=config categoria=${!chave || !preco ? 'variavel-ausente' : 'formato-preco'}`);
         throw new Error('configuracao');
@@ -104,7 +113,7 @@ function verificacoesProducao(): Verificacao[] {
         }
         await consultar(plus, 'preco-plus', 'brl', CENTAVOS.plus, 'preco-plus', 'preco-plus-divergente');
       }
-      // Preço mensal em dólares (linvuu.com): só confere se estiver configurado; sem ele o .com não vende a mensal (o checkout recusa).
+      // Ambos os domínios e o Plus anunciado precisam estar prontos.
       const usd = process.env.STRIPE_PRICE_ID_USD;
       if (usd) {
         if (!/^price_[a-zA-Z0-9]+$/.test(usd)) {
