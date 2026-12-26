@@ -3,7 +3,6 @@ import { api } from './api';
 import { analytics } from './analytics';
 import { usuarioDoProgresso, marcarDia, diaConcluido } from './progresso';
 import { sincronizarConta } from './progressoConta';
-import { armazemRevisao, sincronizarRevisao } from './revisaoWeb/armazem';
 import { isoDia, sessaoValida, type Diario } from './diario';
 import { EVENTO_RITMO, diaCivil } from './ritmo';
 
@@ -36,7 +35,7 @@ function migrar(uid:string){
     localStorage.setItem(chave,JSON.stringify(restantes));
   }
   for(const idioma of idiomas){
-    if(armazemRevisao.adotarVisitante(idioma)){mudou=true;void sincronizarRevisao(idioma)}
+
     for(let n=0;n<8;n++){
       const k=idioma+':'+(1+Math.floor(n/4))+':S'+(1+n%4);
       const b='linvuu:blocos:v1:', bloco=ler(b+k);
@@ -123,6 +122,17 @@ export function conectarDiario(uid:string){
   const iniciar=()=>{fila=fila.then(enviar).catch(()=>{})};
   const agendar=()=>{clearTimeout(timer);timer=window.setTimeout(iniciar,800)};
   try{migrar(uid)}catch{/* armazenamento bloqueado */}
+  if(import.meta.env.VITE_ALVO!=='apk'){
+    void import('./revisaoWeb/armazem').then(({armazemRevisao,sincronizarRevisao})=>{
+      if(!ativo())return;
+      for(const idioma of idiomas){
+        if(armazemRevisao.adotarVisitante(idioma)){
+          void sincronizarRevisao(idioma);
+          void analytics.capture('guest_progress_migrated',{domain:dominio()});
+        }
+      }
+    }).catch(()=>{});
+  }
   iniciar();
   const eventos=['online','focus','linvuu:pratica-local'];
   eventos.forEach(e=>window.addEventListener(e,agendar));
