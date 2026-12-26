@@ -1,3 +1,5 @@
+**Antes de qualquer tarefa, leia Feito.md na raiz do repositório. Atualize o registro ao entregar.**
+
 # Linvuu — instruções para Gemini / Google Antigravity
 
 **OBRIGATÓRIO:** antes de trabalhar, leia integralmente [AGENTS.md](AGENTS.md). Depois leia `docs/linvuu-10-de-10/00-INDICE.md` (entrada única) e só o manual da sua tarefa. Documentos de estado datados (PAINEL, CONTINUIDADE, ESTADO-ATUAL) foram removidos em 25/11/2026.

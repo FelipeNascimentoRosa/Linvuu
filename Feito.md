@@ -1,0 +1,11 @@
+# Feito — Linvuu — 26/12/2026
+
+Leia este registro antes de planejar ou editar. Atualize com data, evidências, pendências e versão publicada a cada entrega. Confira apenas o que pode ter mudado. Não confunda o plano atual de 30 lotes com os anteriores.
+
+- 01 — PRs #833 e #834 integrados. Pagamento e entrega publicados nos dois domínios. Compra externa de teste ainda pendente.
+- 02 — PR #835 integrado. Worker f2ce176d-69bb-491f-8021-4fc673f455ec. Licenças nos sete PDFs e isolamento do pacote. O repositório principal público ainda expõe fontes pagas.
+- 03 — Em desenvolvimento. Sincronizar prática, retomada e migração de visitante. Não inferir datas por conclusões antigas.
+
+## Prioridade comercial internacional
+
+Felipe informou cerca de 700 impressões em vários meses para linvuu.com. Faltam período e exportação atual. No trabalho de aquisição, separar .com de .com.br e comparar páginas elegíveis, indexadas, consultas, países, posição, impressões, CTR, início de aula e pagamento. Verificar se há demanda em inglês para as páginas oferecidas, com atenção ao português brasileiro. Não extrapolar o mercado mundial como impressões possíveis nem atribuir a causa ao design sem evidência.
