@@ -3,7 +3,7 @@ import { once } from 'node:events';
 import { request } from 'node:http';
 import express from 'express';
 import { configurarCloudflare, type CfR2BucketBinding } from '../server/cf-fs';
-import { livrosPdf } from '../server/livros-catalogo';
+import livrosPdf from '../server/licencas-pdf.json';
 import { registrarPdf } from '../server/livros-pdf';
 import { edicoesPdf } from '../src/lib/edicoesPdf';
 
@@ -32,7 +32,7 @@ const bucket: CfR2BucketBinding = {
 };
 const app = express();
 registrarPdf(app, async (req, res) => {
-  if (req.headers.authorization === 'Bearer assinante') return true;
+  if (req.headers.authorization === 'Bearer assinante') { res.locals.uid='qa'; return true; }
   res.sendStatus(req.headers.authorization ? 402 : 401);
   return false;
 });
@@ -81,3 +81,15 @@ try {
   falha='erro'; await consultar('ru',503);
   console.log('OK: sete livros, domínio, autorização, HEAD, 206, 416, revogação e falha do R2.');
 } finally { servidor.close(); }
+import { carimbo } from '../server/livros-pdf';
+import { Readable } from 'node:stream';
+async function trecho(uid:string, inicio:number, fim:number) {
+ const original=Buffer.from('prefixoLINVUU0000000000final');
+ const partes=[];
+ for await(const parte of Readable.from([...original.subarray(inicio,fim)].map(n=>Buffer.from([n]))).pipe(carimbo(uid,'ru',7,inicio))) partes.push(parte);
+ return Buffer.concat(partes);
+}
+const completo=await trecho('primeiro',0,28);
+assert.match(completo.toString(),/^prefixo[A-F0-9]{16}final$/);
+assert.notDeepEqual(completo,await trecho('segundo',0,28));
+for(let i=0;i<28;i++)assert.deepEqual(await trecho('primeiro',i,i+4),completo.subarray(i,i+4));

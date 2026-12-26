@@ -4,7 +4,24 @@ import type { Express, Request, Response } from 'express';
 import { analisarCabecalhoRange } from './faixa-bytes';
 import { cfLivrosBucket } from './cf-fs';
 import { perfilDaRequisicao } from './dominio';
-import { livrosPdf } from './livros-catalogo';
+import livrosPdf from './licencas-pdf.json';
+import { createHash } from 'node:crypto';
+import { Transform } from 'node:stream';
+
+export function carimbo(uid: string, livro: string, posicao: number, inicio: number) {
+  const codigo = Buffer.from(createHash('sha256').update(JSON.stringify(['linvuu-v1', livro, uid])).digest('hex').slice(0,16).toUpperCase());
+  let cursor = inicio;
+  return new Transform({
+    transform(chunk: Buffer, _enc, done) {
+      const de = Math.max(cursor, posicao);
+      const ate = Math.min(cursor + chunk.length, posicao + codigo.length);
+      const saida = de < ate ? Buffer.from(chunk) : chunk;
+      if (de < ate) codigo.copy(saida, de - cursor, de - posicao, ate - posicao);
+      cursor += chunk.length;
+      done(null, saida);
+    },
+  });
+}
 
 type Autorizar = (req: Request, res: Response) => Promise<boolean>;
 
@@ -21,6 +38,8 @@ export function registrarPdf(app: Express, autorizar: Autorizar) {
       return;
     }
     if (!await autorizar(req, res)) return;
+    const uid = res.locals.uid;
+    if (!uid) { res.sendStatus(503); return; }
     const bucket = cfLivrosBucket();
     if (!bucket) { res.sendStatus(503); return; }
     const total = livro.bytes;
@@ -52,7 +71,8 @@ export function registrarPdf(app: Express, autorizar: Autorizar) {
       });
       if (range) res.status(206).set('Content-Range', 'bytes ' + range.offset + '-' + (range.offset + range.length - 1) + '/' + total);
       if (!file) { res.end(); return; }
-      await pipeline(Readable.fromWeb(file.body as unknown as import('node:stream/web').ReadableStream), res);
+      await pipeline(Readable.fromWeb(file.body as unknown as import('node:stream/web').ReadableStream), carimbo(uid, livro.id, livro.offset, range?.offset ?? 0), res);
+      if (!range) console.info(JSON.stringify({ event: 'pdf_licensed_download_ok' }));
     } catch {
       if (res.headersSent || res.destroyed) res.destroy();
       else res.status(503).end();

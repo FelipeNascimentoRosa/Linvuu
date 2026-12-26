@@ -163,6 +163,20 @@ async function lerConteudo(cf: boolean, traducao: string, original: string, idio
   return ler(original);
 }
 
+const contas = new Map<string, { ate: number; n: number }>();
+function limitarConteudo(uid: string, res: Response) {
+  const agora = Date.now();
+  if (contas.size > 5000) for (const [k,v] of contas) if (v.ate <= agora) contas.delete(k);
+  let item = contas.get(uid);
+  if (!item || item.ate <= agora) {
+    item = { ate: agora + 60000, n: 0 };
+    contas.set(uid, item);
+  }
+  if (++item.n <= 60) return true;
+  res.set('Retry-After', String(Math.ceil((item.ate - agora)/1000))).sendStatus(429);
+  return false;
+}
+
 export function registrarCobranca(app: Express, urlBase: (req: Request) => string) {
   avisarSeSemAudioPrivado();
   const nao = (res: Response) => res.status(503).json({ error: 'Pagamento ainda não configurado.' });
@@ -205,7 +219,7 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
     if (!traduzida && !existe(relOrig)) { res.status(404).json({ error: 'Aula não encontrada.' }); return; }
     const livre = n <= 8 || (process.env.NODE_ENV !== 'production' && !cobrancaConfigurada());
     if (!livre) {
-      const u = await guarda(req, res); if (!u) return;
+      const u = await guarda(req, res); if (!u || !limitarConteudo(u.uid, res)) return;
       try {
         if (!(await acesso(u)).ativa) { res.status(403).json({ error: 'Assinatura necessária.' }); return; }
       } catch (e) { console.error('aula', e); res.status(500).json({ error: 'Não foi possível verificar a assinatura.' }); return; }
@@ -455,6 +469,8 @@ export function registrarLivroProtegido(app: Express) {
     let a: Acesso;
     try { a = await acesso(u); } catch (e) { console.error('livro', e); res.status(503).json({ error: 'Indisponível no momento.' }); return false; }
     if (!a.ativa) { res.status(402).json({ error: 'Assinatura necessária.' }); return false; }
+    if (!limitarConteudo(u.uid, res)) return false;
+    res.locals.uid = u.uid;
     return true;
   };
   registrarPdf(app, autorizarLivro);

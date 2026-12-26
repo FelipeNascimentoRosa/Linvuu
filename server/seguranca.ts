@@ -141,6 +141,13 @@ export function registrarSeguranca(app: Express, producao: boolean) {
   // Índices e MP3 gratuitos são carregados pelo app a partir de https://localhost.
   app.use('/audio', cors);
   app.use('/api/billing', limitar('billing', 30, 60_000));
+  app.use(['/api/livros','/api/aula','/api/audio'], (_req, res, next) => {
+    res.on('finish', () => {
+      if ([401,402,403].includes(res.statusCode)) console.info(JSON.stringify({event:'paid_content_unauthorized_blocked'}));
+    });
+    next();
+  });
+  app.use('/api/livros', limitar('livros', 120, 60_000));
   app.use('/api/aula', limitar('aula', 120, 60_000));
   app.use('/api/evento', limitar('evento', 40, 60_000));
   app.use('/api/newsletter', limitar('newsletter', 5, 60_000));
