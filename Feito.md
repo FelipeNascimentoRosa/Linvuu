@@ -13,3 +13,7 @@ Captura do Search Console enviada por Felipe em 26/12/2026, linvuu.com, Web, fil
 ### 26/12/2026 — Frente internacional antecipada do lote 27, PR #838
 
 Inspeção Google confirmou indexação e canonical de /curso/br, /gramatica/ru e /gramatica/br/sounds-and-spelling. Exportação de 14/12 orientou os três destinos. Curso brasileiro ligado a quatro guias, francês com entrada B1 e russo com os seis casos. Verificar publicação no PR e Worker. Comparar os 28 dias posteriores por página e consulta quando o conector voltar a fornecer desempenho. Sem alteração de sitemap. Não considerar o lote 27 completo.
+
+### 26/12/2026 — PR #839 — Perguntas em inglês
+
+PR #838 publicado no Worker e45da999-0997-4d67-a250-81dbc234ff79. Continuação com cinco guias, dez escolhas comentadas e cinco tarefas de produção. Fontes internas em content/gramatica por aula/sessão (br 2/1, es 12/3, fr 23/1, de 29/2, ru 16/3). Discussões de origem no Reddit, respectivamente r/Portuguese/1j7tkyh, r/Spanish/1i2w5ul, r/French/f8fj3n, r/German/1l3kizj e r/LearningRussian/rbthqh. Não são dados de volume de busca. Conferir publicação no PR e no Worker. Sitemap internacional de 54 para 59. Medir indexação e cliques após rastreio.

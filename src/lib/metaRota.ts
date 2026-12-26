@@ -28,6 +28,7 @@ import { AUTORES, CAPITULOS_GRATIS, LIVROS_DESCRICAO, LIVROS_EM_PRODUCAO, LIVROS
 import { APRESENTACOES_CURSO, APRESENTACOES_CURSO_EN, APRESENTACOES_LIVRO } from './apresentacoes.ts';
 import { AULAS_RUSSO } from '../config/aulas-russo';
 import { DESC_SEO_CURSO } from '../config/seoCurso.ts';
+import { questionAt, questions } from './englishQuestions.ts';
 import { duvidaPor, duvidaParaHtml, duvidasDoIdioma, caminhoDuvida } from './duvidas.ts';
 import { guiaPor, guiaParaHtml, guiasDoIdioma, resumoDosBaralhos, vizinhosDoGuia } from './gramaticaGuiasServidor.ts';
 import { caminhoGlossario, glossarioNoIdioma, TEXTOS_GLOSSARIO } from './glossario.ts';
@@ -315,6 +316,12 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
   // sem hreflang. Dados estruturados: Article e trilha, sem FAQPage (estratégia §5.7: o valor está no texto, não no rich result).
   const dm = p.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/);
   if (dm) {
+    const question = questionAt(p);
+    if (question) {
+      if (loc.codigo !== 'en') return naoEncontrada(p, loc);
+      return { status: 200, caminho: p, titulo: question.title, h1: question.heading, descricao: question.summary, em: ['en'],
+        jsonld: [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: question.heading, description: question.summary, url: SITE+p, inLanguage: 'en', isAccessibleForFree: true }] };
+    }
     const x = duvidaPor(dm[1], dm[2]);
     if (!x) {
       // Guias de gramática (um por capítulo dos livros, src/lib/gramaticaGuias.ts): português no .com.br, inglês (curso `br`) no .com.
@@ -694,7 +701,9 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
       else if (!mgl[1]) { const pub = indiceDosGlossarios(d?.raiz).filter((x) => glossarioNoIdioma(x.idioma, loc.codigo)); corpo = cabeca(TG.hubH1, TG.hubLead) + `<p>${esc(TG.resumo(pub.reduce((n, x) => n + x.palavras, 0), pub.reduce((n, x) => n + x.grupos, 0), pub.length))}</p>` + li(indiceDosGlossarios(d?.raiz).filter((x) => glossarioNoIdioma(x.idioma, loc.codigo)).map((x) => `<a href="${caminhoGlossario(x.idioma)}">${esc(x.nome)}</a>: ${esc(TG.guias(x.palavras))} · ${esc(TG.assuntosDe(x.grupos))}`)) + (pub[0]?.assuntos?.length ? `<p>${esc(TG.assuntos)}: ${esc(pub[0].assuntos.join(' · '))}</p>` : '') + `<h2>${esc(TG.comoTitulo)}</h2><ol>${TG.como.map((c) => `<li>${esc(c)}</li>`).join('')}</ol><p><a href="/gramatica">${esc(TG.gramatica)}</a> · <a href="/cursos">${esc(TG.aulas)}</a></p>`; }
     }
     const md = base.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/);
-    if (md && duvidaPor(md[1], md[2])) corpo = cabeca(m.h1 ?? m.titulo ?? '', undefined) + duvidaParaHtml(duvidaPor(md[1], md[2])!);
+    const question = md && loc.codigo === 'en' && questionAt(base);
+    if (question) corpo = cabeca(question.heading, question.summary) + question.pairs.map(([sentence,translation,reason]) => '<h2>'+esc(sentence)+'</h2><p>'+esc(translation)+' '+esc(reason)+'</p>').join('') + '<h2>'+esc(question.tip)+'</h2><p>'+esc(question.note)+'</p>'+a('/gramatica/'+question.path.split('/')[2],question.language);
+    else if (md && duvidaPor(md[1], md[2])) corpo = cabeca(m.h1 ?? m.titulo ?? '', undefined) + duvidaParaHtml(duvidaPor(md[1], md[2])!);
     else if (md) {
       const g = guiaPor(d?.raiz, md[1], md[2]);
       if (g && guiaNoIdioma(g.emIngles, loc.codigo)) corpo = cabeca(g.h1, undefined) + guiaParaHtml(g, vizinhosDoGuia(d?.raiz, g.idioma, g.slug), guiasDoIdioma(d?.raiz, g.idioma).filter((x) => x.slug !== g.slug));
@@ -775,6 +784,12 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
   const menu = menuPreRender(loc);
   if (base === '/') {
     corpo += `<section id="faq"><h2>${loc.codigo === 'en' ? 'Frequently asked questions' : 'Perguntas frequentes'}</h2>${perguntasDaHome(loc.codigo).map(([p, r]) => `<details><summary>${esc(p)}</summary><p>${esc(r)}</p></details>`).join('')}</section>`;
+  }
+  if (loc.codigo === 'en') {
+    for (const q of questions) {
+      const id = q.path.split('/')[2];
+      if (base === '/curso/'+id || base === '/gramatica/'+id) corpo += '<p>'+a(q.path, q.heading)+'</p>';
+    }
   }
   return corpo ? `<main data-prerender>${menu}${corpo}</main>` : '';
 }

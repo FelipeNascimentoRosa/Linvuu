@@ -49,6 +49,8 @@ for (const f of fs.readdirSync(path.join(raiz, 'src', 'lib', 'alfabeto')).filter
 }
 // Páginas de dúvida (src/lib/duvidas.ts, 23/11/2026): uma pergunta por página, em português, só no .com.br e sem
 // hreflang (não existe versão em inglês). Lidas por expressão regular, como os guias de alfabeto acima.
+const englishQuestions = [...fs.readFileSync(path.join(raiz, 'src', 'lib', 'englishQuestions.ts'), 'utf8').matchAll(/path: '(\/gramatica\/[a-z]{2}\/[a-z0-9-]+)'/g)];
+for (const [, p] of englishQuestions) grupos.push({ p, em: ['en'] });
 const DUVIDAS = [...fs.readFileSync(path.join(raiz, 'src', 'lib', 'duvidas.ts'), 'utf8').matchAll(/idioma: '([a-z]{2})',[\s\S]*?slug: '([a-z0-9-]+)',\s*titulo: '([^']+)'/g)].map(([, idioma, slug, titulo]) => ({ idioma, slug, titulo }));
 for (const x of DUVIDAS) grupos.push({ p: `/gramatica/${x.idioma}/${x.slug}`, em: ['pt-BR'] });
 // Guias de gramática, um por capítulo dos livros (content/gramatica-paginas/indice.json, src/lib/gramaticaGuias.ts): os de português
