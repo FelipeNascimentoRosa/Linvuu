@@ -119,6 +119,7 @@ for (const [cod, t] of Object.entries(L)) {
     await p.goto(`https://${t.host}/curso/ru`, { waitUntil: 'networkidle' });
     await p.getByRole('region', { name: cod === 'en' ? 'Spaced review' : 'Revisão espaçada' }).waitFor();
     await auditar('cartão no curso');
+    await ctx.unrouteAll({ behavior: 'wait' });
     await ctx.close(); verificados++;
     console.log(`  ✓ ${cod} ${nome}: fluxo completo só com teclado, nota Bom, erros corrigidos, resumo, persistência e detector em 0`);
   }
