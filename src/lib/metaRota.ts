@@ -1,3 +1,4 @@
+import {travelAt,travelHome,travelTitle,travelDescription,trips} from './travel.ts';
 import { listening, listeningAt } from './listening.ts';
 import { pockets, pocketAt } from './pockets.ts';
 import {verbeteDaRota,verbetes} from './verbetes.ts';
@@ -274,6 +275,14 @@ export function metaDaRota(pathname: string, d: DadosMeta | null): MetaRota {
 function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
   // Cada idioma mora num domínio (PT no .com.br; EN no .com): a identidade e as URLs absolutas seguem o domínio do idioma da página.
   const SITE = siteDoIdioma(loc.codigo);
+  if (p===travelHome || p.startsWith(travelHome+'/')) {
+    const trip=travelAt(p);
+    if(loc.codigo!=='en'||(!trip&&p!==travelHome))return naoEncontrada(p,loc);
+    const titulo=trip?.title??travelTitle,descricao=trip?.description??travelDescription;
+    return {status:200,caminho:p,titulo,h1:trip?trip.language.name+' · '+trip.stop.label:'Free travel phrasebooks',descricao,em:['en'],
+      jsonld:[{'@context':'https://schema.org','@type':trip?'LearningResource':'CollectionPage',url:SITE+p,name:titulo,description:descricao,inLanguage:'en',isAccessibleForFree:true},
+      {'@context':'https://schema.org','@type':'ItemList',itemListOrder:'https://schema.org/ItemListOrderAscending',itemListElement:trips.filter(t=>!trip||t.language.id===trip.language.id).map((t,i)=>({'@type':'ListItem',position:i+1,name:t.language.name+' · '+t.stop.label,url:SITE+t.path}))}]};
+  }
   const ORG_ID = orgId(SITE);
   const tx = TX[loc.codigo];
   const ex = loc.explicacao;
@@ -645,7 +654,7 @@ function menuPreRender(loc: Locale): string {
   if (loc.codigo === 'pt-BR') return '<nav aria-label="Principal"><a href="/livros">Livros</a> · <a href="/materiais-gratuitos">Materiais gratuitos</a> · <a href="/sobre">Quem somos</a> · <a href="/por-que-linvuu">Por que estudar com a Linvuu?</a> · <a href="/contato">Contato</a> · <a href="/privacidade">Privacidade</a></nav>';
   const tx = TX[loc.codigo];
   const a = (href: string, texto: string) => `<a href="${esc(caminhoEm(loc.codigo, href))}">${esc(texto)}</a>`;
-  const itens = [a('/', tx.inicio), a('/cursos', tx.cursos), a('/sobre', tx.sobre), a('/por-que-linvuu', tx.porQue), a('/gramatica', tx.gram), ...(loc.codigo === 'en' ? [a('/curso/br', tx.ptNav)] : []), a('/contato', loc.codigo === 'en' ? 'Contact' : 'Contato'), a('/termos', tx.termos), a('/privacidade', tx.priv)];
+  const itens = [a('/', tx.inicio), a('/cursos', tx.cursos), a(travelHome,'Free phrasebook'), a('/sobre', tx.sobre), a('/por-que-linvuu', tx.porQue), a('/gramatica', tx.gram), ...(loc.codigo === 'en' ? [a('/curso/br', tx.ptNav)] : []), a('/contato', loc.codigo === 'en' ? 'Contact' : 'Contato'), a('/termos', tx.termos), a('/privacidade', tx.priv)];
   return `<nav aria-label="${loc.codigo === 'en' ? 'Main' : 'Principal'}">${itens.join(' · ')}</nav>`;
 }
 
@@ -801,6 +810,10 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
       + `<p>${esc(R.semJs)}</p><h2>Como funciona</h2><ol>${R.passos.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p>${esc(R.cota(R.novasPorDia))}</p><h2>O método</h2>${R.metodo.map((x) => `<p>${esc(x)}</p>`).join('')}<h2>Privacidade</h2>${R.privacidade.map((x) => `<p>${esc(x)}</p>`).join('')}`;
   }
   if (base === '/ex-alunos-udemy') corpo = cabeca(EX_ALUNOS.titulo, EX_ALUNOS.descricao) + `<p>${esc(EX_ALUNOS.lead)}</p><h2>O que você encontra na Linvuu</h2>` + li(EX_ALUNOS.beneficios.map((x) => esc(x))) + `<h2>Como pedir sua condição especial</h2><ol>${EX_ALUNOS.passos.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p>${esc(EX_ALUNOS.aviso)}</p>` + `<h2>Perguntas frequentes</h2>` + EX_ALUNOS.perguntas.map((q) => `<h3>${esc(q.p)}</h3><p>${esc(q.r)}</p>`).join('');
+  if(loc.codigo==='en' && (base===travelHome||travelAt(base))){
+    const t=travelAt(base);
+    corpo=cabeca(m.h1??travelTitle,m.descricao)+li(trips.filter(x=>!t||x.language.id===t.language.id).map(x=>a(x.path,x.language.name+' · '+x.stop.label)));
+  }
   const menu = menuPreRender(loc);
   if (base === '/') {
     corpo += `<section id="faq"><h2>${loc.codigo === 'en' ? 'Frequently asked questions' : 'Perguntas frequentes'}</h2>${perguntasDaHome(loc.codigo).map(([p, r]) => `<details><summary>${esc(p)}</summary><p>${esc(r)}</p></details>`).join('')}</section>`;

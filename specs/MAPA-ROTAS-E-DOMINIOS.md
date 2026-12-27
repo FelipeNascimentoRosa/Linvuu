@@ -334,6 +334,32 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/russo-online` | sim | sim | en ↔ pt-BR |
 | `/sobre` | sim | sim | en ↔ pt-BR |
 | `/termos` | sim | sim | en ↔ pt-BR |
+| `/travel-phrasebook` | — | sim | — |
+| `/travel-phrasebook/brazilian-portuguese/airport` | — | sim | — |
+| `/travel-phrasebook/brazilian-portuguese/hotel` | — | sim | — |
+| `/travel-phrasebook/brazilian-portuguese/passport-control` | — | sim | — |
+| `/travel-phrasebook/brazilian-portuguese/pharmacy` | — | sim | — |
+| `/travel-phrasebook/brazilian-portuguese/public-transport` | — | sim | — |
+| `/travel-phrasebook/french/airport` | — | sim | — |
+| `/travel-phrasebook/french/hotel` | — | sim | — |
+| `/travel-phrasebook/french/passport-control` | — | sim | — |
+| `/travel-phrasebook/french/pharmacy` | — | sim | — |
+| `/travel-phrasebook/french/public-transport` | — | sim | — |
+| `/travel-phrasebook/german/airport` | — | sim | — |
+| `/travel-phrasebook/german/hotel` | — | sim | — |
+| `/travel-phrasebook/german/passport-control` | — | sim | — |
+| `/travel-phrasebook/german/pharmacy` | — | sim | — |
+| `/travel-phrasebook/german/public-transport` | — | sim | — |
+| `/travel-phrasebook/russian/airport` | — | sim | — |
+| `/travel-phrasebook/russian/hotel` | — | sim | — |
+| `/travel-phrasebook/russian/passport-control` | — | sim | — |
+| `/travel-phrasebook/russian/pharmacy` | — | sim | — |
+| `/travel-phrasebook/russian/public-transport` | — | sim | — |
+| `/travel-phrasebook/spanish/airport` | — | sim | — |
+| `/travel-phrasebook/spanish/hotel` | — | sim | — |
+| `/travel-phrasebook/spanish/passport-control` | — | sim | — |
+| `/travel-phrasebook/spanish/pharmacy` | — | sim | — |
+| `/travel-phrasebook/spanish/public-transport` | — | sim | — |
 
 ### Cobertura de explicação por curso
 

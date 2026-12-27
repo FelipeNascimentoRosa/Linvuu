@@ -51,6 +51,8 @@ for (const f of fs.readdirSync(path.join(raiz, 'src', 'lib', 'alfabeto')).filter
 // hreflang (não existe versão em inglês). Lidas por expressão regular, como os guias de alfabeto acima.
 const {tsImport}=await import('tsx/esm/api');
 const {questions: ENGLISH_QUESTIONS} = await tsImport('../src/lib/englishQuestions.ts', import.meta.url);
+const {trips,travelHome} = await tsImport('../src/lib/travel.ts', import.meta.url);
+for(const p of [travelHome,...trips.map(t=>t.path)]) grupos.push({p,em:['en']});
 const {pockets} = await tsImport('../src/lib/pockets.ts', import.meta.url);
 const {listening} = await tsImport('../src/lib/listening.ts', import.meta.url);
 for(const guide of [...pockets,...listening]) grupos.push({ p: guide.path, em: ['en'] });

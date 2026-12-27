@@ -27,3 +27,6 @@ Após #840 (Worker 5aa1abee-faef-4c95-b4c4-bb96b3cf8942), cinco listas em inglê
 
 ### 26/12/2026 — PR #842 — Escuta para iniciantes
 PR #841 publicado no Worker fde66818-512a-4181-afb6-440f2fc5b5fe. Cinco páginas de prática auditiva, 15 cenas das duas primeiras aulas, 30 gravações existentes em public/audio. Transcrição, velocidade reduzida, compreensão, fala e retorno à sessão de origem. Referência de interação: otacke/h5p-dictation (áudio lento), sem reutilização de código. Pontuação local à página. Sitemap 84/232. Confirmar deploy e resultados separadamente.
+
+### PR #843 — Roteiro de viagem em inglês
+PR #842 publicado no Worker 7299f42a-0e30-4e76-a407-5f96da3adb65. Lotes A a E: voo e aeroporto, passaporte e bagagem, hotel e hostel, farmácia, ônibus e metrô. 25 páginas, 200 frases, índice no menu, voz do dispositivo conforme disponibilidade, busca e salvos no navegador. Referência de interação johnpc/phrasepack, sem copiar código. Sitemap 110/232. Sem alteração de credenciais, Udemy ou envio ao Search Console. Confirmar publicação no Worker.
