@@ -319,13 +319,13 @@ export function MateriaisIndice() {
 
           <section id="open-library" aria-labelledby="mat-open-lib-t" className="mat-exercicios">
             <h2 id="mat-open-lib-t" className="mat-h2">Open-licensed language repositories &amp; public-domain collections</h2>
-            <p className="mat-p">Curated public-domain and Creative Commons collections verified at the source (U.S. Government Public Domain under 17 U.S.C. § 105, CC0 1.0, CC BY 2.0 FR and CC BY 4.0). Use them alongside Linvuu’s structured lessons for extra listening, parallel sentences and graded reading—with full source and license attribution.</p>
+            <p className="mat-p">Choose a collection for extra listening or reading, then use the practice link to return to Linvuu. Levels are suggestions. Before reusing material, check the terms for the individual item and your country.</p>
             <ul className="mat-lista">
               {OPEN_LANGUAGE_REPOS
                 .filter(r => openLang === 'all' || r.languageId === 'all' || r.languageId === openLang)
                 .map(r => (
                   <li key={r.id}>
-                    <strong>{r.title}</strong> ({r.languageLabel} · {r.cefr} · {r.format} · <em>{r.license}</em> · source: <code>{r.source}</code>)
+                    <strong><a href={r.sourceUrl} rel="noreferrer">{r.title}</a></strong> ({r.languageLabel} · {r.cefr} · {r.format} · <em>{r.license}</em>)
                     <br />
                     <span>{r.note}</span>{' '}
                     <Link to={r.linvuuPath}>{r.linvuuLabel} →</Link>
