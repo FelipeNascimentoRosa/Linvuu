@@ -1,0 +1,15 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linvuu · GLOBAL-03 · Estados dos componentes</title>
+<style>body{max-width:46rem;margin:auto;padding:2rem;background:#fffdf6;color:#183f35;font:1.12rem/1.6 system-ui}h1,h2{font-family:Georgia,serif}a{color:inherit}li{margin-block:1rem}kbd{background:#e4f1e9;padding:.2rem}</style>
+<h1>GLOBAL-03 · Verificação de componentes</h1>
+<p>Documento local de desenvolvimento, fora das rotas públicas. Testar com teclado e toque em 320, 390, 1024 e 1440 px. Repetir com zoom, alto contraste e movimento reduzido.</p>
+<ol>
+<li><a href="https://linvuu.com/">Cabeçalho</a> · Primeiro Tab mostra o salto. Menu aberto deve rolar em tela baixa. Escape devolve o foco ao botão. Verificar aviso de consentimento aberto, recusa, reabertura e altura liberada.</li>
+<li>Busca · Abrir, observar carregamento e testar indisponibilidade de rede, nova tentativa e filtros. Usar “dative”, texto sem resultado e campo vazio. Enter abre o primeiro resultado com consulta. Setas percorrem a lista. Tab alcança filtros. Escape fecha. Voltar restaura o resultado de origem.</li>
+<li><a href="https://linvuu.com/gramatica/de/accusative-vs-dative-in">Gramática</a> · Conferir tabela rolável e foco. Atalho de prática precisa ficar visível, transferir foco e permitir resposta com Tab e Enter. Conferir mensagem de acerto e explicação de erro.</li>
+<li><a href="https://linvuu.com/gramatica/fr/beginner-listening-practice">Escuta</a> · Ouvir, interromper, reduzir velocidade, simular falha e abrir transcrição. Distinguir o nome dos controles por cena.</li>
+<li><a href="https://linvuu.com/travel-phrasebook/german/restaurant">Diálogo</a> · Testar campo vazio, resposta, modelo e ocultação. Nenhum texto privado deve compor o evento.</li>
+<li><a href="https://linvuu.com/gramatica/es/200-most-common-words">Vocabulário</a> · Conferir busca sem resultados e retorno da revisão à lista.</li>
+</ol>
+<h2>Como medir</h2><p>Indicador de produto por idioma e família de origem = navegadores consentidos com tentativa em até sete dias / entradas elegíveis com janela completa. Separar páginas sem tentativa instrumentada. Conferir início da aula e compra atribuída em paralelo. Não inferir ganho causal de amostras pequenas.</p>
+<p>Teste de interface em scripts/qa-global03.mjs. Partindo de “dative” digitado, contar ações até abrir o resultado e verificar a resposta. Repetir scripts/qa-global02.mjs para o percurso por Tab. O teste de teclado não mede conversão.</p></html>

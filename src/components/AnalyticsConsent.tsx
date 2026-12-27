@@ -1,5 +1,5 @@
 import {enterPage,forgetJourney} from '../lib/globalJourney';
-import {useCallback,useEffect,useState} from 'react';
+import {useCallback,useEffect,useState,useRef} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {LOCALE} from '../i18n';
 import {analytics,ANALYTICS_CHOICE,EVENTO_CONSENTIMENTO,type AnalyticsChoice} from '../lib/analytics';
@@ -40,7 +40,8 @@ export function AnalyticsConsent(){
  useEffect(()=>{const aoClicar=(e:MouseEvent)=>{const cta=ctaDoAlvo(e.target);if(cta)registrarCta(cta);};document.addEventListener('click',aoClicar,true);return()=>document.removeEventListener('click',aoClicar,true);},[]);
  useEffect(()=>{if(APK)return;if(choice==='yes')clarity.permitir();else if(choice==='no')clarity.recusar();},[choice]);
  useEffect(()=>{if(!APK&&adChoice==='yes'){metaPixel.pageView();tiktokPixel.pageView();try{if(rotaSeguraParaPixel(pathname,search)&&sessionStorage.getItem('linvuu:reg-pendente')==='1'){sessionStorage.removeItem('linvuu:reg-pendente');metaPixel.completeRegistration();tiktokPixel.completeRegistration();}}catch{/* ok */}}},[pathname,search,adChoice]);
- const medir=useCallback((el:HTMLElement|null)=>{const raiz=document.documentElement;if(!el||APK){raiz.style.removeProperty('--lv-consent-h');return;}const ro=new ResizeObserver(()=>raiz.style.setProperty('--lv-consent-h',`${Math.ceil(el.getBoundingClientRect().height)+16}px`));ro.observe(el);},[]);
+ const observer=useRef<ResizeObserver|null>(null);
+ const medir=useCallback((el:HTMLElement|null)=>{observer.current?.disconnect();observer.current=null;const raiz=document.documentElement;if(!el||APK){raiz.style.removeProperty('--lv-consent-h');return;}const ro=new ResizeObserver(()=>raiz.style.setProperty('--lv-consent-h',`${Math.ceil(el.getBoundingClientRect().height)+16}px`));observer.current=ro;ro.observe(el);},[]);
  useEffect(()=>()=>{document.documentElement.style.removeProperty('--lv-consent-h');},[]);
  // Foco do teclado nunca fica atrás do aviso (WCAG 2.4.11): se cair embaixo dele, a página rola até aparecer.
  useEffect(()=>{if(APK)return;const f=(e:FocusEvent)=>{const a=e.target as HTMLElement|null,av=document.querySelector<HTMLElement>('.analytics-consent[data-flutuante="true"]');if(!a||!av||av.contains(a))return;const r=a.getBoundingClientRect(),topo=av.getBoundingClientRect().top;if(r.bottom>topo-8)window.scrollBy({top:r.bottom-topo+24,behavior:'instant' as ScrollBehavior});};document.addEventListener('focusin',f);return()=>document.removeEventListener('focusin',f);},[]);
