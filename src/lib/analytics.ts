@@ -7,6 +7,7 @@ const bookGrammar=new Set(["/gramatica/br/sounds-and-spelling", "/gramatica/br/s
 import { CTAS, type Cta } from '../config/ctas';
 /** Disparado quando alguém escolhe no aviso de cookies; outras faixas (ex.: sugestão de idioma) esperam por ele para não competir com o aviso. */
 export const EVENTO_CONSENTIMENTO='linvuu:consentimento';
+export const DEMO_LANGUAGE='linvuu:demo-language:v1';
 export const ANALYTICS_CHOICE='linvuu:analytics:v1', ANALYTICS_ID='linvuu:analytics-id:v1';
 export type AnalyticsChoice='yes'|'no'|null;
 export type AnalyticsEvent='guide_attempt'|'guide_model_opened'|'guest_progress_migrated'|'streak_milestone_reached'|'cross_device_sync_completed'|'page_viewed'|'course_viewed'|'lesson_started'|'practice_completed'|'lesson_completed'|'checkout_started'|'purchase_verified_client'|'checkout_returned'|'checkout_error'|'view_pricing'|'select_plan'|'signup_completed'|'lead_captured'|'paywall_seen'|'audio_played'|'cta_clicked'|'review_started'|'review_rated'|'review_completed'|'testimonial_started'|'testimonial_rated'|'testimonial_completed'|'quiz_answered'|'pwa_installed'|'web_vital';
@@ -22,6 +23,7 @@ export function criarAnalytics(config:Config,store:Store,pedir:typeof fetch=fetc
     refused=true;
     for(const c of requests)c.abort();
     requests.clear();
+    try{store.removeItem(DEMO_LANGUAGE)}catch{/* optional */}
     try{store.removeItem(ANALYTICS_ID)}catch{/* manter a recusa mesmo quando não é possível escrever */}
   }
   try{store.setItem(ANALYTICS_CHOICE,value);refused=false}catch{

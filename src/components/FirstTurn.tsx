@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import clips from '../lib/listeningClips.json';
-import {analytics,EVENTO_CONSENTIMENTO} from '../lib/analytics';
+import {analytics,DEMO_LANGUAGE as preference,EVENTO_CONSENTIMENTO} from '../lib/analytics';
 
 type Scene=[number,string,string,string,string,string,string,string,string];
 const scenes:Record<string,Scene[]>={
@@ -20,7 +20,7 @@ const scenes:Record<string,Scene[]>={
  [0,'Bakery','Is this a cake?','Correct them. It’s a muffin.','Нет, это кекс.','Да, это торт.','Нет corrects the guess. Это points to the item without a separate word for “is”.','Now say it’s bread. Bread is хлеб.','Нет, это хлеб.'],
  [1,'Family','Who is this?','Introduce your mother.','Это мама.','Это папа.','Мама means mum. Папа means dad. Both end in -а.','Now introduce your sister. Sister is сестра́.','Это сестра́.']]
 };
-const preference='linvuu:demo-language:v1';
+
 export function useDemoLanguage(active:boolean,choose:(id:string)=>void){
  const latest=useRef(choose);latest.current=choose;
  useEffect(()=>{
