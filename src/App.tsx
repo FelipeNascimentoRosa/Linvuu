@@ -20,6 +20,7 @@ const Gramatica = lazyPre(() => import('./pages/Gramatica'));
 const Verbete = lazyPre(() => import('./pages/Verbete'));
 const Glossario = lazyPre(() => import('./pages/Glossario'));
 // Guia de bolso (frases por situação): só no site, em português; no APK a rota redireciona.
+const Travel = lazyPre(() => import('./pages/Travel'));
 const GuiaBolso = lazyPre(() => import('./pages/GuiaBolso'));
 const LivroGramatica = lazyPre(() => import('@plataforma/LivroGramatica'));
 const LivrosIndice = lazyPre(() => import('./pages/Livros').then((m) => ({ default: m.LivrosIndice })));
@@ -44,6 +45,7 @@ const ROTAS_PREGUICOSAS: [string, { precarregar: () => Promise<unknown> }][] = [
   ['curso/*', Curso], ['curso/*/dia/*', Dia], ['curso/*/revisao', Revisao], ['curso/*/frases', Frases],
   ['entrar', Conta], ['cadastro', Conta], ['glossario', Glossario], ['glossario/*', Glossario], ['guia-de-bolso', GuiaBolso], ['guia-de-bolso/*', GuiaBolso], ['guia-de-bolso/*/*', GuiaBolso], ['gramatica', Gramatica], ['gramatica/*', Gramatica], ['gramatica/*/*', Duvida],
   ['livro/gramatica-ru', LivroGramatica], ['livros', LivrosIndice], ['livros/*', LivroPagina], ['livros/*/capitulo/*', LivroCapitulo],
+  ['travel-phrasebook', Travel], ['travel-phrasebook/*/*', Travel],
   ['materiais-gratuitos', MateriaisIndice], ['materiais-gratuitos/*', AlfabetoPagina], ['russo-online', AulasRusso], ['sobre', Sobre],
   ['por-que-linvuu', PorQue], ['contato', Contato], ['revisao', RevisaoPublica], ['ex-alunos-udemy', ExAlunosUdemy], ['assinatura', Assinatura], ['conta', Assinatura],
   ['privacidade', Legal], ['termos', Legal], ['excluir-conta', ExcluirConta],
@@ -127,6 +129,8 @@ export default function App() {
           <Route path="/livros" element={<LivrosIndice />} />
           <Route path="/livros/:id" element={<LivroPagina />} />
           <Route path="/livros/:id/capitulo/:n" element={<LivroCapitulo />} />
+          <Route path="/travel-phrasebook" element={NATIVO ? <Navigate to="/" replace /> : <Travel />} />
+          <Route path="/travel-phrasebook/:language/:topic" element={NATIVO ? <Navigate to="/" replace /> : <Travel />} />
           <Route path="/materiais-gratuitos" element={NATIVO ? <Navigate to="/" replace /> : <MateriaisIndice />} />
           <Route path="/materiais-gratuitos/:slug" element={NATIVO ? <Navigate to="/" replace /> : <AlfabetoPagina />} />
           <Route path="/russo-online" element={NATIVO ? <Navigate to="/" replace /> : <AulasRusso />} />

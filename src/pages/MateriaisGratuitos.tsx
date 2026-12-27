@@ -286,6 +286,7 @@ export function MateriaisIndice() {
         <>
           <section id="pocket-guides" aria-labelledby="pocket-title">
             <h2 className="mat-h2" id="pocket-title">Pocket guides</h2>
+            <p><Link to="/travel-phrasebook">Free travel phrasebooks · 40 phrases per language</Link></p>
             <p>Look up a word or test your ear with three short conversations.</p>
             <ul className="mat-lista">{pockets.map(g=><li key={g.id}><strong>{g.name}</strong><br/><Link to={g.path}>200 words</Link> · <Link to={listening.find(l=>l.id===g.id)!.path}>Listening practice</Link></li>)}</ul>
           </section>

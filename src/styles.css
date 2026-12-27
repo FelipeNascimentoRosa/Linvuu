@@ -200,8 +200,6 @@ a.livro,.btn,.chips button,.dia-nav a,.seta{transition:transform .12s ease,box-s
 
 /* ===== Carrossel (livros e avaliações) ===== */
 .carrossel{position:relative;min-width:0;max-width:100%}
-.carrossel-trilho{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 16px;scrollbar-width:thin}
-.carrossel-trilho>*{scroll-snap-align:start;flex:0 0 auto}
 .seta{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:2px solid var(--text);background:var(--papel-claro);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .seta:hover:not(:disabled){background:var(--text);color:var(--papel-claro)}
 .seta:disabled{opacity:0;pointer-events:none}
@@ -401,16 +399,9 @@ input,textarea{caret-color:var(--verde-floresta)}
 
 /* Trilha por idioma */
 .nivel-bloco{position:relative;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
-.nivel-ponto{position:absolute;left:-29px;top:20px;width:20px;height:20px;border-radius:50%;background:var(--papel-claro);border:4px solid var(--accent)}
-.nivel-cartao{background:var(--papel-claro);border:1.5px solid var(--border);border-radius:var(--r-md);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
 .nivel-topo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .nivel-topo h3{margin:0;font-size:18px;letter-spacing:-.01em}
 .nivel-meta{margin:0;color:var(--muted);font-size:14px}
-.nivel-cartao details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--idioma)}
-.nivel-aulas{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 16px}
-.nivel-aulas a{display:flex;gap:10px;padding:6px 0;font-size:14px;color:var(--text)}
-.nivel-aulas a:hover{color:var(--accent-dark)}
-.nivel-aulas span{min-width:26px;color:var(--faint);font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.nivel-bloco{opacity:1;transform:none;transition:none}}
 
 /* Acessibilidade e leitura */
@@ -479,13 +470,6 @@ html:not([data-plataforma="nativo"]) :is(a, button, input, select, textarea, sum
 }
 
 /* Captura de e-mail pós-aula (fim da aula 1/2) e resumo de planos no paywall anônimo. */
-.sessao-captura{margin-top:var(--s-5);padding:var(--s-5);background:var(--bg-elevado);border:var(--borda);border-radius:var(--r-sm);display:grid;gap:var(--s-3)}
-.sessao-captura h3{margin:0;font-family:var(--font-display);font-size:20px;color:var(--fg-1)}
-.sessao-captura-sub{margin:0;color:var(--fg-2);font-size:15px}
-.sessao-captura .news-linha input{border-color:var(--linha-forte);color:var(--fg-1)}
-.sessao-captura .news-aceite{color:var(--fg-2)}
-.sessao-captura .news-aceite a,.sessao-captura .news-nota a{color:var(--link)}
-.sessao-captura-cta{margin:var(--s-2) 0 0}
 .pw-planos{list-style:none;margin:var(--s-3) 0 var(--s-4);padding:var(--s-3) var(--s-4);background:var(--bg-elevado);border:var(--borda);border-radius:var(--r-sm);display:grid;gap:6px;font-size:15px;color:var(--fg-1)}
 .pw-planos li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .pw-plano-link{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}

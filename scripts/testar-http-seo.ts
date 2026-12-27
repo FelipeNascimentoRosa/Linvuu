@@ -1,3 +1,6 @@
+import recordings from '../src/lib/travelRecordings.json' with {type:'json'};
+import {travelLines} from '../src/lib/travelLines.ts';
+import {trips,travelHome} from '../src/lib/travel.ts';
 import {statSync} from 'node:fs';
 import clips from '../src/lib/listeningClips.json' with {type:'json'};
 import {turns} from '../src/lib/listeningTurns.ts';
@@ -27,6 +30,11 @@ for (const [language,scenes] of Object.entries(clips)) {
       assert.ok(statSync('public'+file).size>500,file);
     }
   }
+}
+for(const [key,asset] of Object.entries(recordings)){
+  const [lang,text]=key.split(':');
+  assert.ok(travelLines[lang].flat().includes(text));
+  assert.ok(asset.startsWith('/audio/') && statSync('public'+asset).size>500);
 }
 // Servidor local sem credenciais de produção. Somente GET de páginas, nunca pagamento ou gravação.
 const port = '3937';
@@ -183,7 +191,7 @@ try {
       })));
       entradas.set(loc, new Set());
     }
-    assert.equal(urls.size, host.endsWith('.br') ? 232 : 84, host); // +42 e +8 verbetes // 57 e 30 antes dos 110 guias de gramática (96 no .com.br, 14 no .com); +15 guias de russo e /revisao (03/12); +7 no .com.br (hub e 6 glossários) e +2 no .com (hub e glossário br) em 03/12; +14 no .com.br (Guia de bolso: hub, inglês e 12 situações) em 04/12
+    assert.equal(urls.size, host.endsWith('.br') ? 232 : 110, host); // +42 e +8 verbetes // 57 e 30 antes dos 110 guias de gramática (96 no .com.br, 14 no .com); +15 guias de russo e /revisao (03/12); +7 no .com.br (hub e 6 glossários) e +2 no .com (hub e glossário br) em 03/12; +14 no .com.br (Guia de bolso: hub, inglês e 12 situações) em 04/12
     let pares = 0;
     for (const [loc, xml] of urls) {
       if (xml.size) {
@@ -212,6 +220,19 @@ try {
           assert.ok(entradas.get(url)?.has(source), source + ' -> ' + url);
         }
       }
+    }
+    assert.equal(trips.length,25);
+    for(const trip of trips){
+      for(const lang of ['en',trip.language.id]){
+        const lines=travelLines[lang][trip.index];
+        assert.equal(new Set(lines).size,8);
+        assert.ok(lines[trip.stop.answer]?.trim());
+      }
+    }
+    for(const trip of trips){
+      const url='https://'+host+trip.path;
+      assert.equal(urls.has(url),host==='linvuu.com',url);
+      if(host==='linvuu.com')assert.ok(entradas.get(url)?.has('https://'+host+travelHome),url);
     }
     assert.equal(pockets.length,5);
     assert.equal(listening.length,5);

@@ -1,0 +1,29 @@
+.travel{max-width:58rem;line-height:1.55;overflow-wrap:anywhere}
+.travel h2{font:500 1.55rem/1.25 var(--font-display);margin:.4rem 0}
+.travel :is(summary,button){cursor:pointer}
+.travel :is(summary,.trip-next a,.trip-map a){display:block;padding:.7rem 0;min-height:44px}
+.travel :focus-visible{outline:3px solid var(--fg-1);outline-offset:4px}
+.trip-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.8rem;margin:2rem 0}
+.trip-map section{border-top:3px solid var(--fg-1);padding:.6rem 0}
+.trip-map ol{padding-left:1.6rem;margin:0;list-style:decimal-leading-zero}
+.trip-map a[aria-current]{font-weight:700}
+.trip-list{list-style:none;margin:1rem 0;padding:0}
+.trip-list li,.trip-tools,.trip-actions{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.trip-list li{padding:1.2rem 0;justify-content:space-between;border-top:1px solid var(--linha)}
+.trip-list li>div:first-child{flex:1 1 20rem}
+.trip-list :is(strong,span,small){display:block}
+.trip-list strong{font-size:1.22rem;font-weight:600}
+.trip-list span,.travel small{color:var(--fg-2)}
+.trip-tools{margin:1rem 0;align-items:end}
+.trip-tools label:first-child{flex:1 1 16rem;min-width:0}
+.trip-tools label:last-child{display:flex;gap:.5rem;align-items:center;min-height:44px}
+.travel :is(button,input[type=search]){color:var(--fg-1);background:var(--papel-claro);font:inherit;border:1px solid currentColor;border-radius:9px;min-height:46px;padding:.5rem .95rem}
+.travel input[type=search]{display:block;width:100%;margin-top:.4rem}
+.travel button[aria-pressed=true],.trip-actions button:not([aria-pressed]){background:#124e41;color:#fff}
+.travel aside{background:var(--papel-claro);border:1px solid var(--linha);border-radius:14px;padding:1.2rem}
+.trip-next{margin:1rem 0}
+.trip-next a:first-child{font-weight:700}
+
+.trip-jump{display:flex;flex-wrap:wrap;gap:.5rem}
+.trip-jump a{border:1px solid var(--linha);border-radius:1.5rem;min-height:44px;padding:.55rem .85rem}
+.trip-map section{scroll-margin-top:6rem}
