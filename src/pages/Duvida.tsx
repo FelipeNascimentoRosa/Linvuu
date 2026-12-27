@@ -1,3 +1,4 @@
+import { listeningAt } from '../lib/listening';
 import { pocketAt } from '../lib/pockets';
 import EnglishQuestion from './EnglishQuestion';
 import { questionAt } from '../lib/englishQuestions';
@@ -12,6 +13,7 @@ import NaoEncontrada from './NaoEncontrada';
 
 // Os guias de gramática (um por capítulo dos livros, src/pages/GuiaGramatica.tsx) usam a mesma família de rota: a página de dúvida curada
 // tem prioridade e, se o slug não for uma delas, o guia assume. Cada guia chega do servidor, fora do bundle.
+const Listening = lazy(() => import('./Listening'));
 const PocketPage = lazy(() => import('./Pocket'));
 const GuiaGramatica = lazy(() => import('./GuiaGramatica'));
 
@@ -33,6 +35,8 @@ function Tabela({ t, lang }: { t: TabelaDuvida; lang: string }) {
 
 export default function Duvida() {
   const { id = '', slug = '' } = useParams();
+  const guide = listeningAt('/gramatica/'+id+'/'+slug);
+  if (guide) return LOCALE.codigo === 'en' ? <Suspense fallback={<p role="status">Loading practice…</p>}><Listening key={id} guide={guide} /></Suspense> : <NaoEncontrada />;
   const pocket = pocketAt('/gramatica/'+id+'/'+slug);
   if (pocket) return LOCALE.codigo === 'en' ? <Suspense fallback={<p role="status">Loading words…</p>}><PocketPage key={id} g={pocket} /></Suspense> : <NaoEncontrada />;
   const question = questionAt('/gramatica/'+id+'/'+slug);

@@ -124,6 +124,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/br` | — | sim | — |
 | `/gramatica/br/200-most-common-words` | — | sim | — |
 | `/gramatica/br/a-gente-vs-nos` | — | sim | — |
+| `/gramatica/br/beginner-listening-practice` | — | sim | — |
 | `/gramatica/br/comparing-instructions-por-and-para` | — | sim | — |
 | `/gramatica/br/connecting-ideas-future-and-personal-infinitive` | — | sim | — |
 | `/gramatica/br/essential-irregular-verbs-and-modals` | — | sim | — |
@@ -145,6 +146,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/de/200-most-common-words` | — | sim | — |
 | `/gramatica/de/accusative-vs-dative-in` | — | sim | — |
 | `/gramatica/de/adjetivos-e-terminacoes` | sim | — | — |
+| `/gramatica/de/beginner-listening-practice` | — | sim | — |
 | `/gramatica/de/dativo` | sim | — | — |
 | `/gramatica/de/der-die-das` | sim | — | — |
 | `/gramatica/de/du-ihr-vs-sie` | — | sim | — |
@@ -206,6 +208,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/en/zero-e-first-conditional` | sim | — | — |
 | `/gramatica/es` | sim | sim | en ↔ pt-BR |
 | `/gramatica/es/200-most-common-words` | — | sim | — |
+| `/gramatica/es/beginner-listening-practice` | — | sim | — |
 | `/gramatica/es/comparacao-por-e-para-e-conectores` | sim | — | — |
 | `/gramatica/es/falsos-amigos` | sim | — | — |
 | `/gramatica/es/futuro-e-planos` | sim | — | — |
@@ -229,6 +232,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/fr/200-most-common-words` | — | sim | — |
 | `/gramatica/fr/adjetivos-e-comparacao` | sim | — | — |
 | `/gramatica/fr/avoir-vs-etre-passe-compose` | — | sim | — |
+| `/gramatica/fr/beginner-listening-practice` | — | sim | — |
 | `/gramatica/fr/cest-vs-il-est` | — | sim | — |
 | `/gramatica/fr/conectores-relativos-e-condicional` | sim | — | — |
 | `/gramatica/fr/depuis-vs-pendant` | — | sim | — |
@@ -264,6 +268,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/ru/200-most-common-words` | — | sim | — |
 | `/gramatica/ru/alfabeto-russo` | sim | — | — |
 | `/gramatica/ru/aspecto-verbal-e-reflexivos` | sim | — | — |
+| `/gramatica/ru/beginner-listening-practice` | — | sim | — |
 | `/gramatica/ru/caso-acusativo` | sim | — | — |
 | `/gramatica/ru/caso-dativo` | sim | — | — |
 | `/gramatica/ru/caso-instrumental` | sim | — | — |

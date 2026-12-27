@@ -24,3 +24,6 @@ PR #839 publicado e validado no Worker `de9a8620-647f-4d3a-9d99-bb982594bb05` (1
 
 ### PR #841 — Guias de bolso internacionais
 Após #840 (Worker 5aa1abee-faef-4c95-b4c4-bb96b3cf8942), cinco listas em inglês, dez palavras por rodada. FrequencyWords, Hermit Dave, OpenSubtitles 2018, 525f9b560de45753a5ea01069454e72e9aa541c6. Listas adaptadas e glossas CC BY-SA 4.0. Frequência de formas em legendas, não de lemas ou de toda a língua. Sem importar código externo. Sitemap internacional 79, brasileiro 232. Conferir PR, produção e indexação separadamente.
+
+### 26/12/2026 — PR #842 — Escuta para iniciantes
+PR #841 publicado no Worker fde66818-512a-4181-afb6-440f2fc5b5fe. Cinco páginas de prática auditiva, 15 cenas das duas primeiras aulas, 30 gravações existentes em public/audio. Transcrição, velocidade reduzida, compreensão, fala e retorno à sessão de origem. Referência de interação: otacke/h5p-dictation (áudio lento), sem reutilização de código. Pontuação local à página. Sitemap 84/232. Confirmar deploy e resultados separadamente.
