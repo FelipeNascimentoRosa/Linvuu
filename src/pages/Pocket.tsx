@@ -29,7 +29,7 @@ export default function PocketPage({g}:{g:Pocket}) {
   const matches=words.map(([word,meaning],rank)=>({word,meaning,rank})).filter(w=>fold(w.word+' '+w.meaning).includes(fold(query.trim())));
   const code=g.id==='br'?'pt_br':g.id;
   return <div className="pagina mat pocket">
-    <nav aria-label="Breadcrumb"><Link to="/materiais-gratuitos">Free materials</Link> / {g.name}</nav>
+    <nav aria-label="Breadcrumb"><Link to="/materiais-gratuitos">Free materials</Link> / <Link to={"/curso/"+g.id}>{g.name}</Link></nav>
     <h1 className="pagina-h1">{g.title}</h1>
     <p>From film and TV subtitles · <a href="#source">How we ranked the words</a></p>
     <section className="pocket-scene">

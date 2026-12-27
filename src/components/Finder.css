@@ -1,0 +1,19 @@
+.find-open,.find-panel button{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:inherit;border:0;min-height:44px;min-width:44px;cursor:pointer;font:inherit;font-weight:600}
+.find-open:not(.find-text){color:var(--grafite)}
+.find-panel{background:#fffdf6;color:#183f35;width:min(94vw,620px);height:min(82dvh,700px);padding:clamp(12px,3vw,24px);border:1px solid #b4c6ba;border-radius:18px;margin:auto;box-sizing:border-box}
+.find-panel[open]{display:flex;flex-direction:column;gap:6px}
+.find-panel::backdrop{background:#08291fb3}
+html:has(.find-panel[open]){overflow:hidden}
+.find-title,.find-filters{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.find-title h2{font:600 clamp(18px,4vw,25px)/1.15 Georgia,serif;margin:0;color:inherit}
+.find-panel input,.find-panel select{font:inherit;font-size:16px;background:#fff;color:#163e34;min-height:46px;padding:8px;border:1px solid #647f76;border-radius:9px;min-width:0}
+.find-panel select{flex:1}
+.find-list{overflow:auto;overscroll-behavior:contain;min-height:90px;padding:4px}
+.find-list a{display:grid;padding:12px;gap:2px;color:inherit;text-decoration:none;border-top:1px solid #c7d5cd;overflow-wrap:anywhere}
+.find-list a:hover,.find-list a:focus-visible{background:#e4f1e9}
+.find-list small{color:#466357;font-size:14px}
+.find-panel :focus-visible,.find-open:focus-visible{outline:3px solid #ad5900;outline-offset:1px}
+html[lang=en] .lv-head-in{gap:16px}
+@media(max-width:1180px){html[lang=en] .lv-head-in .lv-nav,html[lang=en] .lv-head-in .lv-conta{display:none}html[lang=en] .lv-head-in .lv-burger{display:block;margin-left:0}html[lang=en] .lv-logo{margin-right:auto}}
+@media(max-width:430px){.find-open:not(.find-text) span{display:none}html[lang=en] .lv-head-in{gap:6px}}
+@media(max-height:490px){.find-panel{height:96dvh;max-height:96dvh;overflow:auto}}

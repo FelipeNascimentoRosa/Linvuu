@@ -36,3 +36,6 @@ PR #842 publicado no Worker 7299f42a-0e30-4e76-a407-5f96da3adb65. Lotes A a E: v
  
 ## 2026-12-27 · GLOBAL-01 · PR #845
 Percurso consentido .com e relatório em docs/GLOBAL-01.md. QA local interceptado aprovado. Histórico real desconhecido sem exportação. Próximo GLOBAL-02, navegação e busca.
+
+## 2026-12-27 · GLOBAL-02
+Busca local sob demanda na web em inglês. 85 títulos em src/lib/globalTitles.json e 50 diálogos derivados de travel.ts. Atualizar títulos ao criar páginas e comparar com sitemap. Filtros e posição em memória durante navegação interna, sem persistir buscas. scripts/qa-global02.mjs cobre 320, 390, 1024 e 1440 px, teclado, cinco idiomas e 404. Não há capítulos livres além de br/1 e br/2. GLOBAL-01 publicado em a29821f2-f21c-43d1-9256-fd900f0e9652.

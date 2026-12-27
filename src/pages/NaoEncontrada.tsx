@@ -1,3 +1,4 @@
+import {Finder} from '../components/Finder';
 import { Link } from 'react-router-dom';
 import { usePageTitle } from '../lib/usePageTitle';
 import { CURSOS_ATIVOS, cursoComExplicacaoNoSite } from '../lib/content';
@@ -9,6 +10,7 @@ export default function NaoEncontrada() {
   return (
     <div className="pagina">
       <h1 className="pagina-h1">{t.naoEncontrada.titulo}</h1>
+      {LOCALE.codigo==="en" && import.meta.env.VITE_ALVO!=="apk" && <Finder mobile/>}
       <p className="lead">{t.naoEncontrada.texto}</p>
       <p><Link to="/" className="btn btn-primary">{t.naoEncontrada.inicio}</Link> <Link to="/cursos" className="btn btn-ghost">{t.naoEncontrada.cursos}</Link></p>
       <nav aria-label={t.naoEncontrada.cursos}>
