@@ -81,7 +81,7 @@ function Stage({trip}:{trip:Trip}){
   const [second,writeSecond]=useState('');
   const next=trips.find(t=>t.language.id===l.id&&t.index===index+1);
   return <>
-    <nav aria-label="Breadcrumb"><Link to={travelHome}>Travel phrasebook</Link> / {l.name} · {index+1} of {stops.length}</nav>
+    <nav aria-label="Breadcrumb"><Link to={travelHome}>Travel phrasebook</Link> / <Link to={"/curso/"+l.id}>{l.name}</Link> · {index+1} of {stops.length}</nav>
     <h1 className="pagina-h1">{l.name} · {stop.label}</h1>
     <p className="lead">{stop.intro}</p>
     <details><summary>All {stops.length} stops</summary><RouteMap current={trip}/></details>

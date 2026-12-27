@@ -1,5 +1,6 @@
 import { NOME_LEGAL_LINVUU } from '../config/site';
 import { BotaoPreferencias } from './AnalyticsConsent';
+import {Finder} from '../components/Finder';
 import { Link } from 'react-router-dom';
 import { CURSOS_ATIVOS, cursoComExplicacaoNoSite } from '../lib/content';
 import { emailOficial } from '../config/site';
@@ -32,6 +33,7 @@ export function Footer({ semNovidades = false }: { semNovidades?: boolean }) {
         </div>
         <nav aria-label="Linvuu">
           <h2>Linvuu</h2>
+          {LOCALE.codigo==="en" && <><Finder mobile/><Link to="/travel-phrasebook">Travel dialogues</Link></>}
           {/* Mesma lista nos dois domínios; «Ex-alunos da Udemy» só no .com.br (o curso da Udemy é para brasileiros). */}
           <Link to="/gramatica">{t.nav.gramatica}</Link>
           <Link to="/livros">{LOCALE.codigo === 'pt-BR' ? 'Livros' : 'Books'}</Link>

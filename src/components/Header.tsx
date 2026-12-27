@@ -5,6 +5,7 @@ import { LOCALE, useT } from '../i18n';
 import { homeText } from '../i18n/home';
 import '../site-publico.css';
 
+import {Finder,SearchPanel} from './Finder';
 export function Header() {
   const t = useT();
   const brasileiro = LOCALE.codigo === 'pt-BR';
@@ -33,7 +34,7 @@ export function Header() {
     const fora = (e: MouseEvent) => {
       if (refConta.current && !refConta.current.contains(e.target as Node)) setConta(false);
     };
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenu(false); setConta(false); } };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { if(!brasileiro && document.activeElement?.closest('#menu-mobile')) document.querySelector<HTMLButtonElement>('.lv-burger')?.focus(); setMenu(false); setConta(false); } };
     document.addEventListener('mousedown', fora);
     document.addEventListener('keydown', esc);
     return () => { document.removeEventListener('mousedown', fora); document.removeEventListener('keydown', esc); };
@@ -53,6 +54,7 @@ export function Header() {
           {itens.map(([to, texto]) => <Link key={to} to={to} aria-current={to === loc.pathname ? "page" : undefined}>{texto}</Link>)}
         </nav>
 
+        {!brasileiro && !apk && <><Finder/><SearchPanel/></>}
         <div className="lv-conta" ref={refConta}>
           {carregando ? null : usuario ? (
             <>
@@ -87,7 +89,7 @@ export function Header() {
       </div>
 
       {menu && (
-        <nav className="lv-mobile" id="menu-mobile" aria-label={t.geral.principal}>
+        <nav className="lv-mobile" onBlur={e=>{if(!brasileiro && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && !(e.relatedTarget as HTMLElement).closest?.(".lv-burger"))setMenu(false)}} id="menu-mobile" aria-label={t.geral.principal}>
           {itens.map(([to, texto]) => <Link key={to} to={to} aria-current={to === loc.pathname ? "page" : undefined} onClick={() => setMenu(false)}>{texto}</Link>)}
           {usuario ? <button type="button" className="menu-mobile-sair" onClick={deslogar}>{t.nav.sair} ({usuario.nome})</button> : (
             <div className="menu-mobile-conta">

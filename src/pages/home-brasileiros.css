@@ -45,15 +45,8 @@
 .br-current{border-top:1px solid var(--site-divisor-inverso);margin-top:28px;padding-top:22px;display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
 .br-current a{color:var(--site-branco);text-decoration:underline}
 .br-choices button[aria-pressed=true]{background:var(--site-selecao);color:var(--verde-floresta)}
-.br-languages{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--linha)}
-.br-language{display:block;padding:28px 24px 30px;color:var(--br-green);border-bottom:1px solid var(--linha);border-right:1px solid var(--linha);transition:background .2s}
-.br-language:nth-child(3n){border-right:0}
-.br-language:hover{background:var(--papel-claro)}
 .br-greeting{font-size:56px;line-height:1;display:block;margin-bottom:28px}
 .br-greeting>span{color:var(--br-gold)}
-.br-language>div{display:flex;justify-content:space-between}
-.br-language h3{font-size:21px}
-.br-language p{font-size:16px;line-height:1.6;margin-top:12px;color:var(--site-texto-idioma)}
 .br-book{max-width:1136px;margin:0 auto 40px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;background:var(--site-colecao);padding:50px 65px;border-radius:28px;box-shadow:var(--site-sombra-suave)}
 /* Capas lado a lado, retas e inteiras (o leque girado cortava a capa de russo — D14 — e a rotação é decoração). */
 .br-book-covers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end;min-width:0;padding:10px 0}
@@ -63,11 +56,6 @@
 .br-faq details{border-bottom:1px solid var(--linha);padding:18px 0}
 .br-faq summary{font-size:18px;font-weight:600;cursor:pointer;line-height:1.5}
 .br-faq details p{font-size:16px;line-height:1.7;margin-top:16px;color:var(--site-texto-faq)}
-.br-last{text-align:center;padding:64px 32px;background:var(--ocre-claro);border-radius:32px;margin:0 32px 64px}
-.br-last h2{margin:22px 0 28px;font-size:clamp(30px,3.2vw,44px)}
-.br-last h2 em{color:inherit;font-style:normal}
-.br-last .br-button{background:var(--br-green)}
-.br-last>p:last-child{font-size:14px;margin-top:22px}
 @keyframes br-pulse{to{transform:scaleY(.45)}}
 @media(max-width:1000px){
 .br-plans{grid-template-columns:repeat(2,1fr)}
@@ -79,11 +67,7 @@
 .br-section{padding:56px 24px}
 .br-section-head{display:block;margin-bottom:28px}
 .br-section-head>p{max-width:none;font-size:17px}
-.br-languages{grid-template-columns:repeat(2,minmax(0,1fr))}.br-language:nth-child(3n){border-right:1px solid var(--linha)}.br-language:nth-child(2n){border-right:0}.br-languages>:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
-.br-language{padding:18px}
 .br-greeting{font-size:34px;margin-bottom:24px}
-.br-language p{font-size:15px}
-.br-language h3{font-size:18px}
 .br-book{grid-template-columns:1fr;padding:32px 24px;gap:40px}
 .br-faq{grid-template-columns:1fr;gap:24px}
 .br-plans{grid-template-columns:1fr}
@@ -92,7 +76,6 @@
 .br-plan p{min-height:0}
 .br-plan ul{padding-top:8px}
 .br-current{flex-direction:column}
-.br-last{padding:56px 24px;margin:0 16px 40px}
 }
 @media(prefers-reduced-motion:reduce){.br-home *{animation:none!important;transition-property:color,background-color,border-color,opacity!important;scroll-behavior:auto!important}}
 /* Fotos nos três passos do método: pessoas de verdade estudando (tom verde da marca, ~60 KB cada, carregam sob demanda) */
@@ -104,12 +87,6 @@
 @media (max-width: 900px){.br-live-plans .br-plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width: 600px){.br-live-plans .br-plans,.br-live-plans .br-plans.br-plans-2{grid-template-columns:1fr}}
 .br-book-links{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:20px;font-size:15px}.br-book-links a{color:var(--br-green);text-decoration:underline;text-underline-offset:4px}
-
-.br-why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px 40px}
-.br-why-grid article{border-top:2px solid var(--verde-floresta);padding:18px 0 0;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.br-why-grid h3{margin:0;font-size:24px;line-height:1.2;color:var(--br-green)}
-.br-why-grid p{margin:0;font-size:16px;line-height:1.55}
-.br-why-grid .br-text-link{margin-top:auto}
 .br-comp-wrap{margin-top:40px;background:var(--home-marfim-forte);border:1px solid var(--site-borda-cartao);border-radius:var(--site-r-card);padding:24px;overflow-x:auto}
 .br-comp-wrap:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
 .br-comp-title{margin:0 0 16px;font-size:clamp(20px,2.2vw,26px);color:var(--verde-floresta)}
@@ -121,12 +98,6 @@
 .br-comp td.br-comp-linvuu{color:var(--grafite);background:var(--home-azul-claro);font-weight:600}
 .br-current a{display:inline-flex;align-items:center;min-height:44px}
 /* .com — faixa «In translation» (lote I1): cursos ainda parciais em inglês, com a contagem real, abaixo da grade dos completos. */
-.br-traducao{margin-top:24px;padding:20px 24px;border-radius:var(--site-r-card);background:var(--papel-escuro);color:var(--grafite)}
-.br-traducao p{margin:0 0 10px;max-width:68ch}
-.br-traducao ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 28px}
-.br-traducao li{display:flex;flex-direction:column;gap:2px}
-.br-traducao a{font-weight:600;color:var(--verde-floresta)}
-.br-traducao span{font-size:14px;color:var(--grafite-65)}
 
 /* ===== Herói Salt & Cedar: gradiente Deep Teal + cartão Paper ===== */
 .br-hero{background:radial-gradient(ellipse 70% 62% at 66% 52%,var(--sc-teal-mid) 0%,var(--sc-teal) 46%,var(--sc-teal-2) 100%);color:var(--papel-claro)}
@@ -210,13 +181,7 @@
 }
 
 /* Manifesto gradual sob o h1 (Imersao, Repeticao, Gramatica) */
-.br-manifesto{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 18px}
-.br-manifesto li{padding:7px 14px;border-radius:var(--r-pill);border:1px solid var(--linha-sobre-marca);color:var(--sc-cream-soft);font-size:15px;font-weight:600;animation:br-pilar-sobe .45s var(--ease) both}
-.br-manifesto li:nth-child(2){animation-delay:90ms}
-.br-manifesto li:nth-child(3){animation-delay:180ms}
-.br-manifesto li:nth-child(4){animation-delay:270ms}
 @keyframes br-pilar-sobe{from{transform:translateY(8px)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){.br-manifesto li{animation:none}}
 
 /* Bandas Salt & Cedar de largura total */
 .br-band{width:100%}

@@ -39,7 +39,6 @@ h1,h2,h3,h4{font-family:var(--font-display);font-variation-settings:var(--fraunc
 /* Seções */
 
 /* Cursos */
-.lv-grade{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha-forte);border-left:1px solid var(--linha-forte)}
 .lv-card{display:flex;flex-direction:column;gap:6px;padding:28px;background:var(--papel);color:var(--grafite);text-decoration:none;border-right:1px solid var(--linha-forte);border-bottom:1px solid var(--linha-forte);border-radius:0;box-shadow:none;transition:background .15s}
 .lv-card:hover{background:var(--papel-claro)}
 .lv-card:hover .lv-card-t{text-decoration:underline;text-decoration-color:var(--ocre);text-underline-offset:6px;text-decoration-thickness:2px}
@@ -47,8 +46,6 @@ h1,h2,h3,h4{font-family:var(--font-display);font-variation-settings:var(--fraunc
 .lv-nativo{font-size:17px;color:var(--grafite-65);min-height:1.4em}
 .lv-card p{margin:10px 0 18px;font-size:15px;line-height:1.5;color:var(--grafite-80);flex:1;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .lv-card-meta{font-size:14px;color:var(--grafite-65);border-top:1px solid var(--linha);padding-top:12px}
-@media(max-width:900px){.lv-grade{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.lv-grade{grid-template-columns:1fr}}
 .curso-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha-forte);border-left:1px solid var(--linha-forte)}
 @media(max-width:900px){.curso-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.curso-grid{grid-template-columns:1fr}}
@@ -101,7 +98,6 @@ h1,h2,h3,h4{font-family:var(--font-display);font-variation-settings:var(--fraunc
 .lv-foot .news-aceite a{text-decoration:underline;display:inline-block;min-height:24px;line-height:24px}
 
 /* Calor: saudação nos cartões, exercício, fotos, carta */
-.lv-saud{font-family:var(--font-display);font-variation-settings:var(--fraunces-display);font-size:44px;line-height:1.05;font-weight:600;color:var(--verde-floresta);display:block;margin-bottom:4px}
 
 .bloqueio-aula{border:1px solid var(--verde,#1E3B2F);border-radius:0;padding:28px;margin:24px 0;background:var(--papel-claro)}
 .area-aluno[data-tema="escuro"] .bloqueio-aula{background:var(--papel-claro);border-color:var(--border-strong)}
@@ -359,11 +355,6 @@ a.livro:focus-visible{outline:2px solid var(--verde,#1E3B2F);outline-offset:4px}
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.012;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.lv-mapa{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.lv-mapa a{display:block;height:100%;padding:18px 20px;border:1px solid var(--linha-forte);border-radius:12px;color:inherit;text-decoration:none}
-.lv-mapa a:hover{border-color:currentColor}
-.lv-mapa strong{display:block;font-size:18px;margin-bottom:6px}
-.lv-mapa span{font-size:15px;line-height:1.5;color:var(--grafite-80)}
 .lv-dica{margin:24px 0 0;font-size:16px;line-height:1.55;padding:16px 20px;background:rgba(127,127,127,.08)}
 
 .narrar-barra{margin:6px 0 10px}
