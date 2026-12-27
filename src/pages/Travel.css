@@ -17,8 +17,8 @@
 .trip-tools{margin:1rem 0;align-items:end}
 .trip-tools label:first-child{flex:1 1 16rem;min-width:0}
 .trip-tools label:last-child{display:flex;gap:.5rem;align-items:center;min-height:44px}
-.travel :is(button,input[type=search]){color:var(--fg-1);background:var(--papel-claro);font:inherit;border:1px solid currentColor;border-radius:9px;min-height:46px;padding:.5rem .95rem}
-.travel input[type=search]{display:block;width:100%;margin-top:.4rem}
+.travel :is(button,input:not([type=checkbox])){color:var(--fg-1);background:var(--papel-claro);font:inherit;border:1px solid currentColor;border-radius:9px;min-height:46px;padding:.5rem .95rem}
+.travel input:not([type=checkbox]){display:block;width:100%;margin-top:.4rem}
 .travel button[aria-pressed=true],.trip-actions button:not([aria-pressed]){background:#124e41;color:#fff}
 .travel aside{background:var(--papel-claro);border:1px solid var(--linha);border-radius:14px;padding:1.2rem}
 .trip-next{margin:1rem 0}

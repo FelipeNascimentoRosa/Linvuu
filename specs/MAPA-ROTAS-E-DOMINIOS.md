@@ -336,30 +336,55 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/termos` | sim | sim | en ↔ pt-BR |
 | `/travel-phrasebook` | — | sim | — |
 | `/travel-phrasebook/brazilian-portuguese/airport` | — | sim | — |
+| `/travel-phrasebook/brazilian-portuguese/directions` | — | sim | — |
 | `/travel-phrasebook/brazilian-portuguese/hotel` | — | sim | — |
+| `/travel-phrasebook/brazilian-portuguese/lost-property` | — | sim | — |
 | `/travel-phrasebook/brazilian-portuguese/passport-control` | — | sim | — |
 | `/travel-phrasebook/brazilian-portuguese/pharmacy` | — | sim | — |
 | `/travel-phrasebook/brazilian-portuguese/public-transport` | — | sim | — |
+| `/travel-phrasebook/brazilian-portuguese/restaurant` | — | sim | — |
+| `/travel-phrasebook/brazilian-portuguese/returns` | — | sim | — |
+| `/travel-phrasebook/brazilian-portuguese/shopping` | — | sim | — |
 | `/travel-phrasebook/french/airport` | — | sim | — |
+| `/travel-phrasebook/french/directions` | — | sim | — |
 | `/travel-phrasebook/french/hotel` | — | sim | — |
+| `/travel-phrasebook/french/lost-property` | — | sim | — |
 | `/travel-phrasebook/french/passport-control` | — | sim | — |
 | `/travel-phrasebook/french/pharmacy` | — | sim | — |
 | `/travel-phrasebook/french/public-transport` | — | sim | — |
+| `/travel-phrasebook/french/restaurant` | — | sim | — |
+| `/travel-phrasebook/french/returns` | — | sim | — |
+| `/travel-phrasebook/french/shopping` | — | sim | — |
 | `/travel-phrasebook/german/airport` | — | sim | — |
+| `/travel-phrasebook/german/directions` | — | sim | — |
 | `/travel-phrasebook/german/hotel` | — | sim | — |
+| `/travel-phrasebook/german/lost-property` | — | sim | — |
 | `/travel-phrasebook/german/passport-control` | — | sim | — |
 | `/travel-phrasebook/german/pharmacy` | — | sim | — |
 | `/travel-phrasebook/german/public-transport` | — | sim | — |
+| `/travel-phrasebook/german/restaurant` | — | sim | — |
+| `/travel-phrasebook/german/returns` | — | sim | — |
+| `/travel-phrasebook/german/shopping` | — | sim | — |
 | `/travel-phrasebook/russian/airport` | — | sim | — |
+| `/travel-phrasebook/russian/directions` | — | sim | — |
 | `/travel-phrasebook/russian/hotel` | — | sim | — |
+| `/travel-phrasebook/russian/lost-property` | — | sim | — |
 | `/travel-phrasebook/russian/passport-control` | — | sim | — |
 | `/travel-phrasebook/russian/pharmacy` | — | sim | — |
 | `/travel-phrasebook/russian/public-transport` | — | sim | — |
+| `/travel-phrasebook/russian/restaurant` | — | sim | — |
+| `/travel-phrasebook/russian/returns` | — | sim | — |
+| `/travel-phrasebook/russian/shopping` | — | sim | — |
 | `/travel-phrasebook/spanish/airport` | — | sim | — |
+| `/travel-phrasebook/spanish/directions` | — | sim | — |
 | `/travel-phrasebook/spanish/hotel` | — | sim | — |
+| `/travel-phrasebook/spanish/lost-property` | — | sim | — |
 | `/travel-phrasebook/spanish/passport-control` | — | sim | — |
 | `/travel-phrasebook/spanish/pharmacy` | — | sim | — |
 | `/travel-phrasebook/spanish/public-transport` | — | sim | — |
+| `/travel-phrasebook/spanish/restaurant` | — | sim | — |
+| `/travel-phrasebook/spanish/returns` | — | sim | — |
+| `/travel-phrasebook/spanish/shopping` | — | sim | — |
 
 ### Cobertura de explicação por curso
 
