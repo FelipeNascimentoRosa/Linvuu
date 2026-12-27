@@ -355,3 +355,9 @@
 .br-var-pill:active{transform:translateY(1px)}
 .br-frase-mark{background:var(--piloto-menta-suave);color:var(--verde-floresta);padding:1px 6px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.br-var-pill{transition:none}.br-var-pill:active{transform:none}}
+.first-turn{display:grid;gap:8px;margin-top:14px}
+.first-turn .br-var-pills,.first-turn .br-nota{margin:0}
+.first-turn .br-ouvir{justify-self:start;border:0;border-radius:32px;cursor:pointer;min-height:44px}
+.first-turn summary{cursor:pointer;line-height:1.4;padding:12px 0;font-weight:600}
+.first-turn [role=status]:empty{display:none}
+@media(max-width:760px){.turn-hero .br-lead+.br-lead{display:none}}
