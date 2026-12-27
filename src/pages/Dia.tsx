@@ -100,6 +100,8 @@ export default function Dia() {
     <div className="pagina pagina-aluno">
     <AreaAluno idioma={curso!.id} nome={curso!.nome} dia={dia}>
     <div className="aa-leitura">
+      {LOCALE.codigo==='en' && id==='br' && ((dia===2 && state?.sampleChapter===1)||(dia===5 && state?.sampleChapter===2)) &&
+        <Link className="btn btn-ghost" to={'/livros/br/capitulo/'+(dia===2?1:2)+'#chapter-practice'}>Back to chapter {dia===2?1:2} practice</Link>}
       <Navegacao pai={`/curso/${curso!.id}`} idioma={curso!.id} trilha={[{ rotulo: t.geral.inicio, para: '/' }, { rotulo: t.geral.cursos, para: '/cursos' }, { rotulo: curso!.nome, para: `/curso/${curso!.id}` }, { rotulo: T.rotuloDia(dia) }]} />
 
       {/* Espera da decisão de acesso: mesmo componente dos fallbacks globais

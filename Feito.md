@@ -45,3 +45,6 @@ Busca por teclado, estilos de foco, menu, limpeza da medição do aviso, control
 
 ## 2026-12-27 · GLOBAL-04
 Primeira conversa da home web em inglês. FirstTurn usa 10 áudios públicos de listeningClips. Testar com scripts/qa-global04.mjs, incluindo falha, correção, resposta oculta, 5 aulas. Teste de dados em scripts/testar-global04.mjs. Para medir, executar node scripts/global04-report.mjs exportacao.json com array PostHog privado do período pós-publicação e observação completa. Janelas de 30 min por navegador consentido a partir de page_viewed home. guide_attempt home → lesson_started dia 1 no idioma da primeira tentativa. Tempo mediano em segundos desde visualização consentida, sem voz ou respostas. Relatório descritivo. Sem comprovação humana de compreensão ou ganho de conversão.
+
+## 2026-12-27 · GLOBAL-12 antecipado após GLOBAL-04
+Amostras HTML em inglês /livros/br/capitulo/1 e /2 com prática inédita e retorno desde /curso/br/dia/2 e /5. Demais seis livros explicados em português no .com.br. QA scripts/qa-global12.mjs e scripts/testar-livros-pdf.ts (simulado). Próximo GLOBAL-05. Não repetir 12.
