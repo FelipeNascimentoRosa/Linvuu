@@ -121,3 +121,4 @@ assert.equal(rotaAnalytics('/livros/br/capitulo/3'), null);
   await retorno.capture('purchase_verified_client', { domain: 'linvuu.com' });
   assert.equal(calls.length, n);
 }
+await import('./testar-global01.ts');

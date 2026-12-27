@@ -1,3 +1,4 @@
+import {guideAction,onModelToggle} from '../lib/globalJourney';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePageTitle } from '../lib/usePageTitle';
@@ -63,13 +64,14 @@ export default function Listening({guide}:{guide:Guide}) {
         <h3 id={'listen-q-'+index}>{prompt}</h3>
         <div role="group" aria-labelledby={'listen-q-'+index} className="listen-row">
           {options.split('|').map((text,j)=><button type="button" key={text} aria-pressed={choice===j} onClick={()=>{
+            if(choice!==j)guideAction('guide_attempt');
             if(choice===undefined)record(old=>({...old,[index]:j===correct}));
             answer(old=>({...old,[index]:j}));
           }}>{text}</button>)}
         </div>
         <div role="status">{choice!==undefined && <p><strong>{done?'Correct. ':'Listen again. '}</strong>{why}</p>}</div>
         <p><strong>Your turn. </strong>{task}</p>
-        <details><summary>Check one possible answer</summary><p lang={lang}>{model}</p></details>
+        <details onToggle={onModelToggle}><summary>Check one possible answer</summary><p lang={lang}>{model}</p></details>
         <Link to={'/curso/'+id+'/dia/'+clip.day}>Practise this exchange in lesson {Math.ceil(clip.day/4)}, session {(clip.day-1)%4+1} · Free</Link>
       </section>
     })}

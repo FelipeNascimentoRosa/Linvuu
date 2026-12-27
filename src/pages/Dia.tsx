@@ -1,3 +1,4 @@
+import {useReadyLesson} from '../lib/globalJourney';
 import { SESSOES_GRATIS } from '../config/planos';
 import { useDestinoSessao } from '../lib/useDestinoSessao';
 import { lazy, Suspense, useEffect, useState } from 'react';
@@ -81,6 +82,7 @@ export default function Dia() {
   }, [valido, curso, dia, semEdicao, bloqueado, decidindo, explicacao]);
 
   usePageTitle(aula ? `${aula.titulo} · ${nomeNoTitulo(curso!.id, curso!.nome)} · ${DIA_ROTULO[LOCALE.codigo] ?? 'Dia'} ${dia}` : undefined, undefined, [], !valido || !gratis(dia) || curso?.id === LOCALE.cursoOculto || !aulaTraduzida(curso?.id ?? '', Math.ceil(dia / SESSOES_POR_AULA)), true);
+  useReadyLesson(curso?.id,dia,!!aula?.sessao && aula.dia===dia && aula.idioma===curso?.id && aula.status==='publicada' && !bloqueado && !decidindo && !semEdicao && !(modo && dia===1));
   if (!valido) return <NaoEncontrada />;
 
 

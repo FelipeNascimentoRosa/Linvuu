@@ -40,7 +40,7 @@ export async function enviarCompra(c: Compra, env: NodeJS.ProcessEnv = process.e
   if (m.ph && posthogToken && posthogHost && /^https:\/\/(us|eu)\.i\.posthog\.com$/.test(posthogHost)) {
     envios.push(pedir(`${posthogHost}/i/v0/e/`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: comPrazo(5000), body: JSON.stringify({
       api_key: posthogToken, distinct_id: m.ph, event: 'purchase_completed', timestamp: new Date(c.quando * 1000).toISOString(),
-      properties: { billing_plan: c.plano, value: c.valor, currency: c.moeda, platform: 'web', environment: env.NODE_ENV === 'production' ? 'production' : 'test', $process_person_profile: false, $geoip_disable: true, $insert_id: c.id },
+      properties: { ...(/^https:\/\/(www\.)?linvuu\.com(\.br)?$/.test(m.site ?? '') ? {domain:m.site.endsWith('.br')?'linvuu.com.br':'linvuu.com'} : {}), billing_plan: c.plano, value: c.valor, currency: c.moeda, platform: 'web', environment: env.NODE_ENV === 'production' ? 'production' : 'test', $process_person_profile: false, $geoip_disable: true, $insert_id: c.id },
     }) }).then((r) => r.ok).catch(() => false));
   }
   if (m.ads === '1' && env.META_PIXEL_ID && env.META_CAPI_TOKEN) {

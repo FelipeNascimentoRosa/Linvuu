@@ -1,3 +1,4 @@
+import {guideAction,onModelToggle} from '../lib/globalJourney';
 import {pockets} from '../lib/pockets';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -115,7 +116,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
                   lang={q.lang}
                   className={answers[i] === j ? 'chip on' : 'chip'}
                   aria-pressed={answers[i] === j}
-                  onClick={() => setAnswers(old => ({ ...old, [i]: j }))}
+                  onClick={() => {if(answers[i]!==j)guideAction('guide_attempt');setAnswers(old => ({ ...old, [i]: j }))}}
                 >
                   {choice}
                 </button>
@@ -131,7 +132,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
 
         <h2 className="mat-h2">Your turn</h2>
         <p className="mat-p">{q.transfer}</p>
-        <details>
+        <details onToggle={onModelToggle}>
           <summary>Check your sentence</summary>
           <p className="mat-p" lang={q.lang}>{q.model}</p>
         </details>
