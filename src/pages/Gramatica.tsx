@@ -1,4 +1,4 @@
-import { questions } from '../lib/englishQuestions';
+import { LanguageGuides } from '../components/LanguageGuides';
 import { BibliotecaRu } from './BibliotecaRu';
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -103,7 +103,7 @@ export default function Gramatica() {
       </section> : <p className="lead">{g.lead}</p>}
       {curso.id === 'ru' && <p className="gram-curso"><Link to="/russo-online">{LOCALE.codigo === 'pt-BR' ? 'Aulas de russo ao vivo, com professor' : 'Live Russian lessons with a teacher'}</Link></p>}
       {curso.id !== LOCALE.cursoOculto && <p className="gram-curso"><Link to={`/curso/${curso.id}`}>{LOCALE.codigo === 'pt-BR' ? `Praticar no curso de ${curso.nome.toLowerCase()}, com áudio em cada frase` : `Practise in the ${curso.nome} course, with audio for every sentence`}</Link></p>}
-      {!APK && LOCALE.codigo === 'en' && questions.filter(q => q.path.split('/')[2] === curso.id).map(q => <p className="gram-curso" key={q.path}><Link to={q.path}>{q.heading}</Link></p>)}
+      {!APK && LOCALE.codigo === 'en' && <LanguageGuides id={curso.id} />}
       {!APK && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <BibliotecaRu />}
       {!APK && curso.id !== LOCALE.cursoOculto && <PraticaGramatica idioma={curso.id} />}
       <div className="chips" role="group" aria-label={g.idioma}>

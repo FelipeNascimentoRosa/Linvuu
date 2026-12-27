@@ -1,0 +1,14 @@
+import './LanguageGuides.css';
+import {Link} from 'react-router-dom';
+import {questions} from '../lib/englishQuestions';
+import {pockets} from '../lib/pockets';
+
+export function LanguageGuides({id}:{id:string}) {
+  const guide=pockets.find(g=>g.id===id);
+  if(!guide) return null;
+  return <details className="pocket-menu">
+    <summary>Free {guide.name} guides</summary>
+    <Link to={guide.path}>{guide.title}</Link>
+    {questions.filter(q=>q.path.split('/')[2]===id).map(q=><Link key={q.path} to={q.path}>{q.heading}</Link>)}
+  </details>;
+}

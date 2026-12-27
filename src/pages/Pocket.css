@@ -1,0 +1,18 @@
+.pocket{max-width:54rem;overflow-wrap:anywhere}
+.pocket h2,.pocket h3{font-family:var(--font-display);font-size:clamp(1.4rem,4vw,2rem);line-height:1.2;margin:1.6rem 0 .6rem}
+.pocket-scene,.pocket-next{border:1px solid var(--linha);background:var(--papel-claro);padding:clamp(1rem,4vw,1.6rem);border-radius:16px;margin:1rem 0}
+.pocket-scene h2,.pocket-next h2{margin-top:0}
+.pocket summary{cursor:pointer;min-height:44px;padding-block:12px;font-weight:600}
+.pocket-tools,.pocket-actions{display:flex;align-items:end;gap:.75rem;flex-wrap:wrap}
+.pocket-tools label:first-child{flex:1 1 16rem}
+.pocket-tools label{min-width:0;font-size:.95rem}
+.pocket :is(input,select,button){display:block;min-height:46px;color:var(--fg-1);background:var(--papel-claro);border:1px solid currentColor;border-radius:9px;padding:.6rem .8rem;font:inherit;font-size:1rem}
+.pocket input,.pocket select{width:100%;margin-top:.3rem}
+.pocket button{cursor:pointer;font-weight:600}
+.pocket button:first-child,.pocket-tools button{background:#124e41;color:white}
+.pocket :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.pocket button:focus-visible{outline-color:var(--fg-1)}
+.pocket-list{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));column-gap:2rem}
+.pocket-list li{display:grid;grid-template-columns:2rem 1fr 1.4fr;gap:.6rem;align-items:baseline;padding:.7rem 0;border-bottom:1px solid var(--linha)}
+.pocket-list li span:first-child{color:var(--fg-2);font-variant-numeric:tabular-nums;font-size:.85rem}
+.pocket-next a{display:block;min-height:44px;padding:.6rem 0;text-decoration:underline}

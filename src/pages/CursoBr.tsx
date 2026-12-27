@@ -1,4 +1,4 @@
-import { questions } from '../lib/englishQuestions';
+import { LanguageGuides } from '../components/LanguageGuides';
 import { SituacaoCurso } from '../components/SituacaoCurso';
 import { chamadaCurso } from '../lib/situacoes';
 import { useDestinoSessao } from '../lib/useDestinoSessao';
@@ -47,7 +47,7 @@ export default function CursoBr() {
       </header>
       {import.meta.env.VITE_ALVO !== 'apk' && !feitos.size && <SituacaoCurso id="br" nome="Brazilian Portuguese" />}
       {import.meta.env.VITE_ALVO !== 'apk' && <DiagnosticoNivel idiomaInicial="br" />}
-      {import.meta.env.VITE_ALVO !== 'apk' && questions.filter(q => q.path.split('/')[2] === 'br').map(q => <p className="gram-curso" key={q.path}><Link to={q.path}>{q.heading}</Link></p>)}
+      {import.meta.env.VITE_ALVO !== 'apk' && <LanguageGuides id={'br'} />}
       {import.meta.env.VITE_ALVO !== 'apk' && <section aria-labelledby="br-shortcuts" className="curso-materiais">
         <h2 id="br-shortcuts" className="pagina-h2">Which part of Brazilian Portuguese trips you up?</h2>
         <ul className="curso-materiais-lista">

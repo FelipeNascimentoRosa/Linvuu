@@ -122,6 +122,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/glossario/ru/utro` | sim | — | — |
 | `/gramatica` | sim | sim | en ↔ pt-BR |
 | `/gramatica/br` | — | sim | — |
+| `/gramatica/br/200-most-common-words` | — | sim | — |
 | `/gramatica/br/a-gente-vs-nos` | — | sim | — |
 | `/gramatica/br/comparing-instructions-por-and-para` | — | sim | — |
 | `/gramatica/br/connecting-ideas-future-and-personal-infinitive` | — | sim | — |
@@ -141,6 +142,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/br/sounds-and-spelling` | — | sim | — |
 | `/gramatica/br/tem-vs-ha-there-is` | — | sim | — |
 | `/gramatica/de` | sim | sim | en ↔ pt-BR |
+| `/gramatica/de/200-most-common-words` | — | sim | — |
 | `/gramatica/de/accusative-vs-dative-in` | — | sim | — |
 | `/gramatica/de/adjetivos-e-terminacoes` | sim | — | — |
 | `/gramatica/de/dativo` | sim | — | — |
@@ -203,6 +205,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/en/was-e-were-passado-do-to-be` | sim | — | — |
 | `/gramatica/en/zero-e-first-conditional` | sim | — | — |
 | `/gramatica/es` | sim | sim | en ↔ pt-BR |
+| `/gramatica/es/200-most-common-words` | — | sim | — |
 | `/gramatica/es/comparacao-por-e-para-e-conectores` | sim | — | — |
 | `/gramatica/es/falsos-amigos` | sim | — | — |
 | `/gramatica/es/futuro-e-planos` | sim | — | — |
@@ -223,6 +226,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/es/sons-e-ortografia-do-espanhol` | sim | — | — |
 | `/gramatica/es/verbos-reflexivos-e-rotina` | sim | — | — |
 | `/gramatica/fr` | sim | sim | en ↔ pt-BR |
+| `/gramatica/fr/200-most-common-words` | — | sim | — |
 | `/gramatica/fr/adjetivos-e-comparacao` | sim | — | — |
 | `/gramatica/fr/avoir-vs-etre-passe-compose` | — | sim | — |
 | `/gramatica/fr/cest-vs-il-est` | — | sim | — |
@@ -257,6 +261,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/it/sons-e-ortografia-do-italiano` | sim | — | — |
 | `/gramatica/it/verbos-modais-e-reflexivos` | sim | — | — |
 | `/gramatica/ru` | sim | sim | en ↔ pt-BR |
+| `/gramatica/ru/200-most-common-words` | — | sim | — |
 | `/gramatica/ru/alfabeto-russo` | sim | — | — |
 | `/gramatica/ru/aspecto-verbal-e-reflexivos` | sim | — | — |
 | `/gramatica/ru/caso-acusativo` | sim | — | — |
