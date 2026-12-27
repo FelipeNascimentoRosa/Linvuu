@@ -1,3 +1,4 @@
+import {guideAction,onModelToggle} from '../lib/globalJourney';
 import {workshops} from '../lib/travelWorkshops';
 import {useDestinoSessao} from '../lib/useDestinoSessao';
 import {stops} from '../lib/travel';
@@ -92,14 +93,14 @@ function Stage({trip}:{trip:Trip}){
       <label>Your reply in {l.name}
         <input type="text" className="ph-no-capture" lang={l.lang} autoComplete="off" value={draft} onChange={e=>write(e.target.value)}/>
       </label>
-      <p><button aria-expanded={phase>0} onClick={()=>setPhase(phase?0:1)}>{phase?'Hide the example':'Compare my reply'}</button></p>
+      <p><button aria-expanded={phase>0} onClick={()=>{if(!phase){if(draft.trim())guideAction('guide_attempt');guideAction('guide_model_opened')}setPhase(phase?0:1)}}>{phase?'Hide the example':'Compare my reply'}</button></p>
       <div hidden={!phase}>
         <strong lang={l.lang}>{travelLines[l.id][index][1]}</strong>
         <p>{workshop[1]}</p>
         <h3>Change the situation</h3>
         <p>{workshop[2]}</p>
         <label>Try it in {l.name}<input type="text" className="ph-no-capture" lang={l.lang} autoComplete="off" value={second} onChange={e=>writeSecond(e.target.value)}/></label>
-        <p><button aria-expanded={phase===2} onClick={()=>setPhase(phase===2?1:2)}>{phase===2?'Hide the comparison':'Check what changed'}</button></p>
+        <p><button aria-expanded={phase===2} onClick={()=>{if(phase!==2){if(second.trim())guideAction('guide_attempt');guideAction('guide_model_opened')}setPhase(phase===2?1:2)}}>{phase===2?'Hide the comparison':'Check what changed'}</button></p>
         <div hidden={phase!==2}>
           <strong lang={l.lang}>{workshop[3]}</strong><p>{workshop[4]}</p>
           <button onClick={()=>{write('');writeSecond('');setPhase(0)}}>Try again without help</button>
@@ -128,7 +129,7 @@ function Stage({trip}:{trip:Trip}){
       </div>
     </li>)}</ul>
     {!workshop ? <aside><h2>Try it without looking</h2><p>{stop.challenge}</p>
-      <details><summary>Check your answer</summary><strong lang={l.lang}>{travelLines[l.id][index][stop.answer]}</strong></details>
+      <details onToggle={onModelToggle}><summary>Check your answer</summary><strong lang={l.lang}>{travelLines[l.id][index][stop.answer]}</strong></details>
       <p>{tips[l.id][index]}</p></aside> : <aside>
       <h2>Take it into a full lesson</h2>
       <p>Practise with dialogues, grammar in English and exercises in the {l.name} course. The first two lessons are free.</p>

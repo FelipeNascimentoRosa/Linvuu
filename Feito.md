@@ -33,3 +33,6 @@ PR #842 publicado no Worker 7299f42a-0e30-4e76-a407-5f96da3adb65. Lotes A a E: v
 
 ### PR #844 — Lote 8 do roteiro de viagem, não confundir com o plano de expansão global
 #843 publicado, Worker 51bcad6a-e76d-40ae-8d2a-67d5fe26d41f. Lote 8 acrescenta 25 oficinas em inglês, 200 frases, gramática contrastiva e segundo desafio de produção, 135 URLs globais e 232 brasileiras. Conferir publicação no PR e Worker. Plano global de 20 lotes separado em C:/site/Linvuu-review/plano-30/ASTRA-EXPANSAO-GLOBAL-20.md. Sem alegação de progresso medido ou correção automática.
+ 
+## 2026-12-27 · GLOBAL-01 · PR #845
+Percurso consentido .com e relatório em docs/GLOBAL-01.md. QA local interceptado aprovado. Histórico real desconhecido sem exportação. Próximo GLOBAL-02, navegação e busca.

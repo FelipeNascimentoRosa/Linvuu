@@ -1,7 +1,8 @@
+import {enterPage,forgetJourney} from '../lib/globalJourney';
 import {useCallback,useEffect,useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {LOCALE} from '../i18n';
-import {analytics,rotaAnalytics,EVENTO_CONSENTIMENTO,type AnalyticsChoice} from '../lib/analytics';
+import {analytics,ANALYTICS_CHOICE,EVENTO_CONSENTIMENTO,type AnalyticsChoice} from '../lib/analytics';
 import {metaPixel, rotaSeguraParaPixel} from '../lib/metaPixel';
 import {tiktokPixel} from '../lib/tiktokPixel';
 import {clarity} from '../lib/clarity';
@@ -23,7 +24,17 @@ export function BotaoPreferencias({className}:{className?:string}){
 }
 export function AnalyticsConsent(){
  const t=texts[LOCALE.codigo],ad=ads[LOCALE.codigo],x=extra[LOCALE.codigo],[aberto,setAberto]=useState(false),{pathname,search}=useLocation(),[choice,setChoice]=useState<AnalyticsChoice>(()=>analytics.choice()),[adChoice,setAdChoice]=useState<AnalyticsChoice>(()=>metaPixel.choice());
- useEffect(()=>{if(choice!=='yes')return;const props=rotaAnalytics(pathname);if(!props)return;void analytics.capture('page_viewed',props);if(props.page==='course')void analytics.capture('course_viewed',props);if(props.page==='lesson')void analytics.capture('lesson_started',props);},[pathname,choice]);
+ useEffect(()=>{
+  const sync=(e:StorageEvent)=>{
+   if(e.key!==ANALYTICS_CHOICE && e.key!==null)return;
+   const v=analytics.choice();
+   if(v!=='yes'){forgetJourney();clarity.recusar()}
+   setChoice(v);
+  };
+  window.addEventListener('storage',sync);
+  return ()=>window.removeEventListener('storage',sync);
+ },[]);
+ useEffect(()=>{if(choice==='yes')enterPage(pathname);else if(choice==='no')forgetJourney()},[pathname,choice]);
  // Clique em botão medido (lote 6). Fica aqui porque este componente está montado no site inteiro.
  // O evento do PostHog continua dependendo do consentimento; o contador do servidor não guarda quem clicou.
  useEffect(()=>{const aoClicar=(e:MouseEvent)=>{const cta=ctaDoAlvo(e.target);if(cta)registrarCta(cta);};document.addEventListener('click',aoClicar,true);return()=>document.removeEventListener('click',aoClicar,true);},[]);
@@ -39,7 +50,7 @@ export function AnalyticsConsent(){
  // Site: escolha feita = painel fora da página (não ocupa texto nem espaço; nada se desloca). O app mantém o painel no fluxo.
  if(!APK&&!pendente&&!aberto){document.documentElement.style.removeProperty('--lv-consent-h');return (choice||adChoice)?<span className="sr-only" role="status">{t.saved}</span>:null;}
  const avisarEscolha=()=>window.dispatchEvent(new Event(EVENTO_CONSENTIMENTO));
- const choose=(v:'yes'|'no')=>{analytics.choose(v);setChoice(analytics.choice());avisarEscolha();};
+ const choose=(v:'yes'|'no')=>{analytics.choose(v);if(v==='no')forgetJourney();setChoice(analytics.choice());avisarEscolha();};
  const chooseAd=(v:'yes'|'no')=>{metaPixel.choose(v);tiktokPixel.choose(v);setAdChoice(metaPixel.choice());avisarEscolha();};
  // Primeira visita: uma linha só, dois botões, um clique. O detalhe por finalidade fica em "Detalhar".
  const tudo=(v:'yes'|'no')=>{choose(v);chooseAd(v);};

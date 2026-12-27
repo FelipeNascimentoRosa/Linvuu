@@ -1,3 +1,4 @@
+import {guideAction,onModelToggle} from '../lib/globalJourney';
 import {useState,useRef} from 'react';
 import {Link} from 'react-router-dom';
 import {usePageTitle} from '../lib/usePageTitle';
@@ -33,7 +34,7 @@ export default function PocketPage({g}:{g:Pocket}) {
     <p>From film and TV subtitles · <a href="#source">How we ranked the words</a></p>
     <section className="pocket-scene">
       <h2 lang={g.lang}>{g.phrase}</h2><p>{g.meaning}</p>
-      <details><summary>Try <span lang={g.lang}>{g.swap}</span> · Check your answer</summary>
+      <details onToggle={onModelToggle}><summary>Try <span lang={g.lang}>{g.swap}</span> · Check your answer</summary>
         <p><strong lang={g.lang}>{g.model}</strong> {g.translation}</p><p>{g.tip}</p></details>
     </section>
     <h2 ref={panel} tabIndex={-1}>{deck.length ? 'Recall practice' : 'Find a word'}</h2>
@@ -51,8 +52,8 @@ export default function PocketPage({g}:{g:Pocket}) {
         <p>Word {i+1} of {deck.length} · Say the meaning first.</p>
         <h3 lang={g.lang}>{active[0]}</h3>{shown && <p>{active[1]}</p>}
       </> : <><h3>Set complete</h3><p>You marked {deck.length-missed.length} of {deck.length} as remembered.</p></>}</div>
-      <div className="pocket-actions">{active ? !shown ? <button onClick={()=>{reveal(true);focus()}}>Show meaning</button> :
-        [false,true].map(again=><button key={String(again)} onClick={()=>{if(again)mark([...missed,deck[i]]);move(i+1);reveal(false);focus()}}>{again?'Review again':'I remembered'}</button>) :
+      <div className="pocket-actions">{active ? !shown ? <button onClick={()=>{guideAction('guide_model_opened');reveal(true);focus()}}>Show meaning</button> :
+        [false,true].map(again=><button key={String(again)} onClick={()=>{guideAction('guide_attempt');if(again)mark([...missed,deck[i]]);move(i+1);reveal(false);focus()}}>{again?'Review again':'I remembered'}</button>) :
         missed.length ? <button onClick={()=>start(missed)}>Review {missed.length} again</button> :
         block<19 && <button onClick={()=>{choose(block+1);start(Array.from({length:10},(_,n)=>(block+1)*10+n))}}>Next ten</button>}
         <button onClick={()=>start([])}>Back to list</button></div>
