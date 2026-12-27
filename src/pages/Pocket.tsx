@@ -1,3 +1,4 @@
+import {PracticeLink} from '../components/PracticeLink';
 import {guideAction,onModelToggle} from '../lib/globalJourney';
 import {useState,useRef} from 'react';
 import {Link} from 'react-router-dom';
@@ -32,12 +33,13 @@ export default function PocketPage({g}:{g:Pocket}) {
     <nav aria-label="Breadcrumb"><Link to="/materiais-gratuitos">Free materials</Link> / <Link to={"/curso/"+g.id}>{g.name}</Link></nav>
     <h1 className="pagina-h1">{g.title}</h1>
     <p>From film and TV subtitles · <a href="#source">How we ranked the words</a></p>
+    <PracticeLink>Find a word or practise recall</PracticeLink>
     <section className="pocket-scene">
       <h2 lang={g.lang}>{g.phrase}</h2><p>{g.meaning}</p>
       <details onToggle={onModelToggle}><summary>Try <span lang={g.lang}>{g.swap}</span> · Check your answer</summary>
         <p><strong lang={g.lang}>{g.model}</strong> {g.translation}</p><p>{g.tip}</p></details>
     </section>
-    <h2 ref={panel} tabIndex={-1}>{deck.length ? 'Recall practice' : 'Find a word'}</h2>
+    <h2 id="practice" ref={panel} tabIndex={-1}>{deck.length ? 'Recall practice' : 'Find a word'}</h2>
     {!deck.length ? <>
       <div className="pocket-tools">
         <label>Search in {g.name} or English<input type="search" value={query} onChange={e=>search(e.target.value)} /></label>

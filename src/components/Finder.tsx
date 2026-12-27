@@ -14,7 +14,7 @@ export function SearchPanel(){
  const dialog=useRef<HTMLDialogElement>(null),input=useRef<HTMLInputElement>(null),list=useRef<HTMLDivElement>(null);
  const [engine,setEngine]=useState<Search>(),[error,fail]=useState(false);
  const [text,query]=useState(''),[lang,language]=useState(''),[type,category]=useState('');
- const saved=useRef({key:'',scroll:0,page:0,path:''});
+ const saved=useRef({origin:'',key:'',scroll:0,page:0,path:''});
  function load(){fail(false);void import('../lib/globalSearch').then(setEngine).catch(()=>fail(true))}
  useEffect(()=>{
   function open(){
@@ -26,7 +26,7 @@ export function SearchPanel(){
  },[engine]);
  useEffect(()=>{
   const prev=saved.current;
-  if(action==='POP'&&prev.key===location.key&&engine){
+  if(action==='POP'&&prev.key===location.key&&prev.origin===location.pathname+location.hash&&engine){
    dialog.current?.showModal();
    const frame=requestAnimationFrame(()=>{
     window.scrollTo({top:prev.page,behavior:'instant'});
@@ -37,23 +37,37 @@ export function SearchPanel(){
    });
    return ()=>cancelAnimationFrame(frame);
   }
- },[location.key,action,engine]);
+ },[location.pathname,location.hash,location.key,action,engine]);
  const results=engine?.findResources(text,lang,type)??[];
  const reset=()=>{query('');category('');language('');input.current?.focus()};
  useEffect(()=>{if(list.current)list.current.scrollTop=0},[text,lang,type]);
  return <dialog className="find-panel" ref={dialog} aria-labelledby="find-heading">
  <div className="find-title"><h2 id="find-heading">What do you want to say?</h2><button type="button" onClick={()=>dialog.current?.close()}>Close</button></div>
- <input ref={input} type="search" aria-label="Search in English or the language you’re learning" data-clarity-mask="true" autoComplete="off" maxLength={100} placeholder="Try “check in”, “où” or “школе”" value={text} onChange={e=>query(e.target.value)}/>
+ <input ref={input} type="search" enterKeyHint="go" aria-describedby="find-hint" onKeyDown={e=>{
+ if(e.nativeEvent.isComposing || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey)return;
+ const first=list.current?.querySelector('a');
+ if(e.key==='ArrowDown' && first){e.preventDefault();first.focus()}
+ if(e.key==='Enter' && text.trim() && first){e.preventDefault();first.click()}
+ }} aria-label="Search in English or the language you’re learning" data-clarity-mask="true" autoComplete="off" maxLength={100} placeholder="Try “check in”, “où” or “школе”" value={text} onChange={e=>query(e.target.value)}/>
+ <small id="find-hint">Type to search · Enter opens the first match · ↓ to browse</small>
  <div className="find-filters"><select aria-label="Language" value={lang} onChange={e=>language(e.target.value)}><option value="">All languages</option>{travelLanguages.map(l=><option key={l.id} value={l.id}>{l.name}</option>)}</select>
  <select aria-label="Material" value={type} onChange={e=>category(e.target.value)}><option value="">All materials</option>{categories.map(t=><option key={t}>{t}</option>)}</select></div>
  <div className="find-title"><span role="status">{error?'Search unavailable':!engine?'Loading…':results.length===1?'1 result':results.length+' results'}</span><button type="button" onClick={reset}>Clear all</button></div>
- <div className="find-list" aria-label="Search results" role="navigation" ref={list} data-clarity-mask="true">
+ <div onKeyDown={e=>{
+ if(!['ArrowUp','ArrowDown'].includes(e.key)||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ const current=e.target as HTMLElement;
+ if(current.tagName!=='A')return;
+ e.preventDefault();
+ const next=e.key==='ArrowUp'?current.previousElementSibling??input.current:current.nextElementSibling;
+ if(next instanceof HTMLElement)next.focus();
+ }} className="find-list" aria-label="Search results" role="navigation" ref={list} data-clarity-mask="true">
  {error?<button type="button" onClick={load}>Try again</button>:engine&&!results.length?<p>Try a shorter phrase or clear the filters. {type==='Free chapter'&&'Free book chapters are available in Brazilian Portuguese.'}</p>:null}
  {results.map(r=><Link key={r.path} to={r.path} onClick={e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
- saved.current={key:location.key,scroll:list.current?.scrollTop??0,page:window.scrollY,path:r.path};
+ saved.current={origin:location.pathname+location.hash,key:location.key,scroll:list.current?.scrollTop??0,page:window.scrollY,path:r.path};
+ requestAnimationFrame(()=>document.getElementById("conteudo-principal")?.focus({preventScroll:true}));
  dialog.current?.close();
- }}><small>{[r.language,r.kind].filter(Boolean).join(' · ')}</small><strong>{r.title}</strong>{r.example&&<span>{r.example}</span>}</Link>)}
+ }}><small>{[r.language,r.kind].filter(Boolean).join(' · ')}</small><strong>{r.title} <span aria-hidden="true">→</span></strong>{r.example&&<span>{r.example}</span>}</Link>)}
  </div></dialog>
 }
 

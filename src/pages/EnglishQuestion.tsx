@@ -1,3 +1,4 @@
+import {PracticeLink} from '../components/PracticeLink';
 import {guideAction,onModelToggle} from '../lib/globalJourney';
 import {pockets} from '../lib/pockets';
 import { useEffect, useState } from 'react';
@@ -62,7 +63,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
         <header className="mat-topo">
           <h1 className="pagina-h1">{q.heading}</h1>
           <p className="lead">{q.summary}</p>
-          <p className="mat-meta">{q.cefr} · <a href="#practice">Try the two questions</a></p>
+          <p className="mat-meta">{q.cefr} · <PracticeLink>Try the two questions</PracticeLink></p>
         </header>
 
         <h2 className="mat-h2">Compare the sentences</h2>
@@ -104,7 +105,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
 
 
 
-        <h2 id="practice" className="mat-h2">Choose the meaning that fits</h2>
+        <h2 id="practice" tabIndex={-1} className="mat-h2">Choose the meaning that fits</h2>
         {q.tasks.map(([prompt, choices, correct, why], i) => (
           <section key={prompt}>
             <h3 className="mat-h3" id={'task-' + i}>{prompt}</h3>

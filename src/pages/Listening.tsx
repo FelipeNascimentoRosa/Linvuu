@@ -1,3 +1,4 @@
+import {PracticeLink} from '../components/PracticeLink';
 import {guideAction,onModelToggle} from '../lib/globalJourney';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -47,15 +48,16 @@ export default function Listening({guide}:{guide:Guide}) {
     <nav aria-label="Breadcrumb"><Link to="/materiais-gratuitos">Free materials</Link> / <Link to={'/curso/'+id}>{name}</Link></nav>
     <h1 className="pagina-h1">{title}</h1>
     <p className="lead">Listen for one detail. Pick an answer, then take the second speaker’s place. You can also read the conversation first.</p>
+    <PracticeLink>Start listening</PracticeLink>
     <audio ref={player} preload="none" />
     <p role="status">{Object.keys(first).length} of 3 answered · {score} correct on the first try</p>
     {turns[id].map(([label,a,b,prompt,options,correct,why,task,model],index)=>{
       const clip=scenes[index],choice=answers[index],done=choice===correct;
-      return <section key={label} className="listen-scene" aria-labelledby={'scene-'+index}>
+      return <section id={index===0?"practice":undefined} tabIndex={-1} key={label} className="listen-scene" aria-labelledby={'scene-'+index}>
         <h2 id={'scene-'+index}>{index+1}. {label}</h2>
-        <div className="listen-row">
-          <button type="button" className="listen-primary" onClick={()=>playing===index?stop():listen(index,1)}>{playing===index?'Stop':'Listen'}</button>
-          <button type="button" onClick={()=>listen(index,.75)}>Slow · 0.75×</button>
+        <div className="listen-row" role="group" aria-labelledby={"scene-"+index}>
+          <button type="button" aria-label={(playing===index?"Stop":"Listen")+" · "+label} className="listen-primary" onClick={()=>playing===index?stop():listen(index,1)}>{playing===index?'Stop':'Listen'}</button>
+          <button type="button" aria-label={"Slow · 0.75× · "+label} onClick={()=>listen(index,.75)}>Slow · 0.75×</button>
         </div>
         {failed===index && <p role="alert">The audio didn’t load. Try Listen again or open the transcript below.</p>}
         <details><summary>Read the conversation</summary>

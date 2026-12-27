@@ -39,3 +39,6 @@ Percurso consentido .com e relatório em docs/GLOBAL-01.md. QA local interceptad
 
 ## 2026-12-27 · GLOBAL-02
 Busca local sob demanda na web em inglês. 85 títulos em src/lib/globalTitles.json e 50 diálogos derivados de travel.ts. Atualizar títulos ao criar páginas e comparar com sitemap. Filtros e posição em memória durante navegação interna, sem persistir buscas. scripts/qa-global02.mjs cobre 320, 390, 1024 e 1440 px, teclado, cinco idiomas e 404. Não há capítulos livres além de br/1 e br/2. GLOBAL-01 publicado em a29821f2-f21c-43d1-9256-fd900f0e9652.
+
+## 2026-12-27 · GLOBAL-03
+Busca por teclado, estilos de foco, menu, limpeza da medição do aviso, controles de áudio por cena e salto para prática. Estados em docs/global03-estados.html fora das rotas. QA em scripts/qa-global03.mjs. Comparar com GLOBAL-02 em scripts/qa-global02.mjs. Métrica de produto depende dos dados consentidos.

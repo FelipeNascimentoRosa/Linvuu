@@ -1,3 +1,4 @@
+import {PracticeLink} from '../components/PracticeLink';
 import {guideAction,onModelToggle} from '../lib/globalJourney';
 import {workshops} from '../lib/travelWorkshops';
 import {useDestinoSessao} from '../lib/useDestinoSessao';
@@ -84,8 +85,9 @@ function Stage({trip}:{trip:Trip}){
     <nav aria-label="Breadcrumb"><Link to={travelHome}>Travel phrasebook</Link> / <Link to={"/curso/"+l.id}>{l.name}</Link> · {index+1} of {stops.length}</nav>
     <h1 className="pagina-h1">{l.name} · {stop.label}</h1>
     <p className="lead">{stop.intro}</p>
+    <PracticeLink>Practise your reply</PracticeLink>
     <details><summary>All {stops.length} stops</summary><RouteMap current={trip}/></details>
-    {workshop && <aside aria-label="Speaking practice">
+    {workshop && <aside id="practice" tabIndex={-1} aria-label="Speaking practice">
       <h2>What would you say?</h2>
       <p><strong lang={l.lang}>{travelLines[l.id][index][0]}</strong></p>
       <details><summary>What did they ask?</summary>{travelLines.en[index][0]}</details>
@@ -128,7 +130,7 @@ function Stage({trip}:{trip:Trip}){
         }}>{saved.includes(k)?'Saved':'Save'}</button>
       </div>
     </li>)}</ul>
-    {!workshop ? <aside><h2>Try it without looking</h2><p>{stop.challenge}</p>
+    {!workshop ? <aside id="practice" tabIndex={-1}><h2>Try it without looking</h2><p>{stop.challenge}</p>
       <details onToggle={onModelToggle}><summary>Check your answer</summary><strong lang={l.lang}>{travelLines[l.id][index][stop.answer]}</strong></details>
       <p>{tips[l.id][index]}</p></aside> : <aside>
       <h2>Take it into a full lesson</h2>
