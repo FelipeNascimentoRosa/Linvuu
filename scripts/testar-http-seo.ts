@@ -1,3 +1,4 @@
+import recordings from '../src/lib/travelRecordings.json' with {type:'json'};
 import {travelLines} from '../src/lib/travelLines.ts';
 import {trips,travelHome} from '../src/lib/travel.ts';
 import {statSync} from 'node:fs';
@@ -29,6 +30,11 @@ for (const [language,scenes] of Object.entries(clips)) {
       assert.ok(statSync('public'+file).size>500,file);
     }
   }
+}
+for(const [key,asset] of Object.entries(recordings)){
+  const [lang,text]=key.split(':');
+  assert.ok(travelLines[lang].flat().includes(text));
+  assert.ok(asset.startsWith('/audio/') && statSync('public'+asset).size>500);
 }
 // Servidor local sem credenciais de produção. Somente GET de páginas, nunca pagamento ou gravação.
 const port = '3937';

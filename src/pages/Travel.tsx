@@ -1,3 +1,4 @@
+import recordings from '../lib/travelRecordings.json';
 import {useEffect,useRef,useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {travelLanguages,travelAt,trips,travelHome,travelTitle,travelDescription} from '../lib/travel';
@@ -9,6 +10,7 @@ import './Travel.css';
 type Trip=typeof trips[number];
 const fold=(v:string)=>v.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const key='linvuu:travel:v1';
+const tracks:Record<string,string>=recordings;
 function savedKeys():string[]{
   try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value.filter(k=>typeof k==='string'):[]}catch{return []}
 }
@@ -29,6 +31,8 @@ function Stage({trip}:{trip:Trip}){
   const [only,filter]=useState(false),[query,search]=useState(''),[slow,slower]=useState(false);
   const [active,playing]=useState(''),[message,notify]=useState('');
   const token=useRef(0);
+  const player=useRef<HTMLAudioElement>(null);
+  useEffect(()=>{const audio=player.current;return ()=>{audio?.pause()}},[]);
   const [voices,setVoices]=useState<SpeechSynthesisVoice[]>([]);
   const [available,enable]=useState(false);
   useEffect(()=>{
@@ -41,8 +45,22 @@ function Stage({trip}:{trip:Trip}){
   const voice=voices.find(v=>v.lang.replace('_','-')===l.lang)??voices.find(v=>v.lang.split(/[-_]/)[0]===l.lang.split('-')[0]);
   function speak(k:string,text:string){
     const n=++token.current;
-    speechSynthesis.cancel();playing('');notify('');
+    if(available)speechSynthesis.cancel();
+    const audio=player.current;
+    audio?.pause();
+    playing('');notify('');
     if(active===k)return;
+    const file=tracks[l.id+':'+text];
+    if(file&&audio){
+      audio.src=file;
+      audio.playbackRate=slow?0.75:1;
+      playing(k);
+      const fail=()=>{if(n===token.current){playing('');notify('Recording unavailable. Try again or show the written phrase.')}};
+      audio.onended=()=>{if(n===token.current)playing('')};
+      audio.onerror=fail;
+      audio.play().catch(fail);
+      return;
+    }
     const msg=new SpeechSynthesisUtterance(text.replace(/\u0301/g,''));
     msg.lang=l.lang;if(voice)msg.voice=voice;msg.rate=slow ? 0.73 : 1;
     const timeout=window.setTimeout(()=>{if(token.current===n){speechSynthesis.cancel();end(true)}},25000);
@@ -63,14 +81,15 @@ function Stage({trip}:{trip:Trip}){
       <button aria-pressed={only} onClick={()=>filter(!only)}>Saved ({all.filter(r=>saved.includes(r.k)).length})</button>
       <label><input type="checkbox" checked={slow} onChange={e=>slower(e.target.checked)}/> Slow voice</label>
     </div>
-    <small>{available&&(!voices.length||voice)?'Audio uses your device’s text-to-speech voice. Pronunciation may vary.':'No matching speech voice detected. You can still read or show each phrase.'}</small>
+    <audio ref={player} preload="none"/>
+    <small>{available&&(!voices.length||voice)?'Play uses a recording when available, otherwise your device’s speech voice.':'Only recorded phrases can play here. Install a matching speech voice on your device to hear the others.'}</small>
     <div role="status">{message || (!results.length?'No phrases here. Clear the search or turn off Saved.':'')}</div>
     <ul className="trip-list" role="list">{results.map(({k,text,en,t,i})=><li key={k}>
       <div><strong lang={l.lang}>{text}</strong><span>{en}</span>
         {t.index===1&&[0,2,4].includes(i)&&<small>Officer</small>}
         {t.index!==index&&<Link to={t.path}>{t.stop.label}</Link>}</div>
       <div className="trip-actions">
-        {available&&(!voices.length||voice)&&<button aria-label={(active===k?'Stop: ':'Play: ')+en} onClick={()=>speak(k,text)}>{active===k?'Stop':'Play'}</button>}
+        {(tracks[l.id+':'+text]||(available&&(!voices.length||voice)))&&<button data-source={tracks[l.id+':'+text]?'recording':'voice'} aria-label={(active===k?'Stop: ':'Play: ')+en} onClick={()=>speak(k,text)}>{active===k?'Stop':'Play'}</button>}
         <button aria-label={'Save: '+en} aria-pressed={saved.includes(k)} onClick={()=>{
           const update=saved.includes(k)?saved.filter(x=>x!==k):[...saved,k];
           setSaved(update);try{localStorage.setItem(key,JSON.stringify(update));notify('')}catch{notify('Saved for this page only. Device storage is unavailable.')}
