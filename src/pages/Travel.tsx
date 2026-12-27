@@ -1,3 +1,6 @@
+import {workshops} from '../lib/travelWorkshops';
+import {useDestinoSessao} from '../lib/useDestinoSessao';
+import {stops} from '../lib/travel';
 import recordings from '../lib/travelRecordings.json';
 import {useEffect,useRef,useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
@@ -70,14 +73,42 @@ function Stage({trip}:{trip:Trip}){
   }
   const all=trips.filter(t=>t.language.id===l.id).flatMap(t=>travelLines[l.id][t.index].map((text,i)=>({text,i,t,k:t.path+'#'+i,en:travelLines.en[t.index][i]})));
   const results=all.filter(r=>(only?saved.includes(r.k):query.trim()||r.t.index===index)&&fold(r.text+' '+r.en).includes(fold(query.trim())));
+  const workshop=workshops[l.id]?.[index-5];
+  const destination=useDestinoSessao();
+  const [phase,setPhase]=useState(0);
+  const [draft,write]=useState('');
+  const [second,writeSecond]=useState('');
   const next=trips.find(t=>t.language.id===l.id&&t.index===index+1);
   return <>
-    <nav aria-label="Breadcrumb"><Link to={travelHome}>Travel phrasebook</Link> / {l.name} · {index+1} of 5</nav>
+    <nav aria-label="Breadcrumb"><Link to={travelHome}>Travel phrasebook</Link> / {l.name} · {index+1} of {stops.length}</nav>
     <h1 className="pagina-h1">{l.name} · {stop.label}</h1>
     <p className="lead">{stop.intro}</p>
-    <details><summary>All five stops</summary><RouteMap current={trip}/></details>
+    <details><summary>All {stops.length} stops</summary><RouteMap current={trip}/></details>
+    {workshop && <aside aria-label="Speaking practice">
+      <h2>What would you say?</h2>
+      <p><strong lang={l.lang}>{travelLines[l.id][index][0]}</strong></p>
+      <details><summary>What did they ask?</summary>{travelLines.en[index][0]}</details>
+      <p>{stop.challenge} Say it aloud or type it below. Compare your wording with one possible reply.</p>
+      <label>Your reply in {l.name}
+        <input type="text" className="ph-no-capture" lang={l.lang} autoComplete="off" value={draft} onChange={e=>write(e.target.value)}/>
+      </label>
+      <p><button aria-expanded={phase>0} onClick={()=>setPhase(phase?0:1)}>{phase?'Hide the example':'Compare my reply'}</button></p>
+      <div hidden={!phase}>
+        <strong lang={l.lang}>{travelLines[l.id][index][1]}</strong>
+        <p>{workshop[1]}</p>
+        <h3>Change the situation</h3>
+        <p>{workshop[2]}</p>
+        <label>Try it in {l.name}<input type="text" className="ph-no-capture" lang={l.lang} autoComplete="off" value={second} onChange={e=>writeSecond(e.target.value)}/></label>
+        <p><button aria-expanded={phase===2} onClick={()=>setPhase(phase===2?1:2)}>{phase===2?'Hide the comparison':'Check what changed'}</button></p>
+        <div hidden={phase!==2}>
+          <strong lang={l.lang}>{workshop[3]}</strong><p>{workshop[4]}</p>
+          <button onClick={()=>{write('');writeSecond('');setPhase(0)}}>Try again without help</button>
+        </div>
+      </div>
+      <p><small>Self-check only. Your words stay on this page. No microphone or automatic grading.</small></p>
+    </aside>}
     <div className="trip-tools">
-      <label>Search all 40 phrases<input type="search" placeholder={'English or '+l.name} value={query} onChange={e=>search(e.target.value)}/></label>
+      <label>Search all {all.length} phrases<input type="search" placeholder={'English or '+l.name} value={query} onChange={e=>search(e.target.value)}/></label>
       <button aria-pressed={only} onClick={()=>filter(!only)}>Saved ({all.filter(r=>saved.includes(r.k)).length})</button>
       <label><input type="checkbox" checked={slow} onChange={e=>slower(e.target.checked)}/> Slow voice</label>
     </div>
@@ -96,9 +127,13 @@ function Stage({trip}:{trip:Trip}){
         }}>{saved.includes(k)?'Saved':'Save'}</button>
       </div>
     </li>)}</ul>
-    <aside><h2>Try it without looking</h2><p>{stop.challenge}</p>
+    {!workshop ? <aside><h2>Try it without looking</h2><p>{stop.challenge}</p>
       <details><summary>Check your answer</summary><strong lang={l.lang}>{travelLines[l.id][index][stop.answer]}</strong></details>
-      <p>{tips[l.id][index]}</p></aside>
+      <p>{tips[l.id][index]}</p></aside> : <aside>
+      <h2>Take it into a full lesson</h2>
+      <p>Practise with dialogues, grammar in English and exercises in the {l.name} course. The first two lessons are free.</p>
+      <Link to={destination(l.id,(workshop[0]-1)*4+1)}>Related lesson {workshop[0]} · {l.name} course (subscription)</Link>
+    </aside>}
     <div className="trip-next">{next?<Link to={next.path}>Next stop · {next.stop.label} →</Link>:<Link to={travelHome}>Return to the phrasebooks</Link>}
       <Link to={'/gramatica/'+l.id+'/beginner-listening-practice'}>Hear recorded {l.name} conversations</Link>
       <Link to={'/curso/'+l.id+'/dia/1'}>Start {l.name} lesson 1 free</Link></div>
@@ -111,7 +146,7 @@ export default function Travel(){
   if(!trip&&path!==travelHome)return <NaoEncontrada/>;
   return <div className="pagina travel">{trip?<Stage key={path} trip={trip}/>:<>
     <h1 className="pagina-h1">Free travel phrasebooks</h1>
-    <p className="lead">Start on the plane or jump to the place you need. Each language has 40 phrases. Save a few on this device and play them aloud with a compatible speech voice.</p>
+    <p className="lead">Start on the plane or jump to the place you need. Each language has {stops.length*8} phrases. From the restaurant onwards, answer a local and try a second situation using the same grammar. Save a few on this device and play them aloud with a compatible speech voice.</p>
     <nav className="trip-jump" aria-label="Jump to a language">{travelLanguages.map(l=><a key={l.id} href={'#'+l.slug}>{l.name}</a>)}</nav>
     <RouteMap/>
     <Link to="/materiais-gratuitos#pocket-guides">Explore vocabulary and listening practice</Link>

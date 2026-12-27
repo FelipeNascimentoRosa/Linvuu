@@ -30,3 +30,6 @@ PR #841 publicado no Worker fde66818-512a-4181-afb6-440f2fc5b5fe. Cinco páginas
 
 ### PR #843 — Roteiro de viagem em inglês
 PR #842 publicado no Worker 7299f42a-0e30-4e76-a407-5f96da3adb65. Lotes A a E: voo e aeroporto, passaporte e bagagem, hotel e hostel, farmácia, ônibus e metrô. 25 páginas, 200 frases, índice no menu, voz do dispositivo conforme disponibilidade, busca e salvos no navegador. Referência de interação johnpc/phrasepack, sem copiar código. Sitemap 110/232. Sem alteração de credenciais, Udemy ou envio ao Search Console. Confirmar publicação no Worker.
+
+### PR #844 — Lote 8 do roteiro de viagem, não confundir com o plano de expansão global
+#843 publicado, Worker 51bcad6a-e76d-40ae-8d2a-67d5fe26d41f. Lote 8 acrescenta 25 oficinas em inglês, 200 frases, gramática contrastiva e segundo desafio de produção, 135 URLs globais e 232 brasileiras. Conferir publicação no PR e Worker. Plano global de 20 lotes separado em C:/site/Linvuu-review/plano-30/ASTRA-EXPANSAO-GLOBAL-20.md. Sem alegação de progresso medido ou correção automática.

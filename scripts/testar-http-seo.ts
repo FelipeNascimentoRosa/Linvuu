@@ -1,4 +1,5 @@
 import recordings from '../src/lib/travelRecordings.json' with {type:'json'};
+import {workshops} from '../src/lib/travelWorkshops.ts';
 import {travelLines} from '../src/lib/travelLines.ts';
 import {trips,travelHome} from '../src/lib/travel.ts';
 import {statSync} from 'node:fs';
@@ -191,7 +192,7 @@ try {
       })));
       entradas.set(loc, new Set());
     }
-    assert.equal(urls.size, host.endsWith('.br') ? 232 : 110, host); // +42 e +8 verbetes // 57 e 30 antes dos 110 guias de gramática (96 no .com.br, 14 no .com); +15 guias de russo e /revisao (03/12); +7 no .com.br (hub e 6 glossários) e +2 no .com (hub e glossário br) em 03/12; +14 no .com.br (Guia de bolso: hub, inglês e 12 situações) em 04/12
+    assert.equal(urls.size, host.endsWith('.br') ? 232 : 135, host); // +42 e +8 verbetes // 57 e 30 antes dos 110 guias de gramática (96 no .com.br, 14 no .com); +15 guias de russo e /revisao (03/12); +7 no .com.br (hub e 6 glossários) e +2 no .com (hub e glossário br) em 03/12; +14 no .com.br (Guia de bolso: hub, inglês e 12 situações) em 04/12
     let pares = 0;
     for (const [loc, xml] of urls) {
       if (xml.size) {
@@ -221,8 +222,13 @@ try {
         }
       }
     }
-    assert.equal(trips.length,25);
+    assert.equal(trips.length,50);
     for(const trip of trips){
+      if(trip.index>=5){
+        const task=workshops[trip.language.id][trip.index-5];
+        assert.ok(task[0]>2 && task.slice(1).every(Boolean));
+        assert.notEqual(task[3],travelLines[trip.language.id][trip.index][trip.stop.answer]);
+      }
       for(const lang of ['en',trip.language.id]){
         const lines=travelLines[lang][trip.index];
         assert.equal(new Set(lines).size,8);
