@@ -8,6 +8,7 @@ export function LanguageGuides({id}:{id:string}) {
   if(!guide) return null;
   return <details className="pocket-menu">
     <summary>Free {guide.name} guides</summary>
+    <Link to={'/gramatica/'+id+'/beginner-listening-practice'}>Listen to three short conversations</Link>
     <Link to={guide.path}>{guide.title}</Link>
     {questions.filter(q=>q.path.split('/')[2]===id).map(q=><Link key={q.path} to={q.path}>{q.heading}</Link>)}
   </details>;

@@ -44,7 +44,7 @@ export default function PocketPage({g}:{g:Pocket}) {
         <button onClick={()=>start(Array.from({length:10},(_,n)=>block*10+n))}>Practise ten</button>
       </div>
       <p role="status">{matches.length ? matches.length+' of 200 words' : 'No matches. Try a shorter word or clear the search.'}</p>
-      <p><Link to={'/curso/'+g.id+'/dia/1'}>Hear words in a conversation · Free lesson 1</Link></p>
+      <p><Link to={'/gramatica/'+g.id+'/beginner-listening-practice'}>Try three short conversations with audio</Link></p>
       <ol className="pocket-list" role="list">{matches.map(({rank,word,meaning})=><li key={rank} value={rank+1}><span>{rank+1}</span><strong lang={g.lang}>{word}</strong><span>{meaning}</span></li>)}</ol>
     </> : <section className="pocket-scene">
       <div aria-live="polite" aria-atomic="true">{active ? <>

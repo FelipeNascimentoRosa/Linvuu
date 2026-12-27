@@ -1,3 +1,4 @@
+import { listening, listeningAt } from './listening.ts';
 import { pockets, pocketAt } from './pockets.ts';
 import {verbeteDaRota,verbetes} from './verbetes.ts';
 import { praticas } from './guiasPratica.ts';
@@ -318,7 +319,7 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
   // sem hreflang. Dados estruturados: Article e trilha, sem FAQPage (estratégia §5.7: o valor está no texto, não no rich result).
   const dm = p.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/);
   if (dm) {
-    const pocket = pocketAt(p);
+    const pocket = pocketAt(p) ?? listeningAt(p);
     if (pocket) {
       if (loc.codigo !== 'en') return naoEncontrada(p, loc);
       return {status:200, caminho:p, titulo:pocket.title, h1:pocket.title, descricao:pocket.description, em:['en'],
@@ -716,6 +717,8 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
       else if (!mgl[1]) { const pub = indiceDosGlossarios(d?.raiz).filter((x) => glossarioNoIdioma(x.idioma, loc.codigo)); corpo = cabeca(TG.hubH1, TG.hubLead) + `<p>${esc(TG.resumo(pub.reduce((n, x) => n + x.palavras, 0), pub.reduce((n, x) => n + x.grupos, 0), pub.length))}</p>` + li(indiceDosGlossarios(d?.raiz).filter((x) => glossarioNoIdioma(x.idioma, loc.codigo)).map((x) => `<a href="${caminhoGlossario(x.idioma)}">${esc(x.nome)}</a>: ${esc(TG.guias(x.palavras))} · ${esc(TG.assuntosDe(x.grupos))}`)) + (pub[0]?.assuntos?.length ? `<p>${esc(TG.assuntos)}: ${esc(pub[0].assuntos.join(' · '))}</p>` : '') + `<h2>${esc(TG.comoTitulo)}</h2><ol>${TG.como.map((c) => `<li>${esc(c)}</li>`).join('')}</ol><p><a href="/gramatica">${esc(TG.gramatica)}</a> · <a href="/cursos">${esc(TG.aulas)}</a></p>`; }
     }
     const md = base.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/);
+    const audioGuide = md && loc.codigo === 'en' && listeningAt(base);
+    if(audioGuide) corpo = cabeca(audioGuide.title,audioGuide.description)+a('/curso/'+audioGuide.id+'/dia/1','Start lesson 1');
     const pocket = md && loc.codigo === 'en' && pocketAt(base);
     if(pocket) corpo = cabeca(pocket.title,pocket.description)+'<p>'+esc(pocket.phrase)+' · '+esc(pocket.meaning)+'</p>'+a('/curso/'+pocket.id+'/dia/1','Start lesson 1');
     const question = md && loc.codigo === 'en' && questionAt(base);
@@ -803,7 +806,7 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
     corpo += `<section id="faq"><h2>${loc.codigo === 'en' ? 'Frequently asked questions' : 'Perguntas frequentes'}</h2>${perguntasDaHome(loc.codigo).map(([p, r]) => `<details><summary>${esc(p)}</summary><p>${esc(r)}</p></details>`).join('')}</section>`;
   }
   if (loc.codigo === 'en') {
-    for (const q of pockets) { if (base === CAMINHO_MATERIAIS || base === "/curso/"+q.id || base === "/gramatica/"+q.id) corpo += "<p>"+a(q.path,q.title)+"</p>"; }
+    for (const q of [...pockets,...listening]) { if (base === CAMINHO_MATERIAIS || base === "/curso/"+q.id || base === "/gramatica/"+q.id) corpo += "<p>"+a(q.path,q.title)+"</p>"; }
     for (const q of questions) {
       const id = q.path.split('/')[2];
       if (base === '/curso/'+id || base === '/gramatica/'+id) corpo += '<p>'+a(q.path, q.heading)+'</p>';

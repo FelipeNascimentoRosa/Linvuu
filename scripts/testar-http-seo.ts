@@ -1,3 +1,7 @@
+import {statSync} from 'node:fs';
+import clips from '../src/lib/listeningClips.json' with {type:'json'};
+import {turns} from '../src/lib/listeningTurns.ts';
+import { listening } from '../src/lib/listening.ts';
 import { pockets } from '../src/lib/pockets.ts';
 import { questions } from '../src/lib/englishQuestions.ts';
 import assert from 'node:assert/strict';
@@ -10,6 +14,20 @@ import { LOCALES_POR_PERFIL, caminhoEm, comPerfil, urlAbsolutaEm, type Perfil } 
 
 const HOST: Record<Perfil, string> = { br: 'linvuu.com.br', global: 'linvuu.com' };
 
+for (const [language,scenes] of Object.entries(clips)) {
+  assert.equal(scenes.length,3);
+  assert.equal(turns[language].length,3);
+  for(const [i,scene] of scenes.entries()){
+    assert.ok(scene.day>=1 && scene.day<=8);
+    assert.equal(scene.lines.length,2);
+    assert.equal(scene.audio.length,2);
+    assert.ok([0,1].includes(turns[language][i][5]));
+    for (const file of scene.audio) {
+      assert.ok(file.startsWith('/audio/'+language+'/') || file.startsWith('/audio/v2/'+language+'/'));
+      assert.ok(statSync('public'+file).size>500,file);
+    }
+  }
+}
 // Servidor local sem credenciais de produção. Somente GET de páginas, nunca pagamento ou gravação.
 const port = '3937';
 const stagingPort = '3938';
@@ -165,7 +183,7 @@ try {
       })));
       entradas.set(loc, new Set());
     }
-    assert.equal(urls.size, host.endsWith('.br') ? 232 : 79, host); // +42 e +8 verbetes // 57 e 30 antes dos 110 guias de gramática (96 no .com.br, 14 no .com); +15 guias de russo e /revisao (03/12); +7 no .com.br (hub e 6 glossários) e +2 no .com (hub e glossário br) em 03/12; +14 no .com.br (Guia de bolso: hub, inglês e 12 situações) em 04/12
+    assert.equal(urls.size, host.endsWith('.br') ? 232 : 84, host); // +42 e +8 verbetes // 57 e 30 antes dos 110 guias de gramática (96 no .com.br, 14 no .com); +15 guias de russo e /revisao (03/12); +7 no .com.br (hub e 6 glossários) e +2 no .com (hub e glossário br) em 03/12; +14 no .com.br (Guia de bolso: hub, inglês e 12 situações) em 04/12
     let pares = 0;
     for (const [loc, xml] of urls) {
       if (xml.size) {
@@ -196,7 +214,8 @@ try {
       }
     }
     assert.equal(pockets.length,5);
-    for(const guide of pockets){
+    assert.equal(listening.length,5);
+    for(const guide of [...pockets,...listening]){
       const url='https://'+host+guide.path;
       assert.equal(urls.has(url), host==='linvuu.com',url);
       if(host==='linvuu.com') for(const p of ['/curso/'+guide.id,'/gramatica/'+guide.id,'/materiais-gratuitos']) assert.ok(entradas.get(url)?.has('https://'+host+p),p+' -> '+url);
