@@ -1,41 +1,160 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { questions } from '../lib/englishQuestions';
+import { questions, type EnglishQuestionItem } from '../lib/englishQuestions';
 import { usePageTitle } from '../lib/usePageTitle';
 import { useDestinoSessao } from '../lib/useDestinoSessao';
 import { SESSOES_GRATIS } from '../config/planos';
+import { falar, parar, temMp3Publico } from '../lib/audio';
+import { CABECALHO_EM_BRANCO, nomeDaTabela } from '../lib/tabelaAcessivel';
 
-export default function EnglishQuestion({ q }: { q: typeof questions[number] }) {
-  usePageTitle(q.title, q.summary, ['en']);
+function ListenSentence({ sentence, idioma }: { sentence: string; idioma: string }) {
+  const [available, setAvailable] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    temMp3Publico(sentence, idioma).then(ok => { if (alive) setAvailable(ok); }).catch(() => {});
+    return () => { alive = false; };
+  }, [sentence, idioma]);
+  if (!available) return null;
+  return (
+    <button
+      type="button"
+      className="mat-ouvir"
+      data-tocando={playing || undefined}
+      aria-label={`Listen: ${sentence}`}
+      title="Listen"
+      onClick={async () => {
+        if (playing) return;
+        setPlaying(true);
+        try { await falar(sentence, idioma); } finally { setPlaying(false); }
+      }}
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M5 9v6h4l5 4V5L9 9H5z" fill="currentColor" />
+        <path d="M16.5 8.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    </button>
+  );
+}
+
+export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
+  usePageTitle(q.title, q.description, ['en']);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const destination = useDestinoSessao();
   const id = q.path.split('/')[2];
   const day = (q.lesson - 1) * 4 + q.session;
-  return <div className="pagina mat">
-    <nav className="mat-trilha" aria-label="Breadcrumb"><Link to="/gramatica">Grammar</Link> / <Link to={'/gramatica/'+id}>{q.language}</Link></nav>
-    <article className="mat-aula">
-      <header className="mat-topo"><h1 className="pagina-h1">{q.heading}</h1><p className="lead">{q.summary}</p>
-        <a href="#practice">Try the two questions</a></header>
-      <h2 className="mat-h2">Compare the sentences</h2>
-      <p className="mat-p">{q.scene}</p>
-      {q.pairs.map(([sentence, translation, reason]) => <section key={sentence}>
-        <h3 className="mat-h3" lang={q.lang}>{sentence}</h3>
-        <p className="mat-p"><em>{translation}</em><br/>{reason}</p>
-      </section>)}
-      <h2 className="mat-h2">{q.tip}</h2><p className="mat-p">{q.note}</p>
-      <h2 id="practice" className="mat-h2">Choose the meaning that fits</h2>
-      {q.tasks.map(([prompt, choices, correct, why], i) => <section key={prompt}>
-        <h3 className="mat-h3" id={'task-'+i}>{prompt}</h3>
-        <div className="chips" role="group" aria-labelledby={'task-'+i}>{choices.map((choice,j) =>
-          <button type="button" key={choice} lang={q.lang} className={answers[i] === j ? 'chip on' : 'chip'} aria-pressed={answers[i] === j} onClick={() => setAnswers(old => ({...old,[i]:j}))}>{choice}</button>)}</div>
-        <p className="mat-p" aria-live="polite">{answers[i] !== undefined && <><strong>{answers[i] === correct ? 'Correct. ' : 'Try again. '}</strong>{why}</>}</p>
-      </section>)}
-      <h2 className="mat-h2">Now say it without the options</h2><p className="mat-p">{q.transfer}</p>
-      <details><summary>Check your sentence</summary><p className="mat-p" lang={q.lang}>{q.model}</p></details>
-      <section className="mat-depois"><h2 className="mat-h2">Keep practising</h2>
-        <p><Link to={destination(id,day)}>{q.language} lesson {q.lesson}, session {q.session}{day > SESSOES_GRATIS ? ' (subscription)' : ' (free)'}</Link></p>
-        <p><Link to={'/curso/'+id+'/dia/1'}>Start lesson 1 free with audio</Link></p>
-      </section>
-    </article>
-  </div>;
+  const siblings = questions.filter(other => other.path.split('/')[2] === id && other.path !== q.path);
+
+  useEffect(() => {
+    setAnswers({});
+    return () => parar();
+  }, [q.path]);
+
+  return (
+    <div className="pagina mat">
+      <nav className="mat-trilha" aria-label="Breadcrumb">
+        <Link to="/gramatica">Grammar</Link> / <Link to={'/gramatica/' + id}>{q.language}</Link>
+      </nav>
+      <article className="mat-aula">
+        <header className="mat-topo">
+          <h1 className="pagina-h1">{q.heading}</h1>
+          <p className="lead">{q.summary}</p>
+          <p className="mat-meta">Level {q.cefr} (CEFR) · Explained in English · <a href="#practice">Try the two questions</a></p>
+        </header>
+
+        <h2 className="mat-h2">Compare the sentences</h2>
+        <p className="mat-p">{q.scene}</p>
+        {q.pairs.map(([sentence, translation, reason]) => (
+          <section key={sentence}>
+            <h3 className="mat-h3">
+              <ListenSentence sentence={sentence} idioma={id} /><span lang={q.lang}>{sentence}</span>
+            </h3>
+            <p className="mat-p"><em>{translation}</em><br />{reason}</p>
+          </section>
+        ))}
+
+        <h2 className="mat-h2">Quick reference table</h2>
+        <div className="mat-tabela-caixa" role="region" aria-label={nomeDaTabela(q.table.caption, [...q.table.columns], 'Comparison table')} tabIndex={0}>
+          <table className="mat-tabela">
+            <caption>{q.table.caption}</caption>
+            <thead>
+              <tr>
+                {q.table.columns.map((col, idx) => (
+                  <th key={idx} scope="col">{col || <span className="sr-only">{CABECALHO_EM_BRANCO}</span>}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {q.table.rows.map((row, rIdx) => (
+                <tr key={rIdx}>
+                  {row.map((cell, cIdx) => (
+                    <td key={cIdx} lang={cIdx === 0 ? q.lang : undefined}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 className="mat-h2">{q.tip}</h2>
+        <p className="mat-p">{q.note}</p>
+
+        <aside className="mat-nota" aria-label="Open corpus and reference note">
+          <p className="mat-nota-t">Open-corpus &amp; public-domain note ({q.corpus[0]})</p>
+          <p>{q.corpus[1]}</p>
+        </aside>
+
+        <h2 id="practice" className="mat-h2">Choose the meaning that fits</h2>
+        {q.tasks.map(([prompt, choices, correct, why], i) => (
+          <section key={prompt}>
+            <h3 className="mat-h3" id={'task-' + i}>{prompt}</h3>
+            <div className="chips" role="group" aria-labelledby={'task-' + i}>
+              {choices.map((choice, j) => (
+                <button
+                  type="button"
+                  key={choice}
+                  lang={q.lang}
+                  className={answers[i] === j ? 'chip on' : 'chip'}
+                  aria-pressed={answers[i] === j}
+                  onClick={() => setAnswers(old => ({ ...old, [i]: j }))}
+                >
+                  {choice}
+                </button>
+              ))}
+            </div>
+            <p className="mat-p" aria-live="polite">
+              {answers[i] !== undefined && (
+                <><strong>{answers[i] === correct ? 'Correct. ' : 'Try again. '}</strong>{why}</>
+              )}
+            </p>
+          </section>
+        ))}
+
+        <h2 className="mat-h2">Now say it without the options</h2>
+        <p className="mat-p">{q.transfer}</p>
+        <details>
+          <summary>Check your sentence</summary>
+          <p className="mat-p" lang={q.lang}>{q.model}</p>
+        </details>
+
+        {siblings.length > 0 && (
+          <section className="mat-depois" aria-labelledby="more-guides-heading">
+            <h2 id="more-guides-heading" className="mat-h2">More {q.language} questions in English</h2>
+            <ul className="mat-lista">
+              {siblings.map(other => (
+                <li key={other.path}><Link to={other.path}>{other.heading}</Link></li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section className="mat-depois" aria-labelledby="keep-practising-heading">
+          <h2 id="keep-practising-heading" className="mat-h2">Keep practising</h2>
+          <p><Link to={destination(id, day)}>{q.language} lesson {q.lesson}, session {q.session}{day > SESSOES_GRATIS ? ' (subscription)' : ' (free)'}</Link></p>
+          <p><Link to={'/curso/' + id + '/dia/1'}>Start {q.language} lesson 1 free with audio</Link></p>
+          <p><Link to="/materiais-gratuitos#open-library">Explore open-licensed {q.language} repositories and free materials</Link></p>
+        </section>
+      </article>
+    </div>
+  );
 }

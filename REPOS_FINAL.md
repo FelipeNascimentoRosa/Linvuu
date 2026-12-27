@@ -194,3 +194,43 @@ Licenças conferidas com `gh api repos/<owner>/<repo>` em 05/12/2026. Nenhuma en
 | jendrikseipp/vulture 2.16 | MIT | **medida, nada a remover** | 11 achados a 80% de confiança, todos em scripts avulsos de geração: `if False else` e `or True` deliberados (interruptores de piloto), `kwargs` de dublês de teste e um parâmetro opcional. Nenhum código morto em produção |
 | quarto-dev/quarto-cli | MIT (`COPYING.md`; a API devolve NOASSERTION por trazer componentes de terceiros) | **dispensada** | Sistema de publicação científica; a Linvuu já tem pipeline próprio de livros/PDF. Sem uso que justifique a dependência (LEI ZERO, item 3) |
 pdf-lib v1.17.1 — MIT, Hopding/pdf-lib, referência 4beebbef7a261ed0be089bb1d63a5b6e28cc488a. Preparo editorial local de PDFs, fora do Worker.
+
+## 6. Lote de 26/12/2026 — repositórios públicos e corpora abertos de idiomas para `linvuu.com`
+
+Conferido em **26/12/2026** via API do GitHub (`gh api repos/<owner>/<repo>` e `gh api repos/<owner>/<repo>/license` + leitura de `README.md`), seguindo a LEI ZERO (nenhum pacote adicionado ao `package.json` nem ao bundle do Worker; apenas curadoria editorial com atribuição verificada e dados/exemplos sob licenças permissivas ou domínio público).
+
+### 6.1 Aprovados — Domínio Público, CC0, CC BY, MIT e Apache-2.0
+
+| Fonte / Repositório | Licença verificada na fonte | ★ / push (26/12/2026) | Decisão e papel no `linvuu.com` |
+| --- | --- | --- | --- |
+| **FSI Language Courses** (`fsi-language-courses.org` / obras do U.S. Foreign Service Institute) | **Domínio Público** (`17 U.S.C. § 105`) | — | **Aprovado e integrado** na curadoria de `/materiais-gratuitos#open-library` e nas notas de corpus dos 20 guias em inglês (`br`, `es`, `fr`, `de`, `ru`). Conferir sempre se há prefácio de terceiro fora da obra governamental. |
+| **Project Gutenberg — Shelf 46 (Language Education)** (`Project-Gutenberg/gutenberg`) | **Domínio Público** (EUA) | — | **Aprovado e citado** para leitura graduada e contraste de registro literário vs fala atual nos guias do `.com`. |
+| **Standard Ebooks** (`standardebooks/web`) | **CC0-1.0** (`spdx_id: CC0-1.0`) | 303★ · `2026-12-26` | **Aprovado e citado** como coleção CC0 tipograficamente revisada para leitura extensiva (`i+1`). |
+| **LibriVox** (`librivox.org`) | **Domínio Público** (gravações voluntárias em domínio público) | — | **Aprovado e citado** para escuta acompanhada de textos clássicos nos cinco idiomas ensinados no `.com`. |
+| **VOA Learning English** (`learningenglish.voanews.com`) | **Domínio Público** (`17 U.S.C. § 105`, com crédito à fonte) | — | **Aprovado** como referência de gradação de fala e texto. |
+| **Tatoeba Sentence Corpus** (`tatoeba.org/en/downloads`) | **CC BY 2.0 FR** (com subconjunto **CC0**) | — | **Aprovado (somente o corpus de frases)** com atribuição explícita a `Tatoeba.org`. **Atenção:** o código da plataforma (`Tatoeba/tatoeba2`) é AGPL-3.0 e está recusado na §6.3. |
+| **Open English WordNet** (`globalwordnet/english-wordnet`) | **CC-BY-4.0** + Princeton WordNet License (lido no `LICENSE`) | 949★ · `2026-12-11` | **Aprovado e citado** para separação de acepções semânticas do inglês (*know*: fato/habilidade vs familiaridade; *for*: duração vs destinatário). |
+| `stanfordnlp/stanza` | **Apache-2.0** (lido no `LICENSE`) | 7.960★ · `2026-12-26` | Aprovado por licença apenas para scripts locais isolados de auditoria linguística, se necessário (LEI ZERO: não instalado). |
+| `explosion/spaCy` | **MIT** | 34.168★ · `2026-12-25` | Idem (LEI ZERO: não instalado no repositório Node). |
+| `natasha/natasha` (`razdel`, `slovnet`) | **MIT** | 1.369★ · `2026-10-14` | Aprovado por licença como referência/ferramenta Python offline para morfologia e tokenização do russo, fora do bundle. |
+| `LuteOrg/lute-v3` | **MIT** | 1.687★ · `2026-09-05` | Referência arquitetural permissiva de leitura assistida (*Learning Using Texts*); sem código copiado. |
+| `rhasspy/piper` | **MIT** | 11.356★ · `2025-08-26` | Referência permissiva de TTS neural local; o projeto já possui pipeline de áudio próprio. |
+
+### 6.2 Restritos a seções abertas com atribuição e partilha igual (`CC-BY-SA-4.0`)
+
+Não entram em PDFs/livros comerciais fechados; uso permitido apenas em seções públicas abertas que mantenham atribuição e licença `CC-BY-SA-4.0` na porção derivada:
+- **Wikibooks (prateleira de idiomas)** e **Wiktionary / `tatuylonen/wiktextract`** (1.319★, push `2026-12-18`: código extrator MIT, dados do Wiktionary sob `CC-BY-SA-4.0`).
+- **`Badestrand/russian-dictionary`** (127★, exportação OpenRussian sob `CC-BY-SA-4.0`).
+- **`UniversalDependencies/UD_Portuguese-Bosque` (53★), `UD_German-GSD` (20★), `UD_French-GSD` (26★), `UD_Spanish-GSD` (12★)** — `LICENSE` verificado: `CC-BY-SA-4.0`.
+
+### 6.3 Recusados — copyleft (`AGPL`/`GPL`), `NonCommercial` (`NC`) ou armadilha de sub-licença
+
+| Repositório | Licença real verificada | ★ | Motivo técnico e jurídico da recusa |
+| --- | --- | --- | --- |
+| `Tatoeba/tatoeba2` | **AGPL-3.0** | 909★ | Código do servidor web sob AGPL-3.0 (proibido). Nunca clonar código; usar exclusivamente os dumps textuais públicos sob CC BY 2.0 FR / CC0. |
+| `kantord/LibreLingo` | **AGPL-3.0** | 2.631★ | Proibido pela política do repositório (`AGENTS.md` / §0.1). |
+| `UniversalDependencies/UD_Russian-SynTagRus` | **CC-BY-NC-SA-4.0** | 89★ | `LICENSE` contém cláusula **NonCommercial** (`CC BY-NC-SA 4.0`) — proibido em produto comercial. |
+| `open-dict-data/ipa-dict` | MIT no topo, **mistura GPL e NC nos dados** | 833★ | **Armadilha conferida no `README#credits`:** o pacote agrega sub-dicionários sob **GPL-2.0** (`fi`), **GPL-3.0** (`en_UK`) e **CC-BY-NC** (`km`, `tts`, `ro`). Proibido importar o repositório inteiro. |
+| `hermitdave/FrequencyWords` | MIT no script, **corpus OpenSubtitles NC** | 1.619★ | As listas derivam de legendas do OpenSubtitles sujeitas a restrição não comercial sem licença específica. Recusado. |
+| `OpenCorpora/opencorpora`, `espeak-ng/espeak-ng`, `chrislit/abydos` | **GPL-2.0 / GPL-3.0** | 263★ / — / 194★ | Copyleft GPL proibido. |
+| `freedict/fd-dictionaries`, `unimorph/*`, `oprogramador/most-common-words-by-language` | `NONE` na API / sub-dicionários GPL | 494★ / — / 188★ | Sem licença permissiva uniforme verificável (§4.5). |

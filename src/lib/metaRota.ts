@@ -29,6 +29,7 @@ import { APRESENTACOES_CURSO, APRESENTACOES_CURSO_EN, APRESENTACOES_LIVRO } from
 import { AULAS_RUSSO } from '../config/aulas-russo';
 import { DESC_SEO_CURSO } from '../config/seoCurso.ts';
 import { questionAt, questions } from './englishQuestions.ts';
+import { OPEN_LANGUAGE_REPOS } from './openLanguageRepos.ts';
 import { duvidaPor, duvidaParaHtml, duvidasDoIdioma, caminhoDuvida } from './duvidas.ts';
 import { guiaPor, guiaParaHtml, guiasDoIdioma, resumoDosBaralhos, vizinhosDoGuia } from './gramaticaGuiasServidor.ts';
 import { caminhoGlossario, glossarioNoIdioma, TEXTOS_GLOSSARIO } from './glossario.ts';
@@ -319,8 +320,15 @@ function metaSemLocale(p: string, d: DadosMeta | null, loc: Locale): MetaRota {
     const question = questionAt(p);
     if (question) {
       if (loc.codigo !== 'en') return naoEncontrada(p, loc);
-      return { status: 200, caminho: p, titulo: question.title, h1: question.heading, descricao: question.summary, em: ['en'],
-        jsonld: [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: question.heading, description: question.summary, url: SITE+p, inLanguage: 'en', isAccessibleForFree: true }] };
+      const url = SITE + p;
+      return {
+        status: 200, caminho: p, titulo: question.title, h1: question.heading, descricao: question.description, em: ['en'],
+        jsonld: [
+          { '@context': 'https://schema.org', '@type': 'LearningResource', '@id': url + '#resource', author: { '@id': AUTHOR_ID }, provider: { '@id': ORG_ID }, name: question.heading, description: question.description, url, inLanguage: 'en', educationalLevel: question.cefr + ' (CEFR)', teaches: question.language + ' grammar', isAccessibleForFree: true },
+          artigo({ url, titulo: question.heading, descricao: question.description, codigo: 'en', modificado: dataPagina(loc, p) }),
+          { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: tx.inicio, item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: question.language + ' grammar', item: SITE + '/gramatica/' + dm[1] }, { '@type': 'ListItem', position: 3, name: question.heading, item: url }] },
+        ],
+      };
     }
     const x = duvidaPor(dm[1], dm[2]);
     if (!x) {
@@ -674,7 +682,7 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
     }
     // Materiais gratuitos: o texto inteiro do guia vai no HTML, para o Google e para quem não executa JavaScript.
     const ma = base.match(/^\/materiais-gratuitos\/([a-z-]+)$/);
-    if (base === CAMINHO_MATERIAIS && loc.codigo === 'en') corpo = cabeca(HUB_EN.h1, HUB_EN.lead) + li(MATERIAIS_EN.map((id) => `<a href="${caminhoAulaGratis(id)}">${esc(`${HUB_EN.idioma[id]} first session`)}</a>: ${esc(HUB_EN.sub)}`)) + `<h2>${esc(HUB_EN.conviteT)}</h2><p>${esc(HUB_EN.convite)}</p><p><a href="/cursos">${esc(HUB_EN.conviteCta)}</a></p>`;
+    if (base === CAMINHO_MATERIAIS && loc.codigo === 'en') corpo = cabeca(HUB_EN.h1, HUB_EN.lead) + li(MATERIAIS_EN.map((id) => `<a href="${caminhoAulaGratis(id)}">${esc(`${HUB_EN.idioma[id]} first session`)}</a>: ${esc(HUB_EN.sub)}`)) + '<h2>20 grammar contrasts answered in English</h2>' + li(questions.map((q) => `<a href="${q.path}">${esc(q.heading)}</a> (${esc(q.language)} · ${esc(q.cefr)}): ${esc(q.description)}`)) + '<h2>Open-licensed language repositories &amp; public-domain collections</h2>' + li(OPEN_LANGUAGE_REPOS.map((r) => `<strong>${esc(r.title)}</strong> (${esc(r.languageLabel)} · ${esc(r.cefr)} · ${esc(r.license)} · ${esc(r.source)}): ${esc(r.note)} <a href="${r.linvuuPath}">${esc(r.linvuuLabel)}</a>`)) + `<h2>${esc(HUB_EN.conviteT)}</h2><p>${esc(HUB_EN.convite)}</p><p><a href="/cursos">${esc(HUB_EN.conviteCta)}</a></p>`;
     else if (base === CAMINHO_MATERIAIS) corpo = cabeca(m.titulo ?? '', m.descricao) + li([...ALFABETOS.map((a) => `<a href="${caminhoAlfabeto(a.slug)}">${esc(a.titulo)}</a>`), ...(indiceDosGlossarios(d?.raiz).some((x) => glossarioNoIdioma(x.idioma, loc.codigo)) ? ['<a href="/glossario">Glossário por idioma: vocabulário por assunto, com tradução</a>'] : []), ...(loc.codigo === 'pt-BR' && indiceDoGuia(d?.raiz).length ? [`<a href="${caminhoBolso()}">Guia de bolso: frases prontas por situação, com tradução e áudio</a>`] : [])]);
     else if (ma && alfabetoPorSlug(ma[1])) {
       const a = alfabetoPorSlug(ma[1])!;
@@ -702,7 +710,7 @@ export function conteudoRota(m: MetaRota, d: DadosMeta | null, loc: Locale): str
     }
     const md = base.match(/^\/gramatica\/([a-z]{2})\/([a-z0-9-]+)$/);
     const question = md && loc.codigo === 'en' && questionAt(base);
-    if (question) corpo = cabeca(question.heading, question.summary) + question.pairs.map(([sentence,translation,reason]) => '<h2>'+esc(sentence)+'</h2><p>'+esc(translation)+' '+esc(reason)+'</p>').join('') + '<h2>'+esc(question.tip)+'</h2><p>'+esc(question.note)+'</p>'+a('/gramatica/'+question.path.split('/')[2],question.language);
+    if (question) { const qId = question.path.split('/')[2]; const qSibs = questions.filter((o) => o.path.split('/')[2] === qId && o.path !== question.path); corpo = cabeca(question.heading, question.summary) + question.pairs.map(([sentence,translation,reason]) => '<h2>'+esc(sentence)+'</h2><p>'+esc(translation)+' '+esc(reason)+'</p>').join('') + '<h2>'+esc(question.table.caption)+'</h2>' + li(question.table.rows.map((r) => r.map(esc).join(' — '))) + '<h2>'+esc(question.tip)+'</h2><p>'+esc(question.note)+'</p><p><strong>'+esc(question.corpus[0])+':</strong> '+esc(question.corpus[1])+'</p>' + (qSibs.length ? li(qSibs.map((o) => a(o.path, o.heading))) : '') + '<p>' + a('/gramatica/'+qId, question.language) + ' · ' + a('/curso/'+qId+'/dia/1', 'Start '+question.language+' lesson 1 free') + ' · ' + a('/materiais-gratuitos', 'Free materials and open language repositories') + '</p>'; }
     else if (md && duvidaPor(md[1], md[2])) corpo = cabeca(m.h1 ?? m.titulo ?? '', undefined) + duvidaParaHtml(duvidaPor(md[1], md[2])!);
     else if (md) {
       const g = guiaPor(d?.raiz, md[1], md[2]);
