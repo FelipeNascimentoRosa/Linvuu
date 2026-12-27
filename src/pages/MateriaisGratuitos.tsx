@@ -1,3 +1,5 @@
+import { questions } from '../lib/englishQuestions';
+import { OPEN_LANGUAGE_REPOS } from '../lib/openLanguageRepos';
 import { fotoWebp } from '../lib/fotoWebp';
 import OficinaCirilico from './OficinaCirilico';
 import { CABECALHO_EM_BRANCO, nomeDaTabela } from '../lib/tabelaAcessivel';
@@ -208,6 +210,7 @@ function VocabularioRusso({ a }: { a: Alfabeto }) {
 /** /materiais-gratuitos — mesmo desenho e mesmas imagens nos dois domínios; no .com o texto é inglês e o cartão leva à aula grátis. */
 export function MateriaisIndice() {
   const en = LOCALE.codigo === 'en';
+  const [openLang, setOpenLang] = useState<'all' | 'br' | 'es' | 'fr' | 'de' | 'ru'>('all');
   usePageTitle(en ? HUB_EN.titulo : TITULO_HUB, en ? HUB_EN.descricao : DESCRICAO_HUB, ['pt-BR', 'en']);
   const [glossario, setGlossario] = useState<ItemIndiceGlossario[]>([]);
   useEffect(() => {
@@ -277,6 +280,61 @@ export function MateriaisIndice() {
           </li>
         )}
       </ul>
+      {en && (
+        <>
+          <section id="english-guides" aria-labelledby="mat-en-guides-t" className="mat-exercicios">
+            <h2 id="mat-en-guides-t" className="mat-h2">20 grammar contrasts answered in English</h2>
+            <p className="mat-p">Each guide answers one practical question English speakers ask most—with side-by-side sentences, a quick reference table, an open-corpus note and two instant-feedback tasks. Filter by language below.</p>
+            <div className="chips" role="group" aria-label="Filter free materials by language">
+              {([
+                ['all', 'All languages'],
+                ['br', 'Brazilian Portuguese'],
+                ['es', 'Spanish'],
+                ['fr', 'French'],
+                ['de', 'German'],
+                ['ru', 'Russian'],
+              ] as const).map(([code, label]) => (
+                <button
+                  key={code}
+                  type="button"
+                  className={openLang === code ? 'chip on' : 'chip'}
+                  aria-pressed={openLang === code}
+                  onClick={() => setOpenLang(code)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <ul className="mat-lista">
+              {questions
+                .filter(q => openLang === 'all' || q.path.split('/')[2] === openLang)
+                .map(q => (
+                  <li key={q.path}>
+                    <Link to={q.path}><strong>{q.heading}</strong></Link>
+                    {' · '}<span>{q.language} ({q.cefr}) — {q.description}</span>
+                  </li>
+                ))}
+            </ul>
+          </section>
+
+          <section id="open-library" aria-labelledby="mat-open-lib-t" className="mat-exercicios">
+            <h2 id="mat-open-lib-t" className="mat-h2">Open-licensed language repositories &amp; public-domain collections</h2>
+            <p className="mat-p">Choose a collection for extra listening or reading, then use the practice link to return to Linvuu. Levels are suggestions. Before reusing material, check the terms for the individual item and your country.</p>
+            <ul className="mat-lista">
+              {OPEN_LANGUAGE_REPOS
+                .filter(r => openLang === 'all' || r.languageId === 'all' || r.languageId === openLang)
+                .map(r => (
+                  <li key={r.id}>
+                    <strong><a href={r.sourceUrl} rel="noreferrer">{r.title}</a></strong> ({r.languageLabel} · {r.cefr} · {r.format} · <em>{r.license}</em>)
+                    <br />
+                    <span>{r.note}</span>{' '}
+                    <Link to={r.linvuuPath}>{r.linvuuLabel} →</Link>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        </>
+      )}
       <section className="mat-convite" aria-labelledby="mat-convite-t">
         <div><h2 id="mat-convite-t">{en ? HUB_EN.conviteT : 'Do alfabeto à primeira conversa.'}</h2><p>{en ? HUB_EN.convite : 'As 2 primeiras aulas de cada curso são grátis, com explicação em português e áudio em cada frase.'}</p></div>
         <Link to="/cursos" className="mat-convite-cta">{en ? HUB_EN.conviteCta : 'Começar um curso grátis'} <span aria-hidden="true">→</span></Link>

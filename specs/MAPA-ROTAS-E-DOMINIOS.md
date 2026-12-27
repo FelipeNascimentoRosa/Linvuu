@@ -126,6 +126,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/br/comparing-instructions-por-and-para` | — | sim | — |
 | `/gramatica/br/connecting-ideas-future-and-personal-infinitive` | — | sim | — |
 | `/gramatica/br/essential-irregular-verbs-and-modals` | — | sim | — |
+| `/gramatica/br/estar-gerund-vs-a-infinitive` | — | sim | — |
 | `/gramatica/br/imperfect-or-simple-past` | — | sim | — |
 | `/gramatica/br/nouns-articles-gender-and-number` | — | sim | — |
 | `/gramatica/br/numbers-time-dates-and-prices` | — | sim | — |
@@ -133,21 +134,25 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/br/possessives-demonstratives-and-gostar` | — | sim | — |
 | `/gramatica/br/present-tense-negation-and-questions` | — | sim | — |
 | `/gramatica/br/reflexives-routines-ir-and-estar-gerund` | — | sim | — |
+| `/gramatica/br/saber-vs-conhecer` | — | sim | — |
 | `/gramatica/br/ser-or-estar-and-there-is` | — | sim | — |
 | `/gramatica/br/ser-pronouns-and-adjectives` | — | sim | — |
 | `/gramatica/br/simple-past` | — | sim | — |
 | `/gramatica/br/sounds-and-spelling` | — | sim | — |
+| `/gramatica/br/tem-vs-ha-there-is` | — | sim | — |
 | `/gramatica/de` | sim | sim | en ↔ pt-BR |
 | `/gramatica/de/accusative-vs-dative-in` | — | sim | — |
 | `/gramatica/de/adjetivos-e-terminacoes` | sim | — | — |
 | `/gramatica/de/dativo` | sim | — | — |
 | `/gramatica/de/der-die-das` | sim | — | — |
+| `/gramatica/de/du-ihr-vs-sie` | — | sim | — |
 | `/gramatica/de/formacao-de-palavras-e-falsos-amigos` | sim | — | — |
 | `/gramatica/de/frase-afirmativa-e-verbo-em-segundo-lugar` | sim | — | — |
 | `/gramatica/de/futuro-e-planos` | sim | — | — |
 | `/gramatica/de/genitivo-von-e-n-deklination` | sim | — | — |
 | `/gramatica/de/konjunktiv-ii-pedir-desejar-e-aconselhar` | sim | — | — |
 | `/gramatica/de/negacao-nicht-ou-kein` | sim | — | — |
+| `/gramatica/de/nicht-vs-kein` | — | sim | — |
 | `/gramatica/de/nominativo-e-acusativo` | sim | — | — |
 | `/gramatica/de/numeros-horas-e-datas` | sim | — | — |
 | `/gramatica/de/oracoes-relativas-der-die-das` | sim | — | — |
@@ -166,6 +171,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/de/verbos-separaveis-e-inseparaveis` | sim | — | — |
 | `/gramatica/de/vogal-que-muda-e-imperativo` | sim | — | — |
 | `/gramatica/de/weil-dass-wenn-als-ob` | sim | — | — |
+| `/gramatica/de/weil-vs-denn-word-order` | — | sim | — |
 | `/gramatica/en` | sim | — | — |
 | `/gramatica/en/can-could-must-have-to-should` | sim | — | — |
 | `/gramatica/en/comparativos-e-superlativos-too-enough` | sim | — | — |
@@ -202,8 +208,10 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/es/futuro-e-planos` | sim | — | — |
 | `/gramatica/es/genero-e-numero-de-substantivos-e-adjetivos` | sim | — | — |
 | `/gramatica/es/gustar-e-verbos-como-gustar` | sim | — | — |
+| `/gramatica/es/gustar-me-gusta-vs-me-gustan` | — | sim | — |
 | `/gramatica/es/hay-tener-estar-e-localizacao` | sim | — | — |
 | `/gramatica/es/negacao-perguntas-e-interrogativos` | sim | — | — |
+| `/gramatica/es/por-vs-para-in-spanish` | — | sim | — |
 | `/gramatica/es/possessivos-demonstrativos-e-adverbios` | sim | — | — |
 | `/gramatica/es/presente-do-indicativo` | sim | — | — |
 | `/gramatica/es/preterito-imperfecto-ou-indefinido` | sim | — | — |
@@ -211,10 +219,13 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/es/pronomes-de-objeto-e-imperativo` | sim | — | — |
 | `/gramatica/es/pronomes-ser-estar-e-artigos` | sim | — | — |
 | `/gramatica/es/saber-vs-conocer` | — | sim | — |
+| `/gramatica/es/ser-vs-estar-meaning` | — | sim | — |
 | `/gramatica/es/sons-e-ortografia-do-espanhol` | sim | — | — |
 | `/gramatica/es/verbos-reflexivos-e-rotina` | sim | — | — |
 | `/gramatica/fr` | sim | sim | en ↔ pt-BR |
 | `/gramatica/fr/adjetivos-e-comparacao` | sim | — | — |
+| `/gramatica/fr/avoir-vs-etre-passe-compose` | — | sim | — |
+| `/gramatica/fr/cest-vs-il-est` | — | sim | — |
 | `/gramatica/fr/conectores-relativos-e-condicional` | sim | — | — |
 | `/gramatica/fr/depuis-vs-pendant` | — | sim | — |
 | `/gramatica/fr/futuro-pronomes-complemento-y-e-en` | sim | — | — |
@@ -229,6 +240,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/fr/sons-e-ortografia-do-frances` | sim | — | — |
 | `/gramatica/fr/verbos-em-er-e-presente` | sim | — | — |
 | `/gramatica/fr/verbos-reflexivos-e-rotina` | sim | — | — |
+| `/gramatica/fr/y-vs-en-pronouns` | — | sim | — |
 | `/gramatica/it` | sim | — | — |
 | `/gramatica/it/adjetivos-possessivos-e-demonstrativos` | sim | — | — |
 | `/gramatica/it/comparacao-conectores-e-relativos` | sim | — | — |
@@ -256,8 +268,11 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/ru/genitivo-o-de-e-a-negacao` | sim | — | — |
 | `/gramatica/ru/genitivo-plural-numeros-e-preposicoes` | sim | — | — |
 | `/gramatica/ru/horas-idade-comparativos-e-conectores` | sim | — | — |
+| `/gramatica/ru/idti-vs-khodit-russian-motion` | — | sim | — |
 | `/gramatica/ru/passado-e-futuro` | sim | — | — |
 | `/gramatica/ru/plural-possessivos-e-adjetivos-nos-6-casos` | sim | — | — |
+| `/gramatica/ru/ty-vs-vy-and-menya-zovut` | — | sim | — |
+| `/gramatica/ru/u-menya-yest-vs-net` | — | sim | — |
 | `/gramatica/ru/v-shkolu-vs-v-shkole` | — | sim | — |
 | `/gramatica/ru/verbos-de-movimento-e-prefixos` | sim | — | — |
 | `/gramatica/ru/verbos-no-presente` | sim | — | — |

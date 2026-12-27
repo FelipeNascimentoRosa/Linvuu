@@ -49,7 +49,9 @@ for (const f of fs.readdirSync(path.join(raiz, 'src', 'lib', 'alfabeto')).filter
 }
 // Páginas de dúvida (src/lib/duvidas.ts, 23/11/2026): uma pergunta por página, em português, só no .com.br e sem
 // hreflang (não existe versão em inglês). Lidas por expressão regular, como os guias de alfabeto acima.
-const englishQuestions = [...fs.readFileSync(path.join(raiz, 'src', 'lib', 'englishQuestions.ts'), 'utf8').matchAll(/path: '(\/gramatica\/[a-z]{2}\/[a-z0-9-]+)'/g)];
+const {tsImport}=await import('tsx/esm/api');
+const {questions: ENGLISH_QUESTIONS} = await tsImport('../src/lib/englishQuestions.ts', import.meta.url);
+const englishQuestions = ENGLISH_QUESTIONS.map((q) => [q.path, q.path]);
 for (const [, p] of englishQuestions) grupos.push({ p, em: ['en'] });
 const DUVIDAS = [...fs.readFileSync(path.join(raiz, 'src', 'lib', 'duvidas.ts'), 'utf8').matchAll(/idioma: '([a-z]{2})',[\s\S]*?slug: '([a-z0-9-]+)',\s*titulo: '([^']+)'/g)].map(([, idioma, slug, titulo]) => ({ idioma, slug, titulo }));
 for (const x of DUVIDAS) grupos.push({ p: `/gramatica/${x.idioma}/${x.slug}`, em: ['pt-BR'] });
@@ -62,7 +64,6 @@ for (const x of GUIAS) grupos.push({ p: `/gramatica/${x.idioma}/${x.slug}`, em: 
 grupos.push({ p: '/gramatica', em: todos(), anot: todos() });
 // Glossário (src/lib/glossario.ts): só entram os idiomas com revisão humana válida (trava G12, scripts/glossario-gate.mjs).
 // Os em português ficam no .com.br e o do curso `br` (em inglês) no .com; o hub entra nos domínios que têm ao menos um idioma publicado.
-const {tsImport}=await import('tsx/esm/api');
 const {verbetes}=await tsImport('../src/lib/verbetes.ts',import.meta.url);
 const GLOSSARIOS = glossariosPublicados(raiz);
 for(const v of verbetes) if(GLOSSARIOS.includes(v.id)) grupos.push({p:v.rota,em:[v.en?'en':'pt-BR'],rev:'2026-12-22'});
@@ -274,12 +275,15 @@ ${cursosDe('en', SITE_GLOBAL, true).join('\n')}
 - ${md('Grammar guides', `${SITE_GLOBAL}/gramatica`)}
 - ${md('Live online Russian lessons with a teacher', `${SITE_GLOBAL}/russo-online`)}
 
+## Grammar questions answered in English (20 contrast guides)
+${ENGLISH_QUESTIONS.map((q) => `- ${md(`${q.heading} (${q.language}, ${q.cefr})`, `${SITE_GLOBAL}${q.path}`)}: ${q.description}`).join('\n')}
+
 ## Books
 - ${md('Books catalog', `${SITE_GLOBAL}/livros`)}: only Olá Portuguese (Brazilian Portuguese grammar in English) is published on ${SITE_GLOBAL}; books for the other six languages are published exclusively in Portuguese on linvuu.com.br.
 ${livrosDe('en', SITE_GLOBAL, true).join('\n')}
 
 ## Free materials
-- ${md('Free first lessons', `${SITE_GLOBAL}/materiais-gratuitos`)}: the first two lessons of every course are free, with audio and quick exercises, no account needed.
+- ${md('Free first lessons & open-licensed language library', `${SITE_GLOBAL}/materiais-gratuitos`)}: the first two lessons of every course free, all 20 English grammar contrast guides, and curated U.S. Public Domain (FSI Language Courses, Project Gutenberg Shelf 46, LibriVox) and Creative Commons (Standard Ebooks CC0, Tatoeba CC BY 2.0 FR / CC0, Open English WordNet CC BY 4.0) language collections with verified source attribution.
 - ${md('Portuguese glossary', `${SITE_GLOBAL}/glossario`)}: Brazilian Portuguese vocabulary grouped by topic, with the English translation and audio for every word, no account needed.
 
 ## Plans and prices
