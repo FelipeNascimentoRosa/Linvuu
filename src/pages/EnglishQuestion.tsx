@@ -1,3 +1,4 @@
+import {pockets} from '../lib/pockets';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { questions, type EnglishQuestionItem } from '../lib/englishQuestions';
@@ -43,6 +44,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
   const destination = useDestinoSessao();
   const id = q.path.split('/')[2];
   const day = (q.lesson - 1) * 4 + q.session;
+  const guide = pockets.find(g=>g.id===id);
   const siblings = questions.filter(other => other.path.split('/')[2] === id && other.path !== q.path);
 
   useEffect(() => {
@@ -59,7 +61,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
         <header className="mat-topo">
           <h1 className="pagina-h1">{q.heading}</h1>
           <p className="lead">{q.summary}</p>
-          <p className="mat-meta">Level {q.cefr} (CEFR) · Explained in English · <a href="#practice">Try the two questions</a></p>
+          <p className="mat-meta">{q.cefr} · <a href="#practice">Try the two questions</a></p>
         </header>
 
         <h2 className="mat-h2">Compare the sentences</h2>
@@ -73,7 +75,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
           </section>
         ))}
 
-        <h2 className="mat-h2">Quick reference table</h2>
+        <h2 className="mat-h2">At a glance</h2>
         <div className="mat-tabela-caixa" role="region" aria-label={nomeDaTabela(q.table.caption, [...q.table.columns], 'Comparison table')} tabIndex={0}>
           <table className="mat-tabela">
             <caption>{q.table.caption}</caption>
@@ -99,10 +101,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
         <h2 className="mat-h2">{q.tip}</h2>
         <p className="mat-p">{q.note}</p>
 
-        <aside className="mat-nota" aria-label="Open corpus and reference note">
-          <p className="mat-nota-t">Open-corpus &amp; public-domain note ({q.corpus[0]})</p>
-          <p>{q.corpus[1]}</p>
-        </aside>
+
 
         <h2 id="practice" className="mat-h2">Choose the meaning that fits</h2>
         {q.tasks.map(([prompt, choices, correct, why], i) => (
@@ -130,16 +129,22 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
           </section>
         ))}
 
-        <h2 className="mat-h2">Now say it without the options</h2>
+        <h2 className="mat-h2">Your turn</h2>
         <p className="mat-p">{q.transfer}</p>
         <details>
           <summary>Check your sentence</summary>
           <p className="mat-p" lang={q.lang}>{q.model}</p>
         </details>
 
+        <section className="mat-depois" aria-labelledby="keep-practising-heading">
+          <h2 id="keep-practising-heading" className="mat-h2">Keep practising</h2>
+          <p><Link to={destination(id, day)}>{q.language} lesson {q.lesson}, session {q.session}{day > SESSOES_GRATIS ? ' (subscription)' : ' (free)'}</Link></p>
+          <p><Link to={'/curso/' + id + '/dia/1'}>Start {q.language} lesson 1 free with audio</Link></p>
+          {guide && <p><Link to={guide.path}>{guide.title}</Link></p>}
+        </section>
         {siblings.length > 0 && (
           <section className="mat-depois" aria-labelledby="more-guides-heading">
-            <h2 id="more-guides-heading" className="mat-h2">More {q.language} questions in English</h2>
+            <h2 id="more-guides-heading" className="mat-h2">More {q.language} questions</h2>
             <ul className="mat-lista">
               {siblings.map(other => (
                 <li key={other.path}><Link to={other.path}>{other.heading}</Link></li>
@@ -148,12 +153,12 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
           </section>
         )}
 
-        <section className="mat-depois" aria-labelledby="keep-practising-heading">
-          <h2 id="keep-practising-heading" className="mat-h2">Keep practising</h2>
-          <p><Link to={destination(id, day)}>{q.language} lesson {q.lesson}, session {q.session}{day > SESSOES_GRATIS ? ' (subscription)' : ' (free)'}</Link></p>
-          <p><Link to={'/curso/' + id + '/dia/1'}>Start {q.language} lesson 1 free with audio</Link></p>
-          <p><Link to="/materiais-gratuitos#open-library">Explore open-licensed {q.language} repositories and free materials</Link></p>
-        </section>
+        <details>
+          <summary>Further reading · {q.corpus[0]}</summary>
+          <p>{q.corpus[1]}</p>
+          <Link to="/materiais-gratuitos#open-library">Browse the library</Link>
+        </details>
+
       </article>
     </div>
   );

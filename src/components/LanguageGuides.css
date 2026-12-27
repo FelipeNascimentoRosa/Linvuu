@@ -1,0 +1,5 @@
+.pocket-menu{margin:1rem 0;border-block:1px solid var(--linha);padding:.25rem 0}
+.pocket-menu summary,.pocket-menu a{min-height:44px;padding:.75rem .25rem}
+.pocket-menu summary{font-weight:600;cursor:pointer}
+.pocket-menu a{display:block;text-decoration:underline}
+.pocket-menu :focus-visible{outline:3px solid currentColor;outline-offset:2px}

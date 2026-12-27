@@ -1,3 +1,4 @@
+import { pockets } from '../lib/pockets';
 import { questions } from '../lib/englishQuestions';
 import { OPEN_LANGUAGE_REPOS } from '../lib/openLanguageRepos';
 import { fotoWebp } from '../lib/fotoWebp';
@@ -282,9 +283,14 @@ export function MateriaisIndice() {
       </ul>
       {en && (
         <>
+          <section id="pocket-guides" aria-labelledby="pocket-title">
+            <h2 className="mat-h2" id="pocket-title">Pocket guides</h2>
+            <p>Look up a word or practise ten at a time. Choose your language.</p>
+            <ul className="mat-lista">{pockets.map(g=><li key={g.id}><Link to={g.path}>{g.title}</Link></li>)}</ul>
+          </section>
           <section id="english-guides" aria-labelledby="mat-en-guides-t" className="mat-exercicios">
             <h2 id="mat-en-guides-t" className="mat-h2">20 grammar contrasts answered in English</h2>
-            <p className="mat-p">Each guide answers one practical question English speakers ask most—with side-by-side sentences, a quick reference table, an open-corpus note and two instant-feedback tasks. Filter by language below.</p>
+            <p className="mat-p">Compare two sentences, then try the rule yourself.</p>
             <div className="chips" role="group" aria-label="Filter free materials by language">
               {([
                 ['all', 'All languages'],
