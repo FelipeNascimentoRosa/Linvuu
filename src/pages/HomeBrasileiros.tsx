@@ -1,3 +1,4 @@
+import {FirstTurn,rememberDemo,useDemoLanguage} from '../components/FirstTurn';
 import { SituacaoCurso } from '../components/SituacaoCurso';
 import { perguntasDaHome } from '../lib/perguntasHome';
 import { HomeCourseLink } from '../components/HomeCourseLink';
@@ -72,7 +73,9 @@ export default function HomeBrasileiros() {
   const [idioma, setIdioma] = useState(principais[0] ?? idiomas[0]);
   const [varIdx, setVarIdx] = useState(0);
   const { tocando, erro, tocar } = useAudioDemo(idioma.id, 'hero');
-  const escolher = (id: string) => { const i = idiomas.find((x) => x.id === id); if (i) { setIdioma(i); setVarIdx(0); } };
+  const demo = ehCom && import.meta.env.VITE_ALVO !== "apk";
+  const escolher = (id: string) => { const i = idiomas.find((x) => x.id === id); if (i) { if(demo)rememberDemo(id);setIdioma(i); setVarIdx(0); } };
+  useDemoLanguage(demo,escolher);
   const teclaAba = (e: React.KeyboardEvent) => {
     const n = principais.findIndex((i) => i.id === idioma.id); let alvo = -1;
     if (e.key === 'ArrowRight') alvo = (n + 1) % principais.length; else if (e.key === 'ArrowLeft') alvo = (n - 1 + principais.length) % principais.length;
@@ -88,11 +91,11 @@ export default function HomeBrasileiros() {
   const ouvir = () => tocar(fraseAtual);
   return <div className="br-home br-home-leve">
     <div className="br-scroll-progresso" aria-hidden="true" />
-    <section className="br-hero" aria-labelledby="br-h1">
+    <section className={demo?"br-hero turn-hero":"br-hero"} aria-labelledby="br-h1">
       <div className="br-hero-in">
         <div className="br-hero-topo br-hero-topo-simples">
-          <h1 id="br-h1">{titulo1}{titulo2 && <> <em>{titulo2}</em></>}</h1>
-          <p className="br-lead">{V.lead}</p>
+          {demo?<><h1 id="br-h1">Someone asks. <em>What do you say?</em></h1><p className="br-lead">Listen in one of five languages. Pick a reply, then change one detail and say it yourself.</p><p className="br-lead">Start with two free lessons. The full course connects conversations, grammar explained in English and guided review.</p></>:<><h1 id="br-h1">{titulo1}{titulo2 && <> <em>{titulo2}</em></>}</h1>
+          <p className="br-lead">{V.lead}</p></>}
         </div>
         <div className="br-palco" id="experimente">
           <p className="br-pick" id="br-pick-title">{ehCom ? "Choose a language" : "Escolha um idioma"}</p>
@@ -100,7 +103,7 @@ export default function HomeBrasileiros() {
             {principais.map((i) => <button key={i.id} type="button" role="tab" data-cta="home_escolher_idioma" id={`br-aba-${i.id}`} aria-selected={i.id === idioma.id} aria-controls="br-frase" tabIndex={i.id === idioma.id ? 0 : -1} onClick={() => escolher(i.id)}>{h(i.nome)}</button>)}
           </div>
           <div className="br-frase-painel" id="br-frase" role="tabpanel" aria-labelledby={`br-aba-${idioma.id}`}>
-            <p className="br-frase" lang={idioma.lang} key={`${idioma.id}-${varIdx}`}>
+            {demo?<FirstTurn key={idioma.id} id={idioma.id} name={nome} lang={idioma.lang}/>:<><p className="br-frase" lang={idioma.lang} key={`${idioma.id}-${varIdx}`}>
               {variacao?.destaque
                 ? fraseAtual.split(variacao.destaque).map((parte, idx, arr) => idx < arr.length - 1 ? <span key={idx}>{parte}<mark className="br-frase-mark">{variacao.destaque}</mark></span> : <span key={idx}>{parte}</span>)
                 : fraseAtual}
@@ -121,14 +124,14 @@ export default function HomeBrasileiros() {
               <HomeCourseLink to={`/curso/${idioma.id}`} className="br-text-link">{ehCom ? 'View course' : 'Ver o curso'}</HomeCourseLink>
             </div>
             <p role="status" className="br-error">{erro && h('Não foi possível tocar o áudio. Tente novamente.')}</p>
-            <div className="br-palco-prox">
-              <HomeCourseLink cta="home_comecar" to={aula} className="br-hero-cta">{convite} <span aria-hidden="true">→</span></HomeCourseLink>
+            </>}<div className="br-palco-prox">
+              <HomeCourseLink cta="home_comecar" to={aula} className="br-hero-cta">{demo?"Start "+nome:convite} <span aria-hidden="true">→</span></HomeCourseLink>
               <p className="br-hero-fino">{ehCom ? 'First 2 lessons free. No credit card needed.' : '2 primeiras aulas grátis. Sem cartão.'}</p>
             </div>
           </div>
         </div>
         <div className="br-hero-acoes">
-          {import.meta.env.VITE_ALVO !== 'apk' && <a className="br-hero-link" href="#sua-vez">{ehCom?'Try a real situation':'Testar uma situação real'}</a>}
+          {import.meta.env.VITE_ALVO !== 'apk' && <a className="br-hero-link" href="#sua-vez">{ehCom?'More situations':'Testar uma situação real'}</a>}
           <a className="br-hero-link" href="#idiomas">{h("Ver todos os cursos")}</a>
           {import.meta.env.VITE_ALVO !== 'apk' && <a className="br-hero-link" href="#diagnostico">{ehCom ? 'Check my level (90s)' : 'Descobrir meu nível (90s)'}</a>}
         </div>

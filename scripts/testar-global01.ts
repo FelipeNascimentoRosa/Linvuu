@@ -31,6 +31,7 @@ const mem=new Map<string,string>();let blocked=false;
 const client=criarAnalytics({token:'phc_'+'0'.repeat(15),host:'https://us.i.posthog.com',platform:'web',environment:'test',locale:'en',version:'web'},
  {getItem:k=>mem.get(k)??null,setItem:(k,v)=>{if(blocked)throw Error();mem.set(k,v)},removeItem:k=>{if(blocked)throw Error();mem.delete(k)}},
  async()=>{throw Error('offline')});
+client.choose('yes');mem.set('linvuu:demo-language:v1','ru');client.choose('no');assert(!mem.has('linvuu:demo-language:v1'));
 client.choose('yes');blocked=true;client.choose('no');assert.equal(client.choice(),'no');
 console.log('GLOBAL-01: rotas, minimização, coorte, confirmação e recusa OK');
 
