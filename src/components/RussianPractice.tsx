@@ -38,7 +38,7 @@ const scenes=[
 const url=(slug:string)=>'/gramatica/ru/'+slug+'#russian-practice';
 
 export function RussianIndex(){
- return <section id="russian-scenes" aria-labelledby="ru-scenes-heading">
+ return <section style={{maxWidth:"58ch"}} id="russian-scenes" aria-labelledby="ru-scenes-heading">
  <h2 className="pagina-h2" id="ru-scenes-heading">From Cyrillic to a change of plans</h2>
  <p>Try six free scenes in English. Read a sign, change an order and explain how you get to school. You can answer aloud without a Russian keyboard.</p>
  <ol>{scenes.map(([slug,title])=><li key={slug}><Link to={url(slug)}>{title}</Link></li>)}</ol>
@@ -68,7 +68,7 @@ export function RussianPractice({slug,lesson,session}:{slug:string;lesson:number
  const [,title,line,prompt,options,right,why,change,forms,key,note,first,second]=scenes[i];
  const next=scenes[(i+1)%scenes.length];
  const to=destination('ru',(lesson-1)*4+session);
- return <section id="russian-practice" tabIndex={-1} className="gg-pratica" aria-labelledby="russian-title" data-clarity-mask="true">
+ return <section style={{maxWidth:"58ch"}} id="russian-practice" tabIndex={-1} className="gg-pratica" aria-labelledby="russian-title" data-clarity-mask="true">
  <p>Russian scene {i+1} of 6</p>
  <h2 id="russian-title" className="mat-h2" style={{marginTop:12}}>{title}</h2>
  <p lang="ru" className="mat-h3">{line}</p>
