@@ -1,3 +1,4 @@
+import {FrenchPractice} from '../components/FrenchPractice';
 import {SpanishPractice} from '../components/SpanishPractice';
 import {BrazilJump,BrazilPractice} from '../components/BrazilPractice';
 import {PracticeLink} from '../components/PracticeLink';
@@ -66,6 +67,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
           <h1 className="pagina-h1">{q.heading}</h1>
           <p className="lead">{q.summary}</p>
           <p className="mat-meta">{q.cefr} · <PracticeLink>Try the two questions</PracticeLink></p>
+        {id==='fr' && <p className="mat-p"><a href="#french-practice">Listen or read and answer in French ↓</a></p>}
         {id==='es' && <p className="mat-p"><a href="#spanish-practice">Switch roles in a conversation ↓</a></p>}
           {id==='br' && <BrazilJump slug={q.path.split('/').pop()!}/> }
         </header>
@@ -142,6 +144,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
           <p className="mat-p" lang={q.lang}>{q.model}</p>
         </details>
 
+        {id==='fr' && <FrenchPractice key={q.path} slug={q.path.split('/').pop()!} lesson={q.lesson} session={q.session}/>}
         {id==='es' && <SpanishPractice slug={q.path.split('/').pop()!} lesson={q.lesson} session={q.session}/>}
         {id==='br' && <BrazilPractice slug={q.path.split('/').pop()!}/> }
         <section className="mat-depois" aria-labelledby="keep-practising-heading">
