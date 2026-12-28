@@ -87,3 +87,7 @@ Francês em inglês em /curso/fr#french-scenes. Seis gravações conferidas e tr
 
 ## 2026-12-28 · GLOBAL-09
 Alemão para anglófonos em /curso/de#german-scenes. Restaurante, estação e moradia. Seis montagens com teclado, 12 tarefas abertas e 24 modelos. Novos guias zum Bahnhof × am Bahnhof e Gestern + Perfekt. Catálogo .com com 141 URLs, 26 guias de contraste. Referências em docs/GLOBAL-09.md. Componente de respostas compartilhado com francês. Próximo GLOBAL-10.
+2026-12-28 · GLOBAL-09 publicado #855 main c2f394128 Worker 072a4c2e-0cf4-413d-8b10-762a97647c65. CI 13/13 após repetir LinkChecker. Produção DE + FR em 320/390/1440 após espera adicional no QA DE por timeout inicial. Busca 141 em quatro larguras. Home, readyz, sitemap 200 nos dois domínios. Incluir esta linha e ajuste de scripts/qa-global09.mjs na próxima branch. Próximo GLOBAL-10.
+
+## 2026-12-28 · GLOBAL-10
+Russo para anglófonos em /curso/ru#russian-scenes. Seis cenas, 12 escolhas explicadas, 12 desafios e 24 modelos. Dois novos guias de cirílico e acusativo. Catálogo .com com 143 URLs e 28 guias de contraste. Autoria de Felipe e Luiza, aulas ao vivo em português, Udemy separada. Ver docs/GLOBAL-10.md. Próximo GLOBAL-11, depois GLOBAL-13 pois o 12 já foi feito.

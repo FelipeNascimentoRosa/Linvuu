@@ -99,9 +99,9 @@ export const AULAS_RUSSO: Record<'pt-BR' | 'en', TextoAulasRusso> = {
     ctaAlternativa: 'Prefere e-mail? Veja os canais de contato.',
   },
   en: {
-    titulo: 'Russian classes online, live with a teacher',
-    descricao: 'Russian classes by video call, scheduled with you, plus the Linvuu Russian course between classes: grammar explained in English and audio throughout.',
-    lead: 'Practise speaking Russian by video call and get pronunciation feedback as you speak. Start with the Cyrillic alphabet or work towards a specific goal, from travel conversations to the TORFL exam.',
+    titulo: 'Online Russian lessons taught in Portuguese',
+    descricao: 'Private Russian lessons by video call are taught in Portuguese. For explanations in English, explore the separate Linvuu self-study course with audio.',
+    lead: 'Private lessons are taught in Portuguese. Practise speaking Russian by video call and get pronunciation feedback as you speak. Start with the Cyrillic alphabet or work towards a specific goal, from travel conversations to the TORFL exam.',
     paraQuemTitulo: 'Who the classes are for',
     paraQuem: [
       'Complete beginners: the Cyrillic alphabet is the first thing the course teaches, and the classes follow the same order, so nothing is expected of you on day one.',

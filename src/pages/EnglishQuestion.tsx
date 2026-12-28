@@ -1,3 +1,4 @@
+import {RussianPractice} from '../components/RussianPractice';
 import {GermanPractice} from '../components/GermanPractice';
 import {FrenchPractice} from '../components/FrenchPractice';
 import {SpanishPractice} from '../components/SpanishPractice';
@@ -70,6 +71,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
           <p className="mat-meta">{q.cefr} · <PracticeLink>Try the two questions</PracticeLink></p>
         {id==='fr' && <p className="mat-p"><a href="#french-practice">Listen or read and answer in French ↓</a></p>}
         {id==='de' && <p className="mat-p"><a href="#german-practice">Build a German sentence and practise ↓</a></p>}
+        {id==='ru' && <p className="mat-p"><a href="#russian-practice">Try a Russian scene ↓</a></p>}
         {id==='es' && <p className="mat-p"><a href="#spanish-practice">Switch roles in a conversation ↓</a></p>}
           {id==='br' && <BrazilJump slug={q.path.split('/').pop()!}/> }
         </header>
@@ -148,6 +150,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
 
         {id==='fr' && <FrenchPractice key={q.path} slug={q.path.split('/').pop()!} lesson={q.lesson} session={q.session}/>}
         {id==='de' && <GermanPractice key={q.path} slug={q.path.split('/').pop()!} lesson={q.lesson} session={q.session}/>}
+        {id==='ru' && <RussianPractice key={q.path} slug={q.path.split('/').pop()!} lesson={q.lesson} session={q.session}/>}
         {id==='es' && <SpanishPractice slug={q.path.split('/').pop()!} lesson={q.lesson} session={q.session}/>}
         {id==='br' && <BrazilPractice slug={q.path.split('/').pop()!}/> }
         <section className="mat-depois" aria-labelledby="keep-practising-heading">

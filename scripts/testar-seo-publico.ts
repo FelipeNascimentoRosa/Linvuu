@@ -46,7 +46,7 @@ assert.ok(html('/cursos').includes('<h1>Cursos</h1>'));
 const rpt = html('/russo-online'), ren = html('/en/russo-online');
 assert.ok(rpt.includes('<h1>Aulas de russo online com Felipe Rosa</h1>') && rpt.includes('Olimpíada') && rpt.includes('O que alunos dizem') && rpt.includes('Perguntas frequentes') && !/Valeeva|Instituto|IVR/.test(rpt + html('/en/russo-online')) && !html('/en/russo-online').includes('O que alunos dizem'));
 assert.ok(rpt.includes('R$ 250 por mês') && rpt.includes('Sem taxa de matrícula') && rpt.includes('/livros/ru/capitulo/1') && !ren.includes('R$ 250'), 'oferta semanal e livro exclusivos da página brasileira');
-assert.ok(ren.includes('<h1>Russian classes online, live with a teacher</h1>') && ren.includes('"@type":"Service"') && ren.includes('"@type":"FAQPage"') && ren.includes('What do I study between classes?'));
+assert.ok(ren.includes('<h1>Online Russian lessons taught in Portuguese</h1>') && ren.includes('"@type":"Service"') && ren.includes('"@type":"FAQPage"') && ren.includes('What do I study between classes?'));
 assert.ok(!/noindex/.test(rpt) && !/noindex/.test(ren), 'pt e en indexáveis');
 assert.ok(fs.readFileSync('content/sitemaps/br.xml', 'utf8').includes('/russo-online'));
 // Título e descrição da home em inglês nomeiam cursos online em inglês e listam os idiomas oferecidos no .com.
