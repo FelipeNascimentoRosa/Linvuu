@@ -39,6 +39,7 @@ export default function CursoBr() {
           <p className="curso-nativo" lang="pt-BR">{c.h1b}</p>
           <p className="lead">{import.meta.env.VITE_ALVO !== 'apk' ? `Learn Brazilian Portuguese online from zero to B1 in 62 lessons. Each lesson has four sessions, so the first two lessons give you eight free sessions. ${chamadaCurso('br',true)}` : c.lead(grupos.length || 62)}</p>
           <div className="curso-fatos">
+            {LOCALE.codigo==='en' && import.meta.env.VITE_ALVO!=='apk' && <a href="#starting-lesson">Help me choose a lesson ↓</a>}
             <span>{c.sessoes(stats?.total ?? 248)}</span><span>{c.doZero}</span><span>{c.gratis(SESSOES_GRATIS)}</span>
             <Link to="/gramatica/br" className="link-gramatica">{t.cursoPagina.gramatica(c.h1)}</Link>
           </div>

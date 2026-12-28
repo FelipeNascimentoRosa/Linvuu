@@ -55,7 +55,7 @@ export function FirstTurn({id,name,lang}:{id:string;name:string;lang:string}){
  <button className="br-ouvir" type="button" aria-label={(playing?'Pause audio in ':'Listen and repeat in ')+name} onClick={()=>{
  const a=player.current;if(!a)return;
  if(!a.paused){a.pause();return}
- fail(false);void a.play().catch(()=>{if(a===player.current)fail(true)});
+ if(a.error)a.load();fail(false);void a.play().catch(()=>{if(a===player.current)fail(true)});
  }}>{playing?'Ⅱ Pause':'▶ Listen and repeat'}</button>
  {failed&&<p role="alert">Audio unavailable. Read the line above or try again.</p>}
  <p id="turn-task"><strong>{prompt}</strong></p>

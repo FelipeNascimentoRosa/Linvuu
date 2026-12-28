@@ -158,7 +158,12 @@ const ROTEIROS_EN: Record<Exclude<IdiomaDiag, 'en' | 'it'>, RoteiroDiag> = {
   },
 };
 
-export function DiagnosticoNivel({ idiomaInicial }: { idiomaInicial?: string }) {
+import {StartingPoint} from './StartingPoint';
+export function DiagnosticoNivel({idiomaInicial}:{idiomaInicial?:string}){
+ return LOCALE.codigo==='en'&&import.meta.env.VITE_ALVO!=='apk'?<StartingPoint initial={idiomaInicial}/>:<LegacyCheck idiomaInicial={idiomaInicial}/>;
+}
+
+function LegacyCheck({ idiomaInicial }: { idiomaInicial?: string }) {
   const ehCom = LOCALE.codigo !== 'pt-BR';
   const opcoesIdioma: IdiomaDiag[] = ehCom ? ['br', 'ru', 'fr', 'es', 'de'] : ['en', 'es', 'de', 'fr', 'it', 'ru'];
   const inicialValido = idiomaInicial && opcoesIdioma.includes(idiomaInicial as IdiomaDiag)

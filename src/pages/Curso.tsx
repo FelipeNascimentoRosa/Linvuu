@@ -70,6 +70,7 @@ export default function Curso() {
           {curso.nomeNativo !== curso.nome && <p className="curso-nativo" lang={curso.id === 'br' ? 'pt-BR' : curso.id}>{curso.nomeNativo}</p>}
           <p className="lead">{(website && chamadaCurso(curso.id, LOCALE.codigo === 'en')) || curso.descricao}</p>
           <div className="curso-fatos">
+            {LOCALE.codigo==='en' && import.meta.env.VITE_ALVO!=='apk' && <a href="#starting-lesson">Help me choose a lesson ↓</a>}
             {t.cursoPagina.fatos.map((f) => <span key={f}>{f}</span>)}
             {stats && <span>{t.cursoPagina.noAr(stats.publicadas, stats.total)}</span>}
           </div>

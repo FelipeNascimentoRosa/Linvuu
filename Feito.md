@@ -1,4 +1,27 @@
-# Feito — Linvuu — 26/12/2026
+# Feito — Linvuu — 27/12/2026
+
+## Plano GLOBAL de 20 lotes · ler antes de editar
+
+O domínio .com ensina em inglês. O .com.br ensina em português. O histórico abaixo também contém planos antigos com numeração própria. Atualizar o registro após cada entrega. Não refazer o GLOBAL-12 ao chegar à sequência dele.
+
+| Entrega | Resultado e evidência |
+|---|---|
+| Base · #833–838 | Cobrança e entrega, licenças de PDFs, isolamento do pacote e busca internacional. Conferir pendências históricas abaixo antes de afirmar que houve compra externa ou que os repositórios são privados. |
+| Conteúdo · #839–844 | 20 guias de contraste em inglês, curadoria aberta, cinco guias de 200 palavras, 15 diálogos, 50 situações de viagem incluindo 25 oficinas de fala. |
+| GLOBAL-01 · #845 · 189492712 | Jornada consentida, início apenas com aula disponível, atribuição de compras e coortes. Worker a29821f2-f21c-43d1-9256-fd900f0e9652. |
+| GLOBAL-02 · #846 · 71333d9e8 | Busca local, 135 destinos, teclado, 404 e retorno com filtros. Worker 2367007e-c600-4154-b756-0da5ab7353c1. |
+| GLOBAL-03 · #847 · 066c59194 | Foco, áudio, consentimento, prática direta. Abrir o primeiro resultado após digitar passou de cinco ações para uma no teste. Worker 89eef4ff-2ea9-475d-9006-a0c05b119d08. |
+| GLOBAL-04 · #848 · b38a68293 | Dez situações na home em cinco idiomas. Em 390 × 844, sem banner, primeira resposta de 1.394 para 641 px. Worker 5df25353-993c-4d52-b06e-0eb639c444ab. |
+| GLOBAL-12 antecipado · #849 · 75be7c182 | Capítulos públicos 1 e 2 em inglês, exercícios e retorno das sessões 2 e 5. Teste de autorização simulado. Worker 07357235-2562-4100-83c4-6f7d565be814. |
+| GLOBAL-05 · diagnóstico | Catálogo, 20 exemplos por objetivo, tarefas B1, áudio ou leitura, produção autodeclarada, troca de objetivo sem perder respostas. Roteamento gratuito e de conta, nova tentativa de áudio. Ver scripts/testar-global05.ts, qa-global05.mjs e testar-demo-br.mjs. |
+
+Inventário GLOBAL-05 em 27/12. Português brasileiro, espanhol e francês têm 248 sessões cada. Alemão tem 288, incluindo 16 marcadas B2. Russo tem 312. Total de 1.344 sessões. As duas primeiras aulas somam oito sessões gratuitas. Duração de 30 minutos por sessão é a prevista pelo material. Preços vêm de src/config/planos.ts. A classificação é do conteúdo, sem certificação do aluno.
+
+Medição. O diagnóstico registra guide_attempt com page diagnostic ao concluir a autoavaliação com consentimento. Medir quantos desses navegadores iniciam uma sessão do idioma escolhido em até 30 minutos. Não confundir com tentativas da home. Testes técnicos não demonstram aumento de vendas, aprendizagem ou tráfego. Não há exportação atual de eventos neste resumo.
+
+Próximo após publicar GLOBAL-05: GLOBAL-06. Registro local das versões e testes em Linvuu-review/plano-30/Feito.md.
+
+## Histórico dos demais planos
 
 Leia este registro antes de planejar ou editar. Atualize com data, evidências, pendências e versão publicada a cada entrega. Confira apenas o que pode ter mudado. Não confunda o plano atual de 30 lotes com os anteriores.
 

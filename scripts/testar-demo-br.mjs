@@ -23,6 +23,7 @@ try {
   await p.addInitScript(() => {
     window.fins = [];
     window.eventos = [];
+    document.addEventListener('ended',e=>{if(e.target instanceof HTMLAudioElement)window.fins.push(new URL(e.target.currentSrc).pathname)},true);
     const Original = window.Audio;
     window.Audio = function(src) {
       const a = new Original(src);
@@ -39,17 +40,18 @@ try {
   });
   const mp3 = '/audio/v2/br/5bb50adc.mp3';
   async function testar(botao, local) {
+    const expected=local==='hero'?'/audio/v2/br/493afed9.mp3':local==='diagnostic'?'/audio/v2/br/36f72924.mp3':mp3;
     const n = await p.evaluate(() => window.fins.length);
     await botao.click();
     await p.waitForFunction(n => window.fins.length > n,n);
-    assert.equal(await p.evaluate(() => window.fins.at(-1)),mp3);
+    assert.equal(await p.evaluate(() => window.fins.at(-1)),expected);
     assert.equal(await p.evaluate(() => window.eventos.at(-1)?.origin),local+'-gravacao');
-    console.log(local,mp3,'OK');
+    console.log(local,expected,'OK');
   }
   const hero = p.locator('.br-ouvir');
   await testar(hero,'hero');
   await testar(p.locator('.br-eng-ouvir'),'method');
-  await p.getByText('Find my starting lesson (90s)').click();
+  await p.getByText('Find my starting lesson').click();
   for (let i=0;i<2;i++) await p.locator('dialog[open] button[aria-pressed]').first().click();
   await testar(p.getByText('Play audio clip'),'diagnostic');
   assert.equal(await p.evaluate(() => window.eventos.length),3);
@@ -62,11 +64,11 @@ try {
   falhar = true;
   const antes = await p.evaluate(() => window.eventos.length);
   await hero.click();
-  await p.locator('.br-error:not(:empty)').waitFor();
+  await p.locator('.first-turn [role=alert]').waitFor();
   assert.equal(await p.evaluate(() => window.eventos.length),antes);
   falhar = false;
   await testar(hero,'hero');
-  assert.equal(await p.locator('.br-error').innerText(),'');
+  assert.equal(await p.locator('.first-turn [role=alert]').count(),0);
   console.log('troca, falha e nova tentativa OK');
   await p.goto('http://linvuu.com.br/', {waitUntil:'domcontentloaded'});
   await hero.click();
