@@ -1,3 +1,4 @@
+import {SpanishPractice} from '../components/SpanishPractice';
 import {BrazilJump,BrazilPractice} from '../components/BrazilPractice';
 import {PracticeLink} from '../components/PracticeLink';
 import {guideAction,onModelToggle} from '../lib/globalJourney';
@@ -65,7 +66,8 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
           <h1 className="pagina-h1">{q.heading}</h1>
           <p className="lead">{q.summary}</p>
           <p className="mat-meta">{q.cefr} · <PracticeLink>Try the two questions</PracticeLink></p>
-        {id==='br' && <BrazilJump slug={q.path.split('/').pop()!}/> }
+        {id==='es' && <p className="mat-p"><a href="#spanish-practice">Switch roles in a conversation ↓</a></p>}
+          {id==='br' && <BrazilJump slug={q.path.split('/').pop()!}/> }
         </header>
 
         <h2 className="mat-h2">Compare the sentences</h2>
@@ -140,6 +142,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
           <p className="mat-p" lang={q.lang}>{q.model}</p>
         </details>
 
+        {id==='es' && <SpanishPractice slug={q.path.split('/').pop()!} lesson={q.lesson} session={q.session}/>}
         {id==='br' && <BrazilPractice slug={q.path.split('/').pop()!}/> }
         <section className="mat-depois" aria-labelledby="keep-practising-heading">
           <h2 id="keep-practising-heading" className="mat-h2">Keep practising</h2>

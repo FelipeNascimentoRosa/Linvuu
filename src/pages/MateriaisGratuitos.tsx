@@ -291,7 +291,7 @@ export function MateriaisIndice() {
             <ul className="mat-lista">{pockets.map(g=><li key={g.id}><strong>{g.name}</strong><br/><Link to={g.path}>200 words</Link> · <Link to={listening.find(l=>l.id===g.id)!.path}>Listening practice</Link></li>)}</ul>
           </section>
           <section id="english-guides" aria-labelledby="mat-en-guides-t" className="mat-exercicios">
-            <h2 id="mat-en-guides-t" className="mat-h2">20 grammar contrasts answered in English</h2>
+            <h2 id="mat-en-guides-t" className="mat-h2">{questions.length} grammar contrasts answered in English</h2>
             <p className="mat-p">Compare two sentences, then try the rule yourself.</p>
             <div className="chips" role="group" aria-label="Filter free materials by language">
               {([

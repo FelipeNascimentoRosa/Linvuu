@@ -19,7 +19,7 @@ Inventário GLOBAL-05 em 27/12. Português brasileiro, espanhol e francês têm 
 
 Medição. O diagnóstico registra guide_attempt com page diagnostic ao concluir a autoavaliação com consentimento. Medir quantos desses navegadores iniciam uma sessão do idioma escolhido em até 30 minutos. Não confundir com tentativas da home. Testes técnicos não demonstram aumento de vendas, aprendizagem ou tráfego. Não há exportação atual de eventos neste resumo.
 
-2026-12-27 · GLOBAL-05 publicado #851 main 10da56535 Worker 87f103ff-93b1-456d-9375-e99491a41d7b. CI 13/13. QA em produção nos cinco idiomas, quatro objetivos, 320/390/1440 px. CSS 49,9 kB. Ambos os catálogos, prontidão e sitemaps 200. Acesso de assinante simulado. Sem conversão real medida. Próximo GLOBAL-06. Registro local das versões e testes em Linvuu-review/plano-30/Feito.md.
+2026-12-27 · GLOBAL-05 publicado #851 main 10da56535 Worker 87f103ff-93b1-456d-9375-e99491a41d7b. CI 13/13. QA em produção nos cinco idiomas, quatro objetivos, 320/390/1440 px. CSS 49,9 kB. Ambos os catálogos, prontidão e sitemaps 200. Acesso de assinante simulado. Sem conversão real medida. GLOBAL-06 publicado, veja o registro final. Registro local das versões e testes em Linvuu-review/plano-30/Feito.md.
 
 ## Histórico dos demais planos
 
@@ -73,4 +73,9 @@ Primeira conversa da home web em inglês. FirstTurn usa 10 áudios públicos de 
 Amostras HTML em inglês /livros/br/capitulo/1 e /2 com prática inédita e retorno desde /curso/br/dia/2 e /5. Demais seis livros explicados em português no .com.br. QA scripts/qa-global12.mjs e scripts/testar-livros-pdf.ts (simulado). Próximo GLOBAL-05. Não repetir 12.
 
 ## 2026-12-27 · GLOBAL-06
-Português brasileiro para anglófonos. Sete guias ampliados, 14 tarefas abertas, comparação explicada e voz opcional do dispositivo. Entrada /curso/br#brazil-scenes. Fontes e sessões em docs/GLOBAL-06.md. Testar qa-global06 e qa-global12. Não há URL nova nem correção automática. Próximo GLOBAL-07.
+Português brasileiro para anglófonos. Sete guias ampliados, 14 tarefas abertas, comparação explicada e voz opcional do dispositivo. Entrada /curso/br#brazil-scenes. Fontes e sessões em docs/GLOBAL-06.md. Testar qa-global06 e qa-global12. Não há URL nova nem correção automática. Continuação no GLOBAL-07 abaixo.
+
+2026-12-28 · GLOBAL-06 publicado #852 main 91853f6e1 Worker f8ecbc5a-c22f-4fb3-af6a-fbb1208bb6b3. CI 13/13. Produção 7 guias, 14 comparações em 320/390/1440, capítulos e retorno em 320/390/1024/1440. Voz pt-BR e alternativa textual verificadas localmente. CSS 49,9 kB. Continuação no GLOBAL-07 abaixo.
+
+## 2026-12-28 · GLOBAL-07
+Espanhol para anglófonos em /curso/es#spanish-scenes. Seis oficinas, 12 tarefas, 24 exemplos. Guias novos de pronomes e passado. Catálogo global de 137 URLs, 22 guias de contraste. Variação regional e transferência autodeclarada em docs/GLOBAL-07.md. Próximo GLOBAL-08.

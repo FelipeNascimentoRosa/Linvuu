@@ -216,10 +216,12 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/es/gustar-e-verbos-como-gustar` | sim | — | — |
 | `/gramatica/es/gustar-me-gusta-vs-me-gustan` | — | sim | — |
 | `/gramatica/es/hay-tener-estar-e-localizacao` | sim | — | — |
+| `/gramatica/es/lo-la-se-lo-se-la` | — | sim | — |
 | `/gramatica/es/negacao-perguntas-e-interrogativos` | sim | — | — |
 | `/gramatica/es/por-vs-para-in-spanish` | — | sim | — |
 | `/gramatica/es/possessivos-demonstrativos-e-adverbios` | sim | — | — |
 | `/gramatica/es/presente-do-indicativo` | sim | — | — |
+| `/gramatica/es/preterite-vs-imperfect` | — | sim | — |
 | `/gramatica/es/preterito-imperfecto-ou-indefinido` | sim | — | — |
 | `/gramatica/es/preterito-perfecto-e-indefinido` | sim | — | — |
 | `/gramatica/es/pronomes-de-objeto-e-imperativo` | sim | — | — |
