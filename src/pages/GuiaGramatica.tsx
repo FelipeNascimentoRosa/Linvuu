@@ -1,3 +1,4 @@
+import {BrazilJump,BrazilPractice} from '../components/BrazilPractice';
 import { praticas } from '../lib/guiasPratica';
 import PraticaGuia from '../components/PraticaGuia';
 import { guiasRu } from '../lib/guiasRu';
@@ -158,6 +159,7 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
           {g.idioma === 'ru' && !g.emIngles && <p><a href="/gramatica/ru#biblioteca-russo">Biblioteca gratuita de dúvidas de russo →</a></p>}
           {!entrada && <DesafioGuia key={g.slug} idioma={g.idioma} slug={g.slug} />}
           <p className="lead gg-lead">{g.meta || g.descricao}</p>
+        {g.idioma==='br' && g.emIngles && <BrazilJump slug={g.slug}/> }
         </header>
 
         {g.cena && g.cena.falas.length > 0 && (
@@ -231,6 +233,7 @@ export default function GuiaGramatica({ idioma, slug }: { idioma: string; slug: 
           </section>
         )}
 
+        {g.idioma==='br' && g.emIngles && <BrazilPractice slug={g.slug}/> }
         {treino && <PraticaGuia key={g.slug} p={treino} idioma={g.idioma} />}
         <section aria-labelledby="guia-depois" className="gg-pratica">
           <h2 id="guia-depois" className="gg-h2 gg-h2-simples"><span className="gg-cadeado" aria-hidden="true"><IconeCadeado /></span>{T.praticaT}</h2>

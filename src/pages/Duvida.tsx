@@ -41,7 +41,7 @@ export default function Duvida() {
   if (pocket) return LOCALE.codigo === 'en' ? <Suspense fallback={<p role="status">Loading words…</p>}><PocketPage key={id} g={pocket} /></Suspense> : <NaoEncontrada />;
   const question = questionAt('/gramatica/'+id+'/'+slug);
   if (question) return LOCALE.codigo === 'en' ? <EnglishQuestion key={question.path} q={question} /> : <NaoEncontrada />;
-  if (!duvidaPor(id, slug)) return <Suspense fallback={null}><GuiaGramatica idioma={id} slug={slug} /></Suspense>;
+  if (!duvidaPor(id, slug)) return <Suspense fallback={null}><GuiaGramatica key={id+"/"+slug} idioma={id} slug={slug} /></Suspense>;
   return <DuvidaCurada id={id} slug={slug} />;
 }
 

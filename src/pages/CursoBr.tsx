@@ -1,3 +1,4 @@
+import {BrazilIndex} from '../components/BrazilPractice';
 import { LanguageGuides } from '../components/LanguageGuides';
 import { SituacaoCurso } from '../components/SituacaoCurso';
 import { chamadaCurso } from '../lib/situacoes';
@@ -46,6 +47,7 @@ export default function CursoBr() {
           {ret && <CursoRetomar ret={ret} feitos={feitos} />}
         </div>
       </header>
+      {import.meta.env.VITE_ALVO !== 'apk' && <BrazilIndex/>}
       {import.meta.env.VITE_ALVO !== 'apk' && !feitos.size && <SituacaoCurso id="br" nome="Brazilian Portuguese" />}
       {import.meta.env.VITE_ALVO !== 'apk' && <DiagnosticoNivel idiomaInicial="br" />}
       {import.meta.env.VITE_ALVO !== 'apk' && <LanguageGuides id={'br'} />}
