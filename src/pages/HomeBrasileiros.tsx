@@ -133,7 +133,7 @@ export default function HomeBrasileiros() {
         <div className="br-hero-acoes">
           {import.meta.env.VITE_ALVO !== 'apk' && <a className="br-hero-link" href="#sua-vez">{ehCom?'More situations':'Testar uma situação real'}</a>}
           <a className="br-hero-link" href="#idiomas">{h("Ver todos os cursos")}</a>
-          {import.meta.env.VITE_ALVO !== 'apk' && <a className="br-hero-link" href="#diagnostico">{ehCom ? 'Check my level (90s)' : 'Descobrir meu nível (90s)'}</a>}
+          {import.meta.env.VITE_ALVO !== 'apk' && <a className="br-hero-link" href="#diagnostico">{ehCom ? 'Find my starting point' : 'Descobrir meu nível (90s)'}</a>}
         </div>
       </div>
     </section>

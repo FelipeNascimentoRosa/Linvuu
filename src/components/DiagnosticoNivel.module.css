@@ -40,3 +40,8 @@
 .reiniciar{min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--link);font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
 .captura{padding-top:14px;border-top:1px solid var(--site-divisor);display:grid;gap:8px}
 .captura p{margin:0;font-size:14px;line-height:1.5;color:var(--site-texto-secundario)}
+
+.range{padding:0 24px 16px;line-height:1.5}
+.range summary{padding:12px 0;cursor:pointer;font-weight:600}
+.range p{margin:8px 0}
+.resultado{min-width:0;overflow-wrap:anywhere}
