@@ -1,6 +1,6 @@
 import {useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
-import {guideAction} from '../lib/globalJourney';
+import {PracticeReply} from './PracticeReply';
 import {useDestinoSessao} from '../lib/useDestinoSessao';
 
 const scenes=[
@@ -39,24 +39,6 @@ export function FrenchIndex(){
  </section>
 }
 
-function Reply({turn}:{turn:readonly [string,string,string,string]}){
- const input=useRef<HTMLTextAreaElement>(null);
- const [open,setOpen]=useState(false);
- const [prompt,a,b,why]=turn;
- return <div style={{marginBlock:20}}>
- <label><strong>{prompt}</strong>
- <textarea lang="fr" className="ph-no-capture" data-clarity-mask="true" ref={input} autoComplete="off" rows={2} style={{display:'block',width:'100%',boxSizing:'border-box',fontSize:16,padding:12,marginBlock:10,borderRadius:8}}/></label>
- <button type="button" className="chip" aria-expanded={open} onClick={()=>{
- if(!open){
- if(input.current?.value.trim())guideAction('guide_attempt');
- guideAction('guide_model_opened');
- }
- setOpen(!open);
- }}>{open?'Hide replies':'Compare two replies'}</button>
- {open&&<div role="status"><ol lang="fr"><li>{a}</li><li>{b}</li></ol><p>{why}</p></div>}
- </div>
-}
-
 export function FrenchPractice({slug,lesson,session}:{slug:string;lesson:number;session:number}){
  const destination=useDestinoSessao();
  const [error,setError]=useState(false);
@@ -76,7 +58,7 @@ export function FrenchPractice({slug,lesson,session}:{slug:string;lesson:number;
  <details open={error||undefined}><summary>Read the transcript and listen for the sounds</summary>
  <p lang="fr">{line}</p><p>{meaning}</p><p>{sound}</p></details>
  <p className="mat-p">Speak or type in French. Compare your meaning with the examples. No recording or automatic grading.</p>
- <Reply turn={first}/><Reply turn={second}/>
+ <PracticeReply lang="fr" turn={first}/><PracticeReply lang="fr" turn={second}/>
  <p><Link to={url(next[0])}>Next conversation · {next[1]} →</Link></p>
  <p><Link to={to}>{to==='/assinatura'?'See plans for ':''}French lesson {lesson}, session {session} (subscription)</Link> · <Link to="/curso/fr#french-scenes">All conversations</Link></p>
  </section>

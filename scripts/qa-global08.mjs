@@ -22,6 +22,7 @@ for(const [i,url] of urls.entries()){
  await p.waitForURL(url);
  await box.getByText('French conversation '+(i+1)+' of 6').waitFor();
  await p.waitForFunction(()=>{const e=document.querySelector('#french-practice');return e&&e.getBoundingClientRect().top>=60&&e.getBoundingClientRect().top<innerHeight});
+ await p.waitForFunction(expected=>document.querySelector('link[rel=canonical]')?.href===expected,url.split('#')[0]);
  assert.equal(await p.locator('link[rel=canonical]').first().getAttribute('href'),url.split('#')[0]);
  if(width===390){
  await box.getByText('Slow playback').click();

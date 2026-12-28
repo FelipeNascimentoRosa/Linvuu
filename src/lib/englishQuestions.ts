@@ -26,6 +26,62 @@ export interface EnglishQuestionItem {
 
 export const questions: readonly EnglishQuestionItem[] = [
   {
+    path:'/gramatica/de/zum-bahnhof-vs-am-bahnhof',language:'German',lang:'de',cefr:'A2',lesson:28,session:2,
+    title:'Zum Bahnhof or am Bahnhof? Directions in German',
+    heading:'If I’m walking to the station, why is Bahnhof in the dative?',
+    description:'Compare zum Bahnhof, am Bahnhof, in den Park and im Park. Give directions in German and decide when moving changes the case and when it doesn’t.',
+    summary:'Start with the preposition. Zu takes the dative even when you are heading somewhere. With a two-way preposition like in, ask whether you enter a space or do something inside it.',
+    scene:'A friend is waiting by the station. You text twice, first on the way and then when you get there. Later you both go for a run.',
+    pairs:[
+      ['Ich gehe zum Bahnhof.','I’m walking to the station.','Zum is zu dem. You name a destination without saying whether you go inside.'],
+      ['Ich warte am Bahnhof.','I’m waiting at the station.','Am is an dem. Agree on a more precise meeting point if the station is busy.'],
+      ['Wir laufen in den Park.','We run into the park.','In plus accusative gives the destination. Picture crossing the park gate.'],
+      ['Wir laufen im Park.','We run in the park.','Im is in dem. Your feet still move. The park is where the run takes place.']
+    ],
+    table:{caption:'Keep the article attached to the place',columns:['One place','More than one','Heading there'],rows:[
+      ['der Bahnhof','die Bahnhöfe','zum Bahnhof'],
+      ['die Haltestelle','die Haltestellen','zur Haltestelle'],
+      ['das Hotel','die Hotels','zum Hotel']
+    ]},
+    tip:'English “at” is a starting point, not a translation rule. Am Bahnhof places you at the station. Im Bahnhof puts you inside the building. In den Bahnhof makes the interior your destination.',
+    note:'The nine two-way prepositions are an, auf, hinter, in, neben, über, unter, vor and zwischen. Use the location versus destination question for spatial uses. Zu is outside this group.',
+    corpus:['What if I walk all the way through the park?','Ich gehe durch den Park describes the route. Durch takes the accusative. You can add a destination separately in Ich gehe durch den Park zum Bahnhof.'],
+    tasks:[
+      ['You are already inside the park and jogging laps.',['Ich jogge im Park.','Ich jogge in den Park.'],0,'The park contains the whole activity. Im marks the setting.'],
+      ['Head to the bus stop. The noun is die Haltestelle.',['Ich gehe zu die Haltestelle.','Ich gehe zur Haltestelle.'],1,'Zu requires dative. Die becomes der here, and zu der contracts to zur.']
+    ],
+    transfer:'Text a friend that you are going to the hotel. Then say you are waiting inside it.',
+    model:'Ich gehe zum Hotel. Jetzt warte ich im Hotel.'
+  },
+  {
+    path:'/gramatica/de/gestern-perfekt-word-order',language:'German',lang:'de',cefr:'A2',lesson:23,session:1,
+    title:'Gestern bin ich or ich bin? German word order',
+    heading:'Why does “yesterday I arrived” become “gestern bin ich angekommen”?',
+    description:'Retell a train journey in German. Put gestern first, choose haben or sein and see where a separable prefix goes in the present and the Perfekt.',
+    summary:'In an ordinary German main statement the finite verb takes the second slot. If gestern takes the first, bin comes next and ich follows. The participle angekommen closes this short sentence.',
+    scene:'Your host asks why you missed dinner. Start with the train time, then tell the story from your point of view.',
+    pairs:[
+      ['Der Zug fährt um acht ab.','The train leaves at eight.','Abfahren splits. Fährt carries the tense and ab waits at the end.'],
+      ['Gestern ist der Zug um acht abgefahren.','Yesterday the train left at eight.','Ist now carries the tense. Ab and gefahren form one written word.'],
+      ['Ich bin spät angekommen.','I arrived late.','With ich first, bin follows it. Ankommen takes sein in the Perfekt.'],
+      ['Gestern Abend bin ich spät angekommen.','Yesterday evening I arrived late.','Gestern Abend is one time phrase. Second slot does not mean second word.']
+    ],
+    table:{caption:'Keep each verb with its past form',columns:['Infinitive','Present','Perfekt'],rows:[
+      ['abfahren','Der Zug fährt ab.','Der Zug ist abgefahren.'],
+      ['ankommen','Ich komme an.','Ich bin angekommen.'],
+      ['anrufen','Ich rufe dich an.','Ich habe dich angerufen.']
+    ]},
+    tip:'English “Yesterday I called you” leaves the subject before the verb. German uses Gestern habe ich dich angerufen. For a yes-or-no question, move the auxiliary first instead. Hast du mich angerufen?',
+    note:'A separable prefix does not choose the auxiliary. Both ankommen and anrufen start with an. Learn ist angekommen and hat angerufen as pairs. Lesson 21, session 3 covers separable participles.',
+    corpus:['What happens after weil?','In standard written German the finite verb goes to the end of the weil clause. Ich habe dich angerufen, weil ich spät angekommen bin. Compare the independent statement Ich bin spät angekommen.'],
+    tasks:[
+      ['Begin with the entire time phrase gestern Morgen.',['Gestern Morgen ich bin angekommen.','Gestern Morgen bin ich angekommen.'],1,'Morgen belongs with gestern. Bin follows that whole phrase.'],
+      ['Say you called your host yesterday.',['Gestern habe ich meinen Gastgeber angerufen.','Gestern bin ich meinen Gastgeber angerufen.'],0,'Use haben with anrufen. Keep angerufen together.']
+    ],
+    transfer:'Start with yesterday evening. Say you arrived at nine and then called your sister.',
+    model:'Gestern Abend bin ich um neun angekommen. Dann habe ich meine Schwester angerufen.'
+  },
+  {
     path:'/gramatica/fr/du-cafe-vs-un-cafe',language:'French',lang:'fr',cefr:'A1',lesson:9,session:1,
     title:'Du café or un café? Ordering coffee in French',
     heading:'Why does the waiter say “un café” when I learned “du café”?',
