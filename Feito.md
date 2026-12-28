@@ -83,3 +83,7 @@ Espanhol para anglófonos em /curso/es#spanish-scenes. Seis oficinas, 12 tarefas
 
 ## 2026-12-28 · GLOBAL-08
 Francês em inglês em /curso/fr#french-scenes. Seis gravações conferidas e transcritas, 12 tarefas abertas e 24 modelos. Novos guias de partitivo e negação. Busca global com 139 URLs e 24 guias de contraste. QA local em 320/390/1440 com som, leitura, falha de mídia e teclado. Referências e transição A2–B1 em docs/GLOBAL-08.md. Próximo GLOBAL-09.
+2026-12-28 · GLOBAL-08 publicado #854 main 6f9f3b699 Worker 147cba78-8dc4-4445-b7f8-c22f137829ee. CI 13/13. QA produção 6 oficinas em 320/390/1440 e busca 139 em quatro larguras. Ambos os domínios 200 em home, readyz e sitemap. Incluir na próxima branch a espera pela canonical em scripts/qa-global08.mjs ajustada após a primeira execução ao vivo e este registro. Próximo GLOBAL-09.
+
+## 2026-12-28 · GLOBAL-09
+Alemão para anglófonos em /curso/de#german-scenes. Restaurante, estação e moradia. Seis montagens com teclado, 12 tarefas abertas e 24 modelos. Novos guias zum Bahnhof × am Bahnhof e Gestern + Perfekt. Catálogo .com com 141 URLs, 26 guias de contraste. Referências em docs/GLOBAL-09.md. Componente de respostas compartilhado com francês. Próximo GLOBAL-10.

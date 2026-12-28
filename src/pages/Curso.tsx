@@ -1,3 +1,4 @@
+import {GermanIndex} from '../components/GermanPractice';
 import {FrenchIndex} from '../components/FrenchPractice';
 import { LanguageGuides } from '../components/LanguageGuides';
 import {SpanishIndex} from '../components/SpanishPractice';
@@ -96,6 +97,7 @@ export default function Curso() {
         <p><a href="#nivel-b1">Explore the 24 B1 lessons starting at lesson 39</a> (subscription required). Still working on the past tense? <a href="#nivel-a2">Review the A2 syllabus</a>.</p>
       </section>}
       {website && LOCALE.codigo==='en' && curso.id==='fr' && <FrenchIndex/>}
+      {website && LOCALE.codigo==='en' && curso.id==='de' && <GermanIndex/>}
       {website && LOCALE.codigo==='en' && curso.id==='es' && <SpanishIndex/>}
       {website && LOCALE.codigo === 'en' && <LanguageGuides id={curso.id} />}
       {website && !feitos.size && !inicio && <SituacaoCurso key={curso.id} id={curso.id} nome={curso.nome} />}

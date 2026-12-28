@@ -154,6 +154,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/de/frase-afirmativa-e-verbo-em-segundo-lugar` | sim | — | — |
 | `/gramatica/de/futuro-e-planos` | sim | — | — |
 | `/gramatica/de/genitivo-von-e-n-deklination` | sim | — | — |
+| `/gramatica/de/gestern-perfekt-word-order` | — | sim | — |
 | `/gramatica/de/konjunktiv-ii-pedir-desejar-e-aconselhar` | sim | — | — |
 | `/gramatica/de/negacao-nicht-ou-kein` | sim | — | — |
 | `/gramatica/de/nicht-vs-kein` | — | sim | — |
@@ -176,6 +177,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/de/vogal-que-muda-e-imperativo` | sim | — | — |
 | `/gramatica/de/weil-dass-wenn-als-ob` | sim | — | — |
 | `/gramatica/de/weil-vs-denn-word-order` | — | sim | — |
+| `/gramatica/de/zum-bahnhof-vs-am-bahnhof` | — | sim | — |
 | `/gramatica/en` | sim | — | — |
 | `/gramatica/en/can-could-must-have-to-should` | sim | — | — |
 | `/gramatica/en/comparativos-e-superlativos-too-enough` | sim | — | — |
