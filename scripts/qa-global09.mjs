@@ -24,6 +24,7 @@ for(const [i,url] of urls.entries()){
  await p.waitForFunction(()=>{const e=document.querySelector('#german-practice');return e&&e.getBoundingClientRect().top>=60&&e.getBoundingClientRect().top<innerHeight});
  await p.waitForFunction(expected=>document.querySelector('link[rel=canonical]')?.href===expected,url.split('#')[0]);
  assert.equal(await p.locator('link[rel=canonical]').first().getAttribute('href'),url.split('#')[0]);
+ await p.waitForLoadState('load');await p.waitForTimeout(1200);
  const tiles=box.locator('button[lang=de]');
  const n=await tiles.count();
  for(let j=0;j<n;j++)await tiles.nth(j).press('Enter');

@@ -1,6 +1,6 @@
 import {useRef,useState} from 'react';
 import {guideAction} from '../lib/globalJourney';
-export function PracticeReply({turn,lang}:{lang:'de'|'fr';turn:readonly [string,string,string,string]}){
+export function PracticeReply({turn,lang}:{lang:'de'|'fr'|'ru';turn:readonly [string,string,string,string]}){
  const input=useRef<HTMLTextAreaElement>(null);
  const [open,setOpen]=useState(false);
  const [prompt,a,b,why]=turn;

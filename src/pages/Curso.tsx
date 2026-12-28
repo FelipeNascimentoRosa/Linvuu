@@ -1,3 +1,4 @@
+import {RussianIndex} from '../components/RussianPractice';
 import {GermanIndex} from '../components/GermanPractice';
 import {FrenchIndex} from '../components/FrenchPractice';
 import { LanguageGuides } from '../components/LanguageGuides';
@@ -81,7 +82,7 @@ export default function Curso() {
           {website && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="#trilha-russo" className="link-gramatica">Trilha gratuita · do alfabeto ao genitivo</a></p>}
           {website && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="/gramatica/ru#biblioteca-russo" className="link-gramatica">Biblioteca gratuita de dúvidas de russo →</a></p>}
           {/* Link secundário depois do botão principal: o primeiro passo (começar a aula grátis) sobe na dobra do celular. */}
-          {curso.id === 'ru' && <p className="curso-aovivo"><Link to="/russo-online" className="link-gramatica">{LOCALE.codigo === 'pt-BR' ? 'Prefere aulas de russo ao vivo, com professor?' : 'Prefer live Russian lessons with a teacher?'}</Link></p>}
+          {curso.id === 'ru' && <p className="curso-aovivo"><Link to="/russo-online" className="link-gramatica">{LOCALE.codigo === 'pt-BR' ? 'Prefere aulas de russo ao vivo, com professor?' : 'Private Russian lessons taught in Portuguese'}</Link></p>}
           {website && <CartaoRevisaoSite idioma={curso.id} />}
 
         </div>
@@ -98,6 +99,7 @@ export default function Curso() {
       </section>}
       {website && LOCALE.codigo==='en' && curso.id==='fr' && <FrenchIndex/>}
       {website && LOCALE.codigo==='en' && curso.id==='de' && <GermanIndex/>}
+      {website && LOCALE.codigo==='en' && curso.id==='ru' && <RussianIndex/>}
       {website && LOCALE.codigo==='en' && curso.id==='es' && <SpanishIndex/>}
       {website && LOCALE.codigo === 'en' && <LanguageGuides id={curso.id} />}
       {website && !feitos.size && !inicio && <SituacaoCurso key={curso.id} id={curso.id} nome={curso.nome} />}

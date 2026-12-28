@@ -26,6 +26,63 @@ export interface EnglishQuestionItem {
 
 export const questions: readonly EnglishQuestionItem[] = [
   {
+    path:'/gramatica/ru/cyrillic-letters-that-look-english',language:'Russian',lang:'ru',cefr:'A1',lesson:4,session:2,
+    title:'Russian letters that look like English letters',
+    heading:'Why does РОТ sound like “rot” instead of “pot”?',
+    description:'Read your first Russian signs with Cyrillic Р, Н, В, С, У and Х. Find the stressed vowel, keep ё in view and decode a new word without a chart.',
+    summary:'Your eyes know the shape of Р. Your mouth wants to say English P. Try a quick tap or trill of the tongue instead. Рот means mouth. The English spelling “rot” is only a rough cue for the consonants.',
+    scene:'You see РЕСТОРАН on a sign. Cover the ending. The first three letters give you r, a vowel and s. Now uncover the ending and look at the last letter. Н is n.',
+    pairs:[
+      ['рот','mouth','Р is r. The single vowel carries the stress.'],
+      ['нос','nose','Н is n and С is s. Neither letter works like its English lookalike here.'],
+      ['во́т он!','There he is!','В gives v. Read the first word as one beat.'],
+      ['у́хо','ear','У sounds roughly like oo in food. Х is the friction sound in Scottish loch.']
+    ],
+    table:{caption:'Three passes through a sign',columns:['Sign','Reading copy','What to notice'],rows:[
+      ['БАНК','банк','Б is b. Н is n. This is a bank.'],
+      ['РЕСТОРАН','рестора́н','Stress the last vowel. This is a restaurant.'],
+      ['ВЫХОД','вы́ход','В is v and Х is the sound in loch. Final д sounds like т here. This is the exit.']
+    ]},
+    tip:'Try your first pair without transliteration. Все means everyone. Всё means everything in the contrast Все здесь (everyone is here) and Всё здесь (everything is here). Keep both dots when you write ё.',
+    note:'The acute accent in рестора́н is a reading aid. Ordinary signs omit it. In у́хо, the final unstressed о is reduced. Reading every о as a full stressed vowel makes the word harder to recognise by ear.',
+    corpus:['Does В always sound like v?','Compare вот with вход (entrance). Before the voiceless х, в sounds like f. Learn the basic sound first, then listen for its neighbours.'],
+    tasks:[
+      ['Which word starts with an n sound?',['нос','рот'],0,'Н starts нос. Р starts рот with an r sound.'],
+      ['Which sign marks the exit?',['ВХОД','ВЫХОД'],1,'Notice the extra Ы after В in ВЫХОД. ВХОД is the entrance.']
+    ],
+    transfer:'Read СОН before checking the answer. Which consonant comes last?',
+    model:'Сон means sleep or a dream. С is s, О is stressed and Н is n.'
+  },
+  {
+    path:'/gramatica/ru/russian-accusative-animate-inanimate',language:'Russian',lang:'ru',cefr:'A1',lesson:14,session:1,
+    title:'Russian accusative for people and things',
+    heading:'Why do I see бра́та but still see стол?',
+    description:'Find the object before changing Russian endings. Compare брат, стол and книга, then practise asking for a new book and spotting people in a crowd.',
+    summary:'English changes “he” to “him” in “I see him”. Russian can also change a noun. Start with the person doing the seeing. Then find who or what comes into view. That object takes the accusative with ви́деть.',
+    scene:'Your brother is standing beside a table with a book on it. Keep “I see” fixed. Each time you point, choose the noun again.',
+    pairs:[
+      ['Брат ви́дит стол.','My brother sees a table.','Брат does the seeing. Стол is the object even though its form looks unchanged.'],
+      ['Я ви́жу бра́та.','I see my brother.','Брат is now the object. This animate masculine singular noun takes the genitive form in the accusative.'],
+      ['Я ви́жу кни́гу.','I see a book.','Кни́га ends in -а. Replace it with -у.'],
+      ['Я ви́жу ма́му.','I see my mother.','The stress stays on the first syllable in ма́ма and ма́му. The ending changes just as in кни́гу, even though the person is animate.']
+    ],
+    table:{caption:'Read across from the subject form to the object',columns:['Subject form','I see one','I see more than one'],rows:[
+      ['но́вый стол','но́вый стол','но́вые столы́'],
+      ['но́вый студе́нт','но́вого студе́нта','но́вых студе́нтов'],
+      ['но́вая кни́га','но́вую кни́гу','но́вые кни́ги'],
+      ['но́вая студе́нтка','но́вую студе́нтку','но́вых студе́нток']
+    ]},
+    tip:'For the regular masculine consonant pattern, compare стол and брат. In the plural, check animacy across genders. Animate objects take genitive plural forms. Inanimate objects take nominative plural forms.',
+    note:'Two nouns ending in ь can behave differently. Я ви́жу коня́ (I see a horse) starts from masculine конь. Я ви́жу дверь (I see a door) starts from feminine дверь. Learn gender with the noun.',
+    corpus:['Does the adjective change too?','Compare Вот но́вая кни́га with Да́йте, пожа́луйста, но́вую кни́гу. Both words in the request show the role of the object.'],
+    tasks:[
+      ['You see one male student.',['Я ви́жу студе́нт.','Я ви́жу студе́нта.'],1,'Студе́нт is animate and follows the masculine consonant pattern.'],
+      ['You see several books.',['Я ви́жу кни́ги.','Я ви́жу книг.'],0,'These inanimate plural objects have the same form as the nominative plural.']
+    ],
+    transfer:'Ask for a blue pen instead of a new book. Start from си́няя ру́чка.',
+    model:'Да́йте, пожа́луйста, си́нюю ру́чку.'
+  },
+  {
     path:'/gramatica/de/zum-bahnhof-vs-am-bahnhof',language:'German',lang:'de',cefr:'A2',lesson:28,session:2,
     title:'Zum Bahnhof or am Bahnhof? Directions in German',
     heading:'If I’m walking to the station, why is Bahnhof in the dative?',

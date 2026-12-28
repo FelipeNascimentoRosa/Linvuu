@@ -279,6 +279,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/ru/caso-dativo` | sim | — | — |
 | `/gramatica/ru/caso-instrumental` | sim | — | — |
 | `/gramatica/ru/caso-prepositivo` | sim | — | — |
+| `/gramatica/ru/cyrillic-letters-that-look-english` | — | sim | — |
 | `/gramatica/ru/genero-dos-adjetivos` | sim | — | — |
 | `/gramatica/ru/genero-dos-substantivos` | sim | — | — |
 | `/gramatica/ru/genitivo-o-de-e-a-negacao` | sim | — | — |
@@ -287,6 +288,7 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/ru/idti-vs-khodit-russian-motion` | — | sim | — |
 | `/gramatica/ru/passado-e-futuro` | sim | — | — |
 | `/gramatica/ru/plural-possessivos-e-adjetivos-nos-6-casos` | sim | — | — |
+| `/gramatica/ru/russian-accusative-animate-inanimate` | — | sim | — |
 | `/gramatica/ru/ty-vs-vy-and-menya-zovut` | — | sim | — |
 | `/gramatica/ru/u-menya-yest-vs-net` | — | sim | — |
 | `/gramatica/ru/v-shkolu-vs-v-shkole` | — | sim | — |
