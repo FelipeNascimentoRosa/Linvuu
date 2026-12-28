@@ -280,7 +280,7 @@ ${cursosDe('en', SITE_GLOBAL, true).join('\n')}
 - ${md('Grammar guides', `${SITE_GLOBAL}/gramatica`)}
 - ${md('Live online Russian lessons with a teacher', `${SITE_GLOBAL}/russo-online`)}
 
-## Grammar questions answered in English (20 contrast guides)
+## Grammar questions answered in English (${ENGLISH_QUESTIONS.length} contrast guides)
 ${ENGLISH_QUESTIONS.map((q) => `- ${md(`${q.heading} (${q.language}, ${q.cefr})`, `${SITE_GLOBAL}${q.path}`)}: ${q.description}`).join('\n')}
 
 ## Books

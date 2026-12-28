@@ -22,7 +22,7 @@ assert(!await p.evaluate(()=>performance.getEntriesByType('resource').some(e=>e.
 await button.press('Enter');await dialog.waitFor();
 await links.first().waitFor();
 console.log(width,await links.count(),await dialog.boundingBox());
-assert.equal(await links.count(),135);
+assert.equal(await links.count(),137);
 assert(await input.evaluate(el=>el===document.activeElement));
 for(const lang of ['br','es','fr','de','ru']){
  await dialog.locator('select').first().selectOption(lang);

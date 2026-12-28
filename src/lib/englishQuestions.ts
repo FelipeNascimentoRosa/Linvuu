@@ -26,6 +26,59 @@ export interface EnglishQuestionItem {
 
 export const questions: readonly EnglishQuestionItem[] = [
   {
+    path:'/gramatica/es/lo-la-se-lo-se-la', language:'Spanish',lang:'es',cefr:'A2',lesson:25,session:2,
+    title:'Lo, la, se lo or se la? Spanish object pronouns',
+    heading:'How do I say “I gave it to her” in Spanish?',
+    description:'Choose lo or la for “it” and see why le becomes se before a second pronoun. Practise giving a receipt or a bag to someone in Spanish.',
+    summary:'Name the item first. A receipt (el recibo) gives you lo. A bag (la bolsa) gives you la. When le or les would come directly before lo, la, los or las, use se instead.',
+    scene:'You bought a present for Paula. Your friend asks about the receipt, then about the bag. Paula stays the same. Only the item changes.',
+    pairs:[
+      ['Le di el recibo a Paula.','I gave Paula the receipt.','Le points to the recipient. The thing you gave is still named.'],
+      ['Se lo di a Paula.','I gave it to Paula.','Lo replaces el recibo. The combination le lo becomes se lo.'],
+      ['Se la di a Paula.','I gave it to Paula.','La replaces la bolsa. It tells you nothing about the gender of the person receiving it.'],
+      ['Se las di a Pablo.','I gave them to Pablo.','Las can replace las entradas, the tickets. Se still marks the recipient.']
+    ],
+    table:{caption:'Keep the recipient and change what moves',columns:['Item','Just the item','To Paula'],rows:[
+      ['el recibo','Lo guardé.','Se lo di.'],['la bolsa','La guardé.','Se la di.'],['los libros','Los guardé.','Se los di.'],['las llaves','Las guardé.','Se las di.']
+    ]},
+    tip:'How can I tell whether se means “to her” or “to them”?',
+    note:'You often need context. Se lo di a ella and Se lo di a ellos both use se lo for a single masculine item. Add the recipient when it matters. In No lo sé, lo can stand for a whole idea. There is no missing masculine object to find.',
+    corpus:['Try the same message with an infinitive','Compare Se la voy a dar and Voy a dársela. The two pronouns move together. In dársela, the written accent keeps the stress on dar.'],
+    tasks:[
+      ['You gave Ana la llave. Which pronoun pair refers to the key and its recipient?',['Se lo di.','Se la di.'],1,'The key is la llave. Ana is the recipient in either version.'],
+      ['You gave two books to one person. Which sentence fits?',['Se los di.','Se lo di.'],0,'Los tracks the two books. The number of recipients does not determine the object pronoun.']
+    ],
+    transfer:'Give the tickets (las entradas) to your brother. Tell a friend you already gave them to him without repeating entradas.',
+    model:'Ya se las di a mi hermano.'
+  },
+  {
+    path:'/gramatica/es/preterite-vs-imperfect',language:'Spanish',lang:'es',cefr:'A2',lesson:22,session:1,
+    title:'Spanish preterite vs imperfect in a travel story',
+    heading:'Should I say esperaba or esperé for “I waited”?',
+    description:'Tell a story in Spanish with esperaba, esperé and llegó. Compare a scene in progress with a completed wait, then retell it from another viewpoint.',
+    summary:'Esperaba puts the listener inside the wait. Esperé presents the wait as a whole. English “I waited” can describe either a repeated habit or one finished wait, so decide what your listener needs to picture.',
+    scene:'A friend thinks you missed the train. Explain what you were doing when it arrived, then say how long you waited.',
+    pairs:[
+      ['Esperaba el tren cuando me llamaste.','I was waiting for the train when you called.','The call happened inside the wait. Esperaba leaves its endpoint open.'],
+      ['Esperé veinte minutos y me fui.','I waited twenty minutes and left.','You report two completed steps in sequence.'],
+      ['De niño esperaba aquí todos los viernes.','As a boy I used to wait here every Friday.','The point is a past routine. A female speaker could say de niña.'],
+      ['Durante un mes esperé aquí todos los viernes.','For a month I waited here every Friday.','Even repeated actions can be viewed as one bounded series.']
+    ],
+    table:{caption:'Two views of the same trip',columns:['Meaning','Inside the scene','Whole event'],rows:[
+      ['wait','esperaba','esperé'],['travel','viajaba','viajé'],['leave','salía','salí'],['be at the station','estaba en la estación','estuve en la estación']
+    ]},
+    tip:'Does hoy always require he perdido?',
+    note:'No. For a train missed earlier today, you may hear Hoy he perdido el tren in Madrid and Hoy perdí el tren in Buenos Aires. These are tendencies, not borders. The choice also depends on the speaker and how the event connects to the present. Neither form is the imperfect.',
+    corpus:['A second way to set the scene','Estaba esperando el tren makes the ongoing activity explicit. Esperaba el tren works too. Neither tells you whether the train eventually came.'],
+    tasks:[
+      ['Set the scene behind a phone call. Which form puts us inside the wait?',['Esperaba el autobús.','Esperé el autobús y me fui.'],0,'The first leaves the wait in progress. The second reports a completed sequence.'],
+      ['Report two completed steps. Which version does that?',['Compraba el billete cuando…','Compré el billete y subí al tren.'],1,'Compré and subí move the story forward. Compraba sets up an event during the purchase.']
+    ],
+    transfer:'A friend called while you were looking for your passport. Tell the story, then add that you found it.',
+    model:'Buscaba mi pasaporte cuando me llamaste. Al final lo encontré.'
+  },
+
+  {
     path: '/gramatica/br/a-gente-vs-nos', language: 'Brazilian Portuguese', lang: 'pt-BR', cefr: 'A1', lesson: 2, session: 1,
     title: 'A gente vs nós: how to say “we” in Brazil',
     heading: 'Why do Brazilians say a gente vai instead of a gente vamos?',
