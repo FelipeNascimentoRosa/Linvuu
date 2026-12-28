@@ -1,3 +1,4 @@
+import {ChapterPractice} from '../components/ChapterPractice';
 import { LivroPdf } from '../components/LivroPdf';
 import { CABECALHO_EM_BRANCO, nomeDaTabela, nomesUnicos } from '../lib/tabelaAcessivel';
 import { ALFABETO_DO_CURSO, DUVIDA_DO_CURSO, caminhoAlfabeto } from '../lib/materiaisRelacionados';
@@ -57,7 +58,7 @@ const TX = {
     cartao: 'Levels A1–A2 · read chapters 1 and 2 free', quemEscreve: 'Who writes Linvuu’s books',
     trilha: 'You are here', livros: 'Books', titulo: (n: string) => `${n}: practical grammar, from zero to A2`, volume: 'Linvuu Collection, volume 1 (A1–A2)',
     por: (a: string) => `By ${a}.`, sobreAutores: 'About the authors', lerCap1: 'Read chapter 1 free', estudar: (n: string) => `Study the ${n} course`,
-    sumario: 'Contents', sumarioSub: 'Chapters 1 and 2 are open to read. The whole book is on the Linvuu platform, together with the lessons and the corrected exercises.',
+    sumario: 'Contents', sumarioSub: 'Chapters 1 and 2 are open to read. The full Brazilian Portuguese book requires an active subscription. The other six books are written for Portuguese speakers.',
     carregandoSum: 'Loading the contents…', erroSum: 'The contents could not be loaded. Reload the page to try again.', recarregar: 'Reload page',
     gratis: 'free', plataforma: 'on the platform', planos: 'See the platform plans', ouvir: 'Listen', tocando: 'Playing…', cenaInteira: 'Listen to the whole scene',
     fala: (q: string, i: number) => `${q}, line ${i}`, tabela: 'Table (scroll sideways if needed)', meta: /^Chapter goal\./, metaRot: 'Chapter goal.',
@@ -66,7 +67,7 @@ const TX = {
     carregandoCap: 'Loading the chapter…', capitulo: (n: number) => `Chapter ${n}`,
     capInfo: (l: string, n: number, nivel: string, min: number, a: string) => `${l}, chapter ${n}${nivel && ` (${nivel})`}. About ${min} minutes of reading, by ${a}.`,
     continue: 'Continue on the platform',
-    continueTx: (n: number, total: number) => `This is chapter ${n}${total ? ` of ${total}` : ''}. On the Linvuu platform you get the whole book, lessons in 30-minute sessions, audio in every sentence and exercises corrected on the spot. The first 2 lessons of every course are free.`,
+    continueTx: (n: number, total: number) => `This is chapter ${n}${total ? ` of ${total}` : ''}. An active subscription includes the full book, guided audio practice and exercises. The first 2 lessons of every course are free.`,
     comecar: (n: string) => `Start the ${n} course`, proximo: (n: number) => `Next: chapter ${n}`, anterior: (n: number) => `Previous: chapter ${n}`, verPlanos: 'See the plans',
     direitos: (a: string) => `© Linvuu. Text by ${a}. Reading is free; copying, republishing or distributing the content is not allowed without permission. The voices are synthetic.`,
     neste: 'In this chapter',
@@ -294,7 +295,9 @@ export function LivroCapitulo() {
           </header>
           {m.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="/curso/ru#trilha-russo">Continuar na trilha de russo →</a></p>}
           {m.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="/gramatica/ru#biblioteca-russo">Biblioteca gratuita de dúvidas de russo →</a></p>}
+          {m.id==='br' && LOCALE.codigo==='en' && <p>Free HTML sample · Explanations in English, examples in Brazilian Portuguese. <a href="#chapter-practice">Jump to practice</a></p>}
           <Blocos c={cap} />
+          {m.id==='br' && LOCALE.codigo==='en' && (cap.n===1||cap.n===2) && <ChapterPractice key={cap.n} chapter={cap.n}/>}
           <footer className="lvr-fim">
             <h2 className="lvr-h2">{t.continue}</h2>
             <p>{t.continueTx(cap.n, total)}</p>
