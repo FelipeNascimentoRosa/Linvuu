@@ -26,6 +26,62 @@ export interface EnglishQuestionItem {
 
 export const questions: readonly EnglishQuestionItem[] = [
   {
+    path:'/gramatica/fr/du-cafe-vs-un-cafe',language:'French',lang:'fr',cefr:'A1',lesson:9,session:1,
+    title:'Du café or un café? Ordering coffee in French',
+    heading:'Why does the waiter say “un café” when I learned “du café”?',
+    description:'Order coffee in French, ask for milk and change one cup to two. Hear a café offer and practise choosing du, un or le as the meaning changes.',
+    summary:'Du café tells us what you drink. Un café counts one serving. English makes exactly this switch in “I drink coffee” and “Two coffees, please.”',
+    scene:'At breakfast your host has a pot on the table. Later you and a friend order at a counter. The coffee is the same. What do you need the other person to know?',
+    pairs:[
+      ['Tu veux du café ?','Want some coffee?','A pour from the pot. No serving size is specified.'],
+      ['Un café, s’il vous plaît.','A coffee, please.','One order. Specify the size or style if it matters.'],
+      ['Deux cafés, dont un décaféiné.','Two coffees, one of them decaf.','Count the drinks. The plural s is silent.'],
+      ['J’aime le café.','I like coffee.','For a general preference French uses the definite article where English often has none.']
+    ],
+    table:{caption:'What goes in the cup?',columns:['Some','A measure','At the counter'],rows:[
+      ['du café','une tasse de café','Un café, merci.'],
+      ['du lait','un peu de lait','Avec du lait, s’il vous plaît.'],
+      ['de l’eau','un verre d’eau','Deux verres d’eau, merci.']
+    ]},
+    tip:'After a measure, use de or d’ directly before the substance. Une tasse de café tells you what fills the cup. Une tasse du café que tu as préparé picks out a particular batch.',
+    note:'In le prix du café (the price of coffee), du combines de and le. Try replacing café with eau. Le prix de l’eau still means the price of something. The sentence is about a price, not a portion.',
+    corpus:['Does un café always mean a drink?','Look at the verb. On commande un café orders a drink. On entre dans un café means we walk into a café.'],
+    tasks:[
+      ['You are describing what you drink every morning, with no count.',['Je bois du café.','Je bois un café.'],0,'Un café adds a count of one. Du leaves the amount open.'],
+      ['Your friend wants one too. Ask for two servings.',['Du café pour deux.','Deux cafés, s’il vous plaît.'],1,'Pour deux says who will share it. Deux cafés explicitly orders two drinks.']
+    ],
+    transfer:'Ask for one coffee and a little milk on the side.',
+    model:'Un café avec un peu de lait à côté, s’il vous plaît.'
+  },
+  {
+    path:'/gramatica/fr/pas-de-vs-pas-du',language:'French',lang:'fr',cefr:'A1',lesson:4,session:2,
+    title:'Pas de or pas du? French negation with food',
+    heading:'Why does “du café” become “pas de café” but “le café” stays?',
+    description:'Decline coffee, correct a mix-up and order tea. Learn when French negatives take de or d’, when le stays and why être changes the answer.',
+    summary:'When a negative rules out any amount, du, de la, de l’, un, une and des normally give way to de or d’. A definite article like le stays. With être, keep the article when identifying something.',
+    scene:'You turn down a refill. The waiter thinks you dislike coffee. You like it fine. You just don’t want any tonight.',
+    pairs:[
+      ['Je ne veux pas de café.','I don’t want any coffee.','Je veux du café becomes a refusal.'],
+      ['Je n’ai pas de tasse.','I don’t have a cup.','Even une changes when the count drops to zero.'],
+      ['Je n’aime pas le café.','I don’t like coffee.','Le names the whole category. That is a much stronger message here.'],
+      ['Ce n’est pas du café.','That isn’t coffee.','You are identifying the liquid with être. You might be holding tea.']
+    ],
+    table:{caption:'Change the message, then check the article',columns:['Starting point','Negative','Why'],rows:[
+      ['Il reste de l’eau.','Il ne reste pas d’eau.','None left. De shortens before a vowel.'],
+      ['J’ai des invités.','Je n’ai pas d’invités.','Zero guests. The noun stays plural.'],
+      ['C’est une tisane.','Ce n’est pas une tisane.','Identity with être. Keep une.']
+    ]},
+    tip:'You can hear Je veux pas de café with friends. The missing ne changes the register. The de still matters. For careful writing, put ne before veux.',
+    note:'A direct correction can preserve the article. Je ne veux pas du sucre, mais du miel contrasts sugar with honey. For a simple “no sugar”, use Pas de sucre, merci.',
+    corpus:['What if I want only tea?','Je ne bois que du thé means “I only drink tea.” Ne… que restricts the choice. It doesn’t deny that you drink tea.'],
+    tasks:[
+      ['Say there is no milk left.',['Il ne reste pas du lait.','Il ne reste pas de lait.'],1,'No amount remains. Use de after pas.'],
+      ['Someone mistakes your drink for milk. Correct the identity.',['Ce n’est pas du lait.','Ce n’est pas de lait.'],0,'With être, keep the same article as in C’est du lait.']
+    ],
+    transfer:'Turn down water and ask for an orange juice instead.',
+    model:'Non merci, je ne veux pas d’eau. Je voudrais un jus d’orange, s’il vous plaît.'
+  },
+  {
     path:'/gramatica/es/lo-la-se-lo-se-la', language:'Spanish',lang:'es',cefr:'A2',lesson:25,session:2,
     title:'Lo, la, se lo or se la? Spanish object pronouns',
     heading:'How do I say “I gave it to her” in Spanish?',

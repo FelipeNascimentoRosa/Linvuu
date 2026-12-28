@@ -79,3 +79,7 @@ Português brasileiro para anglófonos. Sete guias ampliados, 14 tarefas abertas
 
 ## 2026-12-28 · GLOBAL-07
 Espanhol para anglófonos em /curso/es#spanish-scenes. Seis oficinas, 12 tarefas, 24 exemplos. Guias novos de pronomes e passado. Catálogo global de 137 URLs, 22 guias de contraste. Variação regional e transferência autodeclarada em docs/GLOBAL-07.md. Próximo GLOBAL-08.
+2026-12-28 · GLOBAL-07 publicado #853 main 75d8bbffa Worker fdf0f198-8c70-4252-a2fc-2c18f3d90b50. CI 15/15. QA live repetido após timeout do aviso. Seis oficinas, 24 modelos e coleta interceptada em 320/390/1440. Busca 137 em quatro larguras. Sitemap .com inclui os dois guias, .com.br preservado. Próximo GLOBAL-08.
+
+## 2026-12-28 · GLOBAL-08
+Francês em inglês em /curso/fr#french-scenes. Seis gravações conferidas e transcritas, 12 tarefas abertas e 24 modelos. Novos guias de partitivo e negação. Busca global com 139 URLs e 24 guias de contraste. QA local em 320/390/1440 com som, leitura, falha de mídia e teclado. Referências e transição A2–B1 em docs/GLOBAL-08.md. Próximo GLOBAL-09.

@@ -238,11 +238,13 @@ Fonte da verdade: a tabela de cobertura abaixo (contagem de arquivos em `content
 | `/gramatica/fr/cest-vs-il-est` | — | sim | — |
 | `/gramatica/fr/conectores-relativos-e-condicional` | sim | — | — |
 | `/gramatica/fr/depuis-vs-pendant` | — | sim | — |
+| `/gramatica/fr/du-cafe-vs-un-cafe` | — | sim | — |
 | `/gramatica/fr/futuro-pronomes-complemento-y-e-en` | sim | — | — |
 | `/gramatica/fr/genero-artigos-e-plural` | sim | — | — |
 | `/gramatica/fr/imparfait-ou-passe-compose` | sim | — | — |
 | `/gramatica/fr/negacao-e-perguntas` | sim | — | — |
 | `/gramatica/fr/numeros-horas-datas-e-precos` | sim | — | — |
+| `/gramatica/fr/pas-de-vs-pas-du` | — | sim | — |
 | `/gramatica/fr/passe-compose` | sim | — | — |
 | `/gramatica/fr/possessivos-e-demonstrativos` | sim | — | — |
 | `/gramatica/fr/preposicoes-contracoes-e-lugares` | sim | — | — |
