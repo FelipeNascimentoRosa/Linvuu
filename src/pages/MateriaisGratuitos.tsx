@@ -290,7 +290,7 @@ export function MateriaisIndice() {
             <h2 className="mat-h2" id="pocket-title">Pocket guides</h2>
             <p><Link to="/travel-phrasebook">Free travel phrasebooks · 80 phrases per language</Link></p>
             <p>Look up a word or test your ear with three short conversations.</p>
-            <ul className="mat-lista">{pockets.map(g=><li key={g.id}><strong>{g.name}</strong><br/><Link to={g.path}>200 words</Link> · <Link to={listening.find(l=>l.id===g.id)!.path}>Listening practice</Link></li>)}</ul>
+            <ul className="mat-lista">{pockets.map(g=><li key={g.id}><strong>{g.name}</strong><br/><Link to={g.path}>200 words</Link> · <Link to={listening.find(l=>l.id===g.id)!.path}>Listening practice</Link> · <Link to={listening.find(l=>l.id===g.id)!.path+'#audio-library'}>Audio library</Link></li>)}</ul>
           </section>
           <section id="english-guides" aria-labelledby="mat-en-guides-t" className="mat-exercicios">
             <h2 id="mat-en-guides-t" className="mat-h2">{questions.length} grammar contrasts answered in English</h2>

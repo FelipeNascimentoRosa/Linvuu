@@ -99,3 +99,7 @@ Biblioteca por intenção em /gramatica, /glossario, /materiais-gratuitos e seis
 
 ## 2026-12-28 · GLOBAL-13
 /travel-phrasebook#everyday em cinco idiomas. 50 paradas ampliadas e 25 cenas de cotidiano. Consulta rápida e conversa, duas respostas, correção de mal-entendido, variação sem modelo e aula relacionada. As 400 frases mantêm chaves e áudio originais. Novas cenas em texto. Busca por situação e idioma. Evidência em docs/GLOBAL-13.md. Próximo GLOBAL-14.
+2026-12-28 · GLOBAL-13 publicado #858 main 47e13a2a0 Worker 2402792c-09df-4fb7-b274-a8e49778911f. CI 13/13. QA live de 75 cenas em 390 e 40 em 320/1440. Dois caminhos, troca de papel, busca e salvo de hotel russo. Busca 143 em quatro larguras. Dois domínios 200, 143 e 232 URLs. Próximo GLOBAL-14.
+
+## 2026-12-28 · GLOBAL-14
+Audioteca em /gramatica/{br,es,fr,de,ru}/beginner-listening-practice#audio-library. 926 MP3 públicos distintos, 59 frases de viagem com MP3, 1.325 pendências únicas para triagem. Rodadas de cinco, repetição com pausa, ditado opcional, pistas, transcrição e revisão. Sem créditos externos. Testes e limites em docs/GLOBAL-14.md. Próximo GLOBAL-15.
