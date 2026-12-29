@@ -52,6 +52,7 @@ export const CTAS = [
   'livro_exemplo_en', 'livro_exemplo_de', 'livro_exemplo_es', 'livro_exemplo_fr', 'livro_exemplo_ru', 'livro_exemplo_it', 'livro_exemplo_br',
   'livro_sem_ajuda', 'livro_com_ajuda', 'livro_aula',
   'livro_escolher', 'livro_acerto', 'livro_concluido', 'livro_audio', 'livro_capitulo', 'material_livro',
+  'reply_review_start','reply_review_solo','reply_review_help',
   'reply_first_attempt','reply_second_attempt','reply_with_support','reply_model','reply_new_context',
   'abertura_ouvir',
   'abertura_acerto',

@@ -1,3 +1,4 @@
+import {ReplyReview} from '../components/aula/ReplyReview';
 import {RussianIndex} from '../components/RussianPractice';
 import {GermanIndex} from '../components/GermanPractice';
 import {FrenchIndex} from '../components/FrenchPractice';
@@ -78,6 +79,7 @@ export default function Curso() {
             {t.cursoPagina.fatos.map((f) => <span key={f}>{f}</span>)}
             {stats && <span>{t.cursoPagina.noAr(stats.publicadas, stats.total)}</span>}
           </div>
+          {LOCALE.codigo==='en' && import.meta.env.VITE_ALVO!=='apk' && <ReplyReview id={curso.id}/>}
           {website && retomar}
           {website && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="#trilha-russo" className="link-gramatica">Trilha gratuita · do alfabeto ao genitivo</a></p>}
           {website && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <p><a href="/gramatica/ru#biblioteca-russo" className="link-gramatica">Biblioteca gratuita de dúvidas de russo →</a></p>}
