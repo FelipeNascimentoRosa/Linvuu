@@ -1,4 +1,4 @@
-import {practicePath, recallPractice, rememberPractice} from '../lib/practiceReturn';
+import {referringPractice, practicePath, recallPractice, rememberPractice} from '../lib/practiceReturn';
 import Ritmo from '../components/Ritmo';
 import { cursoDaAmostra } from '../components/ContinuidadeGratis';
 import { destaqueConsentido } from '../lib/experimentoPlanos';
@@ -26,9 +26,10 @@ export default function Assinatura() {
   const s = t.assinatura;
   const route=useLocation();
   const origem = cursoDaAmostra(route.state?.amostra);
-  const practice=LOCALE.codigo==='en' ? practicePath(route.state?.practice) ?? (origem?practicePath('/curso/'+origem.id):recallPractice()) : undefined;
+  const direct=route.key==='default'&&typeof document!=='undefined' ? referringPractice(document.referrer,window.location.origin) : undefined;
+  const practice=LOCALE.codigo==='en' ? practicePath(route.state?.practice) ?? (origem?practicePath('/curso/'+origem.id):direct??recallPractice()) : undefined;
   const language=practice?.id??origem?.id;
-  useEffect(()=>{if(practice&&route.state?.practice)rememberPractice(practice.path)},[practice?.path,route.state]);
+  useEffect(()=>{if(practice&&(route.state?.practice||direct))rememberPractice(practice.path)},[practice?.path,route.state,direct?.path]);
   const [destaque, alterarDestaque] = useState<ReturnType<typeof destaqueConsentido>>();
   useEffect(()=>{
     const aplicar = () => alterarDestaque(destaqueConsentido());

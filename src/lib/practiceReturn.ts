@@ -17,3 +17,10 @@ export function recallPractice(){
  if(item&&Number.isSafeInteger(item.at)&&item.at<=Date.now()&&Date.now()-item.at<2*3600000)return practicePath(item.path);
  }catch{/* Storage disabled or invalid. */}
 }
+
+export function referringPractice(referrer:string,origin:string){
+ try{
+ const from=new URL(referrer);
+ if(from.origin===origin)return practicePath(from.pathname);
+ }catch{/* Empty or withheld referrer. */}
+}

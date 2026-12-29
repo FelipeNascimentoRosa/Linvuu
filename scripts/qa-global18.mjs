@@ -11,7 +11,13 @@ const p=await ctx.newPage();p.setDefaultTimeout(5500);
 p.setDefaultTimeout(10000);
 const errors=[];p.on('pageerror',e=>errors.push(e.message));
 await p.goto('https://linvuu.com/curso/de',{waitUntil:'domcontentloaded'});
-await p.locator('[data-cta="cena_planos"]').first().press('Enter');
+if(width===320){
+ const path=await p.locator('[data-cta="cena_planos"]').first().getAttribute('href');
+ await p.goto(new URL(path,p.url()).href,{referer:p.url(),waitUntil:'domcontentloaded'});
+}else{
+ await p.waitForFunction(()=>history.state?.idx!=null);
+ await p.locator('[data-cta="cena_planos"]').first().press('Enter');
+}
 await p.waitForURL('**/assinatura');
 const back=p.locator('[data-practice-return]');
 assert.equal(await back.getAttribute('href'),'/curso/de');
@@ -24,6 +30,7 @@ for(const [id,price] of [['mensal','19.99'],['anual','149.00']]){
 assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
 await back.press('Enter');await p.waitForURL('**/curso/de');
 await p.goto('https://linvuu.com/assinatura',{waitUntil:'domcontentloaded'});
+await p.waitForFunction(()=>history.state?.idx!=null);
 await p.locator('[data-cta="assinatura_anual"]').press('Enter');
 await p.waitForURL('**/cadastro?*');
 assert.equal(new URL(p.url()).searchParams.get('proximo'),'/assinatura?plano=anual&auto=1');

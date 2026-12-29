@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {practicePath,recallPractice,rememberPractice} from '../src/lib/practiceReturn';
+import {referringPractice,practicePath,recallPractice,rememberPractice} from '../src/lib/practiceReturn';
 const values=new Map<string,string>();
 Object.defineProperty(globalThis,'sessionStorage',{configurable:true,value:{
  getItem:(k:string)=>values.get(k),setItem:(k:string,v:string)=>values.set(k,v),removeItem:(k:string)=>values.delete(k)
@@ -19,3 +19,8 @@ values.set(k,'{');assert.equal(recallPractice(),undefined);
 Object.defineProperty(globalThis,'sessionStorage',{get(){throw Error('blocked')}});
 rememberPractice('/curso/br');assert.equal(recallPractice(),undefined);
 console.log('15 paths, invalid routes, expiry and unavailable storage OK');
+
+const origin='https://linvuu.com';
+assert.equal(referringPractice(origin+'/curso/de?x=private#fragment',origin)?.path,'/curso/de');
+assert.equal(referringPractice('https://other.example/curso/de',origin),undefined);
+assert.equal(referringPractice('',origin),undefined);
