@@ -1,3 +1,4 @@
+import {IntentLibrary} from '../components/IntentLibrary';
 import {verbetes} from '../lib/verbetes';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -68,6 +69,7 @@ function Hub() {
       <Navegacao pai="/" trilha={[{ rotulo: t.geral.inicio, para: '/' }, { rotulo: x.hub }]} />
       <h1 className="pagina-h1">{x.hubH1}</h1>
       <p className="lead">{x.hubLead}</p>
+      {LOCALE.codigo==='en' && <IntentLibrary start={1}/>}
       {carga.e === 'carregando' && <Carregando />}
       {carga.e === 'erro' && <Erro tentar={tentar} />}
       {carga.e === 'ok' && <p>{x.resumo(carga.d.reduce((n, i) => n + i.palavras, 0), carga.d.reduce((n, i) => n + i.grupos, 0), carga.d.length)}</p>}
@@ -117,6 +119,7 @@ function Idioma({ idioma }: { idioma: string }) {
       <Navegacao pai="/glossario" trilha={[{ rotulo: t.geral.inicio, para: '/' }, { rotulo: x.hub, para: caminhoGlossario() }, { rotulo: g.name }]} />
       <h1 className="pagina-h1">{g.title}</h1>
       <p className="lead">{g.desc}</p>
+      {LOCALE.codigo==='en' && <IntentLibrary language={idioma} start={1}/>}
       <label className="gh-busca"><span className="sr-only">{x.buscarRotulo}</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={x.buscar} autoComplete="off" />
       </label>

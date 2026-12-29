@@ -1,3 +1,4 @@
+import {routes} from '../lib/libraryIntents';
 import {PracticeLink} from '../components/PracticeLink';
 import {guideAction,onModelToggle} from '../lib/globalJourney';
 import {workshops} from '../lib/travelWorkshops';
@@ -86,6 +87,14 @@ function Stage({trip}:{trip:Trip}){
     <h1 className="pagina-h1">{l.name} · {stop.label}</h1>
     <p className="lead">{stop.intro}</p>
     <PracticeLink>Practise your reply</PracticeLink>
+    {stop.slug==='public-transport' && <section id="missed-train" tabIndex={-1} aria-labelledby="missed-title" style={{maxWidth:'58ch'}}>
+      <h2 id="missed-title">What if I missed the train?</h2>
+      <p><strong lang={l.lang}>{routes[l.id][9]}</strong> I missed the train.</p>
+      {l.id==='ru'&&<p>A woman says <span lang="ru">Я опозда́ла на по́езд.</span></p>}
+      <p>Tell the clerk what happened. Now ask when the next train leaves.</p>
+      <details><summary>Check the follow-up question</summary><p lang={l.lang}>{routes[l.id][10]}</p></details>
+      <p><Link to={'/curso/'+l.id+'/dia/1'}>Start free lesson 1 in {l.name}</Link></p>
+    </section>}
     <details><summary>All {stops.length} stops</summary><RouteMap current={trip}/></details>
     {workshop && <aside id="practice" tabIndex={-1} aria-label="Speaking practice">
       <h2>What would you say?</h2>
