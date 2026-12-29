@@ -107,3 +107,7 @@ Audioteca em /gramatica/{br,es,fr,de,ru}/beginner-listening-practice#audio-libra
 
 ## 2026-12-29 · GLOBAL-15
 Dia 1 em /curso/{br,es,fr,de,ru}/dia/1 no .com. Três situações por curso com resposta livre, fala ou sinais sem gravação. Áudio opcional no diálogo inicial, explicação gramatical em inglês, comparação com 61 exemplos e nova tentativa de memória. Só a situação fica na aba, por conta e idioma. Não concede progresso de curso. Testes e limites em docs/GLOBAL-15.md. Próximo GLOBAL-16, progresso e retorno útil.
+2026-12-29 · GLOBAL-15 publicado #860 main 3551c6af3 Worker ffced0e3-eabe-4db8-8268-1e3c7f0e0504. CI 13/13. QA live 15/15 em 320, 390 e 1440. Busca 143 em quatro larguras. Homes, readyz e sitemaps 200, 143 e 232 URLs. Troca de perfis simulada localmente. Próximo GLOBAL-16.
+
+## 2026-12-29 · GLOBAL-16
+Dia 1 → página do curso nos cinco idiomas do .com. Autoavaliação corrigível, lembrete opcional local por perfil, sugestão 24/72 h, dez tarefas de transferência. Agenda existente preservada. D1/D7 somente com coortes maduras, sem estimativa real ainda. Ver docs/GLOBAL-16.md. Próximo GLOBAL-17, autoridade, método e confiança.

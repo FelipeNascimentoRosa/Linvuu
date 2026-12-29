@@ -6,7 +6,7 @@ import {createRoot} from 'react-dom/client';
 import {FirstReply} from './src/components/aula/FirstReply';
 const root=createRoot(document.body);
 window.login=uid=>root.render(<FirstReply key={String(uid)} id="ru" uid={uid} rate={1}/>);
-`},plugins:[{name:'isolated',setup(b){b.onResolve({filter:/lib\/analytics$/},()=>({path:'analytics',namespace:'mock'}));b.onLoad({filter:/.*/,namespace:'mock'},()=>({contents:'export const analytics={capture(){}}'}))}}],write:false,bundle:true,jsx:'automatic',loader:{'.css':'empty'},outdir:'out'});
+`},plugins:[{name:'isolated',setup(b){b.onResolve({filter:/lib\/AuthContext$/},()=>({path:"auth",namespace:"fake"}));b.onLoad({filter:/.*/,namespace:"fake"},()=>({contents:"export const useAuth=()=>({usuario:null,carregando:false})"}));b.onResolve({filter:/lib\/analytics$/},()=>({path:'analytics',namespace:'mock'}));b.onLoad({filter:/.*/,namespace:'mock'},()=>({contents:'export const analytics={capture(){}}'}))}}],write:false,bundle:true,jsx:'automatic',loader:{'.css':'empty'},outdir:'out'});
 const b=await chromium.launch();
 try{
 const p=await b.newPage();p.setDefaultTimeout(3000);

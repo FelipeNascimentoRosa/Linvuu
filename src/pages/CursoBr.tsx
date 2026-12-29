@@ -1,3 +1,4 @@
+import {ReplyReview} from '../components/aula/ReplyReview';
 import {BrazilIndex} from '../components/BrazilPractice';
 import { LanguageGuides } from '../components/LanguageGuides';
 import { SituacaoCurso } from '../components/SituacaoCurso';
@@ -44,6 +45,7 @@ export default function CursoBr() {
             <span>{c.sessoes(stats?.total ?? 248)}</span><span>{c.doZero}</span><span>{c.gratis(SESSOES_GRATIS)}</span>
             <Link to="/gramatica/br" className="link-gramatica">{t.cursoPagina.gramatica(c.h1)}</Link>
           </div>
+          {LOCALE.codigo==='en' && import.meta.env.VITE_ALVO!=='apk' && <ReplyReview id={'br'}/>}
           {ret && <CursoRetomar ret={ret} feitos={feitos} />}
         </div>
       </header>

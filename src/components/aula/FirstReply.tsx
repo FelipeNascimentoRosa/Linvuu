@@ -1,3 +1,4 @@
+import {MarkReply} from './ReplyReview';
 import {useEffect,useRef,useState} from 'react';
 import {analytics} from '../../lib/analytics';
 import {compareReply,openings} from '../../lib/aula/firstReply';
@@ -42,6 +43,7 @@ function Turn({id,step,rate,move}:{id:string;step:number;rate:number;move:(n:num
  const [failed,fail]=useState(false);
  const field=useRef<HTMLInputElement>(null);
  const player=useRef<HTMLAudioElement>(null);
+ const [guided,mark]=useState(false);
  const supported=useRef(false),attempts=useRef(0);
  const sent=useRef(new Set<EventName>());
  const last=useRef<string|undefined>(undefined);
@@ -73,7 +75,7 @@ function Turn({id,step,rate,move}:{id:string;step:number;rate:number;move:(n:num
   if(!spoken&&result.kind==='empty')return;
   if(last.current===(spoken?'spoken':text.trim()))return;
   last.current=spoken?'spoken':text.trim();
-  attempts.current++;
+  mark(supported.current);attempts.current++;
   if(attempts.current===1){
    track('reply_first_attempt');
    if(supported.current)track('reply_with_support');
@@ -115,6 +117,7 @@ function Turn({id,step,rate,move}:{id:string;step:number;rate:number;move:(n:num
  <div role="status">{feedback&&<div className={css.pilotoSolucao}>
  <p><strong>{feedback}</strong></p><p>{task.grammar}</p><p>{task.check}</p>
  </div>}</div>
+ {feedback&&<MarkReply key={attempts.current} id={id} step={step} guided={guided}/>}
  <div className={css.pilotoSomLinha}>
  <button type="button" aria-expanded={models} onClick={modelsToggle}>{models?'Hide examples':'Show examples'}</button>
  {(feedback||models)&&<button type="button" onClick={retry}>Retry from memory</button>}
