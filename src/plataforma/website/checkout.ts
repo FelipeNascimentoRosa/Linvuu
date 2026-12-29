@@ -1,3 +1,4 @@
+import { recallPractice } from '../../lib/practiceReturn';
 import { LOCALE, T } from '../../i18n';
 import { carregarAuth } from '../../lib/firebase';
 import { api } from '../../lib/api';
@@ -34,7 +35,7 @@ export async function abrir(tipo: 'checkout' | 'portal', plano?: Plano) {
   const idioma = LOCALE.explicacao === 'pt' ? undefined : LOCALE.explicacao;
   const j = await chamar(tipo, 'POST', { ...(plano ? { plano } : {}), ...(idioma ? { idioma } : {}), ...(tipo === 'checkout' ? { medicao: medicao() } : {}) });
   if (typeof j.url !== 'string' || !j.url.trim()) throw new Error(T.erros.pagamentoIndisponivel);
-  if (tipo === 'checkout') { void analytics.capture('checkout_started', { page: 'plans', billing_plan: plano }); metaPixel.checkout(); tiktokPixel.checkout(); }
+  if (tipo === 'checkout') { void analytics.capture('checkout_started', { page: 'plans', billing_plan: plano, study_language: LOCALE.codigo==='en'?recallPractice()?.id:undefined }); metaPixel.checkout(); tiktokPixel.checkout(); }
   window.location.href = j.url;
 }
 

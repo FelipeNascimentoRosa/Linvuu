@@ -281,6 +281,12 @@ try {
 
   assert.equal((await mandarWebhook({ id: 'evt_bad', type: 'checkout.session.completed', data: { object: { customer: cusAluno } } }, true)).status, 400);
 
+  for(const type of ['checkout.session.async_payment_failed','checkout.session.expired','invoice.payment_failed']){
+    const id='evt_'+type.replaceAll('.','_');
+    const result=await mandarWebhook({id,type,data:{object:{id:'cs_'+id,customer:cusAluno,payment_status:'unpaid',paid:false}}});
+    assert.equal(result.status,200,type);
+    assert.equal((await httpReq('linvuu.com','/api/aula/ru/9',{uid:uidAluno})).status,403,type);
+  }
   const agoraSec = Math.floor(Date.now() / 1000);
   pagamentosPorCustomer.set(cusAluno, [{ id: 'cs_pix_1', mode: 'payment', created: agoraSec - 30, payment_status: 'unpaid', metadata: { plano: 'anual-pix', uid: uidAluno } }]);
   assert.equal((await mandarWebhook({ id: 'evt_pix_pend', type: 'checkout.session.completed', data: { object: { id: 'cs_pix_1', customer: cusAluno, payment_status: 'unpaid' } } })).status, 200);

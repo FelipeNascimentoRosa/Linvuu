@@ -48,9 +48,14 @@ try {
     const planos=br?['mensal','anual','anual-pix','plus']:['mensal','anual'];
     for(const plano of planos){
       logado=false;
-      await p.goto(raiz+'/assinatura');
+      if(!br){
+        await p.goto(raiz+'/curso/de');
+        await p.locator('[data-cta="cena_planos"]').first().press('Enter');
+        await p.waitForURL('**/assinatura');
+        assert.equal(await p.locator('[data-practice-return]').getAttribute('href'),'/curso/de');
+      }else await p.goto(raiz+'/assinatura');
       if(plano==='anual-pix')await p.getByText('Pix à vista',{exact:true}).first().click();
-      await p.locator('[data-cta="assinatura_'+plano.replace('-','_')+'"]').click();
+      await p.locator('[data-cta="assinatura_'+plano.replace('-','_')+'"]').press('Enter');
       await p.waitForURL('**/cadastro?*');
       const proximo=new URL(p.url()).searchParams.get('proximo');
       assert.equal(proximo,'/assinatura?plano='+plano+'&auto=1');
@@ -60,6 +65,11 @@ try {
       assert.equal(pedidos.at(-1),plano);
     }
     assert.deepEqual(pedidos,planos);
+    if(!br){
+      await p.goto(raiz+'/assinatura');
+      assert.equal(await p.locator('[data-practice-return]').getAttribute('href'),'/curso/de');
+      assert.deepEqual(pedidos,planos);
+    }
     const retorno=raiz+'/assinatura?ok=1&auto=1&plano=mensal';
     await p.goto(retorno);
     await p.getByText(br?'Aguardando confirmação do pagamento':'Waiting for payment confirmation').waitFor();
@@ -68,6 +78,7 @@ try {
     ativa=true;
     await p.getByText(br?'Acessar meus cursos':'Go to my courses').waitFor();
     assert.ok(consultas>n);
+    if(!br)assert.equal(await p.locator('[data-practice-return]').getAttribute('href'),'/curso/de');
     assert.equal(await p.locator('[data-cta="assinatura_gerenciar"]').count(),1);
     via='trimestral';
     await p.reload();

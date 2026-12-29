@@ -42,7 +42,7 @@ export function SituacaoCurso({id,nome,idiomas,escolher}:Props) {
       {acertou && <details><summary>{texto.next} <u>{en?'Check your answer':'Conferir'}</u></summary><strong lang={lang}>{cena.model}</strong></details>}
       <div className="lv-cena-acoes">
         <Link to={'/curso/'+id+'/dia/1'} data-cta="cena_aula">{en?'Start lesson 1 free':'Fazer a aula 1 grátis'} →</Link>
-        <Link to="/assinatura" data-cta="cena_planos">{en?'See plans':'Ver planos'}</Link>
+        <Link to="/assinatura" state={en?{practice:"/curso/"+id}:undefined} data-cta="cena_planos">{en?'See plans':'Ver planos'}</Link>
       </div>
     </div>
   </section>;

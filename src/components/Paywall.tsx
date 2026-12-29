@@ -1,3 +1,4 @@
+import {rememberPractice} from '../lib/practiceReturn';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Botao, BotaoLink } from './Button';
@@ -26,6 +27,10 @@ export function Paywall({ curso, indisponivel, idioma }: { curso: string; indisp
   const [erro, setErro] = useState('');
   const assinar = async (plano: Plano) => {
     setOcupado(true); setErro('');
+    if(!pt){
+      rememberPractice(pathname);
+      void analytics.capture('select_plan',{page:idCurso?'lesson':'grammar',study_language:langEstudo,billing_plan:plano});
+    }
     try { await abrir('checkout', plano); } catch (e) {
       void analytics.capture('checkout_error', { page: idCurso ? 'lesson' : 'grammar', billing_plan: plano });
       setErro((e as Error).message); setOcupado(false);
@@ -35,16 +40,17 @@ export function Paywall({ curso, indisponivel, idioma }: { curso: string; indisp
     <section className="bloqueio-aula" aria-labelledby="pw-t">
       <h2 id="pw-t">{T.paywallT(AULAS_GRATIS, curso)}</h2>
       <p>{T.paywallP(P.mensal)}</p>
+      {!pt&&<p>All five self-study courses and books are included. Pay {P.mensal} USD monthly until you cancel, or {P.anual} USD once for 12 months. Private lessons are separate. <Link to="/contato">Contact support</Link></p>}
       {indisponivel && <p className="erro" role="alert">{T.paywallErro}</p>}
       {usuario ? (
         <>
           <div className="lv-hero-botoes">
-            <Botao variante="primary" onClick={() => assinar('mensal')} disabled={ocupado} data-cta="paywall_mensal">{ocupado ? T.abrindo : T.assinar(P.mensal)}</Botao>
-            {brl && <Botao variante="primary" onClick={() => assinar('anual-pix')} disabled={ocupado} data-cta="paywall_anual_pix">{T.anualPix(P.anualPix)}</Botao>}
+            <Botao variante="primary" onClick={() => assinar('mensal')} disabled={ocupado||(!pt&&!!indisponivel)} data-cta="paywall_mensal">{ocupado ? T.abrindo : T.assinar(P.mensal)}</Botao>
+            {brl && <Botao variante="primary" onClick={() => assinar('anual-pix')} disabled={ocupado||(!pt&&!!indisponivel)} data-cta="paywall_anual_pix">{T.anualPix(P.anualPix)}</Botao>}
           </div>
           <div className="lv-hero-botoes">
-            <Botao variante="ghost" onClick={() => assinar('anual')} disabled={ocupado} data-cta="paywall_anual">{T.anual(P.anual)}</Botao>
-            {brl && <Botao variante="ghost" onClick={() => assinar('plus')} disabled={ocupado} data-cta="paywall_plus">{T.plus(P.plus)}</Botao>}
+            <Botao variante="ghost" onClick={() => assinar('anual')} disabled={ocupado||(!pt&&!!indisponivel)} data-cta="paywall_anual">{T.anual(P.anual)}</Botao>
+            {brl && <Botao variante="ghost" onClick={() => assinar('plus')} disabled={ocupado||(!pt&&!!indisponivel)} data-cta="paywall_plus">{T.plus(P.plus)}</Botao>}
           </div>
         </>
       ) : (
@@ -63,14 +69,14 @@ export function Paywall({ curso, indisponivel, idioma }: { curso: string; indisp
               </>
             ) : (
               <>
-                <li><span><strong>Monthly</strong> · {P.mensal}/month (cancel in 2 clicks)</span><Link className="pw-plano-link" to={`/cadastro?proximo=${encodeURIComponent('/assinatura?plano=mensal&auto=1')}`} onClick={() => void analytics.capture('select_plan', { page: idCurso ? 'lesson' : 'grammar', billing_plan: 'mensal' })}>Choose →</Link></li>
-                <li><span><strong>Annual</strong> · {P.anual}/year (≈ {P.anualMes}/month · one-time payment)</span><Link className="pw-plano-link" to={`/cadastro?proximo=${encodeURIComponent('/assinatura?plano=anual&auto=1')}`} onClick={() => void analytics.capture('select_plan', { page: idCurso ? 'lesson' : 'grammar', billing_plan: 'anual' })}>Choose →</Link></li>
+                <li><span><strong>Monthly</strong> · {P.mensal}/month (renews monthly)</span><Link className="pw-plano-link" to={`/cadastro?proximo=${encodeURIComponent('/assinatura?plano=mensal&auto=1')}`} onClick={() => {rememberPractice(pathname);void analytics.capture('select_plan', { page: idCurso ? 'lesson' : 'grammar', study_language:langEstudo,billing_plan: 'mensal' })}}>Choose monthly →</Link></li>
+                <li><span><strong>Annual</strong> · {P.anual}/year (≈ {P.anualMes}/month · one-time payment)</span><Link className="pw-plano-link" to={`/cadastro?proximo=${encodeURIComponent('/assinatura?plano=anual&auto=1')}`} onClick={() => {rememberPractice(pathname);void analytics.capture('select_plan', { page: idCurso ? 'lesson' : 'grammar', study_language:langEstudo,billing_plan: 'anual' })}}>Choose annual →</Link></li>
               </>
             )}
           </ul>
         </>
       )}
-      <ul className={styles.garantias} aria-label={pt ? 'Garantias sem armadilha' : 'No-trap guarantees'}>
+      <ul className={styles.garantias} aria-label={pt ? 'Garantias sem armadilha' : 'Payment terms'}>
         {pt ? (
           <>
             <li><strong>Zero burocracia:</strong> Mensal ou Plus canceláveis em 2 cliques na sua conta.</li>
@@ -79,7 +85,7 @@ export function Paywall({ curso, indisponivel, idioma }: { curso: string; indisp
           </>
         ) : (
           <>
-            <li><strong>2-click cancel:</strong> cancel Monthly directly on your account page.</li>
+            <li><strong>Monthly renewal:</strong> cancel Monthly directly on your account page.</li>
             <li><strong>Annual never auto-renews:</strong> one-time payment, no surprise renewal.</li>
             <li><strong>7-day refund:</strong> full refund within 7 days, no questions asked.</li>
           </>
@@ -87,7 +93,7 @@ export function Paywall({ curso, indisponivel, idioma }: { curso: string; indisp
       </ul>
       {erro && <p className="erro" role="alert">{erro}</p>}
       {/* Saídas que não são «pagar agora»: comparar os planos ou voltar às aulas grátis do mesmo curso. */}
-      <p className="nota"><Link to="/assinatura">{pt ? 'Comparar os planos' : 'Compare the plans'}</Link>{idCurso && <> · <Link to={`/curso/${idCurso}`}>{pt ? 'Rever as aulas grátis' : 'Go back to the free lessons'}</Link></>} · <Link to="/termos">{T.termos}</Link></p>
+      <p className="nota"><Link to="/assinatura" state={pt?undefined:{practice:pathname}}>{pt ? 'Comparar os planos' : 'Compare the plans'}</Link>{idCurso && <> · <Link to={`/curso/${idCurso}`}>{pt ? 'Rever as aulas grátis' : 'Go back to the free lessons'}</Link></>} · <Link to="/termos">{T.termos}</Link></p>
     </section>
   );
 }
