@@ -9,6 +9,9 @@ export function perguntasDaAssinatura(codigo: 'pt-BR' | 'en'): { titulo: string;
       titulo: 'Questions about the subscription',
       itens: [
         { pergunta: 'Can I try it without a card?', resposta: `The first ${AULAS_GRATIS} lessons of every course are free, with no card required.` },
+        { pergunta: 'What does the subscription include?', resposta: 'You get self-study access to Brazilian Portuguese, Spanish, French, German and Russian with explanations in English. Use the books to check a rule, then practise it with dialogues and exercises.' },
+        { pergunta: 'Will I meet a teacher?', resposta: 'The subscription covers independent study. Private Russian lessons with Felipe are arranged separately and taught in Portuguese.' },
+        { pergunta: 'How do I practise speaking?', resposta: 'Listen to a synthetic voice, pause and answer. The first lesson lets you compare your own reply with examples. It does not record or grade your pronunciation.' },
         { pergunta: 'What currency are the prices in?', resposta: `US dollars: ${precos.mensal} a month or ${precos.anual} for 12 months, paid by card.` },
         { pergunta: 'Is paying safe?', resposta: 'Payment is processed by Stripe. Linvuu never sees or stores your card number.' },
         { pergunta: 'What if I do not like it?', resposta: 'You get a full refund within 7 days. Write to', comEmail: true },

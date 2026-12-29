@@ -41,6 +41,7 @@ export default function Sobre() {
           <p key={m.titulo} className="lvr-p"><strong>{m.titulo}</strong> {m.texto}</p>
         ))}
 
+        {LOCALE.codigo==='en'&&<p className="lvr-p"><Link to="/curso/ru/dia/1">Try the family photo exercise in Russian</Link> · <Link to="/por-que-linvuu">Try another language</Link></p>}
         <h2 className="lvr-h2">{s.audioTitulo}</h2>
         <p className="lvr-p">{s.audio}</p>
 
