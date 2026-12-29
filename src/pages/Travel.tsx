@@ -1,3 +1,4 @@
+import {Conversation,Everyday} from '../components/Conversation';
 import {routes} from '../lib/libraryIntents';
 import {PracticeLink} from '../components/PracticeLink';
 import {guideAction,onModelToggle} from '../lib/globalJourney';
@@ -86,6 +87,11 @@ function Stage({trip}:{trip:Trip}){
     <nav aria-label="Breadcrumb"><Link to={travelHome}>Travel phrasebook</Link> / <Link to={"/curso/"+l.id}>{l.name}</Link> · {index+1} of {stops.length}</nav>
     <h1 className="pagina-h1">{l.name} · {stop.label}</h1>
     <p className="lead">{stop.intro}</p>
+    <nav className="trip-jump" aria-label="Use this phrasebook">
+      <a href="#quick">Quick reference</a><a href="#conversation">Conversation</a>
+      <a href="#practice">Recall</a>
+    </nav>
+    <Conversation language={l} index={index}/>
     <PracticeLink>Practise your reply</PracticeLink>
     {stop.slug==='public-transport' && <section id="missed-train" tabIndex={-1} aria-labelledby="missed-title" style={{maxWidth:'58ch'}}>
       <h2 id="missed-title">What if I missed the train?</h2>
@@ -119,6 +125,7 @@ function Stage({trip}:{trip:Trip}){
       </div>
       <p><small>Self-check only. Your words stay on this page. No microphone or automatic grading.</small></p>
     </aside>}
+    <h2 id="quick" tabIndex={-1}>Quick reference</h2>
     <div className="trip-tools">
       <label>Search all {all.length} phrases<input type="search" placeholder={'English or '+l.name} value={query} onChange={e=>search(e.target.value)}/></label>
       <button aria-pressed={only} onClick={()=>filter(!only)}>Saved ({all.filter(r=>saved.includes(r.k)).length})</button>
@@ -152,14 +159,17 @@ function Stage({trip}:{trip:Trip}){
   </>;
 }
 export default function Travel(){
-  const path=useLocation().pathname.replace(/\/+$/,'');
+  const location=useLocation();
+  const path=location.pathname.replace(/\/+$/,'');
   const trip=travelAt(path);
   usePageTitle(trip?.title??travelTitle,trip?.description??travelDescription,['en'],!trip&&path!==travelHome);
   if(!trip&&path!==travelHome)return <NaoEncontrada/>;
   return <div className="pagina travel">{trip?<Stage key={path} trip={trip}/>:<>
     <h1 className="pagina-h1">Free travel phrasebooks</h1>
-    <p className="lead">Start on the plane or jump to the place you need. Each language has {stops.length*8} phrases. From the restaurant onwards, answer a local and try a second situation using the same grammar. Save a few on this device and play them aloud with a compatible speech voice.</p>
+    <p className="lead">Start on the plane or jump to the place you need. Each language has {stops.length*8} phrases. Choose either reply at every stop, switch roles and clear up a misunderstanding. Save a few on this device and play them aloud with a compatible speech voice.</p>
     <nav className="trip-jump" aria-label="Jump to a language">{travelLanguages.map(l=><a key={l.id} href={'#'+l.slug}>{l.name}</a>)}</nav>
+    <a href="#everyday">Family, work, appointments, housing and study ↓</a>
+    <Everyday key={location.key}/>
     <RouteMap/>
     <Link to="/materiais-gratuitos#pocket-guides">Explore vocabulary and listening practice</Link>
   </>}</div>;

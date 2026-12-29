@@ -1,3 +1,5 @@
+import {daily} from './conversationPlan';
+import {dialogue} from './conversations';
 import {routes,topics} from './libraryIntents';
 import clips from './listeningClips.json';
 import titles from './globalTitles.json';
@@ -45,6 +47,11 @@ export const catalog=[
  kind==='Listening'?clips[id as keyof typeof clips].flatMap(c=>c.lines):[],alias);
  })
 ];
+const everydayTerms=['family dinner visiting invitation dessert','remote work meeting microphone muted video call sound hear','appointment reschedule change time','housing home rent heating electricity included apartment','study deadline extension assignment draft university'];
+const extras=travelLanguages.flatMap(l=>daily.map((label,j)=>({
+ ...item('/travel-phrasebook#everyday',label,l.id,'Dialogue',[...dialogue[l.id][10+j],...dialogue.en[10+j]],everydayTerms[j]),
+ scene:10+j
+})));
 const filler=new Set('the a an to i how do does did can you in for my at is what why where when would could please say ask get by about difference between and mean means meaning of explain use am are it'.split(' '));
 const synonyms:Record<string,string>={asking:'ask',ordering:'order',pronounce:'pronunciation',pronouncing:'pronunciation',sounds:'listening',trains:'train',tickets:'ticket',miss:'missed',beginners:'beginner',cases:'case'};
 export function findResources(input:string,language:string,category:string){
@@ -59,7 +66,8 @@ export function findResources(input:string,language:string,category:string){
  const core=keys.join(' ');
  const meaning=/\b(mean|means|meaning|translate)\b/.test(query);
  const exact=input.trim().toLowerCase();
- return catalog.filter(r=>(!language||r.id===language)&&(!named||r.id===named.id)&&(!category||r.kind===category)
+ const pool=core.length>=4?[...catalog,...extras]:catalog;
+ return pool.filter(r=>(!language||r.id===language)&&(!named||r.id===named.id)&&(!category||r.kind===category)
  &&(r.text.includes(query)||keys.every(k=>r.text.includes(k))))
  .map(r=>{
  const literal=exact?r.terms.findIndex(s=>s.toLowerCase().includes(exact)):-1;
@@ -73,6 +81,6 @@ export function findResources(input:string,language:string,category:string){
  const boost=headword?55:core==='pronunciation'&&r.kind==='Listening'?70:meaning&&r.path.startsWith('/glossario/br/')?40:
  core==='grammar'&&r.path==='/gramatica/'+r.id?100:
  !core&&named&&r.kind==='Course'?100:0;
- return {...r,score:score+boost,example:r.terms[match]??(keys.includes('missed')&&r.path.endsWith('/public-transport')?routes[r.id][9]:undefined)};
+ return {...r,scene:'scene' in r&&typeof r.scene==='number'?r.scene:undefined,score:score+boost,example:r.terms[match]??(keys.includes('missed')&&r.path.endsWith('/public-transport')?routes[r.id][9]:undefined)};
  }).sort((a,b)=>b.score-a.score);
 }
