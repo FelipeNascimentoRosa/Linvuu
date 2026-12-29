@@ -1,4 +1,5 @@
 import {Conversation,Everyday} from '../components/Conversation';
+import {speechText} from '../lib/speechText';
 import {routes} from '../lib/libraryIntents';
 import {PracticeLink} from '../components/PracticeLink';
 import {guideAction,onModelToggle} from '../lib/globalJourney';
@@ -39,9 +40,14 @@ function Stage({trip}:{trip:Trip}){
   const [active,playing]=useState(''),[message,notify]=useState('');
   const token=useRef(0);
   const player=useRef<HTMLAudioElement>(null);
-  useEffect(()=>{const audio=player.current;return ()=>{audio?.pause()}},[]);
+
   const [voices,setVoices]=useState<SpeechSynthesisVoice[]>([]);
   const [available,enable]=useState(false);
+  const timer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
+  useEffect(()=>{
+    const el=player.current;
+    return ()=>{token.current++;clearTimeout(timer.current);if(el){el.onended=null;el.onerror=null;el.pause()}}
+  },[]);
   useEffect(()=>{
     if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance)return;
     const synth=window.speechSynthesis;
@@ -51,7 +57,7 @@ function Stage({trip}:{trip:Trip}){
   },[]);
   const voice=voices.find(v=>v.lang.replace('_','-')===l.lang)??voices.find(v=>v.lang.split(/[-_]/)[0]===l.lang.split('-')[0]);
   function speak(k:string,text:string){
-    const n=++token.current;
+    const n=++token.current;clearTimeout(timer.current);
     if(available)speechSynthesis.cancel();
     const audio=player.current;
     audio?.pause();
@@ -68,9 +74,10 @@ function Stage({trip}:{trip:Trip}){
       audio.play().catch(fail);
       return;
     }
-    const msg=new SpeechSynthesisUtterance(text.replace(/\u0301/g,''));
+    if(!voice){notify('No matching device voice. Use the written phrase.');return}
+    const msg=new SpeechSynthesisUtterance(speechText(l.id,text));
     msg.lang=l.lang;if(voice)msg.voice=voice;msg.rate=slow ? 0.73 : 1;
-    const timeout=window.setTimeout(()=>{if(token.current===n){speechSynthesis.cancel();end(true)}},25000);
+    const timeout=timer.current=setTimeout(()=>{if(token.current===n){speechSynthesis.cancel();end(true)}},25000);
     function end(error:boolean){window.clearTimeout(timeout);if(token.current!==n)return;playing('');if(error)notify('Playback unavailable. Read the phrase or install a matching speech voice on your device.')};
     msg.onend=()=>end(false);msg.onerror=()=>end(true);playing(k);
     try{speechSynthesis.speak(msg)}catch{end(true)}
@@ -132,14 +139,14 @@ function Stage({trip}:{trip:Trip}){
       <label><input type="checkbox" checked={slow} onChange={e=>slower(e.target.checked)}/> Slow voice</label>
     </div>
     <audio ref={player} preload="none"/>
-    <small>{available&&(!voices.length||voice)?'Play uses a recording when available, otherwise your device’s speech voice.':'Only recorded phrases can play here. Install a matching speech voice on your device to hear the others.'}</small>
+    <small>{available&&voice?'MP3 includes synthetic recordings. Device voice uses speech synthesis ('+voice.lang+').':'Only MP3 clips can play here. No matching device voice is available. All phrases are written below.'}</small>
     <div role="status">{message || (!results.length?'No phrases here. Clear the search or turn off Saved.':'')}</div>
     <ul className="trip-list" role="list">{results.map(({k,text,en,t,i})=><li key={k}>
       <div><strong lang={l.lang}>{text}</strong><span>{en}</span>
         {t.index===1&&[0,2,4].includes(i)&&<small>Officer</small>}
         {t.index!==index&&<Link to={t.path}>{t.stop.label}</Link>}</div>
       <div className="trip-actions">
-        {(tracks[l.id+':'+text]||(available&&(!voices.length||voice)))&&<button data-source={tracks[l.id+':'+text]?'recording':'voice'} aria-label={(active===k?'Stop: ':'Play: ')+en} onClick={()=>speak(k,text)}>{active===k?'Stop':'Play'}</button>}
+        {(tracks[l.id+':'+text]||(available&&voice))&&<button data-source={tracks[l.id+':'+text]?'recording':'voice'} aria-label={(active===k?'Stop: ':tracks[l.id+':'+text]?'Play MP3: ':'Device voice: ')+en} onClick={()=>speak(k,text)}>{active===k?'Stop':tracks[l.id+':'+text]?'Play MP3':'Device voice'}</button>}
         <button aria-label={'Save: '+en} aria-pressed={saved.includes(k)} onClick={()=>{
           const update=saved.includes(k)?saved.filter(x=>x!==k):[...saved,k];
           setSaved(update);try{localStorage.setItem(key,JSON.stringify(update));notify('')}catch{notify('Saved for this page only. Device storage is unavailable.')}
