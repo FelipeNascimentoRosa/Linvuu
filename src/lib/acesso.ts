@@ -18,19 +18,21 @@ async function chamar(caminho: string, metodo: 'GET' | 'POST', corpo?: object) {
 
 export function useAssinatura(): Assinatura {
   const { usuario, carregando: auth } = useAuth();
-  const [estado, setEstado] = useState({ carregando: true, ativa: false, indisponivel: false, cancelaEm: null as number | null, via: null as 'assinatura' | 'trimestral' | 'play' | null, ate: null as number | null });
+  const [estado, setEstado] = useState({ owner: undefined as string|undefined, carregando: true, ativa: false, indisponivel: false, cancelaEm: null as number | null, via: null as 'assinatura' | 'trimestral' | 'play' | null, ate: null as number | null });
   const [n, setN] = useState(0);
   const recarregar = useCallback(() => setN((x) => x + 1), []);
   useEffect(() => {
     if (auth) return;
-    if (!usuario) { setEstado({ carregando: false, ativa: false, indisponivel: false, cancelaEm: null, via: null, ate: null }); return; }
+    if (!usuario) { setEstado({ owner: undefined, carregando: false, ativa: false, indisponivel: false, cancelaEm: null, via: null, ate: null }); return; }
     let vivo = true;
-    setEstado({ carregando: true, ativa: false, indisponivel: false, cancelaEm: null, via: null, ate: null });
+    setEstado({ owner: usuario?.uid, carregando: true, ativa: false, indisponivel: false, cancelaEm: null, via: null, ate: null });
     chamar('status', 'GET')
-      .then((j) => vivo && setEstado({ carregando: false, ativa: !!j.ativa, indisponivel: false, cancelaEm: j.cancelaEm ?? null, via: j.via ?? null, ate: j.ate ?? null }))
-      .catch(() => vivo && setEstado({ carregando: false, ativa: false, indisponivel: true, cancelaEm: null, via: null, ate: null }));
+      .then((j) => vivo && setEstado({ owner: usuario?.uid, carregando: false, ativa: !!j.ativa, indisponivel: false, cancelaEm: j.cancelaEm ?? null, via: j.via ?? null, ate: j.ate ?? null }))
+      .catch(() => vivo && setEstado({ owner: usuario?.uid, carregando: false, ativa: false, indisponivel: true, cancelaEm: null, via: null, ate: null }));
     return () => { vivo = false; };
   }, [usuario, auth, n]);
-  return { ...estado, recarregar };
+  if(auth||estado.owner!==usuario?.uid)return {carregando:true,ativa:false,indisponivel:false,cancelaEm:null,via:null,ate:null,recarregar};
+  const {owner,...current}=estado;
+  return { ...current, recarregar };
 }
 

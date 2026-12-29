@@ -12,6 +12,7 @@ export default function NaoEncontrada() {
       <h1 className="pagina-h1">{t.naoEncontrada.titulo}</h1>
       {LOCALE.codigo==="en" && import.meta.env.VITE_ALVO!=="apk" && <Finder mobile/>}
       <p className="lead">{t.naoEncontrada.texto}</p>
+      {LOCALE.codigo==='en'&&import.meta.env.VITE_ALVO!=='apk'&&<p><Link to="/assinatura">Account and access</Link> · <Link to="/contato">Report a broken link</Link></p>}
       <p><Link to="/" className="btn btn-primary">{t.naoEncontrada.inicio}</Link> <Link to="/cursos" className="btn btn-ghost">{t.naoEncontrada.cursos}</Link></p>
       <nav aria-label={t.naoEncontrada.cursos}>
         <ul>{CURSOS_ATIVOS.filter(c=>c.status !== 'em-breve' && !(LOCALE.codigo === 'en' && c.id === 'it') && cursoComExplicacaoNoSite(c.id)).map(c=>

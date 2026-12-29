@@ -41,10 +41,12 @@ export function Header() {
   }, []);
 
   const proximo = /^\/(?:curso|gramatica|livros)(?:\/|$)/.test(loc.pathname) ? `?proximo=${encodeURIComponent(loc.pathname + loc.search + loc.hash)}` : '';
-  const deslogar = async () => { await sair(); setConta(false); setMenu(false); nav('/'); };
+  const [signOutError,setSignOutError]=useState(false);
+  const deslogar = async () => { setSignOutError(false);try{await sair()}catch{setSignOutError(true);return} setConta(false); setMenu(false); nav('/'); };
 
   return (
     <header className="lv-head">
+      {signOutError&&usuario&&<p role="alert">{brasileiro?'Não foi possível sair. Tente novamente.':'Could not sign out. Please try again.'}</p>}
       <div className="lv-head-in">
         <Link to="/" className="lv-logo" aria-label={t.geral.paginaInicial}>
           <img src="/brand/linvuu-wordmark-verde.svg" alt="Linvuu" width="104" height="33" />
@@ -65,7 +67,7 @@ export function Header() {
                 <div className="menu-conta" id="menu-conta">
                   <strong>{usuario.nome}</strong>
                   <span>{usuario.email}</span>
-                  <Link to="/assinatura" onClick={() => setConta(false)}>{t.nav.assinatura}</Link>
+                  <Link to="/assinatura" onClick={() => setConta(false)}>{brasileiro?t.nav.assinatura:'My account'}</Link>
                   <button type="button" onClick={deslogar}>{t.nav.sair}</button>
                 </div>
               )}
@@ -91,6 +93,7 @@ export function Header() {
       {menu && (
         <nav className="lv-mobile" onBlur={e=>{if(!brasileiro && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && !(e.relatedTarget as HTMLElement).closest?.(".lv-burger"))setMenu(false)}} id="menu-mobile" aria-label={t.geral.principal}>
           {itens.map(([to, texto]) => <Link key={to} to={to} aria-current={to === loc.pathname ? "page" : undefined} onClick={() => setMenu(false)}>{texto}</Link>)}
+          {usuario&&!brasileiro&&!apk&&<Link to="/assinatura" onClick={()=>setMenu(false)}>My account</Link>}
           {usuario ? <button type="button" className="menu-mobile-sair" onClick={deslogar}>{t.nav.sair} ({usuario.nome})</button> : (
             <div className="menu-mobile-conta">
               <Link to={`/entrar${proximo}`} className="btn btn-ghost">{t.nav.entrar}</Link>

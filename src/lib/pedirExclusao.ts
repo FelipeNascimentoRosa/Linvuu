@@ -4,12 +4,13 @@ import { carregarAuth } from './firebase';
 
 export type ResultadoExclusao = 'ok' | 'sem-login' | 'erro';
 
-export async function pedirExclusaoDaConta(origem: 'app' | 'site'): Promise<ResultadoExclusao> {
+export async function pedirExclusaoDaConta(origem: 'app' | 'site', expectedUid?:string): Promise<ResultadoExclusao> {
   try {
     const { auth } = await carregarAuth();
     const u = auth.currentUser;
-    if (!u) return 'sem-login';
+    if (!u || (expectedUid && u.uid!==expectedUid)) return 'sem-login';
     const token = await u.getIdToken(true);
+    if(auth.currentUser?.uid!==u.uid)return 'sem-login';
     const r = await fetch(api('/api/conta/excluir'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -18,7 +19,7 @@ export async function pedirExclusaoDaConta(origem: 'app' | 'site'): Promise<Resu
     if (r.status === 401) return 'sem-login';
     if (!r.ok) return 'erro';
     // O servidor desativou o login: encerra a sessão local também.
-    try { await auth.signOut(); } catch { /* a sessão já foi revogada no servidor */ }
+    try { if(auth.currentUser?.uid===u.uid)await auth.signOut(); } catch { /* a sessão já foi revogada no servidor */ }
     return 'ok';
   } catch {
     return 'erro';

@@ -1,3 +1,5 @@
+import {useAuth} from '../lib/AuthContext';
+import {rememberLesson} from '../lib/studentSession';
 import {useReadyLesson} from '../lib/globalJourney';
 import { SESSOES_GRATIS } from '../config/planos';
 import { useDestinoSessao } from '../lib/useDestinoSessao';
@@ -33,6 +35,10 @@ const telaLarga = () => typeof window === 'undefined' || window.matchMedia('(min
 const PonteLivro = lazy(() => import('../components/PonteLivro'));
 
 export default function Dia() {
+  const {usuario}=useAuth();
+  return <LessonForStudent key={usuario?.uid??null} uid={usuario?.uid}/>;
+}
+function LessonForStudent({uid}:{uid?:string}) {
   const destino = useDestinoSessao();
   const { id, n } = useParams();
   const { key, state } = useLocation();
@@ -63,7 +69,8 @@ export default function Dia() {
     if (!valido || semEdicao || bloqueado || decidindo) { setAula(null); return; }
     let cancelado = false;
     setAula(null); setErro(false); setIndisponivelIdioma(false);
-    carregarAula(curso!.id, dia, explicacao).then((a) => { if (cancelado) return; try { sessionStorage.removeItem('linvuu:recarregou-aula'); } catch { /* ok */ } setAula(a); }).catch((e: unknown) => {
+    carregarAula(curso!.id, dia, explicacao).then((a) => { if (cancelado) return; try { sessionStorage.removeItem('linvuu:recarregou-aula'); } catch { /* ok */ } if(a&&uid&&LOCALE.codigo==='en'&&import.meta.env.VITE_ALVO!=='apk')rememberLesson(uid,'/curso/'+curso!.id+'/dia/'+dia);
+    setAula(a); }).catch((e: unknown) => {
       if (cancelado) return;
 
       if ((e as Error)?.message === 'EXPLICACAO_INDISPONIVEL') { setIndisponivelIdioma(true); return; }
