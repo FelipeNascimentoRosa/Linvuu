@@ -35,15 +35,15 @@ export const CONTATO: Record<'pt-BR' | 'en', TextoContato> = {
     seoDescricao: 'Como falar com a Linvuu: tire dúvidas sobre os cursos de idiomas, os livros de gramática e o seu acesso por e-mail, WhatsApp ou LinkedIn dos autores.',
   },
   en: {
-    titulo: 'Contact',
-    descricao: 'How to reach Linvuu: questions about the courses, the books or your account, by e-mail and through the authors on LinkedIn.',
-    lead: 'Questions about the courses, the books or your account? Pick whichever channel is easier for you.',
+    titulo: "Contact Linvuu",
+    descricao: "Get help with course access, books or a lesson. Email the Linvuu team or use WhatsApp.",
+    lead: "For help with access, tell us which course you opened and what happened. For a question about a sentence, include the lesson link and the line you’re working on. Leave out passwords and card details.",
     kicker: 'Talk to Linvuu',
-    autoresNota: 'The authors answer from their own profiles.',
+    autoresNota: "For account or payment questions, use the support channels above. These profiles are for professional enquiries.",
     perfilRotulo: 'LinkedIn profile',
     ariaCanais: 'Contact channels',
-    seoTitulo: 'Contact Linvuu: e-mail, WhatsApp and LinkedIn',
-    seoDescricao: 'How to reach Linvuu: questions about the online language courses, grammar books or your account, by e-mail, WhatsApp or via the authors on LinkedIn.',
+    seoTitulo: "Contact Linvuu · Course and account help",
+    seoDescricao: "Email Linvuu or use WhatsApp for help with a language lesson, a grammar book or your account. Find the authors’ professional profiles.",
   },
 };
 

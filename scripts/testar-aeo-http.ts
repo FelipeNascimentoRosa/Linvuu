@@ -137,7 +137,7 @@ try {
       assert.equal(faqs.length, faqVisivel.length ? 1 : 0, id);
       if (rota === '/' || rota === '/assinatura') {
         assert.ok(fonteReal && nomeLegalVisivel, id);
-        assert.equal(faqVisivel.length, rota === '/assinatura' ? 5 : en ? 9 : 10, id);
+        assert.equal(faqVisivel.length, rota === '/assinatura' ? (en ? 8 : 5) : en ? 9 : 10, id);
       }
       for (const faq of faqs) {
         assert.ok(Array.isArray(faq.mainEntity), id);

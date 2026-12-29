@@ -111,3 +111,7 @@ Dia 1 em /curso/{br,es,fr,de,ru}/dia/1 no .com. Três situações por curso com 
 
 ## 2026-12-29 · GLOBAL-16
 Dia 1 → página do curso nos cinco idiomas do .com. Autoavaliação corrigível, lembrete opcional local por perfil, sugestão 24/72 h, dez tarefas de transferência. Agenda existente preservada. D1/D7 somente com coortes maduras, sem estimativa real ainda. Ver docs/GLOBAL-16.md. Próximo GLOBAL-17, autoridade, método e confiança.
+2026-12-29 · GLOBAL-16 publicado #861 main a433fd05e Worker d7181d23-8b2a-4507-8817-47891c59a213. CI 13/13. QA live 9/9, armazenamento bloqueado e retorno simulado de 30 dias. Busca 143 em quatro larguras. Homes, readyz e sitemaps 200, 143 e 232 URLs. Próximo GLOBAL-17.
+
+## 2026-12-29 · GLOBAL-17
+Autoria, método, contato e FAQ em inglês. /por-que-linvuu#method-sample liga cinco diálogos com áudio às aulas. /sobre distingue cursos digitais e aulas particulares em português. Fontes e limites em docs/GLOBAL-17.md. Próximo GLOBAL-18, oferta e compra acessível.

@@ -1,3 +1,6 @@
+import {useState} from 'react';
+import {openings} from '../lib/aula/firstReply';
+import clips from '../lib/listeningClips.json';
 import { Link } from 'react-router-dom';
 import '../livros.css';
 import { LOCALE } from '../i18n';
@@ -28,6 +31,7 @@ export default function PorQue() {
             </li>
           ))}
         </ul>
+        {LOCALE.codigo==='en'&&<MethodSample/>}
       </section>
 
       <section className="pq-bloco" aria-label={x.motivosRotulo}>
@@ -50,4 +54,30 @@ export default function PorQue() {
       </section>
     </div>
   );
+}
+
+function MethodSample(){
+  const [id,pick]=useState('br');
+  const [error,setError]=useState(false);
+  const lesson=openings[id],clip=clips[id as keyof typeof clips][lesson.clip],task=lesson.steps[0];
+  return <div className="lvr-cena" id="method-sample">
+    <details><summary>Check your café order</summary><p lang="pt-BR">Um café e duas garrafas de água, por favor.</p></details>
+    <h2 className="lvr-h2">Take the next turn</h2>
+    <label>Choose a language{' '}
+      <select value={id} style={{maxWidth:'100%',font:'inherit',minHeight:44}} onChange={e=>{setError(false);pick(e.target.value)}}>
+        {Object.entries(openings).map(([code,l])=><option key={code} value={code}>{l.name}</option>)}
+      </select>
+    </label>
+    <div key={id}>
+      <p className="lvr-p"><strong lang={lesson.lang}>{clip.lines[0]}</strong> · {lesson.meaning}</p>
+      <audio controls preload="none" style={{maxWidth:'100%'}} src={clip.audio[0]} aria-label={lesson.name+' dialogue, synthetic voice'} onError={()=>setError(true)}/>
+      {error&&<p role="status">Audio unavailable. Use the line above to practise.</p>}
+      <p className="lvr-p">{task.goal}</p>
+      <details><summary>Compare your reply</summary>
+        <p lang={lesson.lang}><strong>{task.examples[0]}</strong></p>
+        <p>{task.grammar}</p>
+      </details>
+      <p className="lvr-p"><Link to={'/curso/'+id+'/dia/1'}>Continue in lesson 1 · {lesson.name}</Link></p>
+    </div>
+  </div>
 }
