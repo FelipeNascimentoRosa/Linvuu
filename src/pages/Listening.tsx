@@ -98,7 +98,7 @@ export default function Listening({guide}:{guide:Guide}) {
     <AudioLab id={id} name={name} lang={lang}/>
     <h2>What comes after listening?</h2>
     <p>Try the first two lessons free. In the full course, work through dialogues, grammar and exercises with explanations in English.</p>
-    <div className="listen-row"><Link to={'/curso/'+id}>Explore the {name} course</Link><Link to="/assinatura">Compare plans</Link></div>
+    <div className="listen-row"><Link to={'/curso/'+id+'/dia/1'}>Build your own reply in lesson 1</Link><Link to={'/curso/'+id}>Explore the {name} course</Link><Link to="/assinatura">Compare plans</Link></div>
     <Link to={'/gramatica/'+id+'/200-most-common-words'}>Review 200 common words</Link>
   </div>;
 }

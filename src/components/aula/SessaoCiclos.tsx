@@ -1,3 +1,5 @@
+import {FirstReply} from './FirstReply';
+import {openings} from '../../lib/aula/firstReply';
 import { gruposDoCurso } from '../../lib/content';
 import { Memoria, Retomada, useDificuldade } from './Memoria';
 import { Laboratorio } from './Laboratorio';
@@ -960,7 +962,7 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
         const { curto, resto } = etapa.objetivo ? objetivoCurto(etapa.objetivo) : { curto: C.semObjetivo(sessao.duracaoMin), resto: '' };
         return (
           <>
-            {piloto ? (
+            {piloto && LOCALE.codigo==='en' && import.meta.env.VITE_ALVO!=='apk' && openings[idioma] ? <FirstReply id={idioma} uid={uidAtual} rate={vel}/> : piloto ? (
               <AberturaPiloto piloto={piloto} idioma={idioma} jaAcertou={aberturaOk} aoAcertar={() => setAberturaOk(true)} />
             ) : (
               <p className={css.lead}><TextoComIdioma texto={curto} idioma={idioma} /></p>
