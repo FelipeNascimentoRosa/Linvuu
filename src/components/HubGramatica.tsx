@@ -1,3 +1,4 @@
+import {IntentLibrary} from '../components/IntentLibrary';
 import { fotoWebp } from '../lib/fotoWebp';
 import { useEffect, useState } from 'react';
 import { altDaFoto } from "../lib/fotosIdiomas";
@@ -123,13 +124,14 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
               {comGuias > 1 && <div><dt>{x.idiomas}</dt><dd>{comGuias}</dd></div>}
             </dl>
           )}
-          <p className="hg-acoes">
+          <p className="hg-acoes">{codigo==='en' && <a className="hg-link" href="#intent-library">Find a rule by question ↓</a>}
             <Link className="btn btn-primary" to={x.comecarPara} data-cta="hub_gramatica_comecar">{x.comecar}</Link>
             <Link className="hg-link" to={x.gratisPara} data-cta="hub_gramatica_gratis">{v.cta}</Link>
           </p>
         </div>
       </section>
 
+      {codigo==='en' && <IntentLibrary/>}
       <section aria-labelledby="hg-idiomas">
         <h2 id="hg-idiomas" className="pagina-h2">{x.escolha}</h2>
         <ul className="hg-idiomas">
@@ -238,3 +240,4 @@ export function HubGramatica({ codigo, idiomas, h1, lead }: { codigo: 'pt-BR' | 
     </>
   );
 }
+

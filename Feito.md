@@ -91,3 +91,7 @@ Alemão para anglófonos em /curso/de#german-scenes. Restaurante, estação e mo
 
 ## 2026-12-28 · GLOBAL-10
 Russo para anglófonos em /curso/ru#russian-scenes. Seis cenas, 12 escolhas explicadas, 12 desafios e 24 modelos. Dois novos guias de cirílico e acusativo. Catálogo .com com 143 URLs e 28 guias de contraste. Autoria de Felipe e Luiza, aulas ao vivo em português, Udemy separada. Ver docs/GLOBAL-10.md. Próximo GLOBAL-11, depois GLOBAL-13 pois o 12 já foi feito.
+2026-12-28 · GLOBAL-10 publicado #856 main 570869f20 Worker 6be3f74d-9130-4482-9fb1-9a55ea6c6a72. CI 13/13 após corrigir largura. QA live repetido sem alteração após timeout em 390. Seis cenas em 320/390/1440, busca 143 em quatro larguras, /russo-online em inglês explicita português, duas URLs no sitemap internacional. Ambos os domínios 200 em home, readyz e sitemap. Próximo GLOBAL-11.
+
+## 2026-12-28 · GLOBAL-11
+Biblioteca por intenção em /gramatica, /glossario, /materiais-gratuitos e seis índices de idioma no .com. Vinte entradas de significado, som, situação e regra. Cinco práticas de trem no guia de transporte. Busca local com perguntas em inglês e vínculos dos 28 guias. Tabela do glossário ajustada para 320 px. Mantidas as 143 URLs e a revisão humana. Evidência e QA em docs/GLOBAL-11.md. Próximo GLOBAL-13, GLOBAL-12 já concluído.

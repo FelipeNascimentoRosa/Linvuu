@@ -529,6 +529,7 @@ main.site-camadas{min-height:100vh}
 .gl-tabela tr:last-child td{border-bottom:0}
 .gl-tabela td:first-child{font-weight:600;width:45%}
 .gl-palavra{display:inline-flex;align-items:center;gap:10px}
+@media(max-width:420px){.gl-tabela{overflow-wrap:anywhere}.gl-tabela :is(th,td){padding-inline:6px}.gl-palavra{gap:5px}}
 .gl-ouvir{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-8px 0;border:1px solid var(--site-borda-cartao);border-radius:50%;background:var(--papel);color:var(--verde-floresta);cursor:pointer}
 .gl-ouvir:hover,.gl-ouvir[data-tocando]{background:var(--verde-floresta);color:var(--papel)}
 .gl-ouvir:focus-visible{outline:3px solid var(--site-ocre-texto);outline-offset:2px}

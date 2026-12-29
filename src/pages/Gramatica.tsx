@@ -1,3 +1,4 @@
+import {IntentLibrary} from '../components/IntentLibrary';
 import { LanguageGuides } from '../components/LanguageGuides';
 import { BibliotecaRu } from './BibliotecaRu';
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
@@ -82,6 +83,7 @@ export default function Gramatica() {
     <div className="pagina">
       <Navegacao pai={`/curso/${curso.id}`} trilha={[{ rotulo: t.geral.inicio, para: '/' }, { rotulo: curso.nome, para: `/curso/${curso.id}` }, { rotulo: t.nav.gramatica }]} />
       <h1 className="pagina-h1">{g.titulo(curso.nome)}</h1>
+      {!APK && LOCALE.codigo==='en' && <IntentLibrary language={curso.id}/>}
       {!APK && LOCALE.codigo === 'en' && curso.id === 'ru' ? <section aria-labelledby="ru-cases">
         <h2 className="pagina-h2" id="ru-cases">The six Russian cases with one noun</h2>
         <p>Start with the job of the word. In each sentence below, <i lang="ru">кни́га</i> means “book”. Its ending tells you how it fits into the sentence.</p>

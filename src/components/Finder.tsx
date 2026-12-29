@@ -17,7 +17,10 @@ export function SearchPanel(){
  const saved=useRef({origin:'',key:'',scroll:0,page:0,path:''});
  function load(){fail(false);void import('../lib/globalSearch').then(setEngine).catch(()=>fail(true))}
  useEffect(()=>{
-  function open(){
+  function open(event:Event){
+   if(event instanceof CustomEvent && typeof event.detail?.language==='string'){
+    language(event.detail.language);category('');query('');
+   }
    if(!engine)load();
    dialog.current?.showModal();input.current?.focus();
   }
@@ -48,7 +51,7 @@ export function SearchPanel(){
  const first=list.current?.querySelector('a');
  if(e.key==='ArrowDown' && first){e.preventDefault();first.focus()}
  if(e.key==='Enter' && text.trim() && first){e.preventDefault();first.click()}
- }} aria-label="Search in English or the language you’re learning" data-clarity-mask="true" autoComplete="off" maxLength={100} placeholder="Try “check in”, “où” or “школе”" value={text} onChange={e=>query(e.target.value)}/>
+ }} aria-label="Search in English or the language you’re learning" data-clarity-mask="true" className="ph-no-capture" autoComplete="off" maxLength={100} placeholder="Try “I missed the train” or “школе”" value={text} onChange={e=>query(e.target.value)}/>
  <small id="find-hint">Type to search · Enter opens the first match · ↓ to browse</small>
  <div className="find-filters"><select aria-label="Language" value={lang} onChange={e=>language(e.target.value)}><option value="">All languages</option>{travelLanguages.map(l=><option key={l.id} value={l.id}>{l.name}</option>)}</select>
  <select aria-label="Material" value={type} onChange={e=>category(e.target.value)}><option value="">All materials</option>{categories.map(t=><option key={t}>{t}</option>)}</select></div>
@@ -61,7 +64,7 @@ export function SearchPanel(){
  const next=e.key==='ArrowUp'?current.previousElementSibling??input.current:current.nextElementSibling;
  if(next instanceof HTMLElement)next.focus();
  }} className="find-list" aria-label="Search results" role="navigation" ref={list} data-clarity-mask="true">
- {error?<button type="button" onClick={load}>Try again</button>:engine&&!results.length?<p>Try a shorter phrase or clear the filters. {type==='Free chapter'&&'Free book chapters are available in Brazilian Portuguese.'}</p>:null}
+ {error?<button type="button" onClick={load}>Try again</button>:engine&&!results.length?<p>Try “order food”, “pronunciation” or a single word. Clear filters to search all languages. {type==='Free chapter'&&'Free book chapters are available in Brazilian Portuguese.'}</p>:null}
  {results.map(r=><Link key={r.path} to={r.path} onClick={e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  saved.current={origin:location.pathname+location.hash,key:location.key,scroll:list.current?.scrollTop??0,page:window.scrollY,path:r.path};
