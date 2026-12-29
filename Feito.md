@@ -103,3 +103,7 @@ Biblioteca por intenção em /gramatica, /glossario, /materiais-gratuitos e seis
 
 ## 2026-12-28 · GLOBAL-14
 Audioteca em /gramatica/{br,es,fr,de,ru}/beginner-listening-practice#audio-library. 926 MP3 públicos distintos, 59 frases de viagem com MP3, 1.325 pendências únicas para triagem. Rodadas de cinco, repetição com pausa, ditado opcional, pistas, transcrição e revisão. Sem créditos externos. Testes e limites em docs/GLOBAL-14.md. Próximo GLOBAL-15.
+2026-12-29 · GLOBAL-14 publicado #859 main 28530f97a Worker 3792573c-97d6-4cb2-b8cd-dedde0e3cd66. CI 13/13. QA live Chromium e WebKit emulados nos cinco idiomas a 390 px, fr e ru a 320/1440. Escuta sem texto contabilizada ao vivo em francês. Homes, readyz e sitemaps 200. Fila local em plano-30/GLOBAL-14/pending.csv. Próximo GLOBAL-15.
+
+## 2026-12-29 · GLOBAL-15
+Dia 1 em /curso/{br,es,fr,de,ru}/dia/1 no .com. Três situações por curso com resposta livre, fala ou sinais sem gravação. Áudio opcional no diálogo inicial, explicação gramatical em inglês, comparação com 61 exemplos e nova tentativa de memória. Só a situação fica na aba, por conta e idioma. Não concede progresso de curso. Testes e limites em docs/GLOBAL-15.md. Próximo GLOBAL-16, progresso e retorno útil.
