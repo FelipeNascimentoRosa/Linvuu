@@ -35,7 +35,7 @@ export function SearchPanel(){
     window.scrollTo({top:prev.page,behavior:'instant'});
     if(list.current){
      list.current.scrollTop=prev.scroll;
-     Array.from(list.current.querySelectorAll('a')).find(a=>a.pathname===prev.path)?.focus({preventScroll:true});
+     Array.from(list.current.querySelectorAll('a')).find(a=>a.dataset.resource===prev.path)?.focus({preventScroll:true});
     }
    });
    return ()=>cancelAnimationFrame(frame);
@@ -65,9 +65,9 @@ export function SearchPanel(){
  if(next instanceof HTMLElement)next.focus();
  }} className="find-list" aria-label="Search results" role="navigation" ref={list} data-clarity-mask="true">
  {error?<button type="button" onClick={load}>Try again</button>:engine&&!results.length?<p>Try “order food”, “pronunciation” or a single word. Clear filters to search all languages. {type==='Free chapter'&&'Free book chapters are available in Brazilian Portuguese.'}</p>:null}
- {results.map(r=><Link key={r.path} to={r.path} onClick={e=>{
+ {results.map(r=><Link key={r.path+r.id+r.scene} to={r.path} state={r.scene===undefined?undefined:{scene:r.scene,language:r.id}} data-resource={r.path+r.id+r.scene} onClick={e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
- saved.current={origin:location.pathname+location.hash,key:location.key,scroll:list.current?.scrollTop??0,page:window.scrollY,path:r.path};
+ saved.current={origin:location.pathname+location.hash,key:location.key,scroll:list.current?.scrollTop??0,page:window.scrollY,path:r.path+r.id+r.scene};
  requestAnimationFrame(()=>document.getElementById("conteudo-principal")?.focus({preventScroll:true}));
  dialog.current?.close();
  }}><small>{[r.language,r.kind].filter(Boolean).join(' · ')}</small><strong>{r.title} <span aria-hidden="true">→</span></strong>{r.example&&<span>{r.example}</span>}</Link>)}

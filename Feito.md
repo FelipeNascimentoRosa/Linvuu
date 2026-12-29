@@ -95,3 +95,7 @@ Russo para anglófonos em /curso/ru#russian-scenes. Seis cenas, 12 escolhas expl
 
 ## 2026-12-28 · GLOBAL-11
 Biblioteca por intenção em /gramatica, /glossario, /materiais-gratuitos e seis índices de idioma no .com. Vinte entradas de significado, som, situação e regra. Cinco práticas de trem no guia de transporte. Busca local com perguntas em inglês e vínculos dos 28 guias. Tabela do glossário ajustada para 320 px. Mantidas as 143 URLs e a revisão humana. Evidência e QA em docs/GLOBAL-11.md. Próximo GLOBAL-13, GLOBAL-12 já concluído.
+2026-12-28 · GLOBAL-11 publicado #857 main 778aa271e Worker 6eae1572-0155-444a-8a99-7db2be1ae91c. CI 13/13 após repetir APK por 429 do Maven. QA live após propagação e espera de carregamento em scripts/qa-global11.mjs. HTML inicial de nove índices, oito percursos em 320/390/1440, busca 143 em quatro larguras. Homes, readyz e sitemaps 200, BR 232. Levar esta linha e a espera do teste na próxima branch. Próximo GLOBAL-13.
+
+## 2026-12-28 · GLOBAL-13
+/travel-phrasebook#everyday em cinco idiomas. 50 paradas ampliadas e 25 cenas de cotidiano. Consulta rápida e conversa, duas respostas, correção de mal-entendido, variação sem modelo e aula relacionada. As 400 frases mantêm chaves e áudio originais. Novas cenas em texto. Busca por situação e idioma. Evidência em docs/GLOBAL-13.md. Próximo GLOBAL-14.

@@ -1,5 +1,6 @@
 import recordings from '../src/lib/travelRecordings.json' with {type:'json'};
 import {workshops} from '../src/lib/travelWorkshops.ts';
+import {createHash as travelHash} from 'node:crypto';
 import {travelLines} from '../src/lib/travelLines.ts';
 import {trips,travelHome} from '../src/lib/travel.ts';
 import {statSync} from 'node:fs';
@@ -223,6 +224,8 @@ try {
       }
     }
     assert.equal(trips.length,50);
+    // The saved path#index keys refer to these original lines. Require a migration before reordering.
+    assert.equal(travelHash('sha256').update(JSON.stringify(travelLines)).digest('hex'),'abc617e4603e125f09c76fbdd4cbe8ca87e6221d7261ea5e1e205052e676a833','Preserve linvuu:travel:v1 mapping');
     for(const trip of trips){
       if(trip.index>=5){
         const task=workshops[trip.language.id][trip.index-5];

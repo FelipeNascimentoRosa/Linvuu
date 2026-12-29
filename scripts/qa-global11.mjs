@@ -21,7 +21,7 @@ for(const page of ['/gramatica','/glossario','/materiais-gratuitos',...ids.map(i
  const html=process.env.LIVE?await response.text():await p.locator("#intent-library").evaluate(el=>el.outerHTML);
  assert(html.includes('id="intent-library"'),page+' initial HTML');
  assert.equal((html.match(/aria-label="Practise (rule|meaning|situation|sound) in /g)||[]).length,4*count,page);
- await lib.waitFor();await p.waitForTimeout(450);
+ await lib.waitFor();await p.waitForLoadState('load');await p.waitForTimeout(process.env.LIVE?1800:450);
  const decline=p.locator('.analytics-consent-recusar');
  if(await decline.isVisible())await decline.press('Enter');
  assert.equal(await lib.locator('details').count(),count);
