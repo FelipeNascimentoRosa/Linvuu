@@ -65,6 +65,10 @@ export function carregarDb() {
 const ERROS = T.erros;
 export const mensagemDeErro = (e: unknown) => {
   const code = (e as { code?: string })?.code ?? '';
-  if (!ERROS[code]) console.warn('[linvuu] erro de login:', code || e);
+  if(LOCALE.codigo==='en'){
+    if(['auth/user-token-expired','auth/invalid-user-token','auth/requires-recent-login'].includes(code))return 'Your session has expired. Sign in again to continue.';
+    if(code==='auth/web-storage-unsupported')return 'This browser blocks sign-in storage. Allow site data or try another browser.';
+    return ERROS[code]??ERROS.padrao;
+  }
   return ERROS[code] ?? `${ERROS.padrao}${code ? ` (${code})` : ''}`;
 };

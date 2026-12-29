@@ -121,3 +121,7 @@ Autoria, método, contato e FAQ em inglês. /por-que-linvuu#method-sample liga c
 Comparação da amostra e assinatura em USD, renovação, cancelamento e retorno à prática na aba por até duas horas. Testes de teclado, falhas e acesso com Stripe simulada, sem cobrança real. Ver docs/GLOBAL-18.md. Próximo GLOBAL-19, área do aluno, suporte e recuperação.
 
 GLOBAL-18 · #863 main cdb55c03a publicado com 13/13. O teste em produção detectou perda da origem em navegação HTML antes do React. Correção complementar recupera apenas caminhos permitidos do mesmo domínio sem parâmetros nem fragmentos.
+2026-12-29 · GLOBAL-18 publicado #863 e #864 main bef604f0e Worker 1a36419d-03d4-46e0-a76f-09fc43e6be68. CI 13/13 em ambos. QA live teclado, retorno imediato e normal em 320/390/1440, busca e dois domínios 200. Stripe simulada. Próximo GLOBAL-19.
+
+## 2026-12-29 · GLOBAL-19
+Área do aluno em /assinatura, última aula por perfil e navegador, atalhos de plano e suporte, validação em inglês, recuperação com destino permitido e saída segura. Ver docs/GLOBAL-19.md. Perfis e recuperação simulados. Próximo GLOBAL-20, qualidade final e crescimento.

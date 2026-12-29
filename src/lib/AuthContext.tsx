@@ -1,7 +1,9 @@
+import { recoverySuffix } from './studentSession';
+import { rememberPractice } from './practiceReturn';
 import { createContext, ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { authConfigurado, carregarAuth } from './firebase';
 import { garantirPerfil } from './perfil';
-import { comPrefixo } from '../i18n';
+import { comPrefixo, LOCALE } from '../i18n';
 import { definirUsuarioProgresso } from './progresso';
 import { limparAudioPrivado } from './audio';
 import { analytics } from './analytics';
@@ -16,7 +18,7 @@ interface Ctx {
   entrarComGoogle: () => Promise<void>;
   entrarComEmail: (email: string, senha: string) => Promise<void>;
   criarConta: (nome: string, email: string, senha: string) => Promise<void>;
-  recuperarSenha: (email: string) => Promise<void>;
+  recuperarSenha: (email: string, destino?:string) => Promise<void>;
   sair: () => Promise<void>;
 }
 
@@ -44,7 +46,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let parar = () => {};
     carregarAuth().then(({ auth, m }) => {
       if (cancelado) return;
+      let previous:string|undefined;
       parar = m.onAuthStateChanged(auth, (u) => {
+        if(previous&&previous!==u?.uid)rememberPractice(null);
+        previous=u?.uid;
         definirUsuarioProgresso(u?.uid ?? null);
         limparAudioPrivado();
         setUsuario(u ? paraUsuario(u) : null);
@@ -97,10 +102,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       void garantirPerfil(cred.user.uid, paraUsuario(cred.user).nome, cred.user.email ?? email.trim())
         .finally(() => { criandoConta.current = false; });
     },
-    recuperarSenha: async (email) => {
+    recuperarSenha: async (email,destino='') => {
       const { auth, m } = await carregarAuth();
       // depois de criar a nova senha, o link do e-mail traz a pessoa de volta para «Entrar», no idioma em que ela estava
-      await m.sendPasswordResetEmail(auth, email.trim(), { url: `${window.location.origin}${comPrefixo('/entrar')}` }).catch((e) => {
+      await m.sendPasswordResetEmail(auth, email.trim(), { url: `${window.location.origin}${comPrefixo('/entrar')}${LOCALE.codigo==='en'?recoverySuffix(destino):''}` }).catch((e) => {
         // domínio fora da lista autorizada do Firebase: manda o e-mail sem o link de volta
         if ((e as { code?: string })?.code === 'auth/user-not-found') return;
         if (/continue-uri/.test((e as { code?: string })?.code ?? '')) return m.sendPasswordResetEmail(auth, email.trim()).catch((erro) => { if ((erro as { code?: string })?.code !== 'auth/user-not-found') throw erro; });

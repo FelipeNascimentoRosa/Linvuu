@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {rememberLesson,lastLesson,recoverySuffix} from '../src/lib/studentSession';
+const values=new Map<string,string>();
+Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:(k:string)=>values.get(k),setItem:(k:string,v:string)=>values.set(k,v)}});
+rememberLesson('A','/curso/ru/dia/4');
+rememberLesson('B','/curso/br/dia/3');
+rememberLesson('A','https://other.example');
+assert.equal(lastLesson('A')?.id,'ru');
+assert.equal(lastLesson('B')?.id,'br');
+assert.equal(lastLesson('C'),undefined);
+for(const path of ['//other.example','/assinatura?auto=1','/entrar','/excluir-conta?auto=1'])assert.equal(recoverySuffix(path),'');
+assert.equal(recoverySuffix('/curso/ru/dia/4?anything=1#x'),'?proximo=%2Fcurso%2Fru%2Fdia%2F4');
+Object.defineProperty(globalThis,'localStorage',{get(){throw Error('blocked')}});
+rememberLesson('A','/curso/ru/dia/2');
+assert.equal(lastLesson('A'),undefined);
+console.log('Student bookmark and recovery paths OK');

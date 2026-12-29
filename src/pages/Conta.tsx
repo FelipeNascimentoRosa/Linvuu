@@ -4,7 +4,7 @@ import { useAuth } from '../lib/AuthContext';
 import { googleAtivo, mensagemDeErro } from '../lib/firebase';
 import { emailOficial } from '../config/site';
 import { usePageTitle } from '../lib/usePageTitle';
-import { useT } from '../i18n';
+import { LOCALE, useT } from '../i18n';
 
 const GoogleG = () => (
   <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
@@ -31,25 +31,39 @@ export default function Conta({ modo }: { modo: 'entrar' | 'cadastro' }) {
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
+  const en=LOCALE.codigo==='en';
+  const [field,invalid]=useState('');
+  const alert=useRef<HTMLParagraphElement>(null);
+  function reject(id:string,message:string){
+    invalid(id);setAviso('');setErro(message);
+    requestAnimationFrame(()=>document.getElementById(id)?.focus());
+  }
   const [erro, setErro] = useState('');
   const [aviso, setAviso] = useState('');
   const [ocupado, setOcupado] = useState(false);
 
+  useEffect(()=>{setSenha('');setErro('');setAviso('');invalid('')},[modo]);
   useEffect(() => { if (usuario) nav(destino, { replace: true }); }, [usuario, destino, nav]);
 
   const executar = async (fn: () => Promise<void>) => {
-    setErro(''); setAviso(''); setOcupado(true);
-    try { await fn(); } catch (e) { setErro(mensagemDeErro(e)); } finally { setOcupado(false); }
+    invalid('');setErro(''); setAviso(''); setOcupado(true);
+    try { await fn(); } catch (e) { setErro(mensagemDeErro(e));requestAnimationFrame(()=>alert.current?.focus()); } finally { setOcupado(false); }
   };
   const enviar = (e: FormEvent) => {
     e.preventDefault();
+    if(en){
+      if(cadastro&&!nome.trim())return reject('c-nome','Enter your name.');
+      if(!email.trim()||!emailInput.current?.validity.valid)return reject('c-email','Enter a valid email address.');
+      if(senha.length<6)return reject('c-senha','Enter your password (at least 6 characters).');
+    }
     executar(() => (cadastro ? criarConta(nome, email, senha) : entrarComEmail(email, senha)));
   };
   const esqueci = () => {
     setAviso('');
+    if(en&&(!email.trim()||!emailInput.current?.validity.valid))return reject('c-email','Enter your account email above to request a reset link.');
     if (!email.trim()) { setErro(c.digiteEmail); emailInput.current?.focus(); return; }
     if (!emailInput.current?.reportValidity()) return;
-    executar(async () => { await recuperarSenha(email); setAviso(c.linkEnviado); });
+    executar(async () => { await recuperarSenha(email,destino); setAviso(c.linkEnviado); });
   };
   const outra = cadastro ? '/entrar' : '/cadastro';
 
@@ -76,23 +90,23 @@ export default function Conta({ modo }: { modo: 'entrar' | 'cadastro' }) {
           </>
         )}
 
-        <form onSubmit={enviar} aria-busy={ocupado} aria-label={cadastro ? c.criarH : c.entrarH}>
+        <form key={modo} noValidate={en} onSubmit={enviar} aria-busy={ocupado} aria-label={cadastro ? c.criarH : c.entrarH}>
           {cadastro && (
             <div className="search-field">
               <label htmlFor="c-nome">{c.nome}</label>
-              <input id="c-nome" autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} required maxLength={100} disabled={!configurado || ocupado} />
+              <input id="c-nome" aria-invalid={field==="c-nome"||undefined} aria-describedby={field==="c-nome"? "account-error":undefined} autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} required maxLength={100} disabled={!configurado || ocupado} />
             </div>
           )}
           <div className="search-field">
             <label htmlFor="c-email">{c.email}</label>
-            <input id="c-email" ref={emailInput} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required disabled={!configurado || ocupado} />
+            <input id="c-email" aria-invalid={field==="c-email"||undefined} aria-describedby={field==="c-email"? "account-error":undefined} ref={emailInput} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required disabled={!configurado || ocupado} />
           </div>
           <div className="search-field">
             <label htmlFor="c-senha">{c.senha}</label>
-            <input id="c-senha" type="password" autoComplete={cadastro ? 'new-password' : 'current-password'} minLength={6} value={senha} onChange={(e) => setSenha(e.target.value)} required disabled={!configurado || ocupado} />
+            <input id="c-senha" aria-invalid={field==="c-senha"||undefined} aria-describedby={field==="c-senha"? "account-error":undefined} type="password" autoComplete={cadastro ? 'new-password' : 'current-password'} minLength={6} value={senha} onChange={(e) => setSenha(e.target.value)} required disabled={!configurado || ocupado} />
             {cadastro && <small>{c.minimo}</small>}
           </div>
-          {erro && <p className="conta-erro" role="alert">{erro}</p>}
+          {erro && <p id="account-error" ref={alert} tabIndex={-1} className="conta-erro" role="alert">{erro}</p>}
           {aviso && <p className="conta-ok" role="status">{aviso}</p>}
           <button type="submit" className="btn btn-primary btn-cheio" disabled={!configurado || ocupado}>{ocupado ? t.geral.aguarde : cadastro ? c.criarBtn : c.entrarBtn}</button>
           {!cadastro && <button type="button" className="link conta-esqueci" onClick={esqueci} disabled={!configurado || ocupado}>{c.esqueci}</button>}
@@ -100,6 +114,7 @@ export default function Conta({ modo }: { modo: 'entrar' | 'cadastro' }) {
 
         {cadastro && <p className="conta-aceite">{c.aceite[0]} <Link to="/termos">{c.aceite[1]}</Link> {c.aceite[2]} <Link to="/privacidade">{c.aceite[3]}</Link>.</p>}
         <p className="conta-troca">{cadastro ? c.jaTem : c.naoTem} <Link to={`${outra}${destino !== '/' ? `?proximo=${encodeURIComponent(destino)}` : ''}`}>{cadastro ? c.entrarBtn : c.cadastreGratis}</Link></p>
+        {en&&<p className="conta-ajuda"><Link to="/contato">Get help signing in</Link> · <Link to="/privacidade">Privacy</Link></p>}
         <p className="conta-ajuda">{c.ajuda} <a href={`mailto:${emailOficial()}`}>{emailOficial()}</a></p>
       </div>
     </div>

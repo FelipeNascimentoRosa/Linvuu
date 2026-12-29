@@ -12,13 +12,15 @@ const T = {
 
 type Etapa = 'inicio' | 'confirmar' | 'ocupado' | 'feito' | 'erro' | 'sem-login';
 
-export function ExclusaoDireta({ origem }: { origem: 'app' | 'site' }) {
+export function ExclusaoDireta({ origem,completed,onDone }: { origem: 'app' | 'site';completed?:boolean;onDone?:()=>void }) {
   const t = T[LOCALE.codigo], { usuario } = useAuth();
   const [etapa, setEtapa] = useState<Etapa>('inicio');
+  if(completed)return <p role="status">{t.feito}</p>;
   if (!usuario && etapa !== 'feito') return null;
   const enviar = async () => {
     setEtapa('ocupado');
-    const r = await pedirExclusaoDaConta(origem);
+    const r = await pedirExclusaoDaConta(origem,usuario?.uid);
+    if(r==='ok')onDone?.();
     setEtapa(r === 'ok' ? 'feito' : r === 'sem-login' ? 'sem-login' : 'erro');
   };
   const msg = etapa === 'feito' ? t.feito : etapa === 'erro' ? t.erro : etapa === 'sem-login' ? t.semLogin : etapa === 'ocupado' ? t.ocupado : '';
@@ -27,7 +29,7 @@ export function ExclusaoDireta({ origem }: { origem: 'app' | 'site' }) {
       <h3 id="exclusao-direta-titulo">{t.titulo}</h3>
       {etapa !== 'feito' && <p>{t.texto}</p>}
       {(etapa === 'inicio' || etapa === 'erro' || etapa === 'sem-login') && <button type="button" className="btn btn-ghost" onClick={() => setEtapa('confirmar')}>{t.botao}</button>}
-      {etapa === 'confirmar' && <><p>{t.aviso}</p><button type="button" className="btn btn-primary" onClick={() => void enviar()}>{t.confirmar}</button> <button type="button" className="btn btn-ghost" onClick={() => setEtapa('inicio')}>{t.cancelar}</button></>}
+      {etapa === 'confirmar' && <><p role="alert">{t.aviso}</p><button type="button" className="btn btn-primary" onClick={() => void enviar()}>{t.confirmar}</button> <button type="button" autoFocus className="btn btn-ghost" onClick={() => setEtapa('inicio')}>{t.cancelar}</button></>}
       <p role="status" aria-live="polite">{msg}</p>
     </div>
   );

@@ -1,3 +1,4 @@
+import {StudentPanel} from '../components/StudentPanel';
 import {referringPractice, practicePath, recallPractice, rememberPractice} from '../lib/practiceReturn';
 import Ritmo from '../components/Ritmo';
 import { cursoDaAmostra } from '../components/ContinuidadeGratis';
@@ -22,6 +23,10 @@ import { Avaliacoes } from '../components/Avaliacoes';
 import '../site-publico.css';
 
 export default function Assinatura() {
+  const {usuario}=useAuth();
+  return <AccountPage key={usuario?.uid??null}/>;
+}
+function AccountPage() {
   const t = useT();
   const s = t.assinatura;
   const route=useLocation();
@@ -138,9 +143,11 @@ export default function Assinatura() {
     <div className={pt ? 'pagina site-publico site-assinatura' : 'pagina'}>
       <Navegacao pai="/" trilha={[{ rotulo: t.geral.inicio, para: '/' }, { rotulo: s.titulo }]} />
       {/* h1 com a intenção de quem chega aqui: preço (auditoria seo-skills/marketingskills, 13/11/2026). */}
-      <h1 className="pagina-h1">{pt ? 'Planos e preços da Linvuu' : 'Linvuu pricing'}</h1>
+      <h1 className="pagina-h1">{pt ? 'Planos e preços da Linvuu' : usuario?'My account':'Linvuu pricing'}</h1>
       <div id="oferta-atual" />
+      {!pt&&usuario&&import.meta.env.VITE_ALVO!=='apk'&&<StudentPanel unavailable={a.indisponivel} retry={a.recarregar}/>}
       {usuario && <Ritmo />}
+      {!pt&&usuario&&<h2 className="pagina-h2" id="account-access" tabIndex={-1}>Plan and access</h2>}
       {carregando || (usuario && a.carregando) ? <p className="resultado" role="status">{t.geral.carregando}</p> : (
         <div className="texto-legal lv-assinatura">
           {practice&&<p className="nota"><Link data-practice-return="" to={practice.path}>{a.ativa?'Continue studying':'Return to practice'} · {cursoDaAmostra(practice.id)?.nome??practice.id.toUpperCase()}</Link></p>}
