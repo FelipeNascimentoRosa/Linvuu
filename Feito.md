@@ -115,3 +115,7 @@ Dia 1 → página do curso nos cinco idiomas do .com. Autoavaliação corrigíve
 
 ## 2026-12-29 · GLOBAL-17
 Autoria, método, contato e FAQ em inglês. /por-que-linvuu#method-sample liga cinco diálogos com áudio às aulas. /sobre distingue cursos digitais e aulas particulares em português. Fontes e limites em docs/GLOBAL-17.md. Próximo GLOBAL-18, oferta e compra acessível.
+2026-12-29 · GLOBAL-17 publicado #862 main 1e227864c Worker 11cd241a-9f2b-46c1-9dd0-fc083a369f90. CI 13/13. QA ao vivo 5 diálogos em 320/390/1440, autoria, FAQ, contato dos dois domínios sem envio. Busca 143 em quatro larguras. Homes, readyz e sitemaps 200. Próximo GLOBAL-18.
+
+## 2026-12-29 · GLOBAL-18
+Comparação da amostra e assinatura em USD, renovação, cancelamento e retorno à prática na aba por até duas horas. Testes de teclado, falhas e acesso com Stripe simulada, sem cobrança real. Ver docs/GLOBAL-18.md. Próximo GLOBAL-19, área do aluno, suporte e recuperação.

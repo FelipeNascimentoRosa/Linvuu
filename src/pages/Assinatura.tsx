@@ -1,3 +1,4 @@
+import {practicePath, recallPractice, rememberPractice} from '../lib/practiceReturn';
 import Ritmo from '../components/Ritmo';
 import { cursoDaAmostra } from '../components/ContinuidadeGratis';
 import { destaqueConsentido } from '../lib/experimentoPlanos';
@@ -23,7 +24,11 @@ import '../site-publico.css';
 export default function Assinatura() {
   const t = useT();
   const s = t.assinatura;
-  const origem = cursoDaAmostra(useLocation().state?.amostra);
+  const route=useLocation();
+  const origem = cursoDaAmostra(route.state?.amostra);
+  const practice=LOCALE.codigo==='en' ? practicePath(route.state?.practice) ?? (origem?practicePath('/curso/'+origem.id):recallPractice()) : undefined;
+  const language=practice?.id??origem?.id;
+  useEffect(()=>{if(practice&&route.state?.practice)rememberPractice(practice.path)},[practice?.path,route.state]);
   const [destaque, alterarDestaque] = useState<ReturnType<typeof destaqueConsentido>>();
   useEffect(()=>{
     const aplicar = () => alterarDestaque(destaqueConsentido());
@@ -48,7 +53,7 @@ export default function Assinatura() {
   const a = useAssinatura();
   const [params, setParams] = useSearchParams();
   // Retorno do Stripe não é confirmação de pagamento (Pix e boleto são assíncronos).
-  useEffect(() => { if (params.get('ok') === '1') void analytics.capture('checkout_returned', { page: 'plans' }); }, [params]);
+  useEffect(() => { if (params.get('ok') === '1') void analytics.capture('checkout_returned', { page: 'plans',study_language:language }); }, [params,language]);
 
   const voltou = params.get('ok') === '1';
   const sessaoRetorno = params.get('session_id');
@@ -61,7 +66,7 @@ export default function Assinatura() {
       compraMedida.current = sessaoRetorno;
       // Não enviar o identificador da sessão ou do usuário. Evento de diagnóstico
       // do retorno; receita e conversão única continuam sendo medidas no servidor.
-      await analytics.capture('purchase_verified_client', { page: 'plans', billing_plan: r.plano,
+      await analytics.capture('purchase_verified_client', { page: 'plans', billing_plan: r.plano, study_language:language,
         domain: LOCALE.codigo === 'pt-BR' ? 'linvuu.com.br' : 'linvuu.com', currency: r.moeda?.toUpperCase() });
     }).catch(() => {});
     return () => { vivo = false; };
@@ -96,8 +101,8 @@ export default function Assinatura() {
   useEffect(()=>{
     if(!pronto || visto.current || !analytics.configured() || analytics.choice()!=='yes' || (!escolhido && !variante)) return;
     visto.current=true;
-    void analytics.capture('view_pricing',{page:'plans',study_language:origem?.id,plan_highlight:variante});
-  },[pronto,origem?.id,variante]);
+    void analytics.capture('view_pricing',{page:'plans',study_language:language,plan_highlight:variante});
+  },[pronto,language,variante]);
   useEffect(() => {
     if (escolhido === 'anual' || escolhido === 'anual-pix') setMeioAno(escolhido);
   }, [escolhido]);
@@ -110,19 +115,21 @@ export default function Assinatura() {
     setOcupado(true);
     setErro('');
     void abrir('checkout', escolhido).catch((e) => {
-      void analytics.capture('checkout_error', { page: 'plans', billing_plan: escolhido });
+      void analytics.capture('checkout_error', { page: 'plans',study_language:language, billing_plan: escolhido });
       setErro((e as Error).message);
       setOcupado(false);
     });
   }, [usuario, carregando, a.carregando, a.ativa, a.indisponivel, escolhido, auto, params, setParams]);
   const nomePlano: Record<Plano, string> = { mensal: s.mensal, anual: s.anoBtn, 'anual-pix': s.anoPixBtn, plus: s.plusBtn };
   const ir = async (t: 'checkout' | 'portal', plano?: Plano) => {
-    if (t === 'checkout') void analytics.capture('select_plan', { page: 'plans', billing_plan: plano, study_language:origem?.id, plan_highlight:variante });
+    if(t==='checkout'&&!pt&&usuario&&a.indisponivel)return;
+    if(t==='checkout'&&!pt)rememberPractice(practice?.path);
+    if (t === 'checkout') void analytics.capture('select_plan', { page: 'plans', billing_plan: plano, study_language:language, plan_highlight:variante });
     // Visitante: vê os preços, mas o pagamento exige conta. O plano escolhido volta marcado com auto=1 para abrir o checkout logo após o login.
     if (!usuario) { nav(`/cadastro?proximo=${encodeURIComponent(`/assinatura?plano=${plano ?? 'mensal'}&auto=1`)}`); return; }
     setOcupado(true); setErro('');
     try { await abrir(t, plano); } catch (e) {
-      if (t === 'checkout' && plano) void analytics.capture('checkout_error', { page: 'plans', billing_plan: plano });
+      if (t === 'checkout' && plano) void analytics.capture('checkout_error', { page: 'plans',study_language:language, billing_plan: plano });
       setErro((e as Error).message); setOcupado(false);
     }
   };
@@ -135,6 +142,7 @@ export default function Assinatura() {
       {usuario && <Ritmo />}
       {carregando || (usuario && a.carregando) ? <p className="resultado" role="status">{t.geral.carregando}</p> : (
         <div className="texto-legal lv-assinatura">
+          {practice&&<p className="nota"><Link data-practice-return="" to={practice.path}>{a.ativa?'Continue studying':'Return to practice'} · {cursoDaAmostra(practice.id)?.nome??practice.id.toUpperCase()}</Link></p>}
           {pendente && (
             <section className="nota" role="status">
               <h2>{pt ? 'Aguardando confirmação do pagamento' : 'Waiting for payment confirmation'}</h2>
@@ -147,8 +155,8 @@ export default function Assinatura() {
           {usuario && a.indisponivel && <p className="erro" role="alert">{s.indisponivel}</p>}
           {usuario && !voltou && escolhido && !a.ativa && (
             <div className="nota lv-assinatura-escolhido" role="status">
-              <span>{s.escolhido(nomePlano[escolhido])}</span>
-              <button type="button" className="btn btn-primary" onClick={() => ir('checkout', escolhido)} disabled={ocupado} data-cta="assinatura_continuar">{ocupado ? t.geral.abrindo : s.continuarPagamento}</button>
+              <span>{s.escolhido(nomePlano[escolhido])} {!pt&&(escolhido==='mensal'?P.mensal+' USD monthly until cancelled':P.anual+' USD once for 12 months')}</span>
+              <button type="button" className="btn btn-primary" onClick={() => ir('checkout', escolhido)} disabled={ocupado||a.indisponivel} data-cta="assinatura_continuar">{ocupado ? t.geral.abrindo : s.continuarPagamento}</button>
             </div>
           )}
           {usuario && a.ativa ? (
@@ -178,6 +186,11 @@ export default function Assinatura() {
               <h2 className="pagina-h2">{V.planosTitulo}</h2>
               <p>{V.planosLead}</p>
               {/* Três cartões no .com.br (Mensal, Anual, Linvuu Plus) e dois no .com (Monthly, Annual), todos com mesma altura. */}
+              {!pt&&<section className="nota" aria-label="What you get">
+                <p><strong>Free</strong> · Try the first {AULAS_GRATIS} lessons of each course without a card. <Link to="/livros">Browse book samples</Link></p>
+                <p><strong>Both plans</strong> · Continue with lesson {AULAS_GRATIS+1} and beyond in all five courses. Study independently with English explanations, books, audio and exercises. Private lessons are separate.</p>
+                <p>Prices are in US dollars. Sign in or create an account before paying by card. <Link to="/contato">Questions about access?</Link></p>
+              </section>}
               <div id="opcoes-planos" style={{scrollMarginTop:96}} className={`lv-planos lv-planos-${brl ? 3 : 2}`}>
                 <div className={`lv-plano ${variante === 'mensal' ? 'lv-plano-dest' : ''} ${escolhido === 'mensal' ? 'lv-plano-escolhido' : ''}`}>
                   {variante==='mensal' && <span className="lv-plano-selo">{pt?'Mês a mês':'Month to month'}</span>}
@@ -185,7 +198,7 @@ export default function Assinatura() {
                   <p className="lv-plano-preco">{P.mensal}<span>{s.porMes}</span></p>
                   <p>{s.mensalTxt}</p>
                   {brl && FUNDADORES && <p className="lv-fundadores-txt">Ex-aluno da Udemy? Use o código <strong>{FUNDADORES.codigo}</strong> no pagamento: {FUNDADORES.precoMes} por mês, para sempre. Válido até {FUNDADORES.validade}.</p>}
-                  <button type="button" className="btn btn-primary" onClick={() => ir('checkout', 'mensal')} disabled={ocupado} data-cta="assinatura_mensal">{ocupado ? t.geral.abrindo : s.assinarBtn}</button>
+                  <button type="button" className="btn btn-primary" onClick={() => ir('checkout', 'mensal')} disabled={ocupado||(!pt&&!!usuario&&a.indisponivel)} aria-label={pt?undefined:s.assinarBtn+" · "+P.mensal+" USD each month, renews automatically"} data-cta="assinatura_mensal">{ocupado ? t.geral.abrindo : s.assinarBtn}</button>
                   <p className="lv-garantia"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg><span>{s.garantiaMensal}</span></p>
                 </div>
                 <div className={`lv-plano ${variante === 'mensal' ? '' : 'lv-plano-dest'} ${escolhido === 'anual' || escolhido === 'anual-pix' ? 'lv-plano-escolhido' : ''}`}>
@@ -201,7 +214,7 @@ export default function Assinatura() {
                   <p className="lv-plano-preco">{brl ? (meioAno === 'anual-pix' ? P.anualPix : `12× ${P.anualMes}`) : P.anual}<span>{brl ? (meioAno === 'anual-pix' ? s.noPix : `${P.anual}${s.cartaoBoleto}`) : s.cartaoBoleto}</span></p>
                   <p className="lv-plano-equiv">{brl ? (meioAno === 'anual-pix' ? s.equivMes(P.anualPixMes) : `Ou ${P.anualPix} à vista no Pix (${P.anualPixMes}/mês)`) : s.equivMes(P.anualMes)}</p>
                   <p>{brl && meioAno === 'anual-pix' ? s.anoPixTxt : s.anoTxt}</p>
-                  <button type="button" className="btn btn-primary" onClick={() => ir('checkout', brl ? meioAno : 'anual')} disabled={ocupado} data-cta={brl && meioAno === 'anual-pix' ? 'assinatura_anual_pix' : 'assinatura_anual'}>{ocupado ? t.geral.abrindo : (brl && meioAno === 'anual-pix' ? s.anoPixBtn : s.anoBtn)}</button>
+                  <button type="button" className="btn btn-primary" onClick={() => ir('checkout', brl ? meioAno : 'anual')} disabled={ocupado||(!pt&&!!usuario&&a.indisponivel)} aria-label={pt?undefined:s.anoBtn+" · "+P.anual+" USD total, no renewal"} data-cta={brl && meioAno === 'anual-pix' ? 'assinatura_anual_pix' : 'assinatura_anual'}>{ocupado ? t.geral.abrindo : (brl && meioAno === 'anual-pix' ? s.anoPixBtn : s.anoBtn)}</button>
                   <p className="lv-garantia"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg><span>{s.garantiaUnico}</span></p>
                 </div>
                 {brl && (
@@ -234,7 +247,7 @@ export default function Assinatura() {
                     </>
                   ) : (
                     <>
-                      <li><strong>2-click self-serve cancel:</strong> cancel Monthly directly from your account page — no calls or forms.</li>
+                      <li><strong>Monthly cancellation:</strong> manage your subscription in your account.</li>
                       <li><strong>No surprise auto-renewal on annual:</strong> the 12-month pass is a one-time payment that ends cleanly.</li>
                       <li><strong>7-day full refund:</strong> ask within 7 days and get a full refund without hoops.</li>
                       <li><strong>One membership, all published courses:</strong> no per-language add-on fees.</li>
@@ -256,7 +269,7 @@ export default function Assinatura() {
               ))}
             </section>
           )}
-          {erro && <p className="erro" role="alert">{erro}</p>}
+          {erro && <p className="erro" role="alert">{erro} {!pt&&<Link to="/contato">Get payment help</Link>}</p>}
           <Avaliacoes />
           <p><Link to="/contato#equipes">{pt ? 'Consultar opções para equipes' : 'Ask about learning as a team'}</Link></p>
           <p><Link to="/termos">{s.termos}</Link></p>
