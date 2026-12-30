@@ -360,4 +360,4 @@
 .first-turn .br-ouvir{justify-self:start;border:0;border-radius:32px;cursor:pointer;min-height:44px}
 .first-turn summary{cursor:pointer;line-height:1.4;padding:12px 0;font-weight:600}
 .first-turn [role=status]:empty{display:none}
-@media(max-width:760px){.turn-hero .br-lead+.br-lead{display:none}}
+@media(min-width:580px){.br-home-leve .turn-hero .br-abas{display:flex}}
