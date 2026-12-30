@@ -12,7 +12,7 @@ try {
     const br=host.endsWith('.br'), raiz='http://'+host;
     const p=await browser.newPage({viewport:{width:390,height:844}});
     p.setDefaultTimeout(18000);
-    const pedidos=[], erros=[];
+    const pedidos=[], erros=[], contextos=[];
     let ativa=false, via='assinatura', logado=false, consultas=0;
     p.on('pageerror',e=>{erros.push(e.message);console.error(e.message);});
     await p.routeWebSocket('**/*', () => {});
@@ -33,7 +33,8 @@ try {
         return r.fulfill({json:{ativa,via:ativa?via:null}});
       }
       if(path==='/api/billing/checkout'){
-        pedidos.push(r.request().postDataJSON().plano);
+        const body=r.request().postDataJSON();
+        pedidos.push(body.plano);contextos.push(body.contexto);
         return r.fulfill({json:{url:raiz+'/pagamento-local'}});
       }
       if(path==='/pagamento-local')return r.fulfill({contentType:'text/html',body:'OK'});
@@ -58,7 +59,11 @@ try {
       await p.locator('[data-cta="assinatura_'+plano.replace('-','_')+'"]').press('Enter');
       await p.waitForURL('**/cadastro?*');
       const proximo=new URL(p.url()).searchParams.get('proximo');
-      assert.equal(proximo,'/assinatura?plano='+plano+'&auto=1');
+      const target=new URL(proximo,raiz);
+      assert.equal(target.pathname,'/assinatura');
+      assert.equal(target.search,'?plano='+plano+'&auto=1');
+      assert.equal(br?target.hash:target.hash.split('/').slice(0,2).join('/'),br?'':'#practice/de');
+      if(!br)await p.locator('.conta-ok').getByText(plano==='anual'?/149.00/:/19.99/).waitFor();
       logado=true;
       await p.goto(raiz+proximo);
       await p.waitForURL('**/pagamento-local');
@@ -69,8 +74,16 @@ try {
       await p.goto(raiz+'/assinatura');
       assert.equal(await p.locator('[data-practice-return]').getAttribute('href'),'/curso/de');
       assert.deepEqual(pedidos,planos);
+      assert.ok(contextos.every(value=>value?.startsWith('#practice/de/')));
+      const context='#practice/ru/9/curso/ru/dia/8';
+      await p.evaluate(()=>sessionStorage.clear());
+      await p.goto(raiz+'/assinatura?cancelled=1&plano=anual&auto=1'+context);
+      await p.getByText(/You returned from checkout/).waitFor();
+      assert.equal(await p.locator('[data-practice-return]').getAttribute('href'),'/curso/ru/dia/8');
+      assert.match(await p.locator('[data-offer-context]').innerText(),/Lesson 3, session 1/);
+      assert.deepEqual(pedidos,planos);
     }
-    const retorno=raiz+'/assinatura?ok=1&auto=1&plano=mensal';
+    const retorno=raiz+'/assinatura?ok=1&auto=1&plano=mensal'+(br?'':'&session_id=cs_test_context#practice/ru/9/curso/ru/dia/8');
     await p.goto(retorno);
     await p.getByText(br?'Aguardando confirmação do pagamento':'Waiting for payment confirmation').waitFor();
     assert.equal(await p.locator('[data-cta="assinatura_mensal"]').count(),0);
@@ -78,7 +91,10 @@ try {
     ativa=true;
     await p.getByText(br?'Acessar meus cursos':'Go to my courses').waitFor();
     assert.ok(consultas>n);
-    if(!br)assert.equal(await p.locator('[data-practice-return]').getAttribute('href'),'/curso/de');
+    if(!br){
+      assert.equal(await p.locator('[data-practice-return]').getAttribute('href'),'/curso/ru/dia/8');
+      assert.equal(await p.locator('[data-lesson-resume]').getAttribute('href'),'/curso/ru/dia/9');
+    }
     assert.equal(await p.locator('[data-cta="assinatura_gerenciar"]').count(),1);
     via='trimestral';
     await p.reload();
@@ -91,6 +107,10 @@ try {
     logado=false;
     await p.reload();
     await p.getByText(br?'Entrar para consultar meu acesso':'Sign in to check my access').waitFor();
+    if(!br){
+      const back=await p.getByText('Sign in to check my access').getAttribute('href');
+      assert.equal(new URL(back,raiz).searchParams.get('proximo'),'/assinatura?ok=1&session_id=cs_test_context#practice/ru/9/curso/ru/dia/8');
+    }
     assert.deepEqual(pedidos,planos);
     assert.deepEqual(erros,[]);
     console.log(host,'OK: cadastro, retomada, pagamento pendente, ativação, pacote e sessão encerrada');

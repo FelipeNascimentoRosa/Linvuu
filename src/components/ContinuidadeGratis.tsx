@@ -1,3 +1,4 @@
+import {freeLessonOffer} from '../lib/practiceReturn';
 import { Link } from 'react-router-dom';
 import { LOCALE } from '../i18n';
 import { AULAS_GRATIS, SESSOES_GRATIS, precosDo } from '../config/planos';
@@ -28,8 +29,8 @@ export function ContinuidadeGratis({idioma}:{idioma:string}) {
     <progress aria-label={en?'Free sessions completed':'Sessões gratuitas concluídas'} max={livres.length} value={qtd}/>
     <h3 id="fim-gratis">{en?'Lesson 3':'Aula 3'} · {curso.titulo}</h3>
     <p>{en?'Your subscription unlocks this lesson and all five courses.':'A assinatura libera esta aula e os seis cursos.'}</p>
-    <p>{en ? p.mensal+' monthly or '+p.anual+' for one year.' : p.mensal+' por mês ou '+p.anualPix+' no Pix por um ano.'}</p>
-    <Link to="/assinatura" state={{amostra:idioma,practice:typeof window==='undefined'?undefined:window.location.pathname}} className="btn btn-primary" data-cta="sessao_ver_planos">{en?'Compare plans for lesson 3':'Ver planos para a aula 3'} →</Link>
+    <p>{en ? p.mensal+' monthly, or '+p.anual+' once for 12 months.' : p.mensal+' por mês ou '+p.anualPix+' no Pix por um ano.'}</p>
+    <Link to={en?freeLessonOffer(idioma,SESSOES_GRATIS):"/assinatura"} state={en?undefined:{amostra:idioma,practice:typeof window==='undefined'?undefined:window.location.pathname}} className="btn btn-primary" data-cta="sessao_ver_planos">{en?'Compare plans for lesson 3':'Ver planos para a aula 3'} →</Link>
     <Link className="lv-continua-link" data-cta="amostra_retomar" to={faltam.length?'/curso/'+idioma+'/dia/'+faltam[0]:'/revisao'}>
       {faltam.length?(en?'Continue with free session ':'Retomar a sessão grátis ')+faltam[0]:(en?'Review what I practised':'Revisar o que pratiquei')}
     </Link>

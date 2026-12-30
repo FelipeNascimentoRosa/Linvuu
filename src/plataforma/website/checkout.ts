@@ -1,4 +1,4 @@
-import { recallPractice } from '../../lib/practiceReturn';
+import { practiceFragment, recallPractice, type Practice } from '../../lib/practiceReturn';
 import { LOCALE, T } from '../../i18n';
 import { carregarAuth } from '../../lib/firebase';
 import { api } from '../../lib/api';
@@ -30,10 +30,11 @@ function medicao() {
   const anuncios = metaPixel.choice() === 'yes';
   return { ...(ph ? { ph } : {}), anuncios, ...(anuncios ? { fbp: cookie('_fbp'), fbc: cookie('_fbc'), ttp: cookie('_ttp') } : {}) };
 }
-export async function abrir(tipo: 'checkout' | 'portal', plano?: Plano) {
+export async function abrir(tipo: 'checkout' | 'portal', plano?: Plano, practice?: Practice) {
   if (!compraNoAppDisponivel()) throw new Error(T.erros.compraApp);
   const idioma = LOCALE.explicacao === 'pt' ? undefined : LOCALE.explicacao;
-  const j = await chamar(tipo, 'POST', { ...(plano ? { plano } : {}), ...(idioma ? { idioma } : {}), ...(tipo === 'checkout' ? { medicao: medicao() } : {}) });
+  const contexto = tipo==='checkout' && LOCALE.codigo==='en' ? practiceFragment(practice ?? recallPractice()) : '';
+  const j = await chamar(tipo, 'POST', { ...(plano ? { plano } : {}), ...(idioma ? { idioma } : {}), ...(tipo === 'checkout' ? { medicao: medicao(), ...(contexto ? { contexto } : {}) } : {}) });
   if (typeof j.url !== 'string' || !j.url.trim()) throw new Error(T.erros.pagamentoIndisponivel);
   if (tipo === 'checkout') { void analytics.capture('checkout_started', { page: 'plans', billing_plan: plano, study_language: LOCALE.codigo==='en'?recallPractice()?.id:undefined }); metaPixel.checkout(); tiktokPixel.checkout(); }
   window.location.href = j.url;

@@ -1,3 +1,4 @@
+import {safeReturnFragment} from '../src/lib/practiceReturn';
 import { registrarPdf } from './livros-pdf';
 // Cobrança da Linvuu: Stripe (site) e Google Play via RevenueCat (app) são as fontes da verdade. O navegador manda o token de login (Firebase);
 // o servidor confere o token, acha o cliente no Stripe pelo uid e responde se o acesso está ativo. O resultado fica gravado em
@@ -375,8 +376,9 @@ export function registrarCobranca(app: Express, urlBase: (req: Request) => strin
       const perfil = perfilDaRequisicao(req);
       const rota = (cod: 'pt-BR' | 'en') => caminhoNoPerfil(perfil, cod, '/assinatura');
       // Duplo clique (ou nova tentativa da rede) com o mesmo pedido em 10 minutos devolve a MESMA sessão, não abre outra.
-      const opcoes = { idempotencyKey: (!dolar && plano !== 'mensal' ? 'checkout-sem-cupom-' : 'checkout-') + crypto.createHash('sha256').update(JSON.stringify([u.uid, plano, idioma, dolar, medicao, Math.floor(Date.now() / 600_000)])).digest('hex').slice(0, 40) };
-      const comum = { customer: c, locale: (idioma ?? 'pt-BR') as 'pt-BR' | 'en', success_url: `${base}${rota(idioma ?? 'pt-BR')}?ok=1&session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${base}${rota(idioma ?? 'pt-BR')}`, client_reference_id: u.uid, allow_promotion_codes: !dolar && plano === 'mensal' };
+      const contexto = dolar ? safeReturnFragment(req.body?.contexto) : '';
+      const opcoes = { idempotencyKey: (!dolar && plano !== 'mensal' ? 'checkout-sem-cupom-' : 'checkout-') + crypto.createHash('sha256').update(JSON.stringify([u.uid, plano, idioma, dolar, medicao, ...(contexto?[contexto]:[]), Math.floor(Date.now() / 600_000)])).digest('hex').slice(0, 40) };
+      const comum = { customer: c, locale: (idioma ?? 'pt-BR') as 'pt-BR' | 'en', success_url: `${base}${rota(idioma ?? 'pt-BR')}?ok=1&session_id={CHECKOUT_SESSION_ID}${contexto}`, cancel_url: `${base}${rota(idioma ?? 'pt-BR')}${dolar ? '?cancelled=1&plano='+plano+contexto : ''}`, client_reference_id: u.uid, allow_promotion_codes: !dolar && plano === 'mensal' };
       const s = dolar
         ? (anual
           ? await stripe!.checkout.sessions.create({

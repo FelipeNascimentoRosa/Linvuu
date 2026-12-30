@@ -98,7 +98,16 @@ try {
       assert.equal(bruto.metadata.plano,plano);
       assert.equal(bruto.locale,usd?'en':'pt-BR');
       assert.equal(bruto.success_url,base+'?ok=1&session_id={CHECKOUT_SESSION_ID}');
-      assert.equal(bruto.cancel_url,base);
+      assert.equal(bruto.cancel_url,usd ? base+'?cancelled=1&plano='+plano : base);
+      if(usd){
+        const contexto='#practice/ru/9/curso/ru/dia/8';
+        await api(checkout,200,{plano,contexto});
+        assert.equal(bruto.success_url,base+'?ok=1&session_id={CHECKOUT_SESSION_ID}'+contexto);
+        assert.equal(bruto.cancel_url,base+'?cancelled=1&plano='+plano+contexto);
+        assert.notEqual(chave,primeira);
+        await api(checkout,200,{plano,contexto:'#practice/ru/9//outside.example'});
+        assert.equal(chave,primeira);
+      }
       assert.equal(bruto.allow_promotion_codes,host === 'linvuu.com.br' && plano === 'mensal',
         'FUNDADORES só deve aparecer no plano mensal brasileiro');
       const item=bruto.line_items[0], pacote=plano.startsWith('anual');
