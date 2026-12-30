@@ -1,6 +1,6 @@
 import {travelAt,travelHome,travelLanguages} from './travel';
 type Practice={path:string,id:string,day?:number,scene?:number};
-const key='linvuu:checkout-practice:v1';
+const key='linvuu:checkout-practice:v2';
 export function practicePath(value:unknown,studyId?:unknown,day?:unknown,scene?:unknown):Practice|undefined{
  if(typeof value!=='string'||value.length>190)return;
  const m=/^\/(?:curso\/(br|de|es|fr|ru)(?:\/dia\/[1-9]\d{0,2})?|gramatica\/(br|de|es|fr|ru)(?:\/[a-z0-9-]+)?)$/.exec(value);

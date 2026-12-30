@@ -33,15 +33,14 @@ function AccountPage() {
   const route=useLocation();
   const origem = cursoDaAmostra(route.state?.amostra);
   const direct=route.key==='default'&&typeof document!=='undefined' ? referringPractice(document.referrer,window.location.origin) : undefined;
-  const returning=/[?&](?:plano|auto|ok|session_id|cancel)=/.test(route.search);
   const fragment=offerFragment(route.hash);
   const selected=practicePath(route.state?.practice,route.state?.studyId,route.state?.lessonDay,route.state?.scene);
   const practice=LOCALE.codigo!=='en'?undefined:route.state?.practice?selected:
-    origem?practicePath('/curso/'+origem.id):fragment??direct??(returning?recallPractice():undefined);
+    origem?practicePath('/curso/'+origem.id):fragment??direct??recallPractice();
   const day=practice?.day;
   const group=practice && day ? gruposDoCurso(practice.id).find(g=>day>=g.dias[0]&&day<=g.dias[1]) : undefined;
   const language=practice?.id??origem?.id;
-  useEffect(()=>{if(practice&&(route.state?.practice||route.hash.startsWith("#practice/")||direct))rememberPractice(practice.path,practice.id,day,practice.scene)},[practice?.path,practice?.id,day,practice?.scene,route.state,route.hash,direct?.path]);
+  // Only starting checkout persists the selection. Previewing a plan uses history state.
   const [destaque, alterarDestaque] = useState<ReturnType<typeof destaqueConsentido>>();
   useEffect(()=>{
     const aplicar = () => alterarDestaque(destaqueConsentido());
