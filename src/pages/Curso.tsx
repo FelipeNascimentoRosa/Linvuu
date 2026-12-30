@@ -1,3 +1,4 @@
+import {LessonLink} from '../components/LessonLink';
 import {ReplyReview} from '../components/aula/ReplyReview';
 import {RussianIndex} from '../components/RussianPractice';
 import {GermanIndex} from '../components/GermanPractice';
@@ -63,15 +64,21 @@ export default function Curso() {
   const materiais = website && LOCALE.codigo === 'pt-BR' ? materiaisDoCurso(curso.id, curso.nome, !!livroMeta(curso.id)) : [];
   const retomar = ret && !inicio && <CursoRetomar ret={ret} feitos={feitos} />;
 
+  const demonstrar = website && LOCALE.codigo === 'en' && !feitos.size && !inicio && ['es', 'fr', 'de', 'ru'].includes(curso.id);
+  const tituloCurso = <h1 className="pagina-h1">{LOCALE.codigo === 'pt-BR' ? `Curso de ${curso.nome.toLowerCase()} para quem fala português` : `${curso.nome} course for English speakers`}</h1>;
   return (
     <div className={website ? 'pagina site-publico site-curso' : 'pagina'}>
       <Navegacao pai="/cursos" trilha={[{ rotulo: t.geral.inicio, para: '/' }, { rotulo: t.geral.cursos, para: '/cursos' }, { rotulo: curso.nome }]} />
 
+      {demonstrar && <>
+        {tituloCurso}
+        <SituacaoCurso key={curso.id} id={curso.id} nome={curso.nome} destaque />
+      </>}
       <header className="curso-topo">
         <div>
           
           {/* h1 com a busca (curso de X para quem fala a língua do site); o nome nativo fica como linha de apoio (13/11/2026). */}
-          <h1 className="pagina-h1">{LOCALE.codigo === 'pt-BR' ? `Curso de ${curso.nome.toLowerCase()} para quem fala português` : `${curso.nome} course for English speakers`}</h1>
+          {!demonstrar && tituloCurso}
           {curso.nomeNativo !== curso.nome && <p className="curso-nativo" lang={curso.id === 'br' ? 'pt-BR' : curso.id}>{curso.nomeNativo}</p>}
           <p className="lead">{(website && chamadaCurso(curso.id, LOCALE.codigo === 'en')) || curso.descricao}</p>
           <div className="curso-fatos">
@@ -104,7 +111,7 @@ export default function Curso() {
       {website && LOCALE.codigo==='en' && curso.id==='ru' && <RussianIndex/>}
       {website && LOCALE.codigo==='en' && curso.id==='es' && <SpanishIndex/>}
       {website && LOCALE.codigo === 'en' && <LanguageGuides id={curso.id} />}
-      {website && !feitos.size && !inicio && <SituacaoCurso key={curso.id} id={curso.id} nome={curso.nome} />}
+      {website && LOCALE.codigo !== 'en' && !feitos.size && !inicio && <SituacaoCurso key={curso.id} id={curso.id} nome={curso.nome} />}
 
       {website && curso.id === 'ru' && LOCALE.codigo === 'pt-BR' && <TrilhaRusso />}
       {website && <DiagnosticoNivel idiomaInicial={curso.id} />}
@@ -153,7 +160,7 @@ export default function Curso() {
           <h2>{t.cursoPagina.partida(inicio.dia)}</h2>
           <p>{t.cursoPagina.sugerimos(NIVEL_LABEL[nivel!] ?? nivel!, inicio.dia, tituloInicio)}</p>
           {inicio.aviso && <p>{inicio.aviso}</p>}
-          <Link to={destino(curso.id, inicio.dia)} className="btn btn-primary">{t.cursoPagina.irPara(inicio.dia)}</Link>
+          <LessonLink courseId={curso.id} day={inicio.dia} to={destino(curso.id, inicio.dia)} className="btn btn-primary">{t.cursoPagina.irPara(inicio.dia)}</LessonLink>
         </section>
       )}
       {stats && stats.publicadas < stats.total && <p className="nota">{t.cursoPagina.producao}</p>}
@@ -182,11 +189,11 @@ export default function Curso() {
               const st = stats?.status[d.dia - 1] ?? 'planejada';
               return (
                 <li key={d.dia} className={feitos.has(d.dia) ? 'dia-feito' : undefined}>
-                  <Link to={destino(curso.id, d.dia)}>
+                  <LessonLink courseId={curso.id} day={d.dia} to={destino(curso.id, d.dia)}>
                     <span className="dia-n">{feitos.has(d.dia) ? <span aria-label={t.cursoPagina.concluida}>✓</span> : d.dia}</span>
                     <span className="dia-t">{d.titulo}<small>{d.objetivo} · {gratis(d.dia) ? t.cursoPagina.gratis : t.cursoPagina.assinantes}</small></span>
                     {st !== 'publicada' && <span className={`pill pill-aula-${st}`}>{STATUS_AULA[st]}</span>}
-                  </Link>
+                  </LessonLink>
                 </li>
               );
             })}
@@ -210,11 +217,11 @@ export default function Curso() {
               const st = stats?.status[d.dia - 1] ?? 'planejada';
               return (
                 <li key={d.dia}>
-                  <Link to={destino(curso.id, d.dia)}>
+                  <LessonLink courseId={curso.id} day={d.dia} to={destino(curso.id, d.dia)}>
                     <span className="dia-n">{d.dia}</span>
                     <span className="dia-t">{d.titulo}<small>{d.objetivo}</small></span>
                     {st !== 'publicada' && <span className={`pill pill-aula-${st}`}>{STATUS_AULA[st]}</span>}
-                  </Link>
+                  </LessonLink>
                 </li>
               );
             })}

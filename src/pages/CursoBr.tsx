@@ -1,3 +1,4 @@
+import {LessonLink} from '../components/LessonLink';
 import {ReplyReview} from '../components/aula/ReplyReview';
 import {BrazilIndex} from '../components/BrazilPractice';
 import { LanguageGuides } from '../components/LanguageGuides';
@@ -32,12 +33,18 @@ export default function CursoBr() {
   const cob = coberturaDoCurso('br');
   const ret = grupos.length ? pontoDeRetomada('br') : undefined;
   const cobertura = t.cursoPagina.cobertura(cob.traduzidas, cob.total, t.linguas[cob.reserva]);
+  const demonstrar = import.meta.env.VITE_ALVO !== 'apk' && LOCALE.codigo === 'en' && !feitos.size;
+  const tituloCurso = <h1 className="pagina-h1">Brazilian Portuguese course for English speakers</h1>;
   return (
     <div className={import.meta.env.VITE_ALVO !== 'apk' ? 'pagina site-publico site-curso' : 'pagina'}>
       <Navegacao idioma="br" pai="/cursos" trilha={[{ rotulo: t.geral.inicio, para: '/' }, { rotulo: t.geral.cursos, para: '/cursos' }, { rotulo: c.h1 }]} />
+      {demonstrar && <>
+        {tituloCurso}
+        <SituacaoCurso id="br" nome="Brazilian Portuguese" destaque />
+      </>}
       <header className="curso-topo">
         <div>
-          <h1 className="pagina-h1">Brazilian Portuguese course for English speakers</h1>
+          {!demonstrar && tituloCurso}
           <p className="curso-nativo" lang="pt-BR">{c.h1b}</p>
           <p className="lead">{import.meta.env.VITE_ALVO !== 'apk' ? `Learn Brazilian Portuguese online from zero to B1 in 62 lessons. Each lesson has four sessions, so the first two lessons give you eight free sessions. ${chamadaCurso('br',true)}` : c.lead(grupos.length || 62)}</p>
           <div className="curso-fatos">
@@ -50,7 +57,7 @@ export default function CursoBr() {
         </div>
       </header>
       {import.meta.env.VITE_ALVO !== 'apk' && <BrazilIndex/>}
-      {import.meta.env.VITE_ALVO !== 'apk' && !feitos.size && <SituacaoCurso id="br" nome="Brazilian Portuguese" />}
+
       {import.meta.env.VITE_ALVO !== 'apk' && <DiagnosticoNivel idiomaInicial="br" />}
       {import.meta.env.VITE_ALVO !== 'apk' && <LanguageGuides id={'br'} />}
       {import.meta.env.VITE_ALVO !== 'apk' && <section aria-labelledby="br-shortcuts" className="curso-materiais">
@@ -112,10 +119,10 @@ export default function CursoBr() {
                 <ol className="dias" start={g.dias[0]}>
                   {Array.from({ length: g.dias[1] - g.dias[0] + 1 }, (_, k) => g.dias[0] + k).map((d, k) => (
                     <li key={d}>
-                      <Link to={destino('br', d)}>
+                      <LessonLink courseId={'br'} day={d} to={destino('br', d)}>
                         <span className="dia-n">{d}</span>
                         <span className="dia-t">{g.titulo}<small>{t.cursoPagina.sessaoDe(k + 1)} · {d > SESSOES_GRATIS ? t.cursoPagina.assinantes : t.cursoPagina.gratis}</small></span>
-                      </Link>
+                      </LessonLink>
                     </li>
                   ))}
                 </ol>

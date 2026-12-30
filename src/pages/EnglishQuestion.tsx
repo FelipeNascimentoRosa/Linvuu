@@ -1,3 +1,4 @@
+import {LessonLink} from '../components/LessonLink';
 import {RussianPractice} from '../components/RussianPractice';
 import {GermanPractice} from '../components/GermanPractice';
 import {FrenchPractice} from '../components/FrenchPractice';
@@ -155,7 +156,7 @@ export default function EnglishQuestion({ q }: { q: EnglishQuestionItem }) {
         {id==='br' && <BrazilPractice slug={q.path.split('/').pop()!}/> }
         <section className="mat-depois" aria-labelledby="keep-practising-heading">
           <h2 id="keep-practising-heading" className="mat-h2">Keep practising</h2>
-          <p><Link to={destination(id, day)}>{q.language} lesson {q.lesson}, session {q.session}{day > SESSOES_GRATIS ? ' (subscription)' : ' (free)'}</Link></p>
+          <p><LessonLink courseId={id} day={day} to={destination(id, day)}>{q.language} lesson {q.lesson}, session {q.session}{day > SESSOES_GRATIS ? ' (subscription)' : ' (free)'}</LessonLink></p>
           <p><Link to={'/curso/' + id + '/dia/1'}>Start {q.language} lesson 1 free with audio</Link></p>
           <p><Link to={'/gramatica/'+id+'/beginner-listening-practice'}>Try three listening challenges</Link></p>
           {guide && <p><Link to={guide.path}>{guide.title}</Link></p>}

@@ -1,13 +1,31 @@
+import {falar} from '../lib/audio';
 import { precosDo } from '../config/planos';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { LOCALE } from '../i18n';
 import { situacoes, primeiroPasso, firstStep } from '../lib/situacoes';
 import './situacao-curso.css';
 
-type Props = {id:string; nome:string; idiomas?:{id:string;nome:string}[]; escolher?:(id:string)=>void};
+function Listen({text,id}:{text:string,id:string}){
+  const current=useRef<AbortController|null>(null);
+  const [status,set]=useState('');
+  useEffect(()=>()=>current.current?.abort(),[]);
+  async function play(){
+    if(current.current){current.current.abort();current.current=null;set('');return}
+    const controller=new AbortController();
+    current.current=controller;
+    set('Loading…');
+    const result=await falar(text,id,source=>set(source==='gravacao'?'Playing':'Device voice'),controller.signal).catch(()=>'erro');
+    if(controller.signal.aborted)return;
+    current.current=null;
+    set(result==='erro'?'Audio unavailable. Read the reply above.':'');
+  }
+  return <><button type="button" onClick={play}>{current.current?'Stop':'Listen to the reply'}</button><span aria-live="polite"> {status}</span></>;
+}
 
-export function SituacaoCurso({id,nome,idiomas,escolher}:Props) {
+type Props = {destaque?:boolean; id:string; nome:string; idiomas?:{id:string;nome:string}[]; escolher?:(id:string)=>void};
+
+export function SituacaoCurso({destaque,id,nome,idiomas,escolher}:Props) {
   const en = LOCALE.codigo === 'en';
   const preco = precosDo(en ? 'en' : 'pt-BR').mensal;
   const [indice, mudar] = useState(0);
@@ -19,31 +37,35 @@ export function SituacaoCurso({id,nome,idiomas,escolher}:Props) {
   const acertou = resposta===cena.yes;
   const alternativas = (id.charCodeAt(0)+indice)%2 ? [cena.no,cena.yes] : [cena.yes,cena.no];
   const lang = id==='br'?'pt-BR':id;
-  return <section className="lv-cena" id="sua-vez" aria-labelledby="lv-cena-title">
-    <div className="lv-cena-intro">
-      {idiomas && escolher ? <label>{en?'Language':'Idioma'}
-        <select value={id} onChange={e=>escolher(e.target.value)}>{idiomas.map(i=><option key={i.id} value={i.id}>{i.nome}</option>)}</select>
-      </label> : <strong>{nome}</strong>}
-      <h2 id="lv-cena-title">{en?'Where will you use it?':'Onde você quer usar o idioma?'}</h2>
-      <div className="lv-cena-escolhas" role="group" aria-labelledby="lv-cena-title">
-        {lista.map((item,i)=><button type="button" key={i} aria-pressed={i===indice} onClick={()=>{if(i!==indice){mudar(i);responder('');}}}>{en && item.english ? item.english.label : item.local.label}</button>)}
-      </div>
+  const oferta = <>
       <p><b>{en?'Lessons 1 and 2 are free.':'Aulas 1 e 2 grátis.'}</b> {en?firstStep[id]:primeiroPasso[id]}</p>
       <p>{cena.lesson>2 ? (en?'With a subscription, explore this topic in lesson ':'Na assinatura, pratique esse tema na aula ')+cena.lesson+'.' : (en?'Try this topic in your first lesson.':'Experimente esse tema já na primeira aula.')}</p>
       <p className="lv-cena-preco"><b>{en?preco+'/month':preco+'/mês'}</b> {en?'for all five languages. Renews monthly. Cancel anytime.':'pelos seis idiomas. Renovação mensal. Cancele quando quiser.'}</p>
+  </>;
+  return <section className="lv-cena" style={destaque ? {marginBlock:'1rem',fontFamily:'var(--font-body)',gap:'1rem'} : undefined} id="sua-vez" aria-labelledby="lv-cena-title">
+    <div className="lv-cena-intro">
+      {destaque ? <h2 id="lv-cena-title" style={{font:'inherit',fontWeight:700,margin:0}}>Pick a scene and try a reply</h2> : <>{idiomas && escolher ? <label>{en?'Language':'Idioma'}
+        <select value={id} onChange={e=>escolher(e.target.value)}>{idiomas.map(i=><option key={i.id} value={i.id}>{i.nome}</option>)}</select>
+      </label> : <strong>{nome}</strong>}
+      <h2 id="lv-cena-title">{en?'Where will you use it?':'Onde você quer usar o idioma?'}</h2></>}
+      <div className="lv-cena-escolhas" role="group" aria-labelledby="lv-cena-title">
+        {lista.map((item,i)=><button type="button" key={i} aria-pressed={i===indice} onClick={()=>{if(i!==indice){mudar(i);responder('');}}}>{en && item.english ? item.english.label : item.local.label}</button>)}
+      </div>
+      {destaque ? indice === 0 && <img src={`/scenes/${id}.svg`} width="480" height="360" alt="" style={{width:'100%',height:'clamp(140px,25vw,360px)',objectFit:'contain'}} /> : oferta}
     </div>
-    <div className="lv-cena-pratica" key={indice}>
-      <small>{en?'Try a real situation':'Sua vez de responder'}</small>
-      <h3 id="lv-cena-pergunta">{texto.scene}</h3>
+    <div className="lv-cena-pratica" key={indice} style={destaque ? {background:'var(--piloto-verde)'} : undefined}>
+      <small>{destaque ? nome+' · '+texto.label : en?'Try a real situation':'Sua vez de responder'}</small>
+      <h3 id="lv-cena-pergunta" style={destaque ? {fontFamily:'var(--font-display-cirilico)',marginTop:'.5rem'} : undefined}>{texto.scene}</h3>
       <div role="group" aria-labelledby="lv-cena-pergunta">
         {alternativas.map((op,i)=><button type="button" lang={lang} key={op} aria-pressed={op===resposta} disabled={acertou && op!==resposta} onClick={()=>responder(op)}><span aria-hidden="true">{op===resposta?(acertou?'✓':'×'):String.fromCharCode(65+i)}</span>{op}</button>)}
       </div>
       <div role="status">{resposta && <p><b>{acertou?(en?'That works!':'Acertou!'):(en?'Try again.':'Tente outra vez.')}</b> {texto.feedback}</p>}</div>
-      {acertou && <details><summary>{texto.next} <u>{en?'Check your answer':'Conferir'}</u></summary><strong lang={lang}>{cena.model}</strong></details>}
+      {acertou && <details><summary>{destaque && 'Your turn. '}{texto.next} <u>{en?'Check your answer':'Conferir'}</u></summary><strong lang={lang}>{cena.model}</strong>{destaque && <Listen text={cena.model} id={id}/>}</details>}
       <div className="lv-cena-acoes">
         <Link to={'/curso/'+id+'/dia/1'} data-cta="cena_aula">{en?'Start lesson 1 free':'Fazer a aula 1 grátis'} →</Link>
-        <Link to="/assinatura" state={en?{practice:"/curso/"+id}:undefined} data-cta="cena_planos">{en?'See plans':'Ver planos'}</Link>
+        <Link to="/assinatura" state={en?{practice:"/curso/"+id, lessonDay:(cena.lesson-1)*4+1}:undefined} data-cta="cena_planos">{en?'See plans':'Ver planos'}</Link>
       </div>
     </div>
+    {destaque && <div style={{gridColumn:'1 / -1'}}>{oferta}</div>}
   </section>;
 }

@@ -125,3 +125,6 @@ GLOBAL-18 · #863 main cdb55c03a publicado com 13/13. O teste em produção dete
 
 ## 2026-12-29 · GLOBAL-19
 Área do aluno em /assinatura, última aula por perfil e navegador, atalhos de plano e suporte, validação em inglês, recuperação com destino permitido e saída segura. Ver docs/GLOBAL-19.md. Perfis e recuperação simulados. Próximo GLOBAL-20, qualidade final e crescimento.
+2026-12-29 · GLOBAL-19 publicado #865 main ede37f962 Worker 00db47d1-444c-4633-9674-2a1412933f44. CI 13/13 após repetir paridade (ECONNRESET). QA live seis páginas em 320/390/1440 e axe em 390. Duas esperas iniciais acima de 10s, duas passagens seguintes completas. Assinatura, busca, homes, readyz e mapas OK. Perfis simulados. Próximo GLOBAL-20.
+
+2026-12-29 · GLOBAL-20.1 e 20.2 EM ANDAMENTO, sem publicação. Branch feat/global20-pilot. Ler docs/GLOBAL-20-PLANO.md. LessonLink e contexto da oferta, abertura interativa e áudio do modelo nos cinco cursos internacionais. TypeScript e testar-global18 passaram. Antes de publicar, conferir os cinco SVGs em public/scenes, build, QA scripts/qa-global20.mjs e os 76 percursos de C:/site/Linvuu-review/GLOBAL20/rotas.json. Retomada em C:/site/Linvuu-review/GLOBAL20/RETOMAR.md.

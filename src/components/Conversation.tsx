@@ -1,3 +1,4 @@
+import {LessonLink} from './LessonLink';
 import {useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {dialogue} from '../lib/conversations';
@@ -47,7 +48,7 @@ export function Conversation({language:l,index,quick=false}:{language:Language;i
  <button type="button" onClick={()=>{vary(false);choose(0);translate(false);write('');reveal(false);document.getElementById('conversation')?.focus()}}>Start again</button>
  <small>Self-check only. No recording or automatic grading.</small>
  </div>}</>}
- <p><Link to={to}>{to==='/assinatura'?'See plans for ':''}{l.name} lesson {lesson} · subscription</Link></p>
+ <p><LessonLink courseId={l.id} day={(lesson-1)*4+1} to={to}>{to==='/assinatura'?'See plans for ':''}{l.name} lesson {lesson} · subscription</LessonLink></p>
  </section>
 }
 
