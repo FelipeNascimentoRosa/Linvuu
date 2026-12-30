@@ -243,7 +243,35 @@ const riverside=wall('url(#dawn)')+dot(375,64,42,ivory)+path('M0 135L66 75 125 1
  line('M0 298H480M0 316H480',teal,10)+leafy(20,362,1.3,21)+at(232,154,1.15,1,person('leo',teal,ink))+leafy(472,372,1.42,-28);
 const cafe=cafeScene('lia'),coffee=cafeScene('sami');
 const siblings=album('ana'),rafael=album('sami');
-const scenes={coffee,rafael,hello,bakery,terrace,riverside,br,es,fr,de,ru,'br-cafe':cafe,'es-studio':studio,'fr-bistro':bistro,'de-office':office,'ru-family':siblings};
+// The lesson story changes an object, the listener or the point of view.
+// Keep the pictures inside the album still when the interlocutor reacts.
+const water=at(342,237,1,0,oval(0,75,75,11,wine)+
+ path('M-53-71H53L40 66Q0 79-40 66Z',paper)+path('M-45-37Q-22-28 0-37T45-37L35 60Q0 70-35 60Z',sky)+
+ oval(0,-69,53,11,ivory)+oval(0,-68,47,8,teal)+line('M-32-38L-26 45',paper,5)+
+ times(5,i=>dot(9+i%2*13,42-i*16,3+i%2,paper))+twinkle(42,-50,1.1));
+const mug=(x,y,size)=>at(x,y,size,0,line('M40-25Q86-34 68-4Q60 7 41 8',ivory,11)+
+ path('M-43-32H43Q42 28 0 30Q-42 28-43-32',paper)+oval(0,-32,43,11,ivory)+oval(0,-31,37,8,'#70402E')+line('M-12-53q-12-13 0-26M12-52q-14-16 0-32',paper,4));
+const drinks=wall(teal)+wall('url(#tile)')+windowScene(284,25,.87)+leafy(40,270,1.6,6)+
+ at(145,131,.98,2,mirror(person('leo',coral,wine)))+counter(wine);
+const order=drinks+at(333,157,.91,-4,person('lia',gold,wine))+counter(teal)+mug(80,293,.9)+mug(215,293,.9)+at(154,140,.62,0,water);
+const pair=street+at(254,132,1.1,-3,person('ana',sun,gold))+counter(wine)+mug(119,280,1.16)+mug(331,280,1.16);
+const rolls=wall('url(#warm)')+wall('url(#tile)')+
+ times(2,j=>times(4,i=>at(246+i*65,65+j*82,1,-12,rect(-24,-52,48,103,gold,24)+times(3,k=>line('M-11 '+(-22+k*25)+'l23-14',paper,5))))+rect(214,102+j*82,266,12,wine,6))+
+ at(127,144,1.1,5,mirror(person('ines',wine,coral)))+counter(teal)+mug(103,286,1.1)+oval(339,311,118,21,ivory)+
+ times(2,i=>at(287+100*i,272,1,-12,oval(0,0,51,33,gold)+oval(-2,-7,49,29,sun)+line('M-20-13l8-10M-5-7l10-14M12-3l11-15',paper,5)));
+const dinner=wall('#293F62')+windowScene(166,20,.85)+rect(167,20,144,165,'#456080',3)+dot(250,70,29,ivory)+dot(260,58,25,'#456080')+
+ line('M0 0Q220 152 480 0',ink,6)+times(9,i=>dot(18+55*i,26+Math.sin(i*.39)*63,8,sun))+
+ at(116,163,.94,4,mirror(person('ana',wine,coral)))+at(367,159,.96,-4,person('leo',teal,ink))+counter(wine)+
+ times(2,i=>oval(106+258*i,311,98,17,ivory)+oval(106+258*i,307,77,10,paper))+
+ rect(225,245,24,81,ivory,8)+path('M236 248Q218 234 240 207Q257 234 236 248',sun);
+const call=wall(deep)+rect(9,9,226,342,sky,19)+rect(245,9,226,342,ivory,19)+
+ at(122,132,.89,4,mirror(person('sami',teal,ink)))+at(356,129,.91,-3,person('lia',coral,wine))+
+ rect(232,0,16,360,deep)+rect(0,304,480,56,deep)+
+ times(5,i=>rect(202+16*i,332-[6,11,17,9,6][i],7,[12,22,34,18,12][i],mint,4));
+const camera=wall('url(#dawn)')+windowScene(22,35,1)+leafy(418,320,1.8,6)+at(241,148,1.15,1,person('sami',teal,ink))+
+ line('M41 92V39H94M385 39H439V92M41 268V321H94M385 321H439V268',paper,7)+dot(409,66,10,coral)+twinkle(125,102,1.6);
+const lessonArt={'joao-counter':cafeScene('leo'),'coffee-water':drinks+water,'coffee-friends':order,'terrace-pair':pair,'bread-counter':rolls,'dinner-friends':dinner,'video-call':call,'photo-mother':album('ines'),'camera-brother':camera};
+const scenes={...lessonArt,coffee,rafael,hello,bakery,terrace,riverside,br,es,fr,de,ru,'br-cafe':cafe,'es-studio':studio,'fr-bistro':bistro,'de-office':office,'ru-family':siblings};
 return scenes;
 }
 for(const state of ['start','hint','smile']){

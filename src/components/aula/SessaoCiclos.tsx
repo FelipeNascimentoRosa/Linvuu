@@ -1,3 +1,4 @@
+import {LessonJourney} from './LessonJourney';
 import {FirstReply} from './FirstReply';
 import {openings} from '../../lib/aula/firstReply';
 import { gruposDoCurso } from '../../lib/content';
@@ -1045,7 +1046,7 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
           </button>
         </div>
         <progress className={css.barra} max={total} value={idx + 1} aria-label={C.progressoLabel} />
-        {fase2 && <TrilhaFases etapa={etapa} idx={idx} temDialogo={roteiro.some((e) => e.tipo === 'bloco' && e.bloco.tipo === 'dialogo')} C={C} />}
+        {fase2 && (LOCALE.codigo!=='en'||import.meta.env.VITE_ALVO==='apk') && <TrilhaFases etapa={etapa} idx={idx} temDialogo={roteiro.some((e) => e.tipo === 'bloco' && e.bloco.tipo === 'dialogo')} C={C} />}
       </div>
       {voz === false && <p className="nota">{T.semVoz(nomeIdioma ?? idioma)}</p>}
       <div role="status">{provisorio && <p className="nota nota-audio">{provisorio === 'falha' ? T.provisorioFalha : T.provisorio}</p>}</div>
@@ -1053,6 +1054,8 @@ function CiclosDaConta({ sessao, idioma, aula, dia, proximo, nomeIdioma, explica
         {meta && <p className={css.meta}>{meta}</p>}
         <h2 id="etapa-titulo" ref={tituloRef} tabIndex={-1} className={css.titulo}>{titulo}</h2>
         <Retomada />
+        {LOCALE.codigo==='en' && import.meta.env.VITE_ALVO!=='apk' && !(etapa.tipo==='abertura' && piloto && openings[idioma]) &&
+          <LessonJourney key={'journey-'+idx} id={idioma} index={idx} steps={roteiro} results={resultados}/>}
         {corpo}
       </section>
       {etapa.tipo !== 'respiro' && (
