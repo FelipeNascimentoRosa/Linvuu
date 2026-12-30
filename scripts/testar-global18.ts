@@ -24,3 +24,8 @@ const origin='https://linvuu.com';
 assert.equal(referringPractice(origin+'/curso/de?x=private#fragment',origin)?.path,'/curso/de');
 assert.equal(referringPractice('https://other.example/curso/de',origin),undefined);
 assert.equal(referringPractice('',origin),undefined);
+
+import {offerFragment} from '../src/lib/practiceReturn';
+const travel='/travel-phrasebook/russian/airport';
+assert.deepEqual(offerFragment('#practice/ru/149'+travel),{path:travel,id:'ru',day:149});
+for(const hash of ['#practice/es/1'+travel,'#practice/ru/1//host','#practice/ru/0/curso/ru','#practice/de/3/gramatica/fr'])assert.equal(offerFragment(hash),undefined);

@@ -51,7 +51,7 @@ export function SituacaoCurso({destaque,id,nome,idiomas,escolher}:Props) {
       <div className="lv-cena-escolhas" role="group" aria-labelledby="lv-cena-title">
         {lista.map((item,i)=><button type="button" key={i} aria-pressed={i===indice} onClick={()=>{if(i!==indice){mudar(i);responder('');}}}>{en && item.english ? item.english.label : item.local.label}</button>)}
       </div>
-      {destaque ? indice === 0 && <img src={`/scenes/${id}.svg`} width="480" height="360" alt="" style={{width:'100%',height:'clamp(140px,25vw,360px)',objectFit:'contain'}} /> : oferta}
+      {destaque ? indice === 0 && <img src={`/scenes/${id}.svg`} width="480" height="360" alt="" style={{width:'min(100%,clamp(216px,33vw,480px))',height:'auto',borderRadius:'1.25rem',marginInline:'auto',display:'block'}} /> : oferta}
     </div>
     <div className="lv-cena-pratica" key={indice} style={destaque ? {background:'var(--piloto-verde)'} : undefined}>
       <small>{destaque ? nome+' · '+texto.label : en?'Try a real situation':'Sua vez de responder'}</small>

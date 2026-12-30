@@ -48,7 +48,7 @@ for(const [i,url] of addresses.entries()){
  await box.getByText('Hide examples').last().press('Enter');
  await box.getByText('Compare two replies').press('Enter');
  assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
- assert.equal(await box.locator('a[href="/assinatura"]').count(),1);
+ assert.equal(await box.locator('a[href^="/assinatura#practice/es/"]').count(),1);
  await box.getByText('Next conversation').press('Enter');
 }
 await p.waitForTimeout(450);

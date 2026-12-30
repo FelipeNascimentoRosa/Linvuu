@@ -48,14 +48,14 @@ export function Conversation({language:l,index,quick=false}:{language:Language;i
  <button type="button" onClick={()=>{vary(false);choose(0);translate(false);write('');reveal(false);document.getElementById('conversation')?.focus()}}>Start again</button>
  <small>Self-check only. No recording or automatic grading.</small>
  </div>}</>}
- <p><LessonLink courseId={l.id} day={(lesson-1)*4+1} to={to}>{to==='/assinatura'?'See plans for ':''}{l.name} lesson {lesson} · subscription</LessonLink></p>
+ <p><LessonLink scene={index} courseId={l.id} day={(lesson-1)*4+1} to={to}>{to==='/assinatura'?'See plans for ':''}{l.name} lesson {lesson} · subscription</LessonLink></p>
  </section>
 }
 
 export function Everyday(){
  const {state}=useLocation();
  const [id,setId]=useState<string>(travelLanguages.find(x=>x.id===state?.language)?.id??'br');
- const [index,select]=useState<number>(Number.isInteger(state?.scene)&&daily[state.scene-10]?state.scene:10);
+ const [index,select]=useState<number>(Number.isInteger(state?.scene)&&labels[state.scene]?state.scene:10);
  const [quick,mode]=useState(false);
  const l=travelLanguages.find(x=>x.id===id)!;
  const path=trips.find(t=>t.language.id===id&&t.index===index)?.path;

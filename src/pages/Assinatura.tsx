@@ -1,6 +1,6 @@
 import {gruposDoCurso} from '../lib/content';
 import {StudentPanel} from '../components/StudentPanel';
-import {referringPractice, practicePath, recallPractice, rememberPractice} from '../lib/practiceReturn';
+import {offerFragment,referringPractice, practicePath, recallPractice, rememberPractice} from '../lib/practiceReturn';
 import Ritmo from '../components/Ritmo';
 import { cursoDaAmostra } from '../components/ContinuidadeGratis';
 import { destaqueConsentido } from '../lib/experimentoPlanos';
@@ -33,13 +33,15 @@ function AccountPage() {
   const route=useLocation();
   const origem = cursoDaAmostra(route.state?.amostra);
   const direct=route.key==='default'&&typeof document!=='undefined' ? referringPractice(document.referrer,window.location.origin) : undefined;
-  const selected=practicePath(route.state?.practice,route.state?.studyId,route.state?.lessonDay);
+  const returning=/[?&](?:plano|auto|ok|session_id|cancel)=/.test(route.search);
+  const fragment=offerFragment(route.hash);
+  const selected=practicePath(route.state?.practice,route.state?.studyId,route.state?.lessonDay,route.state?.scene);
   const practice=LOCALE.codigo!=='en'?undefined:route.state?.practice?selected:
-    origem?practicePath('/curso/'+origem.id):direct??recallPractice();
+    origem?practicePath('/curso/'+origem.id):fragment??direct??(returning?recallPractice():undefined);
   const day=practice?.day;
   const group=practice && day ? gruposDoCurso(practice.id).find(g=>day>=g.dias[0]&&day<=g.dias[1]) : undefined;
   const language=practice?.id??origem?.id;
-  useEffect(()=>{if(practice&&(route.state?.practice||direct))rememberPractice(practice.path,practice.id,day)},[practice?.path,practice?.id,day,route.state,direct?.path]);
+  useEffect(()=>{if(practice&&(route.state?.practice||route.hash.startsWith("#practice/")||direct))rememberPractice(practice.path,practice.id,day,practice.scene)},[practice?.path,practice?.id,day,practice?.scene,route.state,route.hash,direct?.path]);
   const [destaque, alterarDestaque] = useState<ReturnType<typeof destaqueConsentido>>();
   useEffect(()=>{
     const aplicar = () => alterarDestaque(destaqueConsentido());
@@ -134,7 +136,7 @@ function AccountPage() {
   const nomePlano: Record<Plano, string> = { mensal: s.mensal, anual: s.anoBtn, 'anual-pix': s.anoPixBtn, plus: s.plusBtn };
   const ir = async (t: 'checkout' | 'portal', plano?: Plano) => {
     if(t==='checkout'&&!pt&&usuario&&a.indisponivel)return;
-    if(t==='checkout'&&!pt)rememberPractice(practice?.path,practice?.id,day);
+    if(t==='checkout'&&!pt)rememberPractice(practice?.path,practice?.id,day,practice?.scene);
     if (t === 'checkout') void analytics.capture('select_plan', { page: 'plans', billing_plan: plano, study_language:language, plan_highlight:variante });
     // Visitante: vê os preços, mas o pagamento exige conta. O plano escolhido volta marcado com auto=1 para abrir o checkout logo após o login.
     if (!usuario) { nav(`/cadastro?proximo=${encodeURIComponent(`/assinatura?plano=${plano ?? 'mensal'}&auto=1`)}`); return; }
@@ -156,7 +158,7 @@ function AccountPage() {
       {carregando || (usuario && a.carregando) ? <p className="resultado" role="status">{t.geral.carregando}</p> : (
         <div className="texto-legal lv-assinatura">
           {practice&&<p className="nota" data-offer-context="">
-            {group&&day&&<><strong>Lesson {group.aula}, session {day-group.dias[0]+1}</strong><br/></>}<Link data-practice-return="" to={practice.path}>{a.ativa?'Continue studying':'Return to practice'} · {cursoDaAmostra(practice.id)?.nome??practice.id.toUpperCase()}</Link></p>}
+            {group&&day&&<><strong>Lesson {group.aula}, session {day-group.dias[0]+1}</strong><br/></>}<Link data-practice-return="" state={practice.path==="/travel-phrasebook"?{language:practice.id,scene:practice.scene}:undefined} to={practice.path}>{a.ativa?'Continue studying':'Return to practice'} · {cursoDaAmostra(practice.id)?.nome??practice.id.toUpperCase()}</Link></p>}
           {pendente && (
             <section className="nota" role="status">
               <h2>{pt ? 'Aguardando confirmação do pagamento' : 'Waiting for payment confirmation'}</h2>
