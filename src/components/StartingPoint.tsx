@@ -1,3 +1,4 @@
+import {LessonLink} from './LessonLink';
 import {useState,useRef,useEffect} from 'react';
 import {Link} from 'react-router-dom';
 import clips from '../lib/listeningClips.json';
@@ -65,7 +66,7 @@ export function StartingPoint({initial}:{initial?:string}){
  if(!el.open)el.showModal();
  el.scrollTop=0;heading.current?.focus({preventScroll:true});
  },[step]);
- const link=(n:number,label:string)=><Link className={s.ctaFinal} to={destination(id,n)} onClick={()=>go(-1)}>{label}</Link>;
+ const link=(n:number,label:string)=><LessonLink courseId={id} day={n} className={s.ctaFinal} to={destination(id,n)} onClick={()=>go(-1)}>{label}</LessonLink>;
  const recognition:Record<Id,string[]>={br:['Eu sou Ana.','Eu é Ana.'],es:['Soy de Madrid.','Estoy de Madrid.'],fr:['Je suis Sam.','Je es Sam.'],de:['Ich heiße Sam.','Ich heißt Sam.'],ru:['Это мама.','Это маму.']};
  const correct=recognition[id][0];
  return <section id="starting-lesson" className={s.faixa} aria-label="Choose a starting lesson">
@@ -99,13 +100,13 @@ export function StartingPoint({initial}:{initial?:string}){
  <p>Recognition · {word===0?'Matched':'Review'}: <span lang={lang}>{correct}</span></p>
  <p>Production · {solo?'Independent':'With support'} (self-reported). This is a study suggestion, not a proficiency rating.</p>
  <div className={s.acoesFim}>{link(day,'Start the suggested lesson free')}</div>
- <Link to={destination(id,agree?1:5)} onClick={()=>go(-1)}>{agree?'Start from zero':'Try Lesson 2 instead'}</Link>
+ <LessonLink courseId={id} day={agree?1:5} to={destination(id,agree?1:5)} onClick={()=>go(-1)}>{agree?'Start from zero':'Try Lesson 2 instead'}</LessonLink>
  <div key={goal}><strong>{goals[goal]} · Try it now</strong>
  <p>{prompts[goal]}</p>
  <details><summary>Compare with an example</summary><p lang={lang}>{models[id][goal]}</p></details>
  <Link onClick={()=>go(-1)} to={resource(id,goal)}>{actions[goal]} →</Link></div>
  <details><summary>Already comfortable? Try a B1 task</summary><p>{challenge}</p><details><summary>Check the answer</summary><p>{explanation}</p></details>
- <Link onClick={()=>go(-1)} to={destination(id,b1)}>{destination(id,b1)==="/assinatura"?"See plans for B1 practice":"Open the B1 session · subscription required"}</Link></details>
+ <LessonLink courseId={id} day={b1} onClick={()=>go(-1)} to={destination(id,b1)}>{destination(id,b1)==="/assinatura"?"See plans for B1 practice":"Open the B1 session · subscription required"}</LessonLink></details>
  <button className={s.opcao} onClick={()=>{edit(true);go(1)}}>Change goal</button>
  <p>Each lesson has {SESSOES_POR_AULA} sessions of 30 minutes. Your first {SESSOES_GRATIS} sessions are free. Full access costs {precosDo('en').mensal} per month.</p>
  </div>}

@@ -1,3 +1,4 @@
+import {LessonLink} from './LessonLink';
 import {useState} from 'react';
 import {Link} from 'react-router-dom';
 import {useDestinoSessao} from '../lib/useDestinoSessao';
@@ -77,6 +78,6 @@ export function RussianPractice({slug,lesson,session}:{slug:string;lesson:number
  <p>Say or type your own reply. Check your meaning against the examples. No recording or automatic grading of free answers.</p>
  <PracticeReply lang="ru" turn={first}/><PracticeReply lang="ru" turn={second}/>
  <p><Link to={url(next[0])}>Next scene · {next[1]} →</Link></p>
- <p><Link to={to}>{to==='/assinatura'?'See plans for ':''}Russian lesson {lesson}, session {session} (subscription)</Link> · <Link to="/curso/ru#russian-scenes">All scenes</Link></p>
+ <p><LessonLink courseId={'ru'} day={(lesson-1)*4+session} to={to}>{to==='/assinatura'?'See plans for ':''}Russian lesson {lesson}, session {session} (subscription)</LessonLink> · <Link to="/curso/ru#russian-scenes">All scenes</Link></p>
  </section>
 }

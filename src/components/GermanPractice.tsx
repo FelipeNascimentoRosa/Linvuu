@@ -1,3 +1,4 @@
+import {LessonLink} from './LessonLink';
 import {useState} from 'react';
 import {Link} from 'react-router-dom';
 import {useDestinoSessao} from '../lib/useDestinoSessao';
@@ -79,6 +80,6 @@ export function GermanPractice({slug,lesson,session}:{slug:string;lesson:number;
  <p className="mat-p">Now speak or type your own replies. Compare the meaning yourself. Your free answers are not graded.</p>
  <PracticeReply lang="de" turn={first}/><PracticeReply lang="de" turn={second}/>
  <p><Link to={url(next[0])}>Next scene · {next[2]} →</Link></p>
- <p><Link to={to}>{to==='/assinatura'?'See plans for ':''}German lesson {lesson}, session {session} (subscription)</Link> · <Link to="/curso/de#german-scenes">All workshops</Link></p>
+ <p><LessonLink courseId={'de'} day={(lesson-1)*4+session} to={to}>{to==='/assinatura'?'See plans for ':''}German lesson {lesson}, session {session} (subscription)</LessonLink> · <Link to="/curso/de#german-scenes">All workshops</Link></p>
  </section>
 }

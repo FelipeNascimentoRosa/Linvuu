@@ -1,3 +1,4 @@
+import {LessonLink} from './LessonLink';
 import {useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {PracticeReply} from './PracticeReply';
@@ -60,6 +61,6 @@ export function FrenchPractice({slug,lesson,session}:{slug:string;lesson:number;
  <p className="mat-p">Speak or type in French. Compare your meaning with the examples. No recording or automatic grading.</p>
  <PracticeReply lang="fr" turn={first}/><PracticeReply lang="fr" turn={second}/>
  <p><Link to={url(next[0])}>Next conversation · {next[1]} →</Link></p>
- <p><Link to={to}>{to==='/assinatura'?'See plans for ':''}French lesson {lesson}, session {session} (subscription)</Link> · <Link to="/curso/fr#french-scenes">All conversations</Link></p>
+ <p><LessonLink courseId={'fr'} day={(lesson-1)*4+session} to={to}>{to==='/assinatura'?'See plans for ':''}French lesson {lesson}, session {session} (subscription)</LessonLink> · <Link to="/curso/fr#french-scenes">All conversations</Link></p>
  </section>
 }

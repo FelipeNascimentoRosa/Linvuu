@@ -1,3 +1,4 @@
+import {LessonLink} from './LessonLink';
 import {useEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {brazilScenes} from '../lib/brazilScenes';
@@ -70,7 +71,7 @@ export function BrazilPractice({slug}:{slug:string}){
  <Reply second prompt={x.transfer} model={x.answer} note={x.note}/>
  <p className="mat-p">Your wording can differ. Compare the meaning and verb forms yourself. This page does not grade your writing or speech.</p>
  <p className="mat-p"><Link to={guide(next.slug)}>Next conversation · {next.title} →</Link></p>
- <p className="mat-p"><Link to={to}>{to==='/assinatura'?'See plans for ':''}Lesson {lesson}, session {session} {x.day>SESSOES_GRATIS?'(subscription)':'(free)'}</Link></p>
+ <p className="mat-p"><LessonLink courseId={'br'} day={x.day} to={to}>{to==='/assinatura'?'See plans for ':''}Lesson {lesson}, session {session} {x.day>SESSOES_GRATIS?'(subscription)':'(free)'}</LessonLink></p>
  <p className="mat-p"><Link to={'/livros/br/capitulo/'+(x.day===3?1:2)+'#chapter-practice'}>Free book practice · {x.day===3?'spelling':'introducing someone'}</Link> · <Link to="/curso/br#brazil-scenes">All seven conversations</Link></p>
  </section>
 }

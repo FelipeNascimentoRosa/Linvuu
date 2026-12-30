@@ -1,3 +1,4 @@
+import {LessonLink} from './LessonLink';
 import {useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {analytics} from '../lib/analytics';
@@ -67,6 +68,6 @@ export function SpanishPractice({slug,lesson,session}:{slug:string;lesson:number
  <Turn lines={scene.slice(5,9)}/><Turn lines={scene.slice(9)} second/>
  <p className="mat-p">Compare the meaning, not just the exact wording. You assess your own reply. No speech or writing is graded.</p>
  <p className="mat-p"><Link to={url(next[0])}>Next conversation · {next[1]} →</Link></p>
- <p className="mat-p"><Link to={to}>{to==='/assinatura'?'See plans for ':''}Spanish lesson {lesson}, session {session} (subscription)</Link> · <Link to="/curso/es#spanish-scenes">All conversations</Link></p>
+ <p className="mat-p"><LessonLink courseId={'es'} day={(lesson-1)*4+session} to={to}>{to==='/assinatura'?'See plans for ':''}Spanish lesson {lesson}, session {session} (subscription)</LessonLink> · <Link to="/curso/es#spanish-scenes">All conversations</Link></p>
  </section>
 }

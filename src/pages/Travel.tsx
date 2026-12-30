@@ -1,3 +1,4 @@
+import {LessonLink} from '../components/LessonLink';
 import {Conversation,Everyday} from '../components/Conversation';
 import {speechText} from '../lib/speechText';
 import {routes} from '../lib/libraryIntents';
@@ -158,7 +159,7 @@ function Stage({trip}:{trip:Trip}){
       <p>{tips[l.id][index]}</p></aside> : <aside>
       <h2>Take it into a full lesson</h2>
       <p>Practise with dialogues, grammar in English and exercises in the {l.name} course. The first two lessons are free.</p>
-      <Link to={destination(l.id,(workshop[0]-1)*4+1)}>Related lesson {workshop[0]} · {l.name} course (subscription)</Link>
+      <LessonLink courseId={l.id} day={(workshop[0]-1)*4+1} to={destination(l.id,(workshop[0]-1)*4+1)}>Related lesson {workshop[0]} · {l.name} course (subscription)</LessonLink>
     </aside>}
     <div className="trip-next">{next?<Link to={next.path}>Next stop · {next.stop.label} →</Link>:<Link to={travelHome}>Return to the phrasebooks</Link>}
       <Link to={'/gramatica/'+l.id+'/beginner-listening-practice'}>Hear recorded {l.name} conversations</Link>
