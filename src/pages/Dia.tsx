@@ -1,3 +1,4 @@
+import {freeLessonOffer} from '../lib/practiceReturn';
 import {useAuth} from '../lib/AuthContext';
 import {rememberLesson} from '../lib/studentSession';
 import {useReadyLesson} from '../lib/globalJourney';
@@ -179,7 +180,7 @@ function LessonForStudent({uid}:{uid?:string}) {
           <nav className="dia-nav aa-nav" aria-label={T.navDias}>
             {dia > 1 ? <Link to={destino(curso!.id, dia - 1)}>{T.anterior(dia - 1)}</Link> : <span />}
             <MarcarDia idioma={curso!.id} dia={dia} />
-            {fimGratis ? <Link to="/assinatura" state={{amostra:curso!.id,practice:destino(curso!.id,dia)}} data-cta="sessao_ver_planos">{LOCALE.codigo==='en'?'See plans':'Ver planos'}</Link> : dia < total ? <Link to={destino(curso!.id, dia + 1)}>{T.seguinte(dia + 1)}</Link> : <span />}
+            {fimGratis ? <Link to={LOCALE.codigo==='en'?freeLessonOffer(curso!.id,dia):"/assinatura"} state={LOCALE.codigo==='en'?undefined:{amostra:curso!.id,practice:destino(curso!.id,dia)}} data-cta="sessao_ver_planos">{LOCALE.codigo==='en'?'See plans':'Ver planos'}</Link> : dia < total ? <Link to={destino(curso!.id, dia + 1)}>{T.seguinte(dia + 1)}</Link> : <span />}
           </nav>
         </>
       )}

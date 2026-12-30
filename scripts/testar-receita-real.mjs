@@ -242,7 +242,7 @@ try {
     assert.equal(ultimoCheckoutParams.metadata.uid, uid);
     assert.equal(ultimoCheckoutParams.metadata.site, `https://${esp.host}`);
     assert.equal(ultimoCheckoutParams.success_url, `https://${esp.host}/assinatura?ok=1&session_id={CHECKOUT_SESSION_ID}`);
-    assert.equal(ultimoCheckoutParams.cancel_url, `https://${esp.host}/assinatura`);
+    assert.equal(ultimoCheckoutParams.cancel_url, `https://${esp.host}/assinatura${esp.host==='linvuu.com'?'?cancelled=1&plano='+ultimoCheckoutParams.metadata.plano:''}`);
     assert.equal(ultimoCheckoutParams.allow_promotion_codes, esp.promo);
     const li = ultimoCheckoutParams.line_items[0];
     if (esp.price) assert.equal(li.price, esp.price);

@@ -1,3 +1,6 @@
+import {globalPlanTerms} from '../components/GlobalOffer';
+import {offerFragment} from '../lib/practiceReturn';
+import {getCurso} from '../lib/content';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext';
@@ -32,6 +35,11 @@ export default function Conta({ modo }: { modo: 'entrar' | 'cadastro' }) {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const en=LOCALE.codigo==='en';
+  const checkout=indoCheckout&&en ? new URL(destino,'https://linvuu.com') : null;
+  const plan=checkout?.searchParams.get('plano');
+  const terms=plan==='mensal'||plan==='anual'?globalPlanTerms(plan):null;
+  const practice=checkout&&offerFragment(checkout.hash);
+  const course=practice&&getCurso(practice.id);
   const [field,invalid]=useState('');
   const alert=useRef<HTMLParagraphElement>(null);
   function reject(id:string,message:string){
@@ -74,7 +82,10 @@ export default function Conta({ modo }: { modo: 'entrar' | 'cadastro' }) {
         <p className="conta-sub">{cadastro ? c.criarSub : c.entrarSub}</p>
 
         {indoCheckout && (
-          <p className="conta-ok" role="status">{c.checkoutSub}</p>
+          <div className="conta-ok" role="status">
+            {terms&&<p><strong>{terms.name} · {terms.amount}</strong><br/>{terms.terms}{course&&<><br/>{course.nome}</>}</p>}
+            <p>{c.checkoutSub}</p>
+          </div>
         )}
 
         {!configurado && (
