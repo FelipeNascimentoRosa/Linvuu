@@ -22,9 +22,9 @@ export function AudioLab({id,lang,name}:{id:string;lang:string;name:string}){
   decks[id]().then(m=>{if(current)set(m.default)}).catch(()=>{if(current)fail(true)});
   return ()=>{current=false};
  },[id,round]);
- return <section id="audio-library" tabIndex={-1} className="listen-scene" aria-labelledby="audio-lab-heading">
+ return <section id="audio-library" tabIndex={-1} style={{scrollMarginTop:90}} className="listen-scene" aria-labelledby="audio-lab-heading">
  <h2 id="audio-lab-heading">{name} audio library</h2>
- <p>Listen without reading. Say what you understood, check the line, then repeat it in the pause. Bring back only the clips you want to hear again.</p>
+ <p>Choose a collection or search for a phrase. In each round, listen to up to five clips and keep the ones you want to review.</p>
  {error?<button onClick={()=>{fail(false);reload(round+1)}}>Retry loading the library</button>:!data.length?<p role="status">Loading clips…</p>:<Session data={data} lang={lang} id={id}/>}
  </section>
 }
@@ -99,6 +99,7 @@ function Session({data,lang,id}:{data:string[][];lang:string;id:string}){
  const day=row?.[4].match(/^Day (\d+)$/)?.[1];
  return <>
  <audio ref={audio} preload="none"/>
+
  <label>Collection <select style={{maxWidth:'100%',padding:10,font:'inherit',color:'var(--fg-1)',background:'var(--papel-claro)'}} value={group} onChange={e=>{filter(e.target.value);search('');browse(false);page(0);setReview(null);reset()}}>
  <option value="">All {data.length} clips</option>
  {Array.from(new Set(data.map(r=>r[0]))).map(g=><option key={g} value={g}>{g} ({data.filter(r=>r[0]===g).length})</option>)}
@@ -106,17 +107,18 @@ function Session({data,lang,id}:{data:string[][];lang:string;id:string}){
  <p><label>Find a clip by word or English meaning<input type="search" className="ph-no-capture" data-clarity-mask="true" autoComplete="off" value={query} style={{width:'100%',boxSizing:'border-box',padding:10,fontSize:16}} onChange={e=>{search(e.target.value);browse(Boolean(e.target.value));page(0);setReview(null);reset()}}/></label></p>
  {query&&<p role="status">{rows.length} matches · <button onClick={()=>{search('');browse(false);page(0);setReview(null);reset()}}>Clear search</button></p>}
  {rows.length>0&&<>
- <h3 ref={focus} tabIndex={-1}>{row?(review?'Review':'Round '+(1+offset/5))+' · Clip '+(index+1)+' of '+batch.length:'Round complete'}</h3>
- {row?<><small>{row[0]} · {row[3].includes('kot-lvova')?'Human recording · Lvova · CC0':'MP3 · includes synthetic voices'}</small>
+ <h3 ref={focus} style={{scrollMarginTop:90}} tabIndex={-1}>{row?(review?'Review':'Round '+(1+offset/5))+' · Clip '+(index+1)+' of '+batch.length:'Round complete'}</h3>
+ {row?<><progress aria-label="Clips reviewed in this round" value={index} max={batch.length} style={{width:'100%',height:10,accentColor:'var(--piloto-verde)'}}/><br/><small>{row[0]} · {row[3].includes('kot-lvova')?'Human recording · Lvova · CC0':'MP3 · includes synthetic voices'}</small>
  <div className="listen-row" style={{marginBlock:12}}>
  <button className="listen-primary" onClick={play}>{active?'Stop':'Play clip'}</button>
  <button disabled={active} aria-pressed={slow} onClick={()=>speed(!slow)}>Slow · 0.75×</button>
  <button disabled={active} aria-pressed={repeat} onClick={()=>echo(!repeat)}>Play twice</button>
  </div>
  <p role="status">{status}</p>
+ {heard&&!shown&&<small>Audio completed. Try recalling the line before opening the transcript.</small>}
  {row[0]==='Conversations'&&!shown&&<p><button aria-expanded={hint} onClick={()=>{giveHint(!hint);read(true)}}>Listening hint</button> {hint&&cues[id][data.indexOf(row)]}</p>}
  <label>What did you catch? Speak or type in {lang==='pt-BR'?'Portuguese':'the language you heard'}.
- <textarea lang={lang} className="ph-no-capture" data-clarity-mask="true" autoComplete="off" spellCheck={false} rows={2} style={{display:'block',fontSize:16,width:'100%',boxSizing:'border-box',marginBlock:10,padding:10}} value={draft} onChange={e=>write(e.target.value)}/></label>
+ <textarea maxLength={240} lang={lang} className="ph-no-capture" data-clarity-mask="true" autoComplete="off" spellCheck={false} rows={2} style={{display:'block',fontSize:16,width:'100%',boxSizing:'border-box',marginBlock:10,padding:10}} value={draft} onChange={e=>write(e.target.value)}/></label>
  <button aria-expanded={shown} onClick={()=>{if(!heard)read(true);reveal(!shown)}}>{shown?'Hide transcript':'Check transcript'}</button>
  {shown&&<div>
  <p><strong lang={lang}>{row[1]}</strong><br/>{row[2]}</p><p><small>{row[4]}</small></p>
@@ -128,7 +130,7 @@ function Session({data,lang,id}:{data:string[][];lang:string;id:string}){
  </div>
  {day&&<p><Link to={'/curso/'+id+'/dia/'+day}>Open the free lesson · Day {day}</Link></p>}
  </div>}
- <p><small>Self-assessment only. No microphone. Changing collections starts a new round.</small></p>
+ <p><small>Changing collections starts a new round. Your written reply stays on this screen.</small></p>
  </>:<>
  <p>{independent} of {batch.length} marked understood after listening first. {missed.length} selected for review.</p>
  <div className="listen-row">
