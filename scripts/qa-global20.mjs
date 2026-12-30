@@ -74,6 +74,18 @@ async function check(p, id, width, en, label) {
     assert.equal(await art.getAttribute('src'),'/scenes/'+id+'.svg');
     assert.equal(await art.evaluate(async el=>{await el.decode();return el.naturalWidth}),480);
   }
+  async function expression(suffix){
+    const art=p.locator('#sua-vez img');
+    assert.equal(await art.getAttribute('src'),'/scenes/'+suffix+'.svg');
+    assert.ok(await art.getAttribute('alt'));
+    await art.evaluate(el=>el.decode());
+  }
+  if(en){
+    await practice.getByRole('button',{name:'Hint',exact:true}).press('Enter');
+    await expression(id+'-hint');
+    await practice.getByText('Hide hint').press('Enter');
+    await expression(id);
+  }
   if (en && width===390) {
     const box = await first.evaluate(el=>{
       const r=el.getBoundingClientRect();
@@ -110,6 +122,33 @@ async function check(p, id, width, en, label) {
   if (en) {
     await shot('model');
     if (width===390) await audit('model');
+    await expression(id+'-smile');
+    const second={br:'br-cafe',es:'es-studio',fr:'fr-bistro',de:'de-office',ru:'ru-family'}[id];
+    const tabs=p.locator('.lv-cena-escolhas button');
+    await tabs.nth(1).press('Enter');
+    await expression(second);
+    assert.equal(await status.innerText(),'');
+    await fit('second');
+    const bounds=await p.locator('#sua-vez img').boundingBox();
+    assert.ok(bounds.y>=64 && bounds.y+bounds.height<=844,JSON.stringify(bounds));
+    await shot('second');
+    await practice.getByRole('button',{name:'Hint',exact:true}).press('Enter');
+    await expression(second+'-hint');
+    const correct={br:'Quanto custa?',es:'Trabajo en ventas.',fr:'L’addition, s’il vous plaît.',de:'Ich arbeite in der IT.',ru:'Э́то моя́ сестра́.'}[id];
+    await answers.filter({hasNotText:correct}).press('Enter');
+    await status.filter({hasText:'Try again'}).waitFor();
+    await expression(second+'-hint');
+    await answers.filter({hasText:correct}).press('Enter');
+    await expression(second+'-smile');
+    await status.locator('strong[lang]').waitFor();
+    await summary.press('Enter');
+    await practice.locator('details[open] strong[lang]').waitFor();
+    await fit('second model');
+    await shot('second-model');
+    if(width===390)await audit('second model');
+    await tabs.first().press('Enter');
+    await expression(id);
+    assert.equal(await status.innerText(),'');
   }
 }
 
