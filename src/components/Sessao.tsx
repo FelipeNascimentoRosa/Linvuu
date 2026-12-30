@@ -1,3 +1,4 @@
+import {ClassicStory} from './aula/ClassicStory';
 import { Memoria, Retomada } from './aula/Memoria';
 import { Laboratorio } from './aula/Laboratorio';
 import { nomeDaTabela } from '../lib/tabelaAcessivel';
@@ -435,6 +436,7 @@ export function Sessao({ mostrarOferta = false, sessao, idioma, aula, dia, proxi
     window.addEventListener('linvuu:retomada',retomar);
     return ()=>window.removeEventListener('linvuu:retomada',retomar);
   },[chave,total]);
+  const story=!APK && !compacta && !!dia && LOCALE.codigo==='en';
   const fimGratis = !APK && !compacta && dia === SESSOES_GRATIS && mostrarOferta;
   const [idx, setIdx] = useState(() => Math.min(lerSessao(chave)?.bloco ?? 0, total - 1));
   const [completa, setCompleta] = useState(() => lerSessao(chave)?.completa ?? false);
@@ -459,7 +461,7 @@ export function Sessao({ mostrarOferta = false, sessao, idioma, aula, dia, proxi
   const etapas = (
       <ol className="passos-nav" aria-label={T.blocosSessao}>
         {sessao.blocos.map((x, k) => (
-          <li key={k}><button type="button" className={`passo ${k === idx ? 'atual' : ''} ${k < idx || completa ? 'feito' : ''}`} aria-current={k === idx ? 'step' : undefined} onClick={() => setIdx(k)}><span>{k + 1}</span> {T.rotuloBloco[x.tipo]}</button></li>
+          <li key={k}><button type="button" className={`passo ${k === idx ? 'atual' : ''} ${!story && (k < idx || completa) ? 'feito' : ''}`} aria-current={k === idx ? 'step' : undefined} onClick={() => setIdx(k)}><span>{k + 1}</span> {T.rotuloBloco[x.tipo]}</button></li>
         ))}
       </ol>
   );
@@ -496,9 +498,10 @@ export function Sessao({ mostrarOferta = false, sessao, idioma, aula, dia, proxi
       <div className="bloco">
         <div className="bloco-topo"><h2 ref={tituloEtapa} className={compacta ? "app-etapa-titulo" : undefined} tabIndex={-1}>{T.rotuloBloco[b.tipo]}</h2><span>{T.bloco(idx + 1, total, b.min)}</span></div>
         <Retomada />
+        {story && <ClassicStory key={JSON.stringify([usuario?.uid,chave])} id={idioma} session={sessao} index={idx} storage={'linvuu:challenge:v1:'+JSON.stringify([usuario?.uid,chave])}/>}
         {!compacta && dia && b.tipo === 'gramatica' && sessao.blocos.findIndex(x => x.tipo === 'gramatica') === idx &&
           (!explicacao || explicacao === 'pt' || explicacao === 'en') &&
-          <Laboratorio key={idx} idioma={idioma} dia={dia} en={(explicacao || (idioma === 'br' ? 'en' : 'pt')) === 'en'} />}
+          <Laboratorio key={'lab-'+idx} idioma={idioma} dia={dia} en={(explicacao || (idioma === 'br' ? 'en' : 'pt')) === 'en'} />}
         <Conteudo key={idx} b={b} idioma={idioma} explicacao={explicacao} ponto={{ idioma, aula, sessao: sessao.sessao, bloco: idx + 1 }} />
       </div>
       <div className="sessao-nav">
@@ -512,11 +515,11 @@ export function Sessao({ mostrarOferta = false, sessao, idioma, aula, dia, proxi
       )}
       {idx === total - 1 && completa && (
         <section className="sessao-conquista" aria-labelledby="conquista-t">
-          <h3 id="conquista-t">{LOCALE.codigo === 'pt-BR' ? 'O que você destravou nesta sessão' : 'What you unlocked in this session'}</h3>
+          <h3 id="conquista-t">{LOCALE.codigo === 'pt-BR' ? 'O que você destravou nesta sessão' : story?'Your session recap':'What you unlocked in this session'}</h3>
           <p className="sessao-conquista-meta">
             {LOCALE.codigo === 'pt-BR'
               ? `${exerciciosSessao} exercícios praticados · ${metaSem.concluidasSemana} de ${metaSem.meta} sessões na semana`
-              : `${exerciciosSessao} exercises practised · ${metaSem.concluidasSemana} of ${metaSem.meta} sessions this week`}
+              : `${exerciciosSessao} exercises ${story?'in this session':'practised'} · ${metaSem.concluidasSemana} of ${metaSem.meta} sessions this week`}
           </p>
           {(palavrasSessao.length > 0 || regrasSessao.length > 0) && (
             <ul className="sessao-conquista-chips">
