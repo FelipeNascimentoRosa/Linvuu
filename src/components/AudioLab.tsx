@@ -89,11 +89,15 @@ function Session({data,lang,id}:{data:string[][];lang:string;id:string}){
   stop('Ready');giveHint(false);select(i);reveal(false);finish(false);read(false);write('');
   if(!i){mark([]);count(0)}
  }
- function advance(again:boolean){
+ function advance(again:boolean,button:HTMLButtonElement){
   if(again)mark(old=>[...old,row]);
   if(!again&&heard&&!assisted&&!browsed)count(n=>n+1);
   reset(index+1);
-  requestAnimationFrame(()=>focus.current?.focus());
+  const current=token.current;
+  requestAnimationFrame(()=>{
+   const activeElement=document.activeElement;
+   if(current===token.current&&(activeElement===button||activeElement===document.body))focus.current?.focus();
+  });
  }
  const next=offset+5>=rows.length?0:offset+5;
  const day=row?.[4].match(/^Day (\d+)$/)?.[1];
@@ -125,8 +129,8 @@ function Session({data,lang,id}:{data:string[][];lang:string;id:string}){
  {draft.trim()&&<p role="status">{folded(draft)===folded(row[1])?'The words match the transcript.':'Compare your wording with the line above. Play it slowly and listen for the difference.'}</p>}
  <p>{assisted||browsed?'Support used.':'How much did you understand before reading?'} Your choice is a self-check.</p>
  <div className="listen-row">
- <button onClick={()=>advance(true)}>Review again</button>
- <button onClick={()=>advance(false)}>{assisted||browsed?'Continue with support':'I understood it'}</button>
+ <button onClick={event=>advance(true,event.currentTarget)}>Review again</button>
+ <button onClick={event=>advance(false,event.currentTarget)}>{assisted||browsed?'Continue with support':'I understood it'}</button>
  </div>
  {day&&<p><Link to={'/curso/'+id+'/dia/'+day}>Open the free lesson · Day {day}</Link></p>}
  </div>}

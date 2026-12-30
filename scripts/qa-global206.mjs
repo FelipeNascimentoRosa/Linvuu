@@ -114,10 +114,12 @@ try {
     await lab.getByText('Check transcript').press('Enter');
     await lab.getByRole('button',{name:'Continue with support'}).press('Enter');
     assert.equal(await lab.locator('progress').getAttribute('value'),'1');
+    await lab.locator('select').first().focus();
     await lab.locator('select').first().selectOption('Conversations');
+    assert.equal(await lab.locator('select').first().evaluate(el=>el===document.activeElement),true);
     assert.equal(await lab.locator('progress').getAttribute('value'),'0');
     await p.getByRole('navigation',{name:'Breadcrumb'}).getByRole('link',{name:'Free materials'}).press('Enter');
-    await p.waitForURL(root+'/materiais-gratuitos');
+    await p.waitForURL(root+'/materiais-gratuitos',{waitUntil:'domcontentloaded'});
     await field.waitFor();
     assert.equal(await field.inputValue(),id);
     await hear.press('Enter');await p.waitForURL(root+guide+'#practice');
