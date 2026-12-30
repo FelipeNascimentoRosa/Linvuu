@@ -92,10 +92,33 @@ export default function HomeBrasileiros() {
   return <div className="br-home br-home-leve">
     <div className="br-scroll-progresso" aria-hidden="true" />
     <section className={demo?"br-hero turn-hero":"br-hero"} aria-labelledby="br-h1">
+      {demo?<div style={{maxWidth:1110,margin:'auto',padding:'clamp(14px,2.5vw,32px) clamp(12px,3vw,36px) 16px'}}>
+        <div id="experimente" style={{textAlign:'center'}}>
+          <h1 id="br-h1" style={{width:'fit-content',margin:'auto',fontSize:'clamp(30px,4.8vw,66px)'}}>What would <em style={{display:'inline'}}>you say?</em></h1>
+          <p id="br-pick-title" style={{margin:'8px 0 12px',fontSize:'clamp(16px,1.55vw,20px)'}}>Pick a language. Try a reply.</p>
+          <div className="br-abas" style={{justifyContent:'center',gap:6}} role="tablist" aria-labelledby="br-pick-title" onKeyDown={teclaAba}>
+            {principais.map(i=>{
+              const selected=idioma.id===i.id;
+              return <button key={i.id} type="button" role="tab" data-cta="home_escolher_idioma" id={'br-aba-'+i.id}
+                aria-selected={selected} aria-controls="br-frase" tabIndex={selected?0:-1} onClick={()=>escolher(i.id)}
+                style={{paddingInline:'clamp(2px,1vw,16px)',fontSize:'clamp(14px,1.25vw,17px)',background:selected?'var(--piloto-menta)':'transparent',color:selected?'var(--piloto-verde)':'var(--papel-claro)',borderColor:'var(--linha-sobre-marca)'}}>{h(i.nome)}</button>
+            })}
+          </div>
+        </div>
+        <div className="br-palco" style={{marginTop:'clamp(12px,2vw,24px)',padding:0,overflow:'clip'}} id="br-frase" role="tabpanel" aria-labelledby={'br-aba-'+idioma.id}>
+          <FirstTurn key={idioma.id} id={idioma.id} name={nome} lang={idioma.lang}/>
+        </div>
+        <p style={{textAlign:'center',margin:'20px auto 0',maxWidth:'58ch',fontSize:'1rem',lineHeight:1.45}}>Learn to build your own sentences with recorded conversations, grammar explained in English and guided review.</p>
+        <div className="br-hero-acoes" style={{justifyContent:"center",marginTop:6}}>
+          {import.meta.env.VITE_ALVO !== 'apk' && <a className="br-hero-link" href="#sua-vez">{ehCom?'More situations':'Testar uma situação real'}</a>}
+          <a className="br-hero-link" href="#idiomas">{h("Ver todos os cursos")}</a>
+          {import.meta.env.VITE_ALVO !== 'apk' && <a className="br-hero-link" href="#diagnostico">{ehCom ? 'Find my starting point' : 'Descobrir meu nível (90s)'}</a>}
+        </div>
+      </div>:
       <div className="br-hero-in">
         <div className="br-hero-topo br-hero-topo-simples">
-          {demo?<><h1 id="br-h1">Someone asks. <em>What do you say?</em></h1><p className="br-lead">Listen in one of five languages. Pick a reply, then change one detail and say it yourself.</p><p className="br-lead">Start with two free lessons. The full course connects conversations, grammar explained in English and guided review.</p></>:<><h1 id="br-h1">{titulo1}{titulo2 && <> <em>{titulo2}</em></>}</h1>
-          <p className="br-lead">{V.lead}</p></>}
+          <h1 id="br-h1">{titulo1}{titulo2 && <> <em>{titulo2}</em></>}</h1>
+          <p className="br-lead">{V.lead}</p>
         </div>
         <div className="br-palco" id="experimente">
           <p className="br-pick" id="br-pick-title">{ehCom ? "Choose a language" : "Escolha um idioma"}</p>
@@ -103,7 +126,7 @@ export default function HomeBrasileiros() {
             {principais.map((i) => <button key={i.id} type="button" role="tab" data-cta="home_escolher_idioma" id={`br-aba-${i.id}`} aria-selected={i.id === idioma.id} aria-controls="br-frase" tabIndex={i.id === idioma.id ? 0 : -1} onClick={() => escolher(i.id)}>{h(i.nome)}</button>)}
           </div>
           <div className="br-frase-painel" id="br-frase" role="tabpanel" aria-labelledby={`br-aba-${idioma.id}`}>
-            {demo?<FirstTurn key={idioma.id} id={idioma.id} name={nome} lang={idioma.lang}/>:<><p className="br-frase" lang={idioma.lang} key={`${idioma.id}-${varIdx}`}>
+            <p className="br-frase" lang={idioma.lang} key={`${idioma.id}-${varIdx}`}>
               {variacao?.destaque
                 ? fraseAtual.split(variacao.destaque).map((parte, idx, arr) => idx < arr.length - 1 ? <span key={idx}>{parte}<mark className="br-frase-mark">{variacao.destaque}</mark></span> : <span key={idx}>{parte}</span>)
                 : fraseAtual}
@@ -124,8 +147,8 @@ export default function HomeBrasileiros() {
               <HomeCourseLink to={`/curso/${idioma.id}`} className="br-text-link">{ehCom ? 'View course' : 'Ver o curso'}</HomeCourseLink>
             </div>
             <p role="status" className="br-error">{erro && h('Não foi possível tocar o áudio. Tente novamente.')}</p>
-            </>}<div className="br-palco-prox">
-              <HomeCourseLink cta="home_comecar" to={aula} className="br-hero-cta">{demo?"Start "+nome:convite} <span aria-hidden="true">→</span></HomeCourseLink>
+            <div className="br-palco-prox">
+              <HomeCourseLink cta="home_comecar" to={aula} className="br-hero-cta">{convite} <span aria-hidden="true">→</span></HomeCourseLink>
               <p className="br-hero-fino">{ehCom ? 'First 2 lessons free. No credit card needed.' : '2 primeiras aulas grátis. Sem cartão.'}</p>
             </div>
           </div>
@@ -135,7 +158,7 @@ export default function HomeBrasileiros() {
           <a className="br-hero-link" href="#idiomas">{h("Ver todos os cursos")}</a>
           {import.meta.env.VITE_ALVO !== 'apk' && <a className="br-hero-link" href="#diagnostico">{ehCom ? 'Find my starting point' : 'Descobrir meu nível (90s)'}</a>}
         </div>
-      </div>
+      </div>}
     </section>
 
     {import.meta.env.VITE_ALVO !== 'apk' && <SituacaoCurso key={idioma.id} id={idioma.id} nome={nome} idiomas={principais.map(i=>({id:i.id,nome:h(i.nome)}))} escolher={escolher} />}

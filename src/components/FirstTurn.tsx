@@ -1,7 +1,15 @@
 import {useEffect,useRef,useState} from 'react';
+import {HomeCourseLink} from './HomeCourseLink';
 import clips from '../lib/listeningClips.json';
 import {analytics,DEMO_LANGUAGE as preference,EVENTO_CONSENTIMENTO} from '../lib/analytics';
 
+const cast:Record<string,[string,string][]> = {
+ br:[['coffee','Sami serves coffee and pão de queijo.'],['rafael','Leo shows a photo of a friend.']],
+ es:[['terrace','Ana takes your order on a sunny terrace.'],['es-studio','Leo greets a colleague at the studio.']],
+ de:[['hello','Sami waves from across the square.'],['de-office','Lia meets a colleague in the office.']],
+ fr:[['riverside','Leo greets a friend by the river.'],['hello','Sami introduces himself in the square.']],
+ ru:[['bakery','Inês stands behind the bakery counter.'],['br','Ana holds up a family picture.']]
+};
 type Scene=[number,string,string,string,string,string,string,string,string];
 const scenes:Record<string,Scene[]>={
  br:[
@@ -43,28 +51,44 @@ export function FirstTurn({id,name,lang}:{id:string;name:string;lang:string}){
  const clip=clips[id as keyof typeof clips][n];
  const options=(id.charCodeAt(0)+index)%2?[yes,no]:[no,yes];
  const props={page:'home',study_language:id};
- return <>
- <div className="br-var-pills" role="group" aria-label="Choose a situation">{scenes[id].map((s,i)=><button type="button" className={'br-var-pill'+(i===index?' on':'')} key={s[1]} aria-pressed={i===index} onClick={()=>{
+ const [art,alt]=cast[id][index];
+ const expression=answer===yes?'-smile':answer?'-hint':'';
+ return <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,410px),1fr))',alignItems:'center'}}>
+ <div style={{position:'relative',alignSelf:'stretch',minHeight:'clamp(156px,46vw,440px)'}}>
+ <img src={'/scenes/'+art+expression+'.svg'} alt={alt} width={480} height={360} fetchPriority="high"
+  style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 45%'}}/>
+ <div style={{position:'absolute',bottom:10,left:12,margin:0,borderRadius:30,background:'var(--sc-paper)',padding:3,gap:2,maxWidth:'94%'}} className="br-var-pills" role="group" aria-label="Choose a situation">{scenes[id].map((s,i)=><button type="button" className={'br-var-pill'+(i===index?' on':'')} key={s[1]} aria-pressed={i===index} onClick={()=>{
  if(index===i)return;
  player.current?.pause();play(false);fail(false);setAnswer('');select(i);
  }}>{s[1]}</button>)}</div>
- <div key={index} className="first-turn">
- <p className="br-frase" lang={lang}>{clip.lines[0]}</p>
+ </div>
+ <div key={index} className="first-turn" style={{padding:'clamp(14px,2.5vw,32px)',margin:0,minWidth:0}}>
+ <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8}}>
+ <div style={{minWidth:0}}>
+ <p className="br-frase" style={{fontSize:'clamp(22px,2.3vw,34px)',lineHeight:1.16}} lang={lang}>{clip.lines[0]}</p>
  <p className="br-nota">{translation}</p>
+ </div>
  <audio ref={player} preload="none" src={clip.audio[0]} onPlaying={()=>{play(true);void analytics.capture('audio_played',{...props,origin:'hero-gravacao'})}} onPause={()=>play(false)} onEnded={()=>play(false)} onError={()=>fail(true)}/>
- <button className="br-ouvir" type="button" aria-label={(playing?'Pause audio in ':'Listen and repeat in ')+name} onClick={()=>{
+ <button className="br-ouvir" title={playing?'Pause':'Listen and repeat'} style={{padding:0,width:54,height:54,flexShrink:0,justifyContent:'center',background:'var(--piloto-verde)',color:'var(--piloto-menta)'}} type="button" aria-label={(playing?'Pause audio in ':'Listen and repeat in ')+name} onClick={()=>{
  const a=player.current;if(!a)return;
  if(!a.paused){a.pause();return}
  if(a.error)a.load();fail(false);void a.play().catch(()=>{if(a===player.current)fail(true)});
- }}>{playing?'Ⅱ Pause':'▶ Listen and repeat'}</button>
+ }}><span aria-hidden="true">{playing?'Ⅱ':'▶'}</span></button>
+ </div>
  {failed&&<p role="alert">Audio unavailable. Read the line above or try again.</p>}
- <p id="turn-task"><strong>{prompt}</strong></p>
- <div className="br-var-pills" role="group" aria-labelledby="turn-task">{options.map(option=><button type="button" key={option} lang={lang} aria-pressed={answer===option} className={'br-var-pill'+(answer===option?' on':'')} onClick={()=>{
+ <p id="turn-task" style={{marginTop:6}}><strong>{prompt}</strong></p>
+ <div className="br-var-pills" role="group" aria-labelledby="turn-task">{options.map(option=><button type="button" key={option} lang={lang} aria-pressed={answer===option} style={{flex:'1 1 auto',borderRadius:14,minHeight:48,fontWeight:600,paddingInline:8}} className={'br-var-pill'+(answer===option?' on':'')} onClick={()=>{
  if(answer===option)return;
  setAnswer(option);void analytics.capture('guide_attempt',props);
  }}>{option}</button>)}</div>
- <div role="status">{answer&&<p><strong>{answer===yes?'That fits. ':'Try again. '}</strong>{why}</p>}</div>
- {answer===yes&&<><p><strong>Your turn.</strong> {next}</p><details onToggle={e=>{if(e.currentTarget.open)void analytics.capture('guide_model_opened',props)}}><summary>Say it, then check one answer</summary><strong lang={lang}>{model}</strong></details></>}
+ <div role="status" style={{fontSize:"1rem",lineHeight:1.4}}>{answer&&<p><strong>{answer===yes?'That fits. ':'Try again. '}</strong>{why}</p>}</div>
+ {answer===yes&&<><label htmlFor="turn-own"><strong>Your turn.</strong> {next}</label>
+ <input id="turn-own" type="text" autoComplete="off" maxLength={160} spellCheck={false} placeholder="Say it or type it here" style={{minWidth:0,width:"100%",borderRadius:12,border:"1px solid currentColor",padding:"10px 12px",font:"inherit",background:"var(--papel-claro)",color:"var(--verde-floresta)"}}/>
+ <details onToggle={e=>{if(e.currentTarget.open)void analytics.capture('guide_model_opened',props)}}><summary>Compare with a possible reply</summary><strong lang={lang}>{model}</strong></details></>}
+ <div className="br-palco-prox" style={{marginTop:4,paddingTop:10}}>
+  <HomeCourseLink cta="home_comecar" className="br-hero-cta" to={'/curso/'+id+'/dia/1'}>Start {name} <span aria-hidden="true">→</span></HomeCourseLink>
+  <p className="br-hero-fino">Two free lessons · No card needed</p>
  </div>
- </>
+ </div>
+ </div>
 }

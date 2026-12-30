@@ -178,8 +178,8 @@ const cup=at(333,mood==='smile'?288:277,1,0,
  oval(0,-36,57,14,ivory)+oval(0,-34,49,10,'#70352B')+
  path('M0-29Q-37-40-12-40L0-37Q29-46 16-35',ivory)+
  line('M-22-62q-14-15 1-32M6-65q17-13 3-41M30-64q-9-10 0-22',paper,5));
-const cafe=wall(teal)+wall('url(#tile)')+windowScene(254,19,1.04)+leafy(19,214,1.5,26)+
- at(145,140,1.05,4,mirror(person('lia',coral,wine)))+
+const cafeScene=who=>wall(teal)+wall('url(#tile)')+windowScene(254,19,1.04)+leafy(19,214,1.5,26)+
+ at(145,140,1.05,4,mirror(person(who,coral,wine)))+
  path('M56 302L85 221H99L101 261H192L206 221H219L230 313',ink)+
  dot(96,268,5,sun)+dot(202,268,5,sun)+counter('#A84A36')+cup+
  oval(128,326,80,17,ivory)+times(3,i=>dot(87+i*39,i===1?298:314,23,gold)+
@@ -216,13 +216,34 @@ const office=wall('url(#dawn)')+times(8,i=>rect(61*i,141-(i*27)%98,57,175,i%2?se
  times(3,i=>dot(-80+13*i,-59,4,[coral,sun,mint][i]))+
  times(5,i=>line('M'+(-77+14*(i%3))+' '+(-40+18*i)+'h'+(74+(i*23)%57),[sky,mint,coral,sun,sky][i],7))+
  rect(-10,60,30,20,sea)+rect(-43,79,95,8,teal,3));
-const siblings=wall('url(#warm)')+wall('url(#tile)')+leafy(470,210,1.6,-18)+
+const album=who=>wall('url(#warm)')+wall('url(#tile)')+leafy(470,210,1.6,-18)+
  at(326,143,1.14,-4,person('leo',teal,deep))+
  at(134,192,.94,-10,rect(-95,-132,204,293,wine,22)+rect(-99,-136,204,293,deep,22)+
  rect(-89,-126,184,272,sky,15)+dot(43,-76,35,paper)+path('M-89 2L-20-49 16-12 66-45 95-20V135H-89',sea)+
- at(4,1,.59,5,mirror(person('ana',sun,gold)))+rect(-89,102,184,44,ink,10)+dot(3,122,13,paper)+rect(-24,-122,57,10,deep,6)+
+ at(4,1,.59,5,mirror(portrait(who,sun,gold)))+rect(-89,102,184,44,ink,10)+dot(3,122,13,paper)+rect(-24,-122,57,10,deep,6)+
  times(3,i=>rect(76,17+23*i,43-i*4,21,skinTones.leo[0],10)))+twinkle(234,56,1.45);
-const scenes={br,es,fr,de,ru,'br-cafe':cafe,'es-studio':studio,'fr-bistro':bistro,'de-office':office,'ru-family':siblings};
+// Conversations on the international home. Keep the face and prop visible in a wide crop.
+const street=wall('url(#dawn)')+dot(79,78,43,paper)+
+ times(6,i=>at(i*88-24,100+22*(i%3),1,0,rect(0,0,89,260,[ivory,'#F19B70',sun][i%3])+path('M-4 0L45-40 93 0',wine)+
+ times(6,j=>rect(12+j%2*39,17+Math.floor(j/2)*58,24,40,j%2?sea:teal,11))))+
+ line('M0 4Q218 74 480 5',deep,3)+times(10,i=>dot(19+i*50,18+Math.sin(i*.34)*32,8,paper))+
+ rect(0,260,480,100,teal)+leafy(52,300,1.45,5)+leafy(425,300,1.57,9);
+const hello=street+at(252,154,1.17,-3,person('sami',coral,wine))+
+ at(90,223,.88,-16,rect(-26,18,56,150,coral,26)+rect(-26,-40,56,77,skinTones.sami[0],23)+
+ times(4,i=>rect(-26+i*13,-85+Math.abs(1-i)*9,12,73,skinTones.sami[0],6))+
+ at(25,-17,1,32,rect(-4,-33,15,54,skinTones.sami[0],8))+
+ line('M-46-48q-12-18-4-38M-62-45q-12-13-9-31',paper,5));
+const bakery=wall('url(#warm)')+wall('url(#tile)')+rect(249,38,220,211,wine,21)+
+ times(3,j=>times(3,i=>at(282+66*i,82+68*j,.67,0,rect(-41,-34,83,42,gold,19)+line('M-22-26l-7 12M3-26l-7 12M28-26l-7 12',ivory,6)))+rect(249,90+j*68,220,10,ivory))+
+ at(150,150,1.05,5,mirror(person('ines',teal,ink)))+counter(coral)+
+ oval(349,313,104,20,paper)+times(3,i=>at(281+i*66,277-i%2*10,1,0,path('M-29-3H29L21 32H-20Z',teal)+times(4,k=>line('M'+(-19+k*12)+' 0v22',mint,3))+oval(0,-8,35,15,'#8B4732')+oval(0,-19,27,20,'#B86237')+dot(-13,-21,4,deep)+dot(11,-27,4,deep)))+twinkle(244,145,1.22);
+const terrace=street+at(182,150,1.13,3,mirror(person('ana',sun,gold)))+counter(wine)+cup;
+const riverside=wall('url(#dawn)')+dot(375,64,42,ivory)+path('M0 135L66 75 125 125 206 71 329 144 410 96 480 158V313H0',green)+
+ rect(0,190,480,170,sky)+times(12,i=>rect(28+i*39,203+(i*23)%95,44,5,paper,3))+
+ line('M0 298H480M0 316H480',teal,10)+leafy(20,362,1.3,21)+at(232,154,1.15,1,person('leo',teal,ink))+leafy(472,372,1.42,-28);
+const cafe=cafeScene('lia'),coffee=cafeScene('sami');
+const siblings=album('ana'),rafael=album('sami');
+const scenes={coffee,rafael,hello,bakery,terrace,riverside,br,es,fr,de,ru,'br-cafe':cafe,'es-studio':studio,'fr-bistro':bistro,'de-office':office,'ru-family':siblings};
 return scenes;
 }
 for(const state of ['start','hint','smile']){
