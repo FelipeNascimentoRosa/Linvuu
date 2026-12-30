@@ -84,7 +84,7 @@ try {
     assert.equal(await scene.locator('img').getAttribute('src'),'/scenes/'+listeningScenes[id][0]+'.svg');
     // Reading first cannot increment the count for independent listening.
     await scene.getByText('Read the conversation').press('Enter');
-    const correct=turns[id][0][6];
+    const correct=turns[id][0][5];
     const options=scene.locator('div[aria-labelledby="listen-q-0"] button');
     await options.nth(correct).press('Enter');
     await scene.locator('img[src$="-smile.svg"]').evaluate(el=>el.decode());
@@ -106,7 +106,7 @@ try {
      const nextScene=p.locator('#listening-situation-2');
      await nextScene.getByRole('button',{name:/^Listen/}).press('Enter');
      await nextScene.getByText(/Audio completed/).waitFor({timeout:22000});
-     await nextScene.locator('[aria-labelledby="listen-q-1"] button').nth(turns[id][1][6]).press('Enter');
+     await nextScene.locator('[aria-labelledby="listen-q-1"] button').nth(turns[id][1][5]).press('Enter');
      assert.match(await p.locator('.listen-guide > [role=status]').first().innerText(),/1 correct after listening first/);
     }
     const lab=p.locator('#audio-library');
