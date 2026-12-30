@@ -69,6 +69,11 @@ async function check(p, id, width, en, label) {
     assert.match(await plans.innerText(),/ver planos/i);
     assert.equal(await plans.getAttribute('href'),'/assinatura');
   }
+  if(en){
+    const art=p.locator('#sua-vez img');
+    assert.equal(await art.getAttribute('src'),'/scenes/'+id+'.svg');
+    assert.equal(await art.evaluate(async el=>{await el.decode();return el.naturalWidth}),480);
+  }
   if (en && width===390) {
     const box = await first.evaluate(el=>{
       const r=el.getBoundingClientRect();
