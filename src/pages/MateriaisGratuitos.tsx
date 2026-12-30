@@ -1,3 +1,4 @@
+import {FreeLibraryStart} from '../components/FreeLibraryStart';
 import {IntentLibrary} from '../components/IntentLibrary';
 import {listening} from '../lib/listening';
 import { pockets } from '../lib/pockets';
@@ -238,7 +239,7 @@ export function MateriaisIndice() {
         <h1 className="pagina-h1">{en ? HUB_EN.h1 : 'Materiais gratuitos'}</h1>
         <p className="lead">{en ? HUB_EN.lead : LEAD_HUB}</p>
       </header>
-      {en && <IntentLibrary start={2}/>}
+      {en && <><FreeLibraryStart/><IntentLibrary start={2}/></>}
       {en ? <nav aria-label="Practice Brazilian Portuguese" className="mat-livros">
         <Link className="btn btn-ghost" data-cta="material_livro" to="/livros/br">Order at a Brazilian bakery · Listen and try →</Link>
       </nav> : <nav aria-label="Praticar por idioma" className="mat-livros">
