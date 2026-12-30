@@ -41,7 +41,10 @@ function windowScene(x,y,s){
    line('M0 72H171M85-5V199',paper,8)+rect(-15,197,200,10,paper,4)+
    line('M26 35q9-5 14 3q2-9 12-10M56 48q5-3 9 2q3-6 9-6',teal,2));
 }
+let mood='start';
 const skinTones={
+ lia:['#8B503A','#5B3029','#4A2020','#C36150','#2F1F32'],
+ leo:['#ECB184','#AD644A','#844335','#EE8667','#873C31'],
  ana:['#C77449','#90412E','#803728','#F88C66',deep],
  sami:['#F1A262','#BB583B','#94412F','#F67A55',ink],
  ines:['#FFC199','#C96853','#94412F','#F99077','#D7E2CF']
@@ -49,10 +52,12 @@ const skinTones={
 function face(who,winter=false){
  const [skin,shadow,brown,blush,hair]=skinTones[who];
  const ana=who==='ana',sami=who==='sami',ines=who==='ines';
- const eye=(x,y,size)=>at(x,y,size,0,
-    path('M-13 0Q-4-15 12-1Q0 14-13 0',paper)+oval(-3,-1,6.3,8,deep)+dot(-5,-4,2,paper)+
+ const thinking=mood==='hint', delighted=mood==='smile';
+ const eye=(x,y,size)=>at(x,y,size,0,delighted?line('M-12 2Q-2-13 12 1',deep,4):
+    path('M-13 0Q-4-15 12-1Q0 14-13 0',paper)+oval(thinking?-6:-3,thinking?-3:-1,6.3,8,deep)+dot(thinking?-8:-5,thinking?-6:-4,2,paper)+
     line('M-14 0Q-5-15 13-1',deep,3)+(!sami?line('M10-3l4-4',ink,2):''));
- const back=ana?
+ const back=who==='lia'?dot(27,-78,41,hair)+dot(-20,-81,34,hair)+line('M-37-77Q-3-90 39-66',sun,11)+oval(1,-24,70,65,hair):
+  who==='leo'?oval(0,-28,63,62,hair):ana?
    times(14,i=>g('rotate('+i*26+')',dot(0,-59,24+i%3*4,hair)))+dot(0,0,74,hair)
    :sami?path('M-59-39Q-45-103 35-65Q88-49 56 18L42 40-55 8Z',hair)
    :dot(51,-61,35,'#91B9B2')+dot(52,-69,32,hair)+line('M30-60Q43-90 69-85','#83B5B0',3)+
@@ -63,17 +68,23 @@ function face(who,winter=false){
   oval(50,11,15,17,skin)+line('M47 16Q47 4 57 6',brown,3)+
   (sami?'':dot(52,25,5,sun)+path('M52 26Q38 43 53 49Q64 44 52 26',sun)+line('M51 31l-2 8',paper,1.5))+
   blushes+eye(-39,-2,.85)+eye(9,0,1)+
-  line('M-53-19Q-45-27-33-23M-3-20Q10-26 22-18',ink,5)+
+  line(thinking?'M-53-26Q-44-33-32-28M-4-18Q8-21 23-17':'M-53-19Q-45-27-33-23M-3-20Q10-26 22-18',ink,5)+
   line('M-19-1Q-21 7-28 12Q-28 17-17 17',brown,2.6)+
   (ana?line('M-48 14h.4M-42 17h.4M16 16h.4M23 13h.4M28 18h.4',brown,2.5):'')+
   (sami?path('M-58 17Q-56 38-37 40Q-21 21-5 33Q31 43 41 2L49-4Q54 38 31 60Q-5 88-41 57Q-56 42-58 17',ink)+
     oval(-12,34,21,11,skin)+line('M-44 40l4 6M10 55l9-5M26 47l5-7','#41766B',2):'')+
+  (thinking?line('M-29 31Q-20 38-4 30',brown,3):
+  delighted?path('M-35 26Q-15 35 7 23Q-4 59-28 42Z','#732734')+path('M-31 28Q-12 35 4 26Q-10 42-29 32',paper)+path('M-24 41Q-17 36-8 40Q-17 48-24 41',coral):
   path('M-32 28Q-15 34 4 25Q-3 45-18 43Q-28 40-32 28',sami?brown:'#873233')+
-  path('M-29 29Q-13 33 1 27Q-4 34-16 35Q-25 34-29 29',paper)+
+  path('M-29 29Q-13 33 1 27Q-4 34-16 35Q-25 34-29 29',paper))+
   (ines?line('M29 6l6-2M25 9l6 3M-45 9l-6 2M12 26l2 4',brown,1.5):'')+
   (sami?line('M-25 0q5-5 14 0M33-2L49-6',deep,3)+
    '<g fill="none" stroke="#102F32" stroke-width="3.7"><circle cx="-42" cy="0" r="18"/><circle cx="11" cy="2" r="22"/></g>':'');
- const fringe=ana?
+ const fringe=who==='lia'?path('M-62-24Q-67-75-17-73Q58-85 51-2Q11-16-18-52Q-25-33-62-24',hair)+
+ times(4,i=>line('M'+(-19+13*i)+' -68q-2 16 22 29','#613949',3))+dot(51,24,6,sky):
+ who==='leo'?path('M-55-22Q-87-52-56-73L-61-88Q-43-72-20-87Q20-110 29-80Q78-76 49-5L32-33Q22-33 10-57Q-3-29-55-22',hair)+
+ line('M-47-45Q-20-47-9-67M-30-43Q-3-52 0-69','#DB7853',4)+line('M-44 14h1M-37 16h1M11 16h1M21 13h1',brown,3):
+ ana?
    times(7,i=>dot(-53+16*i,-51+Math.abs(i-2)*4,16+i%2*3,hair))+dot(40,-19,17,hair)+
     line('M-66-44q4-13 15-9M-27-60q6-13 16-7M32-58q15-3 18 9M62-33q11 2 8 14','#38615B',3):
   sami?path('M-49-34Q-76-40-61-69Q-58-59-47-65Q-14-98 8-76Q49-90 57-42L43 3L32-22Q12-25 0-52Q-14-33-49-34',hair)+
@@ -96,15 +107,23 @@ function person(who,coat,trim,winter=false){
    path('M-33 78L-73 98-54 131-64 143-8 226ZM34 78L70 97 54 129 68 143-8 226Z',trim)+
    line('M-93 150Q-79 184-82 231M98 143Q79 184 91 218',trim,4)+
    rect(42,174,37,7,paper,3)+dot(-9,234,5,paper)+
-   face(who,winter)+(winter?
+   at(0,0,1,mood==='hint'?-8:mood==='smile'?4:0,face(who,winter))+(winter?
    path('M-72 63Q-2 99 73 62L79 108Q51 131 19 134L46 264H-33L-38 129Q-92 104-72 63',teal)+
    line('M-62 85Q-8 119 69 79M-57 102Q7 126 65 101M-18 148L-6 245M-1 148L15 246',mint,5):'');
 }
 const mirror=content=>g('scale(-1 1)',content);
 const wall=c=>rect(0,0,480,360,c);
+function portrait(who,coat,trim){
+ const previous=mood;
+ mood='start';
+ const photo=person(who,coat,trim);
+ mood=previous;
+ return photo;
+}
+function compose(){
 const family=at(126,224,.94,-12,rect(-91,-105,187,238,'#B35338',4)+rect(-94,-110,187,238,paper,4)+
  rect(-82,-96,162,181,sky)+dot(41,-57,25,ivory)+path('M-82 13Q-20-36 80 6V85H-82',green)+
- at(-22,-19,.41,0,person('ines',teal,ink))+at(37,21,.25,0,mirror(person('ana',sun,gold)))+
+ at(-22,-19,.41,0,portrait('lia',teal,ink))+at(37,21,.25,0,mirror(portrait('ana',sun,gold)))+
  path('M-9 98C-24 84-31 101-9 115C12 102 6 84-9 98',coral)+
  rect(60,27,52,20,skinTones.ana[0],10)+rect(69,48,37,16,skinTones.ana[0],8));
 const br=wall('url(#warm)')+wall('url(#tile)')+
@@ -149,8 +168,68 @@ const ru=wall('url(#cold)')+dot(96,84,54,ivory)+
  at(330,154,1.12,-4,person('ana',coral,wine,true))+
  times(49,i=>{const x=(47*i+21)%480,y=(i*79+34)%355;
  return x>242&&x<413&&y<250?'':dot(x,y,1+i%4,paper)})+twinkle(208,78,1.25)+twinkle(42,40,.73);
-for(const [id,art] of Object.entries({br,es,fr,de,ru})){
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" stroke-linecap="round" stroke-linejoin="round">'+defs+art+'</svg>';
- writeFileSync(destination+id+'.svg',svg+'\n');
-}
 
+// At the café, the cup is set on the counter as the order lands.
+const counter=(color)=>rect(0,284,480,76,color)+rect(0,284,480,10,ivory);
+const cup=at(333,mood==='smile'?288:277,1,0,
+ oval(0,35,89,12,wine)+oval(0,31,85,11,paper)+
+ line('M40-22C100-50 84 15 40 12',paper,13)+
+ path('M-57-37H57Q56 33 0 33Q-57 33-57-37',paper)+
+ oval(0,-36,57,14,ivory)+oval(0,-34,49,10,'#70352B')+
+ path('M0-29Q-37-40-12-40L0-37Q29-46 16-35',ivory)+
+ line('M-22-62q-14-15 1-32M6-65q17-13 3-41M30-64q-9-10 0-22',paper,5));
+const cafe=wall(teal)+wall('url(#tile)')+windowScene(254,19,1.04)+leafy(19,214,1.5,26)+
+ at(145,140,1.05,4,mirror(person('lia',coral,wine)))+
+ path('M56 302L85 221H99L101 261H192L206 221H219L230 313',ink)+
+ dot(96,268,5,sun)+dot(202,268,5,sun)+counter('#A84A36')+cup+
+ oval(128,326,80,17,ivory)+times(3,i=>dot(87+i*39,i===1?298:314,23,gold)+
+ oval(82+i*39,i===1?290:306,16,10,sun)+line('M'+(78+i*39)+' '+(i===1?290:306)+'l5-5',paper,3));
+// An informal exchange at a design studio.
+const studio=wall('#F8C168')+rect(25,19,253,220,ivory,9)+rect(33,27,237,204,'#BA6246',6)+
+ at(62,63,1,-7,rect(0,0,131,102,paper)+dot(53,53,31,teal)+path('M51 81L89 18 114 81',coral)+dot(65,0,6,ink))+
+ at(201,73,1,9,rect(0,0,54,55,mint)+dot(26,1,5,ink))+
+ rect(150,179,66,37,sun)+leafy(455,188,1.25,-24)+
+ at(321,143,1.1,-5,person('leo',ink,teal))+
+ line('M280 240L317 320 369 245',coral,6)+at(319,314,1,6,rect(-26,0,52,38,paper,3)+dot(-11,17,8,gold)+line('M2 15h16M2 23h9',teal,3))+
+ rect(0,330,480,30,wine)+at(109,231,1,-5,rect(-90,-51,184,153,deep,12)+rect(-85,-46,174,136,sky,7)+
+ path('M-84 90L-20 11 42 80 89 27V90',teal)+dot(40,-8,24,ivory)+rect(-94,92,252,10,ink,5))+
+ plant(436,303,.63);
+// Last table of the evening.
+const bistro=wall('#24435B')+rect(19,18,254,249,deep,80)+rect(34,33,224,225,'#446688',75)+
+ dot(119,89,31,ivory)+dot(132,79,27,'#446688')+
+ times(7,i=>rect(35+i*31,151-i%3*16,32,98,ink)+times(3,j=>rect(42+i*31,162+j*25,11,14,(j+i)%3?gold:teal,2)))+
+ line('M144 31V253M32 138H259',deep,10)+line('M411 0V52',ink,5)+dot(411,59,19,paper)+path('M368 53Q412-24 454 53',sun)+
+ at(313,145,1.06,0,person('ines',paper,ivory))+path('M274 238L307 250 343 237V275L308 260 274 274Z',wine)+dot(308,255,10,coral)+
+ counter(wine)+rect(0,294,480,66,'url(#tile)')+
+ at(133,294,1,-13,rect(-56,-83,112,113,ink,5)+rect(-45,-74,92,91,ivory,3)+
+ times(4,i=>line('M-31 '+(-55+13*i)+'h'+(i===3?30:43)+'M24 '+(-55+13*i)+'h11',wine,3)))+
+ oval(352,321,89,19,ivory)+oval(352,316,67,13,paper)+times(4,i=>dot(328+i*14,313+i%2*7,3,gold))+
+ rect(27,235,25,75,paper,6)+path('M40 237Q19 229 44 198Q58 224 40 237',sun);
+
+const office=wall('url(#dawn)')+times(8,i=>rect(61*i,141-(i*27)%98,57,175,i%2?sea:teal)+
+ times(4,j=>rect(61*i+9,151-(i*27)%98+20*j,39,8,i%3?sky:ivory)))+
+ line('M20 0V260M238 0V260M451 0V260M0 103H480',paper,12)+rect(0,243,480,117,ivory)+
+ at(150,140,1.05,5,mirror(person('lia',sun,gold)))+
+ line('M106 228L142 313 190 236',teal,7)+rect(112,302,59,45,paper,5)+dot(128,320,9,coral)+line('M144 317h18M144 325h12',teal,3)+
+ rect(0,336,480,24,ink)+plant(431,287,.76)+
+ at(297,253,1,0,rect(-102,-81,212,142,ink,12)+rect(-93,-72,194,122,deep,6)+
+ times(3,i=>dot(-80+13*i,-59,4,[coral,sun,mint][i]))+
+ times(5,i=>line('M'+(-77+14*(i%3))+' '+(-40+18*i)+'h'+(74+(i*23)%57),[sky,mint,coral,sun,sky][i],7))+
+ rect(-10,60,30,20,sea)+rect(-43,79,95,8,teal,3));
+const siblings=wall('url(#warm)')+wall('url(#tile)')+leafy(470,210,1.6,-18)+
+ at(326,143,1.14,-4,person('leo',teal,deep))+
+ at(134,192,.94,-10,rect(-95,-132,204,293,wine,22)+rect(-99,-136,204,293,deep,22)+
+ rect(-89,-126,184,272,sky,15)+dot(43,-76,35,paper)+path('M-89 2L-20-49 16-12 66-45 95-20V135H-89',sea)+
+ at(4,1,.59,5,mirror(person('ana',sun,gold)))+rect(-89,102,184,44,ink,10)+dot(3,122,13,paper)+rect(-24,-122,57,10,deep,6)+
+ times(3,i=>rect(76,17+23*i,43-i*4,21,skinTones.leo[0],10)))+twinkle(234,56,1.45);
+const scenes={br,es,fr,de,ru,'br-cafe':cafe,'es-studio':studio,'fr-bistro':bistro,'de-office':office,'ru-family':siblings};
+return scenes;
+}
+for(const state of ['start','hint','smile']){
+ mood=state;
+ for(const [id,art] of Object.entries(compose())){
+  const accent=mood==='smile'?twinkle(37,43,1.6)+twinkle(61,69,.86,sun)+twinkle(431,45,1.7,sun):'';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" stroke-linecap="round" stroke-linejoin="round">'+defs+art+accent+'</svg>';
+  writeFileSync(destination+id+(state==='start'?'':'-'+state)+'.svg',svg+'\n');
+ }
+}
