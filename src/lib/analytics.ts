@@ -1,3 +1,4 @@
+import {entryChannels} from './journeyOrigin.ts';
 import { travelAt,travelHome } from './travel.ts';
 import { questionAt } from './englishQuestions.ts';
 import { listeningAt } from './listening.ts';
@@ -38,6 +39,10 @@ export function criarAnalytics(config:Config,store:Store,pedir:typeof fetch=fetc
   // Nunca aceitar URLs, texto livre, UIDs Firebase, respostas ou mensagens de erro.
   const properties:Record<string,unknown>={platform:config.platform,environment:config.environment,interface_language:typeof document==='undefined'?config.locale:document.documentElement.lang||config.locale,version:config.version,$process_person_profile:false,$geoip_disable:true};
   if(config.platform==='web'&&typeof location!=='undefined'&&/^(www\.)?linvuu\.com$/.test(location.hostname))properties.domain='linvuu.com';
+  if (properties.domain==='linvuu.com' && config.platform==='web') {
+    properties.journey_version=2;
+    if (event==='page_viewed' && entryChannels.some(channel=>channel===props.entry_channel)) properties.entry_channel=props.entry_channel;
+  }
   if((event==='view_pricing'||event==='select_plan') && (props.plan_highlight==='mensal'||props.plan_highlight==='anual'))properties.plan_highlight=props.plan_highlight;
   if(typeof props.page==='string'&&['travel','travel_index','frequency','listening','grammar_guide','materials','books','book','book_sample','home','courses','course','lesson','grammar','diagnostic','account','login','signup','plans','privacy','terms'].includes(props.page))properties.page=props.page;
   if(typeof props.study_language==='string'&&['en','es','fr','it','de','ru','br'].includes(props.study_language))properties.study_language=props.study_language;

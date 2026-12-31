@@ -1,3 +1,4 @@
+import {entryChannel} from './journeyOrigin';
 import { analytics, rotaAnalytics, EVENTO_CONSENTIMENTO } from './analytics';
 import { useEffect } from 'react';
 
@@ -29,7 +30,8 @@ export function enterPage(path:string){
   const now=Date.now();
   const page=path.replace(/\/+$/,'')||'/';
   if(current===page && now>=last && now-last<ttl)return;
-  const reload=current===undefined && performance.getEntriesByType('navigation').some(n=>(n as PerformanceNavigationTiming).type==='reload');
+  const firstInDocument=current===undefined;
+  const reload=firstInDocument && performance.getEntriesByType('navigation').some(n=>(n as PerformanceNavigationTiming).type==='reload');
   current=page;last=now;lessonSent=false;
   const family=[props.page,props.study_language,props.lesson].join(':');
   try{
@@ -40,7 +42,9 @@ export function enterPage(path:string){
     }
   }catch{/* ausência de memória não bloqueia a página */}
   try{sessionStorage.setItem(key,JSON.stringify({family,at:now}))}catch{/* opcional */}
-  void analytics.capture('page_viewed',props);
+  // A new document can carry referral information. Internal routes retain only the site category.
+  const channel=firstInDocument?entryChannel(document.referrer):'linvuu';
+  void analytics.capture('page_viewed',{...props,entry_channel:channel});
   if(props.page==='course')void analytics.capture('course_viewed',props);
 }
 

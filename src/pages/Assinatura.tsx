@@ -116,11 +116,31 @@ function AccountPage() {
   const pronto = !carregando && (!usuario || !a.carregando) && !a.ativa && !a.indisponivel && !voltou;
   const variante = pronto && !escolhido ? destaque : undefined;
   const visto = useRef(false);
-  useEffect(()=>{
-    if(!pronto || visto.current || !analytics.configured() || analytics.choice()!=='yes' || (!escolhido && !variante)) return;
-    visto.current=true;
-    void analytics.capture('view_pricing',{page:'plans',study_language:language,plan_highlight:variante});
-  },[pronto,language,variante]);
+  const planCards = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if(!pronto || visto.current || !analytics.configured()) return;
+    if(pt){
+      if(analytics.choice()!=='yes' || (!escolhido && !variante))return;
+      visto.current=true;
+      void analytics.capture('view_pricing',{page:'plans',study_language:language,plan_highlight:variante});
+      return;
+    }
+    const cards = planCards.current;
+    if (!cards) return;
+    let visible = false;
+    const register = () => {
+      if (!visible || visto.current || analytics.choice()!=='yes') return;
+      visto.current = true;
+      void analytics.capture('view_pricing',{page:'plans',study_language:language,plan_highlight:variante});
+    };
+    const observer = new IntersectionObserver(([item]) => {
+      visible = item.isIntersecting;
+      register();
+    });
+    observer.observe(cards);
+    window.addEventListener(EVENTO_CONSENTIMENTO,register);
+    return () => { observer.disconnect(); window.removeEventListener(EVENTO_CONSENTIMENTO,register); };
+  }, [pt,pronto,escolhido,language,variante]);
   useEffect(() => {
     if (escolhido === 'anual' || escolhido === 'anual-pix') setMeioAno(escolhido);
   }, [escolhido]);
@@ -213,7 +233,7 @@ function AccountPage() {
               {pt?<><h2 className="pagina-h2">{V.planosTitulo}</h2><p>{V.planosLead}</p></>:<GlobalOffer firstLesson={practice?'/curso/'+practice.id+'/dia/1':'/cursos'}/>}
               {/* Três cartões no .com.br (Mensal, Anual, Linvuu Plus) e dois no .com (Monthly, Annual), todos com mesma altura. */}
               {!pt&&<p>Choose a plan, sign in, then pay through Stripe. <Link to={'/entrar?proximo='+encodeURIComponent('/assinatura'+offerHash)}>Already have an account?</Link></p>}
-              <div id="opcoes-planos" style={{scrollMarginTop:96}} className={`lv-planos lv-planos-${brl ? 3 : 2}`}>
+              <div ref={planCards} id="opcoes-planos" style={{scrollMarginTop:96}} className={`lv-planos lv-planos-${brl ? 3 : 2}`}>
                 <div className={`lv-plano ${variante === 'mensal' ? 'lv-plano-dest' : ''} ${escolhido === 'mensal' ? 'lv-plano-escolhido' : ''}`}>
                   {variante==='mensal' && <span className="lv-plano-selo">{pt?'Mês a mês':'Month to month'}</span>}
                   <h3>{pt?s.mensal:'Monthly subscription'}</h3>
